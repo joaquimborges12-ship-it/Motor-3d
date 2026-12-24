@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Motores em 3D: Pop e Bros</title>
-<meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
+<title>Motores em 3D: Pop, Biz e Bros</title>
+<meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=417b816f">
+<link rel="stylesheet" href="estilo.css?v=afd2e5d3">
 </head>
 <body data-tela="escolha">
 
@@ -102,6 +102,7 @@
     <div id="painel-func" role="tabpanel" aria-labelledby="aba-func" hidden>
       <div class="linha-controle">
         <button type="button" class="principal" id="f-liga">Desligar o motor</button>
+        <button type="button" id="f-pedal" hidden>Partida no pedal</button>
         <button type="button" id="f-som" aria-pressed="false">Som</button>
       </div>
 
@@ -170,15 +171,16 @@
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
-<script src="moto.js?v=457f06aa"></script>
+<script src="moto.js?v=5102bf70"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
   100:'<script src="motor-modelo-100.js?v=b0b997a0"><\/script><script src="textos-pecas-100.js?v=6c600259"><\/script><script src="textos-injecao-100.js?v=05287c2d"><\/script>',
   110:'<script src="motor-modelo-110.js?v=19acd002"><\/script><script src="textos-pecas-110.js?v=2beb048b"><\/script><script src="textos-injecao-110.js?v=4fd8ec49"><\/script>',
+  125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script>',
   150:'<script src="motor-modelo.js?v=33ac981c"><\/script><script src="textos-pecas.js?v=21508903"><\/script><script src="textos-injecao.js?v=96023398"><\/script>',
   160:'<script src="motor-modelo-160.js?v=37378515"><\/script><script src="textos-pecas-160.js?v=7428705a"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=1876ff6b"><\/script>':'<script src="injecao-modelo.js?v=5f8c91eb"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=a720c835"><\/script><script src="locais-pecas.js?v=a68c7237"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="app.js?v=61571666"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=5f8c91eb"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=9076ec38"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="app.js?v=b9a17ade"><\/script>');
 </script>
 </body>
 </html>
