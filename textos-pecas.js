@@ -20,7 +20,7 @@ window.PECAS=[
  {n:'Retentor da válvula',ids:'retentor_adm',outras:'retentor_esc',t:'Não deixa o óleo descer pela haste e queimar no cilindro.'},
  {n:'Junta do escapamento',ids:'junta_escape',t:'Anel que veda a união do cano de escape com o cabeçote.'},
  {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura.'},
- {n:'Sensor de oxigênio',ids:'sensor_oxigenio',t:'Mede o oxigênio que sobra no escape, para a injeção acertar a quantidade de combustível.'}]},
+ {n:'Sensor de oxigênio',ids:'sensor_o2',q:1,t:'Mede o oxigênio que sobra no escape, para a injeção acertar a quantidade de combustível.'}]},
 {conjunto:'Comando de válvulas',itens:[
  {n:'Eixo de comando de válvulas',ids:'comando',t:'Tem ressaltos que empurram os balancins. Dá uma volta a cada duas do virabrequim.'},
  {n:'Rolamento do comando, lado da corrente (6003)',ids:'rol_cam1',t:'Apoia o eixo de comando perto da engrenagem. Medida: 17 x 35 x 10 mm.'},
@@ -152,7 +152,14 @@ window.PECAS=[
  {n:'Estator do alternador',ids:'estator',t:'Bobinas de cobre paradas. Os ímãs giram em volta e geram a eletricidade da moto.'},
  {n:'Sensor de pulso (CKP)',ids:'sensor_pulso',t:'Informa a posição do virabrequim, para a faísca sair na hora certa.'}]},
 {conjunto:'Alimentação',itens:[
- {n:'Corpo do acelerador',ids:'corpo_acelerador',t:'Controla quanto ar entra no motor quando você gira o acelerador.'},
+ {n:'Corpo do acelerador',ids:'tb_corpo',t:'Controla quanto ar entra no motor quando você gira o acelerador. Veja a aba Injeção eletrônica para conhecer cada parte.'},
+ {n:'Borboleta e tambor do cabo',ids:'tb_borboleta tb_mola',q:1,t:'O cabo do acelerador gira o tambor, que abre o disco dentro do corpo do acelerador.'},
+ {n:'Bico injetor',ids:'bi_corpo bi_bobina bi_agulha bi_sede bi_mola bi_filtro bi_anel_cima bi_anel_baixo',q:1,t:'Joga o combustível em jato fino na entrada do motor, na hora e na quantidade que o módulo manda.'},
+ {n:'Conexão do injetor',ids:'tb_conexao tb_paraf_conexao',q:1,t:'Leva o combustível da mangueira até o bico e prende o bico.'},
+ {n:'Unidade de sensores',ids:'tb_sensores tb_iat tb_map tb_anel_sensores tb_paraf_sensores',q:1,t:'Mede a pressão do coletor, a temperatura do ar e a posição do acelerador.'},
+ {n:'IACV (ar da marcha lenta)',ids:'tb_iacv tb_iacv_valvula tb_iacv_placa',q:1,t:'Controla o desvio de ar que mantém a marcha lenta com o acelerador fechado.'},
+ {n:'Suporte do cabo do acelerador',ids:'tb_suporte_cabo tb_paraf_suporte',q:1,t:'Segura a ponta do cabo do acelerador.'},
+ {n:'Tampa do tambor do acelerador',ids:'tb_tampa',q:1,t:'Protege o tambor e o cabo contra sujeira e pancada.'},
  {n:'Isolador da admissão',ids:'isolador',t:'Liga o corpo do acelerador ao cabeçote e segura o calor.'},
  {n:'Braçadeira do isolador',ids:'bracadeira',t:'Aperta o isolador para não entrar ar pela emenda.'},
  {n:'Anel de vedação do isolador',ids:'oring_isolador',t:'Veda o isolador no cabeçote para não entrar ar falso.'}]}

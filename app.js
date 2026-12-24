@@ -5,6 +5,7 @@
    som.js          = o som do motor, calculado na hora
    textos-pecas.js = nomes e explicações da aba Peças
    motor-modelo.js = as peças em 3D
+   injecao.js, textos-injecao.js e injecao-modelo.js = a aba Injeção eletrônica
    biblioteca-3d.js = Three.js, que desenha o 3D no navegador */
 (function(){
 'use strict';
@@ -48,15 +49,15 @@ const motor=new T.Group();motor.rotation.x=-Math.PI/2;cena.add(motor);   // no m
 const bruto=(()=>{const s=atob(window.MOTOR.bin),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return T.inflateSync(b)})();
 delete window.MOTOR.bin;
 // Desfaz a compactação: valores guardados como diferença para o anterior.
-function abre(off,qtd,n,larg,Tipo){const tot=qtd*n,u=new Uint8Array(tot*larg);for(let i=0;i<tot;i++)for(let k=0;k<larg;k++)u[i*larg+k]=bruto[off+k*tot+i];
+function abre(bruto,off,qtd,n,larg,Tipo){const tot=qtd*n,u=new Uint8Array(tot*larg);for(let i=0;i<tot;i++)for(let k=0;k<larg;k++)u[i*larg+k]=bruto[off+k*tot+i];
   const d=new Tipo(u.buffer),o=new Tipo(tot);for(let k=0;k<n;k++){let p=0;for(let i=0;i<qtd;i++){p+=d[k*qtd+i];o[i*n+k]=p;p=o[i*n+k]}}return o}
 const paleta=cores.map(c=>new T.Color(c));
-const geos=formas.map(f=>{const g=new T.BufferGeometry(),q=abre(f.p,f.v,3,2,Int16Array),p=new Float32Array(f.v*3);
+const geos=formas.map(f=>{const g=new T.BufferGeometry(),q=abre(bruto,f.p,f.v,3,2,Int16Array),p=new Float32Array(f.v*3);
   for(let i=0;i<p.length;i++)p[i]=(q[i]+32767)*f.e+f.m[i%3];
   g.setAttribute('position',new T.BufferAttribute(p,3));
-  g.setAttribute('normal',new T.BufferAttribute(abre(f.n,f.v,3,1,Int8Array),3,true));
-  g.setIndex(new T.BufferAttribute(abre(f.i,f.t,1,f.w,f.w===4?Uint32Array:Uint16Array),1));
-  if(f.c>=0){const c=abre(f.c,f.v,1,1,Uint8Array),a=new Float32Array(f.v*3);for(let i=0;i<f.v;i++)paleta[c[i]].toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3))}
+  g.setAttribute('normal',new T.BufferAttribute(abre(bruto,f.n,f.v,3,1,Int8Array),3,true));
+  g.setIndex(new T.BufferAttribute(abre(bruto,f.i,f.t,1,f.w,f.w===4?Uint32Array:Uint16Array),1));
+  if(f.c>=0){const c=abre(bruto,f.c,f.v,1,1,Uint8Array),a=new Float32Array(f.v*3);for(let i=0;i<f.v;i++)paleta[c[i]].toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3))}
   return g});
 
 // Um grupo para cada movimento. Os grupos seguem a montagem real (o câmbio gira junto com o eixo, etc.).
@@ -75,15 +76,16 @@ const ACAB={a:[.55,.48],s:[.8,.36],p:[0,.55],b:[0,.85]};  // [metal, aspereza]: 
 const corteX=new T.Plane(new T.Vector3(-1,0,0),-.005), semCorte=[], comCorte=[corteX];
 const P={};
 for(const p of pecas){
+  if(p.id==='corpo_acelerador'||p.id==='sensor_oxigenio')continue;   // trocados pelas peças detalhadas, em injecao-modelo.js
   const f=formas[p.f],[me,ro]=ACAB[p.a];
   const mat=new T.MeshStandardMaterial({color:f.c>=0?0xffffff:cores[p.c],vertexColors:f.c>=0,metalness:me,roughness:ro});
   const o=new T.Mesh(geos[p.f],mat);o.matrixAutoUpdate=false;o.matrix.fromArray(p.m);o.userData.peca=p;G[p.g].add(o);
   const r={p,o,mat,op:1,alvo:1,face:null};P[p.id]=r;
   geos[p.f].computeBoundingBox();const b=geos[p.f].boundingBox.clone().applyMatrix4(o.matrix);r.fora=b.min.x>=-.02;
   if(p.k){ // face plana do corte
-    const q=abre(p.k.p,p.k.v,2,2,Int16Array),v=new Float32Array(p.k.v*3),n=new Float32Array(p.k.v*3);
+    const q=abre(bruto,p.k.p,p.k.v,2,2,Int16Array),v=new Float32Array(p.k.v*3),n=new Float32Array(p.k.v*3);
     for(let i=0;i<p.k.v;i++){v[i*3+1]=q[i*2]/100;v[i*3+2]=q[i*2+1]/100;n[i*3]=1}
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setAttribute('normal',new T.BufferAttribute(n,3));g.setIndex(new T.BufferAttribute(abre(p.k.i,p.k.t,1,2,Uint16Array),1));
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setAttribute('normal',new T.BufferAttribute(n,3));g.setIndex(new T.BufferAttribute(abre(bruto,p.k.i,p.k.t,1,2,Uint16Array),1));
     r.face=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color(cores[p.c]).multiplyScalar(.92),metalness:0,roughness:.9,side:T.DoubleSide}));r.face.userData.peca=p;G[p.g].add(r.face)}
 }
 
@@ -205,9 +207,16 @@ function andaFunc(dt){
     const d=F.vprim*dt;F.prim+=d;if(F.engatada){F.saida-=d/rel(F.engatada);F.vsai=-F.vprim/rel(F.engatada)}else{F.vsai*=Math.exp(-dt/2);F.saida+=F.vsai*dt}}
 }
 
+/* ---------- Injeção eletrônica: peças novas e aba própria ---------- */
+const cria=(tag,pai,txt,cl)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};
+const INJ=window.criaInjecao({T,motor,P,S,cam,orb,tela,num,limita,mod,cria,abre,ACAB,parado,aplicaOp:()=>aplicaOp(),enquadra:s=>enquadra(s)});
+// No motor e na aba Peças, estes nomes viram as peças do corpo do acelerador detalhado.
+const CORPO=Object.keys(INJ.Q).filter(k=>['corpo','bico'].includes(INJ.Q[k].d.conj)),expande=l=>l.flatMap(id=>INJ.Q[id]?INJ.Q[id].ps.map(r=>r.p.id):[id]);
+const NO_MOTOR=new Set(expande([...CORPO,'sensor_o2'])),TAMPA_TAMBOR=new Set(expande(['tb_tampa']));
+
 /* ---------- Lista de peças ---------- */
 const itemDe={},ITENS=[];
-for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.mostra=x.ids.split(' ');x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
+for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.mostra=expande(x.ids.split(' '));x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
   for(const id of x.todas)if(P[id]){itemDe[id]=x;P[id].p.n=x.n}}
 
 /* ---------- O que aparece ---------- */
@@ -217,15 +226,16 @@ const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==
 const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 function alvos(rapido){
+  if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
   for(const id in P){const r=P[id];
-    r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
-    if(rapido)r.op=r.alvo;
+    r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):r.inj||r.linha?(!NO_MOTOR.has(id)||v==='cambio'&&!t?0:TAMPA_TAMBOR.has(id)&&(t||v!=='fechado')?.0:1):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
+    if(rapido||r.linha)r.op=r.alvo;
     r.mat.clippingPlanes=t?comCorte:semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
-    if(r.face)r.face.visible=t;
+    if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
-  gas.visible=t;aplicaOp()}
+  gas.visible=t;INJ.arruma();aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==tr){r.mat.transparent=tr;r.mat.depthWrite=!tr;r.mat.needsUpdate=true}
   r.mat.opacity=r.op;r.o.renderOrder=tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
@@ -238,9 +248,9 @@ function vistaPeca(){ // enquadra só a peça escolhida, seja ela grande ou pequ
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of L.item.mostra)b.expandByObject(P[id].o);
   const c=b.getCenter(new T.Vector3());return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,b.getSize(new T.Vector3()).length()/2*1.12)}}
 function enquadra(suave){
-  const so=S.tela==='pecas'&&!L.noMotor,v=so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=v.r/Math.sin(Math.min(fv,fh*1.12));
+  const so=S.tela==='pecas'&&!L.noMotor,v=S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=v.r/Math.sin(Math.min(fv,fh*1.12));
   const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so?v.r*1.1:120;orb.maxDistance=so?dist*3:1600;
+  cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so||S.tela==='injecao'?v.r*.6:120;orb.maxDistance=so?dist*3:2600;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;$('dica').hidden=true});
 function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h;cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
@@ -252,7 +262,7 @@ tela.addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY]});
 tela.addEventListener('pointerup',e=>{if(S.tela==='pecas'||!toque||Math.hypot(e.clientX-toque[0],e.clientY-toque[1])>6)return;
   const q=tela.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
   const lista=[];for(const id in P){const r=P[id];if(r.o.visible&&r.op>.5)lista.push(r.o);if(r.face&&r.face.visible)lista.push(r.face)}
-  const h=raio.intersectObjects(lista,false).find(x=>S.tela!=='tempos'||x.point.x<=.05);marca(h?h.object.userData.peca:null)});
+  const h=raio.intersectObjects(lista,false).find(x=>S.tela!=='tempos'||x.point.x<=.05);if(S.tela==='injecao'){INJ.toca(h&&h.object.userData.peca);$('dica').hidden=true;return}marca(h?h.object.userData.peca:null)});
 function marca(p){if(marcada)marcada=null;const c=$('peca');if(!p){c.hidden=true;alvos();return}
   marcada=p;$('peca-nome').textContent=p.n;c.hidden=false;$('dica').hidden=true;tempoPeca=6;alvos();const r=P[p.id];r.mat.emissive.set('#ffb000');r.mat.emissiveIntensity=.55;
   if(r.face){r.face.material.emissive.set('#ffb000');r.face.material.emissiveIntensity=.45}}
@@ -332,7 +342,6 @@ $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
 
 /* ---------- Tela 3: lista das peças ---------- */
 const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const cria=(tag,pai,txt,cl)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};
 for(const c of window.PECAS){const s=cria('section',$('p-lista'));cria('h3',s,c.conjunto);const u=cria('ul',s);c.caixa=s;
   for(const x of c.itens){const li=cria('li',u),b=cria('button',li,x.n);b.type='button';b.setAttribute('aria-expanded','false');b.onclick=()=>escolhe(x);x.li=li;x.botao=b}}
 const ficha=cria('div',null,null,'ficha'),fTexto=cria('p',ficha),fQtd=cria('p',ficha,null,'nota'),fModo=cria('div',ficha,null,'vistas');
@@ -393,17 +402,17 @@ const borrao=(()=>{
 const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,emb:F.emb,pos:F.pos,pedal:F.pedal});
 
 /* ---------- Troca de tela ---------- */
-const TELAS=['tempos','func','pecas'], ENDERECO={tempos:'#quatro-tempos',func:'#funcionando',pecas:'#pecas'};
+const TELAS=['tempos','func','injecao','pecas'], ENDERECO={tempos:'#quatro-tempos',func:'#funcionando',injecao:'#injecao',pecas:'#pecas'};
 function abreTela(t,foco){S.tela=t;document.body.dataset.tela=t;
-  for(const k of TELAS){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t?0:-1;if(k===t&&foco)a.focus();$('painel-'+k).hidden=k!==t}
+  for(const k of TELAS){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t?0:-1;if(k===t){if(foco)a.focus();const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.offsetLeft-24}$('painel-'+k).hidden=k!==t}
   document.querySelector('.painel').scrollTop=0;window.scrollTo(0,0);
   $('aviso').hidden=t==='func';marca(null);$('dica').textContent=t==='pecas'?'Arraste para girar.':'Arraste para girar. Toque em uma peça para ver o nome.';
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:1,part:0});if(t==='pecas')poeMotor(0)}
-  alvos(true);enquadra(false);orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
-  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{$('aviso').textContent=L.item.n;faisca.visible=false}
+  alvos(true);enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
+  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else if(t==='injecao'){INJ.entra();faisca.visible=false}else{$('aviso').textContent=L.item.n;faisca.visible=false}
   try{history.replaceState(null,'',ENDERECO[t])}catch(e){}}
-$('aba-tempos').onclick=()=>abreTela('tempos');$('aba-func').onclick=()=>abreTela('func');$('aba-pecas').onclick=()=>abreTela('pecas');
-document.querySelector('.abas').onkeydown=e=>{const d={ArrowLeft:2,ArrowRight:1}[e.key];if(d)abreTela(TELAS[(TELAS.indexOf(S.tela)+d)%3],true)};
+$('aba-tempos').onclick=()=>abreTela('tempos');$('aba-func').onclick=()=>abreTela('func');$('aba-injecao').onclick=()=>abreTela('injecao');$('aba-pecas').onclick=()=>abreTela('pecas');
+document.querySelector('.abas').onkeydown=e=>{const d={ArrowLeft:3,ArrowRight:1}[e.key];if(d)abreTela(TELAS[(TELAS.indexOf(S.tela)+d)%4],true)};
 $('recentrar').onclick=()=>enquadra(true);
 tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});
@@ -412,17 +421,18 @@ tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,
 function passo(dt,semDesenho){let de=null;
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);poeGas(Q.giro)}
   else if(S.tela==='pecas')poeMotor(0);
+  else if(S.tela==='injecao'){INJ.passo(dt);if(INJ.J.vista==='moto')poeMotor(INJ.J.giro);faisca.visible=false;aplicaOp(dt)}
   else{de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);faisca.visible=false;mostraVel();aplicaOp(dt)}
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
-  orb.update(dt);sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4;sol.target.position.copy(orb.target);
+  orb.update(dt);if(S.tela==='injecao')INJ.nomes();sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4;sol.target.position.copy(orb.target);
   if(semDesenho)return;if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
 botaoPlay();tamanho();
 abreTela(TELAS.find(t=>ENDERECO[t]===location.hash)||'tempos');
 $('carregando').remove();
-window.__motor={S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
+window.__motor={INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();
