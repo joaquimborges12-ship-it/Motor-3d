@@ -16,7 +16,7 @@ Site educativo que mostra um motor de moto de 150 cc em 3D, em quatro partes: os
 | `textos-injecao.js` | Nomes, medidas e explicações da injeção |
 | `injecao-modelo.js` | O corpo do acelerador, os sensores e o bico em 3D |
 | `fotos/` | Fotos das peças, tiradas deste próprio 3D |
-| `fontes/` | Letras do site (Sofia Sans, licença livre OFL) |
+| `fontes/` | Letras do site (Oswald nos títulos e Inter nos textos, licença livre OFL) |
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 

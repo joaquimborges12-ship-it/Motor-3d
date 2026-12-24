@@ -50,6 +50,6 @@ SOFTWARE.
 
 ----------------------------------------
 
-Sofia Sans e Sofia Sans Condensed (https://github.com/lettersoup/Sofia-Sans)
+Oswald (https://github.com/googlefonts/OswaldFont) e Inter (https://github.com/rsms/inter)
 
-SIL Open Font License 1.1: o texto completo está em fontes/OFL.txt.
+SIL Open Font License 1.1: os textos completos estão em fontes/OFL-oswald.txt e fontes/OFL-inter.txt.
