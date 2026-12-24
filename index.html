@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motor de moto 150 em 3D</title>
-<meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte e o motor funcionando com embreagem e cinco marchas.">
+<meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte o motor funcionando com embreagem e cinco marchas, e cada peça com o nome.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316191d'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="estilo.css">
 </head>
@@ -15,6 +15,7 @@
   <nav class="abas" role="tablist" aria-label="Partes do site">
     <button role="tab" id="aba-tempos" aria-controls="painel-tempos" aria-selected="true">Quatro tempos</button>
     <button role="tab" id="aba-func" aria-controls="painel-func" aria-selected="false" tabindex="-1">Motor em funcionamento</button>
+    <button role="tab" id="aba-pecas" aria-controls="painel-pecas" aria-selected="false" tabindex="-1">Peças</button>
   </nav>
 </header>
 
@@ -23,7 +24,7 @@
     <canvas id="cena" tabindex="0" aria-label="Motor em 3D. Arraste para girar e toque em uma peça para ver o nome."></canvas>
     <p id="carregando" class="carregando">Carregando o motor…</p>
     <div class="aviso-fase" id="aviso" aria-live="polite" hidden></div>
-    <div class="peca" id="peca" role="status" hidden></div>
+    <button type="button" class="peca" id="peca" hidden><span id="peca-nome" role="status"></span><u>Ver a peça</u></button>
     <p class="dica" id="dica">Arraste para girar. Toque em uma peça para ver o nome.</p>
     <button class="recentrar" id="recentrar" type="button">Recentrar</button>
   </section>
@@ -81,7 +82,12 @@
 
       <label class="bloco">Rotação do motor <output id="f-rpm-v"></output>
         <input type="range" id="f-rpm" min="1400" max="8500" step="100" value="4000"></label>
-      <label class="bloco">Câmera lenta <output id="f-lento-v"></output>
+      <h3>Velocidade da imagem</h3>
+      <div class="vistas duas" role="group" aria-label="Velocidade da imagem">
+        <button type="button" id="f-devagar" aria-pressed="true">Câmera lenta</button><button type="button" id="f-real" aria-pressed="false">Velocidade real</button>
+      </div>
+      <p class="texto" id="f-nota-real" hidden>O motor gira na rotação escolhida, como na moto ligada. As peças rápidas aparecem borradas, porque dão muitas voltas por segundo.</p>
+      <label class="bloco" id="bloco-lento">Quanto mais devagar <output id="f-lento-v"></output>
         <input type="range" id="f-lento" min="50" max="400" step="10" value="200"></label>
 
       <h3>O que mostrar</h3>
@@ -97,6 +103,13 @@
       <p class="nota">Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 49 dentes e o raio da roda estimado em 315 mm.</p>
     </div>
 
+    <!-- ====== Tela 3: peças (os nomes e textos ficam em textos-pecas.js) ====== -->
+    <div id="painel-pecas" role="tabpanel" aria-labelledby="aba-pecas" hidden>
+      <label class="busca">Procurar peça <input type="search" id="p-busca" placeholder="Ex.: biela" autocomplete="off"></label>
+      <p class="nota" id="p-conta" role="status"></p>
+      <div id="p-lista"></div>
+    </div>
+
     <footer>Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma moto de 150 cc de 2009 a 2011. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.</footer>
   </aside>
 </main>
@@ -104,6 +117,8 @@
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="biblioteca-3d.js"></script>
 <script src="motor-modelo.js"></script>
+<script src="textos-pecas.js"></script>
+<script src="som.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

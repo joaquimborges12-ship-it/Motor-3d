@@ -2,6 +2,8 @@
    index.html      = textos e botões da página
    estilo.css      = cores e tamanhos
    app.js          = este arquivo: movimento do motor e controles
+   som.js          = o som do motor, calculado na hora
+   textos-pecas.js = nomes e explicações da aba Peças
    motor-modelo.js = as peças em 3D
    biblioteca-3d.js = Three.js, que desenha o 3D no navegador */
 (function(){
@@ -159,55 +161,70 @@ function poeCambio(s){
   gira('giro_movida1',-s.prim*14/39);gira('giro_movida2',-s.prim*16/30);gira('giro_movida3',-s.prim*22/31);
   gira('giro_motora4',-s.saida*28/25);gira('giro_motora5',-s.saida*30/32);
   gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
-  gira('partida',s.part);gira('partida_int',-4.714286*s.part);gira('partida_motor',14.732143*s.part)}
+  gira('partida',s.part);gira('partida_int',-3.3*s.part);gira('partida_motor',13.2*s.part);
+  gira('pedal_gira',s.pedal||0)}
 
 /* ---------- Estado ---------- */
 const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S={tela:'tempos',
   tempos:{giro:20,roda:!parado,vel:60},
-  func:{giro:0,ligado:!parado,ritmo:0,part:0,arr:0,rpm:4000,lento:200,marcha:1,pos:0,emb:0,manete:false,prim:0,saida:0,vprim:0,engatada:1,passo:null,vista:'dentro'}};
-const F=S.func;
+  pecas:{item:null,noMotor:false},
+  func:{giro:0,ligado:!parado,ritmo:0,part:0,arr:0,rpm:4000,rot:4000,lento:200,real:false,marcha:1,pos:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro'}};
+const F=S.func, L=S.pecas;
 
 function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
 const posDe=m=>m===1?0:m===0?1:m;
 const marchaEm=p=>p===0?1:p===1?0:p;
 
+const LIGACAO=.4;  // nos primeiros instantes quem gira o motor é o motor de partida
 function andaFunc(dt){
-  F.arr=Math.max(0,F.arr-dt);
-  const quer=F.ligado?1:0;F.ritmo+=limita(quer-F.ritmo,-dt/.8,dt/(F.arr>0?1.2:.6));
-  const w=F.rpm*6/F.lento*F.ritmo;F.giro+=w*dt;if(F.arr>0)F.part+=w*dt;
+  F.arr=Math.max(0,F.arr-dt);const puxando=F.ligado&&F.arr>LIGACAO;
+  F.ritmo=puxando?Math.min(F.ritmo+dt/.3,Math.max(F.ritmo-dt,380/F.rot)):limita(F.ritmo+(F.ligado?dt/.6:-dt/.8),0,1);
+  const p=F.passo,trocando=p&&p.t!=='solta';
+  F.rot+=(F.rpm*(trocando?.8:1)-F.rot)*(1-Math.exp(-dt/.2));   // o motor leva um instante para mudar de rotação
+  const w=F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando)F.part+=w*dt;
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
-  const p=F.passo;let puxa=F.manete?1:0;
+  // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
+  let puxa=F.manete?1:0;
   if(p){
     if(p.t==='aperta'){puxa=1;if(F.emb>.98){p.t='gira';F.engatada=0;p.de=F.pos;p.para=F.pos;p.x=1}}
     else if(p.t==='gira'){puxa=1;
       if(p.x>=1){F.pos=p.para;const alvo=posDe(F.marcha);
-        if(F.pos===alvo){F.engatada=F.marcha;F.vprim=0;p.t='solta'}
-        else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.p0=F.prim;
-          if(m){const r=rel(m),passo=m<=3?120*r:120;p.p1=-r*F.saida;p.p1+=Math.round((F.prim-p.p1)/passo)*passo}else p.p1=F.prim}}
-      else{p.x=Math.min(1,p.x+dt/.32);const s=p.x*p.x*(3-2*p.x);F.pos=p.de+(p.para-p.de)*s;F.prim=p.p0+(p.p1-p.p0)*Math.min(1,s*1.6)}}
+        if(F.pos===alvo){F.engatada=F.marcha;if(F.marcha)F.vprim=-rel(F.marcha)*F.vsai;p.t='solta'}
+        else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.r=m&&rel(m);p.livre=F.prim;
+          if(m){const passo=m<=3?120*p.r:120,fim=.2;p.c=Math.round((F.prim+F.vprim*fim+p.r*(F.saida+F.vsai*fim))/passo)*passo}}}
+      if(p.t==='gira'){p.x=Math.min(1,p.x+dt/.45);const y=Math.min(1,p.x/.65),s=y*y*(3-2*y),q=p.r?Math.min(1,s*1.6):0;F.pos=p.de+(p.para-p.de)*s;
+        // A ponta do pedal desce para voltar marcha e sobe para passar; no fim ele volta sozinho.
+        F.pedal=11*Math.sign(p.de-p.para)*(p.x<.65?s:.5+.5*Math.cos(Math.PI*(p.x-.65)/.35));
+        F.saida+=F.vsai*dt;p.livre+=F.vprim*dt;F.prim=p.livre+(p.r?(p.c-p.r*F.saida-p.livre)*q:0);if(q===1){F.vprim=-p.r*F.vsai;p.livre=F.prim}}}
     else if(F.emb<.02||F.manete)F.passo=null}
   F.emb+=limita(puxa-F.emb,-dt/.35,dt/.22);
   // O eixo primário acompanha o motor quando os discos estão apertados.
   if(!p||p.t!=='gira'){const solto=F.emb>.5;
     if(solto)F.vprim*=Math.exp(-dt/(F.engatada?3:1));else F.vprim+=(-w*K1-F.vprim)*(1-Math.exp(-dt*(1-F.emb)*18));
-    const d=F.vprim*dt;F.prim+=d;if(F.engatada)F.saida-=d/rel(F.engatada)}
+    const d=F.vprim*dt;F.prim+=d;if(F.engatada){F.saida-=d/rel(F.engatada);F.vsai=-F.vprim/rel(F.engatada)}else{F.vsai*=Math.exp(-dt/2);F.saida+=F.vsai*dt}}
 }
 
+/* ---------- Lista de peças ---------- */
+const itemDe={},ITENS=[];
+for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.mostra=x.ids.split(' ');x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
+  for(const id of x.todas)if(P[id]){itemDe[id]=x;P[id].p.n=x.n}}
+
 /* ---------- O que aparece ---------- */
-const CASCA=new Set('junta_dir junta_esq junta_tampa carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando'.split(' '));
+const CASCA=new Set('junta_dir junta_esq junta_tampa junta_carcaca carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando'.split(' '));
 const FICA=new Set('virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana'.split(' '));
 const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==='tela_oleo');
-const CAMBIO=new Set(pecas.filter((p,i)=>FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
+const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 function alvos(rapido){
-  const t=S.tela==='tempos',v=F.vista;
+  const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
   for(const id in P){const r=P[id];
-    r.alvo=t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
+    r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
     if(rapido)r.op=r.alvo;
     r.mat.clippingPlanes=t?comCorte:semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
     if(r.face)r.face.visible=t;
-    const aceso=!t&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0}
+    const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
+    if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
   gas.visible=t;aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==tr){r.mat.transparent=tr;r.mat.depthWrite=!tr;r.mat.needsUpdate=true}
@@ -215,25 +232,29 @@ function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo
 
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
-const VISTAS={tempos:{de:[1,-.1,.08],c:[0,-4,97],r:186},fechado:{de:[.8,-1,.45],c:[0,12,95],r:205},dentro:{de:[.8,-1,.45],c:[0,12,95],r:205},cambio:{de:[.75,1,.6],c:[-10,62,10],r:148}};
+const VISTAS={tempos:{de:[1,-.1,.08],c:[0,-4,97],r:186},fechado:{de:[.8,-1,.45],c:[0,-10,63],r:240},dentro:{de:[.8,-1,.45],c:[0,-10,63],r:240},cambio:{de:[.75,1,.6],c:[-10,48,8],r:165}};
 let viagem=null;
+function vistaPeca(){ // enquadra só a peça escolhida, seja ela grande ou pequena
+  motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of L.item.mostra)b.expandByObject(P[id].o);
+  const c=b.getCenter(new T.Vector3());return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,b.getSize(new T.Vector3()).length()/2*1.12)}}
 function enquadra(suave){
-  const v=VISTAS[S.tela==='tempos'?'tempos':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=v.r/Math.sin(Math.min(fv,fh*1.12));
-  const c=new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
+  const so=S.tela==='pecas'&&!L.noMotor,v=so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=v.r/Math.sin(Math.min(fv,fh*1.12));
+  const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
+  cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so?v.r*1.1:120;orb.maxDistance=so?dist*3:1600;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
-orb.addEventListener('start',()=>{viagem=null;$('dica').hidden=true});
+orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;$('dica').hidden=true});
 function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h;cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
 new ResizeObserver(tamanho).observe(tela.parentElement);
 
 /* ---------- Tocar em uma peça ---------- */
 const raio=new T.Raycaster();let toque=null,marcada=null,tempoPeca=0;
 tela.addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY]});
-tela.addEventListener('pointerup',e=>{if(!toque||Math.hypot(e.clientX-toque[0],e.clientY-toque[1])>6)return;
+tela.addEventListener('pointerup',e=>{if(S.tela==='pecas'||!toque||Math.hypot(e.clientX-toque[0],e.clientY-toque[1])>6)return;
   const q=tela.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
   const lista=[];for(const id in P){const r=P[id];if(r.o.visible&&r.op>.5)lista.push(r.o);if(r.face&&r.face.visible)lista.push(r.face)}
   const h=raio.intersectObjects(lista,false).find(x=>S.tela!=='tempos'||x.point.x<=.05);marca(h?h.object.userData.peca:null)});
 function marca(p){if(marcada)marcada=null;const c=$('peca');if(!p){c.hidden=true;alvos();return}
-  marcada=p;c.textContent=p.n;c.hidden=false;$('dica').hidden=true;tempoPeca=6;alvos();const r=P[p.id];r.mat.emissive.set('#ffb000');r.mat.emissiveIntensity=.55;
+  marcada=p;$('peca-nome').textContent=p.n;c.hidden=false;$('dica').hidden=true;tempoPeca=6;alvos();const r=P[p.id];r.mat.emissive.set('#ffb000');r.mat.emissiveIntensity=.55;
   if(r.face){r.face.material.emissive.set('#ffb000');r.face.material.emissiveIntensity=.45}}
 function desmarca(){for(const id in P)if(P[id].face)P[id].face.material.emissiveIntensity=0}
 const _marca=marca;marca=function(p){desmarca();_marca(p)};
@@ -283,7 +304,8 @@ const kmh=()=>F.engatada?F.rpm*17/49*K1/rel(F.engatada)*2*Math.PI*.315*60/1000:0
 let ultTxt='';
 function mostraFunc(){
   $('f-liga').textContent=F.ligado?'Desligar o motor':'Ligar o motor';
-  $('f-rpm-v').textContent=num(F.rpm)+' rpm';$('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';
+  $('f-rpm-v').textContent=num(F.rpm)+' rpm';$('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';$('bloco-lento').hidden=F.real;$('f-nota-real').hidden=!F.real;
+  $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('marchas').children)b.setAttribute('aria-pressed',+b.dataset.m===F.marcha);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
   $('f-manete').setAttribute('aria-pressed',F.manete);$('f-manete').textContent=F.manete?'Soltar a embreagem':'Apertar a embreagem';
@@ -298,48 +320,109 @@ function mostraVel(){
   else if(!F.marcha)t='Em neutro.';
   else{v=kmh()*F.ritmo;t=`O motor leva a moto a esta velocidade em ${F.marcha}ª.`}
   const k=Math.round(v)+t;if(k===ultTxt)return;ultTxt=k;$('f-kmh').textContent=tr||(F.emb>.5&&F.marcha)?'–':num(v);$('f-estado').textContent=t}
-$('f-liga').onclick=()=>{F.ligado=!F.ligado;if(F.ligado)F.arr=1.1;mostraFunc()};
+$('f-liga').onclick=()=>{F.ligado=!F.ligado;if(F.ligado){F.arr=1.1;if(som&&som.ligado)som.arranca()}mostraFunc()};
 $('marchas').onclick=e=>{const b=e.target.closest('button');if(b){trocaMarcha(+b.dataset.m);alvos()}};
 $('f-manete').onclick=()=>{F.manete=!F.manete;mostraFunc()};
 $('f-rpm').oninput=e=>{F.rpm=+e.target.value;mostraFunc()};
-$('f-lento').oninput=e=>{F.lento=+e.target.value;mostraFunc()};
+$('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
+$('f-real').onclick=()=>{F.real=true;ajustaVel()};$('f-devagar').onclick=()=>{F.real=false;ajustaVel()};
+// Ao trocar a velocidade do filme, câmbio e motor mudam juntos.
+function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.w=n;mostraFunc()}
 $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista];F.vista=b.dataset.v;mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c&&(F.vista==='cambio'||a===VISTAS.cambio))enquadra(true)};
 
-/* ---------- Som (feito na hora, sem arquivo) ---------- */
+/* ---------- Tela 3: lista das peças ---------- */
+const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const cria=(tag,pai,txt,cl)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};
+for(const c of window.PECAS){const s=cria('section',$('p-lista'));cria('h3',s,c.conjunto);const u=cria('ul',s);c.caixa=s;
+  for(const x of c.itens){const li=cria('li',u),b=cria('button',li,x.n);b.type='button';b.setAttribute('aria-expanded','false');b.onclick=()=>escolhe(x);x.li=li;x.botao=b}}
+const ficha=cria('div',null,null,'ficha'),fTexto=cria('p',ficha),fQtd=cria('p',ficha,null,'nota'),fModo=cria('div',ficha,null,'vistas');
+const bSo=cria('button',fModo,'Só a peça'),bMotor=cria('button',fModo,'No motor');bSo.type=bMotor.type='button';
+bSo.onclick=()=>modoPeca(false);bMotor.onclick=()=>modoPeca(true);
+function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
+function escolhe(x,suave){
+  if(L.item){L.item.botao.setAttribute('aria-expanded','false')}
+  L.item=x;x.botao.setAttribute('aria-expanded','true');x.li.append(ficha);
+  fTexto.textContent=x.t;fQtd.textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';
+  bSo.setAttribute('aria-pressed',!L.noMotor);bMotor.setAttribute('aria-pressed',L.noMotor);
+  $('aviso').textContent=x.n;if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
+function filtra(){const q=limpo($('p-busca').value.trim());let n=0;
+  for(const c of window.PECAS){let k=0;for(const x of c.itens){const ok=limpo(x.n+' '+c.conjunto).includes(q);x.li.hidden=!ok;if(ok)k++}c.caixa.hidden=!k;n+=k}
+  $('p-conta').textContent=n?(q?n+(n===1?' peça encontrada':' peças encontradas'):n+' tipos de peça. Escolha uma para ver em 3D.'):'Nenhuma peça com esse nome. Tente uma palavra mais curta.'}
+$('p-busca').oninput=filtra;filtra();escolhe(ITENS[0]);
+$('peca').onclick=()=>{const x=marcada&&itemDe[marcada.id];if(!x)return;$('p-busca').value='';filtra();L.noMotor=false;abreTela('pecas');escolhe(x);x.botao.focus({preventScroll:true});
+  const cel=getComputedStyle(document.querySelector('.palco')).position==='sticky',alto=cel?document.querySelector('.palco').offsetHeight+12:0;
+  if(cel)window.scrollTo(0,x.li.getBoundingClientRect().top+scrollY-alto);else x.li.scrollIntoView({block:'center'})};
+
+/* ---------- Som (feito na hora pelo som.js, sem gravação) ---------- */
 let som=null;
-function ligaSom(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),n=Math.round(c.sampleRate*.08),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
-  let r=0;for(let i=0;i<n;i++){const t=i/n;r=r*.9+(Math.random()*2-1)*.1;d[i]=Math.exp(-t*9)*(Math.sin(2*Math.PI*6*t)+r*3)*.6+r*.25*Math.sin(Math.PI*t)}
-  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=900;g.gain.value=0;s.connect(f).connect(g).connect(c.destination);s.start();som={c,s,g,f}}
-$('f-som').onclick=()=>{const on=$('f-som').getAttribute('aria-pressed')!=='true';$('f-som').setAttribute('aria-pressed',on);if(on&&!som)ligaSom();if(som)on?som.c.resume():som.c.suspend()};
-function poeSom(){if(!som)return;const r=Math.max(300,F.rpm*F.ritmo),q=som.c.currentTime; // uma explosão a cada duas voltas; o som usa a rotação real
-  som.s.playbackRate.setTargetAtTime(.08*r/120,q,.05);som.f.frequency.setTargetAtTime(500+r*.25,q,.05);som.g.gain.setTargetAtTime(S.tela==='func'?.35*F.ritmo:0,q,.05)}
+$('f-som').onclick=()=>{const on=$('f-som').getAttribute('aria-pressed')!=='true';$('f-som').setAttribute('aria-pressed',on);
+  if(on&&!som)som=window.__motor.som=window.SomMotor.cria(TAB);if(som){som.ligado=on;on?som.c.resume():som.c.suspend()}};
+// O som segue sempre a rotação real, mesmo com a imagem em câmera lenta.
+function poeSom(){if(!som||!som.ligado)return;const puxando=F.arr>LIGACAO,solto=F.passo&&F.passo.t!=='solta';
+  som.poe(F.rot*F.ritmo,S.tela!=='func'?0:puxando?.12:!F.ligado?.3*F.ritmo:solto?.6:1)}
+
+/* ---------- Borrão de movimento ----------
+   Na rotação real o motor dá mais de uma volta entre duas imagens da tela. Mostrar só uma posição por imagem
+   faria as peças parecerem lentas ou girando para trás. Aqui cada imagem é a média de várias posições,
+   como o olho vê uma peça girando depressa. */
+const borrao=(()=>{
+  const gl=render.getContext();if(!gl.getExtension('EXT_color_buffer_float')&&!gl.getExtension('EXT_color_buffer_half_float'))return null;
+  const ce=new T.Scene(),ca=new T.OrthographicCamera(-1,1,1,-1,0,1),vs='varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
+  const faz=(fs,o)=>new T.ShaderMaterial({uniforms:{t:{value:null}},vertexShader:vs,fragmentShader:'uniform sampler2D t;varying vec2 u;void main(){vec4 c=texture2D(t,u);'+fs+'}',depthTest:false,depthWrite:false,toneMapped:false,...o});
+  const soma=faz('gl_FragColor=vec4(pow(c.rgb,vec3(2.2)),c.a);',{blending:T.CustomBlending,blendSrc:T.ConstantAlphaFactor,blendDst:T.OneMinusConstantAlphaFactor});
+  const mostra=faz('gl_FragColor=vec4(min(pow(max(c.rgb,0.),vec3(1./2.2)),vec3(c.a)),c.a);',{blending:T.NoBlending});
+  const q=new T.Mesh(new T.PlaneGeometry(2,2),soma);q.frustumCulled=false;ce.add(q);
+  let foto=null,guarda=null,ativo=false,n=4,max=6,media=16,vez=0;const vista=new T.Matrix4(),tam=new T.Vector2();
+  const quadro=()=>render.render(ce,ca);
+  return{para(){ativo=false},get n(){return n},
+    // de, ate: onde as peças estavam no quadro anterior e onde estão agora
+    desenha(de,ate,dt){
+      render.getDrawingBufferSize(tam);
+      if(!foto||foto.image.width!==tam.x||foto.image.height!==tam.y){if(foto){foto.dispose();guarda.dispose()}
+        foto=new T.FramebufferTexture(tam.x,tam.y);guarda=new T.WebGLRenderTarget(tam.x,tam.y,{type:T.HalfFloatType,depthBuffer:false,minFilter:T.NearestFilter,magFilter:T.NearestFilter});ativo=false}
+      // Menos posições por imagem se o aparelho não acompanhar.
+      media+=(dt*1000-media)*.05;if(++vez>30){if(media>26&&n>1){n--;max=n;vez=0}else if(media<18&&n<max){n++;vez=0}}
+      const mexeu=cam.position.distanceToSquared(_v.setFromMatrixPosition(vista))>.01;vista.copy(cam.matrixWorld);
+      const K=ativo?n:12,e=ativo?Math.exp(-dt/(mexeu?.015:.07)):0,c=(1-e)/K;ativo=true;
+      for(let k=1;k<=K;k++){const s=(k-Math.random())/K,m=x=>de[x]+(ate[x]-de[x])*s;
+        poeMotor(m('giro'));poeCambio({prim:m('prim'),saida:m('saida'),part:m('part'),emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
+        render.render(cena,cam);render.copyFramebufferToTexture(foto);
+        q.material=soma;soma.uniforms.t.value=foto;soma.blendAlpha=c/(e+k*c);
+        render.setRenderTarget(guarda);render.autoClear=false;quadro();render.setRenderTarget(null);render.autoClear=true}
+      q.material=mostra;mostra.uniforms.t.value=guarda.texture;quadro()}}})();
+const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,emb:F.emb,pos:F.pos,pedal:F.pedal});
 
 /* ---------- Troca de tela ---------- */
+const TELAS=['tempos','func','pecas'], ENDERECO={tempos:'#quatro-tempos',func:'#funcionando',pecas:'#pecas'};
 function abreTela(t,foco){S.tela=t;document.body.dataset.tela=t;
-  for(const k of['tempos','func']){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t?0:-1;if(k===t&&foco)a.focus();$('painel-'+k).hidden=k!==t}
-  $('aviso').hidden=t!=='tempos';marca(null);alvos(true);enquadra(false);
-  if(t==='tempos'){mostraTempos();poeCambio({prim:0,saida:0,emb:0,pos:1,part:0})}else mostraFunc();
-  try{history.replaceState(null,'',t==='tempos'?'#quatro-tempos':'#funcionando')}catch(e){}}
-$('aba-tempos').onclick=()=>abreTela('tempos');$('aba-func').onclick=()=>abreTela('func');
-document.querySelector('.abas').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')abreTela(S.tela==='tempos'?'func':'tempos',true)};
+  for(const k of TELAS){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t?0:-1;if(k===t&&foco)a.focus();$('painel-'+k).hidden=k!==t}
+  document.querySelector('.painel').scrollTop=0;window.scrollTo(0,0);
+  $('aviso').hidden=t==='func';marca(null);$('dica').textContent=t==='pecas'?'Arraste para girar.':'Arraste para girar. Toque em uma peça para ver o nome.';
+  if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:1,part:0});if(t==='pecas')poeMotor(0)}
+  alvos(true);enquadra(false);orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
+  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{$('aviso').textContent=L.item.n;faisca.visible=false}
+  try{history.replaceState(null,'',ENDERECO[t])}catch(e){}}
+$('aba-tempos').onclick=()=>abreTela('tempos');$('aba-func').onclick=()=>abreTela('func');$('aba-pecas').onclick=()=>abreTela('pecas');
+document.querySelector('.abas').onkeydown=e=>{const d={ArrowLeft:2,ArrowRight:1}[e.key];if(d)abreTela(TELAS[(TELAS.indexOf(S.tela)+d)%3],true)};
 $('recentrar').onclick=()=>enquadra(true);
 tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});
 
 /* ---------- Relógio ---------- */
-function passo(dt,semDesenho){
+function passo(dt,semDesenho){let de=null;
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);poeGas(Q.giro)}
-  else{andaFunc(dt);poeMotor(F.giro);poeCambio(F);faisca.visible=false;mostraVel();aplicaOp(dt)}
+  else if(S.tela==='pecas')poeMotor(0);
+  else{de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);faisca.visible=false;mostraVel();aplicaOp(dt)}
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
-  orb.update();sol.position.copy(cam.position);sol.position.y+=300;sol.target.position.copy(orb.target);
-  if(!semDesenho)render.render(cena,cam)}
+  orb.update(dt);sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4;sol.target.position.copy(orb.target);
+  if(semDesenho)return;if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
 botaoPlay();tamanho();
-abreTela(location.hash==='#funcionando'?'func':'tempos');
+abreTela(TELAS.find(t=>ENDERECO[t]===location.hash)||'tempos');
 $('carregando').remove();
-window.__motor={S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha};
+window.__motor={S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();

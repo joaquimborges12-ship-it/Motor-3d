@@ -1,6 +1,6 @@
 # Motor de moto 150 em 3D
 
-Site educativo que mostra um motor de moto de 150 cc em 3D, em duas partes: os quatro tempos em corte e o motor em funcionamento, com embreagem e cinco marchas.
+Site educativo que mostra um motor de moto de 150 cc em 3D, em três partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e cinco marchas, e a lista das peças, cada uma em 3D.
 
 ## Arquivos
 
@@ -9,7 +9,9 @@ Site educativo que mostra um motor de moto de 150 cc em 3D, em duas partes: os q
 | `index.html` | Textos e botões da página |
 | `estilo.css` | Cores e tamanhos |
 | `app.js` | Movimento do motor e controles |
-| `motor-modelo.js` | As 185 peças em 3D |
+| `som.js` | Som do motor, calculado na hora (não é gravação) |
+| `textos-pecas.js` | Nomes e explicações da aba Peças |
+| `motor-modelo.js` | As 191 peças em 3D |
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 
@@ -17,6 +19,6 @@ Para ver no computador, abra `index.html` com dois cliques. Não precisa instala
 
 ## O que é medido e o que é estimado
 
-Diâmetro, curso, taxa de compressão, ângulos das válvulas e número de dentes das engrenagens vêm do manual de serviço. A biela, as formas externas e a pressão no cilindro são estimadas. O modelo serve para estudar, não para fabricar peças.
+Diâmetro, curso, taxa de compressão, ângulos das válvulas e número de dentes das engrenagens vêm do manual de serviço. A biela, as formas externas e a pressão no cilindro são estimadas. O som é calculado a partir da rotação, das válvulas e da pressão do modelo; não é gravação de uma moto. O modelo serve para estudar, não para fabricar peças.
 
 Projeto independente, sem ligação com a Honda.

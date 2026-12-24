@@ -26,7 +26,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px}
 .carregando{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--tinta2)}
 .aviso-fase{position:absolute;left:24px;top:20px;font-size:clamp(24px,3.2vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.02em;pointer-events:none}
 .aviso-fase::before{content:"";display:block;width:44px;height:6px;margin-bottom:10px;background:var(--fase)}
-.peca{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 170px);padding:8px 14px;border-radius:var(--raio);background:var(--tinta);color:#fff;font-weight:600}
+.peca{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 170px);padding:8px 14px;border-radius:var(--raio);background:var(--tinta);color:#fff;font-weight:600;border:0;text-align:left}
+.peca u{margin-left:12px;font-weight:400;white-space:nowrap}
 .dica{position:absolute;left:24px;bottom:24px;max-width:calc(100% - 170px);font-size:14px;color:var(--tinta2);pointer-events:none;background:var(--palco);border-radius:6px;padding:2px 8px;margin-left:-8px}
 .recentrar{position:absolute;right:20px;bottom:20px}
 
@@ -85,12 +86,27 @@ th{font-weight:600;color:var(--tinta2)}
 .vistas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .painel .vistas button{padding:8px 4px;font-size:14px}
 
+/* Lista de peças */
+.busca input{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 12px;border:1px solid var(--tinta2);border-radius:var(--raio);background:var(--papel);font-size:16px}
+#painel-pecas{gap:10px}
+#p-lista h3{margin:18px 0 6px}
+#p-lista ul{list-style:none;margin:0;padding:0}
+#p-lista li{border-top:1px solid var(--linha)}
+#p-lista li>button{display:block;width:100%;min-height:44px;padding:9px 0;border:0;border-radius:0;text-align:left}
+#p-lista li>button:hover{text-decoration:underline}
+#p-lista li>button[aria-expanded=true]{font-weight:700}
+.ficha{display:grid;gap:10px;padding:0 0 16px}
+.vistas.duas,.ficha .vistas{grid-template-columns:1fr 1fr}
+body[data-tela=pecas] .aviso-fase{max-width:min(460px,calc(100% - 48px));font-size:clamp(20px,2.4vw,30px)}
+body[data-tela=pecas] .aviso-fase::before{background:#ffb000}
+
 /* Celular e tablet em pé: motor em cima, controles embaixo */
 @media (max-width:860px){
   html,body{height:auto}
   .topo{padding:0 16px;gap:0 24px}
   .topo h1{padding:12px 0 0;flex-basis:100%}
-  .abas button{padding:10px 0 8px}
+  .abas{gap:14px;overflow-x:auto}
+  .abas button{padding:10px 0 8px;font-size:14px;white-space:nowrap}
   main{display:block}
   .palco{position:sticky;top:0;z-index:2;height:46vh;height:46svh;min-height:260px}
   .painel{overflow:visible;border:0;padding:16px 16px 28px}
