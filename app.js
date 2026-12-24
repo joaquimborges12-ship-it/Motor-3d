@@ -4,6 +4,7 @@
    app.js          = este arquivo: movimento do motor e controles
    moto.js         = a escolha entre Pop 100, Pop 110i, Bros 150 e Bros 160 e os números de cada uma
    som.js          = o som do motor, calculado na hora
+   comandos.js     = os comandos de moto da tela Motor funcionando, com comandos.css
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
@@ -232,8 +233,8 @@ function andaFunc(dt){
   F.arr=Math.max(0,F.arr-dt);const pe=!!F.pe&&F.pe!=='volta',puxando=F.ligado&&(pe||F.arr>LIGACAO);
   F.ritmo=puxando?Math.min(F.ritmo+dt/.3,Math.max(F.ritmo-dt,380/F.rot)):limita(F.ritmo+(F.ligado?dt/.6:-dt/.8),0,1);
   const p=F.passo,trocando=p&&p.t!=='solta';
-  // O motor leva um instante para mudar de rotação. Em marcha alta ele demora mais, como na moto; o freio segura.
-  F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7][F.marcha]*(F.freio?.35:1))));
+  // O motor leva um instante para mudar de rotação. Em marcha alta ele demora mais, como na moto.
+  F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7][F.marcha])));
   const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando&&!QUATRO)F.part+=w*dt;
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
   // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
@@ -530,6 +531,6 @@ botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 $('carregando').remove();
-window.__motor={rel,K1,alvos,tamanho,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
+window.__motor={rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();

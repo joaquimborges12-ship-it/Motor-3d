@@ -11,6 +11,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 
 | `moto.js` | A escolha entre as quatro motos e os números de cada uma (dentes, molas, câmera) |
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop, no motor fechado |
+| `comandos.js`, `comandos.css` | Os comandos de moto da tela Motor funcionando: painel digital, chave, partida, pedal, embreagem e acelerador |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
