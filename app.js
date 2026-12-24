@@ -210,10 +210,12 @@ const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S={tela:'inicio',
   tempos:{giro:20,roda:!parado,vel:60},
   pecas:{item:null,conj:null,noMotor:false},
-  func:{giro:0,ligado:!parado,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:4000,rot:4000,lento:200,real:false,marcha:1,pos:MOTO.cambio4?1:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro'}};
+  func:{giro:0,ligado:false,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:1400,rot:1400,lento:200,real:true,marcha:1,pos:MOTO.cambio4?1:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro'}};
 const F=S.func, L=S.pecas;
 
-function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
+function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;
+  // Rotação em que o motor encontra a marcha nova sem dar tranco: cai ao subir marcha e sobe ao reduzir.
+  F.sinc=F.engatada&&m?limita(F.rot*rel(m)/rel(F.engatada),1400,9000):F.passo&&F.sinc&&m?F.sinc:0;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
 const posDe=m=>QUATRO?m:m===1?0:m===0?1:m;
 const marchaEm=p=>QUATRO?p:p===0?1:p===1?0:p;
 
@@ -230,7 +232,8 @@ function andaFunc(dt){
   F.arr=Math.max(0,F.arr-dt);const pe=!!F.pe&&F.pe!=='volta',puxando=F.ligado&&(pe||F.arr>LIGACAO);
   F.ritmo=puxando?Math.min(F.ritmo+dt/.3,Math.max(F.ritmo-dt,380/F.rot)):limita(F.ritmo+(F.ligado?dt/.6:-dt/.8),0,1);
   const p=F.passo,trocando=p&&p.t!=='solta';
-  F.rot+=(F.rpm*(trocando?.8:1)-F.rot)*(1-Math.exp(-dt/.2));   // o motor leva um instante para mudar de rotação
+  // O motor leva um instante para mudar de rotação. Em marcha alta ele demora mais, como na moto; o freio segura.
+  F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7][F.marcha]*(F.freio?.35:1))));
   const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando&&!QUATRO)F.part+=w*dt;
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
   // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
@@ -511,6 +514,6 @@ botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 $('carregando').remove();
-window.__motor={alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
+window.__motor={rel,K1,alvos,tamanho,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();
