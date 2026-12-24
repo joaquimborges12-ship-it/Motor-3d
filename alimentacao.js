@@ -11,6 +11,7 @@ const SAI=CARB?{
   oring_coletor:[0,-46,-26],isolador:[0,-40,-14],oring_coletor2:[0,-34,-3],coletor:[0,-26,10],parafusos_coletor:[0,-26,62],
   junta_carburador:[0,2,10],parafusos_carb:[0,-52,30],carburador:[0,34,10],afogador:[0,78,10],
   junta_cuba:[0,34,-12],valvula_boia:[0,34,-20],gicleur_lenta:[0,34,-24],gicleur_principal:[0,34,-30],boia:[0,34,-42],cuba:[0,34,-62],
+  parafusos_ar:[88,34,10],tampa_ar:[74,34,10],mola_ar:[62,34,10],diafragma_ar:[50,34,10],
   parafuso_lenta:[34,34,10],agulha_carb:[0,34,48],pistonete:[0,34,62],mola_carb:[0,34,80],tampa_carb:[0,34,100]
 }:{
   oring_coletor:[0,-14,-40],isolador:[0,-8,-28],oring_coletor2:[0,-3,-16],coletor:[0,4,-4],parafusos_coletor:[0,20,48],

@@ -10,7 +10,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 
 | `estilo.css` | Cores e tamanhos |
 | `moto.js` | A escolha entre as quatro motos e os números de cada uma (dentes, molas, câmera) |
 | `app.js` | Movimento do motor e controles |
-| `realismo.js` | Materiais, luz e sombra das peças na aba Peças |
+| `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop, no motor fechado |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `motor-modelo.js` | As peças do motor em 3D |
@@ -30,6 +30,6 @@ Para ver no computador, abra `index.html` com dois cliques e escolha o motor. Ca
 
 ## O que é medido e o que é estimado
 
-Diâmetro, curso, taxa de compressão, ângulos das válvulas e número de dentes das engrenagens vêm do manual de serviço. A biela, as formas externas e a pressão no cilindro são estimadas. O som é calculado a partir da rotação, das válvulas e da pressão do modelo; não é gravação de uma moto. Na injeção eletrônica, tensões, resistências e apertos vêm do manual de serviço; as formas externas são aproximadas. Nas Pop, dentes da corrente de comando e da bomba de óleo, tamanhos dos rolamentos e raio da roda são estimados. Na Bros 160, medidas de rolamentos, retentores e arruelas vêm do catálogo de peças. O modelo serve para estudar, não para fabricar peças.
+Diâmetro, curso, taxa de compressão, ângulos das válvulas e número de dentes das engrenagens vêm do manual de serviço. A biela, as formas externas e a pressão no cilindro são estimadas. O som é calculado a partir da rotação, das válvulas e da pressão do modelo; não é gravação de uma moto. Na injeção eletrônica, tensões, resistências e apertos vêm do manual de serviço; as formas externas são aproximadas. Na Pop 110i, os dentes e os elos da corrente de comando vêm do catálogo de peças. Na Pop 100 eles são estimados. Nas duas, os dentes da bomba de óleo foram contados no desenho, e o raio da roda e parte dos rolamentos são estimados. Na Bros 160, medidas de rolamentos, retentores e arruelas vêm do catálogo de peças. O modelo serve para estudar, não para fabricar peças.
 
 Projeto independente, sem ligação com a Honda.
