@@ -222,7 +222,7 @@ for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.c=c;
 
 /* ---------- O que aparece ---------- */
 const CASCA=new Set('junta_dir junta_esq junta_tampa junta_carcaca carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando'.split(' '));
-const FICA=new Set('virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana'.split(' '));
+const FICA=new Set('virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro bucha_balanceiro colar_balanceiro chaveta3 porca_balanceiro arruela_porca_bal arruela_bal_a arruela_bal_b mola_encosto anel_elastico_bal mola_am1 mola_am2 borracha1 borracha2 rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana'.split(' '));
 const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==='tela_oleo');
 const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
