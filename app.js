@@ -277,7 +277,7 @@ const NO_MOTOR=new Set(expande([...CORPO,'sensor_o2'])),TAMPA_TAMBOR=new Set(exp
 
 /* ---------- Lista de peças ---------- */
 const itemDe={},ITENS=[];
-for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.c=c;x.id=x.ids.split(' ')[0];x.mostra=expande(x.ids.split(' '));x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
+for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.c=c;x.id=x.ids.split(' ')[0];x.original=x.n;x.n=EDICOES.nome(x);x.mostra=expande(x.ids.split(' '));x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
   for(const id of x.todas)if(P[id]){itemDe[id]=x;P[id].p.n=x.n}}
 
 const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f=>abre(bruto,f.c,f.v,1,1,Uint8Array),sombra:f=>abre(bruto,f.o,f.v,1,1,Uint8Array)});
@@ -426,7 +426,7 @@ function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
 $('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
   mostraConjunto(x.c);L.item=x;for(const y of x.c.itens)y.botao.setAttribute('aria-pressed',y===x);
-  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';
+  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);edita(false);
   $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
   if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
 // Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
@@ -435,11 +435,27 @@ function abrePeca(x){L.noMotor=false;mostraConjunto(x.c);L.item=x;abreTela('peca
   if(getComputedStyle(painel).overflowY==='auto'&&x!==x.c.itens[0])b.scrollIntoView({block:'center'})}
 $('p-volta').onclick=()=>{const i=window.PECAS.indexOf(L.conj);mostraPartes();$('p-conjuntos').children[i].focus()};
 function mostraPartes(){L.item=null;mostraConjunto(null);abreTela('pecas')}
-function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
+function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto+' '+EDICOES.local(x)).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
   $('p-conjuntos').hidden=!!q;$('p-achadas').hidden=!q;$('p-achadas').replaceChildren();for(const x of l)cartao($('p-achadas'),x,()=>abrePeca(x));
   $('p-conta').textContent=!q?'':l.length?l.length+(l.length===1?' peça encontrada':' peças encontradas'):'Nenhuma peça com esse nome. Tente uma palavra mais curta.'}
 $('p-busca').oninput=filtra;filtra();
 $('peca').onclick=()=>{const x=marcada&&itemDe[marcada.id];if(x)abrePeca(x)};
+
+// Nome e localização: cada pessoa muda no próprio aparelho (edicoes.js guarda).
+function mostraLocal(x){const l=EDICOES.local(x);$('p-local').textContent=l||'Em branco';$('p-local').classList.toggle('vazio',!l)}
+function edita(abre){const x=L.item;$('p-form').hidden=!abre;$('p-ficha').classList.toggle('editando',abre);$('p-erro').hidden=true;if(!abre)return;
+  $('p-ed-nome').value=x.n;$('p-ed-nome').placeholder=x.original;$('p-ed-local').value=EDICOES.local(x);$('p-original').hidden=!EDICOES.mudou(x)}
+function guarda(ok){const x=L.item;if(!ok){$('p-erro').hidden=false;return}
+  x.n=EDICOES.nome(x);for(const id of x.todas)if(P[id])P[id].p.n=x.n;x.botao.querySelector('span').textContent=x.n;filtra();escolhe(x,true);$('p-editar').focus()}
+$('p-editar').onclick=()=>{edita(true);$('p-ed-local').focus()};
+$('p-cancela').onclick=()=>{edita(false);$('p-editar').focus()};
+$('p-form').onsubmit=e=>{e.preventDefault();guarda(EDICOES.salva(L.item,$('p-ed-nome').value,$('p-ed-local').value))};
+$('p-original').onclick=()=>guarda(EDICOES.volta(L.item));
+$('p-copia').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([EDICOES.copia()],{type:'application/json'}));a.href=u;a.download='nomes-e-localizacoes.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1e4)};
+$('p-abre').onclick=()=>$('p-arquivo').click();
+$('p-arquivo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let n;
+  try{n=EDICOES.abre(await f.text())}catch(erro){$('p-copia-nota').textContent='Não consegui abrir esse arquivo. Escolha o nomes-e-localizacoes.json que este site salvou.';return}
+  for(const x of ITENS){x.n=EDICOES.nome(x);for(const id of x.todas)if(P[id])P[id].p.n=x.n}filtra();$('p-copia-nota').textContent='Pronto: '+n+(n===1?' peça atualizada':' peças atualizadas')+' neste aparelho.'};
 
 /* ---------- Som (feito na hora pelo som.js, sem gravação) ---------- */
 let som=null;
