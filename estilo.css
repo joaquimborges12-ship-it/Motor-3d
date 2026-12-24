@@ -28,7 +28,7 @@ button,input,output{font:inherit;color:inherit}
 @media (hover:hover){.abas button:hover{background:#2b2b2d}}
 .abas button[aria-selected=true]{background:var(--papel);color:var(--destaque)}
 .curto{display:none}
-/* Troca de motor: botão na faixa e janela com os quatro motores */
+/* Troca de motor: botão na faixa e janela com os motores */
 .trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-right:auto;padding:0 16px;border:2px solid #6b6d70;border-radius:24px;background:none;font-size:15px;font-weight:600}
 .trocar .icone{width:20px;height:20px}
 @media (hover:hover){.trocar:hover{border-color:#fff}.motores a:hover{border-color:var(--destaque)}}

@@ -1,6 +1,6 @@
-# MOTORES EM 3D: Pop 100, Pop 110i, Bros 150 e Bros 160
+# MOTORES EM 3D: Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160
 
-Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 e da Bros 160, cada um com endereço próprio. O site abre na escolha do motor. Cada motor aparece, em quatro partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e marchas (cinco nas Bros, quatro nas Pop), a injeção eletrônica (ou o carburador, na Pop 100) e as peças, com foto e cada uma em 3D.
+Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, da Bros 150 e da Bros 160, cada um com endereço próprio. O site abre na escolha do motor. Cada motor aparece, em quatro partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e marchas (cinco nas Bros, quatro nas Pop e na Biz), a injeção eletrônica (ou o carburador, na Pop 100) e as peças, com foto e cada uma em 3D.
 
 ## Arquivos
 
@@ -8,9 +8,9 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 
 |---|---|
 | `index.html` | Textos e botões da página |
 | `estilo.css` | Cores e tamanhos |
-| `moto.js` | A escolha entre as quatro motos e os números de cada uma (dentes, molas, câmera) |
+| `moto.js` | A escolha entre as cinco motos e os números de cada uma (dentes, molas, câmera) |
 | `app.js` | Movimento do motor e controles |
-| `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop, no motor fechado |
+| `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `motor-modelo.js` | As peças do motor em 3D |
@@ -21,15 +21,16 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 
 | `motor-modelo-160.js`, `textos-pecas-160.js`, `textos-injecao-160.js`, `fotos160/` | O mesmo que os quatro de nome parecido, para a Bros 160 |
 | `motor-modelo-100.js`, `textos-pecas-100.js`, `textos-injecao-100.js`, `fotos100/` | O mesmo, para a Pop 100 |
 | `motor-modelo-110.js`, `textos-pecas-110.js`, `textos-injecao-110.js`, `fotos110/` | O mesmo, para a Pop 110i |
-| `alimentacao.js` | A aba do carburador (Pop 100) e da injeção (Pop 110i), feita com as peças do próprio motor |
+| `motor-modelo-125.js`, `textos-pecas-125.js`, `textos-injecao-125.js`, `fotos125/` | O mesmo, para a Biz 125 |
+| `alimentacao.js` | A aba do carburador (Pop 100) e da injeção (Pop 110i e Biz 125), feita com as peças do próprio motor |
 | `fontes/` | Letras do site (Oswald nos títulos e Inter nos textos, licença livre OFL) |
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 
-Para ver no computador, abra `index.html` com dois cliques e escolha o motor. Cada um também abre direto pelo endereço: `?moto=100`, `?moto=110`, `?moto=150` ou `?moto=160`. Não precisa instalar nada.
+Para ver no computador, abra `index.html` com dois cliques e escolha o motor. Cada um também abre direto pelo endereço: `?moto=100`, `?moto=110`, `?moto=125`, `?moto=150` ou `?moto=160`. Não precisa instalar nada.
 
 ## O que é medido e o que é estimado
 
-Diâmetro, curso, taxa de compressão, ângulos das válvulas e número de dentes das engrenagens vêm do manual de serviço. A biela, as formas externas e a pressão no cilindro são estimadas. O som é calculado a partir da rotação, das válvulas e da pressão do modelo; não é gravação de uma moto. Na injeção eletrônica, tensões, resistências e apertos vêm do manual de serviço; as formas externas são aproximadas. Na Pop 110i, os dentes e os elos da corrente de comando vêm do catálogo de peças. Na Pop 100 eles são estimados. Nas duas, os dentes da bomba de óleo foram contados no desenho, e o raio da roda e parte dos rolamentos são estimados. Na Bros 160, medidas de rolamentos, retentores e arruelas vêm do catálogo de peças. O modelo serve para estudar, não para fabricar peças.
+Diâmetro, curso, taxa de compressão, ângulos das válvulas e número de dentes das engrenagens vêm do manual de serviço. A biela, as formas externas e a pressão no cilindro são estimadas. O som é calculado a partir da rotação, das válvulas e da pressão do modelo; não é gravação de uma moto. Na injeção eletrônica, tensões, resistências e apertos vêm do manual de serviço; as formas externas são aproximadas. Na Pop 110i, os dentes e os elos da corrente de comando vêm do catálogo de peças. Na Pop 100 eles são estimados. Nas duas, os dentes da bomba de óleo foram contados no desenho, e o raio da roda e parte dos rolamentos são estimados. Na Biz 125, os elos da corrente de comando, a rotação em que a embreagem centrífuga pega e a posição dos eixos do câmbio são estimados. Na Bros 160, medidas de rolamentos, retentores e arruelas vêm do catálogo de peças. O modelo serve para estudar, não para fabricar peças.
 
 Projeto independente, sem ligação com a Honda.
