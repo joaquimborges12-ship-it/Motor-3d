@@ -2,32 +2,47 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Motor de moto 150 em 3D</title>
 <meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316191d'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilo.css?v=71fa2a05">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d1191f'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#d1191f">
+<link rel="stylesheet" href="estilo.css?v=c44a036e">
 </head>
-<body data-tela="tempos">
+<body data-tela="inicio">
 
 <header class="topo">
-  <h1>Motor de moto 150 em 3D</h1>
+  <h1><button type="button" id="ir-inicio">Motor de moto 150 em 3D</button></h1>
   <nav class="abas" role="tablist" aria-label="Partes do site">
-    <button role="tab" id="aba-tempos" aria-controls="painel-tempos" aria-selected="true">Quatro tempos</button>
-    <button role="tab" id="aba-func" aria-controls="painel-func" aria-selected="false" tabindex="-1">Motor em funcionamento</button>
-    <button role="tab" id="aba-injecao" aria-controls="painel-injecao" aria-selected="false" tabindex="-1">Injeção eletrônica</button>
-    <button role="tab" id="aba-pecas" aria-controls="painel-pecas" aria-selected="false" tabindex="-1">Peças</button>
+    <button role="tab" id="aba-tempos" aria-controls="painel-tempos" aria-selected="false" aria-label="Quatro tempos"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a8 8 0 1 1 3 6M5 21v-4h4M12 8v4l3 2"/></svg><span class="longo">Quatro tempos</span><span class="curto">4 tempos</span></button>
+    <button role="tab" id="aba-func" aria-controls="painel-func" aria-selected="false" aria-label="Motor funcionando" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/></svg><span class="longo">Motor funcionando</span><span class="curto">Motor</span></button>
+    <button role="tab" id="aba-injecao" aria-controls="painel-injecao" aria-selected="false" aria-label="Injeção eletrônica" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM10 8v5l2 3 2-3V8M12 19v2M8 19l-1 2M16 19l1 2"/></svg><span class="longo">Injeção eletrônica</span><span class="curto">Injeção</span></button>
+    <button role="tab" id="aba-pecas" aria-controls="painel-pecas" aria-selected="false" aria-label="Peças" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg><span class="longo">Peças</span><span class="curto">Peças</span></button>
   </nav>
 </header>
 
-<main>
+<!-- ====== Página inicial ====== -->
+<section class="inicio" id="inicio" aria-labelledby="inicio-titulo">
+  <h2 id="inicio-titulo">O que você quer ver?</h2>
+  <div class="escolhas" id="escolhas">
+    <button type="button" data-tela="tempos"><img src="fotos/inicio-tempos.webp" alt=""><span><strong>Quatro tempos</strong><small>O motor cortado ao meio, tempo por tempo</small></span></button>
+    <button type="button" data-tela="func"><img src="fotos/inicio-func.webp" alt=""><span><strong>Motor funcionando</strong><small>Ligue, troque de marcha e ouça o som</small></span></button>
+    <button type="button" data-tela="injecao"><img src="fotos/inicio-injecao.webp" alt=""><span><strong>Injeção eletrônica</strong><small>Corpo do acelerador, bico e sensores</small></span></button>
+    <button type="button" data-tela="pecas"><img src="fotos/inicio-pecas.webp" alt=""><span><strong>Peças</strong><small><span id="inicio-conta">Todas as</span> peças com foto, nome e função</small></span></button>
+  </div>
+  <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
+</section>
+
+<main id="conteudo" hidden>
   <section class="palco" aria-label="Motor em 3D">
+    <div class="peca-ficha" id="p-ficha"><h2 id="p-nome" aria-live="polite"></h2><p id="p-texto"></p><p class="nota" id="p-qtd"></p></div>
     <canvas id="cena" tabindex="0" aria-label="Motor em 3D. Arraste para girar e toque em uma peça para ver o nome."></canvas>
     <p id="carregando" class="carregando">Carregando o motor…</p>
     <div class="aviso-fase" id="aviso" aria-live="polite" hidden></div>
     <button type="button" class="peca" id="peca" hidden><span id="peca-nome" role="status"></span><u>Ver a peça</u></button>
     <p class="dica" id="dica">Arraste para girar. Toque em uma peça para ver o nome.</p>
     <button class="recentrar" id="recentrar" type="button">Recentrar</button>
+    <div class="peca-modo" id="p-modo" role="group" aria-label="Como mostrar a peça"><button type="button" id="p-so">Só a peça</button><button type="button" id="p-motor">No motor</button></div>
   </section>
 
   <aside class="painel">
@@ -115,9 +130,18 @@
 
     <!-- ====== Tela 4: peças (os nomes e textos ficam em textos-pecas.js) ====== -->
     <div id="painel-pecas" role="tabpanel" aria-labelledby="aba-pecas" hidden>
-      <label class="busca">Procurar peça <input type="search" id="p-busca" placeholder="Ex.: biela" autocomplete="off"></label>
-      <p class="nota" id="p-conta" role="status"></p>
-      <div id="p-lista" class="lista"></div>
+      <div id="p-partes">
+        <div class="cabeca"><h2 id="p-titulo">Escolha uma parte do motor</h2>
+          <label class="busca"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input type="search" id="p-busca" placeholder="Procurar peça" aria-label="Procurar peça" autocomplete="off"></label></div>
+        <p class="nota" id="p-conta" role="status"></p>
+        <div class="cartoes" id="p-conjuntos"></div>
+        <div class="grade" id="p-achadas" hidden></div>
+      </div>
+      <div id="p-conjunto" hidden>
+        <button type="button" class="volta" id="p-volta"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas as partes</button>
+        <h2 id="p-conj-nome"></h2>
+        <div class="grade" id="p-grade"></div>
+      </div>
     </div>
 
     <footer>Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma moto de 150 cc de 2009 a 2011. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.</footer>
@@ -132,6 +156,6 @@
 <script src="textos-injecao.js?v=96023398"></script>
 <script src="som.js?v=f08b12d6"></script>
 <script src="injecao.js?v=976f9a20"></script>
-<script src="app.js?v=d517a277"></script>
+<script src="app.js?v=a9f198c8"></script>
 </body>
 </html>

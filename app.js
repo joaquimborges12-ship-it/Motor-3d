@@ -4,6 +4,7 @@
    app.js          = este arquivo: movimento do motor e controles
    som.js          = o som do motor, calculado na hora
    textos-pecas.js = nomes e explicações da aba Peças
+   fotos/          = fotos das peças, tiradas deste 3D
    motor-modelo.js = as peças em 3D
    injecao.js, textos-injecao.js e injecao-modelo.js = a aba Injeção eletrônica
    biblioteca-3d.js = Three.js, que desenha o 3D no navegador */
@@ -168,9 +169,9 @@ function poeCambio(s){
 
 /* ---------- Estado ---------- */
 const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const S={tela:'tempos',
+const S={tela:'inicio',
   tempos:{giro:20,roda:!parado,vel:60},
-  pecas:{item:null,noMotor:false},
+  pecas:{item:null,conj:null,noMotor:false},
   func:{giro:0,ligado:!parado,ritmo:0,part:0,arr:0,rpm:4000,rot:4000,lento:200,real:false,marcha:1,pos:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro'}};
 const F=S.func, L=S.pecas;
 
@@ -216,7 +217,7 @@ const NO_MOTOR=new Set(expande([...CORPO,'sensor_o2'])),TAMPA_TAMBOR=new Set(exp
 
 /* ---------- Lista de peças ---------- */
 const itemDe={},ITENS=[];
-for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.mostra=expande(x.ids.split(' '));x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
+for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.c=c;x.id=x.ids.split(' ')[0];x.mostra=expande(x.ids.split(' '));x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
   for(const id of x.todas)if(P[id]){itemDe[id]=x;P[id].p.n=x.n}}
 
 /* ---------- O que aparece ---------- */
@@ -246,15 +247,15 @@ const VISTAS={tempos:{de:[1,-.1,.08],c:[0,-4,97],r:186},fechado:{de:[.8,-1,.45],
 let viagem=null;
 function vistaPeca(){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of L.item.mostra)b.expandByObject(P[id].o);
-  const c=b.getCenter(new T.Vector3());return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,b.getSize(new T.Vector3()).length()/2*1.12)}}
+  const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
 function enquadra(suave){
-  const so=S.tela==='pecas'&&!L.noMotor,v=S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=v.r/Math.sin(Math.min(fv,fh*1.12));
+  const so=S.tela==='pecas'&&!L.noMotor,v=S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so||S.tela==='injecao'?v.r*.6:120;orb.maxDistance=so?dist*3:2600;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;$('dica').hidden=true});
 function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h;cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
-new ResizeObserver(tamanho).observe(tela.parentElement);
+new ResizeObserver(tamanho).observe(tela);
 
 /* ---------- Tocar em uma peça ---------- */
 const raio=new T.Raycaster();let toque=null,marcada=null,tempoPeca=0;
@@ -340,27 +341,33 @@ $('f-real').onclick=()=>{F.real=true;ajustaVel()};$('f-devagar').onclick=()=>{F.
 function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.w=n;mostraFunc()}
 $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista];F.vista=b.dataset.v;mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c&&(F.vista==='cambio'||a===VISTAS.cambio))enquadra(true)};
 
-/* ---------- Tela 3: lista das peças ---------- */
+/* ---------- Tela 4: peças, com fotos ----------
+   Primeiro a parte do motor, depois as peças dela. As fotos ficam na pasta fotos, com o nome da peça no 3D. */
 const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-for(const c of window.PECAS){const s=cria('section',$('p-lista'));cria('h3',s,c.conjunto);const u=cria('ul',s);c.caixa=s;
-  for(const x of c.itens){const li=cria('li',u),b=cria('button',li,x.n);b.type='button';b.setAttribute('aria-expanded','false');b.onclick=()=>escolhe(x);x.li=li;x.botao=b}}
-const ficha=cria('div',null,null,'ficha'),fTexto=cria('p',ficha),fQtd=cria('p',ficha,null,'nota'),fModo=cria('div',ficha,null,'vistas');
-const bSo=cria('button',fModo,'Só a peça'),bMotor=cria('button',fModo,'No motor');bSo.type=bMotor.type='button';
-bSo.onclick=()=>modoPeca(false);bMotor.onclick=()=>modoPeca(true);
+const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src='fotos/'+nome+'.webp';return i};
+function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,x.id);cria('span',b,x.n);b.onclick=clique;return b}
+$('inicio-conta').textContent='As '+ITENS.length;
+window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0])});
+function mostraConjunto(c){if(L.conj===c)return;L.conj=c;$('p-grade').replaceChildren();if(!c)return;$('p-conj-nome').textContent=c.conjunto;
+  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);endereco(true)})}
 function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
+$('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
-  if(L.item){L.item.botao.setAttribute('aria-expanded','false')}
-  L.item=x;x.botao.setAttribute('aria-expanded','true');x.li.append(ficha);
-  fTexto.textContent=x.t;fQtd.textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';
-  bSo.setAttribute('aria-pressed',!L.noMotor);bMotor.setAttribute('aria-pressed',L.noMotor);
-  $('aviso').textContent=x.n;if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
-function filtra(){const q=limpo($('p-busca').value.trim());let n=0;
-  for(const c of window.PECAS){let k=0;for(const x of c.itens){const ok=limpo(x.n+' '+c.conjunto).includes(q);x.li.hidden=!ok;if(ok)k++}c.caixa.hidden=!k;n+=k}
-  $('p-conta').textContent=n?(q?n+(n===1?' peça encontrada':' peças encontradas'):n+' tipos de peça. Escolha uma para ver em 3D.'):'Nenhuma peça com esse nome. Tente uma palavra mais curta.'}
-$('p-busca').oninput=filtra;filtra();escolhe(ITENS[0]);
-$('peca').onclick=()=>{const x=marcada&&itemDe[marcada.id];if(!x)return;$('p-busca').value='';filtra();L.noMotor=false;abreTela('pecas');escolhe(x);x.botao.focus({preventScroll:true});
-  const cel=getComputedStyle(document.querySelector('.palco')).position==='sticky',alto=cel?document.querySelector('.palco').offsetHeight+12:0;
-  if(cel)window.scrollTo(0,x.li.getBoundingClientRect().top+scrollY-alto);else x.li.scrollIntoView({block:'center'})};
+  mostraConjunto(x.c);L.item=x;for(const y of x.c.itens)y.botao.setAttribute('aria-pressed',y===x);
+  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';
+  $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
+  if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
+// Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
+function abrePeca(x){L.noMotor=false;mostraConjunto(x.c);L.item=x;abreTela('pecas');
+  const b=x.botao,painel=document.querySelector('.painel');b.focus({preventScroll:true});
+  if(getComputedStyle(painel).overflowY==='auto'&&x!==x.c.itens[0])b.scrollIntoView({block:'center'})}
+$('p-volta').onclick=()=>{const i=window.PECAS.indexOf(L.conj);mostraPartes();$('p-conjuntos').children[i].focus()};
+function mostraPartes(){L.item=null;mostraConjunto(null);abreTela('pecas')}
+function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
+  $('p-conjuntos').hidden=!!q;$('p-achadas').hidden=!q;$('p-achadas').replaceChildren();for(const x of l)cartao($('p-achadas'),x,()=>abrePeca(x));
+  $('p-conta').textContent=!q?'':l.length?l.length+(l.length===1?' peça encontrada':' peças encontradas'):'Nenhuma peça com esse nome. Tente uma palavra mais curta.'}
+$('p-busca').oninput=filtra;filtra();
+$('peca').onclick=()=>{const x=marcada&&itemDe[marcada.id];if(x)abrePeca(x)};
 
 /* ---------- Som (feito na hora pelo som.js, sem gravação) ---------- */
 let som=null;
@@ -402,23 +409,41 @@ const borrao=(()=>{
 const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,emb:F.emb,pos:F.pos,pedal:F.pedal});
 
 /* ---------- Troca de tela ---------- */
-const TELAS=['tempos','func','injecao','pecas'], ENDERECO={tempos:'#quatro-tempos',func:'#funcionando',injecao:'#injecao',pecas:'#pecas'};
-function abreTela(t,foco){S.tela=t;document.body.dataset.tela=t;
-  for(const k of TELAS){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t?0:-1;if(k===t){if(foco)a.focus();const n=a.parentElement;n.scrollLeft=a.offsetLeft-n.offsetLeft-24}$('painel-'+k).hidden=k!==t}
-  document.querySelector('.painel').scrollTop=0;window.scrollTo(0,0);
-  $('aviso').hidden=t==='func';marca(null);$('dica').textContent=t==='pecas'?'Arraste para girar.':'Arraste para girar. Toque em uma peça para ver o nome.';
+const TELAS=['tempos','func','injecao','pecas'], ENDERECO={inicio:'#inicio',tempos:'#quatro-tempos',func:'#funcionando',injecao:'#injecao',pecas:'#pecas'};
+const DICA=$('dica').textContent;
+// Guarda a tela no endereço, para o botão voltar do navegador funcionar.
+let voltando=false;
+function endereco(troca){const h=ENDERECO[S.tela]+(S.tela==='pecas'&&L.item?'/'+L.item.id:'');if(voltando||location.hash===h)return;
+  try{history[troca?'replaceState':'pushState'](null,'',h)}catch(e){}}
+function abreTela(t,foco){S.tela=t;const semMotor=t==='inicio'||t==='pecas'&&!L.item;
+  document.body.dataset.tela=t;document.body.classList.toggle('partes',t==='pecas'&&!L.item);
+  $('inicio').hidden=t!=='inicio';$('conteudo').hidden=t==='inicio';
+  for(const k of TELAS){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t||t==='inicio'&&k==='tempos'?0:-1;if(k===t&&foco)a.focus();$('painel-'+k).hidden=k!==t}
+  $('p-partes').hidden=!!L.item;$('p-conjunto').hidden=!L.item;
+  document.querySelector('.painel').scrollTop=0;window.scrollTo(0,0);endereco();
+  $('aviso').hidden=t==='func'||t==='pecas';orb.autoRotate=false;
+  if(semMotor){INJ.nomes();return}   // sem 3D nesta tela
+  tamanho();
+  $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;marca(null);
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:1,part:0});if(t==='pecas')poeMotor(0)}
-  alvos(true);enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
-  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else if(t==='injecao'){INJ.entra();faisca.visible=false}else{$('aviso').textContent=L.item.n;faisca.visible=false}
-  try{history.replaceState(null,'',ENDERECO[t])}catch(e){}}
-$('aba-tempos').onclick=()=>abreTela('tempos');$('aba-func').onclick=()=>abreTela('func');$('aba-injecao').onclick=()=>abreTela('injecao');$('aba-pecas').onclick=()=>abreTela('pecas');
-document.querySelector('.abas').onkeydown=e=>{const d={ArrowLeft:3,ArrowRight:1}[e.key];if(d)abreTela(TELAS[(TELAS.indexOf(S.tela)+d)%4],true)};
+  if(t==='pecas')escolhe(L.item);else alvos(true);
+  enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
+  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{if(t==='injecao')INJ.entra();faisca.visible=false}}
+for(const b of $('escolhas').children)b.onclick=()=>vai(b.dataset.tela);
+$('ir-inicio').onclick=()=>abreTela('inicio');
+// Peças sempre abre na escolha das partes, com a busca limpa.
+function vai(t,foco){if(t==='pecas'){$('p-busca').value='';filtra();L.item=null;mostraConjunto(null)}abreTela(t,foco)}
+function segueEndereco(){const [a,id]=location.hash.split('/'),t=Object.keys(ENDERECO).find(t=>ENDERECO[t]===a)||'inicio';
+  L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);voltando=true;abreTela(t);voltando=false}
+for(const k of TELAS)$('aba-'+k).onclick=()=>vai(k);
+document.querySelector('.abas').onkeydown=e=>{const d={ArrowLeft:3,ArrowRight:1}[e.key];if(d)vai(TELAS[(Math.max(0,TELAS.indexOf(S.tela))+d)%4],true)};
 $('recentrar').onclick=()=>enquadra(true);
 tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});
 
 /* ---------- Relógio ---------- */
 function passo(dt,semDesenho){let de=null;
+  if(S.tela==='inicio'||S.tela==='pecas'&&!L.item){poeSom();return}
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);poeGas(Q.giro)}
   else if(S.tela==='pecas')poeMotor(0);
   else if(S.tela==='injecao'){INJ.passo(dt);faisca.visible=false;aplicaOp(dt)}
@@ -431,9 +456,9 @@ function passo(dt,semDesenho){let de=null;
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
 botaoPlay();tamanho();
-abreTela(TELAS.find(t=>ENDERECO[t]===location.hash)||'tempos');
-addEventListener('hashchange',()=>{const t=TELAS.find(t=>ENDERECO[t]===location.hash);if(t&&t!==S.tela)abreTela(t)});
+segueEndereco();
+addEventListener('popstate',segueEndereco);
 $('carregando').remove();
-window.__motor={INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
+window.__motor={alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();

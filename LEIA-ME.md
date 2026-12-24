@@ -1,6 +1,6 @@
 # Motor de moto 150 em 3D
 
-Site educativo que mostra um motor de moto de 150 cc em 3D, em quatro partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e cinco marchas, a injeção eletrônica e a lista das peças, cada uma em 3D.
+Site educativo que mostra um motor de moto de 150 cc em 3D, em quatro partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e cinco marchas, a injeção eletrônica e as peças, com foto e cada uma em 3D.
 
 ## Arquivos
 
@@ -15,6 +15,8 @@ Site educativo que mostra um motor de moto de 150 cc em 3D, em quatro partes: os
 | `injecao.js` | A aba Injeção eletrônica: corpo do acelerador, sensores e bico |
 | `textos-injecao.js` | Nomes, medidas e explicações da injeção |
 | `injecao-modelo.js` | O corpo do acelerador, os sensores e o bico em 3D |
+| `fotos/` | Fotos das peças, tiradas deste próprio 3D |
+| `fontes/` | Letras do site (Sofia Sans, licença livre OFL) |
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 
