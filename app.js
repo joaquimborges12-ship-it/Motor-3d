@@ -229,8 +229,8 @@ function alvos(rapido){
   if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
   for(const id in P){const r=P[id];
-    r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):r.inj||r.linha?(!NO_MOTOR.has(id)||v==='cambio'&&!t?0:TAMPA_TAMBOR.has(id)&&(t||v!=='fechado')?.0:1):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
-    if(rapido||r.linha)r.op=r.alvo;
+    r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):r.inj?(!NO_MOTOR.has(id)||v==='cambio'&&!t?0:TAMPA_TAMBOR.has(id)&&(t||v!=='fechado')?.0:1):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
+    if(rapido)r.op=r.alvo;
     r.mat.clippingPlanes=t?comCorte:semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
     if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
@@ -421,7 +421,7 @@ tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,
 function passo(dt,semDesenho){let de=null;
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);poeGas(Q.giro)}
   else if(S.tela==='pecas')poeMotor(0);
-  else if(S.tela==='injecao'){INJ.passo(dt);if(INJ.J.vista==='moto')poeMotor(INJ.J.giro);faisca.visible=false;aplicaOp(dt)}
+  else if(S.tela==='injecao'){INJ.passo(dt);faisca.visible=false;aplicaOp(dt)}
   else{de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);faisca.visible=false;mostraVel();aplicaOp(dt)}
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);

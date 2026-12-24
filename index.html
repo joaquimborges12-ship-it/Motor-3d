@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Motor de moto 150 em 3D</title>
-<meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, a injeção eletrônica completa e cada peça com o nome.">
+<meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2316191d'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="estilo.css?v=1bf92778">
+<link rel="stylesheet" href="estilo.css?v=71fa2a05">
 </head>
 <body data-tela="tempos">
 
@@ -106,59 +106,11 @@
 
     <!-- ====== Tela 3: injeção eletrônica (os textos das peças ficam em textos-injecao.js) ====== -->
     <div id="painel-injecao" role="tabpanel" aria-labelledby="aba-injecao" hidden>
-      <div class="vistas duas" id="i-vistas" role="group" aria-label="O que ver">
-        <button type="button" data-v="moto">Sistema completo</button><button type="button" data-v="corpo">Corpo do acelerador</button><button type="button" data-v="bico">Bico injetor</button><button type="button" data-v="bomba">Bomba de combustível</button>
+      <div class="vistas" id="i-modos" role="group" aria-label="Como mostrar">
+        <button type="button" data-m="inteiro">Montado</button><button type="button" data-m="solto">Desmontado</button><button type="button" data-m="corte">Em corte</button>
       </div>
-      <div class="vistas" id="i-modos" role="group" aria-label="Como mostrar" hidden></div>
-      <p class="texto" id="i-resumo"></p>
-
-      <h3>Experimente</h3>
-      <div class="linha-controle igual"><button type="button" id="i-chave">Ligar a chave</button><button type="button" id="i-partida" disabled>Dar partida</button></div>
-      <p class="luz"><i id="i-luz" aria-hidden="true"></i><span id="i-luz-t"></span></p>
-      <p class="nota estado" id="i-estado"></p>
-      <label class="bloco">Acelerador <output id="i-ac-v"></output><input type="range" id="i-ac" min="0" max="100" value="0"></label>
-      <label class="bloco">Temperatura do óleo <output id="i-temp-v"></output><input type="range" id="i-temp" min="5" max="110" value="25"></label>
-      <label class="bloco">Simular um defeito <select id="i-falha"></select></label>
-      <p class="nota" id="i-falha-t" role="status" hidden></p>
-
-      <h3>Versão da moto</h3>
-      <div class="vistas duas" id="i-versao" role="group" aria-label="Versão da moto"><button type="button" data-ver="gas">Gasolina</button><button type="button" data-ver="mix">Mix (flex)</button></div>
-      <div id="i-mix" hidden><label class="bloco">Etanol no tanque <output id="i-et-v"></output><input type="range" id="i-et" min="0" max="100" step="5" value="0"></label><p class="nota" id="i-grupo"></p></div>
-
-      <h3>O que os sensores dizem ao módulo</h3>
-      <dl class="leituras">
-        <div><dt>Rotação (CKP)</dt><dd id="l-rpm"></dd></div>
-        <div><dt>Acelerador (TP)</dt><dd id="l-tp"></dd></div>
-        <div><dt>Pressão do coletor (MAP)</dt><dd id="l-map"></dd></div>
-        <div><dt>Ar (IAT)</dt><dd id="l-iat"></dd></div>
-        <div><dt>Óleo (EOT)</dt><dd id="l-eot"></dd></div>
-        <div><dt>Queima (O₂)</dt><dd id="l-o2"></dd></div>
-        <div><dt>Inclinação</dt><dd id="l-inc"></dd></div>
-      </dl>
-      <h3>O que o módulo manda fazer</h3>
-      <dl class="leituras">
-        <div><dt>Bico aberto</dt><dd id="l-ms"></dd></div>
-        <div><dt>Faísca</dt><dd id="l-av"></dd></div>
-        <div><dt>IACV</dt><dd id="l-iacv"></dd></div>
-        <div><dt>Bomba</dt><dd id="l-bom"></dd></div>
-        <div><dt>Pressão na linha</dt><dd id="l-pres"></dd></div>
-      </dl>
-      <p class="nota">São valores calculados para estudo. A pressão de 294 kPa, a marcha lenta, as tensões e as resistências seguem as faixas do manual de serviço. O tempo do bico, a pressão do coletor e o avanço acima da marcha lenta são estimados.</p>
-
-      <div class="titulo-lista"><h3>Peças do sistema</h3><button type="button" id="i-nomes" aria-pressed="true">Nomes no 3D</button></div>
-      <div id="i-lista" class="lista"></div>
-
-      <details><summary>Códigos da luz de falha</summary><p class="nota">Piscada longa vale 10 e piscada curta vale 1. Duas longas e nove curtas formam o código 29.</p><div class="rola"><table id="i-codigos" class="textual"></table></div></details>
-      <details><summary>Sintomas: por onde começar</summary><dl id="i-sintomas" class="sintomas"></dl></details>
-      <details><summary>De onde vêm as informações</summary>
-        <ul class="fontes">
-          <li>Manual de serviço da moto, versões a gasolina e Mix (2009 a 2011): capítulos de características técnicas, alimentação e ignição, suplemento Mix e boletins técnicos.</li>
-          <li><a href="https://www.honda.com.br/pos-venda/motos/sites/customer_service_motos/files/manuais/NXR%20150%20Bros%202009.pdf" target="_blank" rel="noopener">Manual do proprietário 2009, no site da Honda</a></li>
-          <li><a href="https://www.honda.com.br/pos-venda/sites/customer_service_motos/files/manuais/NXR%20150%20Bros%202010%20MIX.pdf" target="_blank" rel="noopener">Manual do proprietário Mix 2010, no site da Honda</a></li>
-          <li><a href="https://global.honda/en/technical-review/PDF/021-2/21-2_16e.pdf" target="_blank" rel="noopener">Artigo técnico da Honda sobre a injeção flex da CG 150, em inglês</a></li>
-          <li><a href="https://oficinabrasil.com.br/noticia/tecnicas/motocicleta-flex-nao-reconhece-o-combustivel-defeito-na-sonda-lambda-parte-1" target="_blank" rel="noopener">Oficina Brasil: sonda lambda em motos flex</a></li>
-        </ul>
-        <p class="nota">As formas foram modeladas a partir das figuras do manual. As medidas externas, a posição das peças na moto e o interior da bomba são aproximados.</p></details>
+      <p class="texto">Toque em uma peça para saber o que ela faz.</p>
+      <div class="lista"><h3>Peças</h3><ul id="i-lista"></ul></div>
     </div>
 
     <!-- ====== Tela 4: peças (os nomes e textos ficam em textos-pecas.js) ====== -->
@@ -175,11 +127,11 @@
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="biblioteca-3d.js?v=3497f2d1"></script>
 <script src="motor-modelo.js?v=be2b283a"></script>
-<script src="injecao-modelo.js?v=1e459a93"></script>
+<script src="injecao-modelo.js?v=5f8c91eb"></script>
 <script src="textos-pecas.js?v=a89df3db"></script>
-<script src="textos-injecao.js?v=984e8f63"></script>
+<script src="textos-injecao.js?v=96023398"></script>
 <script src="som.js?v=f08b12d6"></script>
-<script src="injecao.js?v=f4fbcefb"></script>
-<script src="app.js?v=420dca9b"></script>
+<script src="injecao.js?v=976f9a20"></script>
+<script src="app.js?v=d517a277"></script>
 </body>
 </html>
