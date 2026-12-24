@@ -2,13 +2,14 @@
    index.html      = textos e botões da página
    estilo.css      = cores e tamanhos
    app.js          = este arquivo: movimento do motor e controles
-   moto.js         = a escolha entre Bros 150 e Bros 160 e os números de cada uma
+   moto.js         = a escolha entre Pop 100, Pop 110i, Bros 150 e Bros 160 e os números de cada uma
    som.js          = o som do motor, calculado na hora
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
    motor-modelo.js = as peças em 3D
-   (os arquivos com 160 no nome são os da Bros 160)
+   (os arquivos com 100, 110 ou 160 no nome são os da Pop 100, da Pop 110i e da Bros 160)
+   alimentacao.js  = nas Pop, a aba Carburador ou Injeção eletrônica, feita com as peças do próprio motor
    injecao.js, textos-injecao.js e injecao-modelo.js = a aba Injeção eletrônica
    biblioteca-3d.js = Three.js, que desenha o 3D no navegador */
 (function(){
@@ -22,16 +23,19 @@ const mod=(a,b)=>((a%b)+b)%b;
 /* ---------- Escolha da moto ---------- */
 for(const b of document.querySelectorAll('[data-moto]')){b.setAttribute('aria-pressed',b.dataset.moto===MOTO.id);b.onclick=()=>MOTO.troca(b.dataset.moto)}
 for(const k in MOTO.textos)$(k).textContent=MOTO.textos[k];
+if(MOTO.aba){const a=$('aba-injecao'),c=document.querySelector('#escolhas [data-tela=injecao]');a.setAttribute('aria-label',MOTO.aba.nome);a.querySelector('.longo').textContent=MOTO.aba.nome;a.querySelector('.curto').textContent=MOTO.aba.curto;c.querySelector('strong').textContent=MOTO.aba.nome;c.querySelector('small').textContent=MOTO.aba.cartao}
 if(MOTO.id!=='150'){document.title=$('ir-inicio').textContent;document.querySelector('meta[name=description]').content=MOTO.resumo;
   for(const i of document.querySelectorAll('#escolhas img'))i.src=i.getAttribute('src').replace('fotos/',MOTO.fotos)}
 
 /* ---------- Textos (pode editar à vontade) ---------- */
 const FASES=[
  {nome:'Admissão',cor:'#2a78d6',titulo:'1º tempo: admissão',texto:'O pistão desce e a válvula de admissão está aberta. A descida puxa a mistura de ar e combustível para dentro do cilindro.'},
- {nome:'Compressão',cor:'#7a5bd0',titulo:'2º tempo: compressão',texto:'O pistão sobe. Depois que a válvula de admissão termina de fechar, a mistura é apertada em um espaço 9,5 vezes menor e esquenta.'},
+ {nome:'Compressão',cor:'#7a5bd0',titulo:'2º tempo: compressão',texto:'O pistão sobe. Depois que a válvula de admissão termina de fechar, a mistura é apertada em um espaço '+(MOTO.taxa||'9,5')+' vezes menor e esquenta.'},
  {nome:'Combustão',cor:'#d9631e',titulo:'3º tempo: combustão',texto:'A vela solta a faísca um pouco antes de o pistão chegar ao alto. A mistura queima e os gases empurram o pistão para baixo. É o único tempo que produz força.'},
  {nome:'Escape',cor:'#6a737c',titulo:'4º tempo: escape',texto:'A válvula de escape está aberta e o pistão sobe, empurrando para fora os gases queimados. Depois o ciclo recomeça.'}];
 const MARCHAS=MOTO.marchas;
+// Câmbio de 4 marchas das Pop (na Bros são 5). Nele o tambor vai em ordem: N, 1, 2, 3, 4.
+const QUATRO=MOTO.cambio4;if(QUATRO)document.querySelector('#marchas [data-m="5"]').remove(),$('marchas').prepend(document.querySelector('#marchas [data-m="0"]'));
 const PECAS_MARCHA={1:['eixo_primario','movida1'],2:['motora2','movida2'],3:['motora3','movida3'],4:['motora4','movida4'],5:['motora5','movida5']};
 
 /* ---------- Movimento: contas do motor ---------- */
@@ -86,7 +90,7 @@ const ACAB={a:[.55,.48],s:[.8,.36],p:[0,.55],b:[0,.85]};  // [metal, aspereza]: 
 const corteX=new T.Plane(new T.Vector3(-1,0,0),-.005), semCorte=[], comCorte=[corteX];
 const P={};
 for(const p of pecas){
-  if(p.id==='corpo_acelerador'||p.id==='sensor_oxigenio')continue;   // trocados pelas peças detalhadas, em injecao-modelo.js
+  if(window.INJ3D&&(p.id==='corpo_acelerador'||p.id==='sensor_oxigenio'))continue;   // trocados pelas peças detalhadas, em injecao-modelo.js
   const f=formas[p.f],[me,ro]=ACAB[p.a];
   const mat=new T.MeshStandardMaterial({color:f.c>=0?0xffffff:cores[p.c],vertexColors:f.c>=0,metalness:me,roughness:ro});
   const o=new T.Mesh(geos[p.f],mat);o.matrixAutoUpdate=false;o.matrix.fromArray(p.m);o.userData.peca=p;G[p.g].add(o);
@@ -99,8 +103,28 @@ for(const p of pecas){
     r.face=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color(cores[p.c]).multiplyScalar(.92),metalness:0,roughness:.9,side:T.DoubleSide}));r.face.userData.peca=p;G[p.g].add(r.face)}
 }
 
+/* ---------- Corrente de comando das Pop: passa também pela engrenagem da bomba de óleo e pelo rolete do tensor ----------
+   O caminho vem pronto do modelo, em arcos [y, z, raio, ângulo inicial, sentido, comprimento] e retas [y0, z0, y1, z1, comprimento]. */
+function correnteLivre(){
+  const {seg,PIT,N1}=DIM,co=Math.cos(DIM.TILT*GR),se=Math.sin(DIM.TILT*GR);let tot=0;const ini=seg.map(q=>{const a=tot;tot+=q.at(-1);return a});
+  function no(q,d){if(q.length===5){const l=q[4],y=(q[2]-q[0])/l,z=(q[3]-q[1])/l;return[q[0]+y*d,q[1]+z*d,y,z]}
+    const t=q[3]+q[4]*d/q[2],s=q[4];return[q[0]+q[2]*Math.cos(t),q[1]+q[2]*Math.sin(t),-s*Math.sin(t),s*Math.cos(t)]}
+  const em=d=>{d=mod(d,tot);let i=seg.length-1;while(i&&ini[i]>d)i--;return no(seg[i],d-ini[i])};
+  function acha(y,z){let m=1e9,b=0;seg.forEach((q,i)=>{const l=q.at(-1);let d;if(q.length===5)d=limita(((y-q[0])*(q[2]-q[0])+(z-q[1])*(q[3]-q[1]))/l,0,l);
+      else{d=mod((Math.atan2(z-q[1],y-q[0])-q[3])*q[4],2*Math.PI)*q[2];if(d>l)d=d-l<2*Math.PI*q[2]-d?l:0}
+      const p=no(q,d),h=Math.hypot(p[0]-y,p[1]-z);if(h<m){m=h;b=ini[i]+d}});return b}
+  const g=P.corrente.o.geometry,pos=g.attributes.position,p0=pos.array,nn=g.attributes.normal,n0=Float32Array.from({length:nn.count*3},(_,i)=>nn.array[i]/127),N=pos.count;
+  const D=new Float32Array(N),H=new Float32Array(N),L=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N),gy=(y,z)=>y*co+z*se,gz=(y,z)=>z*co-y*se;
+  for(let i=0;i<N;i++){const y=gy(p0[i*3+1],p0[i*3+2]),z=gz(p0[i*3+1],p0[i*3+2]),d=acha(y,z),q=em(d),dy=y-q[0],dz=z-q[1],ny=gy(n0[i*3+1],n0[i*3+2]),nz=gz(n0[i*3+1],n0[i*3+2]);
+    D[i]=d;L[i]=dy*q[2]+dz*q[3];H[i]=dy*q[3]-dz*q[2];A[i]=ny*q[2]+nz*q[3];B[i]=ny*q[3]-nz*q[2]}
+  pos.setUsage(35048);nn.setUsage(35048);let ult=null;
+  return giro=>{if(!P.corrente.o.visible)return;const an=mod(giro/360*N1*PIT,2*PIT);if(an===ult)return;ult=an;
+    for(let i=0;i<N;i++){const q=em(D[i]+an),y=q[0]+L[i]*q[2]+H[i]*q[3],z=q[1]+L[i]*q[3]-H[i]*q[2],a=A[i]*q[2]+B[i]*q[3],b=A[i]*q[3]-B[i]*q[2];
+      p0[i*3+1]=y*co-z*se;p0[i*3+2]=y*se+z*co;nn.array[i*3+1]=127*(a*co-b*se);nn.array[i*3+2]=127*(a*se+b*co)}
+    pos.needsUpdate=true;nn.needsUpdate=true}}
 /* ---------- Corrente de comando: cada ponto anda sobre o caminho entre as duas engrenagens ---------- */
 const corrente=(()=>{
+  if(DIM.seg)return correnteLivre();
   const {r1,r2,ZC,PIT}=DIM,al=Math.asin((r2-r1)/ZC),c=Math.cos(al),s=Math.sin(al),reta=ZC*c,a1=r1*(Math.PI-2*al),a2=r2*(Math.PI+2*al),tot=2*reta+a1+a2;
   // Começa embaixo, no pinhão, e segue para +Y. Devolve posição e direção no plano (y,z).
   function em(d){d=mod(d,tot);let x=a1/2;
@@ -126,7 +150,7 @@ const corrente=(()=>{
 P.corrente.o.frustumCulled=false;
 
 /* ---------- Gás dentro do cilindro e faísca ---------- */
-const ct=.9659258,st=.2588190, NARC=24;
+const ct=DIM.TILT?Math.cos(DIM.TILT*GR):.9659258,st=DIM.TILT?Math.sin(DIM.TILT*GR):.2588190, NARC=24;   // inclinação do cilindro
 const gas=(()=>{const g=new T.BufferGeometry(),v=new Float32Array((NARC+4)*3),ix=[];for(let i=1;i<NARC+3;i++)ix.push(0,i,i+1);
   g.setAttribute('position',new T.BufferAttribute(v,3));g.setIndex(ix);
   const o=new T.Mesh(g,new T.MeshBasicMaterial({transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false,toneMapped:false}));o.frustumCulled=false;motor.add(o);return o})();
@@ -155,7 +179,7 @@ function poeMotor(g){
   desliza('abre_adm',a);desliza('abre_esc',e);
   gira('gira_balancim_adm',le('RA',g));gira('gira_balancim_esc',le('RE',g));
   aperta('mola_adm',1-a/MOTO.molaValvula);aperta('mola_esc',1-e/MOTO.molaValvula);
-  gira('giro_balanceiro',-g);gira('giro_campana',-g*K1);
+  if(G.giro_balanceiro)gira('giro_balanceiro',-g);gira('giro_campana',-g*K1);
   gira('giro_bomba',MOTO.bomba*g);gira('giro_rotor_ext',MOTO.rotorBomba*g);
   corrente(g)}
 
@@ -163,7 +187,18 @@ function poeMotor(g){
 // Posições do tambor seletor: 0 = 1ª, 1 = neutro, 2 a 5 = 2ª a 5ª.
 const GARFOS={m3:[0,0,0,0,-4,4],c4:[-4,0,0,4,0,0],c5:[0,0,4,0,0,0]};
 const rel=m=>MARCHAS[m][1]/MARCHAS[m][0];
+function poeCambio4(s){
+  gira('primario',s.prim);gira('saida',s.saida);
+  desliza('embreagem',1.6*s.emb);desliza('empurra_haste',1.6*s.emb);gira('gira_braco',18*s.emb);
+  const i=Math.min(3,Math.floor(s.pos)),f=s.pos-i,v=k=>QUATRO.garfos[k][i]+(QUATRO.garfos[k][i+1]-QUATRO.garfos[k][i])*f;
+  for(const k in QUATRO.garfos)desliza(k,v(k));for(const k in QUATRO.deslizam)desliza(k,v(QUATRO.deslizam[k]));
+  for(const m in QUATRO.livres)if(QUATRO.livres[m]==='movida')gira('giro_movida'+m,-s.prim/rel(m));else gira('giro_motora'+m,-s.saida*rel(m));
+  gira('tambor_gira',72*s.pos);gira('detente',11*Math.abs(Math.sin(s.pos*Math.PI)));
+  // Pedal de partida: a catraca encosta no pinhão, que está sempre engrenado na movida da 1ª.
+  gira('giro_kick',s.prim*QUATRO.kick);gira('partida',s.part);desliza('engate_kick',QUATRO.engata*s.engk);desliza('desliza_mola_catraca',QUATRO.engata*s.engk);
+  gira('pedal_gira',-(s.pedal||0))}   // nas Pop, a ponta do pedal desce para passar a marcha
 function poeCambio(s){
+  if(QUATRO){poeCambio4(s);return}
   gira('primario',s.prim);gira('saida',s.saida);
   desliza('embreagem',1.6*s.emb);desliza('empurra_haste',1.6*s.emb);gira('gira_braco',18*s.emb);
   const i=Math.min(4,Math.floor(s.pos)),f=s.pos-i;
@@ -181,20 +216,28 @@ const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S={tela:'inicio',
   tempos:{giro:20,roda:!parado,vel:60},
   pecas:{item:null,conj:null,noMotor:false},
-  func:{giro:0,ligado:!parado,ritmo:0,part:0,arr:0,rpm:4000,rot:4000,lento:200,real:false,marcha:1,pos:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro'}};
+  func:{giro:0,ligado:!parado,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:4000,rot:4000,lento:200,real:false,marcha:1,pos:MOTO.cambio4?1:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro'}};
 const F=S.func, L=S.pecas;
 
 function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
-const posDe=m=>m===1?0:m===0?1:m;
-const marchaEm=p=>p===0?1:p===1?0:p;
+const posDe=m=>QUATRO?m:m===1?0:m===0?1:m;
+const marchaEm=p=>QUATRO?p:p===0?1:p===1?0:p;
 
 const LIGACAO=.4;  // nos primeiros instantes quem gira o motor é o motor de partida
+// Partida no pedal, nas Pop. O pedal desce livre até a catraca encontrar o encaixe do pinhão, empurra o motor e volta com a mola.
+// Devolve quantos graus por segundo o pé faz o virabrequim girar.
+function pedalPartida(dt){const k=F.pe;
+  if(k==='volta'){F.part*=Math.exp(-dt/.18);F.engk=Math.max(0,F.engk-dt/.1);if(F.part>-.2){F.part=0;F.pe=null}return 0}
+  if(k.livre){F.part=Math.max(k.livre,F.part-dt*200);F.engk=Math.min(1,F.part/k.livre);if(F.part>k.livre)return 0;k.livre=0;k.fim=F.part-60;return 0}
+  k.v=Math.min(150,k.v+dt*600);F.part-=k.v*dt;if(F.part<k.fim)F.pe='volta';return k.v/(K1*QUATRO.kick)}
+const pisa=()=>{F.pe={livre:-mod(-F.prim*QUATRO.kick-8,40)-8,v:0};F.arr=0};
+
 function andaFunc(dt){
-  F.arr=Math.max(0,F.arr-dt);const puxando=F.ligado&&F.arr>LIGACAO;
+  F.arr=Math.max(0,F.arr-dt);const pe=!!F.pe&&F.pe!=='volta',puxando=F.ligado&&(pe||F.arr>LIGACAO);
   F.ritmo=puxando?Math.min(F.ritmo+dt/.3,Math.max(F.ritmo-dt,380/F.rot)):limita(F.ritmo+(F.ligado?dt/.6:-dt/.8),0,1);
   const p=F.passo,trocando=p&&p.t!=='solta';
   F.rot+=(F.rpm*(trocando?.8:1)-F.rot)*(1-Math.exp(-dt/.2));   // o motor leva um instante para mudar de rotação
-  const w=F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando)F.part+=w*dt;
+  const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando&&!QUATRO)F.part+=w*dt;
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
   // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
   let puxa=F.manete?1:0;
@@ -204,7 +247,7 @@ function andaFunc(dt){
       if(p.x>=1){F.pos=p.para;const alvo=posDe(F.marcha);
         if(F.pos===alvo){F.engatada=F.marcha;if(F.marcha)F.vprim=-rel(F.marcha)*F.vsai;p.t='solta'}
         else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.r=m&&rel(m);p.livre=F.prim;
-          if(m){const passo=m<=3?120*p.r:120,fim=.2;p.c=Math.round((F.prim+F.vprim*fim+p.r*(F.saida+F.vsai*fim))/passo)*passo}}}
+          if(m){const passo=QUATRO?(QUATRO.livres[m]==='movida'?90*p.r:90):m<=3?120*p.r:120,fim=.2;p.c=Math.round((F.prim+F.vprim*fim+p.r*(F.saida+F.vsai*fim))/passo)*passo}}}
       if(p.t==='gira'){p.x=Math.min(1,p.x+dt/.45);const y=Math.min(1,p.x/.65),s=y*y*(3-2*y),q=p.r?Math.min(1,s*1.6):0;F.pos=p.de+(p.para-p.de)*s;
         // A ponta do pedal desce para voltar marcha e sobe para passar; no fim ele volta sozinho.
         F.pedal=11*Math.sign(p.de-p.para)*(p.x<.65?s:.5+.5*Math.cos(Math.PI*(p.x-.65)/.35));
@@ -213,7 +256,7 @@ function andaFunc(dt){
   F.emb+=limita(puxa-F.emb,-dt/.35,dt/.22);
   // O eixo primário acompanha o motor quando os discos estão apertados.
   if(!p||p.t!=='gira'){const solto=F.emb>.5;
-    if(solto)F.vprim*=Math.exp(-dt/(F.engatada?3:1));else F.vprim+=(-w*K1-F.vprim)*(1-Math.exp(-dt*(1-F.emb)*18));
+    if(solto)F.vprim*=Math.exp(-dt/(F.engatada?3:1));else if(pe)F.vprim=-w*K1;else F.vprim+=(-w*K1-F.vprim)*(1-Math.exp(-dt*(1-F.emb)*18));
     const d=F.vprim*dt;F.prim+=d;if(F.engatada){F.saida-=d/rel(F.engatada);F.vsai=-F.vprim/rel(F.engatada)}else{F.vsai*=Math.exp(-dt/2);F.saida+=F.vsai*dt}}
 }
 
@@ -344,7 +387,7 @@ function mostraVel(){
   else if(!F.marcha)t='Em neutro.';
   else{v=kmh()*F.ritmo;t=`O motor leva a moto a esta velocidade em ${F.marcha}ª.`}
   const k=Math.round(v)+t;if(k===ultTxt)return;ultTxt=k;$('f-kmh').textContent=tr||(F.emb>.5&&F.marcha)?'–':num(v);$('f-estado').textContent=t}
-$('f-liga').onclick=()=>{F.ligado=!F.ligado;if(F.ligado){F.arr=1.1;if(som&&som.ligado)som.arranca()}mostraFunc()};
+$('f-liga').onclick=()=>{F.ligado=!F.ligado;if(F.ligado){if(QUATRO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}mostraFunc()};
 $('marchas').onclick=e=>{const b=e.target.closest('button');if(b){trocaMarcha(+b.dataset.m);alvos()}};
 $('f-manete').onclick=()=>{F.manete=!F.manete;mostraFunc()};
 $('f-rpm').oninput=e=>{F.rpm=+e.target.value;mostraFunc()};
@@ -387,7 +430,7 @@ let som=null;
 $('f-som').onclick=()=>{const on=$('f-som').getAttribute('aria-pressed')!=='true';$('f-som').setAttribute('aria-pressed',on);
   if(on&&!som)som=window.__motor.som=window.SomMotor.cria(TAB);if(som){som.ligado=on;on?som.c.resume():som.c.suspend()}};
 // O som segue sempre a rotação real, mesmo com a imagem em câmera lenta.
-function poeSom(){if(!som||!som.ligado)return;const puxando=F.arr>LIGACAO,solto=F.passo&&F.passo.t!=='solta';
+function poeSom(){if(!som||!som.ligado)return;const puxando=F.pe?F.pe!=='volta':F.arr>LIGACAO,solto=F.passo&&F.passo.t!=='solta';
   som.poe(F.rot*F.ritmo,S.tela!=='func'?0:puxando?.12:!F.ligado?.3*F.ritmo:solto?.6:1)}
 
 /* ---------- Borrão de movimento ----------
@@ -414,12 +457,12 @@ const borrao=(()=>{
       const mexeu=cam.position.distanceToSquared(_v.setFromMatrixPosition(vista))>.01;vista.copy(cam.matrixWorld);
       const K=ativo?n:12,e=ativo?Math.exp(-dt/(mexeu?.015:.07)):0,c=(1-e)/K;ativo=true;
       for(let k=1;k<=K;k++){const s=(k-Math.random())/K,m=x=>de[x]+(ate[x]-de[x])*s;
-        poeMotor(m('giro'));poeCambio({prim:m('prim'),saida:m('saida'),part:m('part'),emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
+        poeMotor(m('giro'));poeCambio({prim:m('prim'),saida:m('saida'),part:m('part'),engk:ate.engk,emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
         render.render(cena,cam);render.copyFramebufferToTexture(foto);
         q.material=soma;soma.uniforms.t.value=foto;soma.blendAlpha=c/(e+k*c);
         render.setRenderTarget(guarda);render.autoClear=false;quadro();render.setRenderTarget(null);render.autoClear=true}
       q.material=mostra;mostra.uniforms.t.value=guarda.texture;quadro()}}})();
-const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,emb:F.emb,pos:F.pos,pedal:F.pedal});
+const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,emb:F.emb,pos:F.pos,pedal:F.pedal,engk:F.engk});
 
 /* ---------- Troca de tela ---------- */
 const TELAS=['tempos','func','injecao','pecas'], ENDERECO={inicio:'#inicio',tempos:'#quatro-tempos',func:'#funcionando',injecao:'#injecao',pecas:'#pecas'};
@@ -438,7 +481,7 @@ function abreTela(t,foco){S.tela=t;const semMotor=t==='inicio'||t==='pecas'&&!L.
   if(semMotor){INJ.nomes();return}   // sem 3D nesta tela
   tamanho();
   $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;marca(null);
-  if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:1,part:0});if(t==='pecas')poeMotor(0)}
+  if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:QUATRO?0:1,part:0,engk:0});if(t==='pecas')poeMotor(0)}
   if(t==='pecas')escolhe(L.item);else alvos(true);
   enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
   if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{if(t==='injecao')INJ.entra();faisca.visible=false}}

@@ -31,6 +31,11 @@ const M={
   verde:['#2f9e6b',0,.45,0,0],branco:['#e6e8e4',0,.42,0,0]};
 /* De que é feita cada peça. A primeira regra que servir vale. */
 const REGRAS=[
+  // Peças que só existem nas Pop
+  ...(window.MOTO.cambio4?[
+  [/^(rolete_(guia|tensor)$|oring_|anel_injetor)/,'borracha'],[/^(tampa_(carb|pinhao|acelerador)|medidor_oleo|sensor_tp|gerador_pulsos|injetor|junta_injetor|isolador$)/,'plastico'],[/^(boia|retentor_mola_kick)/,'nylon'],
+  [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura)|afogador|borboleta)/,'latao'],
+  [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
   // Peças que só existem na Bros 160
   [/^tampa_pinhao/,'plastico'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
   [/^(carcaca|cabecote|cilindro|suporte_comando|bomba_oleo|acionador)/,'fundido'],[/^(tampa_(cab|dir|esq)|motor_partida)/,'fundido'],
