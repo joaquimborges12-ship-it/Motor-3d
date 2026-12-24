@@ -32,7 +32,12 @@ const M={
   verde:['#2f9e6b',0,.45,0,0],branco:['#e6e8e4',0,.42,0,0]};
 /* De que é feita cada peça. A primeira regra que servir vale. */
 const REGRAS=[
-  // Peças que só existem nas Pop
+  // Peças que só existem na Biz 125
+  ...(window.MOTO.id==='125'?[
+  [/^(borrachas_|borracha_|coletor$|chicote|anel_ajuste)/,'borracha'],[/^retentor_secundaria/,'mola'],[/^(unidade_sensores|sensor_velocidade|guia_corrente|interruptor)/,'plastico'],[/^(protetor_dir|tampa_pinhao|tampa_valvula|tampa_lateral|suporte_cabo|motor_partida|acionador_tensor)/,'fundido'],
+  [/^(suporte_escudo|protetor_eot|guia_pinhao|placa_|placas_|abracadeira|assento_friccao|garra_|separador|arruela_|prato_)/,'chapa'],[/^(contrapesos|alavanca_embreagem|freio_embreagem|pedal_partida)/,'forjado'],[/^(carcaca_centrifuga|engrenagem_secundaria|roda_livre)/,'engrenagem'],
+  [/^(roletes_|acionador_esferas)/,'polido'],[/^(molas?_|presilhas?_)/,'mola'],[/^guias_mola/,'chapa'],[/^(porca_cab|parafusos?_|paraf_)/,'zincado'],[/^(embolo_|prisioneiro|buchas_|bucha_)/,'aco'],[/^embreagem_interna/,'engrenagem'],[/^tampa_filtro/,'chapa']]:[]),
+  // Peças das Pop e da Biz
   ...(window.MOTO.id==='100'?[[/^(cilindro$|tubo_pair)/,'preto']]:[]),
   ...(window.MOTO.cambio4?[
   [/^(tampao_(haste|borracha)|diafragma_ar)/,'borracha'],[/^tampa_ar/,'fundido'],[/^(protetor_|batente_|separador_oleo)/,'chapa'],[/^abracadeira_eot/,'escuro'],[/^paraf_/,'zincado'],
