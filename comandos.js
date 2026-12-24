@@ -76,6 +76,10 @@ const nome=(e,t)=>{e.textContent=t},curto=matchMedia('(max-width:860px)').matche
 nome($('f-real'),curto?'Real':'Tempo real');if(curto){nome($('f-devagar'),'Lenta');nome($('vistas').children[1],'Dentro');nome($('vistas').children[2],'Câmbio')}
 topo.prepend($('vistas'),$('f-real').parentNode);
 const aviso=novo('aviso-moto','');aviso.setAttribute('role','status');palco.append(topo,aviso,$('bloco-lento'));
+// Esconde o painel inteiro e deixa o motor na tela toda. O motor continua como estava, e o botão mostra a marcha e a velocidade.
+const esconde=novo('','<button type="button" class="chip c-esconde"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path class="fecha" d="M4 4h16v16H4zM14 4v16M7 9l3 3-3 3"/><path class="abre" d="M4 4h16v16H4zM14 4v16M10 9l-3 3 3 3"/></svg><span></span><b></b></button>').firstChild;palco.append(esconde);
+function semPainel(on){document.body.classList.toggle('sem-painel',on);esconde.children[1].textContent=on?'Mostrar painel':curto?'Esconder':'Esconder painel';esconde.setAttribute('aria-expanded',!on)}
+esconde.onclick=()=>{semPainel(!document.body.classList.contains('sem-painel'));window.scrollTo(0,0)};semPainel(false);
 const botao=(nome,caixa,g)=>`<figure><svg viewBox="${caixa}">${g}</svg><figcaption>${nome}</figcaption></figure>`;
 const coluna=novo('coluna'+(AUTO?' sem-manete':''),painelDigital()+`<div class="botoeira">${botao('Chave','-48 -46 96 92',chaveG(0,0))}${CORTA?botao('Corta-corrente','-40 -38 80 76',cortaG(0,0)):''}${ELETRICA?botao('Partida','-40 -38 80 76',partG(0,0,30)):''}${PEDAL?botao(AUTO?'Partida no pedal':'Pedal de partida','-40 -38 80 76',kickG()):''}</div>
   <div class="cartao ca-pedal"><h3>Pedal de marcha</h3>${pedal()}</div>${AUTO?'':`<div class="cartao ca-emb"><h3>Embreagem</h3><svg viewBox="0 48 320 162">${miolo(maoEsq())}</svg></div>`}${escada()}
@@ -135,6 +139,7 @@ function anda(dt){
   $('pAcel').setAttribute('patternTransform',`translate(0 ${C.acel*33})`);
   const L={n:C.chave&&!F.marcha&&!trocando,mil:C.mil>0};for(const x in L)um('l-'+x).forEach(y=>y.classList.toggle('on',L[x]));
   document.body.classList.toggle('ignicao',C.chave);
+  const resumo=F.ligado?(F.marcha?F.marcha+'ª, ':'N, ')+Math.round(kmhV)+' km/h':'';if(esconde.lastChild.textContent!==resumo)esconde.lastChild.textContent=resumo;
   um('d-marcha').forEach(x=>poeDig(x,!C.chave?'':trocando?'-':F.marcha?String(F.marcha):'n'));
   const s=String(Math.round(kmhV)).padStart(3,' ');['d-c','d-d','d-u'].forEach((c,i)=>um(c).forEach(x=>poeDig(x,C.chave?s[i]:'')));
   um('barras').forEach(x=>{for(const b of x.children)b.classList.toggle('on',C.chave&&rpmV/10000*26>+b.dataset.b+.3)});
