@@ -1,5 +1,5 @@
-/* Acabamento realista da aba Peças: luz de estúdio, sombra e o material de cada peça.
-   Nas outras abas as peças continuam com as cores de estudo (cada marcha com a sua cor, por exemplo). */
+/* Acabamento realista: luz de estúdio, sombra e o material de cada peça. Vale na aba Peças e, nas Pop, no motor fechado.
+   No resto as peças continuam com as cores de estudo (cada marcha com a sua cor, por exemplo). */
 window.criaRealismo=function(app){
 'use strict';
 const {T,render,cena,sol,cam,orb,formas,cores,indices,sombra}=app;
@@ -27,12 +27,15 @@ const M={
   papelao:['#55585a',.1,.75,.7,0],
   friccao:['#574839',0,.92,1,0],
   pintado:['#3b3e41',.35,.42,.35,0],
+  preto:['#232527',.15,.5,.7,0],           // alumínio pintado de preto
   viton:['#5c3027',0,.6,.1,0],
   verde:['#2f9e6b',0,.45,0,0],branco:['#e6e8e4',0,.42,0,0]};
 /* De que é feita cada peça. A primeira regra que servir vale. */
 const REGRAS=[
   // Peças que só existem nas Pop
+  ...(window.MOTO.id==='100'?[[/^(cilindro$|tubo_pair)/,'preto']]:[]),
   ...(window.MOTO.cambio4?[
+  [/^(tampao_(haste|borracha)|diafragma_ar)/,'borracha'],[/^tampa_ar/,'fundido'],[/^(protetor_|batente_|separador_oleo)/,'chapa'],[/^abracadeira_eot/,'escuro'],[/^paraf_/,'zincado'],
   [/^(rolete_(guia|tensor)$|oring_|anel_injetor)/,'borracha'],[/^(tampa_(carb|pinhao|acelerador)|medidor_oleo|sensor_tp|gerador_pulsos|injetor|junta_injetor|isolador$)/,'plastico'],[/^(boia|retentor_mola_kick)/,'nylon'],
   [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura)|afogador|borboleta)/,'latao'],
   [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
@@ -110,10 +113,11 @@ const estudio=(()=>{const c=new T.Scene(),painel=(cor,k,l,a,x,y,z)=>{const m=new
   return new T.PMREMGenerator(render).fromScene(c,.012,.1,60).texture})();
 let ligado=false;
 sol.shadow.mapSize.set(1024,1024);sol.shadow.radius=3;
-function liga(sim){if(sim===ligado)return;ligado=sim;cena.environment=sim?estudio:comum.env;cena.environmentIntensity=sim?1:comum.forca;sol.intensity=sim?2.1:comum.sol;sol.castShadow=sim;render.shadowMap.enabled=sim}
+function liga(sim){if(sim===ligado)return;ligado=sim;cena.environment=sim?estudio:comum.env;cena.environmentIntensity=sim?1:comum.forca;sol.intensity=sim?2.1:comum.sol;sol.castShadow=sim;render.shadowMap.enabled=sim;render.shadowMap.autoUpdate=false}
+// A sombra é calculada uma vez por quadro, mesmo quando o borrão de movimento desenha o motor várias vezes.
 // A luz principal vem de cima e da esquerda de quem olha, com sombra só do tamanho da peça.
 const d=new T.Vector3(),l=new T.Vector3(),a=new T.Vector3();
-function luz(raio){if(!ligado)return;d.copy(cam.position).sub(orb.target);const t=d.length();d.normalize();l.crossVectors(cam.up,d).normalize();a.crossVectors(d,l);
+function luz(raio){if(!ligado)return;render.shadowMap.needsUpdate=true;d.copy(cam.position).sub(orb.target);const t=d.length();d.normalize();l.crossVectors(cam.up,d).normalize();a.crossVectors(d,l);
   sol.position.copy(orb.target).addScaledVector(d,raio*2.2).addScaledVector(l,-raio*2).addScaledVector(a,raio*2.6);
   const s=sol.shadow,c=s.camera;if(c.right!==raio*1.1){c.left=c.bottom=-raio*1.1;c.right=c.top=raio*1.1;c.near=raio*.5;c.far=raio*7;c.updateProjectionMatrix();s.normalBias=raio*.006;s.bias=-.0006}}
 return{veste,liga,luz,get ligado(){return ligado}}};

@@ -274,8 +274,10 @@ const FICA=new Set((MOTO.fica+' virabrequim biela pistao pino anel1 anel2 anel3 
 const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==='tela_oleo');
 const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id).concat(MOTO.cambio.split(' ')));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
+// Nas Pop, o motor fechado aparece com o metal de verdade, como na aba Peças. As outras vistas ficam com as cores de estudo.
+const METAL_FORA=!!MOTO.cambio4;
 function alvos(rapido){
-  const real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real);
+  const fora=METAL_FORA&&S.tela==='func'&&F.vista==='fechado',real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real||fora);
   for(const id in P)REAL.veste(P[id],false);
   if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
@@ -286,7 +288,7 @@ function alvos(rapido){
     if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
-  gas.visible=t;INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);aplicaOp()}
+  gas.visible=t;INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==tr){r.mat.transparent=tr;r.mat.depthWrite=!tr;r.mat.needsUpdate=true}
   r.mat.opacity=r.op;r.o.renderOrder=tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
@@ -501,7 +503,7 @@ function passo(dt,semDesenho){let de=null;
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
-  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
+  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(S.tela==='func'?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
   if(semDesenho)return;if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
