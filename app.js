@@ -432,6 +432,7 @@ let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
 botaoPlay();tamanho();
 abreTela(TELAS.find(t=>ENDERECO[t]===location.hash)||'tempos');
+addEventListener('hashchange',()=>{const t=TELAS.find(t=>ENDERECO[t]===location.hash);if(t&&t!==S.tela)abreTela(t)});
 $('carregando').remove();
 window.__motor={INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
