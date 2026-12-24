@@ -55,7 +55,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 110 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem, quatro marchas e pedal de partida, a injeção eletrônica e cada peça com o nome.'
 },
 125:{
-  nome:'Biz 125', dados:'124,9 cc, 4 marchas, embreagem automática, injeção',
+  nome:'Biz 125', dados:'124,9 cc, 4 marchas, injeção eletrônica',
   marchas:{1:[14,35],2:[20,31],3:[20,23],4:[26,24]},
   primaria:[20,67], pinhao:14, coroa:34, raioRoda:.258,
   molaValvula:26.6, escalaValvula:10, taxa:'9,3',
