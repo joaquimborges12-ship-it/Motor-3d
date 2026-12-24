@@ -96,31 +96,17 @@ th{font-weight:600;color:var(--tinta2)}
 .lista li>button:hover{text-decoration:underline}
 .lista li>button[aria-expanded=true]{font-weight:700}
 .ficha{display:grid;gap:10px;padding:0 0 16px}
-.vistas.duas,.ficha .vistas{grid-template-columns:1fr 1fr}
 body[data-tela=pecas] .aviso-fase{max-width:min(460px,calc(100% - 48px));font-size:clamp(20px,2.4vw,30px)}
 body[data-tela=pecas] .aviso-fase::before{background:#ffb000}
 
 /* Injeção eletrônica */
-.painel button:disabled{opacity:.45;cursor:default}
-.igual button{flex:1}
-.luz{display:flex;align-items:center;gap:10px;font-size:15px}
-.luz i{flex:none;width:18px;height:18px;border-radius:50%;background:#6b5a34;border:2px solid var(--linha)}
-.luz i.acesa{background:#ffb000;box-shadow:0 0 0 4px #ffb00055}
-.estado{min-height:3em}
+.vistas.duas{grid-template-columns:1fr 1fr}
 #painel-injecao .texto{min-height:0}
 #painel-injecao h3{margin-top:6px}
 #painel-injecao .leituras{margin-top:-4px}
-select{display:block;width:100%;min-height:44px;margin-top:4px;padding:8px 10px;border:1px solid var(--tinta2);border-radius:var(--raio);background:var(--papel);color:inherit;font:inherit;font-size:16px}
-.titulo-lista{display:flex;justify-content:space-between;align-items:center;gap:12px}
-#painel-injecao .titulo-lista h3{margin:0}
-.painel .titulo-lista button{min-height:36px;padding:4px 12px;font-size:14px}
 .ficha .leituras dd{white-space:normal;text-align:right}
 .ficha .leituras dt{flex:none;max-width:55%}
 .cuidado{padding:10px 12px;border-radius:var(--raio);background:#fff4dc}
-.textual th,.textual td{text-align:left;vertical-align:top}
-.sintomas div{padding:8px 0;border-top:1px solid var(--linha)}
-.sintomas dt{font-weight:600;font-size:15px}.sintomas dd{font-size:15px;color:var(--tinta2)}
-.fontes{margin:0 0 10px;padding-left:18px;font-size:14px}.fontes li{margin:6px 0}
 .rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .rotulos button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border:1px solid var(--linha);border-radius:6px;background:#ffffffe6;font-size:13px;white-space:nowrap;pointer-events:auto}
 .rotulos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
