@@ -106,7 +106,8 @@ for(const p of pecas){
 /* ---------- Corrente de comando das Pop: passa também pela engrenagem da bomba de óleo e pelo rolete do tensor ----------
    O caminho vem pronto do modelo, em arcos [y, z, raio, ângulo inicial, sentido, comprimento] e retas [y0, z0, y1, z1, comprimento]. */
 function correnteLivre(){
-  const {seg,PIT,N1}=DIM,co=Math.cos(DIM.TILT*GR),se=Math.sin(DIM.TILT*GR);let tot=0;const ini=seg.map(q=>{const a=tot;tot+=q.at(-1);return a});
+  const {seg,PIT,N1}=DIM;let tot=0;   // a malha e o caminho estão os dois no quadro do cilindro
+  const ini=seg.map(q=>{const a=tot;tot+=q.at(-1);return a});
   function no(q,d){if(q.length===5){const l=q[4],y=(q[2]-q[0])/l,z=(q[3]-q[1])/l;return[q[0]+y*d,q[1]+z*d,y,z]}
     const t=q[3]+q[4]*d/q[2],s=q[4];return[q[0]+q[2]*Math.cos(t),q[1]+q[2]*Math.sin(t),-s*Math.sin(t),s*Math.cos(t)]}
   const em=d=>{d=mod(d,tot);let i=seg.length-1;while(i&&ini[i]>d)i--;return no(seg[i],d-ini[i])};
@@ -114,13 +115,13 @@ function correnteLivre(){
       else{d=mod((Math.atan2(z-q[1],y-q[0])-q[3])*q[4],2*Math.PI)*q[2];if(d>l)d=d-l<2*Math.PI*q[2]-d?l:0}
       const p=no(q,d),h=Math.hypot(p[0]-y,p[1]-z);if(h<m){m=h;b=ini[i]+d}});return b}
   const g=P.corrente.o.geometry,pos=g.attributes.position,p0=pos.array,nn=g.attributes.normal,n0=Float32Array.from({length:nn.count*3},(_,i)=>nn.array[i]/127),N=pos.count;
-  const D=new Float32Array(N),H=new Float32Array(N),L=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N),gy=(y,z)=>y*co+z*se,gz=(y,z)=>z*co-y*se;
-  for(let i=0;i<N;i++){const y=gy(p0[i*3+1],p0[i*3+2]),z=gz(p0[i*3+1],p0[i*3+2]),d=acha(y,z),q=em(d),dy=y-q[0],dz=z-q[1],ny=gy(n0[i*3+1],n0[i*3+2]),nz=gz(n0[i*3+1],n0[i*3+2]);
+  const D=new Float32Array(N),H=new Float32Array(N),L=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N);
+  for(let i=0;i<N;i++){const y=p0[i*3+1],z=p0[i*3+2],d=acha(y,z),q=em(d),dy=y-q[0],dz=z-q[1],ny=n0[i*3+1],nz=n0[i*3+2];
     D[i]=d;L[i]=dy*q[2]+dz*q[3];H[i]=dy*q[3]-dz*q[2];A[i]=ny*q[2]+nz*q[3];B[i]=ny*q[3]-nz*q[2]}
   pos.setUsage(35048);nn.setUsage(35048);let ult=null;
   return giro=>{if(!P.corrente.o.visible)return;const an=mod(giro/360*N1*PIT,2*PIT);if(an===ult)return;ult=an;
     for(let i=0;i<N;i++){const q=em(D[i]+an),y=q[0]+L[i]*q[2]+H[i]*q[3],z=q[1]+L[i]*q[3]-H[i]*q[2],a=A[i]*q[2]+B[i]*q[3],b=A[i]*q[3]-B[i]*q[2];
-      p0[i*3+1]=y*co-z*se;p0[i*3+2]=y*se+z*co;nn.array[i*3+1]=127*(a*co-b*se);nn.array[i*3+2]=127*(a*se+b*co)}
+      p0[i*3+1]=y;p0[i*3+2]=z;nn.array[i*3+1]=127*a;nn.array[i*3+2]=127*b}
     pos.needsUpdate=true;nn.needsUpdate=true}}
 /* ---------- Corrente de comando: cada ponto anda sobre o caminho entre as duas engrenagens ---------- */
 const corrente=(()=>{

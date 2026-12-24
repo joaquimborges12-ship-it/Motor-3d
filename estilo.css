@@ -223,4 +223,4 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 }
 @media (max-width:480px){.fases{gap:4px}.painel .fases>button{padding:8px 5px;font-size:11.5px;font-weight:500}}
 @media (max-width:380px){.fases{grid-template-columns:1fr 1fr}.painel .fases>button{padding:8px 10px;font-size:14px}}
-@media (max-width:430px){.topo{gap:8px}.topo h1{font-size:19px;white-space:nowrap}.topo .motos button{padding:0 9px;font-size:15px}.motos.grande button{font-size:16px}}
+@media (max-width:430px){.topo{gap:8px}.topo h1{font-size:19px;white-space:nowrap}.topo h1 button{min-height:48.140625px}.topo .motos button{padding:0 9px;font-size:15px}.motos.grande button{font-size:16px}}
