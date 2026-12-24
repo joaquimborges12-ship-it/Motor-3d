@@ -3,6 +3,7 @@
    estilo.css      = cores e tamanhos
    app.js          = este arquivo: movimento do motor e controles
    som.js          = o som do motor, calculado na hora
+   realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
    motor-modelo.js = as peças em 3D
@@ -220,6 +221,8 @@ const itemDe={},ITENS=[];
 for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.c=c;x.id=x.ids.split(' ')[0];x.mostra=expande(x.ids.split(' '));x.todas=x.mostra.concat(x.outras?x.outras.split(' '):[]);x.qtd=x.q||x.todas.length;ITENS.push(x);
   for(const id of x.todas)if(P[id]){itemDe[id]=x;P[id].p.n=x.n}}
 
+const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f=>abre(bruto,f.c,f.v,1,1,Uint8Array),sombra:f=>abre(bruto,f.o,f.v,1,1,Uint8Array)});
+
 /* ---------- O que aparece ---------- */
 const CASCA=new Set('junta_dir junta_esq junta_tampa junta_carcaca carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando'.split(' '));
 const FICA=new Set('virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro bucha_balanceiro colar_balanceiro chaveta3 porca_balanceiro arruela_porca_bal arruela_bal_a arruela_bal_b mola_encosto anel_elastico_bal mola_am1 mola_am2 borracha1 borracha2 rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana'.split(' '));
@@ -227,6 +230,8 @@ const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==
 const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 function alvos(rapido){
+  const real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real);
+  for(const id in P)REAL.veste(P[id],false);
   if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
   for(const id in P){const r=P[id];
@@ -236,7 +241,7 @@ function alvos(rapido){
     if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
-  gas.visible=t;INJ.arruma();aplicaOp()}
+  gas.visible=t;INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==tr){r.mat.transparent=tr;r.mat.depthWrite=!tr;r.mat.needsUpdate=true}
   r.mat.opacity=r.op;r.o.renderOrder=tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
@@ -244,13 +249,13 @@ function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
 const VISTAS={tempos:{de:[1,-.1,.08],c:[0,-4,97],r:186},fechado:{de:[.8,-1,.45],c:[0,-10,63],r:240},dentro:{de:[.8,-1,.45],c:[0,-10,63],r:240},cambio:{de:[.75,1,.6],c:[-10,48,8],r:165}};
-let viagem=null;
+let viagem=null,raioPeca=100;
 function vistaPeca(){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of L.item.mostra)b.expandByObject(P[id].o);
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
 function enquadra(suave){
   const so=S.tela==='pecas'&&!L.noMotor,v=S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
-  const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
+  if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so||S.tela==='injecao'?v.r*.6:120;orb.maxDistance=so?dist*3:2600;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;$('dica').hidden=true});
@@ -451,7 +456,7 @@ function passo(dt,semDesenho){let de=null;
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
-  orb.update(dt);if(S.tela==='injecao')INJ.nomes();sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4;sol.target.position.copy(orb.target);
+  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
   if(semDesenho)return;if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}

@@ -9,6 +9,7 @@ Site educativo que mostra um motor de moto de 150 cc em 3D, em quatro partes: os
 | `index.html` | Textos e botões da página |
 | `estilo.css` | Cores e tamanhos |
 | `app.js` | Movimento do motor e controles |
+| `realismo.js` | Materiais, luz e sombra das peças na aba Peças |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `motor-modelo.js` | As peças do motor em 3D |
