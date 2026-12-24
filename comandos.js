@@ -85,7 +85,7 @@ const um=s=>$('conteudo').querySelectorAll('.'+s);
 
 /* ---------- Funcionamento ---------- */
 let tempoAviso=0;
-function diz(t,s=4){aviso.textContent=t;aviso.classList.toggle('ve',!!t);tempoAviso=s}
+function diz(t,s=4){if(t)aviso.textContent=t;aviso.classList.toggle('ve',!!t);tempoAviso=s}
 const som=on=>{if(($('f-som').getAttribute('aria-pressed')==='true')!==on)$('f-som').click()};
 let querSom=true;
 function ligaChave(){C.chave=!C.chave;if(C.chave){C.mil=2;if(querSom)som(true);   // o iPhone só libera o som depois de um toque completo, por isso ele é preparado aqui
@@ -100,7 +100,7 @@ function corta(){C.corta=!C.corta;if(C.corta&&F.ligado){$('f-liga').click();diz(
 function marchaPara(m){if(m!==F.marcha){M.trocaMarcha(m);M.alvos()}}
 // O pedal anda uma marcha por vez. Da 1ª para cima ele passa direto pelo neutro, como na moto.
 function pisa(cima){let i=ORDEM.indexOf(F.marcha)+(cima?1:-1);if(!QUATRO&&F.marcha&&ORDEM[i]===0)i+=cima?1:-1;if(ORDEM[i]!=null)marchaPara(ORDEM[i])}
-const toca=(cl,f)=>um(cl).forEach(e=>{e.addEventListener('click',f);e.addEventListener('keydown',k=>{if(e.tagName!=='BUTTON'&&(k.key==='Enter'||k.key===' ')){k.preventDefault();f()}})});
+const toca=(cl,f)=>um(cl).forEach(e=>{e.addEventListener('click',f);e.addEventListener('mousedown',v=>v.preventDefault());e.addEventListener('keydown',k=>{if(e.tagName!=='BUTTON'&&(k.key==='Enter'||k.key===' ')){k.preventDefault();f()}})});
 const segura=(cl,a,s,mexe)=>um(cl).forEach(e=>{e.addEventListener('pointerdown',v=>{v.preventDefault();e.setPointerCapture(v.pointerId);a(v)});for(const n of ['pointerup','pointercancel','lostpointercapture'])e.addEventListener(n,s);if(mexe)e.addEventListener('pointermove',mexe);
   e.addEventListener('keydown',k=>{if((k.key==='Enter'||k.key===' ')){k.preventDefault();if(!k.repeat)a()}});e.addEventListener('keyup',k=>{if(k.key==='Enter'||k.key===' ')s()});e.addEventListener('contextmenu',v=>v.preventDefault())});
 toca('c-chave',ligaChave);toca('c-corta',corta);toca('c-kick',()=>partida(true));toca('c-sobe',()=>pisa(!QUATRO));toca('c-desce',()=>pisa(QUATRO));
