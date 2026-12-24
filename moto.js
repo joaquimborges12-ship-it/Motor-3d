@@ -88,11 +88,14 @@ const MOTOS={
   molaValvula:28.4,              // altura da mola montada, em mm
   escalaValvula:8,               // topo do gráfico das válvulas, em mm
   bomba:-.625, rotorBomba:-.5,   // voltas da bomba de óleo para cada volta do motor
-  partida:[-3.3,13.2],           // engrenagem intermediária e pinhão da partida, para cada volta da movida
+  partida:[-58/15,58/15*5.3],    // engrenagem intermediária e pinhão da partida, para cada volta da movida
   sobe:0,                        // quanto o cabeçote fica mais alto que o da 150, em mm
   fotos:'fotos/',
   vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
-  casca:'',fica:'',cambio:'',
+  // Peças de fora e do câmbio que ficam depois da lista antiga do modelo.
+  casca:'tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  fica:'placas_rol_vira',
+  cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
   resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.'
 },
 160:{
@@ -106,7 +109,7 @@ const MOTOS={
   fotos:'fotos160/',
   vistas:{tempos:{c:[0,-6,106],r:200},motor:{c:[0,-12,71],r:252},cambio:{c:[-10,48,8],r:165}},
   // Peças que só existem na 160: as de fora, as que ficam com o virabrequim e as do câmbio.
-  casca:'tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao tampa_lateral oring_lateral parafuso_tampa parafuso_tampa_lat',
+  casca:'tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao tampa_lateral oring_lateral parafuso_tampa parafuso_tampa_lat suporte_cabo pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
   fica:'contrapeso_a contrapeso_b arruela_bal_esq porca_bal_esq',
   cambio:'guia_pinhao mola_seletor pino_seletor receptor_embreagem arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador interruptor_marcha contato_marcha porca_embreagem',
   textos:{   // troca os textos do index.html, que são os da 150

@@ -292,10 +292,9 @@ const FICA=new Set((MOTO.fica+' virabrequim biela pistao pino anel1 anel2 anel3 
 const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==='tela_oleo');
 const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id).concat(MOTO.cambio.split(' ')));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
-// Nas Pop, o motor fechado aparece com o metal de verdade, como na aba Peças. As outras vistas ficam com as cores de estudo.
-const METAL_FORA=!!MOTO.cambio4;
+// O motor fechado aparece com o metal de verdade, como na aba Peças. As outras vistas ficam com as cores de estudo.
 function alvos(rapido){
-  const fora=METAL_FORA&&S.tela==='func'&&F.vista==='fechado',real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real||fora);
+  const fora=S.tela==='func'&&F.vista==='fechado',real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real||fora);
   for(const id in P)REAL.veste(P[id],false);
   if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
