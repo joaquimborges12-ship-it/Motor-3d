@@ -31,6 +31,8 @@ const M={
   verde:['#2f9e6b',0,.45,0,0],branco:['#e6e8e4',0,.42,0,0]};
 /* De que é feita cada peça. A primeira regra que servir vale. */
 const REGRAS=[
+  // Peças que só existem na Bros 160
+  [/^tampa_pinhao/,'plastico'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
   [/^(carcaca|cabecote|cilindro|suporte_comando|bomba_oleo|acionador)/,'fundido'],[/^(tampa_(cab|dir|esq)|motor_partida)/,'fundido'],
   [/^(pistao|tampa_filtro|cubo_emb|plato|placa_acion)/,'usinado'],[/^rotor_filtro/,'usinado'],[/^campana/,'fundido'],
   [/^(rol_)/,'aco'],[/^(biela|garfo)/,'forjado'],[/^balancim/,'forjado'],[/^(balanceiro|comando|tambor|virabrequim)/,'escuro'],
@@ -45,7 +47,7 @@ const DETALHE={'#d9d7cb':'zincado','#b9965a':'chapa','#f1f4f6':'polido','#f6f4ee
   '#d3d6d8':'usinado','#d3d6d2':'chapa','#c9cdd0':'aco','#c6ccd1':'usinado','#4a4d50':'escuro','#2b2d30':'plastico','#c8512a':'fio','#a8381c':'fio','#2f9e6b':'verde','#dfe3e6':'branco','#eceee6':'branco',
   '#b4b2ac':'chapa','#d0a24a':'latao','#c08a5a':'cobre','#d8d4c4':'zincado','#99a3ac':'engrenagem','#3d454c':'escuro','#d9dee2':'aco','#5f6972':'escuro'};
 /* Eixo em volta do qual a peça foi torneada, para os riscos de usinagem. Quase todas usam o X. */
-const EIXO_Z=/^(valvula|mola_(adm|esc)|prato|trava_(adm|esc)|assento|guia_val|presilha|retentor_(adm|esc)|vela|regulagem|porca_reg|prisioneiro|pistao|anel\d|coxim|oring|arruela_(dreno|eot)|bujao|tela|cilindro|cabecote|junta_(cil|cab|tampa)|tampa_cab|braco_emb)/;
+const EIXO_Z=/^(valvula|mola_(adm|esc)|prato|trava_(adm|esc)|assento|guia_val|presilha|retentor_(adm|esc)|vela|regulagem|porca_reg|prisioneiro|pistao|anel\d|coxim|oring|arruela_(dreno|eot)|bujao|tela|cilindro|cabecote|junta_(cil|cab|tampa)|tampa_cab|braco_emb|arruela_cab|porca_cab|pino_guia|parafuso_lat|parafuso_tampa$)/;
 const linear=h=>new T.Color(h),classe=id=>(REGRAS.find(r=>r[0].test(id))||[0,'aco'])[1];
 
 /* ---------- Superfície: grão da fundição e riscos do torno, calculados no próprio desenho ---------- */

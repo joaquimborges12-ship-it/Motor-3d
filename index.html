@@ -7,12 +7,15 @@
 <meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=425a4740">
+<link rel="stylesheet" href="estilo.css?v=1ce5d826">
 </head>
 <body data-tela="inicio">
 
 <header class="topo">
   <h1><button type="button" id="ir-inicio">MOTOR BROS 150</button></h1>
+  <div class="motos" role="group" aria-label="Escolher a moto">
+    <button type="button" data-moto="150" aria-label="Bros 150">150</button><button type="button" data-moto="160" aria-label="Bros 160">160</button>
+  </div>
   <nav class="abas" role="tablist" aria-label="Partes do site">
     <button role="tab" id="aba-tempos" aria-controls="painel-tempos" aria-selected="false" aria-label="Quatro tempos"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a8 8 0 1 1 3 6M5 21v-4h4M12 8v4l3 2"/></svg><span class="longo">Quatro tempos</span><span class="curto">4 tempos</span></button>
     <button role="tab" id="aba-func" aria-controls="painel-func" aria-selected="false" aria-label="Motor funcionando" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/></svg><span class="longo">Motor funcionando</span><span class="curto">Motor</span></button>
@@ -23,7 +26,12 @@
 
 <!-- ====== Página inicial ====== -->
 <section class="inicio" id="inicio" aria-labelledby="inicio-titulo">
-  <h2 id="inicio-titulo">O que você quer ver?</h2>
+  <div class="inicio-topo">
+    <h2 id="inicio-titulo">O que você quer ver?</h2>
+    <div class="motos grande" role="group" aria-label="Escolher a moto">
+      <button type="button" data-moto="150">Bros 150</button><button type="button" data-moto="160">Bros 160</button>
+    </div>
+  </div>
   <div class="escolhas" id="escolhas">
     <button type="button" data-tela="tempos"><img src="fotos/inicio-tempos.webp" alt=""><span><strong>Quatro tempos</strong><small>O motor cortado ao meio, tempo por tempo</small></span></button>
     <button type="button" data-tela="func"><img src="fotos/inicio-func.webp" alt=""><span><strong>Motor funcionando</strong><small>Ligue, troque de marcha e ouça o som</small></span></button>
@@ -112,11 +120,11 @@
       </div>
 
       <dl class="leituras">
-        <div><dt>Redução primária</dt><dd>20 e 67 dentes</dd></div>
+        <div><dt>Redução primária</dt><dd id="m-primaria">20 e 67 dentes</dd></div>
         <div><dt>Engrenagens da marcha</dt><dd id="l-dentes"></dd></div>
         <div><dt>Voltas do motor para 1 do pinhão</dt><dd id="l-rel"></dd></div>
       </dl>
-      <p class="nota">Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 49 dentes e o raio da roda estimado em 315 mm.</p>
+      <p class="nota" id="m-nota-vel">Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 49 dentes e o raio da roda estimado em 315 mm.</p>
     </div>
 
     <!-- ====== Tela 3: injeção eletrônica (os textos das peças ficam em textos-injecao.js) ====== -->
@@ -144,19 +152,23 @@
       </div>
     </div>
 
-    <footer>Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma moto de 150 cc de 2009 a 2011. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.</footer>
+    <footer id="m-rodape">Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma moto de 150 cc de 2009 a 2011. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.</footer>
   </aside>
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
+<script src="moto.js?v=f7b24c99"></script>
 <script src="biblioteca-3d.js?v=3497f2d1"></script>
-<script src="motor-modelo.js?v=33ac981c"></script>
 <script src="injecao-modelo.js?v=5f8c91eb"></script>
-<script src="textos-pecas.js?v=21508903"></script>
-<script src="textos-injecao.js?v=96023398"></script>
+<script>
+// Baixa só as peças e os textos da moto escolhida em moto.js.
+document.write(MOTO.id==='160'
+  ?'<script src="motor-modelo-160.js?v=37378515"><\/script><script src="textos-pecas-160.js?v=7428705a"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script>'
+  :'<script src="motor-modelo.js?v=33ac981c"><\/script><script src="textos-pecas.js?v=21508903"><\/script><script src="textos-injecao.js?v=96023398"><\/script>');
+</script>
 <script src="som.js?v=f08b12d6"></script>
-<script src="injecao.js?v=976f9a20"></script>
-<script src="realismo.js?v=ae3460e1"></script>
-<script src="app.js?v=484cc6fe"></script>
+<script src="injecao.js?v=ccce4be2"></script>
+<script src="realismo.js?v=c3e4822c"></script>
+<script src="app.js?v=5f7a06d5"></script>
 </body>
 </html>
