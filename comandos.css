@@ -47,7 +47,7 @@
 .por-cima .vistas button{min-height:40px;padding:0 16px;border:0;border-radius:22px;background:none;font-size:14px;font-weight:600}
 .por-cima .vistas button[aria-pressed=true]{background:var(--tinta);color:#fff}
 .por-cima .vistas+.vistas{margin-left:auto}
-.palco #bloco-lento{position:absolute;z-index:3;right:20px;bottom:20px;width:min(300px,calc(100% - 40px));padding:10px 16px 4px;border-radius:16px;background:var(--papel);font-size:14px}
+.palco #bloco-lento{position:absolute;z-index:3;right:20px;bottom:20px;width:min(350px,calc(100% - 40px));padding:10px 16px 4px;border-radius:16px;background:var(--papel);font-size:14px}
 .aviso-moto{position:absolute;z-index:3;left:50%;top:80px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 32px));padding:9px 18px;border-radius:22px;background:var(--tinta);color:#fff;font-weight:600;font-size:15px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso-moto.ve{opacity:1}
 body:not([data-tela=func]) .palco>:is(.por-cima,.aviso-moto,#bloco-lento){display:none}
