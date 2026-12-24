@@ -1,4 +1,4 @@
-/* Motor de moto 150 em 3D
+/* MOTOR BROS 150
    index.html      = textos e botões da página
    estilo.css      = cores e tamanhos
    app.js          = este arquivo: movimento do motor e controles

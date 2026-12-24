@@ -1,11 +1,12 @@
-@font-face{font-family:"Sofia Sans";src:url(fontes/sofia-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-@font-face{font-family:"Sofia Sans Condensed";src:url(fontes/sofia-sans-condensed.woff2) format("woff2");font-weight:700 800;font-display:swap}
+@font-face{font-family:"Inter";src:url(fontes/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Oswald";src:url(fontes/oswald.woff2) format("woff2");font-weight:400 700;font-display:swap}
 /* Cores e tamanhos principais: mude aqui para mudar o site todo. */
 :root{
   color-scheme:light;
-  --destaque:#d1191f;        /* o vermelho do site */
+  --destaque:#d1191f;        /* o vermelho dos botões e da peça escolhida */
+  --faixa:#000000;           /* a faixa de cima */
   --tinta:#17181a; --tinta2:#53565a; --papel:#ffffff; --palco:#f0f0ef; --linha:#dededc; --suave:#f0f0ef;
-  --titulo:"Sofia Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --titulo:"Oswald","Arial Narrow",system-ui,sans-serif;
   --adm:#2a78d6; --esc:#d8573b;
   --fase:#2a78d6;            /* muda sozinha conforme o tempo do motor */
   --raio:12px;
@@ -13,18 +14,18 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);font:17px/1.45 "Sofia Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{display:flex;flex-direction:column;background:var(--papel);color:var(--tinta);font:16px/1.5 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 h1,h2,h3,p,dl,dd,figure{margin:0}
 button,input,output{font:inherit;color:inherit}
 
 .icone{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.topo{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none;height:72px;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));background:var(--destaque);color:#fff}
-.topo h1{font:800 27px/1 var(--titulo);white-space:nowrap}
+.topo{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none;height:72px;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));background:var(--faixa);color:#fff}
+.topo h1{font:600 23px/1.15 var(--titulo);white-space:nowrap}
 .topo h1 button{border:0;background:none;padding:12px 0;font:inherit}
 .abas{display:flex;gap:4px;height:100%}
-.abas button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 18px;font-weight:600}
-@media (hover:hover){.abas button:hover{background:#b01218}}
+.abas button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 16px;font-size:15px;font-weight:600}
+@media (hover:hover){.abas button:hover{background:#2b2b2d}}
 .abas button[aria-selected=true]{background:var(--papel);color:var(--destaque)}
 .curto{display:none}
 .topo :focus-visible{outline-color:#fff;outline-offset:-4px}
@@ -32,18 +33,18 @@ button,input,output{font:inherit;color:inherit}
 
 /* Página inicial e cartões com foto */
 .inicio{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;padding:32px 36px 36px;overflow-y:auto}
-.inicio h2,.cabeca h2{font-size:46px}
+.inicio h2,.cabeca h2{font-size:38px}
 .escolhas{flex:1;min-height:440px;max-height:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .escolhas button{display:flex;flex-direction:column;gap:20px;padding:26px 24px 24px;border:3px solid transparent;border-radius:18px;background:var(--palco);text-align:left}
 .escolhas img{flex:1 1 0;height:0;min-height:0;width:100%;object-fit:contain}
-.escolhas strong{display:block;font:800 31px/1.05 var(--titulo)}
-.escolhas small{display:block;min-height:2.9em;margin-top:6px;font-size:17px;color:var(--tinta2)}
+.escolhas strong{display:block;font:600 27px/1.15 var(--titulo)}
+.escolhas small{display:block;min-height:2.9em;margin-top:6px;font-size:15.5px;color:var(--tinta2)}
 @media (hover:hover){.escolhas button:hover,.cartoes button:hover{border-color:var(--destaque)}}
 .inicio .nota{max-width:none}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .cartoes button{display:flex;flex-direction:column;height:280px;padding:16px 18px;border:3px solid transparent;border-radius:16px;background:var(--palco);text-align:left}
 .cartoes img{flex:1 1 0;height:0;min-height:0;width:100%;margin-bottom:12px;object-fit:contain}
-.cartoes strong{font:700 21px/1.1 var(--titulo)}
+.cartoes strong{font:600 18px/1.15 var(--titulo)}
 .cartoes small{font-size:15px;color:var(--tinta2)}
 
 main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 440px;padding:20px 0 20px 20px}
@@ -54,7 +55,7 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 #cena{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cena:active{cursor:grabbing}
 .carregando{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--tinta2)}
-.aviso-fase{position:absolute;left:24px;top:20px;font:800 clamp(28px,3.2vw,44px)/1.05 var(--titulo);pointer-events:none}
+.aviso-fase{position:absolute;left:24px;top:20px;font:600 clamp(24px,2.8vw,38px)/1.15 var(--titulo);pointer-events:none}
 .aviso-fase::before{content:"";display:block;width:44px;height:6px;margin-bottom:10px;background:var(--fase)}
 .peca{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 170px);padding:8px 14px;border-radius:var(--raio);background:var(--tinta);color:#fff;font-weight:600;border:0;text-align:left}
 .peca u{margin-left:12px;font-weight:400;white-space:nowrap}
@@ -64,8 +65,8 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 .painel{overflow-y:auto;padding:4px 28px 20px}
 .partes .painel{overflow:visible;padding:32px 36px}
 .painel>div{display:grid;gap:16px}
-h2{font:800 30px/1.05 var(--titulo)}
-h3{font:700 20px/1.2 var(--titulo);margin-bottom:-8px}
+h2{font:600 26px/1.15 var(--titulo)}
+h3{font:600 17px/1.2 var(--titulo);margin-bottom:-8px}
 .texto{max-width:60ch;min-height:6em}
 #painel-func .texto{min-height:3em;color:var(--tinta2)}
 .nota,footer{font-size:14px;color:var(--tinta2)}
@@ -80,7 +81,7 @@ button{cursor:pointer}
 .painel .linha-controle .principal{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;min-width:112px}
 .painel :is(.linha-controle,.marchas,.vistas)>button[aria-pressed=true],.painel .manete[aria-pressed=true],.peca-modo button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 
-.fases{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .painel .fases>button{display:grid;justify-items:start;padding:8px 9px;font-size:13px;text-align:left;border-top:4px solid var(--c)}
 .fases b{font-size:18px;line-height:1.2}
 .fases button[data-fase="0"]{--c:#2a78d6}.fases button[data-fase="1"]{--c:#7a5bd0}.fases button[data-fase="2"]{--c:#d9631e}.fases button[data-fase="3"]{--c:#6a737c}
@@ -111,7 +112,7 @@ th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--linha)}
 th{font-weight:600;color:var(--tinta2)}
 
 .velocidade{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.velocidade strong{font:800 76px/.9 var(--titulo);font-variant-numeric:tabular-nums}
+.velocidade strong{font:600 65px/1 var(--titulo);font-variant-numeric:tabular-nums}
 .velocidade p{flex-basis:100%;color:var(--tinta2)}
 .marchas{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 .painel .marchas>button{padding:8px 0;font-size:18px;font-weight:600}
@@ -126,10 +127,10 @@ th{font-weight:600;color:var(--tinta2)}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
 #p-conjunto{display:grid;gap:12px}
 .volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
-#p-conj-nome{font-size:38px;margin-bottom:6px}
+#p-conj-nome{font-size:31px;margin-bottom:6px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 #p-achadas{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-.grade button{display:flex;flex-direction:column;height:156px;padding:12px;border:2px solid var(--linha);border-radius:14px;background:var(--papel);font-weight:600;font-size:15px;line-height:1.2;text-align:left}
+.grade button{display:flex;flex-direction:column;height:156px;padding:12px;border:2px solid var(--linha);border-radius:14px;background:var(--papel);font-weight:600;font-size:13.5px;line-height:1.2;text-align:left}
 .grade img{flex:1 1 0;height:0;min-height:0;width:100%;margin-bottom:8px;object-fit:contain}
 .painel .grade button[aria-pressed=true]{border-color:var(--destaque);color:var(--destaque)}
 .peca-ficha,.peca-modo{display:none}
@@ -137,7 +138,7 @@ th{font-weight:600;color:var(--tinta2)}
 [data-tela=pecas].partes .palco{display:none}
 [data-tela=pecas] #cena{position:static;flex:1 1 0;height:0;min-height:0}
 [data-tela=pecas] .peca-ficha{display:block;min-height:142px;padding:26px 30px 0}
-.peca-ficha h2{font-size:38px;margin-bottom:6px}
+.peca-ficha h2{font-size:32px;margin-bottom:6px}
 .peca-ficha p{max-width:56ch}
 [data-tela=pecas] .peca-modo{display:flex;gap:8px;padding:8px 24px 22px}
 [data-tela=pecas] .dica{bottom:78px}
@@ -171,19 +172,19 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   html,body{height:auto}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .topo{height:auto;padding:env(safe-area-inset-top) 16px 0}
-  .topo h1{font-size:25px}
+  .topo h1{font-size:21px}
   .topo .icone{display:block}
   .longo{display:none}.curto{display:block}
   .abas{position:fixed;left:0;right:0;bottom:0;z-index:5;height:auto;gap:0;padding:0 6px env(safe-area-inset-bottom);background:var(--papel);color:var(--tinta2);border-top:1px solid var(--linha)}
-  .abas button{flex:1;flex-direction:column;justify-content:center;gap:2px;height:66px;padding:0;font-size:14px}
+  .abas button{flex:1;flex-direction:column;justify-content:center;gap:2px;height:66px;padding:0;font-size:13px}
   .abas button:not([aria-selected=true]):hover{background:none}
   .topo .abas :focus-visible{outline-color:var(--destaque)}
   .inicio{padding:20px 16px 24px;gap:16px;overflow:visible}
-  .inicio h2,.cabeca h2{font-size:34px}
+  .inicio h2,.cabeca h2{font-size:28px}
   .escolhas{flex:none;min-height:0;max-height:none;grid-template-columns:minmax(0,1fr);gap:12px}
   .escolhas button{flex-direction:row;align-items:center;gap:18px;min-height:130px;padding:12px 16px}
   .escolhas img{flex:none;width:104px;height:106px}
-  .escolhas strong{font-size:26px}.escolhas small{font-size:16px;line-height:1.3;min-height:0}
+  .escolhas strong{font-size:22px}.escolhas small{font-size:15px;line-height:1.3;min-height:0}
   main{display:block;padding:0}
   .palco{position:sticky;top:0;z-index:2;height:46vh;height:46svh;min-height:260px;border-radius:0}
   .painel,.partes .painel{overflow:visible;padding:18px 16px 28px}
@@ -196,13 +197,15 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .rotulos button{height:24px;padding:0 7px;font-size:12px}
   .cabeca{margin-bottom:16px}.busca{width:100%}
   .cartoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .cartoes button{height:172px;padding:12px 14px}.cartoes img{margin-bottom:8px}.cartoes strong{font-size:19px}
+  .cartoes button{height:172px;padding:12px 14px}.cartoes img{margin-bottom:8px}.cartoes strong{font-size:16.5px}
   [data-tela=pecas] .palco{height:52vh;height:52svh;min-height:340px}
   [data-tela=pecas] .peca-ficha{min-height:124px;padding:14px 16px 0}
-  .peca-ficha h2{font-size:28px;margin-bottom:3px}.peca-ficha p{font-size:16px;line-height:1.3}
+  .peca-ficha h2{font-size:24px;margin-bottom:3px}.peca-ficha p{font-size:15px;line-height:1.3}
   [data-tela=pecas] .peca-modo{padding:6px 12px 12px}
   [data-tela=pecas] .dica{display:none}
   .grade,#p-achadas{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
-  .grade button{height:140px;padding:9px;font-size:14px}
-  #p-conj-nome{font-size:30px}
+  .grade button{height:140px;padding:9px;font-size:12.5px}
+  #p-conj-nome{font-size:25px}
 }
+@media (max-width:480px){.fases{gap:4px}.painel .fases>button{padding:8px 5px;font-size:11.5px;font-weight:500}}
+@media (max-width:380px){.fases{grid-template-columns:1fr 1fr}.painel .fases>button{padding:8px 10px;font-size:14px}}
