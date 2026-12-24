@@ -1,6 +1,6 @@
-# MOTOR POP 100, POP 110i, BROS 150 e BROS 160
+# MOTORES EM 3D: Pop 100, Pop 110i, Bros 150 e Bros 160
 
-Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 e da Bros 160, com um seletor para trocar de moto. Cada motor aparece, em quatro partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e marchas (cinco nas Bros, quatro nas Pop), a injeção eletrônica (ou o carburador, na Pop 100) e as peças, com foto e cada uma em 3D.
+Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 e da Bros 160, cada um com endereço próprio. O site abre na escolha do motor. Cada motor aparece, em quatro partes: os quatro tempos em corte, o motor em funcionamento, com embreagem e marchas (cinco nas Bros, quatro nas Pop), a injeção eletrônica (ou o carburador, na Pop 100) e as peças, com foto e cada uma em 3D.
 
 ## Arquivos
 
@@ -26,7 +26,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 
-Para ver no computador, abra `index.html` com dois cliques. O endereço com `?moto=160` abre direto na Bros 160; `?moto=100` e `?moto=110` abrem nas Pop. Não precisa instalar nada.
+Para ver no computador, abra `index.html` com dois cliques e escolha o motor. Cada um também abre direto pelo endereço: `?moto=100`, `?moto=110`, `?moto=150` ou `?moto=160`. Não precisa instalar nada.
 
 ## O que é medido e o que é estimado
 

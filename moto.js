@@ -9,6 +9,7 @@
 'use strict';
 const MOTOS={
 100:{
+  nome:'Pop 100', dados:'97,1 cc, 4 marchas, carburador',
   marchas:{1:[12,34],2:[17,29],3:[21,26],4:[24,23]},
   primaria:[17,69], pinhao:14, coroa:35, raioRoda:.25,
   molaValvula:26.6, escalaValvula:8, taxa:'8,8',
@@ -24,7 +25,6 @@ const MOTOS={
   fica:'',cambio:'',
   aba:{nome:'Carburador',curto:'Carburador',cartao:'Cuba, boia, agulha e giclês'},
   textos:{
-    'ir-inicio':'MOTOR POP 100',
     'm-primaria':'17 e 69 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 35 dentes e o raio da roda estimado em 250 mm.',
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma Pop 100 de 2009 a 2011, de 97,1 cc, com carburador. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
@@ -32,6 +32,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 100 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem, quatro marchas e pedal de partida, o carburador por dentro e cada peça com o nome.'
 },
 110:{
+  nome:'Pop 110i', dados:'109,1 cc, 4 marchas, injeção eletrônica',
   marchas:{1:[13,35],2:[18,28],3:[22,25],4:[24,22]},
   primaria:[17,69], pinhao:14, coroa:34, raioRoda:.25,
   molaValvula:26.6, escalaValvula:10, taxa:'9,3',
@@ -46,7 +47,6 @@ const MOTOS={
   fica:'',cambio:'',
   aba:{nome:'Injeção eletrônica',curto:'Injeção',cartao:'Corpo do acelerador, bico e sensores'},
   textos:{
-    'ir-inicio':'MOTOR POP 110i',
     'm-primaria':'17 e 69 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 34 dentes e o raio da roda estimado em 250 mm.',
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma Pop 110i de 2016, de 109,1 cc, com partida a pedal. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
@@ -54,6 +54,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 110 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem, quatro marchas e pedal de partida, a injeção eletrônica e cada peça com o nome.'
 },
 150:{
+  nome:'Bros 150', dados:'149,2 cc, 5 marchas, injeção eletrônica',
   marchas:{1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]},   // dentes: eixo primário, eixo secundário
   primaria:[20,67], pinhao:17, coroa:49, raioRoda:.315,
   molaValvula:28.4,              // altura da mola montada, em mm
@@ -63,9 +64,11 @@ const MOTOS={
   sobe:0,                        // quanto o cabeçote fica mais alto que o da 150, em mm
   fotos:'fotos/',
   vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
-  casca:'',fica:'',cambio:''
+  casca:'',fica:'',cambio:'',
+  resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.'
 },
 160:{
+  nome:'Bros 160', dados:'162,7 cc, 5 marchas, injeção eletrônica',
   marchas:{1:[14,39],2:[16,30],3:[19,27],4:[22,25],5:[28,26]},
   primaria:[22,69], pinhao:16, coroa:48, raioRoda:.315,
   molaValvula:30.7, escalaValvula:10,
@@ -79,7 +82,6 @@ const MOTOS={
   fica:'contrapeso_a contrapeso_b arruela_bal_esq porca_bal_esq',
   cambio:'guia_pinhao mola_seletor pino_seletor receptor_embreagem arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador interruptor_marcha contato_marcha porca_embreagem',
   textos:{   // troca os textos do index.html, que são os da 150
-    'ir-inicio':'MOTOR BROS 160',
     'm-primaria':'22 e 69 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 48 dentes e o raio da roda estimado em 315 mm.',
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma Bros 160 CBS/ABS, de 162,7 cc. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
@@ -87,15 +89,28 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 160 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.'
 }};
 
-// A escolha fica no endereço (?moto=160) e guardada no navegador. Sem escolha, abre a 150.
-const guarda=v=>{try{if(v)localStorage.setItem('moto',v);return localStorage.getItem('moto')}catch(e){return null}};
-const pedida=(/[?&]moto=(\d+)/.exec(location.search)||[])[1];
-const id=MOTOS[pedida]?pedida:MOTOS[guarda()]?guarda():'150';
-if(MOTOS[pedida])guarda(pedida);
-window.MOTO=Object.assign({id},MOTOS[id]);
+// Cada motor tem o próprio endereço (?moto=160). Sem motor no endereço, abre a escolha.
+// Endereços antigos, só com a tela (#pecas), continuam abrindo a Bros 150.
+const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.search)||[])[1];
+const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null, M=id&&MOTOS[id];
+window.MOTO=Object.assign({id},M);
 
-// Troca de moto: guarda a escolha e abre a página de novo na mesma tela.
-window.MOTO.troca=novo=>{if(novo===id||!MOTOS[novo])return;guarda(novo);
-  const q=location.search.replace(/([?&])moto=\d*&?/,'$1').replace(/[?&]$/,'');
-  location.href=location.pathname+q+(q?'&':'?')+'moto='+novo+location.hash};
+// Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela.
+function cartoes(caixa,tela){caixa.replaceChildren();for(const k in MOTOS){const x=MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
+  a.href='?moto='+k+tela;i.src=x.fotos+'inicio-func.webp';i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
+  if(k===id){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
+  caixa.append(a)}}
+
+if(!id){$('escolha').hidden=false;cartoes($('escolha').querySelector('.motores'),'')}
+else{
+  // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
+  document.body.dataset.tela='inicio';$('inicio').hidden=/^#(?!inicio)/.test(location.hash);
+  document.title='Motor '+M.nome+' em 3D';document.querySelector('meta[name=description]').content=M.resumo;
+  $('ir-inicio').textContent='MOTOR '+M.nome.replace(/^\w+/,p=>p.toUpperCase());$('inicio-dados').textContent=M.nome+': '+M.dados;
+  for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
+  for(const k in M.textos)$(k).textContent=M.textos[k];
+  if(M.aba){const a=$('aba-injecao'),c=document.querySelector('#escolhas [data-tela=injecao]');a.setAttribute('aria-label',M.aba.nome);a.querySelector('.longo').textContent=M.aba.nome;a.querySelector('.curto').textContent=M.aba.curto;c.querySelector('strong').textContent=M.aba.nome;c.querySelector('small').textContent=M.aba.cartao}
+  const janela=$('troca');$('trocar').hidden=false;
+  $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/')[0]);janela.showModal()};
+  $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}
 })();
