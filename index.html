@@ -7,7 +7,7 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=36f70688">
+<link rel="stylesheet" href="estilo.css?v=417b816f">
 </head>
 <body data-tela="escolha">
 
@@ -47,7 +47,14 @@
 
 <main id="conteudo" hidden>
   <section class="palco" aria-label="Motor em 3D">
-    <div class="peca-ficha" id="p-ficha"><h2 id="p-nome" aria-live="polite"></h2><p id="p-texto"></p><p class="nota" id="p-qtd"></p></div>
+    <div class="peca-ficha" id="p-ficha"><h2 id="p-nome" aria-live="polite"></h2><p id="p-texto"></p><p class="nota" id="p-qtd"></p>
+      <div class="p-local"><span>Localização</span><strong id="p-local"></strong><button type="button" id="p-editar">Editar</button></div>
+      <form id="p-form" hidden>
+        <label>Nome da peça<input id="p-ed-nome" maxlength="90" autocomplete="off"></label>
+        <label>Localização<input id="p-ed-local" maxlength="60" autocomplete="off" autocapitalize="characters" placeholder="Em branco"></label>
+        <div class="p-botoes"><button type="submit" class="principal">Salvar</button><button type="button" id="p-cancela">Cancelar</button><button type="button" id="p-original">Voltar ao original</button></div>
+        <p class="nota" id="p-erro" role="alert" hidden>O navegador não deixou guardar. Saia da navegação privada e tente de novo.</p>
+      </form></div>
     <canvas id="cena" tabindex="0" aria-label="Motor em 3D. Arraste para girar e toque em uma peça para ver o nome."></canvas>
     <p id="carregando" class="carregando">Carregando o motor…</p>
     <div class="aviso-fase" id="aviso" aria-live="polite" hidden></div>
@@ -148,6 +155,8 @@
         <p class="nota" id="p-conta" role="status"></p>
         <div class="cartoes" id="p-conjuntos"></div>
         <div class="grade" id="p-achadas" hidden></div>
+        <div class="p-copias"><p class="nota" id="p-copia-nota" role="status">Os nomes e as localizações que você mudar ficam guardados só neste aparelho. Salve uma cópia para não perder ou para levar para outro aparelho.</p>
+          <div class="p-botoes"><button type="button" id="p-copia">Salvar cópia</button><button type="button" id="p-abre">Abrir cópia</button></div><input type="file" id="p-arquivo" accept=".json,application/json" hidden></div>
       </div>
       <div id="p-conjunto" hidden>
         <button type="button" class="volta" id="p-volta"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas as partes</button>
@@ -169,7 +178,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   110:'<script src="motor-modelo-110.js?v=19acd002"><\/script><script src="textos-pecas-110.js?v=2beb048b"><\/script><script src="textos-injecao-110.js?v=4fd8ec49"><\/script>',
   150:'<script src="motor-modelo.js?v=33ac981c"><\/script><script src="textos-pecas.js?v=21508903"><\/script><script src="textos-injecao.js?v=96023398"><\/script>',
   160:'<script src="motor-modelo-160.js?v=37378515"><\/script><script src="textos-pecas-160.js?v=7428705a"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=1876ff6b"><\/script>':'<script src="injecao-modelo.js?v=5f8c91eb"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=a720c835"><\/script><script src="app.js?v=769a7d53"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=1876ff6b"><\/script>':'<script src="injecao-modelo.js?v=5f8c91eb"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=a720c835"><\/script><script src="locais-pecas.js?v=a68c7237"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="app.js?v=61571666"><\/script>');
 </script>
 </body>
 </html>
