@@ -1,9 +1,10 @@
-/* Qual moto o site mostra: Pop 100, Pop 110i, Bros 150 ou Bros 160.
+/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150 ou Bros 160.
    Aqui ficam os números e os textos que mudam de uma moto para a outra. As peças ficam em:
      Bros 150: motor-modelo.js,     textos-pecas.js,     textos-injecao.js     e pasta fotos/
      Bros 160: motor-modelo-160.js, textos-pecas-160.js, textos-injecao-160.js e pasta fotos160/
      Pop 100:  motor-modelo-100.js, textos-pecas-100.js, textos-injecao-100.js e pasta fotos100/
      Pop 110i: motor-modelo-110.js, textos-pecas-110.js, textos-injecao-110.js e pasta fotos110/
+     Biz 125:  motor-modelo-125.js, textos-pecas-125.js, textos-injecao-125.js e pasta fotos125/
    Só os arquivos da moto escolhida são baixados. */
 (function(){
 'use strict';
@@ -52,6 +53,33 @@ const MOTOS={
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma Pop 110i de 2016, de 109,1 cc, com partida a pedal. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
   },
   resumo:'Explore em 3D um motor de moto de 110 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem, quatro marchas e pedal de partida, a injeção eletrônica e cada peça com o nome.'
+},
+125:{
+  nome:'Biz 125', dados:'124,9 cc, 4 marchas, injeção eletrônica',
+  marchas:{1:[14,35],2:[20,31],3:[20,23],4:[26,24]},
+  primaria:[20,67], pinhao:14, coroa:34, raioRoda:.258,
+  molaValvula:26.6, escalaValvula:10, taxa:'9,3',
+  bomba:-20/36, rotorBomba:-20/36*.875,
+  sobe:0,
+  fotos:'fotos125/',
+  vistas:{tempos:{c:[0,-102,22],r:182},motor:{c:[0,-40,34],r:250},cambio:{c:[-20,55,-5],r:190}},
+  cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
+    livres:{1:'movida',2:'motora',3:'motora',4:'movida'},
+    kick:14/22,engata:-2.1},
+  // Embreagem centrífuga: a rotação em que os contrapesos começam a encostar e a rotação em que já não patinam. As duas são estimadas.
+  centrifuga:[1800,3200],
+  // Partida elétrica: voltas da engrenagem redutora e do pinhão do motor de partida para cada volta do virabrequim.
+  partida:[-57/17,57/17*57/10],
+  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor protetor_dir parafusos_protetor tampa_pinhao parafusos_tampa_pinhao tampao_30 oring_30 tampao_14 oring_14 tampa_valvula_adm tampa_valvula_esc oring_valvula_adm oring_valvula_esc parafusos_tampa_valvula_adm parafusos_tampa_valvula_esc tampa_lateral oring_lateral arruela_longo suporte_escudo_esq suporte_escudo_dir borracha_suporte_esq borracha_suporte_dir bucha_suporte_esq bucha_suporte_dir parafuso_suporte_esq parafuso_suporte_dir',
+  fica:'',
+  cambio:'motora_bomba pino_motora_bomba placa_centrifuga embreagem_interna contrapesos borrachas_centrifuga molas_centrifuga assento_friccao mola_friccao placa_lateral presilhas_centrifuga arruela_trava arruela_centrifuga junta_filtro tampa_filtro parafusos_filtro porca_centrifuga carcaca_centrifuga engrenagem_secundaria presilha_secundaria mola_secundaria retentor_secundaria pino_secundaria roletes_catraca molas_catraca arruela_catraca presilha_catraca',
+  aba:{nome:'Injeção eletrônica',curto:'Injeção',cartao:'Corpo do acelerador, bico e sensores'},
+  textos:{
+    'm-primaria':'20 e 67 dentes',
+    'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 34 dentes e o raio da roda estimado em 258 mm. A rotação em que a embreagem centrífuga começa a pegar também é estimada.',
+    'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma Biz 125 de 2009, de 124,9 cc, com partida elétrica e a pedal. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
+  },
+  resumo:'Explore em 3D um motor de moto de 125 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem centrífuga, quatro marchas e partida elétrica ou a pedal, a injeção eletrônica e cada peça com o nome.'
 },
 150:{
   nome:'Bros 150', dados:'149,2 cc, 5 marchas, injeção eletrônica',
