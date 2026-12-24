@@ -1,0 +1,345 @@
+/* Motor de moto 150 em 3D
+   index.html      = textos e botões da página
+   estilo.css      = cores e tamanhos
+   app.js          = este arquivo: movimento do motor e controles
+   motor-modelo.js = as peças em 3D
+   biblioteca-3d.js = Three.js, que desenha o 3D no navegador */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const {grupos,pecas,formas,cores,tabelas:TAB}=window.MOTOR, DIM=TAB.dim, GR=Math.PI/180;
+const num=(v,c=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
+const limita=(v,a,b)=>Math.min(b,Math.max(a,v));
+const mod=(a,b)=>((a%b)+b)%b;
+
+/* ---------- Textos (pode editar à vontade) ---------- */
+const FASES=[
+ {nome:'Admissão',cor:'#2a78d6',titulo:'1º tempo: admissão',texto:'O pistão desce e a válvula de admissão está aberta. A descida puxa a mistura de ar e combustível para dentro do cilindro.'},
+ {nome:'Compressão',cor:'#7a5bd0',titulo:'2º tempo: compressão',texto:'O pistão sobe. Depois que a válvula de admissão termina de fechar, a mistura é apertada em um espaço 9,5 vezes menor e esquenta.'},
+ {nome:'Combustão',cor:'#d9631e',titulo:'3º tempo: combustão',texto:'A vela solta a faísca um pouco antes de o pistão chegar ao alto. A mistura queima e os gases empurram o pistão para baixo. É o único tempo que produz força.'},
+ {nome:'Escape',cor:'#6a737c',titulo:'4º tempo: escape',texto:'A válvula de escape está aberta e o pistão sobe, empurrando para fora os gases queimados. Depois o ciclo recomeça.'}];
+const MARCHAS={1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]};
+const PECAS_MARCHA={1:['eixo_primario','movida1'],2:['motora2','movida2'],3:['motora3','movida3'],4:['motora4','movida4'],5:['motora5','movida5']};
+
+/* ---------- Movimento: contas do motor ---------- */
+// Lê uma tabela de 0 a 720 graus, com um valor a cada 3 graus.
+function le(nome,g){const t=TAB[nome],x=mod(g,720)/3,i=Math.floor(x);return t[i]+(t[Math.min(i+1,240)]-t[i])*(x-i)}
+const alturaPino=g=>DIM.R*Math.cos(g*GR)+Math.sqrt(DIM.L**2-(DIM.R*Math.sin(g*GR))**2);
+
+/* ---------- Cena 3D ---------- */
+const T=window.THREE, tela=$('cena');
+let render;
+try{render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true})}
+catch(e){$('carregando').textContent='Este navegador não conseguiu abrir o 3D. Tente atualizar o navegador ou usar outro aparelho.';return}
+render.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+render.toneMapping=T.NeutralToneMapping; render.toneMappingExposure=1.0;
+render.localClippingEnabled=true;
+const cena=new T.Scene();
+cena.environment=new T.PMREMGenerator(render).fromScene(new T.RoomEnvironment(),.04).texture;
+cena.environmentIntensity=.75;
+const sol=new T.DirectionalLight(0xffffff,1.6);cena.add(sol,sol.target);
+const cam=new T.PerspectiveCamera(30,1,10,5000);
+const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.minDistance=120;orb.maxDistance=1600;
+const motor=new T.Group();motor.rotation.x=-Math.PI/2;cena.add(motor);   // no modelo, Z aponta para cima
+
+/* ---------- Monta as peças ---------- */
+const bruto=(()=>{const s=atob(window.MOTOR.bin),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return T.inflateSync(b)})();
+delete window.MOTOR.bin;
+// Desfaz a compactação: valores guardados como diferença para o anterior.
+function abre(off,qtd,n,larg,Tipo){const tot=qtd*n,u=new Uint8Array(tot*larg);for(let i=0;i<tot;i++)for(let k=0;k<larg;k++)u[i*larg+k]=bruto[off+k*tot+i];
+  const d=new Tipo(u.buffer),o=new Tipo(tot);for(let k=0;k<n;k++){let p=0;for(let i=0;i<qtd;i++){p+=d[k*qtd+i];o[i*n+k]=p;p=o[i*n+k]}}return o}
+const paleta=cores.map(c=>new T.Color(c));
+const geos=formas.map(f=>{const g=new T.BufferGeometry(),q=abre(f.p,f.v,3,2,Int16Array),p=new Float32Array(f.v*3);
+  for(let i=0;i<p.length;i++)p[i]=(q[i]+32767)*f.e+f.m[i%3];
+  g.setAttribute('position',new T.BufferAttribute(p,3));
+  g.setAttribute('normal',new T.BufferAttribute(abre(f.n,f.v,3,1,Int8Array),3,true));
+  g.setIndex(new T.BufferAttribute(abre(f.i,f.t,1,f.w,f.w===4?Uint32Array:Uint16Array),1));
+  if(f.c>=0){const c=abre(f.c,f.v,1,1,Uint8Array),a=new Float32Array(f.v*3);for(let i=0;i<f.v;i++)paleta[c[i]].toArray(a,i*3);g.setAttribute('color',new T.BufferAttribute(a,3))}
+  return g});
+
+// Um grupo para cada movimento. Os grupos seguem a montagem real (o câmbio gira junto com o eixo, etc.).
+const G={'':motor};
+const eixoV={},origV={},_m=new T.Matrix4(),_m2=new T.Matrix4(),_v=new T.Vector3();
+for(const n in grupos){const g=new T.Group();g.matrixAutoUpdate=false;G[n]=g;eixoV[n]=new T.Vector3(...grupos[n].e).normalize();origV[n]=new T.Vector3(...grupos[n].o)}
+for(const n in grupos)G[grupos[n].pai].add(G[n]);
+function gira(n,graus){const g=G[n],o=origV[n];g.matrix.makeRotationAxis(eixoV[n],graus*GR);_v.copy(o).applyMatrix4(g.matrix);g.matrix.setPosition(o.x-_v.x,o.y-_v.y,o.z-_v.z);g.matrixWorldNeedsUpdate=true}
+function desliza(n,mm){const e=eixoV[n];G[n].matrix.makeTranslation(e.x*mm,e.y*mm,e.z*mm);G[n].matrixWorldNeedsUpdate=true}
+function aperta(n,s){ // comprime a mola ao longo do próprio eixo, com a base parada
+  const e=eixoV[n],o=origV[n],k=s-1,m=G[n].matrix,a=[e.x,e.y,e.z],r=[];
+  for(let i=0;i<3;i++){for(let j=0;j<3;j++)r.push((i===j?1:0)+k*a[i]*a[j]);r.push(-k*a[i]*(e.x*o.x+e.y*o.y+e.z*o.z))}
+  m.set(...r,0,0,0,1);G[n].matrixWorldNeedsUpdate=true}
+
+const ACAB={a:[.55,.48],s:[.8,.36],p:[0,.55],b:[0,.85]};  // [metal, aspereza]: alumínio, aço, plástico, borracha
+const corteX=new T.Plane(new T.Vector3(-1,0,0),-.005), semCorte=[], comCorte=[corteX];
+const P={};
+for(const p of pecas){
+  const f=formas[p.f],[me,ro]=ACAB[p.a];
+  const mat=new T.MeshStandardMaterial({color:f.c>=0?0xffffff:cores[p.c],vertexColors:f.c>=0,metalness:me,roughness:ro});
+  const o=new T.Mesh(geos[p.f],mat);o.matrixAutoUpdate=false;o.matrix.fromArray(p.m);o.userData.peca=p;G[p.g].add(o);
+  const r={p,o,mat,op:1,alvo:1,face:null};P[p.id]=r;
+  geos[p.f].computeBoundingBox();const b=geos[p.f].boundingBox.clone().applyMatrix4(o.matrix);r.fora=b.min.x>=-.02;
+  if(p.k){ // face plana do corte
+    const q=abre(p.k.p,p.k.v,2,2,Int16Array),v=new Float32Array(p.k.v*3),n=new Float32Array(p.k.v*3);
+    for(let i=0;i<p.k.v;i++){v[i*3+1]=q[i*2]/100;v[i*3+2]=q[i*2+1]/100;n[i*3]=1}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setAttribute('normal',new T.BufferAttribute(n,3));g.setIndex(new T.BufferAttribute(abre(p.k.i,p.k.t,1,2,Uint16Array),1));
+    r.face=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color(cores[p.c]).multiplyScalar(.92),metalness:0,roughness:.9,side:T.DoubleSide}));r.face.userData.peca=p;G[p.g].add(r.face)}
+}
+
+/* ---------- Corrente de comando: cada ponto anda sobre o caminho entre as duas engrenagens ---------- */
+const corrente=(()=>{
+  const {r1,r2,ZC,PIT}=DIM,al=Math.asin((r2-r1)/ZC),c=Math.cos(al),s=Math.sin(al),reta=ZC*c,a1=r1*(Math.PI-2*al),a2=r2*(Math.PI+2*al),tot=2*reta+a1+a2;
+  // Começa embaixo, no pinhão, e segue para +Y. Devolve posição e direção no plano (y,z).
+  function em(d){d=mod(d,tot);let x=a1/2;
+    if(d<x){const t=d/r1;return[r1*Math.sin(t),-r1*Math.cos(t),Math.cos(t),Math.sin(t)]}d-=x;
+    if(d<reta)return[r1*c+s*d,-r1*s+c*d,s,c];d-=reta;
+    if(d<a2){const t=-al+d/r2;return[r2*Math.cos(t),ZC+r2*Math.sin(t),-Math.sin(t),Math.cos(t)]}d-=a2;
+    if(d<reta)return[-(r2*c)+s*d,ZC-r2*s-c*d,s,-c];d-=reta;
+    const t=d/r1-(a1/2)/r1;return[r1*Math.sin(t),-r1*Math.cos(t),Math.cos(t),Math.sin(t)]}
+  function acha(y,z){ // ponto mais próximo do caminho
+    let m=1e9,b;const ve=(d)=>{const q=em(d),h=Math.hypot(q[0]-y,q[1]-z);if(h<m){m=h;b=d}};
+    let t=Math.atan2(y,-z);if(Math.abs(t)<=a1/2/r1+1e-6)ve(t*r1);
+    t=Math.atan2(z-ZC,y);if(t<-Math.PI/2)t+=2*Math.PI;if(t>=-al-1e-6&&t<=Math.PI+al+1e-6)ve(a1/2+reta+(t+al)*r2);
+    let d=limita((y-r1*c)*s+(z+r1*s)*c,0,reta-1e-6);ve(a1/2+d);
+    d=limita((y+r2*c)*s-(z-(ZC-r2*s))*c,0,reta-1e-6);ve(a1/2+reta+a2+d);return b}
+  const g=P.corrente.o.geometry,pos=g.attributes.position,p0=pos.array,nn=g.attributes.normal,n0=Float32Array.from({length:nn.count*3},(_,i)=>nn.array[i]/127),N=pos.count;
+  const D=new Float32Array(N),H=new Float32Array(N),L=new Float32Array(N),A=new Float32Array(N),B=new Float32Array(N);
+  for(let i=0;i<N;i++){const y=p0[i*3+1],z=p0[i*3+2],d=acha(y,z),q=em(d),dy=y-q[0],dz=z-q[1];D[i]=d;L[i]=dy*q[2]+dz*q[3];H[i]=dy*q[3]-dz*q[2];A[i]=n0[i*3+1]*q[2]+n0[i*3+2]*q[3];B[i]=n0[i*3+1]*q[3]-n0[i*3+2]*q[2]}
+  pos.setUsage(35048);nn.setUsage(35048);let ult=null;
+  return giro=>{if(!P.corrente.o.visible)return;const an=mod(giro/360*17*PIT,2*PIT);if(an===ult)return;ult=an;
+    for(let i=0;i<N;i++){const q=em(D[i]+an);p0[i*3+1]=q[0]+L[i]*q[2]+H[i]*q[3];p0[i*3+2]=q[1]+L[i]*q[3]-H[i]*q[2];nn.array[i*3+1]=127*(A[i]*q[2]+B[i]*q[3]);nn.array[i*3+2]=127*(A[i]*q[3]-B[i]*q[2])}
+    pos.needsUpdate=true;nn.needsUpdate=true}
+})();
+P.corrente.o.frustumCulled=false;
+
+/* ---------- Gás dentro do cilindro e faísca ---------- */
+const ct=.9659258,st=.2588190, NARC=24;
+const gas=(()=>{const g=new T.BufferGeometry(),v=new Float32Array((NARC+4)*3),ix=[];for(let i=1;i<NARC+3;i++)ix.push(0,i,i+1);
+  g.setAttribute('position',new T.BufferAttribute(v,3));g.setIndex(ix);
+  const o=new T.Mesh(g,new T.MeshBasicMaterial({transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false,toneMapped:false}));o.frustumCulled=false;motor.add(o);return o})();
+const faisca=new T.Mesh(new T.SphereGeometry(3.2,16,12),new T.MeshBasicMaterial({color:0xfffbe0,toneMapped:false,transparent:true}));
+faisca.renderOrder=3;faisca.position.set(-1,-st*(DIM.DECK+8),ct*(DIM.DECK+8))
+motor.add(faisca);
+const C1=new T.Color('#5aa7f2'),C2=new T.Color('#a78bfa'),C3=new T.Color('#ff5a1a'),C4=new T.Color('#9aa0a6'),_c=new T.Color();
+function poeGas(g){
+  const a=mod(g,720),coroa=alturaPino(g)+DIM.CH,v=gas.geometry.attributes.position.array,b=DIM.BORE/2,t0=Math.asin((DIM.DECK-DIM.ZS)/DIM.RS);let k=0;
+  const pt=(y,z)=>{v[k++]=-.25;v[k++]=ct*y-st*z;v[k++]=st*y+ct*z};
+  pt(-b,coroa);pt(b,coroa);for(let i=0;i<=NARC;i++){const t=t0+(Math.PI-2*t0)*i/NARC;pt(DIM.RS*Math.cos(t),DIM.ZS+DIM.RS*Math.sin(t))}pt(-b,coroa);
+  gas.geometry.attributes.position.needsUpdate=true;
+  const queima=limita((a-345)/25,0,1);
+  if(a<180)_c.copy(C1);else if(a<345)_c.copy(C1).lerp(C2,(a-180)/165);else if(a<500)_c.copy(C2).lerp(C3,queima);else if(a<580)_c.copy(C3).lerp(C4,(a-500)/80);else _c.copy(C4).lerp(C1,limita((a-700)/20,0,1));
+  gas.material.color.copy(_c);gas.material.opacity=.5+.35*limita(le('PR',a)/30,0,1);
+  faisca.visible=gas.visible&&a>345&&a<366}
+
+/* ---------- Movimento de tudo que depende do virabrequim ---------- */
+const z0=alturaPino(0), K1=20/67;
+function poeMotor(g){
+  gira('giro',g);
+  gira('cabeca_biela',-Math.asin(DIM.R*Math.sin(g*GR)/DIM.L)/GR-g);
+  desliza('curso_pistao',alturaPino(g)-z0);
+  gira('giro_comando',g/2);
+  const a=le('LA',g)-TAB.LA[0],e=le('LE',g)-TAB.LE[0];
+  desliza('abre_adm',a);desliza('abre_esc',e);
+  gira('gira_balancim_adm',le('RA',g));gira('gira_balancim_esc',le('RE',g));
+  aperta('mola_adm',1-a/28.4);aperta('mola_esc',1-e/28.4);
+  gira('giro_balanceiro',-g);gira('giro_campana',-g*K1);
+  gira('giro_bomba',-.625*g);gira('giro_rotor_ext',-.5*g);
+  corrente(g)}
+
+/* ---------- Câmbio e embreagem ---------- */
+// Posições do tambor seletor: 0 = 1ª, 1 = neutro, 2 a 5 = 2ª a 5ª.
+const GARFOS={m3:[0,0,0,0,-4,4],c4:[-4,0,0,4,0,0],c5:[0,0,4,0,0,0]};
+const rel=m=>MARCHAS[m][1]/MARCHAS[m][0];
+function poeCambio(s){
+  gira('primario',s.prim);gira('saida',s.saida);
+  desliza('embreagem',1.6*s.emb);desliza('empurra_haste',1.6*s.emb);gira('gira_braco',18*s.emb);
+  const i=Math.min(4,Math.floor(s.pos)),f=s.pos-i;
+  for(const k in GARFOS)desliza('engate_'+k,GARFOS[k][i]+(GARFOS[k][i+1]-GARFOS[k][i])*f);
+  const v=k=>GARFOS[k][i]+(GARFOS[k][i+1]-GARFOS[k][i])*f;
+  desliza('desliza_motora3',v('m3'));desliza('desliza_movida4',v('c4'));desliza('desliza_movida5',v('c5'));
+  gira('giro_movida1',-s.prim*14/39);gira('giro_movida2',-s.prim*16/30);gira('giro_movida3',-s.prim*22/31);
+  gira('giro_motora4',-s.saida*28/25);gira('giro_motora5',-s.saida*30/32);
+  gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
+  gira('partida',s.part);gira('partida_int',-4.714286*s.part);gira('partida_motor',14.732143*s.part)}
+
+/* ---------- Estado ---------- */
+const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const S={tela:'tempos',
+  tempos:{giro:20,roda:!parado,vel:60},
+  func:{giro:0,ligado:!parado,ritmo:0,part:0,arr:0,rpm:4000,lento:200,marcha:1,pos:0,emb:0,manete:false,prim:0,saida:0,vprim:0,engatada:1,passo:null,vista:'dentro'}};
+const F=S.func;
+
+function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
+const posDe=m=>m===1?0:m===0?1:m;
+const marchaEm=p=>p===0?1:p===1?0:p;
+
+function andaFunc(dt){
+  F.arr=Math.max(0,F.arr-dt);
+  const quer=F.ligado?1:0;F.ritmo+=limita(quer-F.ritmo,-dt/.8,dt/(F.arr>0?1.2:.6));
+  const w=F.rpm*6/F.lento*F.ritmo;F.giro+=w*dt;if(F.arr>0)F.part+=w*dt;
+  // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
+  const p=F.passo;let puxa=F.manete?1:0;
+  if(p){
+    if(p.t==='aperta'){puxa=1;if(F.emb>.98){p.t='gira';F.engatada=0;p.de=F.pos;p.para=F.pos;p.x=1}}
+    else if(p.t==='gira'){puxa=1;
+      if(p.x>=1){F.pos=p.para;const alvo=posDe(F.marcha);
+        if(F.pos===alvo){F.engatada=F.marcha;F.vprim=0;p.t='solta'}
+        else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.p0=F.prim;
+          if(m){const r=rel(m),passo=m<=3?120*r:120;p.p1=-r*F.saida;p.p1+=Math.round((F.prim-p.p1)/passo)*passo}else p.p1=F.prim}}
+      else{p.x=Math.min(1,p.x+dt/.32);const s=p.x*p.x*(3-2*p.x);F.pos=p.de+(p.para-p.de)*s;F.prim=p.p0+(p.p1-p.p0)*Math.min(1,s*1.6)}}
+    else if(F.emb<.02||F.manete)F.passo=null}
+  F.emb+=limita(puxa-F.emb,-dt/.35,dt/.22);
+  // O eixo primário acompanha o motor quando os discos estão apertados.
+  if(!p||p.t!=='gira'){const solto=F.emb>.5;
+    if(solto)F.vprim*=Math.exp(-dt/(F.engatada?3:1));else F.vprim+=(-w*K1-F.vprim)*(1-Math.exp(-dt*(1-F.emb)*18));
+    const d=F.vprim*dt;F.prim+=d;if(F.engatada)F.saida-=d/rel(F.engatada)}
+}
+
+/* ---------- O que aparece ---------- */
+const CASCA=new Set('junta_dir junta_esq junta_tampa carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando'.split(' '));
+const FICA=new Set('virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana'.split(' '));
+const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==='tela_oleo');
+const CAMBIO=new Set(pecas.filter((p,i)=>FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
+const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
+function alvos(rapido){
+  const t=S.tela==='tempos',v=F.vista;
+  for(const id in P){const r=P[id];
+    r.alvo=t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
+    if(rapido)r.op=r.alvo;
+    r.mat.clippingPlanes=t?comCorte:semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
+    if(r.face)r.face.visible=t;
+    const aceso=!t&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0}
+  gas.visible=t;aplicaOp()}
+function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
+  const tr=r.op<.995;if(r.mat.transparent!==tr){r.mat.transparent=tr;r.mat.depthWrite=!tr;r.mat.needsUpdate=true}
+  r.mat.opacity=r.op;r.o.renderOrder=tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
+
+/* ---------- Câmera ---------- */
+// Direção de onde se olha, centro e raio, nas medidas do modelo.
+const VISTAS={tempos:{de:[1,-.1,.08],c:[0,-4,97],r:186},fechado:{de:[.8,-1,.45],c:[0,12,95],r:205},dentro:{de:[.8,-1,.45],c:[0,12,95],r:205},cambio:{de:[.75,1,.6],c:[-10,62,10],r:148}};
+let viagem=null;
+function enquadra(suave){
+  const v=VISTAS[S.tela==='tempos'?'tempos':F.vista],a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=v.r/Math.sin(Math.min(fv,fh*1.12));
+  const c=new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
+  if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
+orb.addEventListener('start',()=>{viagem=null;$('dica').hidden=true});
+function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h;cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
+new ResizeObserver(tamanho).observe(tela.parentElement);
+
+/* ---------- Tocar em uma peça ---------- */
+const raio=new T.Raycaster();let toque=null,marcada=null,tempoPeca=0;
+tela.addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY]});
+tela.addEventListener('pointerup',e=>{if(!toque||Math.hypot(e.clientX-toque[0],e.clientY-toque[1])>6)return;
+  const q=tela.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
+  const lista=[];for(const id in P){const r=P[id];if(r.o.visible&&r.op>.5)lista.push(r.o);if(r.face&&r.face.visible)lista.push(r.face)}
+  const h=raio.intersectObjects(lista,false).find(x=>S.tela!=='tempos'||x.point.x<=.05);marca(h?h.object.userData.peca:null)});
+function marca(p){if(marcada)marcada=null;const c=$('peca');if(!p){c.hidden=true;alvos();return}
+  marcada=p;c.textContent=p.n;c.hidden=false;$('dica').hidden=true;tempoPeca=6;alvos();const r=P[p.id];r.mat.emissive.set('#ffb000');r.mat.emissiveIntensity=.55;
+  if(r.face){r.face.material.emissive.set('#ffb000');r.face.material.emissiveIntensity=.45}}
+function desmarca(){for(const id in P)if(P[id].face)P[id].face.material.emissiveIntensity=0}
+const _marca=marca;marca=function(p){desmarca();_marca(p)};
+
+/* ---------- Tela 1: controles, leituras e gráficos ---------- */
+let faseAtual=-1;const Q=S.tempos;
+function mostraTempos(){
+  const g=mod(Q.giro,720),f=Math.min(3,Math.floor(g/180));
+  $('t-giro').value=g;$('t-ang').textContent=num(g)+'°';
+  $('l-adm').textContent=num(le('LA',g),1)+' mm';$('l-esc').textContent=num(le('LE',g),1)+' mm';
+  $('l-pis').textContent=num(z0-alturaPino(g),1)+' mm';$('l-pre').textContent=num(le('PR',g),1)+' bar';
+  gValv.cursor(g);gPres.cursor(g);
+  if(f!==faseAtual){faseAtual=f;const x=FASES[f];$('fase-titulo').textContent=x.titulo;$('fase-texto').textContent=x.texto;$('aviso').textContent=x.nome;document.documentElement.style.setProperty('--fase',x.cor);
+    for(const b of $('fases').children)b.setAttribute('aria-pressed',b.dataset.fase==f)}}
+const botaoPlay=()=>{$('t-play').textContent=Q.roda?'Pausar':'Girar'};
+$('t-play').onclick=()=>{Q.roda=!Q.roda;botaoPlay()};
+$('t-giro').oninput=e=>{Q.giro=+e.target.value;Q.roda=false;botaoPlay();mostraTempos()};
+$('t-vel').oninput=e=>{Q.vel=+e.target.value};
+$('fases').onclick=e=>{const b=e.target.closest('button');if(!b)return;Q.giro=+b.dataset.ir;Q.roda=false;botaoPlay();mostraTempos()};
+
+const SVG='http://www.w3.org/2000/svg';
+const el=(n,a,pai,txt)=>{const e=document.createElementNS(SVG,n);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(pai)pai.append(e);return e};
+function grafico(caixa,series,max,marcas,casas,unidade){
+  const L=352,A=132,x0=26,x1=L-6,y0=A-20,y1=8,X=g=>x0+(x1-x0)*g/720,Y=v=>y0-(y0-y1)*v/max;
+  const s=el('svg',{viewBox:`0 0 ${L} ${A}`,role:'img','aria-label':series.map(q=>q.nome).join(' e ')+' ao longo de 720 graus do virabrequim'},caixa);
+  for(const m of marcas){el('line',{x1:x0,x2:x1,y1:Y(m),y2:Y(m),stroke:'#e3e6e8'},s);el('text',{x:x0-6,y:Y(m)+4,'text-anchor':'end'},s,m)}
+  for(let g=0;g<=720;g+=180)el('text',{x:X(g),y:A-4,'text-anchor':g===0?'start':g===720?'end':'middle'},s,g+'°');
+  for(const q of series){el('path',{d:TAB[q.t].map((v,i)=>(i?'L':'M')+X(i*3).toFixed(1)+' '+Y(v).toFixed(1)).join(''),fill:'none',stroke:q.cor,'stroke-width':2,'stroke-linejoin':'round'},s);
+    if(q.rot)el('text',{x:X(q.rot[0]),y:Y(q.rot[1]),'text-anchor':q.rot[2]||'middle',style:'font-weight:600;fill:var(--tinta)'},s,q.nome)}
+  const lin=el('line',{y1:y1,y2:y0,stroke:'#16191d'},s),bol=series.map(q=>el('circle',{r:4.5,fill:q.cor,stroke:'#fff','stroke-width':2},s));
+  const mira=el('line',{y1:y1,y2:y0,stroke:'#565d66',visibility:'hidden'},s),bal=document.createElement('div');bal.className='balao';bal.hidden=true;caixa.append(bal);
+  const de=e=>{const r=s.getBoundingClientRect();return limita(((e.clientX-r.left)/r.width*L-x0)/(x1-x0)*720,0,720)};
+  s.addEventListener('pointermove',e=>{const g=Math.round(de(e));mira.setAttribute('x1',X(g));mira.setAttribute('x2',X(g));mira.setAttribute('visibility','visible');bal.hidden=false;bal.replaceChildren();
+    const t=document.createElement('div');t.textContent=g+'°';bal.append(t);
+    for(const q of series){const d=document.createElement('div'),i=document.createElement('i'),b=document.createElement('b');i.className='cor';i.style.background=q.cor;b.textContent=num(le(q.t,Math.min(g,719.99)),casas)+' '+unidade;d.append(i,b,' '+q.nome);bal.append(d)}
+    const p=X(g)/L*100;bal.style.left=p<50?`calc(${p}% + 10px)`:'';bal.style.right=p<50?'':`calc(${100-p}% + 10px)`});
+  s.addEventListener('pointerleave',()=>{bal.hidden=true;mira.setAttribute('visibility','hidden')});
+  s.addEventListener('click',e=>{Q.giro=de(e);Q.roda=false;botaoPlay();mostraTempos()});
+  return{cursor(g){lin.setAttribute('x1',X(g));lin.setAttribute('x2',X(g));series.forEach((q,i)=>{bol[i].setAttribute('cx',X(g));bol[i].setAttribute('cy',Y(le(q.t,g)))})}}}
+const gValv=grafico($('g-valv'),[{nome:'Admissão',t:'LA',cor:'#2a78d6',rot:[215,6.2,'start']},{nome:'Escape',t:'LE',cor:'#d8573b',rot:[508,6.2,'end']}],8,[0,4,8],1,'mm');
+const gPres=grafico($('g-pres'),[{nome:'Pressão',t:'PR',cor:'#d9631e'}],50,[0,25,50],1,'bar');
+{const t=$('tabela'),lin=(a,tag)=>{const r=t.insertRow();for(const x of a){const c=document.createElement(tag);c.textContent=x;r.append(c)}};
+ lin(['Ângulo','Admissão (mm)','Escape (mm)','Pressão (bar)'],'th');for(let g=0;g<=720;g+=60){const i=g/3;lin([g+'°',num(TAB.LA[i],1),num(TAB.LE[i],1),num(TAB.PR[i],1)],'td')}}
+
+/* ---------- Tela 2: controles ---------- */
+const kmh=()=>F.engatada?F.rpm*17/49*K1/rel(F.engatada)*2*Math.PI*.315*60/1000:0;
+let ultTxt='';
+function mostraFunc(){
+  $('f-liga').textContent=F.ligado?'Desligar o motor':'Ligar o motor';
+  $('f-rpm-v').textContent=num(F.rpm)+' rpm';$('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';
+  for(const b of $('marchas').children)b.setAttribute('aria-pressed',+b.dataset.m===F.marcha);
+  for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
+  $('f-manete').setAttribute('aria-pressed',F.manete);$('f-manete').textContent=F.manete?'Soltar a embreagem':'Apertar a embreagem';
+  const m=F.marcha;
+  $('f-marcha').textContent=m?`Na ${m}ª, a engrenagem de ${MARCHAS[m][0]} dentes gira a de ${MARCHAS[m][1]}. ${F.vista==='cambio'?'As duas estão acesas no desenho.':'Escolha “Só o câmbio” para ver as duas acesas.'}`:'Em neutro, nenhum par de engrenagens prende os dois eixos. O motor gira e a roda não recebe força.';
+  $('l-dentes').textContent=m?MARCHAS[m].join(' e ')+' dentes':'nenhuma';$('l-rel').textContent=m?num(3.35*rel(m),2):'não gira';ultTxt=''}
+function mostraVel(){
+  let v=0,t;const tr=F.passo&&F.passo.t!=='solta';
+  if(tr)t='Embreagem apertada, trocando a marcha.';
+  else if(F.emb>.5)t='Embreagem apertada: o motor gira solto do câmbio.';
+  else if(!F.ligado)t='Motor desligado.';
+  else if(!F.marcha)t='Em neutro.';
+  else{v=kmh()*F.ritmo;t=`O motor leva a moto a esta velocidade em ${F.marcha}ª.`}
+  const k=Math.round(v)+t;if(k===ultTxt)return;ultTxt=k;$('f-kmh').textContent=tr||(F.emb>.5&&F.marcha)?'–':num(v);$('f-estado').textContent=t}
+$('f-liga').onclick=()=>{F.ligado=!F.ligado;if(F.ligado)F.arr=1.1;mostraFunc()};
+$('marchas').onclick=e=>{const b=e.target.closest('button');if(b){trocaMarcha(+b.dataset.m);alvos()}};
+$('f-manete').onclick=()=>{F.manete=!F.manete;mostraFunc()};
+$('f-rpm').oninput=e=>{F.rpm=+e.target.value;mostraFunc()};
+$('f-lento').oninput=e=>{F.lento=+e.target.value;mostraFunc()};
+$('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista];F.vista=b.dataset.v;mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c&&(F.vista==='cambio'||a===VISTAS.cambio))enquadra(true)};
+
+/* ---------- Som (feito na hora, sem arquivo) ---------- */
+let som=null;
+function ligaSom(){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),n=Math.round(c.sampleRate*.08),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
+  let r=0;for(let i=0;i<n;i++){const t=i/n;r=r*.9+(Math.random()*2-1)*.1;d[i]=Math.exp(-t*9)*(Math.sin(2*Math.PI*6*t)+r*3)*.6+r*.25*Math.sin(Math.PI*t)}
+  const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;s.loop=true;f.type='lowpass';f.frequency.value=900;g.gain.value=0;s.connect(f).connect(g).connect(c.destination);s.start();som={c,s,g,f}}
+$('f-som').onclick=()=>{const on=$('f-som').getAttribute('aria-pressed')!=='true';$('f-som').setAttribute('aria-pressed',on);if(on&&!som)ligaSom();if(som)on?som.c.resume():som.c.suspend()};
+function poeSom(){if(!som)return;const r=Math.max(300,F.rpm*F.ritmo),q=som.c.currentTime; // uma explosão a cada duas voltas; o som usa a rotação real
+  som.s.playbackRate.setTargetAtTime(.08*r/120,q,.05);som.f.frequency.setTargetAtTime(500+r*.25,q,.05);som.g.gain.setTargetAtTime(S.tela==='func'?.35*F.ritmo:0,q,.05)}
+
+/* ---------- Troca de tela ---------- */
+function abreTela(t,foco){S.tela=t;document.body.dataset.tela=t;
+  for(const k of['tempos','func']){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t?0:-1;if(k===t&&foco)a.focus();$('painel-'+k).hidden=k!==t}
+  $('aviso').hidden=t!=='tempos';marca(null);alvos(true);enquadra(false);
+  if(t==='tempos'){mostraTempos();poeCambio({prim:0,saida:0,emb:0,pos:1,part:0})}else mostraFunc();
+  try{history.replaceState(null,'',t==='tempos'?'#quatro-tempos':'#funcionando')}catch(e){}}
+$('aba-tempos').onclick=()=>abreTela('tempos');$('aba-func').onclick=()=>abreTela('func');
+document.querySelector('.abas').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')abreTela(S.tela==='tempos'?'func':'tempos',true)};
+$('recentrar').onclick=()=>enquadra(true);
+tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
+  const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});
+
+/* ---------- Relógio ---------- */
+function passo(dt,semDesenho){
+  if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);poeGas(Q.giro)}
+  else{andaFunc(dt);poeMotor(F.giro);poeCambio(F);faisca.visible=false;mostraVel();aplicaOp(dt)}
+  poeSom();
+  if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
+  if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
+  orb.update();sol.position.copy(cam.position);sol.position.y+=300;sol.target.position.copy(orb.target);
+  if(!semDesenho)render.render(cena,cam)}
+let ant=0;
+function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
+botaoPlay();tamanho();
+abreTela(location.hash==='#funcionando'?'func':'tempos');
+$('carregando').remove();
+window.__motor={S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha};
+requestAnimationFrame(quadro);
+})();
