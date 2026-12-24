@@ -1,4 +1,4 @@
-/* Acabamento realista: luz de estúdio, sombra e o material de cada peça. Vale na aba Peças e, nas Pop, no motor fechado.
+/* Acabamento realista: luz de estúdio, sombra e o material de cada peça. Vale na aba Peças e no motor fechado.
    No resto as peças continuam com as cores de estudo (cada marcha com a sua cor, por exemplo). */
 window.criaRealismo=function(app){
 'use strict';
@@ -39,8 +39,9 @@ const REGRAS=[
   [/^(rolete_(guia|tensor)$|oring_|anel_injetor)/,'borracha'],[/^(tampa_(carb|pinhao|acelerador)|medidor_oleo|sensor_tp|gerador_pulsos|injetor|junta_injetor|isolador$)/,'plastico'],[/^(boia|retentor_mola_kick)/,'nylon'],
   [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura)|afogador|borboleta)/,'latao'],
   [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
+  ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
   // Peças que só existem na Bros 160
-  [/^tampa_pinhao/,'plastico'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
+  [/^tampa_pinhao/,window.MOTO.id==='150'?'fundido':'plastico'],[/^suporte_cabo/,'chapa'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
   [/^(carcaca|cabecote|cilindro|suporte_comando|bomba_oleo|acionador)/,'fundido'],[/^(tampa_(cab|dir|esq)|motor_partida)/,'fundido'],
   [/^(pistao|tampa_filtro|cubo_emb|plato|placa_acion)/,'usinado'],[/^rotor_filtro/,'usinado'],[/^campana/,'fundido'],
   [/^(rol_)/,'aco'],[/^(biela|garfo)/,'forjado'],[/^balancim/,'forjado'],[/^(balanceiro|comando|tambor|virabrequim)/,'escuro'],
