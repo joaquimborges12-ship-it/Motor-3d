@@ -20,13 +20,6 @@ const num=(v,c=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFrac
 const limita=(v,a,b)=>Math.min(b,Math.max(a,v));
 const mod=(a,b)=>((a%b)+b)%b;
 
-/* ---------- Escolha da moto ---------- */
-for(const b of document.querySelectorAll('[data-moto]')){b.setAttribute('aria-pressed',b.dataset.moto===MOTO.id);b.onclick=()=>MOTO.troca(b.dataset.moto)}
-for(const k in MOTO.textos)$(k).textContent=MOTO.textos[k];
-if(MOTO.aba){const a=$('aba-injecao'),c=document.querySelector('#escolhas [data-tela=injecao]');a.setAttribute('aria-label',MOTO.aba.nome);a.querySelector('.longo').textContent=MOTO.aba.nome;a.querySelector('.curto').textContent=MOTO.aba.curto;c.querySelector('strong').textContent=MOTO.aba.nome;c.querySelector('small').textContent=MOTO.aba.cartao}
-if(MOTO.id!=='150'){document.title=$('ir-inicio').textContent;document.querySelector('meta[name=description]').content=MOTO.resumo;
-  for(const i of document.querySelectorAll('#escolhas img'))i.src=i.getAttribute('src').replace('fotos/',MOTO.fotos)}
-
 /* ---------- Textos (pode editar à vontade) ---------- */
 const FASES=[
  {nome:'Admissão',cor:'#2a78d6',titulo:'1º tempo: admissão',texto:'O pistão desce e a válvula de admissão está aberta. A descida puxa a mistura de ar e combustível para dentro do cilindro.'},

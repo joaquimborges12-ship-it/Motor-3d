@@ -3,19 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>MOTOR BROS 150</title>
-<meta name="description" content="Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.">
+<title>Motores em 3D: Pop e Bros</title>
+<meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=f89772a0">
+<link rel="stylesheet" href="estilo.css?v=36f70688">
 </head>
-<body data-tela="inicio">
+<body data-tela="escolha">
 
 <header class="topo">
-  <h1><button type="button" id="ir-inicio">MOTOR BROS 150</button></h1>
-  <div class="motos" role="group" aria-label="Escolher a moto">
-    <button type="button" data-moto="100" aria-label="Pop 100">100</button><button type="button" data-moto="110" aria-label="Pop 110i">110</button><button type="button" data-moto="150" aria-label="Bros 150">150</button><button type="button" data-moto="160" aria-label="Bros 160">160</button>
-  </div>
+  <h1><button type="button" id="ir-inicio">MOTORES EM 3D</button></h1>
+  <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Trocar motor</button>
   <nav class="abas" role="tablist" aria-label="Partes do site">
     <button role="tab" id="aba-tempos" aria-controls="painel-tempos" aria-selected="false" aria-label="Quatro tempos"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a8 8 0 1 1 3 6M5 21v-4h4M12 8v4l3 2"/></svg><span class="longo">Quatro tempos</span><span class="curto">4 tempos</span></button>
     <button role="tab" id="aba-func" aria-controls="painel-func" aria-selected="false" aria-label="Motor funcionando" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/></svg><span class="longo">Motor funcionando</span><span class="curto">Motor</span></button>
@@ -24,19 +22,25 @@
   </nav>
 </header>
 
-<!-- ====== Página inicial ====== -->
-<section class="inicio" id="inicio" aria-labelledby="inicio-titulo">
-  <div class="inicio-topo">
-    <h2 id="inicio-titulo">O que você quer ver?</h2>
-    <div class="motos grande" role="group" aria-label="Escolher a moto">
-      <button type="button" data-moto="100">Pop 100</button><button type="button" data-moto="110">Pop 110i</button><button type="button" data-moto="150">Bros 150</button><button type="button" data-moto="160">Bros 160</button>
-    </div>
-  </div>
+<!-- ====== Escolha do motor (os cartões saem de moto.js) ====== -->
+<section class="inicio" id="escolha" aria-labelledby="escolha-titulo" hidden>
+  <h2 id="escolha-titulo">Qual motor você quer ver?</h2>
+  <div class="escolhas motores"></div>
+  <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
+</section>
+<dialog id="troca" aria-labelledby="troca-titulo">
+  <div class="troca-topo"><h2 id="troca-titulo">Trocar motor</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div>
+  <div class="motores"></div>
+</dialog>
+
+<!-- ====== Página inicial de cada motor ====== -->
+<section class="inicio" id="inicio" aria-labelledby="inicio-titulo" hidden>
+  <div class="inicio-topo"><h2 id="inicio-titulo">O que você quer ver?</h2><p id="inicio-dados"></p></div>
   <div class="escolhas" id="escolhas">
-    <button type="button" data-tela="tempos"><img src="fotos/inicio-tempos.webp" alt=""><span><strong>Quatro tempos</strong><small>O motor cortado ao meio, tempo por tempo</small></span></button>
-    <button type="button" data-tela="func"><img src="fotos/inicio-func.webp" alt=""><span><strong>Motor funcionando</strong><small>Ligue, troque de marcha e ouça o som</small></span></button>
-    <button type="button" data-tela="injecao"><img src="fotos/inicio-injecao.webp" alt=""><span><strong>Injeção eletrônica</strong><small>Corpo do acelerador, bico e sensores</small></span></button>
-    <button type="button" data-tela="pecas"><img src="fotos/inicio-pecas.webp" alt=""><span><strong>Peças</strong><small><span id="inicio-conta">Todas as</span> peças com foto, nome e função</small></span></button>
+    <button type="button" data-tela="tempos"><img data-foto="inicio-tempos" alt=""><span><strong>Quatro tempos</strong><small>O motor cortado ao meio, tempo por tempo</small></span></button>
+    <button type="button" data-tela="func"><img data-foto="inicio-func" alt=""><span><strong>Motor funcionando</strong><small>Ligue, troque de marcha e ouça o som</small></span></button>
+    <button type="button" data-tela="injecao"><img data-foto="inicio-injecao" alt=""><span><strong>Injeção eletrônica</strong><small>Corpo do acelerador, bico e sensores</small></span></button>
+    <button type="button" data-tela="pecas"><img data-foto="inicio-pecas" alt=""><span><strong>Peças</strong><small><span id="inicio-conta">Todas as</span> peças com foto, nome e função</small></span></button>
   </div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
@@ -157,19 +161,15 @@
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
-<script src="moto.js?v=b75786e5"></script>
-<script src="biblioteca-3d.js?v=3497f2d1"></script>
+<script src="moto.js?v=42c837fd"></script>
 <script>
-// Baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
-document.write({
+// Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
+if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
   100:'<script src="motor-modelo-100.js?v=0bc9437b"><\/script><script src="textos-pecas-100.js?v=619a2dfa"><\/script><script src="textos-injecao-100.js?v=c7208327"><\/script>',
   110:'<script src="motor-modelo-110.js?v=e2b33e22"><\/script><script src="textos-pecas-110.js?v=e78793a8"><\/script><script src="textos-injecao-110.js?v=cec36e4d"><\/script>',
   150:'<script src="motor-modelo.js?v=33ac981c"><\/script><script src="textos-pecas.js?v=21508903"><\/script><script src="textos-injecao.js?v=96023398"><\/script>',
   160:'<script src="motor-modelo-160.js?v=37378515"><\/script><script src="textos-pecas-160.js?v=7428705a"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=28b1fb79"><\/script>':'<script src="injecao-modelo.js?v=5f8c91eb"><\/script><script src="injecao.js?v=ccce4be2"><\/script>'));
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=28b1fb79"><\/script>':'<script src="injecao-modelo.js?v=5f8c91eb"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=a9b0689c"><\/script><script src="app.js?v=45cd899b"><\/script>');
 </script>
-<script src="som.js?v=f08b12d6"></script>
-<script src="realismo.js?v=a9b0689c"></script>
-<script src="app.js?v=17ddf56d"></script>
 </body>
 </html>
