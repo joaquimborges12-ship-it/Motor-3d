@@ -13,6 +13,8 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Bros 150 
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop, no motor fechado |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
+| `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
+| `edicoes.js` | Guarda no aparelho os nomes e as localizações mudados no site |
 | `motor-modelo.js` | As peças do motor em 3D |
 | `injecao.js` | A aba Injeção eletrônica: corpo do acelerador, sensores e bico |
 | `textos-injecao.js` | Nomes, medidas e explicações da injeção |

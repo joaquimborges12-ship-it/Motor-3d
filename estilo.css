@@ -162,6 +162,20 @@ th{font-weight:600;color:var(--tinta2)}
 [data-tela=pecas] .peca-modo{display:flex;gap:8px;padding:8px 24px 22px}
 [data-tela=pecas] .dica{bottom:78px}
 
+/* Localização e edição da peça */
+.p-local{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
+.p-local span{color:var(--tinta2);font-size:15px}
+.p-local strong{font-size:19px;overflow-wrap:anywhere}
+.p-local .vazio{color:var(--tinta2);font-weight:400;font-size:16px}
+.p-local button,.p-botoes button{min-height:44px;padding:8px 16px;border:2px solid var(--linha);border-radius:var(--raio);background:var(--papel);font-weight:600}
+.p-botoes .principal{background:var(--destaque);border-color:var(--destaque);color:#fff}
+.p-botoes{display:flex;flex-wrap:wrap;gap:8px}
+#p-form{max-width:560px;margin-top:4px}
+#p-form label{display:block;margin-bottom:10px;font-weight:600;font-size:15px}
+#p-form input{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:2px solid var(--linha);border-radius:var(--raio);background:var(--papel);font-size:16px;font-weight:400}
+#p-form[hidden],.p-botoes button[hidden],.editando :is(h2,#p-texto,#p-qtd,.p-local){display:none}
+.p-copias{margin-top:28px;max-width:560px}.p-copias .nota{margin-bottom:10px}
+
 /* Injeção eletrônica */
 .vistas.duas{grid-template-columns:1fr 1fr}
 .lista h3{margin:18px 0 6px}
@@ -223,8 +237,9 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .cabeca{margin-bottom:16px}.busca{width:100%}
   .cartoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
   .cartoes button{height:172px;padding:12px 14px}.cartoes img{margin-bottom:8px}.cartoes strong{font-size:16.5px}
-  [data-tela=pecas] .palco{height:52vh;height:52svh;min-height:340px}
+  [data-tela=pecas] .palco{height:58vh;height:58svh;min-height:400px}
   [data-tela=pecas] .peca-ficha{min-height:124px;padding:14px 16px 0}
+  [data-tela=pecas] .palco:has(.editando){height:auto}[data-tela=pecas] .editando~#cena{flex:0 0 200px}
   .peca-ficha h2{font-size:24px;margin-bottom:3px}.peca-ficha p{font-size:15px;line-height:1.3}
   [data-tela=pecas] .peca-modo{padding:6px 12px 12px}
   [data-tela=pecas] .dica{display:none}
