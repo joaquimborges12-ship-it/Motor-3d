@@ -1,21 +1,29 @@
-/* MOTOR BROS 150
+/* MOTOR BROS
    index.html      = textos e botões da página
    estilo.css      = cores e tamanhos
    app.js          = este arquivo: movimento do motor e controles
+   moto.js         = a escolha entre Bros 150 e Bros 160 e os números de cada uma
    som.js          = o som do motor, calculado na hora
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
    motor-modelo.js = as peças em 3D
+   (os arquivos com 160 no nome são os da Bros 160)
    injecao.js, textos-injecao.js e injecao-modelo.js = a aba Injeção eletrônica
    biblioteca-3d.js = Three.js, que desenha o 3D no navegador */
 (function(){
 'use strict';
 const $=id=>document.getElementById(id);
-const {grupos,pecas,formas,cores,tabelas:TAB}=window.MOTOR, DIM=TAB.dim, GR=Math.PI/180;
+const MOTO=window.MOTO, {grupos,pecas,formas,cores,tabelas:TAB}=window.MOTOR, DIM=TAB.dim, GR=Math.PI/180;
 const num=(v,c=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
 const limita=(v,a,b)=>Math.min(b,Math.max(a,v));
 const mod=(a,b)=>((a%b)+b)%b;
+
+/* ---------- Escolha da moto ---------- */
+for(const b of document.querySelectorAll('[data-moto]')){b.setAttribute('aria-pressed',b.dataset.moto===MOTO.id);b.onclick=()=>MOTO.troca(b.dataset.moto)}
+for(const k in MOTO.textos)$(k).textContent=MOTO.textos[k];
+if(MOTO.id!=='150'){document.title=$('ir-inicio').textContent;document.querySelector('meta[name=description]').content=MOTO.resumo;
+  for(const i of document.querySelectorAll('#escolhas img'))i.src=i.getAttribute('src').replace('fotos/',MOTO.fotos)}
 
 /* ---------- Textos (pode editar à vontade) ---------- */
 const FASES=[
@@ -23,7 +31,7 @@ const FASES=[
  {nome:'Compressão',cor:'#7a5bd0',titulo:'2º tempo: compressão',texto:'O pistão sobe. Depois que a válvula de admissão termina de fechar, a mistura é apertada em um espaço 9,5 vezes menor e esquenta.'},
  {nome:'Combustão',cor:'#d9631e',titulo:'3º tempo: combustão',texto:'A vela solta a faísca um pouco antes de o pistão chegar ao alto. A mistura queima e os gases empurram o pistão para baixo. É o único tempo que produz força.'},
  {nome:'Escape',cor:'#6a737c',titulo:'4º tempo: escape',texto:'A válvula de escape está aberta e o pistão sobe, empurrando para fora os gases queimados. Depois o ciclo recomeça.'}];
-const MARCHAS={1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]};
+const MARCHAS=MOTO.marchas;
 const PECAS_MARCHA={1:['eixo_primario','movida1'],2:['motora2','movida2'],3:['motora3','movida3'],4:['motora4','movida4'],5:['motora5','movida5']};
 
 /* ---------- Movimento: contas do motor ---------- */
@@ -137,7 +145,7 @@ function poeGas(g){
   faisca.visible=gas.visible&&a>345&&a<366}
 
 /* ---------- Movimento de tudo que depende do virabrequim ---------- */
-const z0=alturaPino(0), K1=20/67;
+const z0=alturaPino(0), K1=MOTO.primaria[0]/MOTO.primaria[1];
 function poeMotor(g){
   gira('giro',g);
   gira('cabeca_biela',-Math.asin(DIM.R*Math.sin(g*GR)/DIM.L)/GR-g);
@@ -146,9 +154,9 @@ function poeMotor(g){
   const a=le('LA',g)-TAB.LA[0],e=le('LE',g)-TAB.LE[0];
   desliza('abre_adm',a);desliza('abre_esc',e);
   gira('gira_balancim_adm',le('RA',g));gira('gira_balancim_esc',le('RE',g));
-  aperta('mola_adm',1-a/28.4);aperta('mola_esc',1-e/28.4);
+  aperta('mola_adm',1-a/MOTO.molaValvula);aperta('mola_esc',1-e/MOTO.molaValvula);
   gira('giro_balanceiro',-g);gira('giro_campana',-g*K1);
-  gira('giro_bomba',-.625*g);gira('giro_rotor_ext',-.5*g);
+  gira('giro_bomba',MOTO.bomba*g);gira('giro_rotor_ext',MOTO.rotorBomba*g);
   corrente(g)}
 
 /* ---------- Câmbio e embreagem ---------- */
@@ -162,10 +170,10 @@ function poeCambio(s){
   for(const k in GARFOS)desliza('engate_'+k,GARFOS[k][i]+(GARFOS[k][i+1]-GARFOS[k][i])*f);
   const v=k=>GARFOS[k][i]+(GARFOS[k][i+1]-GARFOS[k][i])*f;
   desliza('desliza_motora3',v('m3'));desliza('desliza_movida4',v('c4'));desliza('desliza_movida5',v('c5'));
-  gira('giro_movida1',-s.prim*14/39);gira('giro_movida2',-s.prim*16/30);gira('giro_movida3',-s.prim*22/31);
-  gira('giro_motora4',-s.saida*28/25);gira('giro_motora5',-s.saida*30/32);
+  for(const m of [1,2,3])gira('giro_movida'+m,-s.prim*MARCHAS[m][0]/MARCHAS[m][1]);
+  for(const m of [4,5])gira('giro_motora'+m,-s.saida*MARCHAS[m][1]/MARCHAS[m][0]);
   gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
-  gira('partida',s.part);gira('partida_int',-3.3*s.part);gira('partida_motor',13.2*s.part);
+  gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part);
   gira('pedal_gira',s.pedal||0)}
 
 /* ---------- Estado ---------- */
@@ -224,10 +232,10 @@ for(const c of window.PECAS)for(const x of c.itens){x.conjunto=c.conjunto;x.c=c;
 const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f=>abre(bruto,f.c,f.v,1,1,Uint8Array),sombra:f=>abre(bruto,f.o,f.v,1,1,Uint8Array)});
 
 /* ---------- O que aparece ---------- */
-const CASCA=new Set('junta_dir junta_esq junta_tampa junta_carcaca carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando'.split(' '));
-const FICA=new Set('virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro bucha_balanceiro colar_balanceiro chaveta3 porca_balanceiro arruela_porca_bal arruela_bal_a arruela_bal_b mola_encosto anel_elastico_bal mola_am1 mola_am2 borracha1 borracha2 rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana'.split(' '));
+const CASCA=new Set((MOTO.casca+' junta_dir junta_esq junta_tampa junta_carcaca carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando').split(' '));
+const FICA=new Set((MOTO.fica+' virabrequim biela pistao pino anel1 anel2 anel3 trava_pino1 trava_pino2 pinhao eng_motora eng_movida eng_primaria balanceiro bucha_balanceiro colar_balanceiro chaveta3 porca_balanceiro arruela_porca_bal arruela_bal_a arruela_bal_b mola_encosto anel_elastico_bal mola_am1 mola_am2 borracha1 borracha2 rol_vira0 rol_vira1 rol_bal0 rol_bal1 campana').split(' '));
 const iCamb=pecas.findIndex(p=>p.id==='campana'), iFim=pecas.findIndex(p=>p.id==='tela_oleo');
-const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id));
+const CAMBIO=new Set(pecas.filter((p,i)=>p.id==='pedal'||FICA.has(p.id)||(i>=iCamb&&i<iFim)).map(p=>p.id).concat(MOTO.cambio.split(' ')));
 const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 function alvos(rapido){
   const real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real);
@@ -248,7 +256,7 @@ function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo
 
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
-const VISTAS={tempos:{de:[1,-.1,.08],c:[0,-4,97],r:186},fechado:{de:[.8,-1,.45],c:[0,-10,63],r:240},dentro:{de:[.8,-1,.45],c:[0,-10,63],r:240},cambio:{de:[.75,1,.6],c:[-10,48,8],r:165}};
+const VISTAS={tempos:{de:[1,-.1,.08],...MOTO.vistas.tempos},fechado:{de:[.8,-1,.45],...MOTO.vistas.motor},dentro:{de:[.8,-1,.45],...MOTO.vistas.motor},cambio:{de:[.75,1,.6],...MOTO.vistas.cambio}};
 let viagem=null,raioPeca=100;
 function vistaPeca(){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of L.item.mostra)b.expandByObject(P[id].o);
@@ -310,13 +318,13 @@ function grafico(caixa,series,max,marcas,casas,unidade){
   s.addEventListener('pointerleave',()=>{bal.hidden=true;mira.setAttribute('visibility','hidden')});
   s.addEventListener('click',e=>{Q.giro=de(e);Q.roda=false;botaoPlay();mostraTempos()});
   return{cursor(g){lin.setAttribute('x1',X(g));lin.setAttribute('x2',X(g));series.forEach((q,i)=>{bol[i].setAttribute('cx',X(g));bol[i].setAttribute('cy',Y(le(q.t,g)))})}}}
-const gValv=grafico($('g-valv'),[{nome:'Admissão',t:'LA',cor:'#2a78d6',rot:[215,6.2,'start']},{nome:'Escape',t:'LE',cor:'#d8573b',rot:[508,6.2,'end']}],8,[0,4,8],1,'mm');
+const gValv=grafico($('g-valv'),[{nome:'Admissão',t:'LA',cor:'#2a78d6',rot:[215,6.2,'start']},{nome:'Escape',t:'LE',cor:'#d8573b',rot:[508,6.2,'end']}],MOTO.escalaValvula,[0,MOTO.escalaValvula/2,MOTO.escalaValvula],1,'mm');
 const gPres=grafico($('g-pres'),[{nome:'Pressão',t:'PR',cor:'#d9631e'}],50,[0,25,50],1,'bar');
 {const t=$('tabela'),lin=(a,tag)=>{const r=t.insertRow();for(const x of a){const c=document.createElement(tag);c.textContent=x;r.append(c)}};
  lin(['Ângulo','Admissão (mm)','Escape (mm)','Pressão (bar)'],'th');for(let g=0;g<=720;g+=60){const i=g/3;lin([g+'°',num(TAB.LA[i],1),num(TAB.LE[i],1),num(TAB.PR[i],1)],'td')}}
 
 /* ---------- Tela 2: controles ---------- */
-const kmh=()=>F.engatada?F.rpm*17/49*K1/rel(F.engatada)*2*Math.PI*.315*60/1000:0;
+const kmh=()=>F.engatada?F.rpm*MOTO.pinhao/MOTO.coroa*K1/rel(F.engatada)*2*Math.PI*MOTO.raioRoda*60/1000:0;
 let ultTxt='';
 function mostraFunc(){
   $('f-liga').textContent=F.ligado?'Desligar o motor':'Ligar o motor';
@@ -327,7 +335,7 @@ function mostraFunc(){
   $('f-manete').setAttribute('aria-pressed',F.manete);$('f-manete').textContent=F.manete?'Soltar a embreagem':'Apertar a embreagem';
   const m=F.marcha;
   $('f-marcha').textContent=m?`Na ${m}ª, a engrenagem de ${MARCHAS[m][0]} dentes gira a de ${MARCHAS[m][1]}. ${F.vista==='cambio'?'As duas estão acesas no desenho.':'Escolha “Só o câmbio” para ver as duas acesas.'}`:'Em neutro, nenhum par de engrenagens prende os dois eixos. O motor gira e a roda não recebe força.';
-  $('l-dentes').textContent=m?MARCHAS[m].join(' e ')+' dentes':'nenhuma';$('l-rel').textContent=m?num(3.35*rel(m),2):'não gira';ultTxt=''}
+  $('l-dentes').textContent=m?MARCHAS[m].join(' e ')+' dentes':'nenhuma';$('l-rel').textContent=m?num(rel(m)/K1,2):'não gira';ultTxt=''}
 function mostraVel(){
   let v=0,t;const tr=F.passo&&F.passo.t!=='solta';
   if(tr)t='Embreagem apertada, trocando a marcha.';
@@ -349,7 +357,7 @@ $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
 /* ---------- Tela 4: peças, com fotos ----------
    Primeiro a parte do motor, depois as peças dela. As fotos ficam na pasta fotos, com o nome da peça no 3D. */
 const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src='fotos/'+nome+'.webp';return i};
+const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src=MOTO.fotos+nome+'.webp';return i};
 function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,x.id);cria('span',b,x.n);b.onclick=clique;return b}
 $('inicio-conta').textContent='As '+ITENS.length;
 window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0])});

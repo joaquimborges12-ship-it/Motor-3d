@@ -28,6 +28,16 @@ button,input,output{font:inherit;color:inherit}
 @media (hover:hover){.abas button:hover{background:#2b2b2d}}
 .abas button[aria-selected=true]{background:var(--papel);color:var(--destaque)}
 .curto{display:none}
+/* Escolha da moto: Bros 150 ou Bros 160 */
+.motos{display:flex;flex:none;gap:3px;padding:3px;border-radius:24px;background:#2b2b2d}
+.motos button{min-height:38px;padding:0 16px;border:0;border-radius:20px;background:none;color:inherit;font:600 16px/1 var(--titulo)}
+.motos button[aria-pressed=true]{background:var(--destaque);color:#fff}
+.motos.grande{background:var(--suave)}
+.motos.grande button{min-height:48px;padding:0 26px;border-radius:24px;font-size:20px}
+.motos.grande{border-radius:28px}
+.topo .motos{margin-right:auto}
+body[data-tela=inicio] .topo .motos{display:none}
+.inicio-topo{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
 .topo :focus-visible{outline-color:#fff;outline-offset:-4px}
 .topo [aria-selected=true]:focus-visible{outline-color:var(--destaque)}
 
@@ -173,6 +183,8 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
   .topo{height:auto;padding:env(safe-area-inset-top) 16px 0}
   .topo h1{font-size:21px}
+  .topo .motos{margin:0}
+  .motos.grande{width:100%}.motos.grande button{flex:1}
   .topo .icone{display:block}
   .longo{display:none}.curto{display:block}
   .abas{position:fixed;left:0;right:0;bottom:0;z-index:5;height:auto;gap:0;padding:0 6px env(safe-area-inset-bottom);background:var(--papel);color:var(--tinta2);border-top:1px solid var(--linha)}
