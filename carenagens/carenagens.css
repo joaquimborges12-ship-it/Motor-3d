@@ -4,7 +4,7 @@
 *{box-sizing:border-box;border-radius:0}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-h1,h2,h3,p,table{margin:0}
+h1,h2,h3,p{margin:0}
 body{display:grid;grid-template:auto 1fr/minmax(0,1fr) 420px;background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--titulo);font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;cursor:pointer;transition:background-color .12s,color .12s,box-shadow .12s}
 button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
@@ -19,30 +19,23 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radi
 @media (hover:hover){
   .barra button:hover{color:var(--tinta)}
 }
+/* Janela "Trocar moto": o título fica parado e as fotos rolam */
+#troca[open]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#troca h2{font:600 26px/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+#troca .familias{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
 #cores i{display:block;width:100%;height:28px;border:1px solid #0003}
 aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);overflow:auto;border:0}
 #ficha{border-bottom:1px solid var(--linha);display:grid;gap:10px;padding:28px 32px 22px}
 #ficha h2{font:600 26px/1.2 var(--titulo)}
 .fraco{color:var(--tinta2);font-size:14.5px}
 .grupo{color:var(--destaque);font-size:14px;font-weight:600}
-table{width:100%;border-collapse:collapse;font-size:15px}
-caption{text-align:left;font-weight:600;padding:6px 0}
-th,td{padding:7px 0;border-top:1px solid var(--linha);text-align:left;font-weight:400;vertical-align:top}
-td{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;user-select:all}
 #lista{display:grid;padding:8px 32px 32px;gap:0}
 #lista h3{font:600 15px/1.3 var(--titulo);margin:14px 0 4px}
 #lista button{min-height:44px;padding:8px 12px;border:1px solid var(--linha);background:none;text-align:left;font-size:15px}
 #lista button[aria-current=true]{font-weight:600;background:var(--suave);box-shadow:inset 3px 0 0 var(--destaque)}
-.barra.escolha{border-top:0;border-bottom:1px solid var(--linha);flex-wrap:nowrap}
-#motos{flex:none}
-#anos{overflow-x:auto;scrollbar-width:thin;min-width:0;--e:0px;--d:0px;-webkit-mask-image:linear-gradient(90deg,#0000,#000 var(--e),#000 calc(100% - var(--d)),#0000);mask-image:linear-gradient(90deg,#0000,#000 var(--e),#000 calc(100% - var(--d)),#0000)}
-#anos button{flex:none;font-variant-numeric:tabular-nums}
 #espera{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;background:var(--papel);border:1px solid var(--linha);font-weight:600}
 #ficha h3{font:600 16px/1.3 var(--titulo)}
 #ficha ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
-tr.este{background:var(--suave);box-shadow:inset 3px 0 0 var(--destaque)}
-tr.este th{padding-left:12px;font-weight:600}
-tr.este td{padding-right:8px}
 #lista details[open]{padding-bottom:8px}
 #lista summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:54px;padding:8px 0;font:600 16px/1.3 var(--titulo)}
 #lista summary::-webkit-details-marker{display:none}
@@ -53,20 +46,11 @@ tr.este td{padding-right:8px}
 #lista .desmonta{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;text-align:center}
 #lista .desmonta[aria-pressed=true]{background:var(--papel);color:var(--destaque)}
 #volta-moto{position:absolute;left:16px;top:16px;min-height:44px;padding:0 16px;border:1px solid var(--linha);background:var(--papel);font-size:15px;font-weight:600}
-/* A fila de anos cabe inteira no computador. Quando não cabe, a borda que tem mais anos se desfaz em branco (fluidez.js) */
-@media (min-width:861px){
-  #anos{gap:4px}
-  #anos button{min-width:52px;padding:0 6px;font-size:14px}
-}
-#anos.antes{--e:28px}
-#anos.depois{--d:28px}
 /* No celular, "Todas as peças" fica acima da moto */
 .volta-topo svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-motion:no-preference){
   button:active{transform:scale(.985)}
 }
-.escolha{padding-block:0}
-.escolha button{min-height:52px;padding:0 9px}
 #cores button{width:44px;padding:8px}
 #lista details{border:0;border-bottom:1px solid var(--linha)}
 #lista details[open] summary::before{transform:rotate(225deg);margin-top:4px}
@@ -82,15 +66,9 @@ tr.este td{padding-right:8px}
   .barra button{flex:1}
   #cores button{flex:none}
   aside{overflow:visible}
-  .barra.escolha{display:block;padding-block:0}
-  .barra #anos button{flex:none;padding:0 14px}
   #ficha .volta{display:none}
   #volta-topo:not([hidden])+#palco{scroll-margin-top:44px}
   .barra{padding:4px 16px;gap:0}
-  #motos{border-bottom:1px solid var(--linha);flex-wrap:nowrap;justify-content:space-between}
-  #motos button{white-space:nowrap;padding:0 4px}
-  .escolha button{min-height:46px}
-  #anos button{padding:0 14px}
   #ficha{padding:22px 16px}
   #lista{padding:4px 16px 32px}
 }
