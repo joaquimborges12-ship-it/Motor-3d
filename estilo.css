@@ -73,17 +73,16 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 h2{font:600 26px/1.15 var(--titulo)}
 h3{font:700 17px/1.2 var(--titulo);margin-bottom:-8px}
 .texto{max-width:60ch;min-height:6em}
-#painel-func .texto{min-height:3em;color:var(--tinta2)}
 .nota{font-size:14px;color:var(--tinta2)}
 button{cursor:pointer}
-.painel :is(.fases,.linha-controle,.marchas,.vistas)>button,.manete,.recentrar,.peca-modo button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
+.painel :is(.fases,.linha-controle,.vistas)>button,.recentrar,.peca-modo button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
 @media (hover:hover){
   .painel button:hover,.recentrar:hover,.peca-modo button:hover{border-color:var(--tinta2)}
 }
 :focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 #cena:focus-visible{outline-offset:-3px}
 .painel .linha-controle .principal{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;min-width:112px}
-.painel :is(.linha-controle,.marchas,.vistas)>button[aria-pressed=true],.painel .manete[aria-pressed=true],.peca-modo button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.painel :is(.linha-controle,.vistas)>button[aria-pressed=true],.peca-modo button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .painel .fases>button{display:grid;justify-items:start;padding:8px 9px;font-size:13px;text-align:left;border-top:4px solid var(--c)}
 .fases b{font-size:18px;line-height:1.2}
@@ -114,11 +113,6 @@ summary{cursor:pointer;font-size:14px;padding:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--linha)}
 th{font-weight:600;color:var(--tinta2)}
-.velocidade{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.velocidade strong{font:600 65px/1 var(--titulo);font-variant-numeric:tabular-nums}
-.velocidade p{flex-basis:100%;color:var(--tinta2)}
-.marchas{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
-.painel .marchas>button{padding:8px 0;font-size:18px;font-weight:600}
 .vistas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .painel .vistas>button{padding:8px 4px;font-size:14px}
 /* Peças com foto */
