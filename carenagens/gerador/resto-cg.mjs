@@ -122,7 +122,7 @@ export function restoCG({poe,roda:corRoda="roda"}){
     add('mola'+s,'mola_preta',tubo(mo,6.2,{lados:10,passo:30}));
     add('amortecedor'+s,'preto',J(cil(soma(a,d,D*.5),soma(b,d,-26),19,26),torno(soma(b,d,-56),d,[[0,0],[33,0],[34,3],[33,7],[18,9]],36),cil([b[0],b[1],b[2]-14*s],[b[0],b[1],b[2]+14*s],17,24)));
     add('haste_amort'+s,'cromado',cil(soma(a,d,30),soma(a,d,D*.6),7,18));
-    add('topo_amort'+s,'fundido_liso',J(cil([a[0],a[1],a[2]-14*s],[a[0],a[1],a[2]+14*s],19,32),torno(soma(a,d,14),d,[[12,0],[13,3],[24,10],[31,14],[31,20],[12,22]],36)),34);
+    add('topo_amort'+s,'fundido_liso',J(cil([a[0],a[1],a[2]-14*s],[a[0],a[1],a[2]+14*s],19,32),torno(soma(a,d,14),d,[[12,0],[13,3],[19,10],[23,15],[23,22],[12,24]],36)),34);
     add('paraf_amort'+s,'zinco',parafuso([a[0],a[1],a[2]+14*s],[0,0,s],9,8))}
 
   for(const s of LD){const p=naFoto('G',2436,1438,104);add('paraf_paralama'+s,'inox',J(torno([p[0],p[1]+10,103*s],[0,0,s],[[13,-6],[13,2],[11,4],[0,4]],28),parafuso([p[0],p[1]+10,106*s],[0,0,s],6,5)),34)}
