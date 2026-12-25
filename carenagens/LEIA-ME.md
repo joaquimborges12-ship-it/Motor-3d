@@ -15,12 +15,12 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - O resto da moto foi medido em foto lateral de estúdio da 2022, que usa as mesmas rodas, motor, escapamento e banco. Contornos das carenagens vistos de lado: medidos na foto lateral oficial, escala pela distância entre eixos (1.356 mm). Larguras: a olho, por fotos de frente e de cima. Divisão das peças: desenhos do catálogo.
 - Fotos e desenhos usados na pesquisa não entram aqui, porque são de terceiros. Os logotipos da Honda também ficaram de fora.
 
-- `grupos.js`: as motos da tela "Qual é a Bros?". Para liberar uma moto no site, ponha `pronta:1` nela e a foto de lado em `fotos/<id>.webp`.
+- `grupos.js`: as motos da tela "Qual é a moto?". Para liberar uma moto no site, ponha `pronta:1` nela e a foto de lado em `fotos/<id>.webp`.
 - `orcamento.js` e `orcamento.css`: botão "Colocar no orçamento" e a tela do orçamento, guardado só no aparelho.
 
 ## CG 160
 
-- `cg160-titan-2022` (Titan 160 de 2022 a 2024) já abre com `?moto=cg160-titan-2022`, mas só aparece no site com `pronta:1` em `grupos.js`. Só carenagens, para-lama e tanque são clicáveis.
+- `cg160-titan-2022` (Titan 160 de 2022 a 2024) está no site. Só carenagens, para-lama e tanque são clicáveis.
 - `gerador/plasticos-titan160.mjs`: carenagens, tanque, farol, banco e alças. `gerador/resto-cg.mjs`: o resto da moto, comum às CG 160.
 - `gerador/fotocg.mjs`: a posição da câmera de cada foto usada como medida. `gerador/olha.mjs`: põe o modelo ao lado da foto, visto do mesmo ponto.
 - Prova rápida: `RAIOS=0 node cg160-titan-2022.mjs`. Versão final: `RAIOS=48`.
