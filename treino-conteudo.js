@@ -110,8 +110,8 @@ mecanico:[
 {id:'valvulas',n:'Regulagem de válvulas',t:'Os valores da '+NOME+' e o jeito certo de medir.',veja:[['Passo a passo da regulagem','passo']],
  pecas:'regulagem_adm porca_reg_adm balancim_adm balancim_esc valvula_adm valvula_esc eixo_bal_adm rolete_adm',
  perguntas:[
- {p:'Qual a folga da válvula de admissão da '+NOME+'?',r:op(V.adm,['0,02','0,20','0,30'],' mm'),x:'Admissão '+V.adm+' mm e escape '+V.esc+' mm'+DO_MANUAL},
- {p:'Qual a folga da válvula de escape da '+NOME+'?',r:op(V.esc,['0,03','0,19','0,30'],' mm'),x:'Escape '+V.esc+' mm e admissão '+V.adm+' mm'+DO_MANUAL},
+ {p:'Qual a folga da válvula de admissão da '+NOME+'?',r:op(V.adm,['0,02','0,20','0,30'],' mm'),x:'Admissão '+V.adm+' mm'+DO_MANUAL},
+ {p:'Qual a folga da válvula de escape da '+NOME+(id==='160'?' CBS/ABS':'')+'?',r:op(V.esc,['0,03','0,19','0,30'],' mm'),x:'Escape '+V.esc+' mm e admissão '+V.adm+' mm'+DO_MANUAL+(id==='160'?' Em uma Bros 160 mais antiga, confira o manual do ano dela.':'')},
  {p:'Em que condição se mede a folga?',r:['Motor frio, pistão no ponto alto da compressão','Motor quente, em marcha lenta','Motor frio, pistão embaixo'],x:'Quente, as peças dilatam e a medida engana. Na compressão, as duas válvulas estão fechadas.'},
  {p:'A folga ficou pequena demais. O que pode acontecer?',r:['A válvula não fecha direito, perde compressão e queima','O motor só fica mais silencioso','A corrente de comando solta'],x:'Sem encostar na sede, a válvula não passa o calor para o cabeçote.'},
  {p:'Você apertou a contraporca do parafuso de regulagem. E agora?',r:['Mede a folga de novo','Fecha a tampa','Solta meia-volta'],x:'O parafuso pode girar junto no aperto e mudar a folga.'}]},
@@ -141,7 +141,7 @@ mecanico:[
  pecas:'campana cubo_embreagem disco1 separador1 plato mola_emb1 placa_acionador braco_embreagem contrapesos carcaca_centrifuga acionador_esferas',
  perguntas:[
  {p:'O que fazer com os discos novos antes de montar?',r:['Passar óleo de motor limpo','Lixar os dois lados','Limpar com gasolina e montar secos'],x:'A embreagem trabalha em óleo. Disco seco pode queimar na primeira saída.'},
- {p:'Qual a espessura mínima do disco de fricção da '+NOME+'?',r:op(V.disco.length>3?V.disco.slice(0,3):V.disco,['1,5','3,2','3,8'],' mm'),x:'O limite de uso é '+V.disco+' mm'+DO_MANUAL+' Menos que isso, troque o jogo.'},
+ {p:'Qual a espessura mínima '+(id==='100'||id==='110'?'dos discos de fricção A e B':'do disco de fricção')+' da '+NOME+'?',r:op(V.disco.length>3?V.disco.slice(0,3):V.disco,['1,5','3,2','3,8'],' mm'),x:'O limite de uso é '+V.disco+' mm'+DO_MANUAL+' Menos que isso, troque o jogo.'+(id==='100'||id==='110'?' O disco C é mais grosso: o limite dele é 3,3 mm.':'')},
  {p:'A moto anda com a embreagem apertada e a marcha entra arranhando. O que conferir?',r:['Folga do cabo e separadores empenados','A vela','A tela de óleo'],x:'A embreagem está arrastando: os discos não se separam por completo.',menos:'125'},
  {p:'Qual a folga livre do manete da embreagem?',r:['10 a 20 mm','0 mm','40 a 50 mm'],x:'Sem folga, a embreagem fica meio solta e patina'+DO_MANUAL,menos:'125'},
  {p:'Na Biz, o que faz a embreagem centrífuga pegar?',r:['Os contrapesos, que abrem com a rotação','O cabo do manete','O pedal de câmbio'],x:'Em marcha lenta as molas seguram os contrapesos e a moto não anda.',so:'125'},
@@ -171,7 +171,7 @@ mecanico:[
  {p:'A moto só morre em marcha lenta e anda bem acelerada. Qual giclê olhar?',r:['O de marcha lenta','O principal','Nenhum dos dois'],x:'O furo dele é muito fino e entope primeiro.',so:'100'},
  {p:'O que o sensor TP informa?',r:['Quanto o acelerador está aberto','A temperatura do óleo','A rotação do motor'],x:'Ele fica no eixo da borboleta.',menos:'100'},
  {p:'O que o sensor de oxigênio mede?',r:['O oxigênio que sobra no escape','O ar que entra pelo filtro','O oxigênio dentro do tanque'],x:'Com isso o módulo acerta a mistura, para mais ou para menos gasolina.',menos:'100'},
- {p:'Qual a pressão de combustível em marcha lenta na '+NOME+'?',r:[id==='160'?'288 a 300 kPa':'294 kPa','30 kPa','600 kPa','1.400 kPa'],x:(id==='160'?'De 288 a 300 kPa':'294 kPa, cerca de 3 kgf/cm²')+DO_MANUAL+' Meça antes de condenar o bico.',menos:'100'},
+ {p:'Qual a pressão de combustível em marcha lenta na '+NOME+'?',r:['Perto de 300 kPa','30 kPa','600 kPa','1.400 kPa'],x:(id==='160'?'De 288 a 300 kPa':id==='150'?'294 kPa no manual de 2009 e 299,8 kPa no de 2011':'294 kPa, cerca de 3 kgf/cm²')+DO_MANUAL+' Meça antes de condenar o bico.',menos:'100'},
  {p:'Qual a marcha lenta da '+NOME+'?',r:['1.400 rpm','900 rpm','2.000 rpm','2.500 rpm'],x:'São 1.400 rpm, com 100 para mais ou para menos'+DO_MANUAL}]}
 ]};
 const vale=q=>q.so?q.so.split(' ').includes(id):!(q.menos||'').split(' ').includes(id);
