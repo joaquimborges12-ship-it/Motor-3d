@@ -1,0 +1,35 @@
+/* Visual "vitrine" na área Carenagens */
+@font-face{font-family:"Archivo";src:url(../fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--destaque:#cf2e26;--fundo:#fff;--tinta:#17181a;--tinta2:#5d6166;--linha:#e2e4e6;--suave:#f1f2f3;--titulo:"Archivo",system-ui,sans-serif}
+body{font-family:"Archivo",system-ui,sans-serif;font-variant-numeric:tabular-nums;grid-template-columns:minmax(0,1fr) 420px}
+.topo{height:64px;gap:28px;padding:0 40px;background:#0e0f10}.logo img{height:42px}.areas{gap:28px}
+.areas a{position:relative;padding:0;font:500 16px/1 var(--titulo);letter-spacing:0;text-transform:none;color:#a9adb2}
+.areas a[aria-current]{background:none;color:#fff}.areas a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--destaque)}
+.topo h1{display:none}.trocar{margin:0 0 0 auto;padding:0 0 0 16px;border:0;font:600 16px/1 var(--titulo)}
+.trocar::after{content:"";width:8px;height:8px;margin:-4px 2px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+main{background:radial-gradient(90% 75% at 50% 45%,#fff,#e9ebed)}
+/* Escolhas sem moldura: a escolhida tem o traço vermelho embaixo */
+.barra{padding:10px 32px;border-color:var(--linha);gap:6px 28px}.barra>div{gap:2px}
+.barra button{padding:0 11px;border:0;background:none;color:var(--tinta2);font-weight:500}
+.barra button[aria-pressed=true]{color:var(--tinta);font-weight:600;box-shadow:inset 0 -3px var(--destaque)}
+.escolha{padding-block:0}.escolha button{min-height:52px;padding:0 9px}
+#cores button{width:44px;padding:8px}
+#etiqueta{background:var(--tinta)}
+aside{border:0}#ficha{padding:28px 32px 22px;border-color:var(--linha)}
+#ficha h2,#orcamento h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em}#ficha h2{font-size:26px}#orcamento h2{font-size:36px}
+#ficha h3{text-transform:none;font-size:16px}
+#lista{padding:8px 32px 32px;gap:0}#lista details{border:0;border-bottom:1px solid var(--linha)}
+#lista summary{min-height:54px;padding:8px 0;text-transform:none;font:600 16px/1.3 var(--titulo);flex-direction:row}
+#lista summary::before{order:3;border-color:var(--tinta2);transform:rotate(45deg);margin:-4px 4px 0 2px}#lista details[open] summary::before{transform:rotate(225deg);margin-top:4px}
+#lista details button{width:100%;margin:0;padding:8px 14px;border:0}#lista details button:hover{background:var(--suave)}#lista button[aria-current=true]{background:var(--suave);box-shadow:inset 3px 0 0 var(--destaque)}
+#ver-orcamento{margin:14px 32px 0}
+#orcamento{padding:44px 40px}
+button{transition:background-color .12s,color .12s,box-shadow .12s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:860px){
+ .topo{flex-wrap:nowrap;height:56px;gap:18px;padding:0 16px}.logo img{height:34px}
+ .areas{order:0;width:auto;margin:0;border:0;gap:18px}.areas a{flex:none;height:auto;font-size:15px}.trocar{padding:0;font-size:15px}
+ .barra{padding:4px 16px;gap:0}.barra.escolha{display:block}#motos{border-bottom:1px solid var(--linha)}.escolha button{min-height:46px}#anos button{padding:0 14px}
+ #palco{height:54svh}#ficha{padding:22px 16px}#lista{padding:4px 16px 32px}#ver-orcamento{margin:14px 16px 0}#orcamento{padding:24px 16px}#orcamento h2{font-size:26px}}
+
+@media(max-width:379px){.areas,.topo{gap:12px}.areas a,.trocar{font-size:14px}}
