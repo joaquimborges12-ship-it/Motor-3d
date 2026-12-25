@@ -20,7 +20,8 @@ function codigos(pai,c){
   cria('h4',pai,c.length>1?'Códigos Honda':'Código Honda');const u=cria('ul',pai,null,'ft-codigos');
   for(const [codigo,nota,motos] of c){const l=cria('li',u),b=cria('button',l,codigo);b.type='button';b.title='Copiar o código';b.onclick=()=>copia(b,codigo);
     if(nota)cria('span',l,nota,'ft-nota');
-    const outras=motos.filter(m=>!m.startsWith(moto));cria('small',l,outras.length?'O mesmo código serve em: '+junta(outras)+'.':'Entre as cinco motos, este código só aparece nesta.')}
+    const outras=motos.filter(m=>!m.startsWith(moto));if(outras.length)cria('small',l,'O mesmo código serve em: '+junta(outras)+'.')}
+  if(!c.some(x=>x[2].some(m=>!m.startsWith(moto))))cria('p',pai,'Entre as cinco motos, só aparece nesta.','nota');
   // Dois códigos com a mesma explicação: o catálogo muda a peça conforme o lote da moto.
   const n=c.filter(y=>!y[1].includes('sobremedida')).map(y=>y[1].replace(/,? ?substitui.*/,''));
   if(new Set(n).size<n.length)cria('p',pai,'O catálogo traz mais de um código para esta peça. Confirme pelo número do chassi antes de comprar.','nota')}
@@ -45,10 +46,5 @@ if(F.geral){const d=cria('details',null,null,'ft ft-geral');d.id='p-geral';const
   pares(d,F.geral);cria('h4',d,'Aperto-padrão');cria('p',d,'Para parafusos e porcas que não têm aperto especial na ficha da peça.','nota');const g=cria('div',d,null,'ft-padrao');for(const x of F.padrao||[]){const c=cria('div',g);cria('h5',c,x[0]);pares(c,x[1])}
   cria('p',d,F.fonte,'nota ft-fonte');$('p-conta').before(d)}
 
-/* Leva a tela até a ficha: no computador rola só o painel; no celular, a página, com o 3D parado em cima. */
-function rola(){const p=document.querySelector('.painel');
-  if(getComputedStyle(p).overflowY==='auto'){p.scrollTop=0;return}
-  scrollBy(0,caixa.getBoundingClientRect().top-document.querySelector('.palco').getBoundingClientRect().height-10)}
-
-window.FICHAS={mostra,rola,busca:x=>{const c=(F.pecas[x.id]||{}).c;return c?c.map(y=>y[0]+' '+y[0].replace(/-/g,'')).join(' '):''}};
+window.FICHAS={mostra,busca:x=>{const c=(F.pecas[x.id]||{}).c;return c?c.map(y=>y[0]+' '+y[0].replace(/-/g,'')).join(' '):''}};
 })();

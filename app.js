@@ -449,7 +449,7 @@ function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,
 
 window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0],'outras')});
 function mostraConjunto(c){if(L.conj===c)return;L.conj=c;$('p-grade').replaceChildren();if(!c)return;$('p-conj-nome').textContent=c.conjunto;
-  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);endereco(true)})}
+  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);endereco(true);scrollTo({top:0,behavior:parado?'auto':'smooth'})})}
 function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
 $('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
@@ -458,8 +458,7 @@ function escolhe(x,suave){
   $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
   if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
 // Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
-function abrePeca(x,aba='tecnica'){L.noMotor=false;L.aba=aba;mostraConjunto(x.c);L.item=x;abreTela('pecas');
-  FICHAS.rola()}
+function abrePeca(x,aba='tecnica'){L.noMotor=false;L.aba=aba;mostraConjunto(x.c);L.item=x;abreTela('pecas')}
 // Ao lado da peça aparece uma coisa por vez: a ficha técnica, o que trocar junto ou as outras peças do conjunto.
 function mostraAba(a){L.aba=a;const junto=$('p-junto').childElementCount>0;if(a==='junto'&&!junto)a='tecnica';
   for(const b of $('p-abas').children){const k=b.dataset.aba;b.hidden=k==='junto'&&!junto;b.setAttribute('aria-pressed',k===a);$('p-'+k).hidden=k!==a}}

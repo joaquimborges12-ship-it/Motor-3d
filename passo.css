@@ -35,4 +35,12 @@ body[data-tela=passo] .dica{display:none}
   .passo-titulo{left:14px;top:12px;gap:9px;font-size:18px}
   .passo-titulo b{min-width:34px;height:34px}
   .passo-rot span{font-size:14px}
+  .passo .cartoes button{height:auto}.passo .cartoes img{flex:none;height:96px}
+  /* O texto do passo precisa aparecer sem rolar: o nome do serviço sobe para a linha de cima e o título do passo já está sobre o 3D */
+  body[data-tela=passo]:not(.partes) .palco{height:36svh}
+  .passo:not(.passo-lista){grid-template-columns:auto minmax(0,1fr);gap:10px}
+  .passo:not(.passo-lista)>*{grid-column:1/-1}
+  .passo>.volta{grid-column:1;margin:-10px 0 -4px -8px}
+  .passo>.volta+h2{grid-column:2;align-self:center;margin-top:-8px;font-size:19px;text-align:right}
+  .p-corpo:has(.p-conta) .p-tit{display:none}
 }

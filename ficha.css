@@ -2,7 +2,7 @@
 .ft h3{font:600 23px/1.2 var(--titulo)}
 .ft h4{margin:16px 0 4px;font-size:15px;font-weight:700}
 .ft h5{margin:12px 0 2px;font-size:14px;font-weight:600}
-#p-tecnica{padding:16px 18px 18px;border:2px solid var(--linha);border-radius:14px}
+#p-tecnica h4:first-child{margin-top:4px}
 .ft-medidas{font-size:15px}
 .ft-medidas thead th{font-size:13px;vertical-align:bottom}
 .ft-medidas th,.ft-medidas td{padding:8px 0 8px 12px;vertical-align:top}
@@ -28,4 +28,4 @@
 .ft-geral>.leituras div{display:grid;grid-template-columns:minmax(110px,230px) 1fr}
 .ft-geral>.leituras dd{text-align:left}
 .ft-padrao{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
-@media (max-width:860px){.ft-geral>.leituras div{grid-template-columns:1fr;gap:0}}
+@media (max-width:860px){.ft-geral summary span{display:none}.ft-geral>.leituras div{grid-template-columns:1fr;gap:0}}

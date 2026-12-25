@@ -216,7 +216,7 @@ body[data-tela=injecao] .aviso-fase{font-size:clamp(20px,2.4vw,30px);max-width:c
 body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 
 /* Tela média: menu sem ícones */
-@media (max-width:1180px){.escolhas.motores,#troca .motores{grid-template-columns:repeat(3,minmax(0,1fr))}.topo .icone{display:none}.abas button{padding:0 13px}}
+@media (max-width:1180px){.escolhas.motores,#troca .motores{grid-template-columns:repeat(3,minmax(0,1fr))}.topo .icone{display:none}.abas button{padding:0 13px}.grupos{gap:14px}.grupos section{padding:20px 10px 10px}.grupo-telas button{padding:10px 12px}.grupo-telas strong{font-size:15px}}
 
 /* Celular e tablet em pé: motor em cima, controles embaixo e menu no pé da tela */
 @media (max-width:860px){
@@ -263,7 +263,8 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .cabeca{margin-bottom:16px}.busca{width:100%}
   .cartoes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
   .cartoes button{height:172px;padding:12px 14px}.cartoes img{margin-bottom:8px}.cartoes strong{font-size:16.5px}
-  [data-tela=pecas] .palco{height:58vh;height:58svh;min-height:400px}
+  /* A peça não fica presa no alto: assim sobra a tela inteira para ler a ficha */
+  [data-tela=pecas] .palco{position:relative;height:54vh;height:54svh;min-height:370px}
   [data-tela=pecas] .peca-ficha{min-height:124px;padding:14px 16px 0}
   [data-tela=pecas] .palco:has(.editando){height:auto}[data-tela=pecas] .editando~#cena{flex:0 0 200px}
   .peca-ficha h2{font-size:24px;margin-bottom:3px}.peca-ficha p{font-size:15px;line-height:1.3}
