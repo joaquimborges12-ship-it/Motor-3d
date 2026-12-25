@@ -1,0 +1,31 @@
+/* Ficha técnica das peças (ficha.js) */
+.ft h3{font:600 23px/1.2 var(--titulo)}
+.ft h4{margin:16px 0 4px;font-size:15px;font-weight:700}
+.ft h5{margin:12px 0 2px;font-size:14px;font-weight:600}
+#p-tecnica h4:first-child{margin-top:4px}
+.ft-medidas{font-size:15px}
+.ft-medidas thead th{font-size:13px;vertical-align:bottom}
+.ft-medidas th,.ft-medidas td{padding:8px 0 8px 12px;vertical-align:top}
+.ft-medidas th:first-child{padding-left:0;text-align:left;font-weight:400}
+.ft-medidas td{font-weight:600}
+.ft-medidas .ft-limite{color:var(--destaque)}
+.ft .leituras dd{white-space:normal;text-align:right}
+.ft-apertos dd{flex:none;font-size:17px}
+.ft .cuidado{margin-top:12px;font-size:15px}
+.ft-codigos{list-style:none;margin:0;padding:0}
+.ft-codigos li{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding:4px 0 8px;border-top:1px solid var(--linha)}
+.ft-codigos button{min-height:44px;padding:0;border:0;background:none;color:var(--tinta);font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ft-codigos button:hover{color:var(--destaque)}
+.ft-codigos .ft-nota{font-size:14px;color:var(--tinta2)}
+.ft-codigos small{flex-basis:100%;font-size:14px}
+.ft-codigos+.nota{margin-top:6px}
+.ft-fonte{margin-top:14px;font-size:13px}
+.ft-geral{margin-bottom:22px;padding:4px 18px;border:2px solid var(--linha);border-radius:14px}
+.ft-geral[open]{padding-bottom:18px}
+.ft-geral summary{min-height:48px;padding:10px 0;font-size:16px}
+.ft-geral summary strong{margin-right:10px}
+.ft-geral summary span{color:var(--tinta2)}
+.ft-geral>.leituras div{display:grid;grid-template-columns:minmax(110px,230px) 1fr}
+.ft-geral>.leituras dd{text-align:left}
+.ft-padrao{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
+@media (max-width:860px){.ft-geral summary span{display:none}.ft-geral>.leituras div{grid-template-columns:1fr;gap:0}}

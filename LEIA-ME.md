@@ -12,9 +12,20 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `comandos.js`, `comandos.css` | Os comandos de moto da tela Motor funcionando: painel digital, chave, partida, pedal, embreagem e acelerador |
+| `treino.js`, `treino.css` | A tela Treinamento: achar a peça no motor e as trilhas do vendedor e do mecânico. O progresso fica guardado só no aparelho |
+| `treino-conteudo.js` | As etapas e as perguntas do treinamento, com os valores dos manuais de cada moto |
+| `treino-achar.js` | Quais peças dá para achar e tocar no 3D (arquivo gerado) |
+| `diagnostico.js`, `diagnostico.css`, `textos-diagnostico.js` | Tela Diagnóstico: sintomas, códigos da luz da injeção e ordem dos testes. Para mudar um texto, mexa só no `textos-diagnostico.js` |
+| `cliente.js`, `cliente.css` | O modo cliente: a peça boa ao lado da gasta. O desgaste é desenhado na hora sobre a mesma peça |
+| `trocas.js` | Os serviços: o que se troca junto, o que se confere e os textos do modo cliente. É aqui que se muda a lista |
+| `passo.js`, `passo.css` | A tela Passo a passo: desmontar e montar em 3D, com ferramentas e apertos |
+| `passos-100.js`, `passos-110.js`, `passos-125.js`, `passos-150.js`, `passos-160.js` | A ordem, os textos e os apertos do passo a passo de cada moto. O formato está explicado em `passos-150.js` |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
+| `ficha-100.js`, `ficha-110.js`, `ficha-125.js`, `ficha-150.js`, `ficha-160.js` | Medidas, limites, apertos e códigos Honda das peças de cada moto. O começo de cada arquivo explica o formato |
+| `index.html`, no bloco `grupos` | O menu: as quatro partes (Ver em 3D, Peças, Oficina e Aprender) e as telas de cada uma. A faixa de cima e a linha de telas copiam os nomes daqui |
+| `ficha.js`, `ficha.css` | A ficha técnica na aba Peças e o quadro "Dados do motor" |
 | `edicoes.js` | Guarda no aparelho os nomes e as localizações mudados no site |
 | `motor-modelo.js` | As peças do motor em 3D |
 | `injecao.js` | A aba Injeção eletrônica: corpo do acelerador, sensores e bico |

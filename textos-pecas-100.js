@@ -95,7 +95,7 @@ window.PECAS=[
  {n:'Engrenagem da bomba de óleo',ids:'engrenagem_bomba',t:'Nas Pop, quem gira a bomba é a própria corrente de comando, que passa por esta engrenagem.'},
  {n:'Tela do filtro de óleo',ids:'tela_oleo',t:'Segura a sujeira maior antes de o óleo entrar na bomba.'},
  {n:'Rotor do filtro centrífugo',ids:'rotor_filtro',t:'Gira com o virabrequim e joga a sujeira do óleo para a parede, onde ela fica presa.'},
- {n:'Tampa do filtro centrífugo',ids:'tampa_filtro',t:'Fecha o filtro com quatro parafusos. É retirada para fazer a limpeza. Aperto do manual: 4 N.m.'},
+ {n:'Tampa do filtro centrífugo',ids:'tampa_filtro',t:'Fecha o filtro com quatro parafusos. É retirada para fazer a limpeza. Aperto do manual: 9 N.m.'},
  {n:'Junta do filtro centrífugo',ids:'junta_filtro',t:'Veda a tampa do filtro centrífugo.'},
  {n:'Porca-trava do filtro centrífugo',ids:'porca_filtro',t:'Prende o filtro e a engrenagem primária no virabrequim. Aperto do manual: 54 N.m.'},
  {n:'Passagem de óleo',ids:'passagem_oleo',t:'Leva o óleo da tampa direita para dentro do virabrequim.'},
