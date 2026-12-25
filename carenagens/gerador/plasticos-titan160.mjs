@@ -55,7 +55,7 @@ export function abaExterna(){
   const F=[];for(const [a,b] of [['T','R'],['R','W']])for(let i=0;i<7;i++){const A=(k,i)=>k==='T'&&i>5?'F'+i:k+i;F.push([A(a,i),A(a,i+1),A(b,i+1),A(b,i)])}
   F.push(['F7','F8','R8','R7'],['R7','R8','v','W7'],['v','R8','e1','g4'],['R8','F8','p','e1'],['g4','e1','e2','g3'],['f0','f1','g1','g0'],['f1','f2','g2','g1'],['f2','f3','g3','g2'],['f3','v','g4','g3'],
     ['g0','g1','m1','d1'],['g1','g2','h1','m1'],['d1','m1','m2','d2'],['m1','h1','h2','m2'],['d2','m2','h2','d3'],['h2','e5','e6','d3'],['g2','g3','e3','h1'],['g3','e2','e3'],['h1','e3','e4','h2'],['h2','e4','e5']);
-  return casco({pontos:P,faces:F,vincos:[[seq('R',0,7),2.6],[['g0','g1','g2'],2],[['g2','h1','h2','e6'],1.6],[['g2','g3','g4'],1],[['F6','F7','F8','p'],9]],cantos:{p:9,e6:9,f0:3,v:2,W4:2,T0:1,W0:1,F6:.5},nivel:4,aba:7,fora,uv:uvLado});
+  return casco({pontos:P,faces:F,vincos:[[seq('R',0,7),2.6],[['g0','g1','g2'],2],[['g2','h1','h2','e6'],1.6],[['g2','g3','g4'],1],[['F6','F7','F8','p'],9]],cantos:{p:9,e6:9,f0:3,v:2,W4:2,T0:1,W0:1,F6:.5},nivel:4,aba:5,fora,uv:uvLado});
 }
 export function abaInterna(){
   const P={n0:[660,900,163],n1:[668,880,165],n2:[697,855,168],n3:[729,832,170],n4:[760,807,172],n5:[787,780,175],n6:[814,758,176],n7:[841,744,170],
@@ -87,7 +87,7 @@ export function tampaLateralA(){
     m0:[236,664,122],m1:[322,602,146],m2:[412,570,168],m3:[472,543,175],l1:[346,556,144],l2:[415,483,178],pe:[472,463,181],kf:[489,598,188]};
   const F=[['a0','a1','r1'],['a1','a2','r2','r1'],['a2','b1','k','r2'],['b1','b2','i1','k'],['b2','b3','i2','i1'],['b3','b4','i3','i2'],['b4','b5','i4','i3'],['k','i1','o1','o0'],['i1','i2','o2','o1'],['i2','i3','o3','o2'],['i3','i4','o4','o3'],
     ['a0','r1','m1','m0'],['r1','r2','m2','m1'],['r2','k','kf','m2'],['m2','kf','m3'],['m0','m1','l1'],['m1','m2','l2','l1'],['m2','m3','pe','l2']];
-  const a=casco({pontos:P,faces:F,vincos:[[['a0','r1','r2','k'],2],[['k','i1','i2','i3','i4'],1.6],[['m0','m1','m2','m3'],1.8],[['k','kf','m3','pe'],3]],cantos:{a0:9,k:3,pe:9,m3:3,b5:9,o4:9,o0:9,i4:3},nivel:4,aba:7,fora,uv:uvLado});
+  const a=casco({pontos:P,faces:F,vincos:[[['a0','r1','r2','k'],2],[['k','i1','i2','i3','i4'],1.6],[['m0','m1','m2','m3'],1.8],[['k','kf','m3','pe'],3]],cantos:{a0:9,k:3,pe:9,m3:3,b5:9,o4:9,o0:9,i4:3},nivel:4,aba:5,fora,uv:uvLado});
   const x=(u,v,h)=>[...t(u,v,172).slice(0,2),h];return a.junta(cunha(a,[x(1178,1452,0),x(1284,1514,9),x(1291,1592,9),x(1303,1628,0),x(1245,1548,0)],5)).junta(cunha(a,[x(1284,1513,9),x(1300,1520,0),x(1306,1625,0),x(1291,1592,9)],5));
 }
 export function tampaLateralB(){
@@ -103,7 +103,7 @@ export function rabeta(){
     b0:[-300,870,54],b1:[-256,843,80],b2:[-214,807,97],b3:[-150,768,112],b4:[-72,721,126],b5:[-8,691,139],b6:[44,665,146],q:[80,655,149],g1:[44,713,176],g2:[64,688,167],m3:[-66,760,152],m4:[-26,730,163],m5:[20,697,161]};
   const F=[['t0','t1','c1','b0'],['b0','c1','b1'],['t1','t2','c2','c1'],['t2','t3','c3','c2'],['t3','t4','c4','c3'],['t4','t5','c5','c4'],['t5','t6','c6','c5'],['t6','t7','c6'],['c4','c5','w5','w4'],['c5','c6','w6','w5'],['c6','t7','w6'],
     ['c1','c2','b2','b1'],['c2','m3','b3','b2'],['c2','c3','m3'],['c3','c4','w4','m3'],['m3','w4','g1','m4'],['b3','m3','m4','b4'],['m4','g1','g2','m5'],['b4','m4','m5','b5'],['m5','g2','q','b6'],['b5','m5','b6']];
-  return casco({pontos:P,faces:F,vincos:[[['b0','c1','c2','c3','c4','c5','c6','t7'],3],[['c3','m3','m4','m5','q'],2.5]],cantos:{t0:9,t7:9,q:3,w4:9},nivel:4,aba:7,fora,uv:uvLado});
+  return casco({pontos:P,faces:F,vincos:[[['b0','c1','c2','c3','c4','c5','c6','t7'],3],[['c3','m3','m4','m5','q'],2.5]],cantos:{t0:9,t7:9,q:3,w4:9},nivel:4,aba:5,fora,uv:uvLado});
 }
 export function janelaRabeta(){const a=casco({pontos:{a:[14,752,168],b:[90,724,162],c:[150,706,148],d:[200,704,126],e:[58,682,152],f:[84,660,140],g:[130,668,132],h:[182,688,124],i:[90,695,150]},faces:[['a','b','i','e'],['b','c','h','i'],['c','d','h'],['e','i','g','f'],['i','h','g']],vincos:[[['a','i'],1.5],[['i','h'],1]],nivel:3,aba:4,fora});const x=(u,v,h)=>[...t(u,v,158).slice(0,2),h];return a.junta(cunha(a,[x(829,1198,0),x(949,1251,4),x(989,1278,0),x(944,1263,1)],2)).junta(cunha(a,[x(858,1236,0),x(974,1285,4),x(999,1303,0),x(949,1307,0)],1))}
 export function rabetaCentral(){
@@ -145,7 +145,7 @@ export function lateralFarol(){
     w1:tf(2338,978,118),w2:tf(2350,1030,115),j1:tf(2391,984,110),J:[1184,822,106],I:[1202,779,97],kk:tf(2420,1063,99),K:tf(2345,1079,109),V:tf(2211,955,132),Va:tf(2262,977,126),V1:tf(2243,1008,128),V2:tf(2292,1052,120)};
   const F=[['A0','A1','s1','Ar'],['A1','A2','s2','s1'],['A2','A3','G','s2'],['A3','A4','g1','G'],['A4','A5','g2','g1'],['A5','D','g2'],['G','g1','p1','F'],['g1','g2','p2','p1'],['g2','D','D2','p2'],['G','F','e1','k1'],['k1','e1','e2','k2'],['k2','e2','H','k3'],
     ['Ar','s1','R1'],['s1','s2','R2','R1'],['s2','G','k1','R3'],['s2','R3','R2'],['k1','k2','R4','R3'],['k2','k3','R5','R4'],['k3','R7','R6','R5'],['k3','H','w1','R7'],['R7','w1','N'],['H','J','j1','w1'],['w1','j1','w2','N'],['N','w2','V2','Va'],['Va','V2','V1','V'],['w2','j1','kk','K'],['w2','K','V2'],['j1','J','I','kk']];
-  const a=casco({pontos:P,faces:F,vincos:[[['Ar','s1','s2','G'],.6],[['G','g1','g2','D'],2],[['G','k1','k2','k3'],1.7],[['j1','kk'],2]],cantos:{D:9,D2:9,F:1,H:.5,N:3,V:9,I:9,A0:2,Ar:2,K:2,G:1,J:2,j1:1,kk:9},nivel:4,aba:3,fora,uv:uvLado});
+  const a=casco({pontos:P,faces:F,vincos:[[['Ar','s1','s2','G'],.6],[['G','g1','g2','D'],2],[['G','k1','k2','k3'],1.7],[['j1','kk'],2]],cantos:{D:9,D2:9,F:1,H:.5,N:3,V:9,I:9,A0:2,Ar:2,K:2,G:1,J:2,j1:1,kk:9},nivel:4,aba:5,fora,uv:uvLado});
   return fura(a,FURO_PISCA,24.5,9);
 }
 
@@ -184,10 +184,10 @@ export function bolha(){
   /* queixo em V, com os dois braços que sobem por baixo da carenagem pintada */
   const q=linhas({t:[[1218,759,0],[1216,763,30],[1212,769,60],[1202,776,94],[1146,765,105],[1080,818,122],[1058,846,122]],l:[[1219,746,0],[1216,751,30],[1209,759,62],[1197,767,94],[1140,756,103],[1074,810,118],[1052,842,118]],u:[[1164,736,0],[1163,738,30],[1158,743,56],[1149,751,78],[1115,754,90],[1068,806,105],[1048,838,106]],r:[[1108,745,0],[1108,746,30],[1106,748,50],[1101,753,66],[1094,762,76],[1062,804,97],[1046,836,98]]});
   a.junta(casco({...q,vincos:[[seq('l',0,6),1.6],[['t0','l0','u0','r0'],2],[seq('t',0,3),2]],cantos:{l0:2,t0:9,t3:2,l3:2},nivel:3,espelha:true,meio:1.6,aba:3,fora:()=>[0,-1,0]}));
-  /* faixa preta entre a carenagem pintada e a lente, com os degraus de quina viva */
-  for(const s of [1,-1]){const z=p=>[p[0],p[1],p[2]*s],o=[[1099,940,124],[1123,896,121],[1148,861,114],[1168,833,108],[1180,821,100],[1198,780,93]],i=[[1106,945,105],[1131,908,106],[1154,882,103.5],[1178,852,98],[1190,817,92],[1198,781,84]];
-    a.junta(casco({...linhas({o:o.map(z),i:i.map(z)}),cantos:{o0:9,i0:9,o5:9,i5:9},nivel:3,aba:1,fora}));
-    const O=curva3d(o),I=curva3d(i);for(const [A,B,C,q] of [[.36,1.0,.1,.3],[1.0,1.7,.66,.3],[2.0,2.55,1.6,.42]]){const p=[[0,1,2].map(k=>mix(O(A/5)[k],I(A/5)[k],.12)),[0,1,2].map(k=>mix(O(B/5)[k],I(B/5)[k],q)),[0,1,2].map(k=>mix(O(C/5)[k],I(C/5)[k],.16))],nr=uni(cruzN(sub(p[1],p[0]),sub(p[2],p[0]))),d=nr[2]<0?-1:1,al=[0,1].map(i=>soma(p[i],nr,d*(i?1.6:3.4))),m=new Malha(),id=[...al,p[2],p[0],p[1]].map(q=>m.ponto(z(q)));
+  /* faixa preta entre a carenagem pintada e a lente, com os degraus de quina viva; a fileira w dobra para trás e fecha a fresta por baixo da carenagem */
+  for(const s of [1,-1]){const z=p=>[p[0],p[1],p[2]*s],o=[[1095,949,125],[1124,896,123],[1149,861,117],[1170,832,111],[1182,822,103],[1200,780,95]],i=[[1102,954,105],[1131,908,106],[1154,882,103.5],[1178,852,98],[1190,817,92],[1198,781,84]];
+    a.junta(casco({...linhas({w:o.map((p,k)=>z([p[0]-16,p[1],p[2]+(k>4?0:5)])),o:o.map(z),i:i.map(z)}),vincos:[[seq('o',0,5),2]],cantos:{w0:9,o0:9,i0:9,w5:9,o5:9,i5:9},nivel:3,aba:5,fora}));
+    const O=curva3d(o),I=curva3d(i);for(const [A,B,C,q] of [[.36,1.0,.1,.5],[1.0,1.7,.66,.62],[2.0,2.55,1.6,.62]]){const p=[[0,1,2].map(k=>mix(O(A/5)[k],I(A/5)[k],.12)),[0,1,2].map(k=>mix(O(B/5)[k],I(B/5)[k],q)),[0,1,2].map(k=>mix(O(C/5)[k],I(C/5)[k],.16))],nr=uni(cruzN(sub(p[1],p[0]),sub(p[2],p[0]))),d=nr[2]<0?-1:1,al=[0,1].map(i=>soma(p[i],nr,d*(i?1.6:3.4))),m=new Malha(),id=[...al,p[2],p[0],p[1]].map(q=>m.ponto(z(q)));
       /* degrau: triângulo chato que levanta na quina de baixo */for(const f of [[0,1,2],[0,3,4],[0,4,1],[0,2,3],[1,4,2]])m.t.push(f.map(i=>id[i]));a.junta(viraFora(m,z(soma(p[0],nr,-d*20))))}}
   return a;
 }
