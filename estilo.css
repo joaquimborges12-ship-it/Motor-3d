@@ -23,26 +23,14 @@ button,input,output{font:inherit;color:inherit}
 .topo{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none;height:72px;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));background:var(--faixa);color:#fff}
 .topo h1{font:600 23px/1.15 var(--titulo);white-space:nowrap}
 .topo h1 button{border:0;background:none;padding:12px 0;font:inherit}
-.abas{display:flex;gap:4px;height:100%}
-.abas button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 16px;font-size:15px;font-weight:600}
-@media (hover:hover){.abas button:hover{background:#2b2b2d}}
-.abas button[aria-current=true]{background:var(--papel);color:var(--destaque)}
-/* As telas da parte aberta */
-.telas{display:flex;gap:28px;flex:none;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));border-bottom:1px solid var(--linha)}
-.telas button{min-height:48px;padding:3px 2px 0;border:0;border-bottom:3px solid transparent;background:none;color:var(--tinta2);font-weight:600}
-.telas button[aria-current=page]{border-color:var(--destaque);color:var(--tinta)}
-@media (hover:hover){.telas button:hover{color:var(--tinta)}}
-[data-tela=cliente] .telas{display:none}
-.curto{display:none}
 /* Troca de motor: botão na faixa e janela com os motores */
 .trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-right:auto;padding:0 16px;border:2px solid #6b6d70;border-radius:24px;background:none;font-size:15px;font-weight:600}
 .trocar .icone{width:20px;height:20px}
 @media (hover:hover){.trocar:hover{border-color:#fff}.motores a:hover{border-color:var(--destaque)}}
-body[data-tela=escolha] .abas{display:none}
 .motores a{color:inherit;text-decoration:none}
 .motores a[aria-current]{border-color:var(--destaque)}
 #troca{width:min(1180px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:24px 26px 28px;border:0;border-radius:20px;color:var(--tinta);background:var(--papel)}
-#troca::backdrop{background:#000000a6}
+#troca::backdrop,#menu::backdrop{background:#000000a6}
 .troca-topo{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
 .fechar{min-height:44px;padding:0 18px;border:2px solid var(--linha);border-radius:24px;background:none;font-weight:600}
 #troca .motores{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
@@ -54,7 +42,6 @@ body[data-tela=escolha] .abas{display:none}
 .inicio-topo p{font-size:18px;color:var(--tinta2)}
 .inicio-topo{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
 .topo :focus-visible{outline-color:#fff;outline-offset:-4px}
-.topo [aria-current=true]:focus-visible{outline-color:var(--destaque)}
 
 /* Página inicial e cartões com foto */
 .inicio{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;padding:32px 36px 36px;overflow-y:auto}
@@ -67,16 +54,25 @@ body[data-tela=escolha] .abas{display:none}
 .escolhas small{display:block;min-height:2.9em;margin-top:6px;font-size:15.5px;color:var(--tinta2)}
 @media (hover:hover){.escolhas>:hover,.cartoes button:hover{border-color:var(--destaque)}}
 .inicio .nota{max-width:none}
-/* Página inicial de cada motor: quatro partes, com as telas de cada uma */
-.grupos{flex:1;min-height:440px;max-height:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.grupos section{display:flex;flex-direction:column;padding:26px 18px 18px;border-radius:18px;background:var(--palco)}
-.grupos img{flex:1 1 0;height:0;min-height:0;width:100%;object-fit:contain;cursor:pointer}
-.grupos h3{margin:18px 8px 14px;font-size:28px}
-.grupo-telas{display:grid;gap:8px}
-.grupo-telas button{min-height:76px;padding:11px 16px;border:2px solid transparent;border-radius:14px;background:var(--papel);text-align:left}
-.grupo-telas strong{display:block;font-size:16.5px;line-height:1.25}
-.grupo-telas small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--tinta2)}
-@media (hover:hover){.grupo-telas button:hover{border-color:var(--destaque)}}
+/* Todas as funções em cartões: página inicial e janela do celular */
+.funcoes{flex:1;min-height:440px;max-height:780px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px}
+.funcoes button{display:flex;align-items:center;gap:20px;min-width:0;padding:12px 22px;border:3px solid transparent;border-radius:18px;background:var(--palco);text-align:left}
+.funcoes img{flex:none;width:42%;height:88%;object-fit:contain}
+.funcoes strong{display:block;font:600 25px/1.15 var(--titulo)}
+.funcoes small{display:block;margin-top:6px;font-size:15px;line-height:1.35;color:var(--tinta2)}
+.funcoes button[aria-current=page]{border-color:var(--destaque)}
+@media (hover:hover){.funcoes button:hover{border-color:var(--destaque)}}
+/* A mesma lista ao lado, sempre à vista no computador */
+.lado{position:fixed;left:0;top:72px;bottom:0;width:252px;overflow-y:auto;padding:14px 10px;border-right:1px solid var(--linha);background:var(--papel)}
+.lado button{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;margin-bottom:3px;padding:4px 12px 4px 8px;border:0;border-radius:12px;background:none;text-align:left}
+.lado img{flex:none;width:46px;height:46px;padding:3px;border-radius:9px;object-fit:contain}
+.lado strong{font-size:15px;font-weight:600;line-height:1.2}
+.lado small{display:none}
+.lado [aria-current=page]{background:var(--destaque);color:#fff}
+.lado [aria-current=page] img{background:var(--papel)}
+@media (hover:hover){.lado button:not([aria-current=page]):hover{background:var(--suave)}}
+.lado:not([hidden])~#conteudo{margin-left:252px}
+.tudo,#menu:not([open]){display:none}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .cartoes button{display:flex;flex-direction:column;height:280px;padding:16px 18px;border:3px solid transparent;border-radius:16px;background:var(--palco);text-align:left}
 .cartoes img{flex:1 1 0;height:0;min-height:0;width:100%;margin-bottom:12px;object-fit:contain}
@@ -216,7 +212,10 @@ body[data-tela=injecao] .aviso-fase{font-size:clamp(20px,2.4vw,30px);max-width:c
 body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 
 /* Tela média: menu sem ícones */
-@media (max-width:1180px){.escolhas.motores,#troca .motores{grid-template-columns:repeat(3,minmax(0,1fr))}.topo .icone{display:none}.abas button{padding:0 13px}.grupos{gap:14px}.grupos section{padding:20px 10px 10px}.grupo-telas button{padding:10px 12px}.grupo-telas strong{font-size:15px}}
+@media (max-width:1180px){.escolhas.motores,#troca .motores{grid-template-columns:repeat(3,minmax(0,1fr))}.topo .icone{display:none}
+  .funcoes button{gap:12px;padding:12px 14px}.funcoes strong{font-size:21px}.funcoes small{font-size:14px}
+  .lado{width:104px;padding:8px 6px}.lado button{flex-direction:column;gap:1px;min-height:0;margin-bottom:1px;padding:4px 2px;text-align:center}.lado img{width:36px;height:34px}.lado strong{display:block;font-size:12.5px}.lado:not([hidden])~#conteudo{margin-left:104px}
+  main{grid-template-columns:minmax(0,1fr) 380px}}
 
 /* Celular e tablet em pé: motor em cima, controles embaixo e menu no pé da tela */
 @media (max-width:860px){
@@ -232,23 +231,23 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   #troca strong{font-size:19px}#troca small{font-size:13px;line-height:1.3}
   .topo .icone{display:block}
   .longo{display:none}.curto{display:block}
-  .abas{position:fixed;left:0;right:0;bottom:0;z-index:5;height:auto;gap:0;padding:0 6px env(safe-area-inset-bottom);background:var(--papel);color:var(--tinta2);border-top:1px solid var(--linha)}
-  .abas button{flex:1;flex-direction:column;justify-content:center;gap:2px;height:66px;padding:0;font-size:13px}
-  .abas button:not([aria-current=true]):hover{background:none}
-  .topo .abas :focus-visible{outline-color:var(--destaque)}
+  .lado{display:none}.lado:not([hidden])~#conteudo{margin-left:0}
+  .tudo:not([hidden]){display:block;position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--linha);background:var(--papel)}
+  .tudo button{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border:0;border-radius:14px;background:var(--tinta);color:#fff;font-size:17px;font-weight:600}.tudo .icone{width:22px;height:22px}
+  body:is([data-tela=inicio],[data-tela=escolha]){padding-bottom:env(safe-area-inset-bottom)}
   .inicio{padding:20px 16px 24px;gap:16px;overflow:visible}
   .inicio h2,.cabeca h2{font-size:28px}
   .escolhas{flex:none;min-height:0;max-height:none;grid-template-columns:minmax(0,1fr);gap:12px}
   .escolhas.motores{max-height:none;grid-template-columns:minmax(0,1fr)}
   .escolhas>*{flex-direction:row;align-items:center;gap:18px;min-height:130px;padding:12px 16px}
   .escolhas img{flex:none;width:104px;height:106px}
-  .telas{gap:24px;padding:0 16px}.telas button{min-height:46px}
-  .grupos{flex:none;min-height:0;max-height:none;grid-template-columns:minmax(0,1fr);gap:12px}
-  .grupos section{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:0 14px;padding:12px}
-  .grupos img{grid-row:1/3;height:116px}
-  .grupos h3{margin:0 4px 6px;font-size:21px}
-  .grupo-telas{gap:6px}.grupo-telas button{min-height:46px;padding:8px 14px}
-  .grupo-telas small{display:none}
+  .funcoes{flex:none;min-height:0;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:116px;gap:10px}
+  .funcoes button{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 11px 9px}
+  .funcoes img{flex:1 1 0;width:100%;height:0;min-height:0}
+  .funcoes strong{font-size:18px}.funcoes small{display:none}
+  .funcoes button:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}.funcoes button:last-child img{flex:none;width:42%;height:88%}
+  #menu{width:calc(100vw - 20px);max-width:none;max-height:calc(100svh - 20px);padding:14px;border:0;border-radius:20px}
+  #menu .troca-topo{margin-bottom:12px}#menu .troca-topo h2{font-size:23px}
   .escolhas strong{font-size:22px}.escolhas small{font-size:15px;line-height:1.3;min-height:0}
   main{display:block;padding:0}
   .palco{position:sticky;top:0;z-index:2;height:46vh;height:46svh;min-height:260px;border-radius:0}
@@ -276,4 +275,4 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 }
 @media (max-width:480px){.fases{gap:4px}.painel .fases>button{padding:8px 5px;font-size:11.5px;font-weight:500}}
 @media (max-width:380px){.fases{grid-template-columns:1fr 1fr}.painel .fases>button{padding:8px 10px;font-size:14px}}
-@media (max-width:430px){.telas{gap:16px;overflow-x:auto}.telas button{flex:none;font-size:14px;white-space:nowrap}.topo{gap:8px}.topo h1{font-size:19px}}
+@media (max-width:430px){.topo{gap:8px}.topo h1{font-size:19px}}

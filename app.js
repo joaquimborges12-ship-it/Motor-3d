@@ -293,7 +293,7 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
 /* ---------- Telas a mais (treinamento e outras) ----------
    Cada uma mora no próprio arquivo, carregado antes deste, que faz:
      (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id,cria(app){return tela}})
-   id vira o endereço (#id). O botão da tela fica na página inicial, em index.html (data-tela="id"). A tela pode ter:
+   id vira o endereço (#id). O cartão da tela fica no bloco "funcoes" de index.html (data-tela="id"). A tela pode ter:
      painel      = o elemento com os controles (app.js põe na página e mostra só na hora certa)
      abre(resto) = chamada ao entrar, com o que vier depois de #id/ no endereço
      sub()       = devolve esse resto, para o endereço acompanhar
@@ -565,13 +565,11 @@ const vaiCliente=EX.cliente&&(sub=>{EX.cliente.abre(sub);abreTela('cliente')});
 function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.keys(ENDERECO).find(t=>ENDERECO[t]===a)||'inicio';
   L.aba='tecnica';L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
 
-// O menu: a página inicial (#grupos) diz quais telas cada parte tem. A faixa de cima abre a primeira tela da parte e a linha de baixo troca entre elas.
-const LUGAR={},MENU={};
-for(const g of $('grupos').children){const k=g.dataset.grupo;
-  for(const b of g.querySelectorAll('[data-tela]')){const t=b.dataset.tela,m=MENU[t]=cria('button',$('telas'),b.querySelector('strong').textContent);LUGAR[t]=k;m.type='button';b.onclick=m.onclick=()=>vai(t)}
-  g.querySelector('img').onclick=$('abas').querySelector(`[data-grupo=${k}]`).onclick=()=>vai(g.querySelector('[data-tela]').dataset.tela)}
-function marcaMenu(t){$('telas').hidden=!LUGAR[t];for(const b of $('abas').children)b.setAttribute('aria-current',b.dataset.grupo===LUGAR[t]);
-  for(const k in MENU){MENU[k].hidden=LUGAR[k]!==LUGAR[t];MENU[k].setAttribute('aria-current',k===t?'page':'false')}}
+// O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
+const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true);c.append(n);return n}));
+for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
+$('tudo').firstChild.onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
+function marcaMenu(t){$('lado').hidden=$('tudo').hidden=t==='inicio'||t==='cliente';for(const b of COPIAS.flat())b.setAttribute('aria-current',b.dataset.tela===t?'page':'false')}
 $('recentrar').onclick=()=>enquadra(true);
 tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});

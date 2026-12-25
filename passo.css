@@ -30,7 +30,7 @@
 body:not([data-tela=passo]) :is(.passo-titulo,.passo-rot){display:none}
 body[data-tela=passo] .dica{display:none}
 @media (max-width:860px){
-  .passo .p-nav{bottom:calc(66px + env(safe-area-inset-bottom));margin:0 -16px;padding:10px 16px}
+  .passo .p-nav{bottom:calc(73px + env(safe-area-inset-bottom));margin:0 -16px;padding:10px 16px}
   .p-corpo .p-tit{font-size:22px}
   .passo-titulo{left:14px;top:12px;gap:9px;font-size:18px}
   .passo-titulo b{min-width:34px;height:34px}
