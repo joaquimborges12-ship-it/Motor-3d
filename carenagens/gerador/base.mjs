@@ -12,7 +12,7 @@ export const vinco=(linha,amp,larg)=>(u,v)=>{const [d,s]=distancia([u,v],linha,f
 /* Meia peça vista de frente, com z positivo ou negativo, vira a peça inteira. */
 export const esp=l=>[...l,...[...l].reverse().filter(p=>Math.abs(p[0])>.01).map(p=>[-p[0],...p.slice(1)])];
 export async function grava(nome,pecas,comAdesivo=/^aba|^tampa_lateral|^bico/){
-const {ao,chao}=await ocluir(pecas,/lente|lente_|espelho[-1]/);
+const {ao,chao}=await ocluir(pecas,/lente|espelho([-1]|_[de]$)/);
 /* Posições em passos de 0,05 mm, guardadas como diferença para o ponto anterior, tudo num bloco só comprimido. */
 const blocos=[];let onde=0,tri=0;
 const guarda=(lista,n,Tipo)=>{const q=lista.length/n,o=new Tipo(lista.length);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){const x=lista[i*n+k];o[k*q+i]=x-a;a=x}}
