@@ -23,6 +23,8 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
+| `ficha-100.js`, `ficha-110.js`, `ficha-125.js`, `ficha-150.js`, `ficha-160.js` | Medidas, limites, apertos e códigos Honda das peças de cada moto. O começo de cada arquivo explica o formato |
+| `ficha.js`, `ficha.css` | A ficha técnica na aba Peças e o quadro "Dados do motor" |
 | `edicoes.js` | Guarda no aparelho os nomes e as localizações mudados no site |
 | `motor-modelo.js` | As peças do motor em 3D |
 | `injecao.js` | A aba Injeção eletrônica: corpo do acelerador, sensores e bico |
