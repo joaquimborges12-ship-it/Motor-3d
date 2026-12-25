@@ -83,13 +83,13 @@ window.DIAG=[
   carvao,
   {n:'Pistão e cilindro',ids:'pistao cilindro anel1',t:'Meça a folga e procure riscos.',r:'Pistão ou cilindro gasto.'}]},
 
-{id:'fumaca-azul',g:'Fumaça e óleo',n:'Fumaça azul ou baixando óleo',foto:'anel1',t:'Fumaça azulada é óleo queimando dentro do cilindro.',testes:[
+{id:'fumaca-azul',g:'Fumaça e óleo',n:'Fumaça azul ou baixando óleo',foto:'anel1',t:'Fumaça azulada é óleo queimando dentro do cilindro. A leitura pela cor vem da prática de oficina.',testes:[
   {n:'Vazamento por fora',ids:'junta_tampa junta_cilindro junta_dir junta_esq bujao_dreno retentor_saida retentor_pedal',t:'Limpe o motor, ande um pouco e procure óleo nas juntas, no bujão e nos retentores.',r:'O óleo pode estar vazando, e não queimando.'},
   {n:'Quando a fumaça aparece',pratica:true,ids:'retentor_adm guia_val_adm anel1',t:'Só na primeira partida do dia aponta para os retentores de válvula. Acelerando, o tempo todo, aponta para os anéis.',r:'É uma pista, não uma certeza: confirme nos testes seguintes.'},
   {n:'Teste com óleo na compressão',ids:'anel1 pistao cilindro',t:'Meça a compressão ({compressao}). Pingue óleo no cilindro e meça de novo.',r:'Se subiu, são os anéis, o pistão ou o cilindro.'},
   {n:'Retentores e guias de válvula',ids:'retentor_adm guia_val_adm valvula_adm valvula_esc',t:'Tire o cabeçote e veja a folga das válvulas nas guias.',r:'Retentor ressecado ou guia gasta deixa o óleo descer.'},
   {n:'Anéis, pistão e cilindro',ids:'anel1 pistao cilindro',t:'Tire o cilindro. Procure riscos e confira a posição dos anéis.',r:'Anéis gastos ou montados errado, ou cilindro riscado.'}]},
-{id:'fumaca-preta',g:'Fumaça e óleo',n:'Fumaça preta ou gastando muito',foto:'inicio-injecao',t:'Fumaça preta é combustível sobrando: a mistura está rica.',testes:[
+{id:'fumaca-preta',g:'Fumaça e óleo',n:'Fumaça preta ou gastando muito',foto:'inicio-injecao',t:'Fumaça preta é combustível sobrando: a mistura está rica. A leitura pela cor vem da prática de oficina.',testes:[
   filtroAr,
   {n:'Afogador',so:CARB,ids:'afogador',t:'Veja se o afogador volta todo.',r:'Afogador preso ligado.'},
   {n:'Boia e válvula da boia',so:CARB,ids:'boia valvula_boia cuba',t:'Meça o nível da boia: 10,7 mm.',r:'Nível alto ou válvula que não veda. O nível desta boia não tem ajuste: troque a peça.'},
