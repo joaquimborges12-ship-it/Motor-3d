@@ -2,11 +2,11 @@
 .partes #painel-diagnostico>h2{font-size:38px}
 #painel-diagnostico>h3{margin:10px 0 -4px;font-size:21px}
 #painel-diagnostico :is(h2,.d-teste):focus{outline:0}
-.d-sintomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.d-sintomas button{display:flex;align-items:center;gap:14px;min-height:92px;padding:10px 16px;border:1px solid var(--linha);background:var(--palco);text-align:left;font-weight:600;font-size:17px;line-height:1.25}
+.d-sintomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px}
+.d-sintomas button{display:flex;align-items:center;gap:14px;min-height:92px;padding:10px 16px;background:var(--palco);text-align:left;font-weight:600;font-size:17px;line-height:1.25;border:0}
 .d-sintomas img{flex:none;width:68px;height:68px;object-fit:contain}
 .d-frase{color:var(--tinta2)}
-.d-teste{display:grid;gap:10px;padding:18px;border:1px solid var(--destaque);}
+.d-teste{display:grid;gap:10px;border:0;padding:20px;background:var(--palco)}
 .d-teste h3{margin:0;font-size:23px}
 .d-teste>small{color:var(--destaque);font-weight:700;font-size:14px}
 .d-marca{justify-self:start;padding:4px 10px;background:var(--suave);font-size:14px;color:var(--tinta2)}
@@ -16,7 +16,7 @@
 .d-ordem{list-style:none;margin:0;padding:0}
 .d-ordem li{border-top:1px solid var(--linha)}
 .d-ordem button{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:6px 0;border:0;background:none;text-align:left}
-.d-ordem i{flex:none;display:grid;place-items:center;width:28px;height:28px;background:var(--suave);font-style:normal;font-weight:700;font-size:14px}
+.d-ordem i{flex:none;display:grid;place-items:center;width:28px;height:28px;font-style:normal;font-weight:700;font-size:14px;background:var(--palco)}
 .d-ordem small{margin-left:auto;color:var(--tinta2);font-size:14px}
 .d-ordem [aria-current]{color:var(--destaque);font-weight:700}
 .d-ordem [aria-current] i{background:var(--destaque);color:#fff}
@@ -27,5 +27,12 @@
 .d-pisca{display:flex;flex-wrap:wrap;gap:6px;padding:10px 12px;background:var(--tinta);justify-self:start}
 .d-pisca i{width:12px;height:12px;background:#ffb000}
 .d-pisca .longa{width:44px}
-@media (hover:hover){.d-sintomas button:hover{border-color:var(--destaque)}}
-@media (max-width:860px){.partes #painel-diagnostico>h2{font-size:28px}.d-sintomas{grid-template-columns:minmax(0,1fr);gap:8px}.d-sintomas button{min-height:76px;padding:8px 14px;font-size:16.5px}.d-sintomas img{width:56px;height:56px}.d-teste{padding:14px}}
+@media (hover:hover){
+  .d-sintomas button:hover{border-color:var(--destaque)}
+}
+@media (max-width:860px){
+  .partes #painel-diagnostico>h2{font-size:28px}
+  .d-sintomas{grid-template-columns:minmax(0,1fr)}
+  .d-sintomas button{min-height:76px;padding:8px 14px;font-size:16.5px}
+  .d-sintomas img{width:56px;height:56px}
+}

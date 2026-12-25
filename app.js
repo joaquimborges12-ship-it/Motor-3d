@@ -1,6 +1,7 @@
 /* MOTOR BROS
    index.html      = textos e botões da página
-   estilo.css      = cores e tamanhos
+   topo.css        = cores, letra e barra de cima, com as da área Carenagens
+   estilo.css      = o visual das telas do motor
    app.js          = este arquivo: movimento do motor e controles
    moto.js         = a escolha entre Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160 e os números de cada uma
    som.js          = o som do motor, calculado na hora
@@ -47,7 +48,7 @@ const alturaPino=g=>DIM.R*Math.cos(g*GR)+Math.sqrt(DIM.L**2-(DIM.R*Math.sin(g*GR
 const T=window.THREE, tela=$('cena');
 let render;
 try{render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true})}
-catch(e){$('carregando').textContent='Este navegador não conseguiu abrir o 3D. Tente atualizar o navegador ou usar outro aparelho.';return}
+catch(e){MOTO.falha('Este navegador não conseguiu abrir o 3D. Tente atualizar o navegador ou usar outro aparelho.');return}
 render.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 render.toneMapping=T.NeutralToneMapping; render.toneMappingExposure=1.0;
 render.localClippingEnabled=true;
@@ -306,9 +307,10 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
      fatias      = em quantas partes iguais, lado a lado, a tela divide o 3D; aí ela mesma desenha, em desenha() */
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
-function mostraPecas({solidas,fracas,acesas,cor='#ff9500',real=false,opaco=.1}){REAL.liga(real);const tem=(l,id)=>!!l&&l.has(id);
+// frente: as acesas aparecem por cima das quase transparentes, com a cor cheia.
+function mostraPecas({solidas,fracas,acesas,cor='#ff9500',real=false,opaco=.1,frente=false}){REAL.liga(real);const tem=(l,id)=>!!l&&l.has(id);
   for(const id in P)REAL.veste(P[id],false);INJ.arruma();   // arruma troca a forma das peças da injeção, por isso vem antes do metal
-  for(const id in P){const r=P[id],a=tem(acesas,id);REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
+  for(const id in P){const r=P[id],a=tem(acesas,id);r.frente=frente&&a;REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
     r.mat.clippingPlanes=semCorte;r.mat.side=T.FrontSide;r.mat.emissive.set(a?cor:0);r.mat.emissiveIntensity=a?.85:0;r.mat.needsUpdate=true;if(r.face)r.face.visible=false}
   gas.visible=faisca.visible=false;aplicaOp()}
 
@@ -321,7 +323,7 @@ const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 // O motor fechado aparece com o metal de verdade, como na aba Peças. As outras vistas ficam com as cores de estudo.
 function alvos(rapido){
   const fora=S.tela==='func'&&F.vista==='fechado',real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real||fora);
-  for(const id in P)REAL.veste(P[id],false);
+  for(const id in P){REAL.veste(P[id],false);P[id].frente=false}
   if(EX[S.tela]){if(EX[S.tela].alvos)EX[S.tela].alvos();if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
@@ -334,22 +336,25 @@ function alvos(rapido){
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
   gas.visible=t;INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
-  const tr=r.op<.995;if(r.mat.transparent!==tr){r.mat.transparent=tr;r.mat.depthWrite=!tr;r.mat.needsUpdate=true}
-  r.mat.opacity=r.op;r.o.renderOrder=tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
+  const tr=r.op<.995;if(r.mat.transparent!==(tr||!!r.frente)){r.mat.transparent=tr||!!r.frente;r.mat.needsUpdate=true}r.mat.depthWrite=!tr;
+  r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
 
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
 const VISTAS={tempos:{de:[1,-.1,.08],...MOTO.vistas.tempos},fechado:{de:[.8,-1,.45],...MOTO.vistas.motor},dentro:{de:[.8,-1,.45],...MOTO.vistas.motor},cambio:{de:[.75,1,.6],...MOTO.vistas.cambio}};
-let viagem=null,raioPeca=100;
+let viagem=null,raioPeca=100,girou=false;try{girou=localStorage.getItem('motor3d-girou')==='1'}catch(e){}
 function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ids)if(P[id])b.expandByObject(P[id].o);
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
 function enquadra(suave){
-  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
+  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),perto=S.tela==='func'&&a>1.2?.86:1,dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r*perto/Math.sin(Math.min(fv,fh*1.12));   // perto: no palco baixo do celular o motor enche a altura
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so||S.tela==='injecao'?v.r*.6:120;orb.maxDistance=so?dist*3:2600;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
-orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;$('dica').hidden=true});
+orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
+  // Quem já girou uma vez não precisa mais da dica neste aparelho.
+  girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}
+  if(parado)$('dica').hidden=true;else $('dica').animate([{opacity:1},{opacity:0}],200).onfinish=()=>{$('dica').hidden=true}});
 function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h/(EX[S.tela]&&EX[S.tela].fatias||1);cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
 new ResizeObserver(tamanho).observe(tela);
 
@@ -466,7 +471,7 @@ function abrePeca(x,aba='tecnica'){L.noMotor=false;L.aba=aba;mostraConjunto(x.c)
 function mostraAba(a){L.aba=a;const junto=$('p-junto').childElementCount>0;if(a==='junto'&&!junto)a='tecnica';
   for(const b of $('p-abas').children){const k=b.dataset.aba;b.hidden=k==='junto'&&!junto;b.setAttribute('aria-pressed',k===a);$('p-'+k).hidden=k!==a}}
 for(const b of $('p-abas').children)b.onclick=()=>mostraAba(b.dataset.aba);
-$('p-volta').onclick=()=>{const i=window.PECAS.indexOf(L.conj);mostraPartes();$('p-conjuntos').children[i].focus()};
+$('p-volta').onclick=()=>{const i=window.PECAS.indexOf(L.conj);mostraPartes();$('p-conjuntos').children[i].focus({preventScroll:true})};
 function mostraPartes(){L.item=null;mostraConjunto(null);abreTela('pecas')}
 function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto+' '+EDICOES.local(x)+' '+FICHAS.busca(x)).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
   $('p-conjuntos').hidden=!!q;$('p-achadas').hidden=!q;$('p-achadas').replaceChildren();for(const x of l)cartao($('p-achadas'),x,()=>abrePeca(x));
@@ -535,8 +540,31 @@ const DICA=$('dica').textContent;
 // Guarda a tela no endereço, para o botão voltar do navegador funcionar.
 let voltando=false;
 function endereco(troca){const sub=EX[S.tela]&&EX[S.tela].sub&&EX[S.tela].sub(),h=ENDERECO[S.tela]+(S.tela==='pecas'&&L.item?'/'+L.item.id:sub?'/'+sub:'');if(voltando||location.hash===h)return;
-  try{history[troca?'replaceState':'pushState'](null,'',h)}catch(e){}}
-function abreTela(t){const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
+  try{history[troca?'replaceState':'pushState'](troca?history.state:{n:Date.now()},'',h)}catch(e){}if(troca)aqui.h=location.hash}
+/* Quem volta reencontra a lista na mesma rolagem e com a busca escrita. Cada endereço guarda o seu lugar: pelo número da visita (voltar do
+   navegador) e pelo nome (botão de voltar do site). O menu sempre começa do topo. */
+const LUGAR='motor3d-lugar-'+MOTO.id,ROLAM=[document.documentElement,$('conteudo'),document.querySelector('.painel'),$('inicio')];
+let aqui={n:0,h:''},rolou=[0,0,0,0],lugares={},noVoltar=false;try{lugares=JSON.parse(sessionStorage.getItem(LUGAR))||{}}catch(e){}
+try{history.scrollRestoration='manual'}catch(e){}
+addEventListener('scroll',()=>{rolou=ROLAM.map(x=>x.scrollTop)},{capture:true,passive:true});
+function guardaLugar(){if(!aqui.h)return;lugares[aqui.n]=lugares[aqui.h]={r:rolou,b:$('p-busca').value};try{sessionStorage.setItem(LUGAR,JSON.stringify(lugares))}catch(e){}}
+addEventListener('pagehide',guardaLugar);
+document.addEventListener('click',e=>{noVoltar=!!e.target.closest('.volta,.volta-topo')},true);document.addEventListener('click',()=>{noVoltar=false});
+function chega(){   // anota onde a pessoa está e põe a rolagem no lugar
+  if(!(history.state&&history.state.n))try{history.replaceState({n:Date.now()},'')}catch(e){}
+  aqui={n:history.state&&history.state.n,h:location.hash||'#inicio'};const l=voltando?lugares[aqui.n]:noVoltar?lugares[aqui.h]:null;
+  if(l&&S.tela==='pecas'&&!L.item&&$('p-busca').value!==l.b){$('p-busca').value=l.b;filtra()}
+  rolou=l?l.r:[0,0,0,0];ROLAM.forEach((x,i)=>{x.scrollTop=rolou[i]})}
+// A tela nova entra em 0,18 s: os controles sobem 8 px e o 3D só clareia. Passo seguinte ou pergunta seguinte não conta como tela nova.
+let ultima='';
+function suave(t,semMotor){const k=location.hash.split('/').slice(0,2).join('/');if(k===ultima)return;ultima=k;if(parado)return;
+  const o={duration:180,easing:'ease-out'},sobe=[{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],clareia=[{opacity:0},{opacity:1}];
+  if(t==='inicio'){$('inicio').animate(sobe,o);return}
+  (EX[t]?EX[t].painel:$('painel-'+t)).animate(sobe,o);if(!semMotor){tela.animate(clareia,o);$('p-ficha').animate(clareia,o)}}
+// No celular o botão de voltar fica acima do 3D: um só, que repete o da tela aberta.
+const VOLTA=$('volta-topo');
+function poeVolta(){const b=[...document.querySelectorAll('.painel .volta')].find(x=>!x.closest('[hidden]'));VOLTA.hidden=!b;if(b){VOLTA.lastElementChild.textContent=b.textContent;VOLTA.onclick=()=>b.click()}}
+function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
   const plana=t==='pecas'&&!L.item||!!(ex&&ex.semMotor&&ex.semMotor()),semMotor=t==='inicio'||plana;
   document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
   $('inicio').hidden=t!=='inicio';$('conteudo').hidden=t==='inicio';
@@ -544,11 +572,11 @@ function abreTela(t){const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==
   marcaMenu(t);
   for(const k in EX)EX[k].painel.hidden=k!==t;
   $('p-partes').hidden=!!L.item;$('p-conjunto').hidden=!L.item;
-  document.querySelector('.painel').scrollTop=0;window.scrollTo(0,0);endereco();
+  endereco();poeVolta();chega();suave(t,semMotor);
   $('aviso').hidden=t==='func'||t==='pecas'||!!ex;orb.autoRotate=false;
   if(semMotor){INJ.nomes();return}   // sem 3D nesta tela
   tamanho();
-  $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;marca(null);
+  $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;$('dica').hidden=girou;marca(null);
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:QUATRO?0:1,part:0,engk:0});if(t==='pecas'||ex)poeMotor(0)}
   if(t==='pecas')escolhe(L.item);else alvos(true);
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
@@ -558,7 +586,7 @@ $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
 for(const x of window.TELAS_EXTRA||[]){
   const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,tamanho,poeMotor,poeCambio,abrePeca,
     vai,refaz(){if(S.tela===x.id)abreTela(x.id)},alvos});
-  ENDERECO[x.id]='#'+x.id;ex.painel.hidden=true;$('m-rodape').before(ex.painel)}
+  ENDERECO[x.id]='#'+x.id;ex.painel.hidden=true;document.querySelector('.painel').append(ex.painel);new MutationObserver(poeVolta).observe(ex.painel,{childList:true,subtree:true})}
 function vai(t){if(EX[t]){if(EX[t].abre)EX[t].abre('');abreTela(t);return}
   if(t==='pecas'){$('p-busca').value='';filtra();L.item=null;mostraConjunto(null)}abreTela(t)}
 const vaiCliente=EX.cliente&&(sub=>{EX.cliente.abre(sub);abreTela('cliente')});
@@ -568,8 +596,11 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
 const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true);c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
-$('tudo').firstChild.onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
-function marcaMenu(t){$('lado').hidden=$('tudo').hidden=t==='inicio'||t==='cliente';for(const b of COPIAS.flat())b.setAttribute('aria-current',b.dataset.tela===t?'page':'false')}
+$('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
+const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);
+function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio'||t==='cliente';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
+  $('tudo').setAttribute('aria-current',PE.some(b=>b.dataset.tela===t)?'false':'page')}
+MOTO.procura=()=>{const t=$('i-busca').value;$('i-busca').value='';vai('pecas');$('p-busca').value=t;filtra();$('p-busca').focus()};
 $('recentrar').onclick=()=>enquadra(true);
 tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});
@@ -592,7 +623,7 @@ function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!wi
 botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
-$('carregando').remove();
+MOTO.pronto();if(MOTO.toque==='pecas'&&($('i-busca').value||document.activeElement===$('i-busca')))MOTO.procura();else if(MOTO.toque)vai(MOTO.toque);   // o cartão tocado antes da hora
 window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();

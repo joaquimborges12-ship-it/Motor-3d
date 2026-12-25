@@ -58,7 +58,7 @@ function vaiPara(sub){abre(sub);app.refaz()}
 /* ---------- Capa: o jogo e as duas trilhas ---------- */
 function barra(pai,v,txt){const d=cria('div',pai,null,'t-barra');cria('i',d).style.width=v*100+'%';cria('small',pai,txt)}
 function capa(){
-  cria('h2',painel,'Treinamento');cria('p',painel,'Tudo aqui usa o motor da '+MOTO.nome+'. Para treinar com outra moto, use o botão Trocar motor.','t-sub');
+  cria('h2',painel,'Treinamento');cria('p',painel,'Tudo aqui usa o motor da '+MOTO.nome+'. Para treinar com outra moto, toque no nome da moto, no alto da página.','t-sub');
   const g=cria('div',painel,null,'t-capa');
   const c=cria('section',g);foto(c,'inicio-func');cria('h3',c,'Ache a peça no motor');cria('p',c,'O site diz o nome e você toca na peça, no motor em 3D. São 10 peças por rodada.');
   const d=cria('div',c,null,'t-botoes');

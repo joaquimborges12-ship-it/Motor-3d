@@ -54,6 +54,6 @@ SOFTWARE.
 
 ----------------------------------------
 
-Oswald (https://github.com/googlefonts/OswaldFont) e Inter (https://github.com/rsms/inter)
+Archivo (https://github.com/Omnibus-Type/Archivo), Oswald (https://github.com/googlefonts/OswaldFont) e Inter (https://github.com/rsms/inter)
 
-SIL Open Font License 1.1: os textos completos estão em fontes/OFL-oswald.txt e fontes/OFL-inter.txt.
+SIL Open Font License 1.1: os textos completos estão em fontes/OFL-archivo.txt, fontes/OFL-oswald.txt e fontes/OFL-inter.txt.
