@@ -43,4 +43,5 @@ body[data-tela=passo] .dica{display:none}
   .passo>.volta{grid-column:1;margin:-10px 0 -4px -8px}
   .passo>.volta+h2{grid-column:2;align-self:center;margin-top:-8px;font-size:19px;text-align:right}
   .p-corpo:has(.p-conta) .p-tit{display:none}
+  .passo-lista .cartoes small{font-size:13.5px;white-space:nowrap}
 }
