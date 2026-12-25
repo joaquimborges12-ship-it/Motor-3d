@@ -4,9 +4,9 @@
    Cada serviço tem passos (desmontar, e de trás para a frente para montar) ou linha (uma ordem só).
    Em cada passo:
      t = título, x = explicação, c = cuidado, f = ferramentas, p = página do manual, n = o que não está confirmado
-     s = peças que saem, na ordem, separadas por |. D> lado direito, E> esquerdo, C> pelo cilindro, B> baixo, T> trás
+     s = peças que saem, na ordem, separadas por |. D> lado direito, E> esquerdo, C> pelo cilindro, B> baixo, T> trás, V> pelo eixo da vela (eixoVela)
          @ na frente da peça = porca ou parafuso, que gira ao sair. $nome = conjunto de peças, logo abaixo
-     d = lado padrão, v = de onde olhar (D direita, E esquerda, C cabeçote, R cabeçote pela direita, G atrás ou B embaixo) e o que enquadrar
+     d = lado padrão, v = de onde olhar (D direita, E esquerda, C cabeçote, R cabeçote pela direita, G atrás, T atrás pela direita ou B embaixo) e o que enquadrar
      q = [medida ou aperto, onde, peça que leva o letreiro], tab = tabela de medidas
      acende = peças em vermelho sem sair, fraco = peças quase transparentes, gira = [de, até] graus do virabrequim
      banca = peças que aparecem sozinhas, no trabalho feito na bancada
@@ -30,6 +30,7 @@ conjuntos:{
   tambores:'tambor garfo_c4 garfo_c5 garfo_m3 varao_a varao_b',
   carcacaEsq:'carcaca_esq junta_carcaca pino_carc1 pino_carc2 rol_prim_e rol_sec_e retentor_saida retentor_pedal',
 },
+eixoVela:[-.65,-.2,.74],   // para onde a vela sai
 servicos:[
 {id:'valvulas',nome:'Folga das válvulas',foto:'regulagem_adm',esconde:'tb_* bi_* sensor_o2*',
  antes:'O motor tem que estar frio, abaixo de 35 °C. Serve para barulho no cabeçote, partida difícil, marcha lenta ruim e revisão. Na montagem use junta nova na tampa do cabeçote, se a antiga estiver marcada, e anéis de vedação novos nas duas tampas do lado esquerdo.',
@@ -42,6 +43,17 @@ servicos:[
  {t:'Regule, se precisar',x:'Solte a contraporca. Gire o parafuso até a lâmina passar com um leve atrito. Segure o parafuso parado e aperte a contraporca.',calibre:1,acende:'porca_reg_adm porca_reg_esc',fraco:'cabecote suporte_comando',v:'C balancim_adm balancim_esc',q:[['14 N.m','Contraporca, com óleo na rosca','porca_reg_adm']],f:['Chave de regulagem de válvula 07708-0030400','Chave da contraporca','Calibre de folga','Torquímetro'],c:'Meça de novo depois de apertar a contraporca. O aperto costuma mudar a folga.',p:'4-9'},
  {t:'Feche a tampa do cabeçote',x:'Confira se a junta está inteira e bem encaixada no canal. As borrachas dos parafusos vão com a marca "UP" para cima.',poe:'coxim1 coxim2 | tampa_cabecote junta_tampa',d:'C',v:'C cabecote',q:[['10 N.m','2 parafusos da tampa','coxim2']],f:['Torquímetro'],p:'8-8'},
  {t:'Feche as tampas do lado esquerdo',x:'Use anéis de vedação novos, com óleo. Passe graxa na rosca da tampa grande. Ponha o cachimbo da vela e o tanque.',poe:'tampao_14 oring_14 | tampao_32 oring_32',d:'E',v:'E tampa_esq',q:[['10 N.m','Tampa pequena, do ponto','tampao_14'],['15 N.m','Tampa grande, do virabrequim','tampao_32']],p:'4-10'},
+ ]},
+{id:'vela',nome:'Vela e compressão',foto:'vela',modo:'Fazer',
+ antes:'A cor da vela conta como o motor está queimando, e o teste de compressão mostra se ele está cansado. Serve para partida difícil, falha, fumaça e motor fraco. Para o teste, o motor tem que estar quente.',
+ fimMontar:'Ligue o motor e veja se a marcha lenta está firme e se não escapa ar em volta da vela.',
+ linha:[
+ {t:'Solte o cachimbo e limpe em volta',x:'Desligue o motor e solte o cachimbo da vela. Passe ar comprimido em volta da base, para não cair sujeira dentro do cilindro.',acende:'vela',v:'D vela cabecote',z:0.8,c:'Motor quente queima a mão. Use luva.',f:['Ar comprimido','Luva'],p:'4-7 e 4-8'},
+ {t:'Tire a vela',x:'Solte com a chave de vela, sempre reta para não quebrar o isolador.',tira:'V>@vela',a:70,v:'D vela cabecote',z:0.9,f:['Chave de vela'],p:'4-7 e 4-8'},
+ {t:'Leia a cor e meça a folga',x:'Limpe os eletrodos com escova de aço. Troque se o isolador estiver trincado ou o eletrodo gasto. Para acertar a folga, dobre só o eletrodo lateral, com cuidado.',banca:'vela',v:'E vela',z:0.55,tab:[['Marrom, do escuro ao claro','Queima boa'],['Clara demais','Ignição com defeito ou mistura pobre'],['Preta, com fuligem ou molhada','Mistura rica']],q:[['0,8 a 0,9 mm','Folga entre os eletrodos','vela']],f:['Calibre de folga do tipo arame','Escova de aço'],c:'Use a vela certa: CPR8EA-9.',p:'4-7 e 4-8'},
+ {t:'Meça a compressão',x:'Com o motor quente e em ponto morto, ponha o medidor no furo da vela. Ligue a chave, abra todo o acelerador e dê partida (na KS, pise no pedal) até o ponteiro parar de subir.',sem:'vela',tira:'',acende:'pistao',fraco:'cabecote cilindro junta_cilindro junta_tampa suporte_comando corrente tampa_cabecote junta_cabecote',v:'D cilindro cabecote vela',z:0.8,q:[['1.402 kPa (14,3 kgf/cm²)','Compressão, a 1.000 rpm','pistao']],f:['Medidor de compressão'],c:'Não segure a partida por mais de 7 segundos, para não descarregar a bateria.',p:'8-6'},
+ {t:'Entenda o resultado',x:'Deu baixo? Ponha um pouco de óleo de motor novo pelo furo da vela, de 3 a 5 cm³, e meça de novo. Se subir, o vazamento é nos anéis, no pistão ou no cilindro. Se ficar igual, é nas válvulas.',sem:'vela',tira:'',acende:'pistao anel1 anel2 anel_oleo* valvula_*',fraco:'cabecote cilindro junta_cilindro junta_tampa suporte_comando corrente tampa_cabecote',v:'D cilindro cabecote vela',z:0.8,tab:[['Baixa e sobe com óleo','Anéis, pistão ou cilindro'],['Baixa e não sobe','Válvulas: folga errada ou vazando'],['Baixa','Pode ser também a junta do cabeçote'],['Alta','Carvão no pistão ou na câmara']],p:'8-6'},
+ {t:'Ponha a vela',x:'Rosqueie com a mão até encostar, para não estragar a rosca do cabeçote. Só depois use a chave. Ligue o cachimbo.',poe:'V>@vela',a:70,v:'D vela cabecote',z:0.9,q:[['16 N.m','Vela','vela']],f:['Chave de vela','Torquímetro'],p:'4-8'},
  ]},
 {id:'junta',nome:'Junta do cabeçote',foto:'junta_cabecote',
  antes:'Serve para compressão baixa, óleo ou gases escapando entre o cabeçote e o cilindro e motor que perdeu força. Dá para fazer com o motor na moto. Deixe o motor esfriar bem antes de soltar o cabeçote.',
@@ -177,5 +189,46 @@ servicos:[
  'embreagem 2-4',
  {t:'Limpe a tela do filtro',x:'Puxe a tela da carcaça e veja de que lado ela estava. Lave com solvente que não pega fogo e seque com ar. Tela furada, troque.',s:'tela_oleo',d:'D',v:'D tela_oleo carcaca_dir',z:0.75,a:95,f:['Solvente não inflamável','Ar comprimido'],p:'4-11',
   m:{t:'Ponha a tela do filtro',x:'Óleo na borracha e a tela na mesma posição em que estava.'}},
+ ]},
+{id:'alternador',nome:'Alternador',foto:'estator',
+ antes:'Serve para bateria que não carrega, farol fraco e moto sem faísca, porque o sensor da ignição fica junto. Dá para fazer com o motor na moto. Meça primeiro: se a bobina estiver boa, o defeito é no regulador, na bateria ou na fiação. Para trocar só o estator, pare depois de tirar ele da tampa.',
+ antesMontar:'Limpe bem o cone do virabrequim e o furo do rotor: com óleo ali ele pode soltar. Veja se não ficou parafuso ou limalha grudado no ímã.',
+ trocar:'Junta da tampa esquerda.',
+ fim:'Confira a chaveta, o rasgo do rotor e os ímãs.',
+ fimMontar:'Ligue o motor e veja se o farol fica firme quando você acelera.',
+ passos:[
+ {t:'Meça a bobina antes de abrir',x:'Solte o conector de 4 fios do alternador. Meça entre o fio branco e o massa. Valor fora da medida pede estator novo.',acende:'estator',fraco:'tampa_esq rotor tampa_pinhao',v:'E tampa_esq',q:[['0,2 a 1,2 Ω','Bobina de carga, a 20 °C','estator'],['0,7 V no mínimo','Pico do sensor de pulso, na partida','sensor_pulso']],f:['Multímetro'],p:'16-9'},
+ 'corrente 9',
+ {t:'Tire o estator da tampa',x:'Na bancada, tire a borracha do fio, a guia e o sensor de pulso. Depois os 3 parafusos Allen e o estator.',banca:'tampa_esq estator paraf_estator placa_chicote sensor_pulso',s:'D>paraf_estator | D>placa_chicote sensor_pulso | D>estator',v:'D tampa_esq',z:0.8,p:'11-12',
+  m:{t:'Ponha o estator na tampa',x:'Ponha o estator e aperte os 3 parafusos Allen. Passe junta líquida na borracha do fio e encaixe na ranhura. Depois a guia do fio e o sensor.',q:[['12 N.m','3 parafusos do estator, valor de 2011','paraf_estator'],['12 N.m','Sensor de pulso e guia do fio','sensor_pulso']],f:['Chave Allen','Junta líquida','Torquímetro'],n:'o torque do estator na moto de 2009. Ali o manual manda só apertar firme.',p:'11-12 e 22-12'}},
+ 'corrente 10-11',
+ ]},
+{id:'partida',nome:'Motor de partida',foto:'motor_partida',esconde:'tb_* bi_* sensor_o2*',
+ antes:'Serve para moto que não gira na partida ou que gira o motor de partida em falso. Se ele não gira, faça até as escovas. Se gira e o motor da moto fica parado, o defeito é na embreagem de partida, atrás do rotor. Confira antes a bateria e o fusível. Só a ES e a ESD têm partida elétrica.',
+ antesMontar:'Limpe o cone do virabrequim e o furo do rotor. Se você só mexeu no motor de partida, vá direto para os dois últimos passos.',
+ trocar:'Anéis de vedação do motor de partida e junta da tampa esquerda.',
+ fim:'Confira as escovas, os roletes e a engrenagem antes de montar.',
+ fimMontar:'Dê partida: o motor tem que girar logo, sem barulho de dente raspando.',
+ passos:[
+ {t:'Tire o motor de partida',x:'Desligue a chave e solte o cabo negativo da bateria. Puxe a borracha, solte a porca e o cabo do motor de partida. Tire os 2 parafusos, o cabo terra e puxe o motor.',s:'D>motor_partida oring_partida pinhao_partida',a:75,v:'T motor_partida',z:1.6,c:'Solte a bateria primeiro: o motor de partida pode girar sozinho.',p:'18-6',
+  m:{t:'Ponha o motor de partida',x:'Anel de vedação novo, com óleo. Encaixe o motor, ponha os parafusos com o cabo terra e aperte. Ligue o cabo, a porca e a borracha. Por último a bateria.',n:'o torque dos 2 parafusos de fixação.',p:'18-13'}},
+ {t:'Meça as escovas na bancada',x:'Tire os 2 parafusos compridos e abra as tampas. Anote quantos calços tem de cada lado e a posição deles. Meça as escovas e veja o retentor e o rolamento da tampa da frente. No nosso 3D ele aparece fechado.',banca:'motor_partida oring_partida pinhao_partida',v:'E motor_partida',s:'',tab:[['Escova, mínimo','6,5 mm'],['Escova nova','10,00 a 10,05 mm'],['Entre duas barras do induzido','Tem que apitar'],['Entre uma barra e o eixo','Não pode apitar'],['Entre o terminal e a escova dele','Tem que apitar'],['Entre o terminal e a tampa de trás','Não pode apitar']],f:['Multímetro','Paquímetro'],c:'Não lixe o comutador. Limpe só o pó entre as barras.',p:'18-6 a 18-10',
+  m:{t:'Feche o motor de partida',x:'Anéis de vedação novos e os calços no mesmo lugar e na mesma quantidade. Alinhe a lingueta da tampa de trás com a ranhura da carcaça e as marcas da tampa da frente.',q:[['4,9 N.m','2 parafusos compridos da carcaça','motor_partida']],f:['Graxa','Torquímetro'],c:'Segure firme o induzido. O ímã puxa e pode estragar a bobina.',p:'18-11 a 18-13'}},
+ 'corrente 9-11',
+ {t:'Abra a embreagem de partida',x:'Gire a engrenagem movida no sentido anti-horário e puxe. Segure o rotor com o fixador e tire os 6 parafusos em cruz. Saem a embreagem, os roletes, as molas e as guias. No nosso 3D os roletes ficam dentro da peça.',banca:'rotor roda_livre partida_movida',s:'D>partida_movida | D>roda_livre',v:'D rotor',z:1.05,a:34,tab:[['Ressalto da engrenagem movida, mínimo','45,60 mm']],f:['Fixador do rotor 07725-0040001','Micrômetro'],c:'Rolete riscado, mola fraca ou carcaça marcada: troque a embreagem de partida completa.',p:'11-8 a 11-10',
+  m:{t:'Monte a embreagem de partida',x:'Ponha molas, guias e roletes, com óleo. Trava química na rosca dos 6 parafusos. Encaixe a engrenagem movida girando no sentido anti-horário.',q:[['16 N.m','6 parafusos, com trava química','roda_livre']],f:['Fixador do rotor 07725-0040001','Óleo com molibdênio','Trava química','Torquímetro'],c:'Gire a engrenagem com o dedo: ela tem que girar no anti-horário e travar no horário.',p:'11-10 e 11-11'}},
+ ]},
+{id:'bomba',nome:'Bomba de óleo',foto:'bomba_oleo',
+ antes:'Serve para motor que bate seco, comando gasto e óleo que não chega no cabeçote. Dá para fazer com o motor na moto. Confira antes o nível do óleo e a tela do filtro.',
+ antesMontar:'Limpe as faces e sopre os furos de óleo. Não deixe entrar sujeira: a bomba espalha para o motor todo.',
+ trocar:'Junta da tampa direita.',
+ fim:'Compare as folgas com o limite antes de decidir.',
+ fimMontar:'Ponha o óleo, confira o nível, ligue e veja se não vaza.',
+ passos:[
+ 'embreagem 1-3',
+ {t:'Tire a engrenagem e a bomba',x:'Puxe a engrenagem com o eixo. Solte os 2 parafusos e tire a bomba com os 2 pinos-guia.',s:'engrenagem_bomba | bomba_oleo rotor_interno rotor_externo',d:'D',v:'D bomba_oleo rotor_filtro',z:1.1,a:45,p:'5-4',
+  m:{t:'Ponha a bomba e a engrenagem',x:'Ponha os pinos-guia, a bomba e os 2 parafusos. Óleo no eixo e na engrenagem, e encaixe o eixo no recorte do rotor de dentro.',n:'o torque dos 2 parafusos de fixação da bomba.',p:'5-7 e 5-8'}},
+ {t:'Abra a bomba e meça as folgas',x:'Tire o parafuso, a tampa e os rotores. Lave tudo, monte os rotores no lugar e meça em vários pontos. Vale a maior medida. A tampa não aparece no nosso 3D.',banca:'bomba_oleo rotor_interno rotor_externo engrenagem_bomba',s:'D>bomba_oleo | D>rotor_externo | D>rotor_interno',v:'D bomba_oleo',z:0.85,a:32,tab:[['Entre os dois rotores, máximo','0,20 mm'],['Entre o rotor de fora e a carcaça, máximo','0,28 mm'],['Entre os rotores e a face da bomba, máximo','0,15 mm']],f:['Calibre de folga','Régua de precisão'],c:'Passou do limite em qualquer medida: troque a bomba completa.',p:'5-4 a 5-6',
+  m:{t:'Monte a bomba',x:'Óleo nos rotores e no eixo. Alinhe a parte chata do eixo com a do rotor de dentro e ponha a tampa.',q:[['3,0 N.m','Parafuso da tampa, moto de 2009','bomba_oleo'],['1,8 N.m','Parafuso da tampa, moto de 2011']],f:['Óleo de motor novo','Torquímetro'],p:'5-6 e 5-7'}},
  ]},
 ]};

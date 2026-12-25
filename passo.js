@@ -10,8 +10,8 @@ const {T,P,cria,foto,itemDe,MOTO,num,parado}=app,COR='#d9433a',A={se:null,modo:'
 const NOME_MODO={desmontar:'Desmontar',montar:'Montar',ajustar:'Ajustar'};
 const inc=(window.MOTOR.tabelas.dim.TILT||15)*Math.PI/180;
 // Para onde a peça sai, nas medidas do modelo: D lado direito, E lado esquerdo, C ao longo do cilindro, B baixo, A alto, T trás, F frente.
-const RUMO={D:[-1,0,0],E:[1,0,0],C:[0,-Math.sin(inc),Math.cos(inc)],B:[0,0,-1],A:[0,0,1],T:[0,1,0],F:[0,-1,0]};
-const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7]};
+const RUMO={D:[-1,0,0],E:[1,0,0],C:[0,-Math.sin(inc),Math.cos(inc)],B:[0,0,-1],A:[0,0,1],T:[0,1,0],F:[0,-1,0],V:D.eixoVela};
+const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7],T:inc>1?[-.7,.9,1.1]:[-.8,1,.65]};
 
 /* ---------- Dados ---------- */
 const existe=id=>!!P[id];
@@ -21,7 +21,7 @@ function lista(t){return (t||'').split(/\s+/).filter(Boolean).flatMap(x=>{if(x[0
   if(!existe(x)){(window.__passoFalta=window.__passoFalta||new Set()).add(x);return []}return [x]})}
 const visivel=id=>!P[id].inj||app.NO_MOTOR.has(id), escondidas=()=>new Set(A.se?lista(A.se.esconde):[]);   // esconde = o que só atrapalha a vista neste serviço
 // "D>@porca | arruela" vira os grupos, na ordem em que saem. @ marca porca ou parafuso, que gira ao sair.
-function grupos(t,padrao){return (t||'').split('|').map(g=>{let r=padrao;g=g.trim().replace(/^([DECBATF])>/,(_,a)=>{r=a;return ''}).trim();
+function grupos(t,padrao){return (t||'').split('|').map(g=>{let r=padrao;g=g.trim().replace(/^([DECBATFV])>/,(_,a)=>{r=a;return ''}).trim();
   const gira=g.includes('@');return{ids:lista(g.replace(/@/g,'')),r,gira}}).filter(g=>g.ids.length)}
 function monta(se,modo){ // lista de passos já na ordem do modo escolhido
   if(se.passos){let l=[];   // na montagem, cuidado, ferramentas e medidas não passam da desmontagem: cada m diz as suas
