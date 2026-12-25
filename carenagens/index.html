@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens da Bros 160</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens da Bros</title>
 <link rel="stylesheet" href="carenagens.css"></head><body>
-<header><h1>Carenagens da Bros 160</h1><p>2015 a 2021</p></header>
-<main><div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" hidden></div></div>
+<header><h1>Carenagens da Bros</h1><p>Escolha a moto e o ano</p></header>
+<main><div class="barra escolha"><div id="motos" role="group" aria-label="Qual Bros"></div><div id="anos" role="group" aria-label="Ano da moto"></div></div>
+<div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" hidden></div><p id="espera" role="status">Carregando a moto…</p></div>
 <div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div>
 <div id="vistas" role="group" aria-label="Lado da moto"><button data-vista="direita">Direita</button><button data-vista="esquerda">Esquerda</button><button data-vista="frente">Frente</button><button data-vista="traseira">Traseira</button></div>
 <div><button id="so" aria-pressed="false">Só as carenagens</button><button id="abrir" aria-pressed="false">Separar as peças</button></div></div></main>
 <aside><section id="ficha" aria-live="polite"></section><nav id="lista" aria-label="Lista de carenagens"></nav></aside>
-<script src="biblioteca.js"></script><script src="bros160-2015.js"></script><script src="pecas-bros160-2015.js"></script><script src="codigos-bros160-2015.js"></script><script src="carenagens.js"></script>
+<script src="biblioteca.js"></script><script src="modelos.js"></script><script src="adesivos.js"></script><script src="carenagens.js"></script>
 </body></html>

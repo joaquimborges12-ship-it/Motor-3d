@@ -17,12 +17,12 @@ export function curva(pts){
     return (2*t3-3*t2+1)*p[i][1]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*p[i+1][1]+(t3-t2)*h[i]*m[i+1];
   };
 }
-/* Superfície lisa (thin plate) por pontos [u,v,valor]. */
-export function campo(pts){
+/* Superfície lisa (thin plate) por pontos [u,v,valor]. `liso`: quanto pode se afastar dos pontos para não ondular. */
+export function campo(pts,liso=0){
   const n=pts.length,N=n+3,A=Array.from({length:N},()=>new Float64Array(N+1)),k=(a,b,c,d)=>{const r=(a-c)**2+(b-d)**2;return r<1e-9?0:r*Math.log(r)/2};
   const s=100,q=pts.map(p=>[p[0]/s,p[1]/s,p[2]]);
   for(let i=0;i<n;i++){for(let j=0;j<n;j++)A[i][j]=k(q[i][0],q[i][1],q[j][0],q[j][1]);
-    A[i][n]=1;A[i][n+1]=q[i][0];A[i][n+2]=q[i][1];A[n][i]=1;A[n+1][i]=q[i][0];A[n+2][i]=q[i][1];A[i][N]=q[i][2]}
+    A[i][i]-=liso;A[i][n]=1;A[i][n+1]=q[i][0];A[i][n+2]=q[i][1];A[n][i]=1;A[n+1][i]=q[i][0];A[n+2][i]=q[i][1];A[i][N]=q[i][2]}
   for(let c=0;c<N;c++){let b=c;for(let r=c+1;r<N;r++)if(Math.abs(A[r][c])>Math.abs(A[b][c]))b=r;[A[c],A[b]]=[A[b],A[c]];
     for(let r=0;r<N;r++)if(r!==c){const f=A[r][c]/A[c][c];if(f)for(let j=c;j<=N;j++)A[r][j]-=f*A[c][j]}}
   const w=A.map((r,i)=>r[N]/r[i]);
@@ -61,7 +61,7 @@ export class Malha{
   move(f){this.v=this.v.map(f);this.n=[];return this}
 }
 /* Peça de chapa ou plástico injetado: contorno recortado numa superfície P(u,v), com borda virada e furos. */
-export function painel({borda,furos=[],P,fora=[0,0,1],h=5,dobra=1.6,mm=2.262,aba=7,uv=(u,v)=>[u,v]}){
+export function painel({borda,furos=[],P,fora=[0,0,1],h=5,dobra=1.6,mm=2.262,aba=7,uv=(u,v)=>[u,v],linhas=[]}){
   const m=new Malha(),B=contorno(borda,h*.55),F=furos.map(f=>contorno(f,h*.55)),aneis=[B,...F],e=.4;
   const N=(u,v)=>{let n=uni(cruz(sub(P(u+e,v),P(u-e,v)),sub(P(u,v+e),P(u,v-e))));return dot(n,typeof fora==='function'?fora(u,v):fora)<0?n.map(x=>-x):n};
   const ok=p=>dentro(p,B)&&!F.some(f=>dentro(p,f)),dist=p=>Math.min(...aneis.map(a=>distancia(p,a)[0]));
@@ -71,8 +71,12 @@ export function painel({borda,furos=[],P,fora=[0,0,1],h=5,dobra=1.6,mm=2.262,aba
     const A=a[(i-1+a.length)%a.length],C=a[(i+1)%a.length],L=Math.hypot(C[0]-A[0],C[1]-A[1])||1;
     for(const s of [1,-1]){const p=[a[i][0]-s*(C[1]-A[1])/L*r*k,a[i][1]+s*(C[0]-A[0])/L*r*k];if(ok(p)&&dist(p)>r*k*.93){pts.push(p);d.push(r*k)}}
   }
+  /* fileiras de pontos ao longo de cada vinco, para a quina sair reta: linhas = [[pontos, largura]] */
+  const jaTem=new Set(),cel=p=>Math.round(p[0]/(h*.3))+','+Math.round(p[1]/(h*.3));
+  for(const [l,w] of linhas){const n=l.length;const nk=Math.max(2,Math.round(w/(h*.55)));for(const k of [0,...Array.from({length:nk},(_,i)=>(i+1)/nk).flatMap(x=>[x,-x])])for(let i=0;i<n;i++){const A=l[Math.max(0,i-1)],C=l[Math.min(n-1,i+1)],L=Math.hypot(C[0]-A[0],C[1]-A[1])||1,p=[l[i][0]-(C[1]-A[1])/L*w*k,l[i][1]+(C[0]-A[0])/L*w*k];
+    if(!ok(p))continue;const q=dist(p),c=cel(p);if(q>r+h*.12&&(k===0||!jaTem.has(c))){jaTem.add(c);pts.push(p);d.push(q)}}}
   const us=B.map(p=>p[0]),vs=B.map(p=>p[1]);let l=0;
-  for(let v=Math.min(...vs);v<Math.max(...vs);v+=h*.866,l++)for(let u=Math.min(...us)+(l%2)*h/2;u<Math.max(...us);u+=h){const p=[u,v];if(ok(p)){const q=dist(p);if(q>r+h*.45){pts.push(p);d.push(q)}}}
+  for(let v=Math.min(...vs);v<Math.max(...vs);v+=h*.866,l++)for(let u=Math.min(...us)+(l%2)*h/2;u<Math.max(...us);u+=h){const p=[u,v];if(ok(p)){const q=dist(p);if(q>r+h*.45&&!linhas.some(([l,w])=>distancia(p,l,false)[0]<w+h*.3)){pts.push(p);d.push(q)}}}
   pts.forEach((p,i)=>{const t=1-lim(d[i]/r),f=r*mm*(1-Math.sqrt(1-t*t*.98));const k=m.ponto(soma(P(...p),N(...p),-f),uv(...p));if(d[i]>=r*.99)m.n[k]=N(...p)});
   const T=Delaunator.from(pts).triangles;
   for(let i=0;i<T.length;i+=3){const [a,b,c]=[T[i],T[i+1],T[i+2]],g=[(pts[a][0]+pts[b][0]+pts[c][0])/3,(pts[a][1]+pts[b][1]+pts[c][1])/3];if(ok(g))orienta(m,[a,b,c],N(...g))}
