@@ -38,10 +38,12 @@ export function friso160(p3){
   return [anel,queixo];
 }
 /* Refletor: bacia espelhada em gomos verticais, como o farol de verdade, com a capa redonda na frente da lâmpada */
-export function refletor160(p3){
-  const m=new Malha(),lu=curva([[0,718],[.33,733],[.6,740],[.82,744.3],[1,745.5]]),lz=curva([[0,104],[.33,87],[.6,79],[.82,71],[1,62]]),c=p3(716,212,0);
-  const pt=(a,t)=>{const b=Math.abs(a),topo=mix(190.5,180.5,b),pe=248-4*b*b,funda=Math.max(0,1-b**2.4)**.7*Math.max(0,4*t*(1-t))**.55;
-    return p3(mix(mix(mix(740,750,t),lu(t),b*b)-3,713,funda*.96),mix(topo,pe,t),a*lz(t))};
+export const refletor160=p3=>refletor(p3,{lu:[[0,718],[.33,733],[.6,740],[.82,744.3],[1,745.5]],lz:[[0,104],[.33,87],[.6,79],[.82,71],[1,62]],meio:[740,750],topo:[190.5,180.5],pe:[248,244],fundo:713,lampada:[716,212]});
+/* lu, lz: posição e meia largura da beirada, de cima (0) a baixo (1); meio: idem no centro; topo e pe: altura no centro e na beirada */
+export function refletor(p3,o){
+  const m=new Malha(),lu=curva(o.lu),lz=curva(o.lz),c=p3(...o.lampada,0),rec=o.rec??3;
+  const pt=(a,t)=>{const b=Math.abs(a),topo=mix(...o.topo,b),pe=mix(...o.pe,b*b),funda=Math.max(0,1-b**2.4)**.7*Math.max(0,4*t*(1-t))**.55;
+    return p3(mix(mix(mix(...o.meio,t),lu(t),b*b)-rec,o.fundo,funda*.96),mix(topo,pe,t),a*lz(t))};
   const N=14,cortes=[0,.3,.62,1];
   for(let i=0;i<N;i++)for(let k=0;k<3;k++){const a0=mix(-1,1,i/N),a1=mix(-1,1,(i+1)/N),t0=cortes[k],t1=cortes[k+1],q=[pt(a0,t0),pt(a1,t0),pt(a1,t1),pt(a0,t1)],borda=k!==1||i===0||i===N-1;
     m.junta(grade((s,t)=>{const r=pt(mix(a0,a1,s),mix(t0,t1,t)),f=[0,1,2].map(e=>mix(mix(q[0][e],q[1][e],s),mix(q[3][e],q[2][e],s),t));return [mix(r[0],f[0],.55)+5*Math.sin(Math.PI*s)*Math.sin(Math.PI*t)*(k===2?1.5:1)*(i%2?1:-.35),borda?r[1]:f[1],borda?r[2]:f[2]]},7,7))}
@@ -51,8 +53,7 @@ export function refletor160(p3){
 }
 
 /* Para-lama dianteiro: canal no meio, duas cristas que terminam em orelhas soltas atrás, abas largas na frente e a saia estreita de trás */
-export function paralama160(p3){
-  const F=[ // meio, fundo do canal, crista, lateral, borda de baixo
+const F160=[ // meio, fundo do canal, crista, lateral, borda de baixo
     [[715,266,0],[711,266,38],[703,246,58],[706,268,68],[707,291,66]],
     [[731,264,0],[729,263,36],[726,249.3,55],[727,266,75],[727,284,77]],
     [[750,260.5,0],[750,260,33],[750,252,50],[750,265,79],[750,279,81]],
@@ -62,10 +63,13 @@ export function paralama160(p3){
     [[860,284.5,0],[860,285,19],[860,287,35],[860,293,83],[860,299.5,96]],
     [[887,299.5,0],[887,300,15],[886,302,28],[885,305.5,64],[886,310.5,86]],
     [[913.5,318.5,0],[912,318.2,11],[909.5,317.8,22],[902,316.5,47]]];
-  const T=[ // saia de trás: meio, dobra, borda
+export const T160=[ // saia de trás: meio, dobra, borda
     [[703,268,0],[702,269.5,30],[700,288,46]],[[691,274,0],[690.5,276,33],[694,297,49]],[[674,290,0],[674,291.5,38],[680,304.5,55]],[[657,311,0],[657.5,312.5,40],[667,319.5,58]],[[645,335.5,0],[645.5,336.5,40],[654,340.5,57]],[[634,367,0],[635,367.5,37],[641,370,51]]];
+export const paralama160=p3=>paralama(F160.map(l=>l.map(q=>p3(...q))),T160.map(l=>l.map(q=>p3(...q))));
+/* F: fileiras da frente (meio, canal, crista, lateral, borda), da orelha até a ponta; T: saia de trás (meio, dobra, borda). Tudo já em mm */
+export function paralama(F,T){
   const pontos={},faces=[],v1=[],v2=[],v3=[];
-  F.forEach((l,i)=>l.forEach((q,j)=>pontos['f'+i+j]=p3(...q)));T.forEach((l,i)=>l.forEach((q,j)=>pontos['t'+i+j]=p3(...q)));
+  F.forEach((l,i)=>l.forEach((q,j)=>pontos['f'+i+j]=q));T.forEach((l,i)=>l.forEach((q,j)=>pontos['t'+i+j]=q));
   for(let i=0;i<7;i++)for(let j=0;j<4;j++)faces.push(['f'+i+j,'f'+(i+1)+j,'f'+(i+1)+(j+1),'f'+i+(j+1)]);
   for(let j=0;j<3;j++)faces.push(['f7'+j,'f8'+j,'f8'+(j+1),'f7'+(j+1)]);faces.push(['f73','f83','f74']);
   faces.push(['t00','f00','f01','t01']);

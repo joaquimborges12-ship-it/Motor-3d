@@ -3,8 +3,16 @@
 import {Malha,sub,soma,cruz,uni,dot,norma,mix} from './geo.mjs';
 /* pontos: {nome:[x,y,z]}; faces: listas de nomes (3 ou 4 lados); vincos: [[lista de nomes, força]]; cantos: {nome:força}. Força 0 = liso, 1 a 2 = quina macia, 9 = quina viva.
    nivel: quantas vezes divide. espelha: junta a outra metade em z=0; `meio` é a força do vinco do meio. */
+/* Vira as faces para todas rodarem no mesmo sentido: quem escreve a gaiola não precisa se preocupar com a ordem */
+function mesmaVolta(faces){
+  const f=faces.map(x=>[...x]),mapa=new Map(),feita=f.map(()=>0);f.forEach((x,q)=>x.forEach((a,i)=>{const b=x[(i+1)%x.length],k=a<b?a+'|'+b:b+'|'+a;if(!mapa.has(k))mapa.set(k,[]);mapa.get(k).push(q)}));
+  for(const [k,l] of mapa)if(l.length>2)throw new Error('aresta com mais de duas faces: '+k);
+  const tem=(x,a,b)=>x.some((n,i)=>n===a&&x[(i+1)%x.length]===b);let grupos=0;
+  for(let s=0;s<f.length;s++){if(feita[s])continue;grupos++;feita[s]=1;const fila=[s];while(fila.length){const q=fila.pop();f[q].forEach((a,i)=>{const b=f[q][(i+1)%f[q].length];for(const r of mapa.get(a<b?a+'|'+b:b+'|'+a))if(!feita[r]){if(tem(f[r],a,b))f[r].reverse();feita[r]=1;fila.push(r)}})}}
+  if(grupos>1)console.warn('casco com',grupos,'pedaços soltos');return f;
+}
 export function casco({pontos,faces,vincos=[],cantos={},nivel=3,espelha=false,meio=0,aba=6,fio=.9,fora,uv}){
-  let P=[],F=[],S=new Map(),C=[];const id={};const K=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+  faces=mesmaVolta(faces);let P=[],F=[],S=new Map(),C=[];const id={};const K=(a,b)=>a<b?a+'_'+b:b+'_'+a;
   const poe=(n,p)=>{id[n]=P.length;P.push(p);C.push(cantos[n]||0)};
   for(const n in pontos)poe(n,pontos[n].slice(0,3));const N0=P.length,esp={};
   if(espelha)for(const n in pontos){const p=pontos[n];if(Math.abs(p[2])<1e-6)esp[n]=id[n];else{esp[n]=P.length;P.push([p[0],p[1],-p[2]]);C.push(cantos[n]||0)}}

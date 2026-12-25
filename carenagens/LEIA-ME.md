@@ -2,7 +2,7 @@
 
 Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial do site; `grupos.js` diz quais já estão liberados.
 
-- `gerador/bros<moto>-<ano>.mjs`: um arquivo por grupo, com as carenagens. O que se repete: `traseira160.mjs`, `traseira150.mjs` e `frente150.mjs` (peças comuns), `resto.mjs` (resto da moto), `motor.mjs` (motor da área Motor), `sombra.mjs` (sombra calculada por raios; `RAIOS=0` pula, `RAIOS=48` é o final), `base.mjs` e `geo.mjs` (ferramentas).
+- `gerador/bros<moto>-<ano>.mjs`: um arquivo por grupo, com as carenagens. O que se repete: `traseira160.mjs`, `traseira150.mjs` (peças comuns), `plasticos150.mjs`, `plasticos160-2022.mjs`, `plasticos160-2025.mjs`, `frente-plastico160.mjs` e `lados-plastico160.mjs` (plásticos, em malhas grossas suavizadas por `casco.mjs`), `resto.mjs` (resto da moto), `motor.mjs` (motor da área Motor), `sombra.mjs` (sombra calculada por raios; `RAIOS=0` pula, `RAIOS=48` é o final), `base.mjs` e `geo.mjs` (ferramentas).
 - Refazer o modelo: `cd carenagens/gerador && npm install && npm run gera`.
 - `gerador/frente160.mjs`: a frente da Bros 160 de 2015 a 2021 peça por peça (guidão, suspensão, roda e freio), no lugar da frente comum do `resto.mjs`. O que fica dentro do cubo e da bengala é estimado.
 - `gerador/laterais160.mjs`: pedaleiras, pedais, cavalete lateral e escapamento da mesma moto. O que o motor e os protetores escondem é estimado.

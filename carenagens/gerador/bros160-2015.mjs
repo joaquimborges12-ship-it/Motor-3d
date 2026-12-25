@@ -1,7 +1,7 @@
 // Honda Bros 160, carenagem de 2015 a 2021. Gera ../bros160-2015.js
 // Contornos medidos em cima da foto lateral oficial (px); larguras pela foto de frente; divisão das peças pelo catálogo.
 import {allen,curva,campo,painel,grade,tubo,torno,placa,Malha,distancia,mix,lim,suave} from './geo.mjs';
-import {nova,grava,esp} from './base.mjs';
+import {nova,grava} from './base.mjs';
 import {rolante} from './resto.mjs';
 import {frente160,TROCA} from './frente160.mjs';
 import {laterais160,TROCA_LAT} from './laterais160.mjs';
