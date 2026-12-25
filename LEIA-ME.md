@@ -12,6 +12,8 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `comandos.js`, `comandos.css` | Os comandos de moto da tela Motor funcionando: painel digital, chave, partida, pedal, embreagem e acelerador |
+| `cliente.js`, `cliente.css` | O modo cliente: a peça boa ao lado da gasta. O desgaste é desenhado na hora sobre a mesma peça |
+| `trocas.js` | Os serviços: o que se troca junto, o que se confere e os textos do modo cliente. É aqui que se muda a lista |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
