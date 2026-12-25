@@ -126,7 +126,7 @@ const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.s
 const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null, M=id&&MOTOS[id];
 window.MOTO=Object.assign({id},M);
 
-// Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela.
+// Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const k in MOTOS){const x=MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
   a.href='?moto='+k+tela;i.src=x.fotos+'inicio-func.webp';i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
   if(k===id){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
@@ -165,6 +165,6 @@ else{
   busca.onclick=procura;busca.oninput=e=>{if(!e.isComposing)procura()};busca.addEventListener('compositionend',procura);
   addEventListener('error',e=>{if(e.error||e.target.tagName==='SCRIPT')MOTO.falha()},true);
   const janela=$('troca');$('trocar').hidden=false;
-  $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/')[0]);janela.showModal()};
+  $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/').slice(0,/^#cliente/.test(location.hash)?2:1).join('/'));janela.showModal()};
   $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}
 })();

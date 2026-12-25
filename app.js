@@ -7,8 +7,8 @@
    som.js          = o som do motor, calculado na hora
    comandos.js     = os comandos de moto da tela Motor funcionando, com comandos.css
    diagnostico.js, textos-diagnostico.js e diagnostico.css = a tela Diagnóstico, com os testes de cada sintoma
-   cliente.js      = o modo cliente, peça boa ao lado da gasta, com cliente.css
-   trocas.js       = os serviços: o que se troca junto e os textos do modo cliente
+   cliente.js      = a tela Mostrar ao cliente, peça boa ao lado da gasta, com cliente.css
+   trocas.js       = os serviços: o que se troca junto e os textos de Mostrar ao cliente
    desmonta.js     = a tela Desmontar: tocar em uma peça ou parafuso e ocultar, com desmonta.css
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
@@ -594,11 +594,11 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
   L.aba='tecnica';L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
 
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
-const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true);c.append(n);return n}));
+const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+i.dataset.mini+'.webp';c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
 $('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);
-function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio'||t==='cliente';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
+function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
   $('tudo').setAttribute('aria-current',PE.some(b=>b.dataset.tela===t)?'false':'page')}
 MOTO.procura=()=>{const t=$('i-busca').value;$('i-busca').value='';vai('pecas');$('p-busca').value=t;filtra();$('p-busca').focus()};
 $('recentrar').onclick=()=>enquadra(true);
