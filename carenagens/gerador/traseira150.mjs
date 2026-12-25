@@ -1,19 +1,19 @@
 // Banco, laterais, rabeta, alças, lanterna e para-lama traseiro: os mesmos na 150 de 2009 a 2014 e na 125 de 2013 a 2015.
 // Contornos medidos em cima da foto lateral oficial da 2009 (800 x 534 px).
 import {allen,curva,campo,painel,grade,tubo,torno,caixa,Malha,mix,suave} from './geo.mjs';
-import {linha,ladoDe,banco,calha,tronco} from './base.mjs';
-export const G09=(u,v,z=0)=>{const k=2.837*(1-z/3250);return [678+(u-399)*k,568+(300-v)*k,z]};
+import {oficina,tampaFrente09,tampaTras09} from './plasticos150.mjs';
+import {banco,calha,tronco} from './base.mjs';
+export const G09=(u,v,z=0)=>{const k=2.837*(1-Math.abs(z)/3250);return [678+(u-399)*k,568+(300-v)*k,z]};
+/* De mm para px da foto, para o adesivo cair no lugar */
+export const uv09=([x,y,z])=>{const k=2.837*(1-Math.abs(z)/3250);return [399+(x-678)/k,300-(y-568)/k]};
 export function traseira150({poe,par}){
   const G=G09,lado=(borda,z,o={})=>painel({borda,P:(u,v)=>G(u,v,z(u,v)),h:3.2,dobra:1.3,mm:2.837,aba:9,...o}),L=.03;
   poe('banco','banco',banco({de:123,ate:382,topo:curva([[123,158.5],[128,157],[135,158],[170,162],[200,166],[218,169],[230,173],[245,182],[265,190],[285,195],[305,197],[325,198],[340,197],[352,193],[365,184],[375,176],[382,173]]),
     baixo:curva([[123,161],[140,168],[165,179],[185,191],[205,207],[212,211],[240,221],[262,230],[285,241],[300,244],[325,240],[350,234],[362,215],[375,196],[382,179]]),larg:curva([[123,58],[132,78],[150,92],[200,112],[250,113],[300,102],[335,90],[360,78],[382,60]]),P:G}),60);
-  /* tampa lateral de trás, pintada */
-  const zT=campo([[156,199,97],[207,210,108],[256,227,119],[295,262,129],[326,290,138],[263,292,142],[235,260,133],[205,231,120],[180,214,108],[240,240,126]],L),cr=linha([[200,218],[240,245],[280,268],[322,290]]),dC=ladoDe(cr),fu=linha([[227,217],[240,223],[254,233]]);
-  const fend=(u,v)=>{const a=Math.min(1,Math.max(0,(u-225)/29)),y=216.5+a*16.5;return u<224||u>256?0:-6*(1-suave(.9,2.1,Math.abs(v-y-1)))};
-  par('tampa_lateral','lateral',new Malha().junta(lado([[156,199,1],[165,200.5],[180,205.5],[195,210],[207,209.5],[220,212.5],[240,220.5],[256,227],[264,233],[276,243],[295,260.5],[310,273],[322,284],[327,290.5,1],[321,293.5],[300,294.5],[280,294],[263,292.5,1],[250,276],[235,260.5],[220,246],[205,232],[190,219.5],[172,208.5]],(u,v)=>zT(u,v)+fend(u,v)-5*suave(0,7,dC(u,v)),{h:2.8,linhas:[[cr,6]]})).junta(allen([...G(275,286).slice(0,2),zT(275,286)-3],[0,0,1],6.5)));
-  /* tampa lateral dianteira */
-  const zD=campo([[257,228,104],[300,240,112],[350,234,118],[388,242,124],[370,256,130],[337,275,132],[336,290,136],[338,306,138],[285,296,130],[270,268,120],[310,262,126]],L),cd=linha([[262,233],[285,245],[303,252],[325,252],[350,246.5],[386,244]]),dD=ladoDe(cd);
-  par('tampa_dianteira','escudo',lado([[256,227.5,1],[270,234],[285,240.5],[300,242.5],[325,239],[350,233.5],[370,237.5],[388,242.5,1],[370,255.5],[352,266.5],[337,274.5],[333,280],[336,288],[341,293.5,1],[338,306,1],[320,303.5],[295,299],[281,295,1],[275,275],[265,250]],(u,v)=>zD(u,v)+3-9*suave(0,7,-dD(u,v)),{linhas:[[cd,6]]}));
+  /* tampas laterais: a de trás é pintada */
+  const P=oficina(G,uv09);
+  par('tampa_lateral','lateral',tampaTras09(P).junta(allen(G(275,286,139.5),[0,0,1],6.5)),42);
+  par('tampa_dianteira','escudo',tampaFrente09(P));
   /* rabeta: tampo atrás do banco e os dois lados */
   const rt=curva([[58,155],[64,151.5],[75,150.5],[100,153],[126,157.5]]),rw=curva([[58,40],[66,56],[80,68],[100,78],[126,88]]),rh=curva([[58,2],[70,6],[126,7]]);
   const tampo=(s,t)=>{const u=mix(58,126,s),a=mix(-1,1,t),b=Math.abs(a),k=.8,q=b<k?0:(b-k)/(1-k),p=G(u,rt(u)),w=rw(u);return [p[0],p[1]-rh(u)*2.8*(1-Math.cos(q*Math.PI/2))-3*suave(.24,.3,b)*(1-suave(.62,.68,b))*suave(62,68,u),Math.sign(a)*w*(b<k?b/k*.9:.9+.1*Math.sin(q*Math.PI/2))]};
