@@ -53,12 +53,12 @@ export function distancia(p,linha,fecha=true){
 }
 
 export class Malha{
-  constructor(){this.v=[];this.uv=[];this.t=[]}
+  constructor(){this.v=[];this.uv=[];this.t=[];this.n=[]}   // n: normal exata da superfície, quando se conhece
   ponto(p,uv=[0,0]){this.v.push(p);this.uv.push(uv);return this.v.length-1}
-  junta(m,espelha=false){const b=this.v.length;for(let i=0;i<m.v.length;i++)this.ponto(espelha?[m.v[i][0],m.v[i][1],-m.v[i][2]]:m.v[i],m.uv[i]);
+  junta(m,espelha=false){const b=this.v.length;for(let i=0;i<m.v.length;i++){const k=this.ponto(espelha?[m.v[i][0],m.v[i][1],-m.v[i][2]]:m.v[i],m.uv[i]),q=m.n[i];if(q)this.n[k]=espelha?[q[0],q[1],-q[2]]:q}
     for(const [a,c,d] of m.t)this.t.push(espelha?[b+a,b+d,b+c]:[b+a,b+c,b+d]);return this}
   espelhada(){return new Malha().junta(this,true)}
-  move(f){this.v=this.v.map(f);return this}
+  move(f){this.v=this.v.map(f);this.n=[];return this}
 }
 /* Peça de chapa ou plástico injetado: contorno recortado numa superfície P(u,v), com borda virada e furos. */
 export function painel({borda,furos=[],P,fora=[0,0,1],h=5,dobra=1.6,mm=2.262,aba=7,uv=(u,v)=>[u,v]}){
@@ -73,7 +73,7 @@ export function painel({borda,furos=[],P,fora=[0,0,1],h=5,dobra=1.6,mm=2.262,aba
   }
   const us=B.map(p=>p[0]),vs=B.map(p=>p[1]);let l=0;
   for(let v=Math.min(...vs);v<Math.max(...vs);v+=h*.866,l++)for(let u=Math.min(...us)+(l%2)*h/2;u<Math.max(...us);u+=h){const p=[u,v];if(ok(p)){const q=dist(p);if(q>r+h*.45){pts.push(p);d.push(q)}}}
-  pts.forEach((p,i)=>{const t=1-lim(d[i]/r),f=r*mm*(1-Math.sqrt(1-t*t*.98));m.ponto(soma(P(...p),N(...p),-f),uv(...p))});
+  pts.forEach((p,i)=>{const t=1-lim(d[i]/r),f=r*mm*(1-Math.sqrt(1-t*t*.98));const k=m.ponto(soma(P(...p),N(...p),-f),uv(...p));if(d[i]>=r*.99)m.n[k]=N(...p)});
   const T=Delaunator.from(pts).triangles;
   for(let i=0;i<T.length;i+=3){const [a,b,c]=[T[i],T[i+1],T[i+2]],g=[(pts[a][0]+pts[b][0]+pts[c][0])/3,(pts[a][1]+pts[b][1]+pts[c][1])/3];if(ok(g))orienta(m,[a,b,c],N(...g))}
   let k=0;for(const a of aneis){const n0=m.v.length;for(const p of a)m.ponto(soma(P(...p),N(...p),-r*mm-aba),uv(...p));
@@ -119,7 +119,22 @@ export function acabamento(m,angulo=34){
   const t=m.t.filter(([a,b,c])=>id[a]!==id[b]&&id[b]!==id[c]&&id[a]!==id[c]);
   t.forEach((f,i)=>{const n=cruz(sub(m.v[f[1]],m.v[f[0]]),sub(m.v[f[2]],m.v[f[0]]));fn.push([n,uni(n)]);f.forEach(v=>viz[id[v]].push(i))});
   const pos=[],nor=[],uv=[],idx=[],mapa=new Map();
-  t.forEach((f,i)=>f.forEach(v=>{let n=[0,0,0];for(const j of viz[id[v]])if(dot(fn[i][1],fn[j][1])>cos)n=soma(n,fn[j][0]);n=uni(n);
+  t.forEach((f,i)=>f.forEach(v=>{let n=[0,0,0];for(const j of viz[id[v]])if(dot(fn[i][1],fn[j][1])>cos)n=soma(n,fn[j][0]);n=uni(n);if(m.n[v])n=dot(n,m.n[v])<0?m.n[v].map(x=>-x):m.n[v];
     const k=id[v]+'|'+n.map(x=>Math.round(x*40)).join()+'|'+m.uv[v].map(x=>Math.round(x*4)).join();if(!mapa.has(k)){mapa.set(k,mapa.size);pos.push(...m.v[v]);nor.push(...n);uv.push(...m.uv[v])}idx.push(mapa.get(k))}));
   return {pos,nor,uv,idx};
 }
+/* Chapa plana com furos, em (x,y), de z0 a z1. `borda` e `furos` são listas de pontos já prontas. */
+export function chapa(borda,furos,z0,z1){
+  const m=new Malha(),aneis=[borda,...furos],pts=aneis.flat(),n=pts.length;for(const z of [z0,z1])for(const p of pts)m.ponto([p[0],p[1],z]);
+  const T=Delaunator.from(pts).triangles;
+  for(let i=0;i<T.length;i+=3){const [a,b,c]=[T[i],T[i+1],T[i+2]],g=[(pts[a][0]+pts[b][0]+pts[c][0])/3,(pts[a][1]+pts[b][1]+pts[c][1])/3];if(!dentro(g,borda)||furos.some(f=>dentro(g,f)))continue;
+    const s=(pts[b][0]-pts[a][0])*(pts[c][1]-pts[a][1])-(pts[b][1]-pts[a][1])*(pts[c][0]-pts[a][0])>0;m.t.push(s?[n+a,n+b,n+c]:[n+a,n+c,n+b],s?[a,c,b]:[a,b,c])}
+  let k=0;aneis.forEach((a,q)=>{let ar=0;for(let i=0;i<a.length;i++){const p=a[i],r=a[(i+1)%a.length];ar+=p[0]*r[1]-r[0]*p[1]}const inv=(ar>0)===(q===0);
+    for(let i=0;i<a.length;i++){const j=(i+1)%a.length,A=k+i,B=k+j;m.t.push(...(inv?[[A,B,n+B],[A,n+B,n+A]]:[[A,n+B,B],[A,n+A,n+B]]))}k+=a.length});
+  return m;
+}
+export const circulo=(x,y,r,n=20,a0=0)=>Array.from({length:n},(_,i)=>[x+r*Math.cos(a0+i/n*2*Math.PI),y+r*Math.sin(a0+i/n*2*Math.PI)]);
+/* Parafuso sextavado com flange, no ponto o, apontando para d. */
+export function parafuso(o,d,r=6,h=5){const m=torno(o,d,[[r*1.55,-1],[r*1.55,.8],[r*1.4,1.6],[r,1.8]],20);m.junta(torno(o,d,[[r,1.5],[r,h-.8],[r*.84,h],[0,h]],6));return m}
+/* Parafuso Allen de cabeça abaulada, dos plásticos. */
+export const allen=(o,d,r=6)=>torno(o,d,[[r*1.35,-2],[r*1.35,.6],[r*1.05,2.2],[r*.55,2.9],[r*.5,2.9],[r*.5,.6],[0,.6]],24);

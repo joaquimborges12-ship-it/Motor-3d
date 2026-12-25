@@ -1,7 +1,8 @@
 // Honda Bros 160, carenagem de 2015 a 2021. Gera ../bros160-2015.js
 // Contornos medidos em cima da foto lateral oficial (px); larguras pela foto de frente; divisão das peças pelo catálogo.
 import {writeFileSync} from 'fs';
-import {curva,campo,painel,grade,tubo,cil,torno,placa,caixa,Malha,acabamento,distancia,mix,lim,suave,soma} from './geo.mjs';
+import {deflateRawSync} from 'zlib';
+import {allen,curva,campo,painel,grade,tubo,cil,torno,placa,caixa,Malha,acabamento,distancia,mix,lim,suave,soma} from './geo.mjs';
 import {rolante} from './resto.mjs';
 export const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,U=x=>x/E+215;
 const p3=(u,v,z)=>[X(u),Y(u,v),z];
@@ -13,9 +14,9 @@ const vinco=(linha,amp,larg)=>(u,v)=>{const [d,s]=distancia([u,v],linha,false);r
 
 /* ---------- Aba do tanque, parte pintada ---------- */
 const vc=curva([[505,213],[540,216],[570,218],[600,223],[640,236],[680,253],[715,270]]),zc=curva([[505,117],[540,143],[570,162],[600,178],[640,202],[680,221],[700,223],[715,217]]);
-const zAba=(u,v)=>{const t=vc(u)-v,k=suave(-3,3,t);return zc(u)+mix(t*.42,-t*.95-t*t*.045,k)};
+const zAba=(u,v)=>{const t=vc(u)-v,k=suave(-7,7,t);return zc(u)+mix(t*.42,-t*.95-t*t*.045,k)};
 par('aba','pintura',painel({borda:[[512,215,1],[528,204.5],[546,199.5],[565,197.6],[597,197],[612,201],[640,214],[665,230],[688,246],[700,255.5],[709,264.5],[711.5,274,1],[690,272.5],[660,270],[640,268.6],[631,265],[615,255],[600,247.5],[585,240],[572,235],[562,237,1],[545,229.5],[530,223]],
-  P:(u,v)=>p3(u,v,zAba(u,v)),h:3,dobra:1.5,aba:9}),75);
+  P:(u,v)=>p3(u,v,zAba(u,v)),h:2.2,dobra:1.5,aba:9}),75);
 
 /* ---------- Aba inferior, plástico preto: ponta da frente e o braço que vai até a tampa lateral ---------- */
 const zInf0=campo([[518,291,121],[488,318,125],[560,285,122],[560,309,126],[590,283,126],[590,310,132],[607,292,152],[638,268,196],[690,272,213],[711,274,209],[708,284,203],[660,314,178],[634,334,158],[610,320,152],[595,345,140],[615,362,140],[578,379,122]]);
@@ -31,6 +32,8 @@ const zLat=(u,v)=>{const [d,s]=distancia([u,v],v1,false),f=d*s,[d2]=distancia([u
 const janela=[[419,331,1],[445,325],[469,321,1],[452,335],[442,354],[435.5,378,1],[428,371],[422,352]];
 par('tampa_lateral','lateral',painel({borda:[[240,259,1],[268,269.5],[300,280],[340,297],[366,309.5],[390,314],[420,311.5],[470,302],[518,292,1],[488,317.5,1],[467,336],[453,362],[446,383],[440,398],[434,402.5],[420,402],[400,397],[380,390],[365,387,1],[350,371],[325,347],[300,326],[268,299.5,1],[252,279]],
   furos:[janela],P:(u,v)=>p3(u,v,zLat(u,v)),h:4,dobra:1.8,aba:9}));
+
+const zpl=zLat(433,393);par('paraf_lateral','inox',allen([X(433),Y(433,393),zpl+.5],[0,0,1],6.5));
 
 /* ---------- Bico: carenagem do farol. Desenhado de frente: z em mm, h é a altura na foto lateral ---------- */
 const xBico=campo([[0,155,715],[0,165,725],[0,176,736],[0,187,744],[45,150,706],[45,165,721],[45,180,737],[90,139,682],[90,155,703],[90,170,718],[110,177,721],[100,195,731],[85,213,741],[78,232,744],[72,247,743],[126,139,671],[146,159,680],[150,178,688],[126,200,702],[107,221,711],[107,238,715],[88,250,728],[0,130,697]]);
@@ -50,15 +53,17 @@ poe('moldura','fosco',md);
 const lente=[[0,189.6,1],[-35,186.2],[-70,182.3],[-110,178.6,1],[-98,194],[-86,213],[-78,232],[-73,246.8,1],[-40,248],[0,249]];
 const pLente=(z,h)=>{const a=Math.abs(z)/100,c=curva([[178,737],[190,745.5],[205,751],[220,754.5],[235,754],[250,747]])(h),b=xBico(Math.abs(z),h),x=mix(c-a*a*13,b-1.2,suave(.35,1,Math.abs(z)/mix(112,74,lim((h-178)/68))));return [X(x),Y(x,h),z]};
 poe('farol_lente','vidro',painel({borda:esp(lente),P:pLente,fora:[1,0,0],h:6,dobra:1.6,mm:1.6,aba:3}));
-const fundo=new Malha().junta(painel({borda:esp(lente.map(p=>[p[0]*.97,mix(p[1],214,.03),p[2]])),P:(z,h)=>{const q=pLente(z,h),r=Math.hypot(z/80,(h-214)/30);return [q[0]-14-62*(1-lim(r))**.55,q[1],z]},fora:[1,0,0],h:7,dobra:1,mm:1,aba:1}));
+const fundo=new Malha().junta(painel({borda:esp(lente.map(p=>[p[0]*.97,mix(p[1],214,.03),p[2]])),P:(z,h)=>{const q=pLente(z,h),r=Math.hypot(z/80,(h-214)/30);return [q[0]-14-64*Math.exp(-1.5*r*r),q[1],z]},fora:[1,0,0],h:7,dobra:1,mm:1,aba:1}));
 poe('farol_refletor','cromo',fundo,60);
 poe('farol_lampada','lampada',new Malha().junta(tubo([[X(716),Y(716,214),0],[X(733),Y(733,214),0]],s=>9*(s>.92?.6:1))));
 /* Tampa de trás do farol */
 const costas=[[668,139,1],[675,146],[682,155],[683,172],[692,195],[711,217,1],[703,227],[700,233],[697,241,1],[686,226],[673,203],[664,180],[660,158]];
-const tr=new Malha(),zT=campo([[668,139,120],[683,172,142],[711,217,104],[697,241,92],[660,158,98],[673,203,88]]);
+const tr=new Malha(),zT=campo([[668,139,108],[683,172,138],[711,217,104],[697,241,92],[660,158,98],[673,203,88]]);
 const lado=painel({borda:costas,P:(u,v)=>p3(u,v,zT(u,v)-3),h:5,dobra:2,aba:6});tr.junta(lado).junta(lado,true);
 tr.junta(grade((s,t)=>{const v=mix(148,240,s),u=curva([[139,667],[158,662],[180,667],[203,676],[226,688],[241,699]])(v),w=zT(u,v)-6,a=mix(-1,1,t);return p3(u+4+10*(1-a*a),v,w*a)},16,14));
 poe('tras_farol','fosco',tr);
+
+{const pf=new Malha();for(const s of [1,-1])pf.junta(allen([X(698),Y(698,223),(zT(698,223)-3)*s],[0,0,s],5));poe('paraf_tras_farol','preto',pf)}
 
 /* ---------- Para-lama dianteiro ---------- */
 const cx=curva([[0,634],[.1,644],[.2,657],[.3,673],[.4,691],[.47,706],[.55,729],[.65,765],[.76,806],[.88,857],[1,913]]);
@@ -74,7 +79,7 @@ for(const a of [-1,1])for(const u of [694,716]){const s=u<700?.415:.5;const p=pl
 poe('paralama_dianteiro','pintura2',pf,42);
 
 /* ---------- Tanque ---------- */
-const tt=curva([[466,247],[480,233],[493,221],[517,204],[540,190.5],[553,188],[572,190],[596,195],[618,204],[640,222],[652,244]]),tb=curva([[466,275],[480,301],[518,300],[560,295],[600,290],[625,279],[652,262]]),tw=curva([[466,60],[480,86],[510,112],[545,134],[585,146],[620,138],[640,116],[652,80]]);
+const tt=curva([[466,247],[480,233],[493,221],[517,204],[540,190.5],[553,188],[572,190],[596,195],[618,204],[640,222],[652,244]]),tb=curva([[466,280],[480,308],[518,308],[560,303],[600,297],[625,284],[652,264]]),tw=curva([[466,60],[480,86],[510,112],[545,134],[585,146],[620,138],[640,116],[652,80]]);
 const tanque=(s,t)=>{const u=mix(466,652,s),a=mix(-1,1,t)*Math.PI/2*1.12,c=Math.cos(a),n=Math.sin(a),T=Y(u,tt(u)),B=Y(u,tb(u));const y=c>0?mix(B+(T-B)*.3,T,c**.62):B+(T-B)*.3*(1+c*2.6);return [X(u),y,tw(u)*Math.sign(n)*Math.abs(n)**.6]};
 poe('tanque','tanque',new Malha().junta(grade(tanque,64,56,{tampa:true})),50);
 const cp=[X(566),Y(566,189),0];poe('tampa_tanque','metal',new Malha().junta(torno(cp,[-.06,1,0],[[0,6],[14,6],[15,5],[30,5],[33,3.4],[34,0],[40,0],[42,-1.5],[42,-6]],56)).junta(placa([[cp[0]-15,cp[1]+0,1],[cp[0]+15,cp[1],1],[cp[0]+15,cp[1]+1,1],[cp[0]-15,cp[1]+1,1]],-3,3,{passo:99,ch:.2}).move(p=>[p[0],p[1]+6.2,p[2]])));
@@ -104,7 +109,7 @@ const cx1=new Malha();cox.forEach(c=>cx1.junta(c));par('coxim','borracha',cx1,50
 const zAl=campo([[90,204,92],[120,205,112],[152,212,128],[200,226,135],[240,242,133],[270,261,126],[297,275,117],[237,262,124]]);
 const alca=painel({borda:[[84,202,1],[92,199.6],[112,200],[140,205],[165,210.5],[200,219],[232,233],[250,245],[272,260],[297,274.5,1],[284,277.5],[262,271],[243,260,1],[239,265,1],[235.5,264,1],[236,255],[230,247.5],[208,237],[180,226.5],[152,217],[122,210],[98,209.5]],P:(u,v)=>{const c=curva([[84,205],[140,211],[200,227],[250,253],[297,276]])(u),d=(v-c)/9;return p3(u,v,zAl(u,v)-d*d*3)},h:4,dobra:3.4,aba:20});
 const alt=new Malha().junta(alca);
-for(const [a,b] of [[95,118],[150,172]])alt.junta(caixa([X((a+b)/2),Y((a+b)/2,mix(203,212,(a-95)/55)),104-(a<100?18:10)],[(b-a)*E,9,34],2));
+for(const [a,b] of [[95,118],[150,172]])alt.junta(caixa([X((a+b)/2),Y((a+b)/2,mix(208,216,(a-95)/55)),104-(a<100?18:10)],[(b-a)*E,9,34],2));
 par('alca','alca',alt);
 
 /* ---------- Lanterna, para-lama traseiro e suporte da placa ---------- */
@@ -130,8 +135,14 @@ poe('tampa_lanterna','rabeta',new Malha().junta(calha([172,232],curva([[172,252.
 
 pecas.push(...rolante({X,Y,p3,poe:(id,mat,m,a)=>({id,mat,...acabamento(m,a)}),tanque}));
 
-/* ---------- Grava compactado: posições em passos de 0,05 mm ---------- */
-const b64=a=>Buffer.from(a.buffer).toString('base64');let tri=0;
-const saida=pecas.map(p=>{tri+=p.idx.length/3;const n=p.pos.length/3;return {id:p.id,mat:p.mat,n,p:b64(Int16Array.from(p.pos,(x,i)=>Math.round((x-(i%3===0?660:i%3===1?560:0))*20))),q:b64(Int8Array.from(p.nor,x=>Math.round(x*127))),...(/aba|lateral|bico/.test(p.id)?{t:b64(Int16Array.from(p.uv,x=>Math.round(x*20)))}:{}),i:b64(n<65536?Uint16Array.from(p.idx):Uint32Array.from(p.idx))}});
-writeFileSync(new URL('../bros160-2015.js',import.meta.url),'window.CARENAGEM_BROS160_2015='+JSON.stringify(saida)+';\n');
+/* ---------- Luz que chega em cada ponto e gravação ---------- */
+const {ocluir}=await import('./sombra.mjs');
+const {ao,chao}=await ocluir(pecas,/lente|lente_|espelho[-1]/);
+/* Posições em passos de 0,05 mm, guardadas como diferença para o ponto anterior, tudo num bloco só comprimido. */
+const blocos=[];let onde=0,tri=0;
+const guarda=(lista,n,Tipo)=>{const q=lista.length/n,o=new Tipo(lista.length);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){const x=lista[i*n+k];o[k*q+i]=x-a;a=x}}
+  const b=new Uint8Array(o.buffer),L=o.BYTES_PER_ELEMENT,r=Buffer.alloc(b.length);for(let i=0;i<o.length;i++)for(let k=0;k<L;k++)r[k*o.length+i]=b[i*L+k];blocos.push(r);const e=onde;onde+=r.length;return e};
+const saida=pecas.map((p,j)=>{tri+=p.idx.length/3;const n=p.pos.length/3,w=n<65536?2:4;return {id:p.id,mat:p.mat,n,t:p.idx.length,w,p:guarda(p.pos.map((x,i)=>Math.round((x-(i%3===0?660:i%3===1?560:0))*20)),3,Int16Array),q:guarda(p.nor.map(x=>Math.round(x*127)),3,Int8Array),a:guarda(ao[j],1,Uint8Array),...(/^aba|^tampa_lateral|^bico/.test(p.id)?{u:guarda(p.uv.map(x=>Math.round(x*20)),2,Int16Array)}:/faixa_|visor/.test(p.mat)?{u:guarda(p.uv.map(x=>Math.round(x*4000)),2,Int16Array),eu:4000}:{}),i:guarda(p.idx,1,w===2?Uint16Array:Uint32Array)}});
+const cg={...chao,d:guarda(chao.d,1,Uint8Array)};
+writeFileSync(new URL('../bros160-2015.js',import.meta.url),'window.CARENAGEM_BROS160_2015='+JSON.stringify({pecas:saida,chao:cg,bin:deflateRawSync(Buffer.concat(blocos),{level:9}).toString('base64')})+';\n');
 console.log(pecas.length,'peças',tri,'triângulos');
