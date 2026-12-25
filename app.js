@@ -5,6 +5,7 @@
    moto.js         = a escolha entre Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160 e os números de cada uma
    som.js          = o som do motor, calculado na hora
    comandos.js     = os comandos de moto da tela Motor funcionando, com comandos.css
+   diagnostico.js, textos-diagnostico.js e diagnostico.css = a tela Diagnóstico, com os testes de cada sintoma
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
