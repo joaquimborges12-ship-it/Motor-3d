@@ -1,0 +1,1 @@
+{"private":true,"type":"module","scripts":{"gera":"for f in bros*.mjs; do node $f; done","biblioteca":"esbuild biblioteca.src.js --bundle --minify --format=iife --global-name=THREE --outfile=../biblioteca.js"},"dependencies":{"delaunator":"^5.0.1","esbuild":"^0.28.2","three":"^0.188.0","three-mesh-bvh":"^0.10.1"}}

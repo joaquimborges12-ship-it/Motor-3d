@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens da Bros</title>
+<link rel="stylesheet" href="../topo.css?v=82d7fec2"><link rel="stylesheet" href="carenagens.css?v=38cbd40c"><link rel="stylesheet" href="orcamento.css?v=072db707"></head><body>
+<header class="topo">
+  <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><img src="../fotos/logo-radical.webp" width="320" height="178" alt=""></a>
+  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a></nav>
+  <h1 id="nome-moto"></h1><a class="trocar" href="../index.html?area=carenagens">Trocar moto</a>
+</header>
+<main><div class="barra escolha"><div id="motos" role="group" aria-label="Qual Bros"></div><div id="anos" role="group" aria-label="Ano da moto"></div></div>
+<div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" hidden></div><p id="espera" role="status">Carregando a moto…</p></div>
+<div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div>
+<div id="vistas" role="group" aria-label="Lado da moto"><button data-vista="direita">Direita</button><button data-vista="esquerda">Esquerda</button><button data-vista="frente">Frente</button><button data-vista="traseira">Traseira</button></div>
+<div><button id="so" aria-pressed="false">Só as carenagens</button><button id="abrir" aria-pressed="false">Separar as peças</button></div></div></main>
+<aside><button type="button" id="ver-orcamento" hidden></button><section id="ficha" aria-live="polite"></section><nav id="lista" aria-label="Lista de carenagens"></nav></aside>
+<!-- O orçamento, montado por orcamento.js -->
+<section id="orcamento" aria-labelledby="orc-titulo" hidden><h2 id="orc-titulo">Orçamento</h2><div id="orc-lista"></div>
+<div class="pe"><p id="orc-total" aria-live="polite"></p><button type="button" id="orc-limpa">Apagar tudo</button><button type="button" id="orc-mais">Mais peças</button><a id="orc-envia" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></section>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=282b08a5"></script><script src="adesivos.js?v=0f1a3cec"></script><script src="grupos.js?v=362bcec6"></script><script src="orcamento.js?v=b1bf8275"></script><script src="carenagens.js?v=5aaf6414"></script>
+</body></html>
