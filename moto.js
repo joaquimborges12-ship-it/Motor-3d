@@ -46,7 +46,7 @@ const MOTOS={
     kick:13/23,engata:-2.1},
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_pinhao parafusos_pinhao tampao_30 oring_30 tampao_14 oring_14 parafuso_tampa1 borracha_tampa1 parafuso_tampa2 borracha_tampa2 parafuso_lat1 parafuso_lat2 abracadeira_eot protetor_eot paraf_protetor_eot arruela_eot protetor_o2 paraf_protetor_o2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',
   fica:'',cambio:'',
-  aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador, bico e sensores'},
+  aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador e bico'},
   textos:{
     'm-primaria':'17 e 69 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 34 dentes e o raio da roda estimado em 250 mm.',
@@ -73,7 +73,7 @@ const MOTOS={
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor protetor_dir parafusos_protetor tampa_pinhao parafusos_tampa_pinhao tampao_30 oring_30 tampao_14 oring_14 tampa_valvula_adm tampa_valvula_esc oring_valvula_adm oring_valvula_esc parafusos_tampa_valvula_adm parafusos_tampa_valvula_esc tampa_lateral oring_lateral arruela_longo suporte_escudo_esq suporte_escudo_dir borracha_suporte_esq borracha_suporte_dir bucha_suporte_esq bucha_suporte_dir parafuso_suporte_esq parafuso_suporte_dir',
   fica:'',
   cambio:'motora_bomba pino_motora_bomba placa_centrifuga embreagem_interna contrapesos borrachas_centrifuga molas_centrifuga assento_friccao mola_friccao placa_lateral presilhas_centrifuga arruela_trava arruela_centrifuga junta_filtro tampa_filtro parafusos_filtro porca_centrifuga carcaca_centrifuga engrenagem_secundaria presilha_secundaria mola_secundaria retentor_secundaria pino_secundaria roletes_catraca molas_catraca arruela_catraca presilha_catraca',
-  aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador, bico e sensores'},
+  aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador e bico'},
   textos:{
     'm-primaria':'20 e 67 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 34 dentes e o raio da roda estimado em 258 mm. A rotação em que a embreagem centrífuga começa a pegar também é estimada.',

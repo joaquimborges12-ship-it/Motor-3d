@@ -140,7 +140,7 @@ const casca=()=>new Set([...CASCA].filter(existe));
 function alvos(){if(E.onde==='estuda'){app.mostra({acesas:new Set(pecaAgora().todas),fracas:casca(),opaco:.08});return}
   const a=atual(),z=Z(),fora=a.onde==='fora',acesas=z.resp?new Set(a.x.todas):null;
   app.mostra({solidas:fora?TUDO:doConjunto(a.x),fracas:fora?null:casca(),acesas,cor:z.resp&&z.resp.certo?'#1f9d4d':'#ff9500',real:fora,opaco:.05});
-  if(z.tocada&&!z.resp)for(const id of z.tocada.todas)if(P[id]){P[id].mat.emissive.set('#d1191f');P[id].mat.emissiveIntensity=.6}}
+  if(z.tocada&&!z.resp)for(const id of z.tocada.todas)if(P[id]){P[id].mat.emissive.set('#d9433a');P[id].mat.emissiveIntensity=.6}}
 const pecaAgora=()=>pecasDe(E.etapa)[E.i];
 function lado(x,onde){const v=ACHA[onde]&&ACHA[onde][x.id];return LADOS[v>=0?v:0]}
 // Mostra a peça com folga em volta, do lado em que ela aparece melhor.

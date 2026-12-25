@@ -6,7 +6,7 @@
 'use strict';
 const D=window.PASSOS;if(!D)return;
 (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'passo',cria(app){
-const {T,P,cria,foto,itemDe,MOTO,num,parado}=app,COR='#d1191f',A={se:null,modo:'',n:0},palco=document.querySelector('.palco');
+const {T,P,cria,foto,itemDe,MOTO,num,parado}=app,COR='#d9433a',A={se:null,modo:'',n:0},palco=document.querySelector('.palco');
 const NOME_MODO={desmontar:'Desmontar',montar:'Montar',ajustar:'Ajustar'};
 const inc=(window.MOTOR.tabelas.dim.TILT||15)*Math.PI/180;
 // Para onde a peça sai, nas medidas do modelo: D lado direito, E lado esquerdo, C ao longo do cilindro, B baixo, A alto, T trás, F frente.
