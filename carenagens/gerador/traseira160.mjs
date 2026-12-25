@@ -1,6 +1,7 @@
 // Banco, rabeta, alças, lanterna e para-lama traseiro da Bros 160. São os mesmos códigos Honda de 2015 a 2024.
 import {curva,campo,painel,grade,tubo,caixa,Malha,mix,suave} from './geo.mjs';
 import {banco,calha,tronco} from './base.mjs';
+import {rabeta160,coxim160} from './lados-plastico160.mjs';
 export function traseira160({X,Y,E,p3,poe,par}){
 /* ---------- Banco ---------- */
 const bt=curva([[158,205],[172,204.4],[200,207.5],[250,213.5],[290,219.5],[304,223],[318,230],[332,237],[360,248],[390,254],[420,256],[442,253],[462,245],[480,231.5],[490,223],[497,221]]);
@@ -9,15 +10,9 @@ const bw=curva([[158,70],[166,88],[185,101],[240,116],[290,118],[330,112],[390,9
 const bc=banco({de:158,ate:497,topo:bt,baixo:bb,larg:bw,P:p3});
 poe('banco','banco',bc,60);
 
-/* ---------- Rabeta: tampo com os coxins e os braços pintados embaixo da alça ---------- */
-const rt=curva([[66,193.5],[72,189.5],[85,189.3],[100,190],[130,194.3],[160,199.5],[176,203]]),rw=curva([[66,44],[70,55],[84,64],[110,77],[140,89],[176,97]]),rh=curva([[66,3],[72,8],[90,10],[130,9],[160,9.5],[176,9]]);
-const tampo=(s,t)=>{const u=mix(66,176,s),a=mix(-1,1,t),b=Math.abs(a),w=rw(u),k=.8,q=b<k?0:(b-k)/(1-k);const y=Y(u,rt(u))+1.5-rh(u)*E*(1-Math.cos(q*Math.PI/2))-3*suave(.24,.3,b)*(1-suave(.62,.68,b))*suave(80,90,u);return [X(u)+(u<70?(1-(b**3))*-0:0),y,Math.sign(a)*w*(b<k?b/k*.9:.9+.1*Math.sin(q*Math.PI/2))]};
-const rb=new Malha().junta(grade(tampo,60,60)).junta(grade((s,t)=>{const p=tampo(0,t);return [p[0]+s*6,p[1]-s*5,p[2]]},1,60));
-const zBr=campo([[110,206,84],[153,225,98],[200,240,104],[238,256,106],[258,283,111],[165,215,99],[240,282,113]]);
-const braco=painel({borda:[[118,206,1],[165,206],[200,222],[231,240],[240,255,1],[247,266],[259,284,1],[240,283,1],[220,271],[190,253],[165,240],[152,232.5,1],[152,217],[130,212]],P:(u,v)=>p3(u,v,zBr(u,v)+2*Math.exp(-(((v-(222+(u-150)*.36))/6)**2))),h:5,dobra:2,aba:10});
-rb.junta(braco).junta(braco,true);poe('rabeta','rabeta',rb,40);
-const cox=[];for(const [a,b] of [[92,128],[131,164]]){const z0=a<100?.28:.3,z1=.72;cox.push(grade((s,t)=>{const u=mix(a,b,s),bd=Math.min(s,1-s,t,1-t),p=tampo((u-66)/110,.5+.5*mix(z0,z1,t)*1);return [p[0],p[1]+7*suave(0,.09,bd),p[2]]},20,16))}
-const cx1=new Malha();cox.forEach(c=>cx1.junta(c));par('coxim','borracha',cx1,50);
+/* ---------- Rabeta ---------- */
+poe('rabeta','rabeta',rabeta160(p3),40);
+par('coxim','borracha',coxim160(p3),50);
 
 /* ---------- Alça traseira ---------- */
 const zAl=campo([[90,204,92],[120,205,112],[152,212,128],[200,226,135],[240,242,133],[270,261,126],[297,275,117],[237,262,124]]);

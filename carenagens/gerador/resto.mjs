@@ -5,14 +5,14 @@ import {motor} from './motor.mjs';
 /* Ponto da foto (2000 px de largura) para mm, descontando a perspectiva: z é a distância do meio da moto. */
 export const G=(u,v,z=0)=>{const k=1.319*(1-z/3250);return [678+(u-950)*k,1090+(400-v)*k,z]};
 const Zd=[0,0,1],TAU=2*Math.PI;
-/* `sanfona`: bengalas com sanfona; `canela`: material da parte de baixo da bengala; `espelho`: 'redondo' ou 'angular'; `escape`: '2015', '2025' (capa inteira) ou '2003'; `serie`: '160' ou '150' (motor, freio traseiro a tambor, painel de ponteiro e escapamento); `colo`: quanto o tubo da direção fica à frente das bengalas; `piscas`: [nome,[x,y],z,sentido] de cada par. */
+/* `sanfona`: bengalas com sanfona; `canela`: material da parte de baixo da bengala; `espelho`: 'redondo' ou 'angular'; `escape`: '2015', '2025' (capa inteira) ou '2003'; `serie`: '160' ou '150' (motor, freio traseiro a tambor, painel de ponteiro e escapamento); `colo`: quanto o tubo da direção fica à frente das bengalas; `apoioGarupa`: braços da pedaleira de trás junto com o quadro; `piscas`: [nome,[x,y],z,sentido] de cada par. */
 /* Ponto da foto da 2025 para o da foto da 2022, para reaproveitar o que foi medido nela */
 const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 /* O mesmo para a foto da 150 de 2009 */
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -130,7 +130,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
   const T=(l,r,o)=>tubo(l,r,o),q=[T(em([[1196,490,0],[1165,640,0],[1130,790,0],[1106,880,0],[1098,905,0]]),19,{lados:20}),T([p3(652,205,0),p3(600,245,0),p3(530,285,0),p3(470,310,0)],22,{lados:20})];
   for(const s of LD){q.push(T(em([[1104,880,6*s],[1096,925,36*s],[1078,965,66*s],[1046,1002,84*s],[1000,1022,90*s],[930,1028,92*s],[865,1022,92*s],[825,995,92*s],[806,950,92*s],[812,905,92*s],[832,850,92*s],[852,795,88*s],[868,730,78*s],[890,660,50*s]]),13.5,{lados:18}),
       T([p3(645,222,20*s),p3(590,262,40*s),p3(500,292,58*s),p3(400,322,84*s),p3(300,290,82*s),p3(200,240,74*s)],11),T(em([[822,900,88*s],[700,812,84*s],[600,740,80*s],[500,660,76*s]]),10),
-      T(em([[618,925,112*s],[668,898,106*s],[744,872,92*s],[770,862,88*s]]),7.5,{lados:12}),T(em([[612,905,112*s],[650,880,104*s],[690,850,90*s]]),7.5,{lados:12}));
+      ...(!apoioGarupa?[]:[T(em([[618,925,112*s],[668,898,106*s],[744,872,92*s],[770,862,88*s]]),7.5,{lados:12}),T(em([[612,905,112*s],[650,880,104*s],[690,850,90*s]]),7.5,{lados:12})]));
     q.push(placa(plano([[806,880],[826,872],[850,880],[856,930],[846,985],[826,1008],[806,990],[798,940]],100),s>0?99:-106,s>0?106:-99,{ch:2}))}
   q.push(cil(F(-10,colo),F(118,colo),27,28));
   add('quadro','preto_brilho',J(...q),40);
