@@ -5,7 +5,8 @@ import {motor160} from './motor160.mjs';
 /* Ponto da foto (2000 px de largura) para mm, descontando a perspectiva: z é a distância do meio da moto. */
 export const G=(u,v,z=0)=>{const k=1.319*(1-z/3250);return [678+(u-950)*k,1090+(400-v)*k,z]};
 const Zd=[0,0,1],TAU=2*Math.PI;
-export function rolante({X,Y,p3,poe}){
+/* `sanfona`: bengalas com sanfona; `piscas`: [nome,[x,y],z,sentido] de cada par. */
+export function rolante({X,Y,p3,poe,sanfona=false,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -65,6 +66,7 @@ export function rolante({X,Y,p3,poe}){
     add('canela'+s,'fundido_liso',J(tubo([F(T1,0,z),F(T1+345,0,z)].flatMap((p,i,a)=>i?Array.from({length:24},(_,k)=>[0,1,2].map(e=>mix(a[0][e],a[1][e],(k+1)/24))):[p]),r,{lados:36,passo:99}),
       cil([cd[0],cd[1],z-16*s],[cd[0],cd[1],z+15*s],17.5,28),placa(contorno([[1356-15,321-14],[1356+4,321-17],[1356+17,321],[1356+4,321+18],[1322,338],[1312,312]],5).map(p=>p),z-13,z+13,{ch:3})));
     add('guarda_po'+s,'borracha',torno(F(T1,0,z),[-fd[0],-fd[1],0],[[25.5,-14],[26,-12],[26,2],[24,6],[18,9],[16,9]],32));
+    if(sanfona){const n=17,t0=152,t1=T1-2,pf=[[17,T1-t0+4],[24,T1-t0+3],[24,T1-t0-6]];for(let i=n-1;i>=0;i--){const h=(i+.5)*(t1-t0-8)/n,k=mix(31,28.5,i/n);pf.push([k-8,h+8.6],[k-1.5,h+1.8],[k,h],[k-1.5,h-1.8])}pf.push([26,-4],[27.5,-6],[27.5,-20],[24,-20]);add('sanfona'+s,'borracha',torno(F(T1,0,z),[-fd[0],-fd[1],0],pf,40),40)}
     add('porca_eixo'+s,'zinco',J(parafuso([cd[0],cd[1],z+15*s],[0,0,s],11,9),parafuso(F(T1+318,-14,z+20*s),[0,0,s],4,4)))}
   const mesa=(t,e,l,cor)=>{const lo=[[-150,0],[-128,20],[-95,25],[-62,19],[-32,24],[0,40],[32,24],[62,19],[95,25],[128,20],[150,0]].map(p=>[p[0]*(l/150)*.86,p[1]]);const b=[...lo,...lo.slice(1,-1).reverse().map(p=>[p[0],p[1]>30?-46:-p[1]-(Math.abs(p[0])<60?14:0)])];
     return placa(b,-e/2,e/2,{passo:9,ch:2.5}).move(p=>{const q=F(t+p[2],p[1]);return [q[0],q[1],p[0]]})};
@@ -110,8 +112,8 @@ export function rolante({X,Y,p3,poe}){
   add('chave','zinco',J(torno(F(-34,-6),[-fd[0],-fd[1],0],[[17,0],[17,8],[14,10],[4,10],[4,7],[0,7]],28)));
 
   /* ---------- Piscas: corpo preto em gota, lente clara, lâmpada âmbar ---------- */
-  for(const s of LD)for(const [n,u,v,z,d] of [['f',683,161,150,1],['t',137,219,104,-1]]){
-    const c=[X(u),Y(u,v),(z+66)*s],gt=contorno([[-34,-3],[-20,-17],[6,-22],[30,-17],[42,0],[32,15],[8,20],[-18,15]],2.2),N=gt.length,em1=(q,x)=>[c[0]+d*x,c[1]+q[1],c[2]+q[0]*s];
+  for(const s of LD)for(const [n,q,z,d] of piscas){
+    const c=[...q,(z+66)*s],gt=contorno([[-34,-3],[-20,-17],[6,-22],[30,-17],[42,0],[32,15],[8,20],[-18,15]],2.2),N=gt.length,em1=(q,x)=>[c[0]+d*x,c[1]+q[1],c[2]+q[0]*s];
     add('pisca_haste_'+n+s,'preto',J(tubo([[c[0]-d*22,c[1],(z-30)*s],[c[0]-d*16,c[1],(z+6)*s],[c[0]-d*12,c[1],(z+36)*s]],q=>mix(13,9,q),{lados:20}),
       grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.62;return em1([q[0]*k+(1-k)*-6,q[1]*k],-34*Math.sin(a*Math.PI/2)-2)},14,N),grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=mix(1,.9,a);return em1([q[0]*k,q[1]*k],-2+(a>.5?-1:1.5))},3,N)),50);
     add('pisca_fundo_'+n+s,'cromo',grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.92*(1-a*.96);return em1([q[0]*k,q[1]*k],-1-17*Math.sin(a*Math.PI/2))},8,N),50);
