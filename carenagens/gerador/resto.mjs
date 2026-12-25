@@ -5,14 +5,14 @@ import {motor} from './motor.mjs';
 /* Ponto da foto (2000 px de largura) para mm, descontando a perspectiva: z é a distância do meio da moto. */
 export const G=(u,v,z=0)=>{const k=1.319*(1-z/3250);return [678+(u-950)*k,1090+(400-v)*k,z]};
 const Zd=[0,0,1],TAU=2*Math.PI;
-/* `sanfona`: bengalas com sanfona; `canela`: material da parte de baixo da bengala; `espelho`: 'redondo' ou 'angular'; `escape`: '2015', '2025' (capa inteira) ou '2003'; `serie`: '160' ou '150' (motor, freio traseiro a tambor, painel de ponteiro e escapamento); `piscas`: [nome,[x,y],z,sentido] de cada par. */
+/* `sanfona`: bengalas com sanfona; `canela`: material da parte de baixo da bengala; `espelho`: 'redondo' ou 'angular'; `escape`: '2015', '2025' (capa inteira) ou '2003'; `serie`: '160' ou '150' (motor, freio traseiro a tambor, painel de ponteiro e escapamento); `colo`: quanto o tubo da direção fica à frente das bengalas; `piscas`: [nome,[x,y],z,sentido] de cada par. */
 /* Ponto da foto da 2025 para o da foto da 2022, para reaproveitar o que foi medido nela */
 const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 /* O mesmo para a foto da 150 de 2009 */
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -132,7 +132,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
       T([p3(645,222,20*s),p3(590,262,40*s),p3(500,292,58*s),p3(400,322,84*s),p3(300,290,82*s),p3(200,240,74*s)],11),T(em([[822,900,88*s],[700,812,84*s],[600,740,80*s],[500,660,76*s]]),10),
       T(em([[618,925,112*s],[668,898,106*s],[744,872,92*s],[770,862,88*s]]),7.5,{lados:12}),T(em([[612,905,112*s],[650,880,104*s],[690,850,90*s]]),7.5,{lados:12}));
     q.push(placa(plano([[806,880],[826,872],[850,880],[856,930],[846,985],[826,1008],[806,990],[798,940]],100),s>0?99:-106,s>0?106:-99,{ch:2}))}
-  q.push(cil(F(-10,38),F(118,38),27,28));
+  q.push(cil(F(-10,colo),F(118,colo),27,28));
   add('quadro','preto_brilho',J(...q),40);
   add('suporte_motor','preto',J(...LD.map(s=>placa(plano([[1060,888],[1066,872],[1120,846],[1142,822],[1152,828],[1118,892],[1096,896]],40),s>0?34:-40,s>0?40:-34,{ch:1.5}))));
   { const l=[[1064,890,40],[1110,885,40],[1118,855,40],[1043,970,60],[835,937,106]];const m=new Malha();for(const [u,v,z] of l)for(const s of LD)m.junta(parafuso([...G(u,v,z).slice(0,2),z*s],[0,0,s],z>90?13:7,z>90?10:6));add('paraf_quadro','zinco',m)}
