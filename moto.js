@@ -24,7 +24,7 @@ const MOTOS={
     kick:12/22,engata:2.1},
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
   fica:'',cambio:'',
-  aba:{nome:'Carburador',curto:'Carburador',cartao:'Cuba, boia, agulha e giclês'},
+  aba:{nome:'Carburador',cartao:'Cuba, boia, agulha e giclês'},
   textos:{
     'm-primaria':'17 e 69 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 35 dentes e o raio da roda estimado em 250 mm.',
@@ -46,7 +46,7 @@ const MOTOS={
     kick:13/23,engata:-2.1},
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_pinhao parafusos_pinhao tampao_30 oring_30 tampao_14 oring_14 parafuso_tampa1 borracha_tampa1 parafuso_tampa2 borracha_tampa2 parafuso_lat1 parafuso_lat2 abracadeira_eot protetor_eot paraf_protetor_eot arruela_eot protetor_o2 paraf_protetor_o2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',
   fica:'',cambio:'',
-  aba:{nome:'Injeção eletrônica',curto:'Injeção',cartao:'Corpo do acelerador, bico e sensores'},
+  aba:{nome:'Injeção eletrônica',cartao:'Corpo do acelerador, bico e sensores'},
   textos:{
     'm-primaria':'17 e 69 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 34 dentes e o raio da roda estimado em 250 mm.',
@@ -73,7 +73,7 @@ const MOTOS={
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor protetor_dir parafusos_protetor tampa_pinhao parafusos_tampa_pinhao tampao_30 oring_30 tampao_14 oring_14 tampa_valvula_adm tampa_valvula_esc oring_valvula_adm oring_valvula_esc parafusos_tampa_valvula_adm parafusos_tampa_valvula_esc tampa_lateral oring_lateral arruela_longo suporte_escudo_esq suporte_escudo_dir borracha_suporte_esq borracha_suporte_dir bucha_suporte_esq bucha_suporte_dir parafuso_suporte_esq parafuso_suporte_dir',
   fica:'',
   cambio:'motora_bomba pino_motora_bomba placa_centrifuga embreagem_interna contrapesos borrachas_centrifuga molas_centrifuga assento_friccao mola_friccao placa_lateral presilhas_centrifuga arruela_trava arruela_centrifuga junta_filtro tampa_filtro parafusos_filtro porca_centrifuga carcaca_centrifuga engrenagem_secundaria presilha_secundaria mola_secundaria retentor_secundaria pino_secundaria roletes_catraca molas_catraca arruela_catraca presilha_catraca',
-  aba:{nome:'Injeção eletrônica',curto:'Injeção',cartao:'Corpo do acelerador, bico e sensores'},
+  aba:{nome:'Injeção eletrônica',cartao:'Corpo do acelerador, bico e sensores'},
   textos:{
     'm-primaria':'20 e 67 dentes',
     'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 34 dentes e o raio da roda estimado em 258 mm. A rotação em que a embreagem centrífuga começa a pegar também é estimada.',
@@ -140,7 +140,7 @@ else{
   $('ir-inicio').textContent='MOTOR '+M.nome.replace(/^\w+/,p=>p.toUpperCase());$('inicio-dados').textContent=M.nome+': '+M.dados;
   for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
   for(const k in M.textos)$(k).textContent=M.textos[k];
-  if(M.aba){const a=$('aba-injecao'),c=document.querySelector('#escolhas [data-tela=injecao]');a.setAttribute('aria-label',M.aba.nome);a.querySelector('.longo').textContent=M.aba.nome;a.querySelector('.curto').textContent=M.aba.curto;c.querySelector('strong').textContent=M.aba.nome;c.querySelector('small').textContent=M.aba.cartao}
+  if(M.aba){const b=document.querySelector('#grupos [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}
   const janela=$('troca');$('trocar').hidden=false;
   $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/')[0]);janela.showModal()};
   $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}

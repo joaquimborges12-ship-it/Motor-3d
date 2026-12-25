@@ -7,7 +7,7 @@
 const LADOS=[[.8,-1,.45],[-.8,-1,.45],[1,0,.15],[-1,0,.15],[.8,1,.45],[-.8,1,.45],[0,-1,.1],[0,1,.1],[.3,-.3,1],[.4,-.5,-1]];
 const PASSA=.8,CHAVE='motor3d-treino';
 
-(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'treino',nome:'Treinamento',cartao:'Quiz e trilhas para vendedor e mecânico',foto:'conjunto-2',cria(app){
+(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'treino',cria(app){
 const {P,ITENS,itemDe,MOTO,CASCA,NO_MOTOR,VISTAS,T,cria,foto,limpo}=app,TRILHAS=window.TREINO_TRILHAS;
 const ler=t=>Object.fromEntries(t.split(' ').map(x=>{const [id,v]=x.split(':');return[id,+v]}));
 const ACHA={fora:ler(window.TREINO_ACHAR[MOTO.id].fora),dentro:ler(window.TREINO_ACHAR[MOTO.id].dentro)};

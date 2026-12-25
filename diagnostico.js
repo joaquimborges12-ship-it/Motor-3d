@@ -1,6 +1,6 @@
 /* Tela "Diagnóstico": escolhe o sintoma e faz os testes na ordem, com as peças suspeitas acesas no motor.
    Os textos ficam em textos-diagnostico.js. Entra no site pelo encaixe "Telas a mais" do app.js. */
-(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'diagnostico',nome:'Diagnóstico',cartao:'Escolha o sintoma e veja o que testar',foto:'vela',cria(app){
+(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'diagnostico',cria(app){
 'use strict';
 const {T,P,MOTO,ITENS,CASCA,cria,foto}=app,NUM={...window.DIAG_NUM[MOTO.id],admissao:MOTO.id==='100'?'carburador':'corpo do acelerador'};
 const serve=x=>!x.so||x.so.split(' ').includes(MOTO.id),texto=t=>t.replace(/\{(\w+)\}/g,(_,k)=>NUM[k]||'').trim();

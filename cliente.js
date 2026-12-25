@@ -1,7 +1,7 @@
 /* Modo cliente: a peça boa ao lado da gasta, para explicar um serviço no balcão.
    Os serviços e os textos estão em trocas.js, as cores e tamanhos em cliente.css.
    O desgaste é desenhado na hora sobre a mesma peça em 3D. É uma ilustração, não uma foto de peça usada. */
-(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'cliente',nome:'Modo cliente',cartao:'Peça boa ao lado da gasta, para explicar o serviço',foto:'pistao',cria(app){
+(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'cliente',cria(app){
 'use strict';
 const {T,P,ITENS,itemDe,CASCA,VISTAS,cam,orb,render,cena,cria,foto,parado,REAL,MOTO}=app,$=id=>document.getElementById(id);
 const TODOS=window.SERVICOS.map(s=>TROCA_JUNTO.resolve(s,itemDe)).filter(r=>TROCA_JUNTO.existe(r)&&r.compara.length);

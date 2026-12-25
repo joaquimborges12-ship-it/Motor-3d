@@ -158,10 +158,10 @@ function linha(pai,r,abre){const li=cria('li',pai),x=r.x,b=cria(x?'button':'div'
   const t=cria('span',b);cria('strong',t,x?x.n:r.nome);if(r.porque)cria('small',t,r.porque);
   const l=x&&window.EDICOES.local(x);if(l)cria('em',b,l)}
 function mostra(x,itemDe,abre,cliente){
-  let caixa=document.getElementById('p-junto');if(!caixa){caixa=cria('section');caixa.id='p-junto';document.getElementById('p-conj-nome').before(caixa)}
+  let caixa=document.getElementById('p-junto');if(!caixa){caixa=cria('section');caixa.id='p-junto';document.getElementById('p-outras').before(caixa)}
   caixa.replaceChildren();const todos=window.SERVICOS.map(s=>resolve(s,itemDe)).filter(existe),meus=todos.filter(r=>r.alvo.includes(x)),outros=todos.filter(r=>!meus.includes(r)&&[...r.troca,...[...r.sempre,...r.confira].map(q=>q.x)].includes(x));
   caixa.hidden=!meus.length&&!outros.length;
-  meus.forEach((r,n)=>{const d=cria('details',caixa);d.open=n===0;const s=cria('summary',d);cria('strong',s,'Troque junto');cria('span',s,r.s.nome);
+  meus.forEach((r,n)=>{const d=cria('details',caixa);d.open=n===0;const s=cria('summary',d);cria('strong',s,r.s.nome);
     const usa=new Set([...r.sempre,...r.confira].map(q=>q.x)),regra=(r.s.junto||{})[x.id]||(r.s.junto||{})['*'],par=n=>regra&&regra[0]===n?r.troca.filter(y=>y!==x&&!usa.has(y)).map(y=>({x:y,porque:regra[1]})):[];
     const lista=n=>[...par(n),...r[n]].filter(q=>q.x!==x||r.s.alvo&&n==='confira'),enche=(pai,l)=>{const u=cria('ul',pai);for(const q of l)linha(u,q,abre)};
     const sempre=lista('sempre'),confira=lista('confira');

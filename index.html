@@ -7,8 +7,8 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=c7c611f3">
-<link rel="stylesheet" href="comandos.css?v=8be51857">
+<link rel="stylesheet" href="estilo.css?v=5f291239">
+<link rel="stylesheet" href="comandos.css?v=a1151d3d">
 <link rel="stylesheet" href="treino.css?v=dd433127">
 <link rel="stylesheet" href="diagnostico.css?v=4b5ad7bd">
 <link rel="stylesheet" href="cliente.css?v=9b24a99d">
@@ -20,13 +20,15 @@
 <header class="topo">
   <h1><button type="button" id="ir-inicio">MOTORES EM 3D</button></h1>
   <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Trocar motor</button>
-  <nav class="abas" role="tablist" aria-label="Partes do site">
-    <button role="tab" id="aba-tempos" aria-controls="painel-tempos" aria-selected="false" aria-label="Quatro tempos"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a8 8 0 1 1 3 6M5 21v-4h4M12 8v4l3 2"/></svg><span class="longo">Quatro tempos</span><span class="curto">4 tempos</span></button>
-    <button role="tab" id="aba-func" aria-controls="painel-func" aria-selected="false" aria-label="Motor funcionando" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a9 9 0 1 1 16 0M12 15l4-5"/><circle cx="12" cy="15" r="1.5"/></svg><span class="longo">Motor funcionando</span><span class="curto">Motor</span></button>
-    <button role="tab" id="aba-injecao" aria-controls="painel-injecao" aria-selected="false" aria-label="Injeção eletrônica" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v5H9zM10 8v5l2 3 2-3V8M12 19v2M8 19l-1 2M16 19l1 2"/></svg><span class="longo">Injeção eletrônica</span><span class="curto">Injeção</span></button>
-    <button role="tab" id="aba-pecas" aria-controls="painel-pecas" aria-selected="false" aria-label="Peças" tabindex="-1"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg><span class="longo">Peças</span><span class="curto">Peças</span></button>
+  <nav class="abas" id="abas" aria-label="Partes do site">
+    <button type="button" data-grupo="ver"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/></svg><span class="longo">Ver em 3D</span><span class="curto">3D</span></button>
+    <button type="button" data-grupo="pecas"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.2 2.2M16.2 16.2l2.2 2.2M5.6 18.4l2.2-2.2M16.2 7.8l2.2-2.2"/></svg><span class="longo">Peças</span><span class="curto">Peças</span></button>
+    <button type="button" data-grupo="oficina"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"/></svg><span class="longo">Oficina</span><span class="curto">Oficina</span></button>
+    <button type="button" data-grupo="aprender"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V17c3.5 2.5 8.5 2.5 12 0v-5.5M22 9v6"/></svg><span class="longo">Aprender</span><span class="curto">Aprender</span></button>
   </nav>
 </header>
+<!-- As telas da parte aberta; app.js copia os nomes da página inicial -->
+<nav class="telas" id="telas" aria-label="Telas desta parte" hidden></nav>
 
 <!-- ====== Escolha do motor (os cartões saem de moto.js) ====== -->
 <section class="inicio" id="escolha" aria-labelledby="escolha-titulo" hidden>
@@ -41,15 +43,26 @@
 
 <!-- ====== Página inicial de cada motor ====== -->
 <section class="inicio" id="inicio" aria-labelledby="inicio-titulo" hidden>
-  <div class="inicio-topo"><h2 id="inicio-titulo">O que você quer ver?</h2><p id="inicio-dados"></p></div>
-  <div class="escolhas" id="escolhas">
-    <button type="button" data-tela="tempos"><img data-foto="inicio-tempos" alt=""><span><strong>Quatro tempos</strong><small>O motor cortado ao meio, tempo por tempo</small></span></button>
-    <button type="button" data-tela="func"><img data-foto="inicio-func" alt=""><span><strong>Motor funcionando</strong><small>Ligue, troque de marcha e ouça o som</small></span></button>
-    <button type="button" data-tela="injecao"><img data-foto="inicio-injecao" alt=""><span><strong>Injeção eletrônica</strong><small>Corpo do acelerador, bico e sensores</small></span></button>
-    <button type="button" data-tela="pecas"><img data-foto="inicio-pecas" alt=""><span><strong>Peças</strong><small><span id="inicio-conta">Todas as</span> peças com foto, nome e função</small></span></button>
+  <div class="inicio-topo"><h2 id="inicio-titulo">O que você quer fazer?</h2><p id="inicio-dados"></p></div>
+  <!-- O menu do site inteiro sai daqui: cada parte tem um botão na faixa de cima e as telas dela logo abaixo -->
+  <div class="grupos" id="grupos">
+    <section data-grupo="ver"><img data-foto="inicio-func" alt=""><h3>Ver em 3D</h3><div class="grupo-telas">
+      <button type="button" data-tela="func"><strong>Motor funcionando</strong><small>Ligue, troque de marcha e ouça</small></button>
+      <button type="button" data-tela="injecao"><strong>Injeção eletrônica</strong><small>Corpo do acelerador, bico e sensores</small></button>
+    </div></section>
+    <section data-grupo="pecas"><img data-foto="inicio-pecas" alt=""><h3>Peças</h3><div class="grupo-telas">
+      <button type="button" data-tela="pecas"><strong>Todas as peças</strong><small>Ficha técnica, código e localização</small></button>
+      <button type="button" data-tela="cliente"><strong>Modo cliente</strong><small>Peça boa ao lado da gasta</small></button>
+    </div></section>
+    <section data-grupo="oficina"><img data-foto="campana" alt=""><h3>Oficina</h3><div class="grupo-telas">
+      <button type="button" data-tela="passo"><strong>Passo a passo</strong><small>Desmontar e montar em 3D</small></button>
+      <button type="button" data-tela="diagnostico"><strong>Diagnóstico</strong><small>Do sintoma até o defeito</small></button>
+    </div></section>
+    <section data-grupo="aprender"><img data-foto="inicio-tempos" alt=""><h3>Aprender</h3><div class="grupo-telas">
+      <button type="button" data-tela="tempos"><strong>Quatro tempos</strong><small>O motor cortado ao meio</small></button>
+      <button type="button" data-tela="treino"><strong>Treinamento</strong><small>Quiz e trilhas para a equipe</small></button>
+    </div></section>
   </div>
-  <!-- Os cartões das telas a mais saem dos arquivos delas (veja "Telas a mais" em app.js) -->
-  <div class="modos" id="modos"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 
@@ -75,7 +88,7 @@
   <aside class="painel">
 
     <!-- ====== Tela 1: quatro tempos ====== -->
-    <div id="painel-tempos" role="tabpanel" aria-labelledby="aba-tempos">
+    <div id="painel-tempos">
       <div class="fases" id="fases" role="group" aria-label="Ir para um tempo do motor">
         <button type="button" data-ir="90" data-fase="0"><b>1</b>Admissão</button>
         <button type="button" data-ir="270" data-fase="1"><b>2</b>Compressão</button>
@@ -107,7 +120,7 @@
     </div>
 
     <!-- ====== Tela 2: motor em funcionamento ====== -->
-    <div id="painel-func" role="tabpanel" aria-labelledby="aba-func" hidden>
+    <div id="painel-func" hidden>
       <div class="linha-controle">
         <button type="button" class="principal" id="f-liga">Desligar o motor</button>
         <button type="button" id="f-pedal" hidden>Partida no pedal</button>
@@ -148,7 +161,7 @@
     </div>
 
     <!-- ====== Tela 3: injeção eletrônica (os textos das peças ficam em textos-injecao.js) ====== -->
-    <div id="painel-injecao" role="tabpanel" aria-labelledby="aba-injecao" hidden>
+    <div id="painel-injecao" hidden>
       <div class="vistas" id="i-modos" role="group" aria-label="Como mostrar">
         <button type="button" data-m="inteiro">Montado</button><button type="button" data-m="solto">Desmontado</button><button type="button" data-m="corte">Em corte</button>
       </div>
@@ -157,7 +170,7 @@
     </div>
 
     <!-- ====== Tela 4: peças (os nomes e textos ficam em textos-pecas.js) ====== -->
-    <div id="painel-pecas" role="tabpanel" aria-labelledby="aba-pecas" hidden>
+    <div id="painel-pecas" hidden>
       <div id="p-partes">
         <div class="cabeca"><h2 id="p-titulo">Escolha uma parte do motor</h2>
           <label class="busca"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input type="search" id="p-busca" placeholder="Procurar peça ou código" aria-label="Procurar peça ou código Honda" autocomplete="off"></label></div>
@@ -169,8 +182,8 @@
       </div>
       <div id="p-conjunto" hidden>
         <button type="button" class="volta" id="p-volta"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas as partes</button>
-        <h2 id="p-conj-nome"></h2>
-        <div class="grade" id="p-grade"></div>
+        <div class="vistas" id="p-abas" role="group" aria-label="O que ver desta peça"><button type="button" data-aba="tecnica">Ficha técnica</button><button type="button" data-aba="junto">Troque junto</button><button type="button" data-aba="outras">Outras peças</button></div>
+        <div id="p-outras"><h2 id="p-conj-nome"></h2><div class="grade" id="p-grade"></div></div>
       </div>
     </div>
 
@@ -179,7 +192,7 @@
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
-<script src="moto.js?v=ac6056af"></script>
+<script src="moto.js?v=4e7fb191"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
@@ -188,7 +201,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script><script src="ficha-125.js?v=55afd31a"><\/script><script src="passos-125.js?v=e53d3d2f"><\/script>',
   150:'<script src="motor-modelo.js?v=9bbba922"><\/script><script src="textos-pecas.js?v=c0442091"><\/script><script src="textos-injecao.js?v=96023398"><\/script><script src="ficha-150.js?v=f38e8eb3"><\/script><script src="passos-150.js?v=b6b6474d"><\/script>',
   160:'<script src="motor-modelo-160.js?v=89d0ee0b"><\/script><script src="textos-pecas-160.js?v=33d559d7"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="ficha-160.js?v=2656e3af"><\/script><script src="passos-160.js?v=2a7c3005"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=376a6ee0"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=20abfc7d"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=a2701f54"><\/script><script src="trocas.js?v=c6e2a237"><\/script><script src="cliente.js?v=f8c8b7d9"><\/script><script src="passo.js?v=1586706d"><\/script><script src="ficha.js?v=d893527f"><\/script><script src="app.js?v=576fa6f2"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=376a6ee0"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=ffab26a8"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=2842e18d"><\/script><script src="trocas.js?v=3bbc7b33"><\/script><script src="cliente.js?v=cf179fc5"><\/script><script src="passo.js?v=573c945f"><\/script><script src="ficha.js?v=9ca24930"><\/script><script src="app.js?v=779bb718"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
 </script>
 </body>
 </html>

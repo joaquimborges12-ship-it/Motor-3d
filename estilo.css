@@ -26,7 +26,13 @@ button,input,output{font:inherit;color:inherit}
 .abas{display:flex;gap:4px;height:100%}
 .abas button{display:flex;align-items:center;gap:9px;border:0;background:none;padding:0 16px;font-size:15px;font-weight:600}
 @media (hover:hover){.abas button:hover{background:#2b2b2d}}
-.abas button[aria-selected=true]{background:var(--papel);color:var(--destaque)}
+.abas button[aria-current=true]{background:var(--papel);color:var(--destaque)}
+/* As telas da parte aberta */
+.telas{display:flex;gap:28px;flex:none;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));border-bottom:1px solid var(--linha)}
+.telas button{min-height:48px;padding:3px 2px 0;border:0;border-bottom:3px solid transparent;background:none;color:var(--tinta2);font-weight:600}
+.telas button[aria-current=page]{border-color:var(--destaque);color:var(--tinta)}
+@media (hover:hover){.telas button:hover{color:var(--tinta)}}
+[data-tela=cliente] .telas{display:none}
 .curto{display:none}
 /* Troca de motor: botão na faixa e janela com os motores */
 .trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-right:auto;padding:0 16px;border:2px solid #6b6d70;border-radius:24px;background:none;font-size:15px;font-weight:600}
@@ -48,7 +54,7 @@ body[data-tela=escolha] .abas{display:none}
 .inicio-topo p{font-size:18px;color:var(--tinta2)}
 .inicio-topo{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
 .topo :focus-visible{outline-color:#fff;outline-offset:-4px}
-.topo [aria-selected=true]:focus-visible{outline-color:var(--destaque)}
+.topo [aria-current=true]:focus-visible{outline-color:var(--destaque)}
 
 /* Página inicial e cartões com foto */
 .inicio{flex:1;min-height:0;display:flex;flex-direction:column;gap:22px;padding:32px 36px 36px;overflow-y:auto}
@@ -61,13 +67,16 @@ body[data-tela=escolha] .abas{display:none}
 .escolhas small{display:block;min-height:2.9em;margin-top:6px;font-size:15.5px;color:var(--tinta2)}
 @media (hover:hover){.escolhas>:hover,.cartoes button:hover{border-color:var(--destaque)}}
 .inicio .nota{max-width:none}
-.modos{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
-.modos:empty{display:none}
-.modos button{display:flex;align-items:center;gap:16px;min-height:104px;padding:12px 18px;border:2px solid var(--linha);border-radius:16px;background:var(--papel);text-align:left}
-.modos img{flex:none;width:72px;height:72px;object-fit:contain}
-.modos strong{display:block;font:600 21px/1.15 var(--titulo)}
-.modos small{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:var(--tinta2)}
-@media (hover:hover){.modos button:hover{border-color:var(--destaque)}}
+/* Página inicial de cada motor: quatro partes, com as telas de cada uma */
+.grupos{flex:1;min-height:440px;max-height:700px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.grupos section{display:flex;flex-direction:column;padding:26px 18px 18px;border-radius:18px;background:var(--palco)}
+.grupos img{flex:1 1 0;height:0;min-height:0;width:100%;object-fit:contain;cursor:pointer}
+.grupos h3{margin:18px 8px 14px;font-size:28px}
+.grupo-telas{display:grid;gap:8px}
+.grupo-telas button{min-height:76px;padding:11px 16px;border:2px solid transparent;border-radius:14px;background:var(--papel);text-align:left}
+.grupo-telas strong{display:block;font-size:16.5px;line-height:1.25}
+.grupo-telas small{display:block;margin-top:3px;font-size:14px;line-height:1.3;color:var(--tinta2)}
+@media (hover:hover){.grupo-telas button:hover{border-color:var(--destaque)}}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
 .cartoes button{display:flex;flex-direction:column;height:280px;padding:16px 18px;border:3px solid transparent;border-radius:16px;background:var(--palco);text-align:left}
 .cartoes img{flex:1 1 0;height:0;min-height:0;width:100%;margin-bottom:12px;object-fit:contain}
@@ -152,7 +161,8 @@ th{font-weight:600;color:var(--tinta2)}
 .busca:focus-within{outline:3px solid var(--tinta)}
 .busca input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tinta);font-size:17px}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
-#p-conjunto{display:grid;gap:12px}
+#p-conjunto{display:grid;gap:14px}
+#p-abas{display:flex;margin-bottom:4px}#p-abas button{flex:1}
 .volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
 #p-conj-nome{font-size:31px;margin-bottom:6px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
@@ -224,7 +234,7 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .longo{display:none}.curto{display:block}
   .abas{position:fixed;left:0;right:0;bottom:0;z-index:5;height:auto;gap:0;padding:0 6px env(safe-area-inset-bottom);background:var(--papel);color:var(--tinta2);border-top:1px solid var(--linha)}
   .abas button{flex:1;flex-direction:column;justify-content:center;gap:2px;height:66px;padding:0;font-size:13px}
-  .abas button:not([aria-selected=true]):hover{background:none}
+  .abas button:not([aria-current=true]):hover{background:none}
   .topo .abas :focus-visible{outline-color:var(--destaque)}
   .inicio{padding:20px 16px 24px;gap:16px;overflow:visible}
   .inicio h2,.cabeca h2{font-size:28px}
@@ -232,6 +242,13 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .escolhas.motores{max-height:none;grid-template-columns:minmax(0,1fr)}
   .escolhas>*{flex-direction:row;align-items:center;gap:18px;min-height:130px;padding:12px 16px}
   .escolhas img{flex:none;width:104px;height:106px}
+  .telas{gap:24px;padding:0 16px}.telas button{min-height:46px}
+  .grupos{flex:none;min-height:0;max-height:none;grid-template-columns:minmax(0,1fr);gap:12px}
+  .grupos section{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:0 14px;padding:12px}
+  .grupos img{grid-row:1/3;height:116px}
+  .grupos h3{margin:0 4px 6px;font-size:21px}
+  .grupo-telas{gap:6px}.grupo-telas button{min-height:46px;padding:8px 14px}
+  .grupo-telas small{display:none}
   .escolhas strong{font-size:22px}.escolhas small{font-size:15px;line-height:1.3;min-height:0}
   main{display:block;padding:0}
   .palco{position:sticky;top:0;z-index:2;height:46vh;height:46svh;min-height:260px;border-radius:0}

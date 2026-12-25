@@ -28,10 +28,10 @@ function codigos(pai,c){
 function copia(b,codigo){const fim=t=>{b.textContent=t;setTimeout(()=>{b.textContent=codigo},1400)};
   if(navigator.clipboard)navigator.clipboard.writeText(codigo).then(()=>fim('Copiado'),()=>{});}
 
-/* A ficha da peça escolhida, logo abaixo de "Todas as partes". */
-const caixa=cria('section',null,null,'ft');caixa.id='p-tecnica';caixa.setAttribute('aria-label','Ficha técnica da peça');$('p-volta').after(caixa);
+/* A ficha da peça escolhida, no botão "Ficha técnica". */
+const caixa=cria('section',null,null,'ft');caixa.id='p-tecnica';caixa.setAttribute('aria-label','Ficha técnica da peça');$('p-abas').after(caixa);
 function mostra(x){
-  const f=F.pecas[x.id]||{};caixa.replaceChildren();cria('h3',caixa,'Ficha técnica');
+  const f=F.pecas[x.id]||{};caixa.replaceChildren();
   if(f.m)medidas(caixa,f.m);
   if(f.a){cria('h4',caixa,f.a.length>1?'Apertos':'Aperto');pares(caixa,f.a).classList.add('ft-apertos')}
   else if(/^(Parafuso|Porca)/.test(x.original)){const d=cria('details',caixa);cria('summary',d,'Sem aperto especial no manual. Ver o aperto-padrão');padrao(d)}

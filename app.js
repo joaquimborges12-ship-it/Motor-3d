@@ -291,8 +291,8 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
 
 /* ---------- Telas a mais (treinamento e outras) ----------
    Cada uma mora no próprio arquivo, carregado antes deste, que faz:
-     (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id,nome,cartao,foto,cria(app){return tela}})
-   id vira o endereço (#id); nome, cartao e foto formam o cartão na página do motor. A tela pode ter:
+     (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id,cria(app){return tela}})
+   id vira o endereço (#id). O botão da tela fica na página inicial, em index.html (data-tela="id"). A tela pode ter:
      painel      = o elemento com os controles (app.js põe na página e mostra só na hora certa)
      abre(resto) = chamada ao entrar, com o que vier depois de #id/ no endereço
      sub()       = devolve esse resto, para o endereço acompanhar
@@ -446,20 +446,24 @@ $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
 const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src=MOTO.fotos+nome+'.webp';return i};
 function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,x.id);cria('span',b,x.n);b.onclick=clique;return b}
-$('inicio-conta').textContent='As '+ITENS.length;
-window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0])});
+
+window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0],'outras')});
 function mostraConjunto(c){if(L.conj===c)return;L.conj=c;$('p-grade').replaceChildren();if(!c)return;$('p-conj-nome').textContent=c.conjunto;
-  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);FICHAS.rola();endereco(true)})}
+  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);endereco(true)})}
 function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
 $('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
   mostraConjunto(x.c);L.item=x;for(const y of x.c.itens)y.botao.setAttribute('aria-pressed',y===x);
-  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);FICHAS.mostra(x);edita(false);if(window.TROCA_JUNTO)TROCA_JUNTO.mostra(x,itemDe,abrePeca,vaiCliente);
+  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);FICHAS.mostra(x);edita(false);if(window.TROCA_JUNTO)TROCA_JUNTO.mostra(x,itemDe,abrePeca,vaiCliente);mostraAba(L.aba);
   $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
   if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
 // Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
-function abrePeca(x){L.noMotor=false;mostraConjunto(x.c);L.item=x;abreTela('pecas');
-  x.botao.focus({preventScroll:true});FICHAS.rola()}
+function abrePeca(x,aba='tecnica'){L.noMotor=false;L.aba=aba;mostraConjunto(x.c);L.item=x;abreTela('pecas');
+  FICHAS.rola()}
+// Ao lado da peça aparece uma coisa por vez: a ficha técnica, o que trocar junto ou as outras peças do conjunto.
+function mostraAba(a){L.aba=a;const junto=$('p-junto').childElementCount>0;if(a==='junto'&&!junto)a='tecnica';
+  for(const b of $('p-abas').children){const k=b.dataset.aba;b.hidden=k==='junto'&&!junto;b.setAttribute('aria-pressed',k===a);$('p-'+k).hidden=k!==a}}
+for(const b of $('p-abas').children)b.onclick=()=>mostraAba(b.dataset.aba);
 $('p-volta').onclick=()=>{const i=window.PECAS.indexOf(L.conj);mostraPartes();$('p-conjuntos').children[i].focus()};
 function mostraPartes(){L.item=null;mostraConjunto(null);abreTela('pecas')}
 function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto+' '+EDICOES.local(x)+' '+FICHAS.busca(x)).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
@@ -530,11 +534,12 @@ const DICA=$('dica').textContent;
 let voltando=false;
 function endereco(troca){const sub=EX[S.tela]&&EX[S.tela].sub&&EX[S.tela].sub(),h=ENDERECO[S.tela]+(S.tela==='pecas'&&L.item?'/'+L.item.id:sub?'/'+sub:'');if(voltando||location.hash===h)return;
   try{history[troca?'replaceState':'pushState'](null,'',h)}catch(e){}}
-function abreTela(t,foco){const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
+function abreTela(t){const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
   const plana=t==='pecas'&&!L.item||!!(ex&&ex.semMotor&&ex.semMotor()),semMotor=t==='inicio'||plana;
   document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
   $('inicio').hidden=t!=='inicio';$('conteudo').hidden=t==='inicio';
-  for(const k of TELAS){const a=$('aba-'+k);a.setAttribute('aria-selected',k===t);a.tabIndex=k===t||!TELAS.includes(t)&&k==='tempos'?0:-1;if(k===t&&foco)a.focus();$('painel-'+k).hidden=k!==t}
+  for(const k of TELAS)$('painel-'+k).hidden=k!==t;
+  marcaMenu(t);
   for(const k in EX)EX[k].painel.hidden=k!==t;
   $('p-partes').hidden=!!L.item;$('p-conjunto').hidden=!L.item;
   document.querySelector('.painel').scrollTop=0;window.scrollTo(0,0);endereco();
@@ -546,21 +551,25 @@ function abreTela(t,foco){const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&ant
   if(t==='pecas')escolhe(L.item);else alvos(true);
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
   if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{if(t==='injecao')INJ.entra();faisca.visible=false}}
-for(const b of $('escolhas').children)b.onclick=()=>vai(b.dataset.tela);
 $('ir-inicio').onclick=()=>abreTela('inicio');
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
   const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,tamanho,poeMotor,poeCambio,abrePeca,
     vai,refaz(){if(S.tela===x.id)abreTela(x.id)},alvos});
-  ENDERECO[x.id]='#'+x.id;ex.painel.hidden=true;$('m-rodape').before(ex.painel);
-  const b=cria('button',$('modos')),s=(b.type='button',foto(b,x.foto),cria('span',b));cria('strong',s,x.nome);cria('small',s,x.cartao);b.onclick=()=>vai(x.id)}
-function vai(t,foco){if(EX[t]){if(EX[t].abre)EX[t].abre('');abreTela(t,foco);return}
-  if(t==='pecas'){$('p-busca').value='';filtra();L.item=null;mostraConjunto(null)}abreTela(t,foco)}
+  ENDERECO[x.id]='#'+x.id;ex.painel.hidden=true;$('m-rodape').before(ex.painel)}
+function vai(t){if(EX[t]){if(EX[t].abre)EX[t].abre('');abreTela(t);return}
+  if(t==='pecas'){$('p-busca').value='';filtra();L.item=null;mostraConjunto(null)}abreTela(t)}
 const vaiCliente=EX.cliente&&(sub=>{EX.cliente.abre(sub);abreTela('cliente')});
 function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.keys(ENDERECO).find(t=>ENDERECO[t]===a)||'inicio';
-  L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
-for(const k of TELAS)$('aba-'+k).onclick=()=>vai(k);
-document.querySelector('.abas').onkeydown=e=>{const d={ArrowLeft:3,ArrowRight:1}[e.key];if(d)vai(TELAS[(Math.max(0,TELAS.indexOf(S.tela))+d)%4],true)};
+  L.aba='tecnica';L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
+
+// O menu: a página inicial (#grupos) diz quais telas cada parte tem. A faixa de cima abre a primeira tela da parte e a linha de baixo troca entre elas.
+const LUGAR={},MENU={};
+for(const g of $('grupos').children){const k=g.dataset.grupo;
+  for(const b of g.querySelectorAll('[data-tela]')){const t=b.dataset.tela,m=MENU[t]=cria('button',$('telas'),b.querySelector('strong').textContent);LUGAR[t]=k;m.type='button';b.onclick=m.onclick=()=>vai(t)}
+  g.querySelector('img').onclick=$('abas').querySelector(`[data-grupo=${k}]`).onclick=()=>vai(g.querySelector('[data-tela]').dataset.tela)}
+function marcaMenu(t){$('telas').hidden=!LUGAR[t];for(const b of $('abas').children)b.setAttribute('aria-current',b.dataset.grupo===LUGAR[t]);
+  for(const k in MENU){MENU[k].hidden=LUGAR[k]!==LUGAR[t];MENU[k].setAttribute('aria-current',k===t?'page':'false')}}
 $('recentrar').onclick=()=>enquadra(true);
 tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});

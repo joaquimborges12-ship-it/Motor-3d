@@ -5,7 +5,7 @@
 (function(){
 'use strict';
 const D=window.PASSOS;if(!D)return;
-(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'passo',nome:'Passo a passo',cartao:'Desmontar e montar em 3D, com ferramentas e apertos',foto:'campana',cria(app){
+(window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'passo',cria(app){
 const {T,P,cria,foto,itemDe,MOTO,num,parado}=app,COR='#d1191f',A={se:null,modo:'',n:0},palco=document.querySelector('.palco');
 const NOME_MODO={desmontar:'Desmontar',montar:'Montar',ajustar:'Ajustar'};
 const inc=(window.MOTOR.tabelas.dim.TILT||15)*Math.PI/180;

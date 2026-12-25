@@ -81,7 +81,7 @@ body[data-tela=func] .painel{padding-top:0}
   .aviso-moto{top:62px;font-size:14px}
   body[data-tela=func].sem-painel main{padding:0}
   .sem-painel .palco #bloco-lento{bottom:60px}
-  body[data-tela=func].sem-painel .palco{height:calc(100svh - 114px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+  body[data-tela=func].sem-painel .palco{height:calc(100svh - 161px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
   .c-esconde{right:8px;bottom:8px;min-height:44px;padding:0 13px;font-size:13px}
   .palco #bloco-lento{left:8px;right:auto;bottom:8px;width:min(230px,56%);font-size:12.5px;padding:6px 12px 0}
 }
