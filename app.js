@@ -424,23 +424,22 @@ function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,
 $('inicio-conta').textContent='As '+ITENS.length;
 window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0])});
 function mostraConjunto(c){if(L.conj===c)return;L.conj=c;$('p-grade').replaceChildren();if(!c)return;$('p-conj-nome').textContent=c.conjunto;
-  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);endereco(true)})}
+  for(const x of c.itens)x.botao=cartao($('p-grade'),x,()=>{escolhe(x);FICHAS.rola();endereco(true)})}
 function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
 $('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
   mostraConjunto(x.c);L.item=x;for(const y of x.c.itens)y.botao.setAttribute('aria-pressed',y===x);
-  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);edita(false);
+  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);FICHAS.mostra(x);edita(false);
   $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
   if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
 // Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
 function abrePeca(x){L.noMotor=false;mostraConjunto(x.c);L.item=x;abreTela('pecas');
-  const b=x.botao,painel=document.querySelector('.painel');b.focus({preventScroll:true});
-  if(getComputedStyle(painel).overflowY==='auto'&&x!==x.c.itens[0])b.scrollIntoView({block:'center'})}
+  x.botao.focus({preventScroll:true});FICHAS.rola()}
 $('p-volta').onclick=()=>{const i=window.PECAS.indexOf(L.conj);mostraPartes();$('p-conjuntos').children[i].focus()};
 function mostraPartes(){L.item=null;mostraConjunto(null);abreTela('pecas')}
-function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto+' '+EDICOES.local(x)).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
+function filtra(){const q=limpo($('p-busca').value.trim()),l=q?ITENS.filter(x=>limpo(x.n+' '+x.conjunto+' '+EDICOES.local(x)+' '+FICHAS.busca(x)).includes(q)).sort((a,b)=>limpo(b.n).includes(q)-limpo(a.n).includes(q)):[];   // primeiro as que têm a palavra no nome
   $('p-conjuntos').hidden=!!q;$('p-achadas').hidden=!q;$('p-achadas').replaceChildren();for(const x of l)cartao($('p-achadas'),x,()=>abrePeca(x));
-  $('p-conta').textContent=!q?'':l.length?l.length+(l.length===1?' peça encontrada':' peças encontradas'):'Nenhuma peça com esse nome. Tente uma palavra mais curta.'}
+  $('p-conta').textContent=!q?'':l.length?l.length+(l.length===1?' peça encontrada':' peças encontradas'):'Nenhuma peça com esse nome ou código. Tente uma palavra mais curta.'}
 $('p-busca').oninput=filtra;filtra();
 $('peca').onclick=()=>{const x=marcada&&itemDe[marcada.id];if(x)abrePeca(x)};
 
