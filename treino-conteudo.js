@@ -100,14 +100,14 @@ mecanico:[
  {p:'Quando a vela solta a faísca?',r:['Um pouco antes de o pistão chegar ao ponto alto','Quando o pistão está embaixo','Quando a válvula de escape abre'],x:'A queima leva um tempo. A faísca adiantada faz a pressão máxima chegar logo depois do ponto alto.'},
  {p:'Em que momento as duas válvulas estão fechadas com o pistão no alto?',r:['No fim da compressão','No fim do escape','No começo da admissão'],x:'No fim do escape o pistão também está no alto, mas as válvulas estão se cruzando.'},
  {p:'O que quer dizer taxa de compressão '+V.taxa+' para 1?',r:['A mistura é apertada em um espaço '+V.taxa+' vezes menor','A pressão no cilindro é de '+V.taxa+' bar','O pistão sobe '+V.taxa+' mm'],x:'É a taxa da '+NOME+DO_MANUAL}]},
-{id:'comando',n:'Comando e corrente de comando',t:'Ponto do motor, tensor e o que acontece quando sai do lugar.',veja:[['Passo a passo da corrente','passo']],
+{id:'comando',n:'Comando e corrente de comando',t:'Ponto do motor, tensor e o que acontece quando sai do lugar.',veja:[['Passo a passo da corrente','passo/corrente']],
  pecas:'comando coroa pinhao corrente guia guia_corrente rolete_guia tensor braco_tensor acionador_tensor haste_tensor balancim_adm balancim_esc',
  perguntas:[
  {p:'Qual marca do rotor do alternador indica o pistão no ponto alto?',r:['T','F','IN','N'],x:'A marca T vai alinhada com a referência da tampa esquerda. A marca F é a do ponto de ignição.'},
  {p:'A engrenagem do comando tem o dobro de dentes do pinhão. Por quê?',r:['Para o comando girar na metade da rotação do virabrequim','Para a corrente durar mais','Para o comando girar no dobro da rotação'],x:'Cada válvula abre uma vez a cada duas voltas do virabrequim.'},
  {p:'O motor foi montado com o comando um dente fora. O que esperar?',r:['Motor fraco ou que não pega, com risco de a válvula tocar no pistão','Só mais barulho na embreagem','Marcha lenta mais alta e nada mais'],x:'Antes de fechar, gire o motor devagar com a mão e confira as marcas de novo.'},
  {p:'Barulho de corrente batendo dentro do motor. O que conferir primeiro?',r:['O tensor e a corrente de comando','Os discos da embreagem','O estator'],x:'Corrente alongada ou tensor travado deixam folga, e a corrente bate na guia.'}]},
-{id:'valvulas',n:'Regulagem de válvulas',t:'Os valores da '+NOME+' e o jeito certo de medir.',veja:[['Passo a passo da regulagem','passo']],
+{id:'valvulas',n:'Regulagem de válvulas',t:'Os valores da '+NOME+' e o jeito certo de medir.',veja:[['Passo a passo da regulagem','passo/valvulas']],
  pecas:'regulagem_adm porca_reg_adm balancim_adm balancim_esc valvula_adm valvula_esc eixo_bal_adm rolete_adm',
  perguntas:[
  {p:'Qual a folga da válvula de admissão da '+NOME+'?',r:op(V.adm,['0,02','0,20','0,30'],' mm'),x:'Admissão '+V.adm+' mm'+DO_MANUAL},
@@ -137,7 +137,7 @@ mecanico:[
  {p:'Qual o aperto do bujão de dreno da '+NOME+'?',r:op(String(V.dreno),['24','30','12','54'],' N.m'),x:'São '+V.dreno+' N.m, com arruela de vedação nova'+DO_MANUAL},
  {p:'Como o filtro centrífugo separa a sujeira?',r:['Ele gira e joga as partículas contra a parede','Ele passa o óleo por um papel','Ele esquenta o óleo'],x:'A sujeira gruda na parede. Por isso ele é aberto e limpo na revisão.'},
  {p:'A tela do filtro de óleo entupiu. Qual o risco?',r:['Falta óleo na bomba e as peças de cima gastam','A embreagem trava','O estator para de gerar'],x:'O comando e os balancins ficam no fim do caminho do óleo e sofrem primeiro.'}]},
-{id:'embreagem',n:'Embreagem',t:'Do acionador aos discos, e os defeitos mais comuns.',veja:[['Passo a passo da embreagem','passo'],['Diagnóstico: embreagem patinando','diagnostico/embreagem-patina']],
+{id:'embreagem',n:'Embreagem',t:'Do acionador aos discos, e os defeitos mais comuns.',veja:[['Passo a passo da embreagem','passo/embreagem'],['Diagnóstico: embreagem patinando','diagnostico/embreagem-patina']],
  pecas:'campana cubo_embreagem disco1 separador1 plato mola_emb1 placa_acionador braco_embreagem contrapesos carcaca_centrifuga acionador_esferas',
  perguntas:[
  {p:'O que fazer com os discos novos antes de montar?',r:['Passar óleo de motor limpo','Lixar os dois lados','Limpar com gasolina e montar secos'],x:'A embreagem trabalha em óleo. Disco seco pode queimar na primeira saída.'},
