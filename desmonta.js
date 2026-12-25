@@ -132,7 +132,7 @@ function desenha(){
     if(u.x)bot(b,'Ver a peça','',()=>app.abrePeca(u.x))}
   listaT.textContent=fora.size?`Fora do motor: ${fora.size} de ${U.length}`:'Nenhuma peça fora do motor';lista.textContent='';
   // Uma linha por peça, da última que saiu para a primeira. Parafusos iguais ficam na mesma linha.
-  const linhas=new Map();for(const l of [...feitos].reverse())for(const u of l){if(!fora.has(u))continue;const k=u.grupo||u.k;if(linhas.has(k))linhas.get(k).push(u);else linhas.set(k,[u])}
+  const linhas=new Map();for(const l of [...feitos].reverse())for(const u of l){if(!fora.has(u))continue;const k=u.grupo?u.grupo+'#':u.k;if(linhas.has(k))linhas.get(k).push(u);else linhas.set(k,[u])}
   for(const us of linhas.values()){const li=cria('li',lista);cria('span',li,nomeInteiro(us[0])+(us.length>1?` (${us.length})`:''));const b=bot(li,'Pôr de volta','',()=>poe(us[0]));b.setAttribute('aria-label','Pôr de volta: '+nomeInteiro(us[0]))}}
 
 addEventListener('keydown',e=>{if(document.body.dataset.tela!=='desmontar'||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
