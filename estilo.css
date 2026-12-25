@@ -22,9 +22,8 @@ button,input,output{font:inherit;color:inherit}
 
 .escondido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Troca de motor: botão na faixa e janela com os motores */
-.trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-left:-8px;padding:0 16px;border:1px solid #6b6d70;background:none;font-size:15px;font-weight:600}
 .trocar .icone{width:20px;height:20px}
-@media (hover:hover){.areas a:hover,.trocar:hover{border-color:#fff;color:#fff}.motores a:hover{border-color:var(--destaque)}}
+@media (hover:hover){.motores a:hover{border-color:var(--destaque)}}
 .motores a{color:inherit;text-decoration:none}
 .motores a[aria-current]{border-color:var(--destaque)}
 #troca{width:min(1180px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:24px 26px 28px;border:0;color:var(--tinta);background:var(--papel)}
@@ -236,7 +235,6 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .duas{grid-template-columns:1fr;gap:12px}.duas a{gap:8px;padding:14px 18px}.duas img{height:clamp(120px,calc(50vh - 210px),240px)}.duas strong{font-size:27px}.duas small{margin-top:2px;font-size:14.5px}
   .grupos{grid-template-columns:1fr;gap:10px}.grupos>*{flex-direction:row;align-items:center;gap:14px;padding:10px 14px}.grupos .foto{flex:none;width:128px;height:88px;font-size:12.5px}.grupos strong{font-size:20px}.grupos b{font-size:15px}.grupos small{min-height:0;font-size:13px}
   .inicio-topo{gap:4px}.inicio-topo p{font-size:15px}
-  .trocar{margin:0;min-height:40px;padding:0 13px;font-size:14px}
   #troca{padding:16px}
   #troca .motores{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   #troca .motores a{padding:12px;gap:8px}#troca .motores img{height:118px}

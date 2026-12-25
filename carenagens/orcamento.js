@@ -1,9 +1,9 @@
 /* Ano da moto, código da peça e orçamento da área Carenagens.
    Escuta o aviso "ficha" de carenagens.js, que diz qual peça está escolhida. O orçamento fica guardado só neste aparelho. */
 (()=>{'use strict';
-const $=s=>document.querySelector(s),pedida=new URLSearchParams(location.search).get('moto');
-const G=GRUPOS_BROS.find(g=>g.id===pedida)||GRUPOS_BROS.find(g=>g.id==='bros160-2015');
-$('#nome-moto').textContent=G.nome+', '+G.periodo;document.title='Carenagens da '+G.nome+', '+G.periodo;
+const $=s=>document.querySelector(s);
+/* Só as motos liberadas em grupos.js */
+window.MODELOS=MODELOS.filter(m=>GRUPOS_BROS.some(g=>g.id===m.id&&g.pronta));
 const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto!=null)e.textContent=texto;if(classe)e.className=classe;if(pai)pai.append(e);return e};
 const botao=(pai,texto,classe,faz)=>{const b=cria('button',pai,texto,classe);b.type='button';b.onclick=faz;return b};
 /* ---------- O que fica guardado ---------- */
@@ -12,26 +12,20 @@ try{const v=JSON.parse(localStorage.getItem(CHAVE));if(Array.isArray(v))itens=v}
 function guarda(){try{localStorage.setItem(CHAVE,JSON.stringify(itens))}catch(e){}conta()}
 const pecas=()=>itens.reduce((n,i)=>n+i.q,0),plural=n=>n===1?'1 peça':n+' peças';
 function conta(){const b=$('#ver-orcamento');b.hidden=!itens.length;b.textContent='Ver o orçamento ('+plural(pecas())+')'}
-/* ---------- Ano e código ---------- */
-let ano=null,ficha=null;
+/* ---------- Código e botão na ficha da peça ---------- */
 /* "2015 a 2019", "2020 e 2021" ou "2019" */
 function vale(anos,a){const n=anos.match(/\d{4}/g).map(Number);return / a /.test(anos)?a>=n[0]&&a<=n[1]:n.includes(a)}
-const codigoDe=c=>c.codigo.split('<br>');
-const cor=()=>{const b=$('#cores [aria-pressed=true]');return b?b.getAttribute('aria-label').toLowerCase():''};
-document.addEventListener('ficha',e=>{ficha=e.detail;monta()});
-function monta(){
-  document.body.classList.toggle('com-ano',!!ano);if(!ficha||!ficha.peca)return;
-  const {peca,codigos}=ficha,f=$('#ficha');f.querySelectorAll('#orcar,.volta').forEach(x=>x.remove());
-  const v=botao(null,'‹ Todas as peças','volta',()=>carenagens.escolhe(null));f.prepend(v);
-  const c=cria('div',f);c.id='orcar';
-  const s=cria('fieldset',c,null,'anos');cria('legend',s,'Ano da moto');
-  for(const a of G.anos){const b=botao(s,a,'',()=>{ano=ano===a?null:a;monta()});b.setAttribute('aria-pressed',ano===a)}
-  const cod=ano?codigos.filter(x=>vale(x.anos,ano)).flatMap(codigoDe):[];
-  if(ano){const l=cria('p',c,null,'codigo');cria('span',l,'Código Honda');cria('b',l,cod.length?cod.join(' ou '):'Não conferido em '+ano)}
-  const b=botao(c,ano?'Colocar no orçamento':'Escolha o ano da moto','principal',()=>{
-    const novo={moto:G.nome,ano,cor:cor(),peca:peca.nomeLado,codigo:cod.join(' ou ')},igual=itens.find(i=>['moto','ano','cor','peca'].every(k=>i[k]===novo[k]));
-    if(igual)igual.q++;else itens.push({...novo,q:1,preco:''});guarda();b.textContent='Colocada no orçamento';setTimeout(()=>{if(b.isConnected)b.textContent='Colocar no orçamento'},1600)});
-  b.disabled=!ano}
+document.addEventListener('ficha',({detail:{peca,codigos,moto}})=>{
+  const nome='Bros '+moto.moto;$('#nome-moto').textContent=nome+', '+moto.ano;document.title='Carenagens da '+nome+', '+moto.ano;
+  if(!peca)return;
+  const f=$('#ficha'),tabela=f.querySelector('table'),cod=codigos.filter(x=>vale(x.anos,moto.ano)).flatMap(c=>c.codigo.split('<br>'));
+  f.prepend(botao(null,'‹ Todas as peças','volta',()=>carenagens.escolhe(null)));
+  const c=cria('div',null,null,'orcar'),l=cria('p',c,null,'codigo');cria('span',l,'Código em '+moto.ano);cria('b',l,cod.length?cod.join(' ou '):'Não conferido');
+  if(tabela)tabela.before(c);else f.append(c);if(tabela&&codigos.length<2)tabela.hidden=true;
+  const b=botao(c,'Colocar no orçamento','principal',()=>{
+    const m=MODELOS.find(x=>x.id===moto.id),cor=(m.cores.find(x=>x.id===moto.cor)||{nome:''}).nome.replace(/, \d{4}.*/,'').toLowerCase();
+    const novo={moto:nome,ano:moto.ano,cor,peca:peca.nomeLado,codigo:cod.join(' ou ')},igual=itens.find(i=>['moto','ano','cor','peca'].every(k=>i[k]===novo[k]));
+    if(igual)igual.q++;else itens.push({...novo,q:1,preco:''});guarda();b.textContent='Colocada no orçamento';setTimeout(()=>{b.textContent='Colocar no orçamento'},1600)})});
 /* ---------- A tela do orçamento ---------- */
 const valor=t=>{const n=parseFloat(String(t).replace(/[^\d.,]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return n>=0?n:null};
 const reais=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});

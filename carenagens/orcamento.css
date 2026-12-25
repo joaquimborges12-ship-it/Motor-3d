@@ -1,16 +1,11 @@
-/* Ano da moto, código e orçamento, na área Carenagens (orcamento.js) */
+/* Código da peça e orçamento, na área Carenagens (orcamento.js) */
 .topo{grid-column:1/-1}.trocar{display:flex;align-items:center}
 button,.pe a{border-radius:0}
 .volta{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
 #ver-orcamento{flex:none;min-height:48px;margin:14px 24px 0;padding:0 16px;border:1px solid var(--tinta);background:var(--papel);text-align:left;font-weight:600}
-#orcar{display:grid;gap:10px}
-.anos{display:flex;flex-wrap:wrap;gap:6px;border:0;margin:0;padding:0}.anos legend{padding:0 0 6px;font-weight:600}
-.anos button{min-width:60px;min-height:44px;padding:0 10px;border:1px solid var(--linha);background:var(--papel);font-size:15px;font-weight:600}
-.anos button[aria-pressed=true]{border-color:var(--tinta);background:var(--tinta);color:#fff}
+.orcar{display:grid;gap:10px}
 .codigo{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border:solid var(--linha);border-width:1px 0}.codigo b{text-align:right;font-variant-numeric:tabular-nums;user-select:all}
-.com-ano #ficha table{display:none}
 .principal,.pe a{display:grid;place-items:center;min-height:48px;padding:0 20px;border:1px solid var(--destaque);background:var(--destaque);color:#fff;font-weight:600;text-decoration:none}
-.principal:disabled{border-color:var(--linha);background:#f4f3f1;color:var(--tinta2);cursor:default}
 /* A tela do orçamento */
 .orcando main,.orcando aside{display:none}.orcando .areas+h1,.orcando .trocar{visibility:hidden}
 #orcamento{grid-column:1/-1;overflow:auto;padding:32px 36px}#orcamento h2{font:600 38px/1.15 var(--titulo);margin-bottom:22px}
@@ -22,11 +17,12 @@ button,.pe a{border-radius:0}
 .tira{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
 .vazio{padding:28px 22px;color:var(--tinta2)}
 .pe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}.pe p{margin-right:auto;font:600 24px/1.2 var(--titulo)}.pe button{min-height:48px;padding:0 20px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
-@media(hover:hover){#ver-orcamento:hover,.anos button:hover,.pe button:hover{border-color:var(--destaque)}}
+@media(hover:hover){#ver-orcamento:hover,.pe button:hover{border-color:var(--destaque)}}
 @media(max-width:860px){
-  .com-peca #palco{height:40svh;min-height:240px}.com-peca .barra{display:none}
+  .com-peca #palco{height:40svh;min-height:240px}.com-peca .barra:not(.escolha){display:none}
   #ver-orcamento{margin:14px 16px 0}aside{display:flex}
   #orcamento{padding:20px 16px 32px}#orcamento h2{font-size:28px;margin-bottom:14px}
   .item{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:14px}.item .cod{font-size:15px}.item .preco{width:136px;justify-self:end}.item .tira{justify-self:end}.item .quantos{justify-self:start}
   .item>div:first-child{grid-column:1}.item .tira{grid-area:1/2}.item .cod{grid-column:1/-1}
   .pe p{width:100%}.pe button,.pe a{flex:1;padding:0 8px}.pe a{flex-basis:100%;order:-1}.pe p{order:-2}}
+#motos:has(button:only-child){display:none}   /* com uma cilindrada só não há o que escolher */
