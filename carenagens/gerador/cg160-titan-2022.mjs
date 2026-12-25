@@ -6,4 +6,4 @@ import {plasticosTitan160,restoTitan160} from './plasticos-titan160.mjs';
 const {pecas,poe,par,solta}=nova();
 plasticosTitan160({poe,par});
 pecas.push(...restoCG({poe:solta}),...restoTitan160(solta));
-await grava('cg160-titan-2022',pecas,/^aba_[de]$|^tampa_lateral_[de]$/);
+await grava('cg160-titan-2022',pecas,/^aba_[de]$|^tampa_lateral_[de]$/,true); // true: normais em 16 bits, para o brilho não sair serrilhado nas chapas lisas
