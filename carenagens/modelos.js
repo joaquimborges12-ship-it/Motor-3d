@@ -100,7 +100,7 @@ window.MODELOS=[
   ['rabeta',{texto:'Fica embaixo do banco e aparece atrás dele e embaixo das alças.'}],'coxim','alca',['lanterna',{texto:'Lanterna em forma de V, embaixo da rabeta.'}],['paralama_traseiro',{texto:'Segura a lanterna, a placa e a luz da placa.'}],['tanque',{texto:'Tanque de aço. A lateral dele aparece no meio do V da aba.'}],'banco'),
  cores:[
   {id:'vermelha',nome:'Vermelha e preta',bola:'#c8101b',bola2:'#141416',pintura:'#c30b17',pintura2:'#c30b17',bico:'#c30b17',rabeta:'#a4a7aa',lateral:'#c30b17',lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#141416',friso:'#d8dadc'},
-  {id:'verde',nome:'Verde e preta',bola:'#a9c81a',bola2:'#141416',pintura:'#9fc010',pintura2:'#9fc010',bico:'#9fc010',rabeta:'#a4a7aa',lateral:'#9fc010',lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#141416',friso:'#f0f1f2'},
+  {id:'verde',nome:'Verde e preta',bola:'#a9c81a',bola2:'#141416',pintura:'#8caf10',pintura2:'#8caf10',bico:'#8caf10',rabeta:'#a4a7aa',lateral:'#8caf10',lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#141416',friso:'#f0f1f2'},
   {id:'preta',nome:'Preta',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,rabeta:'#a4a7aa',lateral:PRETO,lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#4a4d50',friso:'#c8101b'}],
  codigos:{
   paralama_dianteiro:um(['2013','61100-KRE-E30']),aba:lados('19100','19200',[['2013','KRE-E30']]),tampa_lateral:lados('83510','83610',[['2013','KRE-E30']]),

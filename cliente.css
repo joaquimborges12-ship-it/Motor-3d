@@ -30,6 +30,7 @@
 
 /* ---------- Modo cliente ---------- */
 .c-sair,.c-faixa,.c-modo{display:none}
+[data-tela=cliente] .areas{display:none}
 [data-tela=cliente] #m-rodape,[data-tela=cliente] .dica,[data-tela=cliente] #peca{display:none}
 [data-tela=cliente] .c-sair{display:block;flex:none;min-height:44px;padding:0 18px;border:0;background:#fff;color:#17181a;font-size:15px;font-weight:600}
 [data-tela=cliente] main{grid-template-columns:minmax(0,1fr) min(38vw,520px)}

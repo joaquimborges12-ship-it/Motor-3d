@@ -132,12 +132,22 @@ function cartoes(caixa,tela){caixa.replaceChildren();for(const k in MOTOS){const
   if(k===id){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
 
-if(!id){$('escolha').hidden=false;cartoes($('escolha').querySelector('.motores'),'')}
+const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
+// Os cartões da Bros por ano. A que ainda não tem 3D aparece sem link.
+function gruposBros(caixa){for(const g of window.GRUPOS_BROS){const a=document.createElement(g.pronta?'a':'div'),f=document.createElement('span'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('b'),s=document.createElement('small');
+  f.className='foto';if(g.pronta){a.href='carenagens/index.html?moto='+g.id;const i=document.createElement('img');i.src='carenagens/fotos/'+g.id+'.webp';i.alt='';f.append(i)}else f.textContent='3D em preparo';
+  n.textContent=g.nome;d.textContent=g.periodo;s.textContent=g.tambem||'';t.append(n,d,s);a.append(f,t);caixa.append(a)}}
+
+if(!id){
+  // Sem motor no endereço: a entrada com as duas áreas, a escolha do motor (?area=motor) ou a escolha da Bros (?area=carenagens).
+  if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'),'')}
+  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');gruposBros($('qual-bros').querySelector('.grupos'))}
+  else $('entrada').hidden=false}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
   document.body.dataset.tela='inicio';$('inicio').hidden=/^#(?!inicio)/.test(location.hash);
   document.title='Motor '+M.nome+' em 3D';document.querySelector('meta[name=description]').content=M.resumo;
-  $('nome-motor').textContent='MOTOR '+M.nome.replace(/^\w+/,p=>p.toUpperCase());$('inicio-dados').textContent=M.nome+': '+M.dados;
+  $('nome-motor').textContent=M.nome;$('nome-motor').classList.remove('escondido');$('ir-inicio').setAttribute('aria-current','page');$('ir-inicio').href='index.html?moto='+id;$('inicio-dados').textContent=M.nome+': '+M.dados;
   for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
   for(const k in M.textos)$(k).textContent=M.textos[k];
   if(M.aba){const b=document.querySelector('#funcoes [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}

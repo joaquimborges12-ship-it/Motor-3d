@@ -37,7 +37,7 @@ body[data-tela=passo] .dica{display:none}
   .passo-rot span{font-size:14px}
   .passo .cartoes button{height:auto}.passo .cartoes img{flex:none;height:96px}
   /* O texto do passo precisa aparecer sem rolar: o nome do serviço sobe para a linha de cima e o título do passo já está sobre o 3D */
-  body[data-tela=passo]:not(.partes) .palco{height:36svh}
+  body[data-tela=passo]:not(.partes) .palco{height:33svh;min-height:200px}
   .passo:not(.passo-lista){grid-template-columns:auto minmax(0,1fr);gap:10px}
   .passo:not(.passo-lista)>*{grid-column:1/-1}
   .passo>.volta{grid-column:1;margin:-10px 0 -4px -8px}
