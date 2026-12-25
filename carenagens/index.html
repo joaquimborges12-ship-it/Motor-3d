@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens da Bros</title>
-<link rel="stylesheet" href="../topo.css?v=82d7fec2"><link rel="stylesheet" href="carenagens.css?v=60c98eb6"><link rel="stylesheet" href="orcamento.css?v=072db707"></head><body>
+<link rel="stylesheet" href="../topo.css?v=3e319c2b"><link rel="stylesheet" href="carenagens.css?v=7b5099ef"><link rel="stylesheet" href="orcamento.css?v=f76d4b3e"></head><body>
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><img src="../fotos/logo-radical.webp" width="320" height="178" alt=""></a>
   <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a></nav>
   <h1 id="nome-moto"></h1><a class="trocar" href="../index.html?area=carenagens">Trocar moto</a>
 </header>
 <main><div class="barra escolha"><div id="motos" role="group" aria-label="Qual Bros"></div><div id="anos" role="group" aria-label="Ano da moto"></div></div>
+<button type="button" class="volta-topo" id="volta-topo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Todas as peças</span></button>
 <div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" hidden></div><p id="espera" role="status">Carregando a moto…</p></div>
 <div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div>
 <div id="vistas" role="group" aria-label="Lado da moto"><button data-vista="direita">Direita</button><button data-vista="esquerda">Esquerda</button><button data-vista="frente">Frente</button><button data-vista="traseira">Traseira</button></div>
@@ -15,5 +16,5 @@
 <!-- O orçamento, montado por orcamento.js -->
 <section id="orcamento" aria-labelledby="orc-titulo" hidden><h2 id="orc-titulo">Orçamento</h2><div id="orc-lista"></div>
 <div class="pe"><p id="orc-total" aria-live="polite"></p><button type="button" id="orc-limpa">Apagar tudo</button><button type="button" id="orc-mais">Mais peças</button><a id="orc-envia" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></section>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=5ef1cfd8"></script><script src="adesivos.js?v=8d98cbf4"></script><script src="grupos.js?v=938888cd"></script><script src="orcamento.js?v=b1bf8275"></script><script src="carenagens.js?v=a3142a97"></script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=5ef1cfd8"></script><script src="adesivos.js?v=8d98cbf4"></script><script src="grupos.js?v=938888cd"></script><script src="orcamento.js?v=b1bf8275"></script><script src="fluidez.js?v=5d06a084"></script><script src="carenagens.js?v=a3142a97"></script>
 </body></html>

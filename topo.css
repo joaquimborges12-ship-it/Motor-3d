@@ -1,17 +1,47 @@
-/* A barra preta de cima, com a logo e as duas áreas. Vale para o index.html e para carenagens/index.html */
-.topo{display:flex;align-items:center;gap:24px;flex:none;height:72px;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));background:#000;color:#fff}
+/* Letra, cores e barra de cima. Vale para o index.html e para carenagens/index.html: mude aqui para mudar o site todo */
+@font-face{font-family:"Archivo";src:url(fontes/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{
+  color-scheme:light;
+  --destaque:#cf2e26;   /* o vermelho: só no botão que age e no que está escolhido */
+  --tinta:#17181a; --tinta2:#5d6166;   /* letra e letra secundária */
+  --fundo:#fff; --papel:#fff;
+  --palco:#f1f2f3; --suave:#f1f2f3;    /* o cinza atrás das fotos e dos blocos */
+  --linha:#e2e4e6;
+  --titulo:"Archivo",system-ui,sans-serif;
+}
+/* A barra preta, com a logo da loja (versão para fundo preto), as duas áreas e o nome da moto, que é o botão de troca */
+.topo{display:flex;align-items:center;flex:none;color:#fff;view-transition-name:topo;height:64px;gap:28px;padding:0 40px;background:#0e0f10}
 .topo a{color:inherit;text-decoration:none}
-.logo{flex:none;padding:8px 0}.logo img{display:block;width:auto;height:52px}   /* a logo da loja, versão para fundo preto */
-/* As duas áreas do site, Motor e Carenagens. A mesma barra vale para a página carenagens/ */
-.areas{display:flex;align-self:stretch}
-.areas a{display:flex;align-items:center;padding:0 28px;color:#c9c8c5;font:600 21px/1 var(--titulo);letter-spacing:.02em;text-transform:uppercase}
-.areas a[aria-current]{background:var(--destaque);color:#fff}
-.topo h1{margin-left:auto;font-size:16px;font-weight:600;white-space:nowrap}
-.trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-left:-8px;padding:0 16px;border:1px solid #6b6d70;background:none;font-size:15px;font-weight:600}
-@media (hover:hover){.areas a:hover,.trocar:hover{border-color:#fff;color:#fff}}
+.logo{flex:none;padding:8px 0}
+.logo img{display:block;width:auto;height:42px}
+.areas{display:flex;align-self:stretch;gap:28px}
+.areas a{display:flex;align-items:center;position:relative;padding:0;font:500 16px/1 var(--titulo);letter-spacing:0;text-transform:none;color:#a9adb2}
+.topo h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* só para o leitor de tela */
+.trocar{display:flex;align-items:center;gap:8px;flex:none;background:none;margin:0 0 0 auto;min-height:44px;padding:0 0 0 16px;border:0;font:600 16px/1 var(--titulo)}
+/* De uma página para a outra: a barra preta fica parada e o resto troca em 0,16 s */
+@view-transition{navigation:auto}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.16s}
+/* No celular: a linha de voltar, entre as abas e o 3D */
+.volta-topo{display:none}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+}
+@media (hover:hover){
+  .areas a:hover{color:#fff}
+}
+.areas a[aria-current]{background:none;color:#fff}
+.areas a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--destaque)}
+.trocar::after{content:"";width:8px;height:8px;margin:-4px 2px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (max-width:860px){
-  .trocar{margin:0;min-height:40px;padding:0 13px;font-size:14px}
-  .topo{flex-wrap:wrap;gap:0 10px;height:auto;padding:env(safe-area-inset-top) 16px 0}
-  .topo h1{font-size:15px}.logo{padding:5px 0}.logo img{height:38px}
-  .areas{order:3;width:calc(100% + 32px);margin:0 -16px;border-top:1px solid #333}.areas a{flex:1;justify-content:center;height:42px;padding:0;font-size:17px}
+  .volta-topo:not([hidden]){display:flex;align-items:center;gap:6px;width:100%;height:44px;padding:0 12px;border:0;border-bottom:1px solid var(--linha);background:var(--papel);color:var(--destaque);font-size:16px;font-weight:700;text-align:left}
+  .logo{padding:5px 0}
+  .areas a{font-size:15px}
+  .topo{height:calc(56px + env(safe-area-inset-top));gap:18px;padding:env(safe-area-inset-top) 16px 0}
+  .logo img{height:34px}
+  .areas{gap:18px}
+  .trocar{padding:0;font-size:15px}
+}
+@media (max-width:379px){
+  .areas,.topo{gap:12px}
+  .areas a,.trocar{font-size:14px}
 }

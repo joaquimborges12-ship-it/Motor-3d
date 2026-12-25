@@ -16,12 +16,14 @@
 body:not([data-tela=desmontar]) :is(.dz-cima,.dz-barra){display:none}
 [data-tela=desmontar] :is(.dz-escolhida .dica,.peca){display:none}
 @media (max-width:860px){
-  .dz-cima{left:12px;top:12px}.dz-cima button{padding:8px 15px;font-size:15px}
+  .dz-cima{left:12px;top:12px}
+  .dz-cima button{padding:8px 15px;font-size:15px}
   .dz-barra{left:12px;bottom:12px;max-width:calc(100% - 24px)}
   [data-tela=desmontar] .recentrar{bottom:auto;top:12px}
   [data-tela=desmontar] .dica{max-width:calc(100% - 32px)}
   .dz-ficha{padding:14px}
-  .desmonta>h2{display:none}   /* o nome da tela já está logo acima do 3D */
+  .desmonta>h2{display:none}
+  /* o nome da tela já está logo acima do 3D */
   .desmonta>.vistas{order:-1}
   [data-tela=desmontar] .palco{height:54svh}
 }

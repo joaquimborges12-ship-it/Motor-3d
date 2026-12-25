@@ -1,9 +1,7 @@
 /* Comandos de moto da tela "Motor funcionando": painel digital, chave, partida, pedal, embreagem e acelerador.
    O desenho das peças está em comandos.js. */
-
 /* Os controles simples continuam na página, sem aparecer: app.js guarda neles o estado do motor. */
 #painel-func>.linha-controle,#painel-func>h3,#painel-func>.marchas,#painel-func>.manete,#painel-func>.bloco,#painel-func .velocidade>:is(strong,span){display:none}
-
 .coluna{display:grid;grid-template:"painel painel" "botoes botoes" "pedal emb" "marchas marchas" "acel acel"/1fr 1fr;gap:10px}
 .sem-manete{grid-template-areas:"painel painel" "botoes botoes" "pedal pedal" "marchas marchas" "acel acel"}
 .coluna svg{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
@@ -17,7 +15,8 @@
 .cartao{display:grid;gap:6px;padding:10px 14px;background:var(--suave)}
 .cartao svg{display:block;width:100%;height:104px}
 .cartao h3{margin:0}
-.ca-pedal{grid-area:pedal}.ca-emb{grid-area:emb}
+.ca-pedal{grid-area:pedal}
+.ca-emb{grid-area:emb}
 .ca-acel{grid-area:acel;grid-template-columns:1fr auto;align-items:center}
 .ca-acel svg{grid-column:1/-1;grid-row:2}
 .escada{grid-area:marchas;display:flex;gap:4px}
@@ -25,22 +24,37 @@
 .escada button[data-g="0"]{color:#12833f}
 .escada button[aria-pressed=true]{background:var(--destaque);border-color:var(--destaque);color:#fff}
 .escada button[data-g="0"][aria-pressed=true]{background:#12833f;border-color:#12833f}
-
 /* Partes que mudam de cor ou se mexem */
 .gira-chave{transition:transform .18s}
-.cx{font-size:11px;font-weight:600;fill:#6d7276}.ignicao .cx.on{fill:#ff5a53}body:not(.ignicao) .cx.off{fill:#fff}
-.c-corta .tecla{transition:filter .15s}.cortado .tecla{filter:grayscale(.85) brightness(.6)}
-.c-part .botao{transition:transform .08s}.press .botao{transform:scale(.88)}
-.lcd :is(.dig,.barras) path{fill:#13242c}.lcd :is(.dig,.barras) .on{fill:#d9f4ff}.barras .on:nth-child(n+23){fill:#ff4a43}
-.lcd text{fill:#29414b}.ignicao .lcd text{fill:#d9f4ff}.coluna svg .fim{text-anchor:end}.coluna svg .ini{text-anchor:start}
-.luz *{fill:#34383c;stroke:none}.luz path[fill=none]{fill:none;stroke:#34383c}.ln{font-weight:700}
-.luz.on{filter:url(#fBrilho)}.l-n.on *{fill:#36e87c}.l-mil.on path{stroke:#ffb21e}
-.bola{fill:var(--papel);stroke:var(--linha);stroke-width:2}.ponta{fill:none;stroke:var(--destaque);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){.alvo:hover .bola{stroke:var(--destaque)}}
-
+.cx{font-size:11px;font-weight:600;fill:#6d7276}
+.ignicao .cx.on{fill:#ff5a53}
+body:not(.ignicao) .cx.off{fill:#fff}
+.c-corta .tecla{transition:filter .15s}
+.cortado .tecla{filter:grayscale(.85) brightness(.6)}
+.c-part .botao{transition:transform .08s}
+.press .botao{transform:scale(.88)}
+.lcd :is(.dig,.barras) path{fill:#13242c}
+.lcd :is(.dig,.barras) .on{fill:#d9f4ff}
+.barras .on:nth-child(n+23){fill:#ff4a43}
+.lcd text{fill:#29414b}
+.ignicao .lcd text{fill:#d9f4ff}
+.coluna svg .fim{text-anchor:end}
+.coluna svg .ini{text-anchor:start}
+.luz *{fill:#34383c;stroke:none}
+.luz path[fill=none]{fill:none;stroke:#34383c}
+.ln{font-weight:700}
+.luz.on{filter:url(#fBrilho)}
+.l-n.on *{fill:#36e87c}
+.l-mil.on path{stroke:#ffb21e}
+.bola{fill:var(--papel);stroke:var(--linha);stroke-width:2}
+.ponta{fill:none;stroke:var(--destaque);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){
+  .alvo:hover .bola{stroke:var(--destaque)}
+}
 /* Sobre o motor: o que mostrar, velocidade da imagem e som */
 .chip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 18px;border:1px solid var(--linha);background:var(--papel);font-size:14px;font-weight:600}
-.chip .icone{width:22px;height:22px;margin-right:4px}.chip[aria-pressed=true]{background:var(--tinta);color:#fff}
+.chip .icone{width:22px;height:22px;margin-right:4px}
+.chip[aria-pressed=true]{background:var(--tinta);color:#fff}
 .por-cima{position:absolute;z-index:3;left:20px;right:20px;top:18px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:none}
 .por-cima>*{pointer-events:auto}
 .por-cima .vistas{display:flex;gap:0;border:1px solid var(--linha);background:var(--papel)}
@@ -48,37 +62,56 @@
 .por-cima .vistas button[aria-pressed=true]{background:var(--tinta);color:#fff}
 .por-cima .vistas+.vistas{margin-left:auto}
 .palco #bloco-lento{position:absolute;z-index:3;right:20px;bottom:76px;width:min(350px,calc(100% - 40px));padding:10px 16px 4px;background:var(--papel);font-size:14px}
-.aviso-moto{position:absolute;z-index:3;left:50%;top:80px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 32px));padding:9px 18px;background:var(--tinta);color:#fff;font-weight:600;font-size:15px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.aviso-moto{position:absolute;z-index:3;left:20px;bottom:20px;width:max-content;max-width:min(460px,calc(100% - 220px));min-height:44px;display:grid;place-items:center;padding:9px 18px;background:var(--tinta);color:#fff;font-weight:600;font-size:15px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso-moto.ve{opacity:1}
 /* Esconder o painel: o motor ocupa a tela toda */
-.c-esconde{position:absolute;z-index:3;right:20px;bottom:20px;gap:8px}.c-esconde .icone{margin:0}
-.c-esconde b{display:none;padding-left:10px;border-left:2px solid var(--linha);font-variant-numeric:tabular-nums}.c-esconde b:empty{display:none!important}
-.sem-painel .c-esconde b{display:inline}.c-esconde .abre,.sem-painel .c-esconde .fecha{display:none}.sem-painel .c-esconde .abre{display:inline}
-body[data-tela=func].sem-painel main{grid-template-columns:minmax(0,1fr);padding-right:20px}
+.c-esconde{position:absolute;z-index:3;right:20px;bottom:20px;gap:8px}
+.c-esconde .icone{margin:0}
+.c-esconde b{display:none;padding-left:10px;border-left:2px solid var(--linha);font-variant-numeric:tabular-nums}
+.c-esconde b:empty{display:none!important}
+.sem-painel .c-esconde b{display:inline}
+.c-esconde .abre,.sem-painel .c-esconde .fecha{display:none}
+.sem-painel .c-esconde .abre{display:inline}
+body[data-tela=func].sem-painel main{grid-template-columns:minmax(0,1fr)}
 body[data-tela=func].sem-painel .painel{display:none}
 body:not([data-tela=func]) .palco>:is(.c-esconde,.por-cima,.aviso-moto,#bloco-lento){display:none}
 body[data-tela=func] .dica{display:none}
 body[data-tela=func] .recentrar{bottom:auto;top:78px}
-body[data-tela=func] .painel{padding-top:0}
-
+body[data-tela=func] .painel{padding-top:20px}
+@media (min-width:861px) and (max-width:1180px){
+  .por-cima{left:12px;right:12px;gap:8px;flex-wrap:nowrap}
+  .por-cima .vistas button{padding:0 8px;font-size:12.5px;white-space:nowrap}
+  .por-cima .c-som{padding:0 10px}
+  .por-cima .c-som span{display:none}
+  .por-cima .c-som .icone{margin:0}
+}
 /* No celular a embreagem fica na mão esquerda e o acelerador na direita, e tudo cabe com o motor à vista */
 @media (max-width:860px){
-  body[data-tela=func] .palco{height:31svh;min-height:230px}
-  body[data-tela=func] #cena{top:50px;height:calc(100% - 50px)}
+  body[data-tela=func] .palco{height:35svh;min-height:270px}
+  body[data-tela=func] #cena{top:54px;height:calc(100% - 96px)}
   body[data-tela=func] .recentrar{display:none}
-  body[data-tela=func] .painel{padding:10px 12px 28px}
+  body[data-tela=func] .painel{padding:12px 12px 28px}
   .coluna{grid-template:"painel painel" "botoes botoes" "emb acel" "pedal marchas"/1fr 1fr;gap:8px}
   .sem-manete{grid-template-areas:"painel painel" "botoes botoes" "acel acel" "pedal marchas"}
   .painel-moto{width:auto;height:112px}
-  .botoeira{padding:3px 8px 5px;}.botoeira svg{height:48px}.botoeira figcaption{font-size:12px}
-  .cartao{padding:8px 10px;gap:4px}.cartao h3{font-size:15px}.cartao svg{height:68px}
-  .ca-pedal h3{display:none}.ca-pedal svg{height:86px}
-  .ca-acel .chip{min-height:32px;padding:0 10px;font-size:12.5px}.trava-fim{display:none}
-  .escada{display:grid;grid-template-columns:repeat(3,1fr)}.escada button{min-width:0}
+  .botoeira{padding:3px 8px 5px}
+  .botoeira svg{height:48px}
+  .botoeira figcaption{font-size:12px}
+  .cartao{padding:8px 10px;gap:4px}
+  .cartao h3{font-size:15px}
+  .cartao svg{height:68px}
+  .ca-pedal h3{display:none}
+  .ca-pedal svg{height:86px}
+  .ca-acel .chip{min-height:32px;padding:0 10px;font-size:12.5px}
+  .trava-fim{display:none}
+  .escada{display:grid;grid-template-columns:repeat(3,1fr)}
+  .escada button{min-width:0}
   .por-cima{left:8px;right:8px;top:8px;gap:4px;flex-wrap:nowrap}
-  .por-cima .vistas{padding:3px}.por-cima .vistas button{min-height:38px;padding:0 9px;font-size:12px;white-space:nowrap}
-  .por-cima .c-som{min-height:44px;padding:0 9px}.por-cima .c-som span{display:none}.por-cima .c-som .icone{margin:0}
-  .aviso-moto{top:62px;font-size:14px}
+  .por-cima .vistas button{min-height:38px;padding:0 9px;font-size:12px;white-space:nowrap}
+  .por-cima .c-som{min-height:44px;padding:0 9px}
+  .por-cima .c-som span{display:none}
+  .por-cima .c-som .icone{margin:0}
+  .aviso-moto{left:8px;bottom:8px;max-width:calc(100% - 140px);padding:5px 14px;font-size:14px;line-height:1.25}
   body[data-tela=func].sem-painel main{padding:0}
   .sem-painel .palco #bloco-lento{bottom:60px}
   body[data-tela=func].sem-painel .palco{height:calc(100svh - 118px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}

@@ -58,9 +58,9 @@ desenha();
 /* ---------- 3D: laranja forte no teste da vez, laranja apagado nas outras suspeitas, o resto quase transparente ---------- */
 const suspeitas=()=>new Set((ehLuz()&&!codigo?CODIGOS:roteiro().testes).flatMap(x=>[...x.acende]));
 function daVez(){if(ehLuz()&&!codigo)return suspeitas();const x=roteiro().testes[passo];return x?x.acende:new Set()}
-function alvos(){if(!atual)return;const vez=daVez(),todas=suspeitas();app.mostra({fracas:CASCA,acesas:vez,opaco:.09});
+function alvos(){if(!atual)return;const vez=daVez(),todas=suspeitas();app.mostra({fracas:CASCA,acesas:vez,cor:'#ff7a00',opaco:.07,frente:true});
   const dentro=[...vez].some(id=>!CASCA.has(id));
-  for(const id of todas)if(!vez.has(id)){P[id].alvo=CASCA.has(id)?.13:.3;P[id].mat.emissive.set('#ff9500');P[id].mat.emissiveIntensity=.22}
+  for(const id of todas)if(!vez.has(id)){P[id].alvo=CASCA.has(id)?.06:.13;P[id].mat.emissive.set('#ff9500');P[id].mat.emissiveIntensity=.11}
   if(dentro)for(const id of vez)if(CASCA.has(id))P[id].alvo=.3}   // o cilindro aceso não pode tapar o pistão
 // Olha do lado em que a peça está e puxa o centro da tela para ela.
 function vista(){const m=MOTO.vistas.motor,vez=daVez(),b=new T.Box3();for(const id of vez)b.expandByObject(P[id].o);

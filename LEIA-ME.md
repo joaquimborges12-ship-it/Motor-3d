@@ -7,7 +7,8 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | Arquivo | O que tem |
 |---|---|
 | `index.html` | Textos e botões da página |
-| `estilo.css` | Cores e tamanhos |
+| `topo.css` | Cores, letra e a barra de cima, das duas áreas |
+| `estilo.css` | O visual da área Motor; cada tela tem também o seu (`passo.css`, `treino.css`...) |
 | `moto.js` | A escolha entre as cinco motos e os números de cada uma (dentes, molas, câmera) |
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
@@ -38,7 +39,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `motor-modelo-110.js`, `textos-pecas-110.js`, `textos-injecao-110.js`, `fotos110/` | O mesmo, para a Pop 110i |
 | `motor-modelo-125.js`, `textos-pecas-125.js`, `textos-injecao-125.js`, `fotos125/` | O mesmo, para a Biz 125 |
 | `alimentacao.js` | A aba do carburador (Pop 100) e da injeção (Pop 110i e Biz 125), feita com as peças do próprio motor |
-| `fontes/` | Letras do site (Oswald nos títulos e Inter nos textos, licença livre OFL) |
+| `fontes/` | Letra do site (Archivo). Oswald e Inter ficam só para os desenhos do 3D das carenagens. Licença livre OFL |
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 
