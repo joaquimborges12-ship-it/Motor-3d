@@ -12,7 +12,7 @@ const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,eixoBalanca=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -137,7 +137,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
   q.push(cil(F(-10,colo),F(118,colo),27,28));
   add('quadro','preto_brilho',J(...q),40);
   add('suporte_motor','preto',J(...LD.map(s=>placa(plano([[1060,888],[1066,872],[1120,846],[1142,822],[1152,828],[1118,892],[1096,896]],40),s>0?34:-40,s>0?40:-34,{ch:1.5}))));
-  { const l=[[1064,890,40],[1110,885,40],[1118,855,40],[1043,970,60],[835,937,106]];const m=new Malha();for(const [u,v,z] of l)for(const s of LD)m.junta(parafuso([...G(u,v,z).slice(0,2),z*s],[0,0,s],z>90?13:7,z>90?10:6));add('paraf_quadro','zinco',m)}
+  { const l=[[1064,890,40],[1110,885,40],[1118,855,40],[1043,970,60],...(eixoBalanca?[[835,937,106]]:[])];const m=new Malha();for(const [u,v,z] of l)for(const s of LD)m.junta(parafuso([...G(u,v,z).slice(0,2),z*s],[0,0,s],z>90?13:7,z>90?10:6));add('paraf_quadro','zinco',m)}
   /* Balança, eixo, esticador */
   const ba=plano([[374,1001,1],[480,985],[600,962],[760,927],[815,917,1],[818,966,1],[760,974],[640,996],[520,1019],[420,1036],[383,1042,1]],100);
   add('balanca','balanca',J(...LD.map(s=>placa(ba,s>0?72:-98,s>0?98:-72,{ch:4})),cil(G(836,938,-80),G(836,938,80),24,28),placa(plano([[690,944],[760,930],[770,972],[700,984]],80),-80,80,{ch:4})),36);
