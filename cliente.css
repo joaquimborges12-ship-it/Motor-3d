@@ -1,0 +1,71 @@
+/* Modo cliente (cliente.js) e lista "Troque junto" da aba Peças (trocas.js) */
+
+/* ---------- Troque junto ---------- */
+#p-junto{display:grid;gap:10px;margin-bottom:10px}
+#p-junto details{border:2px solid var(--linha);border-radius:14px;padding:4px 16px}
+#p-junto details[open]{padding-bottom:14px}
+#p-junto summary{display:flex;align-items:center;flex-wrap:wrap;gap:0 10px;min-height:48px;padding:6px 0;font-size:16px;list-style:none}
+#p-junto summary::-webkit-details-marker{display:none}
+#p-junto summary::after{content:"";width:10px;height:10px;margin:-5px 4px 0 auto;border:solid var(--tinta2);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#p-junto details[open]>summary::after{margin-top:5px;transform:rotate(225deg)}
+#p-junto summary strong{font:600 20px/1.2 var(--titulo)}
+#p-junto summary span{color:var(--tinta2)}
+#p-junto h3{margin:10px 0 2px;font-size:16px}
+#p-junto h3{margin-top:0;color:var(--destaque)}
+#p-junto .p-confira{margin-top:6px;padding:0;border:0;border-top:1px solid var(--linha);border-radius:0}
+#p-junto .p-confira[open]{padding:0}
+#p-junto .p-confira summary strong{font-size:16px}
+#p-junto ul{list-style:none;margin:0;padding:0}
+#p-junto li{border-top:1px solid var(--linha)}
+#p-junto li>*{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:7px 0;border:0;background:none;text-align:left}
+#p-junto li img,.sem-foto{flex:none;width:46px;height:46px;object-fit:contain}
+#p-junto li span{flex:1;min-width:0}
+#p-junto li strong{display:block;font-size:15px;line-height:1.25}
+#p-junto li small{display:block;font-size:14px;line-height:1.3;color:var(--tinta2)}
+#p-junto li em{flex:none;max-width:35%;padding:3px 9px;border-radius:8px;background:var(--suave);font-style:normal;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+@media (hover:hover){#p-junto li button:hover strong{color:var(--destaque)}}
+#p-junto .principal{width:100%;min-height:48px;margin-top:12px;border:0;border-radius:var(--raio);background:var(--destaque);color:#fff;font-weight:600}
+.p-entra{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;color:var(--tinta2)}
+.p-entra button{min-height:44px;padding:6px 14px;border:2px solid var(--linha);border-radius:22px;background:var(--papel);color:var(--tinta);font-weight:600}
+
+/* ---------- Modo cliente ---------- */
+.c-sair,.c-faixa,.c-modo{display:none}
+[data-tela=cliente] .abas,[data-tela=cliente] #m-rodape,[data-tela=cliente] .dica,[data-tela=cliente] #peca{display:none}
+[data-tela=cliente] .c-sair{display:block;flex:none;min-height:44px;padding:0 18px;border:0;border-radius:24px;background:#fff;color:#17181a;font-size:15px;font-weight:600}
+[data-tela=cliente] main{grid-template-columns:minmax(0,1fr) min(38vw,520px)}
+[data-tela=cliente] .painel>div>[hidden]{display:none}
+.c-lista,.c-ficha{display:grid;gap:16px}
+.c-lista h2{font-size:38px}
+.c-sub{font-size:18px;color:var(--tinta2);margin:-8px 0 6px}
+.c-lista .cartoes button{height:230px}
+.c-lista .cartoes strong{font-size:21px}
+.c-ficha{font-size:19px;line-height:1.45}
+.c-ficha h2{font-size:40px}
+.c-ficha h3{margin:8px 0 -6px;font-size:21px}
+.c-pecas{display:flex;flex-wrap:wrap;gap:8px}
+.c-pecas button{min-height:48px;padding:8px 18px;border:2px solid var(--linha);border-radius:24px;background:var(--papel);font-size:17px;font-weight:600}
+.c-pecas button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.c-gasta{font-size:24px;line-height:1.3;font-weight:600}
+.c-sinais{margin:0;padding-left:1.2em}
+.c-sinais li{padding:2px 0}
+.c-itens{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+.c-itens div{display:flex;flex-direction:column;justify-content:flex-end;gap:8px;min-height:64px;padding:12px;border-radius:14px;background:var(--palco);font-size:15px;line-height:1.25;font-weight:600}
+.c-itens img{width:100%;height:78px;object-fit:contain}
+[data-tela=cliente]:not(.partes) .c-modo{position:absolute;left:20px;bottom:20px;display:flex;gap:8px}
+.c-modo button{min-height:44px;padding:8px 16px;border:0;border-radius:24px;background:var(--papel);font-weight:600}
+.c-modo button[aria-pressed=true]{background:var(--tinta);color:#fff}
+.c-dupla[data-tela=cliente] .c-faixa{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;pointer-events:none}
+.c-faixa strong{padding:18px 24px;font:600 clamp(26px,3vw,42px)/1.15 var(--titulo);color:#12833f}
+.c-faixa strong+strong{border-left:2px solid var(--linha);color:var(--destaque)}
+@media (max-width:860px){
+  .c-lista h2{font-size:28px}.c-sub{font-size:16px}
+  .c-lista .cartoes button{height:172px}.c-lista .cartoes strong{font-size:17px}
+  [data-tela=cliente] .topo{padding-bottom:0;min-height:60px}
+  [data-tela=cliente]{padding-bottom:env(safe-area-inset-bottom)}
+  [data-tela=cliente] .c-sair{min-height:40px;padding:0 14px;font-size:14px}
+  [data-tela=cliente] .trocar{display:none}
+  .c-faixa strong{padding:12px 16px}
+  [data-tela=cliente]:not(.partes) .c-modo{left:12px;bottom:12px;gap:6px}.c-modo button{padding:8px 13px}
+  .c-ficha{font-size:17px}.c-ficha h2{font-size:30px}.c-gasta{font-size:20px}
+  .c-itens{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
+}

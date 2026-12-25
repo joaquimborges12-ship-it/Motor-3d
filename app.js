@@ -6,6 +6,8 @@
    som.js          = o som do motor, calculado na hora
    comandos.js     = os comandos de moto da tela Motor funcionando, com comandos.css
    diagnostico.js, textos-diagnostico.js e diagnostico.css = a tela Diagnóstico, com os testes de cada sintoma
+   cliente.js      = o modo cliente, peça boa ao lado da gasta, com cliente.css
+   trocas.js       = os serviços: o que se troca junto e os textos do modo cliente
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
@@ -298,7 +300,8 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
      alvos()     = diz o que aparece, chamando app.mostra
      vista()     = de onde olhar: {de,c,r} ou app.vistaDe([peças])
      mesmaCena() = verdadeiro quando a câmera deve ficar onde a pessoa deixou
-     toca(peca,item) = toque no 3D, passo(dt) e sai() */
+     toca(peca,item) = toque no 3D, passo(dt) e sai()
+     fatias      = em quantas partes iguais, lado a lado, a tela divide o 3D; aí ela mesma desenha, em desenha() */
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
 function mostraPecas({solidas,fracas,acesas,cor='#ff9500',real=false,opaco=.1}){REAL.liga(real);const tem=(l,id)=>!!l&&l.has(id);
@@ -344,7 +347,7 @@ function enquadra(suave){
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so||S.tela==='injecao'?v.r*.6:120;orb.maxDistance=so?dist*3:2600;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;$('dica').hidden=true});
-function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h;cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
+function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h/(EX[S.tela]&&EX[S.tela].fatias||1);cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
 new ResizeObserver(tamanho).observe(tela);
 
 /* ---------- Tocar em uma peça ---------- */
@@ -450,7 +453,7 @@ function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
 $('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
   mostraConjunto(x.c);L.item=x;for(const y of x.c.itens)y.botao.setAttribute('aria-pressed',y===x);
-  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);edita(false);
+  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);edita(false);if(window.TROCA_JUNTO)TROCA_JUNTO.mostra(x,itemDe,abrePeca,vaiCliente);
   $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
   if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
 // Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
@@ -547,12 +550,13 @@ for(const b of $('escolhas').children)b.onclick=()=>vai(b.dataset.tela);
 $('ir-inicio').onclick=()=>abreTela('inicio');
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
-  const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,poeMotor,poeCambio,abrePeca,
+  const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,tamanho,poeMotor,poeCambio,abrePeca,
     vai,refaz(){if(S.tela===x.id)abreTela(x.id)},alvos});
   ENDERECO[x.id]='#'+x.id;ex.painel.hidden=true;$('m-rodape').before(ex.painel);
   const b=cria('button',$('modos')),s=(b.type='button',foto(b,x.foto),cria('span',b));cria('strong',s,x.nome);cria('small',s,x.cartao);b.onclick=()=>vai(x.id)}
 function vai(t,foco){if(EX[t]){if(EX[t].abre)EX[t].abre('');abreTela(t,foco);return}
   if(t==='pecas'){$('p-busca').value='';filtra();L.item=null;mostraConjunto(null)}abreTela(t,foco)}
+const vaiCliente=EX.cliente&&(sub=>{EX.cliente.abre(sub);abreTela('cliente')});
 function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.keys(ENDERECO).find(t=>ENDERECO[t]===a)||'inicio';
   L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
 for(const k of TELAS)$('aba-'+k).onclick=()=>vai(k);
@@ -572,8 +576,8 @@ function passo(dt,semDesenho){let de=null;
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
-  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
-  if(semDesenho)return;if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
+  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]&&!(EX[S.tela].fatias>1)?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
+  if(semDesenho)return;if(EX[S.tela]&&EX[S.tela].fatias>1){if(borrao)borrao.para();EX[S.tela].desenha()}else if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
 botaoPlay();tamanho();
