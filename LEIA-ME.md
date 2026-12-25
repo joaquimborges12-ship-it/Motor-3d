@@ -18,6 +18,8 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `diagnostico.js`, `diagnostico.css`, `textos-diagnostico.js` | Tela Diagnóstico: sintomas, códigos da luz da injeção e ordem dos testes. Para mudar um texto, mexa só no `textos-diagnostico.js` |
 | `cliente.js`, `cliente.css` | O modo cliente: a peça boa ao lado da gasta. O desgaste é desenhado na hora sobre a mesma peça |
 | `trocas.js` | Os serviços: o que se troca junto, o que se confere e os textos do modo cliente. É aqui que se muda a lista |
+| `passo.js`, `passo.css` | A tela Passo a passo: desmontar e montar em 3D, com ferramentas e apertos |
+| `passos-100.js`, `passos-110.js`, `passos-125.js`, `passos-150.js`, `passos-160.js` | A ordem, os textos e os apertos do passo a passo de cada moto. O formato está explicado em `passos-150.js` |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
