@@ -7,8 +7,9 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=afd2e5d3">
+<link rel="stylesheet" href="estilo.css?v=c7c611f3">
 <link rel="stylesheet" href="comandos.css?v=8be51857">
+<link rel="stylesheet" href="passo.css?v=18d087c3">
 </head>
 <body data-tela="escolha">
 
@@ -178,12 +179,12 @@
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
-  100:'<script src="motor-modelo-100.js?v=b0b997a0"><\/script><script src="textos-pecas-100.js?v=6c600259"><\/script><script src="textos-injecao-100.js?v=05287c2d"><\/script>',
-  110:'<script src="motor-modelo-110.js?v=19acd002"><\/script><script src="textos-pecas-110.js?v=2beb048b"><\/script><script src="textos-injecao-110.js?v=4fd8ec49"><\/script>',
-  125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script>',
-  150:'<script src="motor-modelo.js?v=9bbba922"><\/script><script src="textos-pecas.js?v=c0442091"><\/script><script src="textos-injecao.js?v=96023398"><\/script>',
-  160:'<script src="motor-modelo-160.js?v=89d0ee0b"><\/script><script src="textos-pecas-160.js?v=33d559d7"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="app.js?v=a0851acd"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
+  100:'<script src="motor-modelo-100.js?v=b0b997a0"><\/script><script src="textos-pecas-100.js?v=6c600259"><\/script><script src="textos-injecao-100.js?v=05287c2d"><\/script><script src="passos-100.js?v=b627165e"><\/script>',
+  110:'<script src="motor-modelo-110.js?v=19acd002"><\/script><script src="textos-pecas-110.js?v=2beb048b"><\/script><script src="textos-injecao-110.js?v=4fd8ec49"><\/script><script src="passos-110.js?v=ef60b1d5"><\/script>',
+  125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script><script src="passos-125.js?v=e53d3d2f"><\/script>',
+  150:'<script src="motor-modelo.js?v=9bbba922"><\/script><script src="textos-pecas.js?v=c0442091"><\/script><script src="textos-injecao.js?v=96023398"><\/script><script src="passos-150.js?v=b6b6474d"><\/script>',
+  160:'<script src="motor-modelo-160.js?v=89d0ee0b"><\/script><script src="textos-pecas-160.js?v=33d559d7"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="passos-160.js?v=2a7c3005"><\/script>'
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="passo.js?v=1586706d"><\/script><script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="app.js?v=fc199efa"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
 </script>
 </body>
 </html>

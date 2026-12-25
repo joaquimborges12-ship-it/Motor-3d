@@ -300,9 +300,10 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
 function mostraPecas({solidas,fracas,acesas,cor='#ff9500',real=false,opaco=.1}){REAL.liga(real);const tem=(l,id)=>!!l&&l.has(id);
+  for(const id in P)REAL.veste(P[id],false);INJ.arruma();   // arruma troca a forma das peças da injeção, por isso vem antes do metal
   for(const id in P){const r=P[id],a=tem(acesas,id);REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
     r.mat.clippingPlanes=semCorte;r.mat.side=T.FrontSide;r.mat.emissive.set(a?cor:0);r.mat.emissiveIntensity=a?.85:0;r.mat.needsUpdate=true;if(r.face)r.face.visible=false}
-  gas.visible=faisca.visible=false;INJ.arruma();aplicaOp()}
+  gas.visible=faisca.visible=false;aplicaOp()}
 
 /* ---------- O que aparece ---------- */
 const CASCA=new Set((MOTO.casca+' junta_dir junta_esq junta_tampa junta_carcaca carcaca_dir carcaca_esq tampa_dir tampa_esq tampa_cabecote cabecote cilindro suporte_comando').split(' '));

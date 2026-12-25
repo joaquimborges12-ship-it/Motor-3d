@@ -12,6 +12,8 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `comandos.js`, `comandos.css` | Os comandos de moto da tela Motor funcionando: painel digital, chave, partida, pedal, embreagem e acelerador |
+| `passo.js`, `passo.css` | A tela Passo a passo: desmontar e montar em 3D, com ferramentas e apertos |
+| `passos-100.js`, `passos-110.js`, `passos-125.js`, `passos-150.js`, `passos-160.js` | A ordem, os textos e os apertos do passo a passo de cada moto. O formato está explicado em `passos-150.js` |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
