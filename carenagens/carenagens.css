@@ -87,7 +87,8 @@ tr.este td{padding-right:8px}
   #ficha .volta{display:none}
   #volta-topo:not([hidden])+#palco{scroll-margin-top:44px}
   .barra{padding:4px 16px;gap:0}
-  #motos{border-bottom:1px solid var(--linha)}
+  #motos{border-bottom:1px solid var(--linha);flex-wrap:nowrap;justify-content:space-between}
+  #motos button{white-space:nowrap;padding:0 4px}
   .escolha button{min-height:46px}
   #anos button{padding:0 14px}
   #ficha{padding:22px 16px}

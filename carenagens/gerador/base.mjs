@@ -11,13 +11,13 @@ export function nova(){
 export const vinco=(linha,amp,larg)=>(u,v)=>{const [d,s]=distancia([u,v],linha,false);return amp*suave(-larg/2,larg/2,d*s)};
 /* Meia peça vista de frente, com z positivo ou negativo, vira a peça inteira. */
 export const esp=l=>[...l,...[...l].reverse().filter(p=>Math.abs(p[0])>.01).map(p=>[-p[0],...p.slice(1)])];
-export async function grava(nome,pecas,comAdesivo=/^aba|^tampa_lateral|^bico/){
+export async function grava(nome,pecas,comAdesivo=/^aba|^tampa_lateral|^bico/,fina=false){
 const {ao,chao}=await ocluir(pecas,/lente|espelho([-1]|_[de]$)/);
 /* Posições em passos de 0,05 mm, guardadas como diferença para o ponto anterior, tudo num bloco só comprimido. */
 const blocos=[];let onde=0,tri=0;
 const guarda=(lista,n,Tipo)=>{const q=lista.length/n,o=new Tipo(lista.length);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){const x=lista[i*n+k];o[k*q+i]=x-a;a=x}}
   const b=new Uint8Array(o.buffer),L=o.BYTES_PER_ELEMENT,r=Buffer.alloc(b.length);for(let i=0;i<o.length;i++)for(let k=0;k<L;k++)r[k*o.length+i]=b[i*L+k];blocos.push(r);const e=onde;onde+=r.length;return e};
-const saida=pecas.map((p,j)=>{tri+=p.idx.length/3;const n=p.pos.length/3,w=n<65536?2:4;return {id:p.id,mat:p.mat,n,t:p.idx.length,w,p:guarda(p.pos.map((x,i)=>Math.round((x-(i%3===0?660:i%3===1?560:0))*20)),3,Int16Array),q:guarda(p.nor.map(x=>Math.round(x*127)),3,Int8Array),a:guarda(ao[j],1,Uint8Array),...(comAdesivo.test(p.id)?{u:guarda(p.uv.map(x=>Math.round(x*20)),2,Int16Array)}:/faixa_|visor/.test(p.mat)?{u:guarda(p.uv.map(x=>Math.round(x*4000)),2,Int16Array),eu:4000}:{}),i:guarda(p.idx,1,w===2?Uint16Array:Uint32Array)}});
+const saida=pecas.map((p,j)=>{tri+=p.idx.length/3;const n=p.pos.length/3,w=n<65536?2:4;return {id:p.id,mat:p.mat,n,t:p.idx.length,w,p:guarda(p.pos.map((x,i)=>Math.round((x-(i%3===0?660:i%3===1?560:0))*20)),3,Int16Array),q:guarda(p.nor.map(x=>Math.round(x*(fina?16000:127))),3,fina?Int16Array:Int8Array),...(fina?{nf:1}:{}),a:guarda(ao[j],1,Uint8Array),...(comAdesivo.test(p.id)?{u:guarda(p.uv.map(x=>Math.round(x*20)),2,Int16Array)}:/faixa_|visor/.test(p.mat)?{u:guarda(p.uv.map(x=>Math.round(x*4000)),2,Int16Array),eu:4000}:{}),i:guarda(p.idx,1,w===2?Uint16Array:Uint32Array)}});
 const cg={...chao,d:guarda(chao.d,1,Uint8Array)};
 writeFileSync(new URL('../'+nome+'.js',import.meta.url),'(window.CARENAGENS=window.CARENAGENS||{})['+JSON.stringify(nome)+']='+JSON.stringify({pecas:saida,chao:cg,bin:deflateRawSync(Buffer.concat(blocos),{level:9}).toString('base64')})+';\n');
 console.log(nome,pecas.length,'peças',tri,'triângulos');
