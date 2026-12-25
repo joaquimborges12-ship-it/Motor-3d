@@ -15,6 +15,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `treino.js`, `treino.css` | A tela Treinamento: achar a peça no motor e as trilhas do vendedor e do mecânico. O progresso fica guardado só no aparelho |
 | `treino-conteudo.js` | As etapas e as perguntas do treinamento, com os valores dos manuais de cada moto |
 | `treino-achar.js` | Quais peças dá para achar e tocar no 3D (arquivo gerado) |
+| `diagnostico.js`, `diagnostico.css`, `textos-diagnostico.js` | Tela Diagnóstico: sintomas, códigos da luz da injeção e ordem dos testes. Para mudar um texto, mexa só no `textos-diagnostico.js` |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
