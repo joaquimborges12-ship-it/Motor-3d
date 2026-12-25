@@ -8,6 +8,7 @@
    diagnostico.js, textos-diagnostico.js e diagnostico.css = a tela Diagnóstico, com os testes de cada sintoma
    cliente.js      = o modo cliente, peça boa ao lado da gasta, com cliente.css
    trocas.js       = os serviços: o que se troca junto e os textos do modo cliente
+   desmonta.js     = a tela Desmontar: tocar em uma peça ou parafuso e ocultar, com desmonta.css
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
@@ -300,7 +301,8 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
      alvos()     = diz o que aparece, chamando app.mostra
      vista()     = de onde olhar: {de,c,r} ou app.vistaDe([peças])
      mesmaCena() = verdadeiro quando a câmera deve ficar onde a pessoa deixou
-     toca(peca,item) = toque no 3D, passo(dt) e sai()
+     toca(peca,item,e) = toque no 3D, passo(dt) e sai()
+     malhas()    = outras formas que também podem ser tocadas, além das peças
      fatias      = em quantas partes iguais, lado a lado, a tela divide o 3D; aí ela mesma desenha, em desenha() */
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
@@ -357,7 +359,8 @@ tela.addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY]});
 tela.addEventListener('pointerup',e=>{if(S.tela==='pecas'||!toque||Math.hypot(e.clientX-toque[0],e.clientY-toque[1])>6)return;
   const q=tela.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
   const lista=[];for(const id in P){const r=P[id];if(r.o.visible&&r.op>.5)lista.push(r.o);if(r.face&&r.face.visible)lista.push(r.face)}
-  const h=raio.intersectObjects(lista,false).find(x=>S.tela!=='tempos'||x.point.x<=.05);if(EX[S.tela]){const p=h?h.object.userData.peca:null;if(EX[S.tela].toca)EX[S.tela].toca(p,p&&itemDe[p.id]||null);return}if(S.tela==='injecao'){INJ.toca(h&&h.object.userData.peca);$('dica').hidden=true;return}marca(h?h.object.userData.peca:null)});
+  if(EX[S.tela]&&EX[S.tela].malhas)lista.push(...EX[S.tela].malhas());
+  const h=raio.intersectObjects(lista,false).find(x=>S.tela!=='tempos'||x.point.x<=.05);if(EX[S.tela]){const p=h?h.object.userData.peca:null;if(EX[S.tela].toca)EX[S.tela].toca(p,p&&itemDe[p.id]||null,e);return}if(S.tela==='injecao'){INJ.toca(h&&h.object.userData.peca);$('dica').hidden=true;return}marca(h?h.object.userData.peca:null)});
 function marca(p){if(marcada)marcada=null;const c=$('peca');if(!p){c.hidden=true;alvos();return}
   marcada=p;$('peca-nome').textContent=p.n;c.hidden=false;$('dica').hidden=true;tempoPeca=6;alvos();const r=P[p.id];r.mat.emissive.set('#ffb000');r.mat.emissiveIntensity=.55;
   if(r.face){r.face.material.emissive.set('#ffb000');r.face.material.emissiveIntensity=.45}}
@@ -592,6 +595,6 @@ botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 $('carregando').remove();
-window.__motor={rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
+window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();

@@ -77,6 +77,7 @@ window.PECAS=[
  {n:'Carcaça direita',ids:'carcaca_dir',t:'Metade direita da base do motor. Segura os eixos e guarda o óleo.'},
  {n:'Carcaça esquerda',ids:'carcaca_esq',t:'Metade esquerda da base do motor.'},
  {n:'Junta líquida da carcaça',ids:'junta_carcaca',t:'Vedante aplicado entre as duas metades da carcaça para o óleo não vazar.'},
+ {n:'Parafusos da carcaça',ids:'parafusos_carcaca',q:13,t:'Unem as duas metades da carcaça.'},
  {n:'Pino-guia da carcaça e das tampas',ids:'pino_carc1',outras:'pino_carc2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',t:'Tubo curto que alinha as metades da carcaça e as tampas laterais na montagem.'},
  {n:'Tampa direita',ids:'tampa_dir',t:'Cobre a embreagem e o filtro de óleo. A tampa preta é por onde se coloca o óleo.'},
  {n:'Junta da tampa direita',ids:'junta_dir',t:'Veda a tampa direita na carcaça.'},
