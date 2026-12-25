@@ -1,6 +1,6 @@
 /* Tela Carenagens: a moto em 3D, cada carenagem é uma peça que se toca para ver o nome e o código. */
 (()=>{'use strict';
-const T=window.THREE,$=s=>document.querySelector(s),MODELOS=window.MODELOS,CORPECA=['pintura','pintura2','bico','rabeta','tanque','lateral','alca','banco'];
+const T=window.THREE,$=s=>document.querySelector(s),MODELOS=window.MODELOS,CORPECA=['pintura','pintura2','bico','rabeta','tanque','lateral','alca','banco','escudo'];
 let mod=MODELOS.find(m=>m.id==='bros160-2015'),CORES=mod.cores;
 const tela=$('#tela'),palco=$('#palco');
 const render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});
@@ -59,11 +59,11 @@ function veste(m,s={}){m.userData.s=s;m.defines={...m.defines,TRAMA:s.trama||0};
 const copia=m=>veste(m.clone(),m.userData.s);
 const tinta=()=>P('#c30b17',.42,{clearcoat:1,clearcoatRoughness:.03,specularIntensity:.25},{avesso:1});
 const M={pintura:tinta(),pintura2:tinta(),bico:tinta(),rabeta:tinta(),tanque:tinta(),
-  lateral:P('#2a2b2c',.52,{clearcoat:.2,clearcoatRoughness:.45},{grao:.05}),alca:P('#323334',.5,{clearcoat:.15,clearcoatRoughness:.45},{grao:.05}),fosco:P('#1f2123',.58,{},{grao:.1}),textura:P('#2d2e2f',.5,{},{grao:.16,trama:2}),plastico:P('#1c1e20',.46,{},{grao:.05}),
+  lateral:P('#2a2b2c',.52,{clearcoat:.2,clearcoatRoughness:.45},{grao:.05}),alca:P('#323334',.5,{clearcoat:.15,clearcoatRoughness:.45},{grao:.05}),escudo:P('#a9acaf',.36,{clearcoat:.7,clearcoatRoughness:.12},{grao:.02}),fosco:P('#1f2123',.58,{},{grao:.1}),textura:P('#2d2e2f',.5,{},{grao:.16,trama:2}),plastico:P('#1c1e20',.46,{},{grao:.05}),
   preto_fosco:P('#1a1b1d',.56,{},{grao:.09}),banco:P('#151617',.66,{sheen:.25,sheenRoughness:.5,sheenColor:'#8a8d90'},{grao:.15,trama:1}),borracha:P('#141516',.7,{},{grao:.05}),pneu:P('#28292a',.8,{},{grao:.1}),preto:P('#191b1c',.44,{},{grao:.05}),preto_brilho:P('#0d0e0f',.24,{clearcoat:.8,clearcoatRoughness:.08}),
   metal:P('#c3c6c9',.22,{metalness:1}),inox:P('#cfd3d6',.22,{metalness:1}),disco:P('#c4c4c2',.3,{metalness:1},{escova:.25}),polido:P('#dcdfe1',.17,{metalness:1},{escova:.08}),aco_escovado:P('#c9cbcc',.36,{metalness:1},{escova:.2}),aco_escuro:P('#6d6a66',.42,{metalness:.9}),zinco:P('#c9c6b8',.28,{metalness:1}),
   fundido:P('#b9bbbc',.47,{metalness:.9},{grao:.12}),fundido_liso:P('#c2c5c7',.38,{metalness:.9},{grao:.03}),mesa:P('#2a2c2e',.42,{metalness:.3},{grao:.05}),balanca:P('#b9bcbe',.4,{metalness:.9},{grao:.03}),
-  cromado:P('#e6e9eb',.05,{metalness:1}),cromo:P('#eef1f3',.1,{metalness:1}),espelho:P('#9fb0ba',.02,{metalness:1}),visor:P('#ffffff',.08,{clearcoat:1}),furo:P('#050505',.9),leitoso:P('#e9e6d8',.35,{clearcoat:.3}),
+  cromado:P('#e6e9eb',.05,{metalness:1}),cromo:P('#eef1f3',.1,{metalness:1}),espelho:P('#9fb0ba',.02,{metalness:1}),visor:P('#ffffff',.08,{clearcoat:1}),visor_ponteiro:P('#ffffff',.08,{clearcoat:1}),lente_ambar:P('#f07a14',.12,{transparent:true,opacity:.82,clearcoat:1,clearcoatRoughness:.03,emissive:'#5a2200',emissiveIntensity:.35}),furo:P('#050505',.9),leitoso:P('#e9e6d8',.35,{clearcoat:.3}),
   vidro:P('#ffffff',.02,{transparent:true,opacity:.16,clearcoat:1,clearcoatRoughness:.01,depthWrite:false}),cristal:P('#f4f8fa',.04,{transparent:true,opacity:.3,clearcoat:1,clearcoatRoughness:.02,depthWrite:false}),ambar:P('#f08a1a',.22,{clearcoat:1,emissive:'#7a3300',emissiveIntensity:.5}),lampada:P('#f6f7f2',.12,{emissive:'#fff6df',emissiveIntensity:.5}),
   botao:P('#4a4d4f',.5),botao_vermelho:P('#d01820',.4),faixa_diant:P('#1f2021',.72),faixa_tras:P('#1f2021',.72),
   lente_vermelha:P('#b00812',.06,{transparent:true,opacity:.72,clearcoat:1,clearcoatRoughness:.02}),fundo_vermelho:P('#e0202c',.2,{metalness:.5}),mola:P('#2a2c2e',.3,{clearcoat:.6}),placa:P('#e9eaea',.4)};
@@ -75,6 +75,13 @@ for(const [k,med,ic] of [['diant','90/90-19 M/C','52P'],['tras','110/90-17 M/C',
   M['faixa_'+k].map=pintaTela(4096,96,des('#28292a','#3d3f40','#333536'));M['faixa_'+k].bumpMap=pintaTela(4096,96,des('#000','#fff','#999'),false);M['faixa_'+k].bumpScale=3;M['faixa_'+k].color.set('#ffffff')}
 M.visor.map=pintaTela(512,256,(x,w,h)=>{x.fillStyle='#0b0c0d';x.fillRect(0,0,w,h);x.fillStyle='#8e9a92';x.beginPath();x.moveTo(112,52);x.lineTo(400,52);x.lineTo(412,196);x.lineTo(100,196);x.fill();x.fillStyle='#17201b';x.font='700 92px Oswald,Arial';x.textAlign='right';x.textBaseline='alphabetic';x.fillText('0',384,150);x.font='600 20px Inter,Arial';x.fillText('km/h',396,180);x.textAlign='left';x.font='600 34px Oswald,Arial';x.fillText('12:00',186,106);x.fillText('00000',186,166);x.fillRect(180,118,110,3);for(let i=0;i<6;i++)x.fillRect(122,170-i*18,14+i*3,12);
   for(const [u,v,c] of [[62,100,'#1f7a3f'],[62,146,'#7a5a12'],[450,100,'#1d4f9a'],[450,146,'#1f7a3f']]){x.fillStyle=c;x.beginPath();x.arc(u,v,13,0,7);x.fill()}});
+
+/* Painel de ponteiro das 150 e 125: velocímetro redondo, marcador de combustível e luzes */
+M.visor_ponteiro.map=pintaTela(512,256,(x,w,h)=>{x.fillStyle='#0b0c0d';x.fillRect(0,0,w,h);const g=(cx,cy,r,n,pas,txt)=>{x.fillStyle='#e9ebec';x.beginPath();x.arc(cx,cy,r,0,7);x.fill();x.fillStyle='#17191b';x.strokeStyle='#17191b';x.textAlign='center';x.textBaseline='middle';
+    for(let i=0;i<=n;i++){const a=(.75+1.5*i/n)*Math.PI,k=i%pas?.9:.84;x.lineWidth=i%pas?1.5:3;x.beginPath();x.moveTo(cx+r*k*Math.cos(a),cy+r*k*Math.sin(a));x.lineTo(cx+r*.97*Math.cos(a),cy+r*.97*Math.sin(a));x.stroke();if(!(i%pas)){x.font=`600 ${r*.17}px Oswald,Arial`;x.fillText(txt(i),cx+r*.68*Math.cos(a),cy+r*.68*Math.sin(a))}}
+    x.strokeStyle='#d01820';x.lineWidth=4;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx+r*.8*Math.cos(.75*Math.PI),cy+r*.8*Math.sin(.75*Math.PI));x.stroke();x.fillStyle='#17191b';x.beginPath();x.arc(cx,cy,r*.1,0,7);x.fill()};
+  g(196,128,104,32,4,i=>i*5);x.font='600 14px Inter,Arial';x.fillText('km/h',196,176);g(376,112,56,8,4,i=>['E','','F'][i/4]);
+  for(const [u,v,k] of [[330,200,'#1f7a3f'],[366,206,'#1d4f9a'],[402,200,'#7a5a12']]){x.fillStyle=k;x.beginPath();x.arc(u,v,10,0,7);x.fill()}});
 
 /* Adesivos: desenhados na textura, nas mesmas coordenadas da foto lateral de cada moto (adesivos.js) */
 let lonas=[];
@@ -96,7 +103,7 @@ function monta(m0){
     const m=new T.Mesh(g,M[d.mat]);m.name=d.id;m.castShadow=!M[d.mat].transparent;m.receiveShadow=!/faixa/.test(d.mat);malhas[d.id]=m;(d.id.startsWith('r_')?resto:moto).add(m);alvo.push(m)}
   bruto=null;for(const [id,a] of Object.entries(window.ADESIVOS[m0.id]||{}))adesivo(id,a);
   /* Cada item da lista vira uma ou duas peças (direita e esquerda) */
-  for(const p of m0.pecas)for(const l of p.par?['d','e']:['']){const it={...p,lado:l,chave:p.id+(l&&'_'+l),nomeLado:p.nome+(l==='d'?' direita':l==='e'?' esquerda':'').replace(/a$/,p.masc?'o':'a'),ms:p.malhas.map(n=>malhas[n+(l&&'_'+l)])};itens.push(it);it.ms.forEach(m=>dono.set(m,it))}
+  for(const p of m0.pecas)for(const l of p.par?['d','e']:['']){const it={...p,lado:l,chave:p.id+(l&&'_'+l),nomeLado:p.nome+(l==='d'?' direita':l==='e'?' esquerda':'').replace(/a$/,p.masc?'o':'a'),ms:p.malhas.map(n=>malhas[n+(l&&'_'+l)]).filter(Boolean)};itens.push(it);it.ms.forEach(m=>dono.set(m,it))}
 }
 /* Contorno da peça escolhida: a mesma malha, engordada, desenhada pelo lado de dentro */
 const linha=new T.ShaderMaterial({side:T.BackSide,uniforms:{e:{value:.0045},c:{value:new T.Color('#1273e6')}},vertexShader:'uniform float e;void main(){vec4 p=modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);p.xyz+=n*e*(-p.z)*.42;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);}'});
@@ -110,7 +117,7 @@ function enquadra(ms,dir,folga=1.05,rapido=false){
   const para=c.clone().addScaledVector(d,k*folga);if(rapido||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(para);orb.target.copy(c);anda=null}else anda={t:0,p0:cam.position.clone(),p1:para,c0:orb.target.clone(),c1:c};pede=true}
 const tudo=()=>est.resto?[...alvo]:itens.flatMap(i=>i.ms);
 /* Abrir: cada peça sai para o seu lado */
-const SAI={bico:[.42,.1,0],moldura:[.3,.2,0],farol:[.58,-.04,0],tras_farol:[.1,.26,0],paralama_dianteiro:[.34,-.16,0],aba:[.08,.05,.34],aba_inferior:[.04,-.05,.2],tampa_lateral:[-.05,-.1,.32],rabeta:[-.2,.3,0],coxim:[-.2,.42,0],alca:[-.12,.12,.3],tampa_lanterna:[-.1,-.16,0],lanterna:[-.42,.02,0],paralama_traseiro:[-.3,-.14,0],tanque:[0,.24,0],banco:[-.05,.3,0]};
+const SAI={cobertura_tanque:[-.02,.12,.34],cobertura_central:[0,.42,0],tampa_dianteira:[.02,-.16,.26],tampa_meio:[-.02,-.22,.36],bico:[.42,.1,0],moldura:[.3,.2,0],farol:[.58,-.04,0],tras_farol:[.1,.26,0],paralama_dianteiro:[.34,-.16,0],aba:[.08,.05,.34],aba_inferior:[.04,-.05,.2],tampa_lateral:[-.05,-.1,.32],rabeta:[-.2,.3,0],coxim:[-.2,.42,0],alca:[-.12,.12,.3],tampa_lanterna:[-.1,-.16,0],lanterna:[-.42,.02,0],paralama_traseiro:[-.3,-.14,0],tanque:[0,.24,0],banco:[-.05,.3,0]};
 /* A sombra do chão foi calculada com a moto montada; some quando as peças se soltam */
 function sombraChao(){if(chao)chao.material.opacity=(est.resto?1:.35)*(1-.45*est.abre)}
 function abre(){sombraChao();for(const i of itens){const s=(mod.sai||{})[i.id]||SAI[i.id]||[0,0,0],k=est.abre;i.ms.forEach(m=>m.position.set(s[0]*k,s[1]*k,s[2]*k*(i.lado==='e'?-1:1)))}render.shadowMap.needsUpdate=true}
@@ -152,7 +159,7 @@ let pedido=0;
 async function troca(q,ano){
   const m=modeloDe(q,ano),n=++pedido;est.moto=q;est.ano=ano;
   document.querySelectorAll('#motos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.moto===q));
-  $('#anos').innerHTML=anosDe(q).map(a=>`<button data-ano="${a}" aria-pressed="${a===ano}">${a}</button>`).join('');$('#anos [aria-pressed=true]').scrollIntoView({block:'nearest',inline:'center'});
+  $('#anos').innerHTML=anosDe(q).map(a=>`<button data-ano="${a}" aria-pressed="${a===ano}">${a}</button>`).join('');$('#anos [aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'center'});
   if(m===mod&&alvo.length){ficha();return}
   $('#espera').hidden=false;$('#espera').textContent='Carregando a moto…';
   try{await pega(m.id)}catch{if(n===pedido)$('#espera').textContent='Não carregou. Confira a internet e toque no ano outra vez.';return}
