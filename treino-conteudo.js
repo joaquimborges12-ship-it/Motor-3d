@@ -111,7 +111,7 @@ mecanico:[
  pecas:'regulagem_adm porca_reg_adm balancim_adm balancim_esc valvula_adm valvula_esc eixo_bal_adm rolete_adm',
  perguntas:[
  {p:'Qual a folga da válvula de admissão da '+NOME+'?',r:op(V.adm,['0,02','0,20','0,30'],' mm'),x:'Admissão '+V.adm+' mm e escape '+V.esc+' mm'+DO_MANUAL},
- {p:'E a folga da válvula de escape da '+NOME+'?',r:op(V.esc,['0,03','0,19','0,30'],' mm'),x:'Escape '+V.esc+' mm e admissão '+V.adm+' mm'+DO_MANUAL},
+ {p:'Qual a folga da válvula de escape da '+NOME+'?',r:op(V.esc,['0,03','0,19','0,30'],' mm'),x:'Escape '+V.esc+' mm e admissão '+V.adm+' mm'+DO_MANUAL},
  {p:'Em que condição se mede a folga?',r:['Motor frio, pistão no ponto alto da compressão','Motor quente, em marcha lenta','Motor frio, pistão embaixo'],x:'Quente, as peças dilatam e a medida engana. Na compressão, as duas válvulas estão fechadas.'},
  {p:'A folga ficou pequena demais. O que pode acontecer?',r:['A válvula não fecha direito, perde compressão e queima','O motor só fica mais silencioso','A corrente de comando solta'],x:'Sem encostar na sede, a válvula não passa o calor para o cabeçote.'},
  {p:'Você apertou a contraporca do parafuso de regulagem. E agora?',r:['Mede a folga de novo','Fecha a tampa','Solta meia-volta'],x:'O parafuso pode girar junto no aperto e mudar a folga.'}]},

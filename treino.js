@@ -75,7 +75,7 @@ function trilha(){const x=TRILHAS[E.trilha],prox=x.etapas.find(e=>nota(E.trilha,
   volta('Treinamento','');cria('h2',painel,x.nome);cria('p',painel,'Em cada etapa você estuda as peças e depois responde ao quiz. Com 80% de acerto a etapa fica completa.','t-sub');
   const l=cria('ol',painel,null,'t-etapas');
   x.etapas.forEach((e,i)=>{const n=nota(E.trilha,e.id),ok=n>=PASSA,li=cria('li',l,null,ok?'feita':e===prox?'proxima':''),b=botao(li,null,'',()=>vaiPara(E.trilha+'/'+e.id));
-    cria('b',b,ok?'✓':String(i+1));const s=cria('span',b);cria('strong',s,e.n);cria('small',s,e.t);cria('em',b,n?Math.round(n*100)+'%':e===prox?'Começar aqui':'')});
+    cria('b',b,ok?'✓':String(i+1));const s=cria('span',b);cria('strong',s,e.n);cria('small',s,e.t);cria('em',b,n?Math.round(n*100)+'%':e===prox?(i?'Continuar aqui':'Começar aqui'):'')});
   const n=nota(E.trilha,'prova'),li=cria('li',l,null,'prova'+(n>=PASSA?' feita':fim?' proxima':'')),b=botao(li,null,'',()=>vaiPara(E.trilha+'/prova'));
   cria('b',b,n>=PASSA?'✓':'★');const s=cria('span',b);cria('strong',s,'Prova final');cria('small',s,'15 perguntas misturando todas as etapas.');cria('em',b,n?Math.round(n*100)+'%':'')}
 
