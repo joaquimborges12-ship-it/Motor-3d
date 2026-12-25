@@ -4,6 +4,7 @@ import {allen,curva,campo,painel,grade,tubo,torno,placa,Malha,distancia,mix,lim,
 import {nova,grava,esp} from './base.mjs';
 import {rolante} from './resto.mjs';
 import {frente160,TROCA} from './frente160.mjs';
+import {laterais160,TROCA_LAT} from './laterais160.mjs';
 import {traseira160} from './traseira160.mjs';
 export const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,U=x=>x/E+215;
 const p3=(u,v,z)=>[X(u),Y(u,v),z];
@@ -81,6 +82,6 @@ poe('tanque','tanque',new Malha().junta(grade(tanque,64,56,{tampa:true})),50);
 const cp=[X(566),Y(566,189),0];poe('tampa_tanque','metal',new Malha().junta(torno(cp,[-.06,1,0],[[0,6],[14,6],[15,5],[30,5],[33,3.4],[34,0],[40,0],[42,-1.5],[42,-6]],56)).junta(placa([[cp[0]-15,cp[1]+0,1],[cp[0]+15,cp[1],1],[cp[0]+15,cp[1]+1,1],[cp[0]-15,cp[1]+1,1]],-3,3,{passo:99,ch:.2}).move(p=>[p[0],p[1]+6.2,p[2]])));
 
 traseira160({X,Y,E,p3,poe,par});
-/* Resto da moto, com a frente peça por peça no lugar da comum. Quem tem dois lados termina em _d ou _e. */
-pecas.push(...rolante({X,Y,p3,poe:solta,colo:-34}).filter(p=>!TROCA.test(p.id)).map(p=>({...p,id:p.id.replace(/^(r_(?:haste|espelho_capa|espelho|pisca_\w+_f))(-?)1$/,(_,n,m)=>n+(m?'_e':'_d'))})),...frente160().map(a=>solta(...a)));
+/* Resto da moto, com a frente e as laterais peça por peça no lugar das comuns. Quem tem dois lados termina em _d ou _e. */
+pecas.push(...rolante({X,Y,p3,poe:solta,colo:-34,apoioGarupa:false}).filter(p=>!TROCA.test(p.id)&&!TROCA_LAT.test(p.id)).map(p=>({...p,id:p.id.replace(/^(r_(?:haste|espelho_capa|espelho|pisca_\w+_f))(-?)1$/,(_,n,m)=>n+(m?'_e':'_d'))})),...[...frente160(),...laterais160()].map(a=>solta(...a)));
 await grava('bros160-2015',pecas);
