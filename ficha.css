@@ -20,7 +20,7 @@
 .ft-codigos small{flex-basis:100%;font-size:14px}
 .ft-codigos+.nota{margin-top:6px}
 .ft-fonte{margin-top:14px;font-size:13px}
-.ft-geral{background:var(--papel);margin-bottom:22px;padding:4px 18px;border:1px solid var(--linha);}
+.ft-geral{margin-bottom:22px;border-bottom:1px solid var(--linha)}
 .ft-geral[open]{padding-bottom:18px}
 .ft-geral summary{min-height:48px;padding:10px 0;font-size:16px}
 .ft-geral summary strong{margin-right:10px}
@@ -28,4 +28,7 @@
 .ft-geral>.leituras div{display:grid;grid-template-columns:minmax(110px,230px) 1fr}
 .ft-geral>.leituras dd{text-align:left}
 .ft-padrao{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
-@media (max-width:860px){.ft-geral summary span{display:none}.ft-geral>.leituras div{grid-template-columns:1fr;gap:0}}
+@media (max-width:860px){
+  .ft-geral summary span{display:none}
+  .ft-geral>.leituras div{grid-template-columns:1fr;gap:0}
+}

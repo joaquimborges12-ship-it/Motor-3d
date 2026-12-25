@@ -147,7 +147,7 @@ else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
   document.body.dataset.tela='inicio';$('inicio').hidden=/^#(?!inicio)/.test(location.hash);
   document.title='Motor '+M.nome+' em 3D';document.querySelector('meta[name=description]').content=M.resumo;
-  $('nome-motor').textContent=M.nome;$('nome-motor').classList.remove('escondido');$('ir-inicio').setAttribute('aria-current','page');$('ir-inicio').href='index.html?moto='+id;$('inicio-dados').textContent=M.nome+': '+M.dados;
+  $('nome-motor').textContent=M.nome;$('ir-inicio').setAttribute('aria-current','page');$('ir-inicio').href='index.html?moto='+id;$('trocar').textContent=M.nome;$('trocar').setAttribute('aria-label','Trocar motor, agora '+M.nome);
   for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
   for(const k in M.textos)$(k).textContent=M.textos[k];
   if(M.aba){const b=document.querySelector('#funcoes [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}
@@ -160,6 +160,9 @@ else{
   funcoes.addEventListener('click',toque);
   MOTO.falha=t=>{if(pronto||falhou)return;falhou=t||'O motor não abriu. Confira a internet.';if(MOTO.toque||!aviso.hidden)mostraFalha()};
   MOTO.pronto=()=>{pronto=true;aviso.hidden=true;funcoes.removeEventListener('click',toque);for(const x of funcoes.children)x.classList.remove('esperando')};
+  // A busca da página das funções leva à busca das peças. O que foi escrito antes da hora vai junto.
+  const busca=$('i-busca'),procura=()=>{if(pronto)MOTO.procura();else MOTO.toque='pecas'};
+  busca.onclick=procura;busca.oninput=e=>{if(!e.isComposing)procura()};busca.addEventListener('compositionend',procura);
   addEventListener('error',e=>{if(e.error||e.target.tagName==='SCRIPT')MOTO.falha()},true);
   const janela=$('troca');$('trocar').hidden=false;
   $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/')[0]);janela.showModal()};
