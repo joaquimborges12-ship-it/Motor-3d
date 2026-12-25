@@ -3,7 +3,7 @@
 (()=>{'use strict';
 const $=s=>document.querySelector(s);
 /* Só as motos liberadas em grupos.js */
-window.MODELOS=MODELOS.filter(m=>GRUPOS_BROS.some(g=>g.id===m.id&&g.pronta));
+window.MODELOS=MODELOS.filter(m=>GRUPOS_BROS.some(g=>g.id===m.id&&(g.pronta||new URLSearchParams(location.search).get('moto')===g.id)));
 const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto!=null)e.textContent=texto;if(classe)e.className=classe;if(pai)pai.append(e);return e};
 const botao=(pai,texto,classe,faz)=>{const b=cria('button',pai,texto,classe);b.type='button';b.onclick=faz;return b};
 /* ---------- O que fica guardado ---------- */
@@ -16,7 +16,7 @@ function conta(){const b=$('#ver-orcamento');b.hidden=!itens.length;b.textConten
 /* "2015 a 2019", "2020 e 2021" ou "2019" */
 function vale(anos,a){const n=anos.match(/\d{4}/g).map(Number);return / a /.test(anos)?a>=n[0]&&a<=n[1]:n.includes(a)}
 document.addEventListener('ficha',({detail:{peca,codigos,moto}})=>{
-  const nome='Bros '+moto.moto;$('#nome-moto').textContent=nome+', '+moto.ano;document.title='Carenagens da '+nome+', '+moto.ano;
+  const nome=/^\d/.test(moto.moto)?'Bros '+moto.moto:moto.moto;$('#nome-moto').textContent=nome+', '+moto.ano;document.title='Carenagens da '+nome+', '+moto.ano;
   if(!peca)return;
   const f=$('#ficha'),tabela=f.querySelector('table'),cod=codigos.filter(x=>vale(x.anos,moto.ano)).flatMap(c=>c.codigo.split('<br>'));
   f.prepend(botao(null,'‹ Todas as peças','volta',()=>carenagens.escolhe(null)));
