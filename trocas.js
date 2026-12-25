@@ -1,5 +1,5 @@
 /* Serviços do motor: o que se troca junto e o que se conta ao cliente.
-   Usado em dois lugares: na lista "Troque junto" da aba Peças e no modo cliente (cliente.js).
+   Usado em dois lugares: na lista "Troque junto" da aba Peças e na tela Mostrar ao cliente (cliente.js).
    Pode editar os textos à vontade. Os nomes de peça à esquerda (disco1, junta_dir...) são os do 3D: não mudar.
    Uma peça que não existe na moto escolhida some sozinha da lista.
      troca   = as peças do serviço. Quem abre uma delas na aba Peças vê a lista

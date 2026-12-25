@@ -8,14 +8,18 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
 <link rel="stylesheet" href="topo.css?v=3e319c2b">
-<link rel="stylesheet" href="estilo.css?v=f2cedda7">
+<link rel="stylesheet" href="estilo.css?v=009aba2d">
 <link rel="stylesheet" href="comandos.css?v=cb8c79da">
 <link rel="stylesheet" href="treino.css?v=34dc0bfd">
 <link rel="stylesheet" href="diagnostico.css?v=891b89d7">
-<link rel="stylesheet" href="cliente.css?v=f0720719">
+<link rel="stylesheet" href="cliente.css?v=a6dc5347">
 <link rel="stylesheet" href="passo.css?v=159526b1">
 <link rel="stylesheet" href="ficha.css?v=407cc301">
 <link rel="stylesheet" href="desmonta.css?v=ed0528fb">
+<script>
+// Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
+for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
+</script>
 </head>
 <body data-tela="escolha">
 
@@ -29,10 +33,10 @@
 </header>
 <!-- No celular, a barra de baixo; "Tudo" abre a janela com as nove funções. No computador, a lista ao lado. app.js copia os cartões da página das funções -->
 <nav class="pe" id="pe" aria-label="Funções mais usadas" hidden>
+  <button type="button" data-tela="desmontar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 015-4l-2 3 2 2 3-2a4 4 0 01-5 5L8 20a2 2 0 01-3-3z"/></svg>Desmontar</button>
+  <button type="button" data-tela="func"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/></svg>Ligar</button>
   <button type="button" data-tela="pecas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>Peças</button>
   <button type="button" data-tela="cliente"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg>Cliente</button>
-  <button type="button" data-tela="diagnostico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3L2 20h20zM12 10v5M12 17.5v.1"/></svg>Defeito</button>
-  <button type="button" data-tela="passo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 015-4l-2 3 2 2 3-2a4 4 0 01-5 5L8 20a2 2 0 01-3-3z"/></svg>Serviço</button>
   <button type="button" id="tudo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Tudo</button>
 </nav>
 <nav class="lado" id="lado" aria-label="Tudo que dá para fazer" hidden></nav>
@@ -72,14 +76,15 @@
 <!-- ====== Página inicial de cada motor ====== -->
 <section class="inicio" id="inicio" aria-labelledby="inicio-titulo" hidden>
   <div class="inicio-topo"><h2 id="inicio-titulo">O que você quer fazer?</h2><label class="busca"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg><input type="search" id="i-busca" placeholder="Procurar peça ou código" aria-label="Procurar peça ou código Honda" autocomplete="off"></label></div>
-  <!-- O menu do site inteiro sai daqui: um cartão para cada função. Para mudar um nome, mude só aqui -->
+  <!-- O menu do site inteiro sai daqui: um cartão para cada função. Para mudar um nome ou a ordem, mude só aqui.
+       As duas primeiras aparecem grandes; data-mini é a foto delas na lista ao lado, que é bem pequena -->
   <div class="funcoes" id="funcoes">
+    <button type="button" data-tela="desmontar"><img data-foto="inicio-desmontar" data-mini="carcaca_dir" alt=""><span><strong>Desmontar o motor</strong><small>Toque na peça e tire</small></span></button>
+    <button type="button" data-tela="func"><img data-foto="inicio-dentro" data-mini="inicio-func" alt=""><span><strong>Ligar o motor</strong><small>Marchas, acelerador e som</small></span></button>
     <button type="button" data-tela="pecas"><img data-foto="pistao" alt=""><span><strong>Achar uma peça</strong><small>Ficha, código e localização</small></span></button>
     <button type="button" data-tela="cliente"><img data-foto="inicio-cliente" alt=""><span><strong>Mostrar ao cliente</strong><small>Peça boa ao lado da gasta</small></span></button>
     <button type="button" data-tela="diagnostico"><img data-foto="vela" alt=""><span><strong>Descobrir o defeito</strong><small>Do sintoma até a causa</small></span></button>
     <button type="button" data-tela="passo"><img data-foto="campana" alt=""><span><strong>Fazer um serviço</strong><small>Passo a passo com apertos</small></span></button>
-    <button type="button" data-tela="desmontar"><img data-foto="carcaca_dir" alt=""><span><strong>Desmontar o motor</strong><small>Toque na peça e tire</small></span></button>
-    <button type="button" data-tela="func"><img data-foto="inicio-func" alt=""><span><strong>Ligar o motor</strong><small>Marchas, acelerador e som</small></span></button>
     <button type="button" data-tela="injecao"><img data-foto="inicio-injecao" alt=""><span><strong>Ver a injeção</strong><small>Corpo do acelerador e bico</small></span></button>
     <button type="button" data-tela="tempos"><img data-foto="inicio-tempos" alt=""><span><strong>Ver os 4 tempos</strong><small>O motor cortado ao meio</small></span></button>
     <button type="button" data-tela="treino"><img data-foto="comando" alt=""><span><strong>Treinar a equipe</strong><small>Quiz e trilhas</small></span></button>
@@ -217,7 +222,7 @@
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="carenagens/grupos.js?v=938888cd"></script>
-<script src="moto.js?v=a25c876e"></script>
+<script src="moto.js?v=bb433328"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
@@ -226,7 +231,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script><script src="ficha-125.js?v=55afd31a"><\/script><script src="passos-125.js?v=f7e6017e"><\/script>',
   150:'<script src="motor-modelo.js?v=54e44f89"><\/script><script src="textos-pecas.js?v=5eb84bdb"><\/script><script src="textos-injecao.js?v=96023398"><\/script><script src="ficha-150.js?v=f38e8eb3"><\/script><script src="passos-150.js?v=ecf61fb5"><\/script>',
   160:'<script src="motor-modelo-160.js?v=015b3230"><\/script><script src="textos-pecas-160.js?v=53cc8711"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="ficha-160.js?v=2656e3af"><\/script><script src="passos-160.js?v=17218b6b"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=98d11082"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=6cecb610"><\/script><script src="trocas.js?v=3bbc7b33"><\/script><script src="cliente.js?v=61340c80"><\/script><script src="passo.js?v=c5bb07dc"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=ab8974d7"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=98d11082"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=6cecb610"><\/script><script src="trocas.js?v=1c791085"><\/script><script src="cliente.js?v=1eaf2e74"><\/script><script src="passo.js?v=c5bb07dc"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=299c5335"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
 </script>
 </body>
 </html>
