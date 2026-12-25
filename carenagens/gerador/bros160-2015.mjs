@@ -6,6 +6,7 @@ import {rolante} from './resto.mjs';
 import {frente160,TROCA} from './frente160.mjs';
 import {laterais160,TROCA_LAT} from './laterais160.mjs';
 import {tras160,TROCA_TRAS} from './tras160.mjs';
+import {baixo160,TROCA_BAIXO} from './baixo160.mjs';
 import {bico160,tela160,friso160,lente160,refletor160,paralama160} from './frente-plastico160.mjs';
 import {aba160,abaInferior160,tampaLateral160} from './lados-plastico160.mjs';
 import {traseira160} from './traseira160.mjs';
@@ -47,5 +48,5 @@ const cp=[X(566),Y(566,189),0];poe('tampa_tanque','metal',new Malha().junta(torn
 
 traseira160({X,Y,E,p3,poe,par});
 /* Resto da moto, com a frente e as laterais peça por peça no lugar das comuns. Quem tem dois lados termina em _d ou _e. */
-pecas.push(...rolante({X,Y,p3,poe:solta,colo:-34,apoioGarupa:false,eixoBalanca:false}).filter(p=>!TROCA.test(p.id)&&!TROCA_LAT.test(p.id)&&!TROCA_TRAS.test(p.id)).map(p=>({...p,id:p.id.replace(/^(r_(?:haste|espelho_capa|espelho|pisca_\w+_f))(-?)1$/,(_,n,m)=>n+(m?'_e':'_d'))})),...[...frente160(),...laterais160(),...tras160()].map(a=>solta(...a)));
+pecas.push(...rolante({X,Y,p3,poe:solta,colo:-34,apoioGarupa:false,eixoBalanca:false}).filter(p=>!TROCA.test(p.id)&&!TROCA_LAT.test(p.id)&&!TROCA_TRAS.test(p.id)&&!TROCA_BAIXO.test(p.id)).map(p=>({...p,id:p.id.replace(/^(r_(?:haste|espelho_capa|espelho|pisca_\w+_f))(-?)1$/,(_,n,m)=>n+(m?'_e':'_d'))})),...[...frente160(),...laterais160(),...tras160(),...baixo160()].map(a=>solta(...a)));
 await grava('bros160-2015',pecas);
