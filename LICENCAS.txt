@@ -1,3 +1,7 @@
+Logo Radical Moto Peças (fotos/logo-radical.webp): marca da loja, uso reservado.
+
+----------------------------------------
+
 Three.js (https://threejs.org)
 
 The MIT License

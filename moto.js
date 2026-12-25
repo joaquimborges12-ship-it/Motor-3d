@@ -137,7 +137,7 @@ else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
   document.body.dataset.tela='inicio';$('inicio').hidden=/^#(?!inicio)/.test(location.hash);
   document.title='Motor '+M.nome+' em 3D';document.querySelector('meta[name=description]').content=M.resumo;
-  $('ir-inicio').textContent='MOTOR '+M.nome.replace(/^\w+/,p=>p.toUpperCase());$('inicio-dados').textContent=M.nome+': '+M.dados;
+  $('nome-motor').textContent='MOTOR '+M.nome.replace(/^\w+/,p=>p.toUpperCase());$('inicio-dados').textContent=M.nome+': '+M.dados;
   for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
   for(const k in M.textos)$(k).textContent=M.textos[k];
   if(M.aba){const b=document.querySelector('#funcoes [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}

@@ -69,3 +69,4 @@
   .c-ficha{font-size:17px}.c-ficha h2{font-size:30px}.c-gasta{font-size:20px}
   .c-itens{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
 }
+@media (max-width:480px){.c-sair span{display:none}}   /* no celular fica só "Sair", para caber a logo */
