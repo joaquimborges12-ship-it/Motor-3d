@@ -15,3 +15,11 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 
 - `grupos.js`: as motos da tela "Qual é a Bros?". Para liberar uma moto no site, ponha `pronta:1` nela e a foto de lado em `fotos/<id>.webp`.
 - `orcamento.js` e `orcamento.css`: botão "Colocar no orçamento" e a tela do orçamento, guardado só no aparelho.
+
+## CG 160
+
+- `cg160-titan-2022` (Titan 160 de 2022 a 2024) já abre com `?moto=cg160-titan-2022`, mas só aparece no site com `pronta:1` em `grupos.js`. Só carenagens, para-lama e tanque são clicáveis.
+- `gerador/plasticos-titan160.mjs`: carenagens, tanque, farol, banco e alças. `gerador/resto-cg.mjs`: o resto da moto, comum às CG 160.
+- `gerador/fotocg.mjs`: a posição da câmera de cada foto usada como medida. `gerador/olha.mjs`: põe o modelo ao lado da foto, visto do mesmo ponto.
+- Prova rápida: `RAIOS=0 node cg160-titan-2022.mjs`. Versão final: `RAIOS=48`.
+- Estimado: o que fica atrás do motor do lado esquerdo, as larguras da rabeta e do topo do tanque, e o tom das cores.
