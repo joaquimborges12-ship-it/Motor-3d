@@ -151,6 +151,16 @@ else{
   for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
   for(const k in M.textos)$(k).textContent=M.textos[k];
   if(M.aba){const b=document.querySelector('#funcoes [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}
+  /* Enquanto o motor é baixado: nas telas de dentro, a foto e o aviso; nas nove funções, o toque fica guardado e abre a tela quando der */
+  const aviso=$('abrindo'),funcoes=$('funcoes');let falhou='',pronto=false;aviso.querySelector('img').src=M.fotos+'inicio-func.webp';
+  aviso.querySelector('p').textContent='Abrindo o motor da '+M.nome;aviso.querySelector('button').onclick=()=>location.reload();
+  aviso.hidden=!$('inicio').hidden;
+  const mostraFalha=()=>{$('inicio').hidden=true;aviso.hidden=false;aviso.classList.add('falhou');aviso.querySelector('p').textContent=falhou;aviso.querySelector('button').hidden=false};
+  const toque=e=>{const b=e.target.closest('button');if(!b)return;MOTO.toque=b.dataset.tela;for(const x of funcoes.children)x.classList.toggle('esperando',x===b);if(falhou)mostraFalha()};
+  funcoes.addEventListener('click',toque);
+  MOTO.falha=t=>{if(pronto||falhou)return;falhou=t||'O motor não abriu. Confira a internet.';if(MOTO.toque||!aviso.hidden)mostraFalha()};
+  MOTO.pronto=()=>{pronto=true;aviso.hidden=true;funcoes.removeEventListener('click',toque);for(const x of funcoes.children)x.classList.remove('esperando')};
+  addEventListener('error',e=>{if(e.error||e.target.tagName==='SCRIPT')MOTO.falha()},true);
   const janela=$('troca');$('trocar').hidden=false;
   $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/')[0]);janela.showModal()};
   $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}

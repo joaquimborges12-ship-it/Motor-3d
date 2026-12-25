@@ -121,7 +121,7 @@ const kgf=v=>v.replace(/([\d.,]+) N\.m/g,(t,n)=>`${t} (${num(parseFloat(n.replac
 const nomePeca=id=>itemDe[id]?itemDe[id].n:'';
 function vai(n,foco){A.n=Math.max(0,Math.min(L.length+1,n));app.refaz();if(foco){const h=painel.querySelector('.p-tit');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 function entra(se,modo,n){A.se=se;A.modo=modo;prepara();A.n=n||0;app.refaz()}
-function servicos(){A.se=null;app.refaz();desenha()}
+function servicos(){A.se=null;desenha();app.refaz()}
 function repete(){if(anda){anda.t=0;posiciona();mostraTitulo()}}
 function mostraTitulo(){const p=passoAtual();titulo.hidden=!p;if(p){titulo.textContent='';cria('b',titulo,String(A.n));cria('span',titulo,p.t)}}
 

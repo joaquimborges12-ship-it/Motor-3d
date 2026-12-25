@@ -286,3 +286,28 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 @media (max-width:480px){.fases{gap:4px}.painel .fases>button{padding:8px 5px;font-size:11.5px;font-weight:500}}
 @media (max-width:380px){.fases{grid-template-columns:1fr 1fr}.painel .fases>button{padding:8px 10px;font-size:14px}}
 @media (max-width:430px){.trocar .icone{display:none}}
+
+/* ====== Movimento ====== */
+/* Aviso enquanto o motor é baixado; só aparece se passar de 0,2 s */
+#abrindo{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:60svh;padding:24px;text-align:center;font-weight:600;animation:aparece .15s .2s both}
+#abrindo img{width:auto;height:220px;opacity:.35}
+#abrindo button{min-height:48px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+.falhou .corre{display:none}
+.corre{position:relative;width:200px;height:3px;background:var(--linha);overflow:hidden}
+.corre::after,.funcoes .esperando::after{content:"";position:absolute;left:0;bottom:0;width:40%;height:3px;background:var(--destaque);animation:corre 1.1s linear infinite}
+.funcoes button{position:relative;overflow:hidden}
+.funcoes .esperando{border-color:var(--destaque)}
+@keyframes aparece{from{opacity:0}}
+@keyframes corre{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (max-width:860px){.painel .volta{display:none}}
+@media (prefers-reduced-motion:no-preference){
+  button,.escolhas a,.motores a,.duas a,.grupos a{transition:transform .08s}
+  :is(.funcoes,.cartoes,.grade,.painel,.palco) button:not(.rotulos button):active,:is(.escolhas,.motores,.duas,.grupos) a:active{transform:scale(.985)}
+  dialog{opacity:0;transition:opacity .16s ease-out,transform .16s ease-out,overlay .16s allow-discrete,display .16s allow-discrete}
+  dialog[open]{opacity:1}
+  dialog::backdrop{opacity:0;transition:opacity .16s ease-out,overlay .16s allow-discrete,display .16s allow-discrete}
+  dialog[open]::backdrop{opacity:1}
+  @starting-style{dialog[open],dialog[open]::backdrop{opacity:0}}
+}
+@media (prefers-reduced-motion:no-preference) and (max-width:860px){#menu{transform:translateY(24px)}#menu[open]{transform:none}@starting-style{#menu[open]{transform:translateY(24px)}}}
+@media (prefers-reduced-motion:reduce){#abrindo,.corre::after,.funcoes .esperando::after{animation:none}.corre::after,.funcoes .esperando::after{width:100%}}

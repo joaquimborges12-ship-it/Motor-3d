@@ -7,13 +7,13 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="topo.css?v=82d7fec2">
-<link rel="stylesheet" href="estilo.css?v=1b5f4baa">
+<link rel="stylesheet" href="topo.css?v=4498e0e9">
+<link rel="stylesheet" href="estilo.css?v=afe3cbe8">
 <link rel="stylesheet" href="comandos.css?v=73376a03">
 <link rel="stylesheet" href="treino.css?v=66c276eb">
 <link rel="stylesheet" href="diagnostico.css?v=64e363ed">
 <link rel="stylesheet" href="cliente.css?v=dfd7f8df">
-<link rel="stylesheet" href="passo.css?v=4ce3e466">
+<link rel="stylesheet" href="passo.css?v=b5435142">
 <link rel="stylesheet" href="ficha.css?v=21789de3">
 <link rel="stylesheet" href="desmonta.css?v=48367352">
 </head>
@@ -80,7 +80,12 @@
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 
+<!-- Aviso enquanto o motor é baixado. Quem mostra e esconde é moto.js -->
+<section id="abrindo" hidden><img alt=""><p role="status"></p><i class="corre" aria-hidden="true"></i><button type="button" hidden>Tentar de novo</button></section>
+
 <main id="conteudo" hidden>
+  <!-- No celular, o botão de voltar da tela aberta aparece aqui, acima do 3D (app.js) -->
+  <button type="button" class="volta-topo" id="volta-topo" hidden><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
   <section class="palco" aria-label="Motor em 3D">
     <div class="peca-ficha" id="p-ficha"><h2 id="p-nome" aria-live="polite"></h2><p id="p-texto"></p><p class="nota" id="p-qtd"></p>
       <div class="p-local"><span>Localização</span><strong id="p-local"></strong><button type="button" id="p-editar">Editar</button></div>
@@ -91,7 +96,6 @@
         <p class="nota" id="p-erro" role="alert" hidden>O navegador não deixou guardar. Saia da navegação privada e tente de novo.</p>
       </form></div>
     <canvas id="cena" tabindex="0" aria-label="Motor em 3D. Arraste para girar e toque em uma peça para ver o nome."></canvas>
-    <p id="carregando" class="carregando">Carregando o motor…</p>
     <div class="aviso-fase" id="aviso" aria-live="polite" hidden></div>
     <button type="button" class="peca" id="peca" hidden><span id="peca-nome" role="status"></span><u>Ver a peça</u></button>
     <p class="dica" id="dica">Arraste para girar. Toque em uma peça para ver o nome.</p>
@@ -207,7 +211,7 @@
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="carenagens/grupos.js?v=938888cd"></script>
-<script src="moto.js?v=bc34d6b5"></script>
+<script src="moto.js?v=e13c4290"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
@@ -216,7 +220,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script><script src="ficha-125.js?v=55afd31a"><\/script><script src="passos-125.js?v=f7e6017e"><\/script>',
   150:'<script src="motor-modelo.js?v=54e44f89"><\/script><script src="textos-pecas.js?v=5eb84bdb"><\/script><script src="textos-injecao.js?v=96023398"><\/script><script src="ficha-150.js?v=f38e8eb3"><\/script><script src="passos-150.js?v=ecf61fb5"><\/script>',
   160:'<script src="motor-modelo-160.js?v=015b3230"><\/script><script src="textos-pecas-160.js?v=53cc8711"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="ficha-160.js?v=2656e3af"><\/script><script src="passos-160.js?v=17218b6b"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=20f93ca8"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=2842e18d"><\/script><script src="trocas.js?v=3bbc7b33"><\/script><script src="cliente.js?v=61340c80"><\/script><script src="passo.js?v=1ffd6202"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=36362e8b"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=20f93ca8"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=2842e18d"><\/script><script src="trocas.js?v=3bbc7b33"><\/script><script src="cliente.js?v=61340c80"><\/script><script src="passo.js?v=c5bb07dc"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=610c9fee"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
 </script>
 </body>
 </html>

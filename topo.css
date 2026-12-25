@@ -8,6 +8,14 @@
 .areas a[aria-current]{background:var(--destaque);color:#fff}
 .topo h1{margin-left:auto;font-size:16px;font-weight:600;white-space:nowrap}
 .trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-left:-8px;padding:0 16px;border:1px solid #6b6d70;background:none;font-size:15px;font-weight:600}
+/* De uma página para a outra: a barra preta fica parada e o resto troca em 0,16 s */
+@view-transition{navigation:auto}
+.topo{view-transition-name:topo}
+::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.16s}
+/* No celular: a linha de voltar, entre as abas e o 3D */
+.volta-topo{display:none}
+@media (max-width:860px){.volta-topo:not([hidden]){display:flex;align-items:center;gap:6px;width:100%;height:44px;padding:0 12px;border:0;border-bottom:1px solid var(--linha);background:var(--papel);color:var(--destaque);font-size:16px;font-weight:700;text-align:left}}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @media (hover:hover){.areas a:hover,.trocar:hover{border-color:#fff;color:#fff}}
 @media (max-width:860px){
   .trocar{margin:0;min-height:40px;padding:0 13px;font-size:14px}
