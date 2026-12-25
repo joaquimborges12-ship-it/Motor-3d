@@ -296,6 +296,7 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
      semMotor()  = verdadeiro quando a tela não usa o 3D
      alvos()     = diz o que aparece, chamando app.mostra
      vista()     = de onde olhar: {de,c,r} ou app.vistaDe([peças])
+     mesmaCena() = verdadeiro quando a câmera deve ficar onde a pessoa deixou
      toca(peca,item) = toque no 3D, passo(dt) e sai() */
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
@@ -539,7 +540,7 @@ function abreTela(t,foco){const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&ant
   $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;marca(null);
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:QUATRO?0:1,part:0,engk:0});if(t==='pecas'||ex)poeMotor(0)}
   if(t==='pecas')escolhe(L.item);else alvos(true);
-  enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
+  if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
   if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{if(t==='injecao')INJ.entra();faisca.visible=false}}
 for(const b of $('escolhas').children)b.onclick=()=>vai(b.dataset.tela);
 $('ir-inicio').onclick=()=>abreTela('inicio');
