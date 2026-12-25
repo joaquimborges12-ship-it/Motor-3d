@@ -1,0 +1,49 @@
+/* Tela Revisão por km (revisao.js) */
+.partes #painel-revisao>h2{font-size:38px}
+#painel-revisao{max-width:1240px}
+#painel-revisao :is(h3,h4){margin:0}
+#painel-revisao h3:focus{outline:0}
+.r-form label{margin-bottom:6px;font-weight:600}
+.r-campo{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap}
+.r-campo input{width:190px;height:62px;padding:0 14px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font:600 34px/1 var(--titulo);font-variant-numeric:tabular-nums}
+.r-campo input::placeholder{color:#b5b1a8}
+.r-campo span{align-self:center;font-size:19px;color:var(--tinta2)}
+.r-campo .principal{min-height:62px;padding:0 26px;border:0;background:var(--destaque);color:#fff;font-size:17px;font-weight:700}
+.r-opcoes{display:flex;flex-wrap:wrap;gap:12px 28px}
+.r-opcoes:empty{display:none}
+.r-opcao>span{display:block;margin-bottom:4px;font-size:14px;color:var(--tinta2)}
+.r-opcao>div{display:flex;flex-wrap:wrap;gap:6px}
+.r-opcao button{min-height:44px;padding:6px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600;font-size:15px}
+.r-opcao [aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.r-saida{display:grid;gap:14px}
+.r-topo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:18px;border-top:1px solid var(--linha)}
+.r-topo h3{font-size:29px;text-align:center;font-variant-numeric:tabular-nums}
+.r-topo button{min-height:46px;padding:6px 18px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
+.r-topo button:disabled{opacity:.4;cursor:default}
+.r-falta{color:var(--tinta2)}
+.r-topo+.r-falta{margin-top:-8px;text-align:center}
+.r-grade{display:grid;grid-template-columns:minmax(300px,1fr) minmax(0,2fr);gap:14px;align-items:start}
+.r-grade>div{display:grid;gap:14px}
+.r-verificar ul{columns:2;column-gap:28px}.r-verificar li{break-inside:avoid}
+.r-saida section{padding:16px 18px;border:1px solid var(--linha);background:var(--papel)}
+.r-saida h4{display:flex;align-items:center;gap:10px;font:700 19px/1.2 var(--titulo);text-transform:uppercase;letter-spacing:.02em}
+.r-saida h4 i{padding:3px 9px;background:var(--suave);font-style:normal;font-size:15px}
+.r-saida section.r-trocar{border-top:4px solid var(--destaque)}
+.r-trocar h4 i{background:var(--destaque);color:#fff}
+.r-saida ul{list-style:none;margin:8px 0 0;padding:0}
+.r-grupo li{padding:11px 0;border-top:1px solid var(--linha)}
+.r-texto{display:grid;gap:2px}
+.r-texto strong{font-size:17px}
+.r-texto span,.r-texto small{font-size:14.5px;line-height:1.35;color:var(--tinta2)}
+.r-texto b{font-size:15.5px;font-weight:600}
+.r-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.r-links :is(a,button){display:flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--linha);background:var(--papel);color:var(--tinta);font-weight:600;font-size:14.5px;text-decoration:none}
+.r-saida section.r-velhas{background:#fff4dc}
+.r-velhas p{margin-top:4px}
+.r-velhas li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;padding:9px 0;border-top:1px solid #e6d7b0}
+.r-sempre li{padding:6px 0;line-height:1.4}
+@media (hover:hover){.r-links a:hover{border-color:var(--tinta2)}}
+@media (max-width:1180px){.r-verificar ul{columns:1}}
+@media (max-width:860px){.partes #painel-revisao>h2{font-size:28px}.r-grade{grid-template-columns:minmax(0,1fr)}
+  .r-campo input{flex:1 1 130px;width:0;height:56px}.r-campo .principal{flex:1 1 100%;min-height:52px}
+  .r-topo h3{font-size:21px}.r-topo button{padding:6px 12px;font-size:14.5px}.r-saida section{padding:14px}}

@@ -56,7 +56,8 @@ button,input,output{font:inherit;color:inherit}
 @media (hover:hover){.escolhas>:hover,.cartoes button:hover{border-color:var(--destaque)}}
 .inicio .nota{max-width:none}
 /* Todas as funções em cartões: página inicial e janela do celular */
-.funcoes{flex:1;min-height:440px;max-height:780px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px}
+.funcoes{flex:1;min-height:440px;max-height:780px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(0,1fr);gap:16px}
+.funcoes button{grid-column:span 4}.funcoes button:nth-child(-n+4){grid-column:span 3}   /* dez cartões: 4 na primeira linha, 3 nas outras duas */
 .funcoes button{display:flex;align-items:center;gap:20px;min-width:0;padding:12px 22px;border:1px solid var(--linha);background:var(--palco);text-align:left}
 .funcoes img{flex:none;width:42%;height:88%;object-fit:contain}
 .funcoes strong{display:block;font:600 25px/1.15 var(--titulo)}
@@ -218,6 +219,7 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 
 /* Tela média: menu sem ícones */
 @media (max-width:1180px){.escolhas.motores,#troca .motores{grid-template-columns:repeat(3,minmax(0,1fr))}.topo .icone{display:none}
+  .funcoes{min-height:640px;max-height:none;grid-template-columns:repeat(2,minmax(0,1fr))}.funcoes button:nth-child(n){grid-column:auto}
   .funcoes button{gap:12px;padding:12px 14px}.funcoes strong{font-size:21px}.funcoes small{font-size:14px}
   .lado{width:104px}.lado button{flex-direction:column;gap:2px;min-height:0;padding:3px 6px;text-align:center}.lado small{display:none}.lado [aria-current=page]{clip-path:none}.lado img{width:32px;height:28px}.lado strong{display:block;font-size:12.5px}.lado:not([hidden])~#conteudo{margin-left:104px}
   main{grid-template-columns:minmax(0,1fr) 380px}}
@@ -250,7 +252,6 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
   .funcoes button{flex-direction:column;align-items:flex-start;gap:4px;padding:8px 11px 9px}
   .funcoes img{flex:1 1 0;width:100%;height:0;min-height:0}
   .funcoes strong{font-size:18px}.funcoes small{display:none}
-  .funcoes button:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:14px}.funcoes button:last-child img{flex:none;width:42%;height:88%}
   #menu{width:calc(100vw - 20px);max-width:none;max-height:calc(100svh - 20px);padding:14px;border:0;}
   #menu .troca-topo{margin-bottom:12px}#menu .troca-topo h2{font-size:23px}
   .escolhas strong{font-size:22px}.escolhas small{font-size:15px;line-height:1.3;min-height:0}
