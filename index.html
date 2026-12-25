@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Motores em 3D: Pop, Biz e Bros</title>
+<title>Motos em 3D: motor e carenagens</title>
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#000000">
-<link rel="stylesheet" href="estilo.css?v=e039d95a">
+<link rel="stylesheet" href="estilo.css?v=7593c810">
 <link rel="stylesheet" href="comandos.css?v=73376a03">
 <link rel="stylesheet" href="treino.css?v=66c276eb">
 <link rel="stylesheet" href="diagnostico.css?v=64e363ed">
-<link rel="stylesheet" href="cliente.css?v=4d488f9d">
+<link rel="stylesheet" href="cliente.css?v=dfd7f8df">
 <link rel="stylesheet" href="passo.css?v=f2baacde">
 <link rel="stylesheet" href="ficha.css?v=21789de3">
 <link rel="stylesheet" href="desmonta.css?v=48367352">
@@ -19,7 +19,10 @@
 <body data-tela="escolha">
 
 <header class="topo">
-  <h1><button type="button" id="ir-inicio"><img src="fotos/logo-radical.webp" width="320" height="178" alt="Radical Moto Peças"><span id="nome-motor">MOTORES EM 3D</span></button></h1>
+  <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><img src="fotos/logo-radical.webp" width="320" height="178" alt=""></a>
+  <!-- As duas áreas do site -->
+  <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a></nav>
+  <h1 id="nome-motor" class="escondido">Motos em 3D</h1>
   <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/></svg>Trocar motor</button>
 </header>
 <!-- A lista de funções: ao lado no computador, no botão do pé da tela no celular. app.js copia os cartões da página inicial -->
@@ -29,6 +32,23 @@
   <div class="troca-topo"><h2 id="menu-titulo">O que você quer fazer?</h2><button type="button" class="fechar" id="menu-fecha">Fechar</button></div>
   <div class="funcoes"></div>
 </dialog>
+
+<!-- ====== Entrada: as duas áreas ====== -->
+<section class="inicio" id="entrada" aria-labelledby="entrada-titulo" hidden>
+  <h2 id="entrada-titulo">O que você quer ver?</h2>
+  <div class="duas">
+    <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
+    <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small>Bros por ano, peça por peça, e orçamento</small></span></a>
+  </div>
+  <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
+</section>
+
+<!-- ====== Escolha da Bros, na área Carenagens (os cartões saem de carenagens/grupos.js) ====== -->
+<section class="inicio" id="qual-bros" aria-labelledby="bros-titulo" hidden>
+  <h2 id="bros-titulo">Qual é a Bros?</h2>
+  <div class="grupos"></div>
+  <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
+</section>
 
 <!-- ====== Escolha do motor (os cartões saem de moto.js) ====== -->
 <section class="inicio" id="escolha" aria-labelledby="escolha-titulo" hidden>
@@ -185,7 +205,8 @@
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
-<script src="moto.js?v=8d9cb1dd"></script>
+<script src="carenagens/grupos.js?v=0164a1e3"></script>
+<script src="moto.js?v=bc34d6b5"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
@@ -194,7 +215,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script><script src="ficha-125.js?v=55afd31a"><\/script><script src="passos-125.js?v=f7e6017e"><\/script>',
   150:'<script src="motor-modelo.js?v=54e44f89"><\/script><script src="textos-pecas.js?v=5eb84bdb"><\/script><script src="textos-injecao.js?v=96023398"><\/script><script src="ficha-150.js?v=f38e8eb3"><\/script><script src="passos-150.js?v=ecf61fb5"><\/script>',
   160:'<script src="motor-modelo-160.js?v=015b3230"><\/script><script src="textos-pecas-160.js?v=53cc8711"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="ficha-160.js?v=2656e3af"><\/script><script src="passos-160.js?v=17218b6b"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=20f93ca8"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=2842e18d"><\/script><script src="trocas.js?v=3bbc7b33"><\/script><script src="cliente.js?v=61340c80"><\/script><script src="passo.js?v=1ffd6202"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=eb1cc547"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=20f93ca8"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=2842e18d"><\/script><script src="trocas.js?v=3bbc7b33"><\/script><script src="cliente.js?v=61340c80"><\/script><script src="passo.js?v=1ffd6202"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=36362e8b"><\/script><script src="comandos.js?v=58eeab9f"><\/script>');
 </script>
 </body>
 </html>

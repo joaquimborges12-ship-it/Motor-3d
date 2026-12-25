@@ -20,14 +20,19 @@ button,input,output{font:inherit;color:inherit}
 
 .icone{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.topo{display:flex;align-items:center;justify-content:space-between;gap:24px;flex:none;height:72px;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));background:var(--faixa);color:#fff}
-.topo h1{font:600 23px/1.15 var(--titulo);white-space:nowrap}
-.topo h1 button{display:flex;align-items:center;gap:16px;border:0;background:none;padding:8px 0;font:inherit}
-.topo h1 img{display:block;flex:none;width:auto;height:52px}   /* a logo da loja, versão para fundo preto */
+.topo{display:flex;align-items:center;gap:24px;flex:none;height:72px;padding:0 max(36px,env(safe-area-inset-right)) 0 max(36px,env(safe-area-inset-left));background:var(--faixa);color:#fff}
+.topo a{color:inherit;text-decoration:none}
+.logo{flex:none;padding:8px 0}.logo img{display:block;width:auto;height:52px}   /* a logo da loja, versão para fundo preto */
+/* As duas áreas do site, Motor e Carenagens. A mesma barra vale para a página carenagens/ */
+.areas{display:flex;align-self:stretch}
+.areas a{display:flex;align-items:center;padding:0 28px;color:#c9c8c5;font:600 21px/1 var(--titulo);letter-spacing:.02em;text-transform:uppercase}
+.areas a[aria-current]{background:var(--destaque);color:#fff}
+.topo h1{margin-left:auto;font-size:16px;font-weight:600;white-space:nowrap}
+.escondido{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 /* Troca de motor: botão na faixa e janela com os motores */
-.trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-right:auto;padding:0 16px;border:1px solid #6b6d70;background:none;font-size:15px;font-weight:600}
+.trocar{display:flex;align-items:center;gap:8px;flex:none;min-height:44px;margin-left:-8px;padding:0 16px;border:1px solid #6b6d70;background:none;font-size:15px;font-weight:600}
 .trocar .icone{width:20px;height:20px}
-@media (hover:hover){.trocar:hover{border-color:#fff}.motores a:hover{border-color:var(--destaque)}}
+@media (hover:hover){.areas a:hover,.trocar:hover{border-color:#fff;color:#fff}.motores a:hover{border-color:var(--destaque)}}
 .motores a{color:inherit;text-decoration:none}
 .motores a[aria-current]{border-color:var(--destaque)}
 #troca{width:min(1180px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:24px 26px 28px;border:0;color:var(--tinta);background:var(--papel)}
@@ -53,6 +58,16 @@ button,input,output{font:inherit;color:inherit}
 .escolhas img{flex:1 1 0;height:0;min-height:0;width:100%;object-fit:contain}
 .escolhas strong{display:block;font:600 27px/1.15 var(--titulo)}
 .escolhas small{display:block;min-height:2.9em;margin-top:6px;font-size:15.5px;color:var(--tinta2)}
+/* Entrada do site: Motor ou Carenagens */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duas a,.grupos>*{display:flex;flex-direction:column;min-width:0;border:1px solid var(--linha);background:var(--papel);color:inherit;text-decoration:none}
+.duas a{gap:18px;padding:28px 32px}.duas img{width:100%;height:clamp(200px,calc(100vh - 440px),460px);object-fit:contain}
+.duas strong{display:block;font:700 40px/1.1 var(--titulo);text-transform:uppercase}.duas small{display:block;margin-top:6px;font-size:17px;color:var(--tinta2)}
+/* Qual é a Bros? */
+.grupos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.grupos>*{gap:12px;padding:18px 20px}
+.grupos .foto{display:grid;place-items:center;height:clamp(150px,calc(50vh - 250px),240px);font-size:15px;color:var(--tinta2)}.grupos div .foto{background:var(--suave)}.grupos img{width:100%;height:100%;min-height:0;object-fit:contain}
+.grupos strong{display:block;font:600 23px/1.2 var(--titulo)}.grupos b{display:block}.grupos small{display:block;min-height:1.5em;margin-top:2px;font-size:14px;color:var(--tinta2)}
+@media (hover:hover){.duas a:hover,.grupos a:hover{border-color:var(--destaque)}}
 @media (hover:hover){.escolhas>:hover,.cartoes button:hover{border-color:var(--destaque)}}
 .inicio .nota{max-width:none}
 /* Todas as funções em cartões: página inicial e janela do celular */
@@ -226,10 +241,13 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 @media (max-width:860px){
   html,body{height:auto}
   body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}
-  .topo{height:auto;padding:env(safe-area-inset-top) 16px 0}
-  .topo h1{font-size:21px}.topo h1 button{gap:10px;padding:6px 0}.topo h1 img{height:42px}
+  .topo{flex-wrap:wrap;gap:0 10px;height:auto;padding:env(safe-area-inset-top) 16px 0}
+  .topo h1{font-size:15px}.logo{padding:5px 0}.logo img{height:38px}
+  .areas{order:3;width:calc(100% + 32px);margin:0 -16px;border-top:1px solid #333}.areas a{flex:1;justify-content:center;height:42px;padding:0;font-size:17px}
+  .duas{grid-template-columns:1fr;gap:12px}.duas a{gap:8px;padding:14px 18px}.duas img{height:clamp(120px,calc(50vh - 210px),240px)}.duas strong{font-size:27px}.duas small{margin-top:2px;font-size:14.5px}
+  .grupos{grid-template-columns:1fr;gap:10px}.grupos>*{flex-direction:row;align-items:center;gap:14px;padding:10px 14px}.grupos .foto{flex:none;width:128px;height:88px;font-size:12.5px}.grupos strong{font-size:20px}.grupos b{font-size:15px}.grupos small{min-height:0;font-size:13px}
   .inicio-topo{gap:4px}.inicio-topo p{font-size:15px}
-  .trocar{margin:0 0 0 auto;min-height:40px;padding:0 13px;font-size:14px}
+  .trocar{margin:0;min-height:40px;padding:0 13px;font-size:14px}
   #troca{padding:16px}
   #troca .motores{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   #troca .motores a{padding:12px;gap:8px}#troca .motores img{height:118px}
@@ -280,4 +298,4 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 }
 @media (max-width:480px){.fases{gap:4px}.painel .fases>button{padding:8px 5px;font-size:11.5px;font-weight:500}}
 @media (max-width:380px){.fases{grid-template-columns:1fr 1fr}.painel .fases>button{padding:8px 10px;font-size:14px}}
-@media (max-width:430px){.topo{gap:8px}.topo h1{font-size:19px}.trocar .icone{display:none}}
+@media (max-width:430px){.trocar .icone{display:none}}
