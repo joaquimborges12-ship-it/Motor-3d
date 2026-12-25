@@ -29,11 +29,18 @@ function monta(se,modo){ // lista de passos já na ordem do modo escolhido
     else l=se.passos.filter(p=>p.t).map(p=>({...p,tira:p.s}));return l}
   return se.linha}
 const servico=id=>D.servicos.find(s=>s.id===id), modos=se=>se.linha?['ajustar']:['desmontar','montar'];
-let L=[],fora=[];   // passos do modo atual e, para cada um, as peças que já não estão no motor quando ele começa
+const nomeModo=(se,m)=>se.modo||NOME_MODO[m];
+// 'corrente 1-7' usa os passos 1 a 7 de outro serviço. {de:'embreagem 1',m:{...}} usa e muda alguma coisa.
+const usa=t=>{const [id,faixa]=t.split(' '),[a,b]=faixa.split('-').map(Number);return servico(id).passos.slice(a-1,b||a)};
+for(const se of D.servicos)if(se.passos)se.passos=se.passos.flatMap(p=>typeof p==='string'?usa(p):p.de?usa(p.de).map(x=>({...x,...p,m:p.m?{...x.m,...p.m}:x.m})):[p]);
+const saem=(se,f)=>{for(const p of se.passos)if(!p.banca)for(const g of grupos(p.s,p.d))g.ids.forEach(id=>f.add(id))};
+let L=[],fora=[],comeco=new Set(),fim=new Set();   // passos do modo atual, peças que já não estão no motor em cada um, no começo e no fim
 function prepara(){L=monta(A.se,A.modo);const f=new Set();
-  if(A.modo==='montar')for(const p of A.se.passos)if(!p.banca)for(const g of grupos(p.s,p.d))g.ids.forEach(id=>f.add(id));
-  fora=L.map(p=>{const antes=new Set(f);p.g=grupos(p.tira||p.poe,p.d);if(!p.banca)for(const g of p.g)for(const id of g.ids)p.poe!=null?f.delete(id):f.add(id);
-    if(p.poe!=null&&p.tira)throw Error('passo com tira e poe');return antes})}
+  for(const id of A.se.precisa||[])saem(servico(id),f);
+  if(A.modo==='montar')saem(A.se,f);
+  comeco=new Set(f);
+  fora=L.map(p=>{const antes=new Set(f);if(p.sem!=null){lista(p.sem).forEach(id=>antes.add(id));p.g=grupos(p.tira||p.poe,p.d);return antes}p.g=grupos(p.tira||p.poe,p.d);if(!p.banca)for(const g of p.g)for(const id of g.ids)p.poe!=null?f.delete(id):f.add(id);
+    if(p.poe!=null&&p.tira)throw Error('passo com tira e poe');return antes});fim=f}
 
 /* ---------- 3D ---------- */
 const base={},cx={};let guardou=false;
@@ -82,9 +89,9 @@ function tinge(id){const m=P[id].mat;if(!tingidas.has(id))tingidas.set(id,m.colo
 function destinge(){for(const [id,c] of tingidas)P[id].mat.color.copy(c);tingidas.clear()}
 
 function alvos(){guarda();destinge();for(const id in P)if(!anda||!anda.g.some(g=>g.ids.includes(id))){P[id].o.matrix.copy(base[id]);P[id].o.matrixWorldNeedsUpdate=true}
-  const p=passoAtual(),sai=new Set(p?fora[A.n-1]:A.se&&A.modo==='montar'&&L.length?fora[0]:[]),ac=new Set(),fr=new Set(),esc=escondidas();
+  const p=passoAtual(),sai=new Set(p?fora[A.n-1]:!A.se?[]:A.n?fim:comeco),ac=new Set(),fr=new Set(),esc=escondidas();
   if(p){for(const g of p.g)for(const id of g.ids)ac.add(id);lista(p.acende).forEach(id=>{ac.add(id);sai.delete(id)});lista(p.fraco).forEach(id=>{if(!sai.has(id)&&!ac.has(id))fr.add(id)})}
-  if(p&&p.banca){fr.clear();for(const id in P)if(!lista(p.banca).includes(id))sai.add(id);else sai.delete(id)}   // trabalho na bancada: só essas peças aparecem
+  if(p&&p.banca)for(const id in P)if(!lista(p.banca).includes(id)){sai.add(id);fr.delete(id)}else sai.delete(id);   // trabalho na bancada: só essas peças aparecem
   const so=new Set(Object.keys(P).filter(id=>visivel(id)&&!esc.has(id)&&!sai.has(id)&&!fr.has(id)&&!ac.has(id)));
   app.mostra({solidas:so,fracas:fr,acesas:ac,real:true,cor:COR,opaco:.13});
   for(const id of ac)tinge(id);
@@ -120,10 +127,12 @@ function mostraTitulo(){const p=passoAtual();titulo.hidden=!p;if(p){titulo.textC
 
 function telaLista(){painel.className='passo passo-lista';const c=cria('div',painel,null,'cabeca');cria('h2',c,'Passo a passo da '+MOTO.nome);
   cria('p',painel,'Escolha o serviço. O motor abre em 3D e mostra cada peça saindo e voltando, na ordem, com as ferramentas e os apertos.','p-intro');
-  const g=cria('div',painel,null,'cartoes');for(const s of D.servicos){const b=bot(g,null,'',()=>entra(s,modos(s)[0],0));foto(b,s.foto);cria('strong',b,s.nome);cria('small',b,modos(s).map(m=>{const q=monta(s,m).length;return `${NOME_MODO[m]}: ${q} passos`}).join(' · '))}
+  const g=cria('div',painel,null,'cartoes');for(const s of D.servicos){const b=bot(g,null,'',()=>entra(s,modos(s)[0],0));foto(b,s.foto);cria('strong',b,s.nome);modos(s).forEach(m=>cria('small',b,`${nomeModo(s,m)}: ${monta(s,m).length} passos`))}
   cria('p',painel,D.fonte,'nota')}
 function blocoFerr(pai,f){if(!f||!f.length)return;cria('h3',pai,'Ferramentas');const u=cria('ul',pai,null,'p-ferr');for(const x of f)cria('li',u,x)}
 function blocoAperto(pai,q,tit){if(!q||!q.length)return;cria('h3',pai,tit);const d=cria('dl',pai,null,'p-aperto');for(const x of q){const l=cria('div',d);cria('dt',l,x[1]);cria('dd',l,kgf(x[0]))}}
+function antesDepois(pai){const l=A.se.precisa;if(!l)return;const m=A.modo;cria('h3',pai,m==='montar'?'Depois deste serviço, monte':'Faça antes');
+  const u=cria('div',pai,null,'p-pecas');for(const id of m==='montar'?[...l].reverse():l)bot(u,servico(id).nome,'',()=>entra(servico(id),m,0))}
 function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.className='passo';
   const v=bot(painel,null,'volta',servicos);v.innerHTML=SETA;v.append('Todos os serviços');
   cria('h2',painel,se.nome);
@@ -132,11 +141,13 @@ function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.classN
   const corpo=cria('div',painel,null,'p-corpo');
   if(!p&&A.n===0){cria('h3',corpo,'Antes de começar','p-tit');cria('p',corpo,A.modo==='montar'&&se.antesMontar||se.antes);
     if(se.aviso){cria('p',corpo,se.aviso,'p-nc')}
+    if(A.modo!=='montar')antesDepois(corpo);
     const fs=[...new Set(L.flatMap(x=>x.f||[]))];blocoFerr(corpo,fs);
     if(se.trocar&&A.modo!=='desmontar'){cria('h3',corpo,'Peças novas na montagem');cria('p',corpo,se.trocar)}}
   else if(!p){cria('h3',corpo,A.modo==='desmontar'?'Desmontado':'Pronto','p-tit');cria('p',corpo,A.modo==='desmontar'?se.fim||'Confira as peças antes de montar.':se.fimMontar||'Confira o funcionamento e se há vazamento de óleo.');
     if(A.modo==='desmontar')bot(corpo,'Começar a montagem','principal p-largo',()=>entra(se,'montar',0));
-    if(A.modo!=='desmontar'){const q=L.flatMap(x=>(x.q||[]).filter(y=>/N\.m/.test(y[0])));blocoAperto(corpo,q,'Todos os apertos deste serviço')}}
+    if(A.modo!=='desmontar'){const q=L.flatMap(x=>(x.q||[]).filter(y=>/N\.m/.test(y[0])));blocoAperto(corpo,q,'Todos os apertos deste serviço')}
+    if(A.modo==='montar')antesDepois(corpo)}
   else{cria('p',corpo,`Passo ${A.n} de ${total}`,'p-conta');const h=cria('h3',corpo,p.t,'p-tit');h.setAttribute('aria-live','polite');cria('p',corpo,p.x);
     if(p.tab){const d=cria('dl',corpo,null,'leituras');for(const [a,b] of p.tab){const l=cria('div',d);cria('dt',l,a);cria('dd',l,b)}}
     blocoAperto(corpo,p.q,p.q&&p.q.every(x=>/N\.m/.test(x[0]))?'Aperto':'Medida certa');
