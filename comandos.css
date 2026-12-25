@@ -10,18 +10,18 @@
 .coluna svg text{font-family:var(--titulo);text-anchor:middle}
 .coluna .alvo{cursor:pointer;touch-action:none;outline-offset:4px;-webkit-tap-highlight-color:transparent}
 .painel-moto{grid-area:painel;width:92%;justify-self:center}
-.botoeira{grid-area:botoes;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:6px 8px 8px;border-radius:16px;background:linear-gradient(#34373b,#17181a);color:#fff}
+.botoeira{grid-area:botoes;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;padding:6px 8px 8px;background:linear-gradient(#34373b,#17181a);color:#fff}
 .botoeira figure{display:grid;justify-items:center;gap:2px}
 .botoeira svg{height:72px;max-width:100%}
 .botoeira figcaption{font-size:13px;font-weight:600;text-align:center;line-height:1.2}
-.cartao{display:grid;gap:6px;padding:10px 14px;border-radius:16px;background:var(--suave)}
+.cartao{display:grid;gap:6px;padding:10px 14px;background:var(--suave)}
 .cartao svg{display:block;width:100%;height:104px}
 .cartao h3{margin:0}
 .ca-pedal{grid-area:pedal}.ca-emb{grid-area:emb}
 .ca-acel{grid-area:acel;grid-template-columns:1fr auto;align-items:center}
 .ca-acel svg{grid-column:1/-1;grid-row:2}
 .escada{grid-area:marchas;display:flex;gap:4px}
-.escada button{flex:1;min-width:38px;min-height:44px;padding:0;border:2px solid var(--linha);border-radius:10px;background:var(--papel);font:600 19px/1 var(--titulo)}
+.escada button{flex:1;min-width:38px;min-height:44px;padding:0;border:1px solid var(--linha);background:var(--papel);font:600 19px/1 var(--titulo)}
 .escada button[data-g="0"]{color:#12833f}
 .escada button[aria-pressed=true]{background:var(--destaque);border-color:var(--destaque);color:#fff}
 .escada button[data-g="0"][aria-pressed=true]{background:#12833f;border-color:#12833f}
@@ -39,16 +39,16 @@
 @media (hover:hover){.alvo:hover .bola{stroke:var(--destaque)}}
 
 /* Sobre o motor: o que mostrar, velocidade da imagem e som */
-.chip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 18px;border:2px solid transparent;border-radius:24px;background:var(--papel);font-size:14px;font-weight:600}
+.chip{display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 18px;border:1px solid var(--linha);background:var(--papel);font-size:14px;font-weight:600}
 .chip .icone{width:22px;height:22px;margin-right:4px}.chip[aria-pressed=true]{background:var(--tinta);color:#fff}
 .por-cima{position:absolute;z-index:3;left:20px;right:20px;top:18px;display:flex;gap:12px;flex-wrap:wrap;pointer-events:none}
 .por-cima>*{pointer-events:auto}
-.por-cima .vistas{display:flex;gap:0;padding:4px;border-radius:26px;background:var(--papel)}
-.por-cima .vistas button{min-height:40px;padding:0 16px;border:0;border-radius:22px;background:none;font-size:14px;font-weight:600}
+.por-cima .vistas{display:flex;gap:0;border:1px solid var(--linha);background:var(--papel)}
+.por-cima .vistas button{min-height:42px;padding:0 13px;border:0;background:none;font-size:14px;font-weight:600}
 .por-cima .vistas button[aria-pressed=true]{background:var(--tinta);color:#fff}
 .por-cima .vistas+.vistas{margin-left:auto}
-.palco #bloco-lento{position:absolute;z-index:3;right:20px;bottom:76px;width:min(350px,calc(100% - 40px));padding:10px 16px 4px;border-radius:16px;background:var(--papel);font-size:14px}
-.aviso-moto{position:absolute;z-index:3;left:50%;top:80px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 32px));padding:9px 18px;border-radius:22px;background:var(--tinta);color:#fff;font-weight:600;font-size:15px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.palco #bloco-lento{position:absolute;z-index:3;right:20px;bottom:76px;width:min(350px,calc(100% - 40px));padding:10px 16px 4px;background:var(--papel);font-size:14px}
+.aviso-moto{position:absolute;z-index:3;left:50%;top:80px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 32px));padding:9px 18px;background:var(--tinta);color:#fff;font-weight:600;font-size:15px;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
 .aviso-moto.ve{opacity:1}
 /* Esconder o painel: o motor ocupa a tela toda */
 .c-esconde{position:absolute;z-index:3;right:20px;bottom:20px;gap:8px}.c-esconde .icone{margin:0}
@@ -70,8 +70,8 @@ body[data-tela=func] .painel{padding-top:0}
   .coluna{grid-template:"painel painel" "botoes botoes" "emb acel" "pedal marchas"/1fr 1fr;gap:8px}
   .sem-manete{grid-template-areas:"painel painel" "botoes botoes" "acel acel" "pedal marchas"}
   .painel-moto{width:auto;height:112px}
-  .botoeira{padding:3px 8px 5px;border-radius:14px}.botoeira svg{height:48px}.botoeira figcaption{font-size:12px}
-  .cartao{padding:8px 10px;border-radius:14px;gap:4px}.cartao h3{font-size:15px}.cartao svg{height:68px}
+  .botoeira{padding:3px 8px 5px;}.botoeira svg{height:48px}.botoeira figcaption{font-size:12px}
+  .cartao{padding:8px 10px;gap:4px}.cartao h3{font-size:15px}.cartao svg{height:68px}
   .ca-pedal h3{display:none}.ca-pedal svg{height:86px}
   .ca-acel .chip{min-height:32px;padding:0 10px;font-size:12.5px}.trava-fim{display:none}
   .escada{display:grid;grid-template-columns:repeat(3,1fr)}.escada button{min-width:0}
