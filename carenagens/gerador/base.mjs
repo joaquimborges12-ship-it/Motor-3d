@@ -1,7 +1,7 @@
 // O que toda moto usa: guardar as peças, calcular a luz que chega em cada ponto e gravar o arquivo do modelo.
 import {writeFileSync} from 'fs';
 import {deflateRawSync} from 'zlib';
-import {acabamento,contorno,curva,distancia,grade,Malha,lim,mix,suave} from './geo.mjs';
+import {acabamento,contorno,curva,distancia,grade,Malha,lim,mix,soma,suave,tubo} from './geo.mjs';
 import {ocluir} from './sombra.mjs';
 export function nova(){
   const pecas=[],poe=(id,mat,m,angulo)=>pecas.push({id,mat,...acabamento(m,angulo)});
@@ -43,3 +43,14 @@ export function paralama({linha,larg,desce,perfil,vira=.42,crista=()=>0,esp:es=3
   for(const s of [0,1])m.junta(grade((t,k)=>{const p=P(s,t);return [p[0],p[1]-es*k,p[2]*mix(1,.985,k)]},nv,1));
   m.P=P;return m;
 }
+
+/* Banco: topo, costura de baixo e meia largura ao longo de u. `degrau`: até onde a borda de cima é mais chata. */
+export function banco({de,ate,topo,baixo,larg,P,k=.56,frente=.3}){
+  const S=(s,t)=>{const u=mix(de,ate,s),a=mix(-1,1,t),b=Math.abs(a),A=P(u,topo(u),0),B=P(u,baixo(u),0),w=larg(u),H=A[1]-B[1];let z,y;
+    if(b<k){const q=b/k;z=q*w*.74;y=A[1]-q**3*5}else{const q=(b-k)/(1-k),g=q*Math.PI/2;z=w*(.74+.26*Math.sin(g)**.8)+Math.sin(q*Math.PI)*3;y=A[1]-5-(H-5)*(1-Math.cos(g))**.9}return [A[0],y,Math.sign(a)*z]};
+  const m=new Malha().junta(grade(S,110,46)),y0=P(de,baixo(de),0)[1],y1=P(ate,baixo(ate),0)[1];
+  m.junta(grade((s,t)=>{const p=S(0,t);return [p[0],mix(p[1],y0,s),p[2]]},1,46)).junta(grade((s,t)=>{const p=S(1,t);return [p[0],mix(p[1],y1,s),p[2]*(1-s*frente)]},2,46));
+  for(const a of [0,1])m.junta(tubo(Array.from({length:40},(_,i)=>{const p=S(.05+i/39*.93,a);return [p[0],p[1]+1,p[2]+(a?1:-1)*-.4]}),2.1,{lados:6,passo:40}));return m}
+/* Calha virada para baixo (para-lamas, tampas) e tronco de seção retangular entre dois pontos do meio da moto */
+export const calha=(P,us,yt,w,d,n=30)=>grade((s,t)=>{const u=mix(us[0],us[1],s),a=mix(-1,1,t),b=Math.abs(a),q=b<.7?0:(b-.7)/.3;return P(u,yt(u)+d(u)*(1-Math.cos(q*Math.PI/2)),Math.sign(a)*w(u)*(b<.7?b/.7*.88:.88+.12*Math.sin(q*Math.PI/2)))},n,24);
+export const tronco=(a,b,wa,wb,ea,eb)=>grade((s,t)=>{const g=t*4,i=Math.floor(g)%4,f=g-Math.floor(g),c=[[1,1],[1,-1],[-1,-1],[-1,1]],A=c[i],B=c[(i+1)%4],zz=mix(A[0],B[0],f),yy=mix(A[1],B[1],f),p=soma(a,soma(b,a,-1),s),d=[b[0]-a[0],b[1]-a[1]],L=Math.hypot(...d);return [p[0]-d[1]/L*yy*mix(ea,eb,s),p[1]+d[0]/L*yy*mix(ea,eb,s),zz*mix(wa,wb,s)]},10,32,{tampa:true});
