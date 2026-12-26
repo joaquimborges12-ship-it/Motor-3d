@@ -67,7 +67,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
 
   /* ---------- Garfo ---------- */
   const fa=[995,988],fb=[1200,574],fd=uni([fb[0]-fa[0],fb[1]-fa[1],0]),fn=[-fd[1],fd[0]],F=(t,o=0,z=0)=>[fa[0]+fd[0]*t+fn[0]*o,fa[1]+fd[1]*t+fn[1]*o,z],T1=Math.hypot(fb[0]-fa[0],fb[1]-fa[1]);
-  for(const s of LD){const z=95*s;add('bengala'+s,'cromado',J(cil(F(-42,0,z),F(T1+30,0,z),15.5,32),torno(F(-42,0,z),[-fd[0],-fd[1],0],[[15.5,0],[14.5,2],[10,2],[9.5,-1],[0,-1]],24)));
+  for(const s of LD){const z=95*s;/* em anéis curtos: só com as pontas, que ficam escondidas na sombra, o tubo inteiro saía escuro */add('bengala'+s,'polido',J(grade((a,t)=>F(mix(-42,T1+30,a)+0,15.5*Math.cos(t*TAU),z+15.5*Math.sin(t*TAU)),Math.round((T1+72)/10),32),torno(F(-42,0,z),[-fd[0],-fd[1],0],[[15.5,0],[14.5,2],[10,2],[9.5,-1],[0,-1]],24)));
     const r=curva([[0,24.5],[.03,24.5],[.05,23],[.5,22.5],[.82,22.5],[.9,24],[.96,23],[1,18]]);
     add('canela'+s,canela,J(tubo([F(T1,0,z),F(T1+345,0,z)].flatMap((p,i,a)=>i?Array.from({length:24},(_,k)=>[0,1,2].map(e=>mix(a[0][e],a[1][e],(k+1)/24))):[p]),r,{lados:36,passo:99}),
       cil([cd[0],cd[1],z-16*s],[cd[0],cd[1],z+15*s],17.5,28),placa(contorno([[1356-15,321-14],[1356+4,321-17],[1356+17,321],[1356+4,321+18],[1322,338],[1312,312]],5).map(p=>p),z-13,z+13,{ch:3})));

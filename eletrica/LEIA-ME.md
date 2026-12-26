@@ -1,6 +1,6 @@
 # Área Elétrica
 
-A moto transparente com o chicote, um circuito por vez, os testes com multímetro e os conectores. Primeira moto: Pop 110i.
+A moto transparente com o chicote, um circuito por vez, os testes com multímetro e os conectores. No site: Pop 110i, Biz 125 ES (injetada, 2009 e 2010) e Bros 150 ESD (injetada, 2009 e 2010).
 
 - `index.html`, `eletrica.css`, `eletrica.js`: a tela. O caminho de cada circuito é montado a partir dos passos do `dados.json`.
 - `cena.js`: o 3D (vidro, componentes, fios e corrente). `nomes.js`: os nomes em volta.

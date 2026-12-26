@@ -103,5 +103,7 @@ dt{color:var(--tinta2)}
   .pinos div{grid-template-columns:repeat(var(--n),minmax(0,44px));gap:3px}
   .caminho li,.teste button{scroll-margin-top:340px}
 }
+/* Com duas motos, a janela Trocar moto fica na largura dos dois cartões */
+@media (min-width:861px){#troca:not(:has(.fila>:nth-child(3))){width:min(804px,calc(100vw - 32px))}#troca .fila:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px) and (max-height:560px){#palco{position:relative}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}

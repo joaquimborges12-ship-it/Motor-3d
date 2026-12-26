@@ -127,11 +127,12 @@ export function bolhaFan(){
     return soma(p,n,Math.max(5.2*e,5.2*l)-f*mix(4.6,3.4,lim((v-.5)/.25)))});
 }
 /* Plástico preto de dentro: fecha o recorte de trás da lateral pintada e desce até o queixo, por baixo da lente */
-export function fundoFarol(){
+export function fundoFarol(ressalto=0){
   const g=linhas({o:[[1002,940,112],[1050,908,119],[1084,890,117],[1108,868,109],[1128,838,98],[1136,810,85],[1142,780,76],[1174,764,60]],m:[[988,916,100],[1034,878,104],[1062,852,102],[1084,828,94],[1106,806,82],[1112,784,74],[1128,764,70],[1168,750,54]],n:[[976,892,76],[1016,852,80],[1040,820,80],[1060,792,76],[1080,768,70],[1098,752,64],[1116,742,56],[1160,744,48]]});
+  if(ressalto)for(let i=0;i<7;i++){const f=ressalto*[.4,.8,1,1,1,.9,.5][i];g.pontos['m'+i][2]+=f;g.pontos['o'+i][2]-=f*.5} /* só na Start: a chapa entra embaixo da lateral e volta num vinco */
   Object.assign(g.pontos,{t0:[1213,760,0],t1:[1207,760,30],t2:[1192,760,48],f0:[1207,750,0],f1:[1200,749,24],f2:[1184,747,42],q0:[1112,741,0],q1:[1113,741,30]});
   g.faces.push(['t0','t1','f1','f0'],['t1','t2','f2','f1'],['t2','o7','m7','f2'],['f2','m7','n7'],['f0','f1','q1','q0'],['f1','f2','n7','q1'],['q1','n7','n6']);
-  return casco({...g,vincos:[[['f0','f1','f2','n7','n6'],2],[['m6','m5','m4','m3'],1.4]],cantos:{n0:9,o0:9,n6:2,o7:3},nivel:3,espelha:true,aba:3,fora:()=>[0,-1,0]});
+  return casco({...g,vincos:[[['f0','f1','f2','n7','n6'],2],[['m6','m5','m4','m3'].concat(ressalto?['m2','m1']:[]),ressalto?3:1.4]],cantos:{n0:9,o0:9,n6:2,o7:3},nivel:3,espelha:true,aba:3,fora:()=>[0,-1,0]});
 }
 export const aranhaFan=()=>placa([[1004,997],[1040,946],[1046,906],[1070,866],[1072,822],[1086,787],[1100,790],[1104,860],[1096,930],[1084,976],[1046,999]],-76,76,{passo:10,ch:12});
 /* Plástico preto que fecha o espaço entre a lateral pintada e o vidro: só aparece do bico para baixo, em triângulo */
