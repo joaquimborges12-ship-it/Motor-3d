@@ -346,28 +346,29 @@ let viagem=null,raioPeca=100,girou=false;try{girou=localStorage.getItem('motor3d
 function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ids)if(P[id])b.expandByObject(P[id].o);
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
-/* Ligar o motor: o motor inteiro cabe no espaço livre entre os botões de cima e a barra, com o centro no meio desse espaço.
-   Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. */
+/* Ligar o motor e injeção: o que está à vista cabe no espaço livre do palco, com o centro no meio desse espaço.
+   Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. livre = quanto fica ocupado em cada borda, em px. */
 let desvio=0;const poeDesvio=y=>{desvio=y;if(y)cam.setViewOffset(tela.clientWidth,tela.clientHeight,0,-y,tela.clientWidth,tela.clientHeight);else cam.clearViewOffset()};
-const pontosDe=r=>r.pontos||(r.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(r.o.geometry.attributes.position));
-function enquadraFunc(suave,de){
-  const l=tela.clientWidth,h=tela.clientHeight,alto=$('por-cima').offsetTop+$('por-cima').offsetHeight,baixo=!F.real?$('bloco-lento').offsetHeight+16:0,livre=h-alto-baixo,cheio=l<700?.84:.93;
-  const ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*cheio,kl=ky*livre/h*cheio,q=VISTAS[F.vista].de,f=(de||new T.Vector3(q[0],q[2],-q[1])).normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
+const pontosDe=g=>g.userData.pontos||(g.userData.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(g.attributes.position));
+function enquadraLivre(suave,de,{alto,baixo,lados,cheio},min){
+  const l=tela.clientWidth,h=tela.clientHeight,ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*(l-lados*2)/l*cheio,kl=ky*(h-alto-baixo)/h*cheio,f=de.normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
   // A distância certa sai direto das contas: para cada lado, o ponto que chegaria primeiro à borda.
   const m=[-1e9,-1e9,-1e9,-1e9,-1e9,1e9],p=new T.Vector3();motor.updateMatrixWorld(true);
-  for(const id in P){const r=P[id];if(r.alvo<.01||!r.o.geometry)continue;for(const v of pontosDe(r)){p.copy(v).applyMatrix4(r.o.matrixWorld);const a=p.dot(x),b=p.dot(y),c=p.dot(f);
+  for(const id in P){const r=P[id];if(r.alvo<.01||!r.o.geometry)continue;for(const v of pontosDe(r.o.geometry)){p.copy(v).applyMatrix4(r.o.matrixWorld);const a=p.dot(x),b=p.dot(y),c=p.dot(f);
     m[0]=Math.max(m[0],a+kx*c);m[1]=Math.max(m[1],-a+kx*c);m[2]=Math.max(m[2],b+kl*c);m[3]=Math.max(m[3],-b+kl*c);m[4]=Math.max(m[4],c);m[5]=Math.min(m[5],c)}}
   const meio=(m[4]+m[5])/2,dist=Math.max((m[0]+m[1])/2/kx,(m[2]+m[3])/2/kl)-meio;
   const alvo=x.multiplyScalar((m[0]-m[1])/2).addScaledVector(y,(m[2]-m[3])/2).addScaledVector(f,meio);
-  poeCamera(suave,f.multiplyScalar(dist).add(alvo),alvo,dist,120,2600,(alto-baixo)/2)}
+  poeCamera(suave,f.multiplyScalar(dist).add(alvo),alvo,dist,min||dist*.35,2600,(alto-baixo)/2)}
+const deOnde=q=>new T.Vector3(q[0],q[2],-q[1]);
 function poeCamera(suave,d,c,dist,min,max,y=0){
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=min;orb.maxDistance=max;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
 function enquadra(suave,de){
-  if(S.tela==='func'){enquadraFunc(suave,de);return}
-  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
+  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:F.real?0:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>enquadraLivre(suave,deOnde(v.de),INJ.livre()));return}
+  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  poeCamera(suave,d,c,dist,so||S.tela==='injecao'?v.r*.6:120,so?dist*3:2600)}
+  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}
@@ -575,8 +576,9 @@ function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(a
   $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;$('dica').hidden=girou;marca(null);
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:QUATRO?0:1,part:0,engk:0});if(t==='pecas'||ex)poeMotor(0)}
   if(t==='pecas')escolhe(L.item);else alvos(true);
+  if(t==='injecao')INJ.entra();
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
-  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{if(t==='injecao')INJ.entra();faisca.visible=false}}
+  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else faisca.visible=false}
 $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
@@ -613,7 +615,7 @@ function passo(dt,semDesenho){let de=null;
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.y0!==viagem.y1)poeDesvio(viagem.y0+(viagem.y1-viagem.y0)*s);if(viagem.t===1)viagem=null}
-  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]&&!(EX[S.tela].fatias>1)?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
+  orb.update(dt);if(S.tela==='injecao')INJ.nomes(dt);if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]&&!(EX[S.tela].fatias>1)?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
   if(semDesenho)return;if(EX[S.tela]&&EX[S.tela].fatias>1){if(borrao)borrao.para();EX[S.tela].desenha()}else if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}

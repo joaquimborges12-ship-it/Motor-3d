@@ -48,33 +48,29 @@ function alvos(){const sel=J.item&&new Set(J.item.lista),cor=J.modo==='corte';
 // O corpo do acelerador fica reto quando está sozinho na tela, e volta ao lugar nas outras abas.
 function arruma(){const aqui=S.tela==='injecao';gCorpo.rotation.x=aqui?0:INCL;if(aqui)return;J.explode=0;
   for(const k in Q){Q[k].fora.position.set(0,0,0);for(const r of Q[k].ps){r.o.geometry=S.tela==='tempos'&&r.cort?r.cort:r.int;if(r.face)r.face.visible=S.tela==='tempos'&&r.alvo>0}}}
-function passo(dt){const ex=J.modo==='solto'?1:0;J.explode=parado?ex:J.explode+limita(ex-J.explode,-dt*2.2,dt*2.2);const s=J.explode*J.explode*(3-2*J.explode);
-  for(const k in Q)if(Q[k].d.conj!=='moto')Q[k].fora.position.fromArray(Q[k].d.sai).multiplyScalar(s)}
+function passo(dt){const ex=J.modo==='solto'?1:0;J.explode=parado?ex:J.explode+limita(ex-J.explode,-dt*2.2,dt*2.2);poeSolto(suave(J.explode))}
 
 /* ---------- Câmera ---------- */
-const VISTA={inteiro:{de:[.75,.35,.8],r:92,c:[2,2,14]},solto:{de:[-.5,-.75,.75],r:152,c:[-10,6,29]},corte:{de:[1,-.28,.22],r:58,c:[0,-2,16]}};
-function vista(){motor.updateMatrixWorld(true);const v=VISTA[J.modo];return{...v,mundo:new T.Vector3(...v.c).applyMatrix4(gCorpo.matrixWorld)}}
+// De onde se olha. A distância sai do tamanho do conjunto e do espaço livre (enquadraLivre, em app.js).
+const VISTA={inteiro:[.75,.35,.8],solto:[-.5,-.75,.75],corte:[1,-.28,.22]};
+const poeSolto=s=>{for(const k in Q)if(Q[k].d.conj!=='moto')Q[k].fora.position.fromArray(Q[k].d.sai).multiplyScalar(s)},suave=x=>x*x*(3-2*x);
+// Quem enquadra precisa das peças onde elas vão parar, e não no meio do caminho.
+const vista=()=>({de:VISTA[J.modo],pronto(mede){poeSolto(J.modo==='solto'?1:0);mede();poeSolto(suave(J.explode))}});
 
-/* ---------- Nomes sobre o 3D ---------- */
-const caixaN=cria('div',$('cena').parentElement,null,'rotulos'),NOMES=[],_v=new T.Vector3();
-// Quando falta espaço, os primeiros da lista têm preferência.
-for(const [id,texto,k,corpo,modos] of [['tp','Sensor TP','tb_sensores',2,'solto'],['injetor','Bico injetor','bi_corpo',0,'inteiro solto corte'],['iacv','IACV','tb_iacv',0,'inteiro solto corte'],
-  ['map','Sensor MAP','tb_map',0,'solto'],['iat','Sensor IAT','tb_iat',0,'solto'],['corpo','Corpo do acelerador','tb_corpo',0,'inteiro solto'],['sensores','Sensores MAP, TP e IAT','tb_sensores',0,'inteiro']]){
-  const b=cria('button',caixaN,texto);b.type='button';b.tabIndex=-1;b.onclick=()=>escolhe(porId[id]);NOMES.push({b,id,modos:modos.split(' '),fora:Q[k].fora,p:Q[k].ps[corpo].int.boundingBox.getCenter(new T.Vector3())})}
-function nomes(){caixaN.hidden=S.tela!=='injecao';if(caixaN.hidden)return;const L=tela.clientWidth,H=tela.clientHeight,us=[],x=J.item;
-  for(const n of [...NOMES].sort((a,b)=>(x&&b.id===x.id)-(x&&a.id===x.id))){let ok=n.modos.includes(J.modo);
-    if(ok){n.fora.localToWorld(_v.copy(n.p));_v.project(cam);const w=n.w||(n.b.hidden=false,n.w=n.b.offsetWidth),X=(_v.x+1)/2*L,Y=(1-_v.y)/2*H,a=[limita(X+10,6,L-w-6),Y-13,w,26];
-      ok=X>0&&X<L&&Y>64&&Y<H-60&&_v.z<1;
-      if(ok){let t=0;while(t<3&&us.some(u=>a[0]<u[0]+u[2]+4&&a[0]+a[2]+4>u[0]&&a[1]<u[1]+u[3]+3&&a[1]+a[3]+3>u[1])){t++;a[1]=Y-13+[0,30,-30,58][t]}ok=t<3;if(ok){us.push(a);n.b.style.transform=`translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`}}}
-    n.b.hidden=!ok;n.b.setAttribute('aria-pressed',!!x&&x.id===n.id)}}
+/* ---------- Nomes ao lado do 3D (nomes.js) ---------- */
+const ancora=(k,i=0)=>{const r=Q[k].ps[i];return{r,o:Q[k].fora,p:r.int.boundingBox.getCenter(new T.Vector3())}};
+const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:'Corpo do acelerador',estado:()=>({modo:J.modo,item:J.item}),ancoras:x=>x.lista.flatMap(k=>Q[k].ps.map((r,i)=>ancora(k,i))),
+  nomes:[['tp','Sensor TP',ancora('tb_sensores',2),'solto'],['injetor','Bico injetor',ancora('bi_corpo'),'inteiro solto corte'],['iacv','IACV',ancora('tb_iacv'),'inteiro solto corte'],
+    ['map','Sensor MAP',ancora('tb_map'),'solto'],['iat','Sensor IAT',ancora('tb_iat'),'solto'],['corpo','Corpo do acelerador',ancora('tb_corpo'),'inteiro solto'],['sensores','Sensores MAP, TP e IAT',ancora('tb_sensores'),'inteiro']]});
 
 /* ---------- Painel ---------- */
 const botoes=[...$('i-modos').children];
 for(const b of botoes)b.onclick=()=>{J.modo=b.dataset.m;J.item=null;atualiza(true)};
 const caixaL=$('i-lista');for(const x of ITENS){const li=cria('li',caixaL),b=cria('button',li,x.n);b.type='button';b.onclick=()=>escolhe(J.item===x?null:x);x.li=li;x.b=b}
+NOMES.numera();
 const ficha=cria('div',null,null,'ficha');
 function atualiza(camera){for(const b of botoes)b.setAttribute('aria-pressed',b.dataset.m===J.modo);
-  $('aviso').textContent=J.item?J.item.n:'Corpo do acelerador';mostraFicha();alvos();app.aplicaOp();if(camera)app.enquadra(true)}
+  NOMES.diz(J.item?J.item.n:'');mostraFicha();alvos();app.aplicaOp();if(camera)app.enquadra(true)}
 function mostraFicha(){const x=J.item;for(const i of ITENS)i.b.setAttribute('aria-expanded',i===x);ficha.remove();if(!x)return;ficha.replaceChildren();cria('p',ficha,x.t);
   if(x.dados){const d=cria('dl',ficha,null,'leituras');for(const [a,b] of x.dados){const l=cria('div',d);cria('dt',l,a);cria('dd',l,b)}}
   const par=(t,v,c)=>{if(!v)return;const p=cria('p',ficha,null,c||'');cria('b',p,t+' ');p.append(v)};
@@ -85,6 +81,6 @@ function escolhe(x){const antes=J.modo;J.item=x;
   if(x)requestAnimationFrame(()=>{const palco=document.querySelector('.palco'),painel=document.querySelector('.painel'),cel=getComputedStyle(palco).position==='sticky',topo=cel?palco.offsetHeight+8:painel.getBoundingClientRect().top+8;
     (cel?window:painel).scrollBy({top:x.li.getBoundingClientRect().top-topo,behavior:parado?'auto':'smooth'})})}
 
-return{J,Q,alvos,arruma,escolhe,vista,nomes,passo,
+return{J,Q,alvos,arruma,escolhe,vista,nomes:NOMES.poe,livre:NOMES.livre,passo,
   entra(){atualiza(false)},
-  toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n)$('aviso').textContent=p.n;else if(J.item)escolhe(null)}}};
+  toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n)NOMES.diz(p.n);else if(J.item)escolhe(null)}}};
