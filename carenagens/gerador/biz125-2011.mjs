@@ -11,7 +11,7 @@ par('pisca_fundo','cromo',B.fundoPisca(.2,.985),20);par('pisca_escuro','preto_br
 poe('protetor','fosco',B.protetor(),30);
 poe('chave','preto',B.chaveBiz(),34);poe('rasgos_protetor','furo',B.rasgosProtetor());poe('gancho','fosco',B.ganchoProtetor(),40);poe('paraf_protetor','preto',B.parafProtetor(),34);
 poe('interna','fosco',B.interna(),30);
-poe('capa_farol','bico',B.capaFarol(),30);
+poe('capa_farol_es','bico',B.capaFarol(),30);poe('capa_farol_ex','bico',B.capaFarol(true),30);
 poe('farol_lente','vidro',B.lenteFarol(),50);
 poe('farol_refletor','cromo',B.fundoFarol(),18);
 poe('capa_tras','fosco',B.capaTras(),30);
@@ -31,4 +31,4 @@ pecas.push(solta('r_coluna','preto_fosco',B.coluna(),40));
 par('r_fundo_rabeta','preto_fosco',B.fundoRabeta(),40);poe('farol_borda','preto',B.bordaFarol(),50);par('pisca_borda','preto',B.bordaPisca(),50);
 par('capa_quadro','fosco',B.capaQuadro(),30);
 pecas.push(...restoBiz({poe:solta}));
-await grava('biz125-2011',pecas,/^tampa_lateral/,true);
+await grava('biz125-2011',pecas,/^(tampa_lateral|escudo$)/,true);

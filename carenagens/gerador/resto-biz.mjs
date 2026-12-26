@@ -96,8 +96,8 @@ export function restoBiz({poe,versoes=['es','ex'],escape='es',troca={},sem=null}
     const b=[862,994,232*s],a=[791,986,372*s],d=uni(sub(a,b)),D=norma(sub(a,b)),x=uni(cruz(d,[0,1,0])),y=cruz(d,x),at=(t,r,g)=>soma(soma(soma(b,d,t),x,r*Math.cos(g)),y,r*Math.sin(g));
     const t0=D-132,L=126;
     add('manopla'+s,'borracha',J(grade((u,v)=>{const t=u*L,g=v*TAU;let r=15.4;if(t<6)r=mix(16.6,20,suave(0,3,t));else if(t>L-5)r=mix(18,15,suave(L-5,L,t));else{const li=suave(.14,.24,Math.abs(((t-6)/8)%1-.5)),co=suave(.1,.2,Math.abs((g/TAU*10)%1-.5));r+=1.4*Math.min(1,li)*Math.min(1,co)}return at(t0+t,r,g)},100,56),torno(soma(b,d,t0+L-1),d,[[15,0],[15.4,2],[16.6,3],[16.6,9],[14,11],[0,11.5]],28)),40);
-    add('guidao'+s,'preto',J(cil(soma(b,d,-70),soma(b,d,t0+4),11,20),torno(soma(b,d,-34),d,[[0,0],[21,0],[21.5,3],[20.5,t0+26],[17,t0+32],[12,t0+32]],36)),40);
-    add('comando'+s,'preto',J(torno(soma(b,d,-60),d,[[0,0],[30,0],[31,4],[31,28],[29,32],[0,32]],36)),40);
+    add('guidao'+s,'preto',J(tubo([[838,984,140*s],[846,988,180*s],soma(b,d,-14),soma(b,d,t0+4)],11,{lados:20}),torno(soma(b,d,-34),d,[[0,0],[21,0],[21.5,3],[20.5,t0+26],[17,t0+32],[12,t0+32]],36)),40);
+    add('comando'+s,'preto',J(torno(soma(b,d,-26),d,[[0,0],[22,0],[23,4],[23,28],[21,32],[0,32]],36)),40);
     add('botao'+s,s>0?'botao_vermelho':'botao',caixa([806,1000,190*s],[10,10,14],2.5));
     add('botoes'+s,'ambar',caixa([800,972,212*s],[10,8,16],2.5));
     /* espelho redondo, com a haste em curva saindo da capa */
@@ -106,8 +106,8 @@ export function restoBiz({poe,versoes=['es','ex'],escape='es',troca={},sem=null}
     add('espelho_capa'+s,'preto',J(grade((u,v)=>{const q=co[Math.round(v*n)%n],k=u<.14?0:(u-.14)/.86,h=u<.14?u/.14*7:7+22*Math.sin(k*Math.PI/2)**.85,e=1-Math.cos(k*Math.PI/2);return E([q[0]*(1-e),q[1]*(1-e)-10*e],h)},16,n),grade((u,v)=>{const q=co[Math.round(v*n)%n],k=mix(1,.95,u);return E([q[0]*k,q[1]*k],u>.6?1.6:0)},3,n)),50);
     add('espelho'+s,'espelho',grade((u,v)=>{const q=co[Math.round(v*n)%n];return E([q[0]*u*.955,q[1]*u*.955],1.4)},1,n));
   }
-  add('manete','preto_brilho',J(tubo([[888,990,214],[902,985,250],[900,978,300],[888,973,350],[880,970,378],[878,969,392]],q=>q>.97?7:mix(7.5,5.4,Math.min(1,q*1.5)),{lados:14,passo:5}),torno([878,969,390],[-.1,0,1],[[5,0],[8,3],[8,8],[5,11],[0,12]],16),caixa([884,992,206],[34,26,24],5)),44);
-  ver('ex',ad=>ad('reservatorio_freio','preto',J(caixa([905,1030,150],[44,30,64],5),caixa([905,1047,150],[46,6,66],2))));
+  add('manete','preto_brilho',J(tubo([[888,990,214],[902,985,250],[900,978,300],[888,973,350],[880,970,378],[878,969,392]],q=>q>.97?7:mix(7.5,5.4,Math.min(1,q*1.5)),{lados:14,passo:5}),torno([878,969,390],[-.1,0,1],[[5,0],[8,3],[8,8],[5,11],[0,12]],16),caixa([872,988,206],[30,24,24],5),caixa([850,990,196],[52,38,50],8)),44);
+  ver('ex',ad=>ad('reservatorio_freio','preto',J(caixa([0,-4,0],[44,26,60],5),caixa([0,11,0],[47,6,63],2),parafuso([0,14,22],[0,1,0],3.4,3),parafuso([0,14,-22],[0,1,0],3.4,3)).move(p=>{const c=Math.cos(.44),s=Math.sin(.44);return [897+p[0]*c+p[1]*s,1003-p[0]*s+p[1]*c,170+p[2]]})));
   add('cabos','borracha',J(tubo([[893,985,216],[912,952,226],[918,912,212],[914,880,176],[905,855,140]],4,{lados:8}),tubo([[890,985,-216],[910,950,-224],[916,910,-208],[912,880,-172],[905,855,-138]],4,{lados:8})),70);
 
   /* ---------- Motor da Biz de verdade, deitado ---------- */

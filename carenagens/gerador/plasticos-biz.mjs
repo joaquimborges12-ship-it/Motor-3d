@@ -1,7 +1,7 @@
 // Plásticos da Biz 125 de 2011 a 2017, em gaiolas de poucos pontos. Tudo em mm: x para a frente a partir do eixo traseiro, y para cima, z para a direita.
 // Medido cruzando as três fotos oficiais de estúdio (lado, 3/4 da frente e 3/4 de trás). O que gira com o guidão está na posição reta.
 import {casco} from './casco.mjs';
-import {Malha,tubo,allen,caixa,curva,grade,placa,torno,mix,suave,uni} from './geo.mjs';
+import {Malha,tubo,allen,caixa,curva,grade,placa,torno,mix,suave,uni,contorno,dentro,distancia} from './geo.mjs';
 import {banco,calha,tronco} from './base.mjs';
 /* Adesivos em mm: u = x, v = 1100 - y */
 export const uvMm=([x,y])=>[x,1100-y];
@@ -12,13 +12,16 @@ export const peca=(v,faces,vincos=[],cantos={},o={})=>casco({pontos:pts(v),faces
 const FR={espelha:true,fora:()=>[1,.2,.25]};
 
 /* ---------- Lateral pintada: ombro redondo embaixo do banco, linha viva que desce até a ponta da frente ---------- */
-export const lateral=()=>peca(`t0 -221,738,66;t1 -120,732,102;t2 -22,727,134;t3 100,717,137;t4 210,686,148;t5 330,646,157;t6 429,615,157;
+const lateralInteira=()=>peca(`t0 -221,738,66;t1 -120,732,102;t2 -22,727,134;t3 100,717,137;t4 210,686,148;t5 330,646,157;t6 429,615,157;
   s1 -115,712,120;s2 -8,698,157;s3 105,675,178;s4 222,640,197;s5 345,600,207;s6 440,532,181;s7 510,445,146;
   m1 -118,680,116;m2 -15,650,158;m3 100,610,178;m4 215,565,192;m5 330,508,190;m6 425,450,173;
   b0 -181,683,68;b1 -120,645,98;b2 -26,602,121;b3 93,549,141;b4 195,501,152;b5 299,423,144;b6 386,409,160;b7 480,389,141;b8 574,369,114;
   f1 465,588,150;f2 495,554,141;f3 524,505,130;f4 550,452,121`,
  't0 t1 s1,t0 s1 m1 b0,m1 b1 b0,t1 t2 s2 s1,t2 t3 s3 s2,t3 t4 s4 s3,t4 t5 s5 s4,t5 t6 s6 s5,s1 s2 m2 m1,s2 s3 m3 m2,s3 s4 m4 m3,s4 s5 m5 m4,s5 s6 m6 m5,m1 m2 b2 b1,m2 m3 b3 b2,m3 m4 b4 b3,m4 m5 b5 b4,m5 m6 b6 b5,m6 s7 b7 b6,s6 s7 m6,t6 f1 s6,f1 f2 s6,f2 f3 s7 s6,f3 f4 s7,s7 f4 b8 b7',
  [K('s4 s5 s6 s7 b8',1.2)],{t0:3,b0:2.5,b5:2.5,b8:3,t6:2},{aba:6});
+
+/* Meia-lua na beirada de cima, por onde a alça entra */
+export const lateral=()=>abre(lateralInteira(),p=>p[1]<690?99:Math.hypot(p[0]-26,(p[1]-731)*.95)-23,[0,0,-1],8);
 
 /* ---------- Escudo frontal pintado: capô com o V rebaixado, asas em volta dos piscas, quina do arco e a perna que desce até embaixo ---------- */
 const JANELA='w0 922,862,150;w1 969,863,132;w2 1020,840,124;w3 1071,809,114;w4 1122,771,108;w5 1169,718,98;u0 938,823,198;u1 993,802,168;u2 1044,779,148;u3 1096,756,126;u4 1136,732,110';
@@ -70,11 +73,26 @@ export const interna=()=>peca(`A0 618,626,0;A1 612,624,40;A2 570,610,96;A3 518,5
 
 /* ---------- Capa do farol pintada (gira com o guidão) ---------- */
 const LF='l1 932,1039,104;l2 959,1000,84;l3 983,968,72;l4 996,948,76;l5 996,928,72;l6 1012,918,38;l7 1024,914,0;t3 1007,1020,0;s3 996,1026,45';
-export const capaFarol=()=>peca(`t0 878,1085,0;t1 937,1071,0;t2 976,1048,0;s0 874,1086,52;s1 933,1069,54;s2 968,1043,46;${LF};q0 860,1066,116;q1 902,1056,108;r0 846,1046,186;r1 838,1031,232;
+const capaInteira=()=>peca(`t0 878,1085,0;t1 937,1071,0;t2 976,1048,0;s0 874,1086,52;s1 933,1069,54;s2 968,1043,46;${LF};q0 860,1066,114;q1 902,1057,105;v0 854,1057,123;v1 899,1050,112;r0 846,1046,186;r1 838,1031,232;
   o1 888,1003,228;o2 921,985,208;o3 922,966,198;o4 905,958,182;o5 866,952,182;k1 918,1012,176;k2 950,984,150;k3 990,950,100;
   g0 902,930,142;g1 958,922,110;g2 868,926,148;c5 978,900,56;c6 1006,906,28;c0 1010,906,0;c1 967,895,0;c2 928,876,0;n1 926,872,72;n2 896,862,96`,
- `t0 s0 s1 t1,t1 s1 s2 t2,t2 s2 s3 t3,s0 q0 q1 s1,s1 q1 l1 s2,s2 l1 s3,q0 r0 k1 q1,q1 k1 l1,l1 k1 k2 l2,r0 r1 o1 k1,o1 o2 k2 k1,l2 k2 k3 l3,l3 k3 l4,k2 o2 o3,k2 o3 g1 k3,o3 o4 g0 g1,o4 o5 g2 g0,k3 g1 c5 l5,l4 k3 l5,l5 c5 c6 l6,l6 c6 c0 l7,c6 c5 c1 c0,g1 g0 n1 c5,c5 n1 c2 c1,g0 g2 n2 n1`,
- [K('q1 l1',.8),K('k1 k2 k3 l5',.8),K('c5 c6 c0',.5)],{l1:2.5,l4:1.5,l5:1.5,r1:2.5,o1:1,n2:1.5,k3:.6},{...FR,aba:6});
+ `t0 s0 s1 t1,t1 s1 s2 t2,t2 s2 s3 t3,s0 q0 q1 s1,s1 q1 l1 s2,s2 l1 s3,q0 v0 v1 q1,q1 v1 l1,v0 r0 k1 v1,v1 k1 l1,l1 k1 k2 l2,r0 r1 o1 k1,o1 o2 k2 k1,l2 k2 k3 l3,l3 k3 l4,k2 o2 o3,k2 o3 g1 k3,o3 o4 g0 g1,o4 o5 g2 g0,k3 g1 c5 l5,l4 k3 l5,l5 c5 c6 l6,l6 c6 c0 l7,c6 c5 c1 c0,g1 g0 n1 c5,c5 n1 c2 c1,g0 g2 n2 n1`,
+ [K('q0 q1',1.2),K('v0 v1',1.2),K('q1 l1',1),K('k1 k2 k3 l5',.8),K('c5 c6 c0',.5)],{l1:2.5,l4:1.5,l5:1.5,r1:2.5,o1:1,n2:1.5,k3:.6},{...FR,aba:6});
+/* Abre um vão na chapa: fica o que tem f > 0, com a beirada virada para dentro */
+function abre(m,f,vira=[-.45,-.89,0],aba=5){
+  for(let k=0;k<2;k++){const E=new Map(),meio=(a,b)=>{const c=a<b?a+'_'+b:b+'_'+a;if(!E.has(c))E.set(c,m.ponto(m.v[a].map((x,i)=>(x+m.v[b][i])/2),m.uv[a].map((x,i)=>(x+m.uv[b][i])/2)));return E.get(c)};
+    const G=m.v.map(f),parte=(a,b)=>Math.min(G[a],G[b])<12;
+    m.t=m.t.flatMap(t=>{const e=[0,1,2].map(i=>parte(t[i],t[(i+1)%3])),n=e.filter(Boolean).length;if(!n)return [t];const j=n===1?e.indexOf(true):n===2?(e.indexOf(false)+1)%3:0,[a,b,c]=[t[j],t[(j+1)%3],t[(j+2)%3]],p=meio(a,b);
+      if(n===1)return [[a,p,c],[p,b,c]];const q=meio(b,c);if(n===2)return [[p,b,q],[a,p,q],[a,q,c]];const r=meio(c,a);return [[a,p,r],[p,b,q],[r,q,c],[p,q,r]]})}
+  const F=m.v.map(f),C=new Map(),corte=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;if(!C.has(k)){const t=F[a]/(F[a]-F[b]);C.set(k,m.ponto(m.v[a].map((x,i)=>mix(x,m.v[b][i],t)),m.uv[a].map((x,i)=>mix(x,m.uv[b][i],t))))}return C.get(k)},bordas=[],T=[];
+  for(const t of m.t){const d=t.map(i=>F[i]>0),n=d.filter(Boolean).length;if(n===3)T.push(t);if(n===3||!n)continue;const k=n===1?d.indexOf(true):d.indexOf(false),a=t[k],b=t[(k+1)%3],c=t[(k+2)%3],p=corte(a,b),q=corte(a,c);if(n===1){T.push([a,p,q]);bordas.push([p,q])}else{T.push([p,b,c],[p,c,q]);bordas.push([q,p])}}
+  const fundo=new Map(),desce=i=>{if(!fundo.has(i))fundo.set(i,m.ponto(m.v[i].map((x,c)=>x+vira[c]*aba),m.uv[i]));return fundo.get(i)};
+  for(const [a,b] of bordas){const A=desce(a),B=desce(b);T.push([b,a,A],[b,A,B])}
+  m.t=T;m.n=[];return m}
+/* Capa do farol. Tambor: um furo pequeno de cada lado, só para a haste do espelho. Disco: vão grande do lado direito, em volta do reservatório do freio. A boca da ponta direita dá passagem ao manete */
+const VAO=contorno([[148,1031],[168,1037],[194,1034],[204,1028],[207,1020],[200,1012],[190,1008],[166,1007],[151,1015]],3);
+export function capaFarol(disco){const furo=s=>p=>p[1]<1012||p[2]*s<0?99:Math.hypot(p[0]-881,p[2]-190*s)-10;let m=abre(abre(capaInteira(),furo(-1)),p=>p[2]<186?99:(Math.hypot((p[0]-866)/36,(p[1]-985)/19)-1)*19,[-.3,0,-.95],7);
+  return disco?abre(m,p=>{if(p[2]<100||p[1]<960)return 99;const q=[p[2],p[1]],d=distancia(q,VAO)[0];return dentro(q,VAO)?-d:d}):abre(m,furo(1))}
 /* Lente e refletor do farol */
 export const lenteFarol=(k=0)=>peca(LF+';h0 1024,968,0;h1 1010,972,44;h2 996,948,70',
  't3 s3 h1 h0,s3 l1 l2 h1,l2 l3 h1,l3 l4 l5 h1,l5 l6 h1,h0 h1 l6 l7'.replace('l3 l4 l5 h1','l3 l4 h1,l4 l5 h1'),[],{l1:2.5,l5:1.5,l4:1.2},{...FR,aba:7}).move(p=>[p[0]-1.2-k,p[1],p[2]]);
@@ -108,7 +126,7 @@ const LT='a0 -276,779,0;a1 -267,781,36;a2 -177,766,68;a3 -92,751,106;a4 -8,731,1
 export const lanterna=(k=0)=>peca(LT,'a0 a1 c1 c0,a1 b1 b2 c1,c0 c1 b3 b4,c1 b2 b3',[K('a1 b1 b2',.6)],{a1:1.5,b2:2.5,b3:1.5},{espelha:true,aba:6,fora:()=>[-1,.1,.2]}).move(p=>[p[0]+k,p[1],p[2]*(1-k*.004)]);
 export const lanternaLado=()=>peca('a1 -267,781,36;a2 -177,767,68;a3 -92,752,107;a4 -8,730,134;b1 -240,766,54;b2 -223,739,67;e1 -172,736,86;e2 -98,733,111','a1 a2 e1 b1,b1 e1 b2,a2 a3 e2 e1,a3 a4 e2',[],{a1:2,a4:3,b2:2.5},{aba:5,fora:()=>[-.2,.3,1]});
 export const tampaRabeta=()=>peca('r0 -278,781,0;r1 -268,783,34;r2 -177,772,64;r3 -92,756,102;r4 -8,735,128;s0 -140,790,0;s1 -136,786,50;s2 -60,770,96;s3 0,750,112','r0 r1 s1 s0,r1 r2 s1,r2 r3 s2 s1,r3 r4 s3 s2',[],{r1:1.5,r4:2},{espelha:true,aba:5,fora:()=>[0,1,.1]});
-export function alca(){const m=new Malha(),l=[[8,700,140],[26,700,155],[31,706,159],[15,725,163],[-14,756,168],[-50,774,160],[-96,781,126],[-104,784,96],[-60,786,70]];
+export function alca(){const m=new Malha(),l=[[24,722,112],[30,716,136],[31,714,153],[15,725,163],[-14,756,168],[-50,774,160],[-96,781,126],[-104,784,96],[-60,786,70]];
   for(const s of [1,-1])m.junta(tubo(l.map(p=>[p[0],p[1],p[2]*s]),q=>mix(7,8.4,suave(.3,.6,q)),{lados:16,passo:6}));return m}
 
 /* ---------- Para-lama traseiro com o suporte da placa ---------- */
