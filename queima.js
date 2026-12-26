@@ -149,6 +149,86 @@ function poe(giro,{rpm,carga,corrido=false,ligado=true}){
   const move=!corrido&&rpm>60;   // com o motor parado, nada passa
   for(const n of [AR,GAS,FUM])n.m.visible=move;
   if(move){poeAr(a);poeGasolina(a);poeGases(a);for(const n of [AR,GAS,FUM])n.pronto()}}
+/* ---------- Dentro do motor em 3D, em Ligar o motor ----------
+   A mesma queima, agora com volume: a chama enche a câmara entre o pistão e o cabeçote e pode ser vista de qualquer lado.
+   Em cada ponto da tela o desenho anda pela câmara, de fora para dentro, somando chama, mistura e fumaça. */
+const TETO=DIM.ZS+DIM.RS,vol=new T.Group();vol.visible=false;motor.add(vol);
+const W={olho:{value:new T.Vector3()},vela:{value:new T.Vector3(C.vela[0],...noCilindro(VELA))},cam:{value:new T.Vector3(RAIO,DIM.DECK,DIM.ZS)},rs:{value:DIM.RS},coroa:{value:0},ceu:{value:TETO}};
+for(const k of ['raio','calor','mist','fum','t','real'])W[k]={value:0};
+const LADOS=40,caixa=new T.BufferGeometry(),cx=[],ci=[];
+for(let i=0;i<LADOS;i++){const a=i/LADOS*2*Math.PI;cx.push(RAIO*Math.cos(a),RAIO*Math.sin(a),0,RAIO*Math.cos(a),RAIO*Math.sin(a),1);const j=2*i,k=2*((i+1)%LADOS),b=2*LADOS;ci.push(j,k,k+1,j,k+1,j+1,b,k,j,b+1,j+1,k+1)}
+cx.push(0,0,0,0,0,1);caixa.setAttribute('position',new T.BufferAttribute(new Float32Array(cx),3));caixa.setIndex(ci);
+const chama=new T.Mesh(caixa,new T.ShaderMaterial({uniforms:W,transparent:true,premultipliedAlpha:true,depthWrite:false,side:T.FrontSide,toneMapped:false,
+  vertexShader:'uniform float coroa,ceu;varying vec3 p;void main(){p=vec3(position.xy,mix(coroa,ceu,position.z));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}',
+  fragmentShader:`varying vec3 p;uniform vec3 olho,vela,cam;uniform float rs,coroa,ceu,raio,calor,mist,fum,t,real;
+float acaso(vec3 a){return fract(sin(dot(a,vec3(127.1,311.7,74.7)))*43758.5);}
+float onda(vec3 a){vec3 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);vec2 e=vec2(0,1);
+  return mix(mix(mix(acaso(i),acaso(i+e.yxx),f.x),mix(acaso(i+e.xyx),acaso(i+e.yyx),f.x),f.y),mix(mix(acaso(i+e.xxy),acaso(i+e.yxy),f.x),mix(acaso(i+e.xyy),acaso(i+e.yyy),f.x),f.y),f.z);}
+void main(){
+  vec3 d=normalize(p-olho);float R=cam.x;
+  // Onde o olhar sai do cilindro: pela parede, pelo pistão ou pelo teto.
+  float a=dot(d.xy,d.xy),b=dot(p.xy,d.xy),c=dot(p.xy,p.xy)-R*R,fim=a>1e-5?(-b+sqrt(max(0.,b*b-a*c)))/a:1e3;
+  if(d.z<-1e-4)fim=min(fim,(coroa-p.z)/d.z);if(d.z>1e-4)fim=min(fim,(ceu-p.z)/d.z);
+  const int N=16;float passo=max(fim,0.)/float(N),ruido=acaso(vec3(gl_FragCoord.xy,1.));vec4 soma=vec4(0);
+  for(int i=0;i<N;i++){vec3 q=p+d*passo*(float(i)+ruido);
+    if(q.z>cam.y&&length(vec3(q.xy,q.z-cam.z))>rs)continue;   // o teto da câmara é arredondado
+    float n=onda(q*.13+vec3(t*.012,-t*.01,t*.008))*.65+onda(q*.31-vec3(0.,t*.02,t*.015))*.35,dist=length(q-vela);
+    float frente=raio*(1.+.5*(n-.5)),dentro=raio>.5?1.-smoothstep(frente-4.,frente+1.,dist):0.;
+    float quente=calor*(1.42-.8*smoothstep(0.,max(frente,26.),dist)+.8*(n-.5));
+    vec3 fogo=mix(vec3(.80,.20,.04),vec3(1.,.48,.08),smoothstep(.15,.5,quente));fogo=mix(fogo,vec3(1.,.80,.36),smoothstep(.5,.85,quente));fogo=mix(fogo,vec3(1.,.97,.86),smoothstep(.85,1.2,quente));
+    float borda=dentro*smoothstep(frente-7.,frente-1.,dist)*step(.3,calor);fogo=mix(fogo,vec3(.35,.55,1.),borda*.55);
+    float f=dentro*smoothstep(0.,.3,calor)*(.07+.10*n);
+    // Em tempo real as queimas se juntam em um fogo que ondula devagar e não pisca.
+    float r=real*(1.-smoothstep(14.,40.,dist+16.*(n-.5)))*.14;vec3 lume=mix(vec3(1.,.45,.06),vec3(1.,.93,.62),smoothstep(30.,8.,dist+22.*(n-.5)));
+    float m=(1.-dentro)*mist*.006*(.4+1.2*n),g=fum*.018*(.2+1.6*n);
+    float tudo=f+r+m+g,alfa=1.-exp(-tudo*passo);vec3 cor=(fogo*f+lume*r+vec3(.30,.55,.85)*m+vec3(.52,.50,.48)*g)/max(tudo,1e-5);
+    soma+=(1.-soma.a)*alfa*vec4(cor,1.);if(soma.a>.98)break;}
+  if(soma.a<.004)discard;gl_FragColor=soma;}`}));
+// O quadro do cilindro, no lugar dele no motor.
+chama.rotation.x=Math.atan2(st,ct);chama.frustumCulled=false;chama.renderOrder=4;vol.add(chama);
+const volta3=new T.Matrix4();chama.onBeforeRender=(a,b,cam)=>{W.olho.value.setFromMatrixPosition(cam.matrixWorld).applyMatrix4(volta3.copy(chama.matrixWorld).invert())};
+
+/* Gotas, ar e fumaça com volume: pontos macios, sempre de frente para quem olha, que somem atrás das peças. */
+function criaPontos(n,ordem,some=true){const g=new T.BufferGeometry(),dados={},indices=[];
+  for(const [nome,q] of [['position',3],['cor',4],['canto',2],['tam',1]]){dados[nome]=new Float32Array(n*4*q);g.setAttribute(nome,new T.BufferAttribute(dados[nome],q))}
+  for(let i=0;i<n;i++){dados.canto.set([-1,-1,1,-1,1,1,-1,1],i*8);const j=i*4;indices.push(j,j+1,j+2,j,j+2,j+3)}g.setIndex(indices);
+  const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:some,toneMapped:false,
+    vertexShader:'attribute vec4 cor;attribute vec2 canto;attribute float tam;varying vec4 k;varying vec2 c;void main(){k=cor;c=canto;vec4 v=modelViewMatrix*vec4(position,1.);v.xy+=canto*tam*length(modelViewMatrix[0].xyz);gl_Position=projectionMatrix*v;}',
+    fragmentShader:'varying vec4 k;varying vec2 c;void main(){float a=k.a*pow(max(0.,1.-length(c)),.7);if(a<.01)discard;gl_FragColor=vec4(k.rgb,a);}'}));
+  m.frustumCulled=false;m.renderOrder=ordem;vol.add(m);
+  return{m,n,esconde(i){dados.tam.fill(0,i*4,i*4+4)},
+    poe(i,x,[y,z],tam,[r,g,b],forca){for(let j=i*4;j<i*4+4;j++){dados.position[j*3]=x;dados.position[j*3+1]=y;dados.position[j*3+2]=z;dados.cor[j*4]=r;dados.cor[j*4+1]=g;dados.cor[j*4+2]=b;dados.cor[j*4+3]=forca;dados.tam[j]=tam}},
+    pronto(){for(const q of ['position','cor','tam'])g.attributes[q].needsUpdate=true}}}
+const AR3=criaPontos(160,5),GAS3=criaPontos(300,5),FUM3=criaPontos(170,5),CENT=criaPontos(3,8,false);
+const roda=(i,k)=>{const a=2*Math.PI*sorte(i,k);return[Math.cos(a),Math.sin(a)]};   // para que lado do tubo o ponto vai
+const lugar3=(i,k)=>{const l=lugar(i,k),h=Math.sqrt(Math.max(0,(RAIO-4)**2-l[0]**2));return[(sorte(i,k+2)*2-1)*h,l]};
+const volta=(i,v)=>{const [c,s]=roda(i,3);return[s*C.cabeca,[v[0]+c*C.cabeca,v[1]]]};
+function poeAr3(a){for(let i=0;i<AR3.n;i++){const nasce=ADM[0]+(ADM[1]-ADM[0]-30)*sorte(i,1),u=(mod(a-nasce+360,720)-360)/70;if(u<0||u>1.5||sorte(i,8)>=.5+.5*E.carga){AR3.esconde(i);continue}
+  const [c,s]=roda(i,2),r=C.tubo*Math.sqrt(sorte(i,6)),[vx,v]=volta(i,V_ADM),forca=.5*suave(0,.12,u)*(1-suave(1.1,1.5,u));
+  if(u<1){const e=suave(.8,1,u);AR3.poe(i,s*r+(vx-s*r)*e,mistura(entra(u,c*r||1e-6).p,noMotor(v),e),2,AZUL,forca*1.3)}
+  else{const e=suave(0,.5,u-1),[lx,l]=lugar3(i,4);AR3.poe(i,vx+(lx-vx)*e,acimaDoPistao(mistura(v,l,e)),2.4,AZUL,forca*.8)}}}
+function poeGas3(a){const ini=INJETA?E.injeta[0]:0,dura=INJETA?FIM_JATO-ini:205,quantas=E.corta?0:INJETA?.55+.45*E.carga:.65+.35*E.carga;
+  for(let i=0;i<GAS3.n;i++){const nasce=ini+dura*(INJETA?sorte(i,1):.5+.45*Math.cbrt(sorte(i,1)*2-1)),voo=C.voo*(.8+.4*sorte(i,2)),idade=mod(a-nasce,720),u=idade/voo;
+    const abre=mod(ADM[0]+22+70*sorte(i,5)-nasce,720),espera=INJETA&&abre<450?Math.max(voo,abre):voo,w=(idade-espera)/50;if(w>1.3||sorte(i,9)>quantas){GAS3.esconde(i);continue}
+    const k=Math.min(u,1),abertura=INJETA?Math.min(C.tubo*.95,.7+k*C.tubo*1.5*sorte(i,10)+k*2):C.tubo*(.25+.7*k),[c,s]=roda(i,3),r=abertura*Math.sqrt(sorte(i,11));
+    let p=jato(k,c*r||1e-6).p,x=s*r,forca=.95,tam=1.1+.8*sorte(i,6);
+    if(w>0){const [vx,v]=volta(i,V_ADM),longe=suave(.35,1.1,w),[lx,l]=lugar3(i,7),e=suave(0,.35,w);x+=(vx-x)*e;p=mistura(p,noMotor(v),e);if(longe){x=vx+(lx-vx)*longe;p=acimaDoPistao(mistura(v,l,longe))}forca*=1-suave(.8,1.3,w)}
+    GAS3.poe(i,x,p,tam,AMBAR,forca)}}
+function poeFum3(a){for(let i=0;i<FUM3.n;i++){const sopro=i<FUM3.n/2,nasce=sopro?ESC[0]+12+30*sorte(i,1):545+165*sorte(i,1),u=mod(a-nasce,720)/(sopro?34:95);if(u>1.4||E.corta||sorte(i,8)>=.5+.5*E.carga){FUM3.esconde(i);continue}
+  const [vx,v]=volta(i,V_ESC),[c,s]=roda(i,2),r=C.tubo*.85*Math.sqrt(sorte(i,6)),[lx,l]=lugar3(i,4),quente=sopro?1-.7*u:0;let x,p;
+  if(u<.4){const e=suave(0,.4,u);x=lx+(vx-lx)*e;p=noMotor(mistura(l,v,e))}else{const e=suave(0,.18,u-.4);x=vx+(s*r-vx)*e;p=mistura(noMotor(v),sai(u-.4,c*r||1e-6).p,e)}
+  FUM3.poe(i,x,p,5+2.5*sorte(i,6),[.5+.2*quente,.48+.1*quente,.47],(sopro?.32:.22)*(.3+.7*suave(.25,.45,u))*suave(0,.15,u)*(1-suave(1.1,1.4,u)))}}
+/* tempo: segundos corridos, para o fogo ondular em tempo real. Devolve o quanto a chama ilumina o pistão e as válvulas. */
+function poeDentro(giro,{rpm,carga,corrido,ligado,tempo}){const a=mod(giro,720);conta(rpm,carga,ligado);coroa=alturaPino(giro)+DIM.CH;
+  const passou=a-E.fogo,x=passou>0?1-Math.exp(-5*Math.pow(Math.min(passou/E.dura,1.3),3)):0,fogo=passou>0&&a<470&&!E.corta&&!corrido;
+  W.coroa.value=corrido?Math.min(coroa,DIM.DECK-30):coroa;W.real.value=corrido&&!E.corta?.55+.45*carga:0;W.t.value=corrido?tempo*26:mod(giro,7200);
+  W.raio.value=fogo?Math.sqrt(x)*(RAIO*2+16):0;const luz=W.calor.value=fogo?(.82+.38*carga)*(1-suave(395,465,a)):0;
+  W.mist.value=E.corta||corrido?0:a<ADM[1]?suave(ADM[0]+30,ADM[1]-60,a)*.7:passou<0?.7+.5*suave(ADM[1],E.fogo,a):fogo?1-x:0;
+  W.fum.value=corrido||E.corta?0:passou>0?suave(400,470,a)*(1-.8*suave(ESC[0]+30,ESC[1],a)):.2*(1-suave(0,60,a));
+  const move=!corrido&&rpm>60;for(const n of [AR3,GAS3,FUM3])n.m.visible=move;if(move){poeAr3(a);poeGas3(a);poeFum3(a);for(const n of [AR3,GAS3,FUM3])n.pronto()}
+  const q=passou/9,viva=!E.corta&&!corrido&&q>=0&&q<=1;CENT.m.visible=viva;
+  if(viva){const s=(1-.4*q)*(.85+.3*sorte(Math.floor(passou/1.2),9));CENT.poe(0,C.vela[0],VELA,s*15,[.30,.52,1],.55);CENT.poe(1,C.vela[0],VELA,s*6,[.75,.88,1],.95);CENT.poe(2,C.vela[0],VELA,s*2.6,[1,1,1],1);CENT.pronto()}
+  return corrido?W.real.value*.35:luz*Math.sqrt(x)}
 /* Para a linha do ciclo (app.js): os ângulos deste instante. */
 const marcos=()=>({faisca:E.fogo,gasolina:E.corta?null:INJETA?E.injeta:[0,205],adm:ADM,esc:ESC,corta:E.corta});
-return{grupo,poe,marcos}};
+return{grupo,vol,poe,poeDentro,marcos}};

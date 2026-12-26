@@ -115,18 +115,14 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
     <!-- Só na tela Ligar o motor: o que mostrar, velocidade da imagem, som e os dados da marcha -->
     <div class="por-cima so-func" id="por-cima">
       <div class="abas" id="vistas" role="group" aria-label="O que mostrar">
-        <button type="button" data-v="fechado">Fechado</button><button type="button" data-v="dentro" aria-label="Por dentro"><span class="longo">Por dentro</span><span class="curto">Dentro</span></button><button type="button" data-v="queima">Queima</button><button type="button" data-v="cambio" aria-label="Só o câmbio"><span class="longo">Só o câmbio</span><span class="curto">Câmbio</span></button>
+        <button type="button" data-v="fechado">Fechado</button><button type="button" data-v="dentro" aria-label="Por dentro"><span class="longo">Por dentro</span><span class="curto">Dentro</span></button><button type="button" data-v="cambio" aria-label="Só o câmbio"><span class="longo">Só o câmbio</span><span class="curto">Câmbio</span></button>
       </div>
       <button type="button" class="so-icone" id="f-som" title="Som" aria-pressed="true" aria-label="Som"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="ondas" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     </div>
-    <!-- Só na vista Queima: o momento e a linha do ciclo, com a gasolina (amarelo) e a faísca (azul) -->
-    <div class="ciclo so-func" id="ciclo" hidden><strong id="c-nome"></strong><span id="c-texto"></span>
-      <div class="c-linha" aria-hidden="true"><i>Admissão</i><i>Compressão</i><i>Queima</i><i>Escape</i><b id="c-bico"></b><b id="c-vela"></b><b id="c-agora"></b></div></div>
-    <p class="c-nota so-func" id="c-nota" hidden>Cores ilustrativas</p>
     <!-- A câmera lenta e, quando ligada, o quanto -->
     <div class="so-func" id="bloco-lento">
       <button type="button" id="f-devagar" aria-pressed="false"><span>Câmera lenta</span><i class="chave" aria-hidden="true"></i></button>
-      <label id="lento-quanto"><input type="range" id="f-lento" min="50" max="400" step="10" value="200" aria-label="Quanto mais devagar"><output id="f-lento-v" for="f-lento"></output></label>
+      <label id="lento-quanto"><input type="range" id="f-lento" min="40" max="200" step="10" value="40" aria-label="Quanto mais devagar"><output id="f-lento-v" for="f-lento"></output></label>
     </div>
     <div class="dados-marcha so-func" id="f-dados" hidden>
       <p id="f-marcha"></p>
