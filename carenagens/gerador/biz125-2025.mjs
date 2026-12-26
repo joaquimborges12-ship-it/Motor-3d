@@ -14,6 +14,7 @@ par('pisca_favo','preto_brilho',B.favoPisca(),30);
 poe('capa_farol','pintura',B.capaFarol(),40);
 poe('farol_lente','vidro',B.lenteFarol(),50);
 poe('farol_refletor','cromo',B.refletorFarol(),20);
+poe('farol_costas','preto',B.lenteFarol(37).move(([x,y,z])=>[x,y,z*.98]),30);
 const capa=B.capaTras();poe('capa_tras','escudo',capa,30);
 poe('visor','visor_biz25',B.vidroPainel(),50);poe('aro_visor','inox',B.aroPainel(),40);poe('botoes_painel','textura_cg2',B.botoesPainel(),30);
 poe('etiqueta_freio','visor_freio',B.etiquetaFreio(capa),40);poe('selo_painel','preto_brilho',B.seloPainel(capa),30);

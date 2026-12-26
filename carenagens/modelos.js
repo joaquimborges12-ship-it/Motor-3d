@@ -616,7 +616,7 @@ window.MODELOS=[
   {id:'paralama_traseiro',grupo:'Traseira',nome:'Para-lama traseiro',outros:'rabeta de baixo',masc:1,malhas:['paralama_traseiro'],texto:'Peça preta comprida, com o suporte da placa.'}
  ],
  cores:[
-  {id:'azul-ex',nome:'Azul (EX)',bola:'#24477a',metal:.5,fosca:3,pintura:'#1b3558',pintura2:'#1b3558',bico:'#1b3558',rabeta:'#1b3558',lateral:'#1b3558',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'ex',letra:'#8a7650'},
+  {id:'azul-ex',nome:'Azul (EX)',bola:'#24477a',metal:.5,fosca:3,pintura:'#2a4362',pintura2:'#2a4362',bico:'#2a4362',rabeta:'#2a4362',lateral:'#2a4362',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'ex',letra:'#8a7650'},
   {id:'vermelha-ex',nome:'Vermelha (EX)',bola:'#c01018',metal:.25,pintura:'#b30d14',pintura2:'#b30d14',bico:'#b30d14',rabeta:'#b30d14',lateral:'#b30d14',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'ex',letra:'#e8dcc0'},
   {id:'branca-ex',nome:'Branca (EX)',bola:'#f1f2f2',bola2:'#a47d44',pintura:'#ecedee',pintura2:'#ecedee',bico:'#ecedee',rabeta:'#ecedee',lateral:'#ecedee',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:'#735c36',plasticoFosco:1,escudo:'#6b5534',balanca:'preta',versao:'ex',letra:'#2b0f12'},
   {id:'vermelha-es',nome:'Vermelha (ES)',bola:'#cf1a1c',pintura:'#c4151a',pintura2:'#c4151a',bico:'#c4151a',rabeta:'#c4151a',lateral:'#c4151a',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'es',letra:'#1a1214',pingo:'#3a0c10'},
