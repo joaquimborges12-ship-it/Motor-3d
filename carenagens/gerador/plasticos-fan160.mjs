@@ -155,13 +155,13 @@ function piscasFan(add){
 }
 /* O farol é o da Titan, 9 mm mais baixo e mais estreito embaixo, como na foto da Fan */
 const noFarol=m=>m.move(p=>[p[0],p[1]-9,p[2]*mix(.8,.96,lim((p[1]-785)/150))]);
-export function restoFan160(solta){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a)),baixo=(id,mat,q,a)=>add(id,mat,noFarol(q),a);
+export function restoFan160(solta,{banco:alarga=.42}={}){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a)),baixo=(id,mat,q,a)=>add(id,mat,noFarol(q),a);
   farol(baixo);painel160(add);piscasFan(add);
   traseira((id,mat,q,a)=>{if(!/^lanterna|^miolo_rabeta|^suporte_placa|^luz_placa/.test(id))add(id,mat,q,a)});lanternaFan(add);const cx=caixaArFan();add('caixa_ar','textura_cg2',cx.corpo,24);add('janela_ar','furo',cx.furo);add('janela_ar_parede','preto',cx.parede);
   add('miolo_rabeta','preto_fosco',placa([[-236,868],[-190,864],[-60,800],[90,722],[170,704],[60,672],[-30,690],[-120,736],[-190,768],[-214,786]],-54,54,{ch:16}),40);
   /* fundo preto entre o banco e as rabetas */
   {const T=[[-236,858,84],[-150,838,110],[-78,814,134],[-10,790,148],[51,764,150],[107,741,146],[184,712,140]];add('base_banco','preto_fosco',grade((s,v)=>{const i=Math.min(5,Math.floor(s*6)),f=s*6-i;return [mix(T[i][0],T[i+1][0],f),mix(T[i][1],T[i+1][1],f),mix(-1,1,v)*mix(T[i][2],T[i+1][2],f)]},12,4))}
-  add('banco','banco',banco().move(p=>{const k=lim((-20-p[0])/120);const b=lim((p[0]-405)/40)*lim((p[1]-745)/45);return [p[0]-8*k,p[1]+7*k,p[2]*(1+.42*b)]}),60);for(const s of [1,-1])add('alca'+s,'preto_brilho',s>0?alcaFan():alcaFan().espelhada(),44);return o}
+  add('banco','banco',banco().move(p=>{const k=lim((-20-p[0])/120);const b=lim((p[0]-405)/40)*lim((p[1]-745)/45);return [p[0]-8*k,p[1]+7*k,p[2]*(1+alarga*b)]}),60);for(const s of [1,-1])add('alca'+s,'preto_brilho',s>0?alcaFan():alcaFan().espelhada(),44);return o}
 
 export function plasticosFan160({poe,par}){
   const tq=tanqueFan();poe('tanque','tanque',tq.corpo,60);poe('aro_tanque','metal',tq.tampa.aro,34);poe('tampa_tanque','grafite',tq.tampa.tampa,34);
