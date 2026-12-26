@@ -5,6 +5,13 @@ window.FICHA={fonte:"Medidas e apertos do manual de serviço da Biz 125 KS, ES e
 geral:[["Folga das válvulas","Admissão 0,10 mm e escape 0,10 mm, com o motor frio"],["Vela","CPR6EA-9 (NGK) ou U20EPR9 (Denso), folga de 0,80 a 0,90 mm. Opcional: CPR7EA-9 ou U22EPR9"],["Óleo do motor","0,7 litro na troca e 0,9 litro com o motor desmontado. SAE 20W-50, API SF"],["Marcha lenta","1.400 ± 100 rpm"],["Compressão","1.265 kPa (12,9 kgf/cm²) a 700 rpm"],["Pressão da gasolina","294 kPa (3,0 kgf/cm²) em marcha lenta"],["Ponto de ignição","10° antes do PMS a 1.400 rpm"]],
 padrao:[["Parafuso e porca sextavados",[["5 mm","5,2 N.m"],["6 mm","10 N.m"],["8 mm","22 N.m"],["10 mm","34 N.m"],["12 mm","54 N.m"]]],["Parafuso Phillips",[["5 mm","4,2 N.m"],["6 mm","9,0 N.m"]]],["Parafuso e porca com flange",[["6 mm de cabeça pequena","10 N.m"],["6 mm (as outras)","12 N.m"],["8 mm","27 N.m"],["10 mm","39 N.m"]]]],
 pecas:{
+colar_primario:{"c":[["23911-KPH-900","",["Biz 125"]]],"s":[125]},
+parafusos_motor_partida:{"c":[["90032-GHR-700","6 x 25 mm",["Biz 125"]]],"s":[125]},
+parafusos_tampa_esq:{"c":[["90040-GHR-700","6 x 25 mm",["Biz 125"]],["90040-GHR-710","6 x 28 mm",["Biz 125"]],["90040-GHR-740","6 x 35 mm",["Biz 125"]]],"s":[125]},
+rol_prim_e:{"c":[["91013-KSS-900","6001, 12 x 28 x 8 mm",["Biz 125"]],["91013-KSS-901","6001, 12 x 28 x 8 mm",["Biz 125"]]],"s":[125]},
+rol_sec_d:{"c":[["91014-KSS-900","6201, 12 x 32 x 10 mm",["Biz 125"]]],"s":[125]},
+rol_sec_e:{"c":[["91015-KSS-900","6203, 17 x 40 x 12 mm",["Biz 125"]],["91015-KSS-901","6203, 17 x 40 x 12 mm",["Biz 125"]]],"s":[125]},
+rol_prim_d:{"c":[["91015-KSS-900","6203, 17 x 40 x 12 mm",["Biz 125"]],["91015-KSS-901","6203, 17 x 40 x 12 mm",["Biz 125"]]],"s":[125]},
 aneltrava_m3:{"c":[["90603-KSS-900","17 mm",["Pop 100","Biz 125"]]],"s":[100,125]},
 aneltrava_c4:{"c":[["90605-KSS-900","20 mm",["Biz 125"]]],"s":[125]},
 arruela_m3a:{"c":[["90461-115-000","17 mm",["Biz 125"]]],"s":[125]},
