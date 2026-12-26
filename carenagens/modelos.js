@@ -623,7 +623,7 @@ window.MODELOS=[
  sai:{lateral:[0,0,.36],rabeta:[-.14,-.02,.26],rabeta_central:[-.26,.14,0],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
  pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada comprida, uma de cada lado, do farol até embaixo do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
   ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Peça preta brilhante, em cima do farol. A Pop não tem bico: a peça da frente é esta.'}],
-  ['paralama_dianteiro',{texto:'Peça pintada única, com a ponta comprida e uma aba larga de cada lado, por fora das bengalas.'}],
+  ['paralama_dianteiro',{alvo:[1190,672,30],texto:'Peça pintada única: a ponta comprida, as duas abas por fora das bengalas e a saia que desce atrás da roda.'}],
   ['rabeta',{cor:0,par:1,outros:'tampa lateral traseira',texto:'Plástico preto sem pintura, um de cada lado, embaixo do banco e em volta da lanterna. A seta de trás encaixa nele.'}],
   ['rabeta_central',{grupo:'Traseira',nome:'Tampa central da rabeta',outros:'tampa traseira central',malhas:['rabeta_central'],texto:'Tampa preta pequena, entre os dois lados da rabeta, em cima da lanterna.'}],
   ['paralama_traseiro',{texto:'Plástico preto que desce atrás da roda. Segura a placa e o refletor.'}]),
@@ -641,7 +641,7 @@ window.MODELOS=[
  sai:{lateral:[0,0,.36],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
  pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada comprida, uma de cada lado, do farol até embaixo do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
   ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Peça preta brilhante, em cima do farol. É o mesmo visor de 2011 em diante.'}],
-  ['paralama_dianteiro',{texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
+  ['paralama_dianteiro',{alvo:[1190,672,30],texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
   ['paralama_traseiro',{texto:'Plástico preto que começa embaixo do banco e desce atrás da roda. Segura a placa.'}]),
  cores:[
   {id:'vermelha-2013',nome:'Vermelha, 2013 e 2014',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,nome100:'#f3f3f3',traco1:'#f3f3f3',traco2:'#17181a'},
@@ -657,7 +657,7 @@ window.MODELOS=[
  sai:{lateral:[0,0,.36],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
  pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada, uma de cada lado, do farol até a ponta do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
   ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Fica em cima do farol. Em 2007 vem na cor da moto, de 2008 em diante é preto brilhante.'}],
-  ['paralama_dianteiro',{texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
+  ['paralama_dianteiro',{alvo:[1190,672,30],texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
   ['paralama_traseiro',{texto:'Plástico preto que começa embaixo do banco e desce atrás da roda. Segura a placa.'}]),
  cores:[
   {id:'amarela',nome:'Amarela, 2007',bola:'#e3d400',pintura:'#ddd000',pintura2:'#ddd000',bico:'#ddd000',escape:'cromado',versao:'es',mola:'#e6a400',banco:ASSENTO},
