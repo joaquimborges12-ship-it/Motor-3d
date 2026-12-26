@@ -16,8 +16,8 @@ const tinta=f=>`style="--a:${cena.CORES[f.cores[0]]};--b:${cena.CORES[f.cores[1]
 const semParenteses=t=>t.replace(/ \(.*\)/,'');
 /* "bateria.mais" → "Bateria, positivo"; "ecm.12" → "Módulo, pino 12, fio amarelo". Quando a numeração do conector não é a do manual (nota), vale só a cor do fio */
 const PINO={mais:'positivo',menos:'negativo',terra:'terra',sinal:'sinal',comando:'comando',entrada:'entrada',saida:'saída'};
-function ponta(t,comCor){if(emenda.has(t))return emenda.get(t).nome;const [a,b]=t.split('.'),k=con.get(a),c=peca.get(a);if(!k&&!c)return t;
-  const f=comCor&&(fio.get(k?.pinos?.find(p=>+p.n===+b)?.fio)||D.fios.find(f=>f.de===t||f.para===t));
+function ponta(t,comCor,qual){if(emenda.has(t))return emenda.get(t).nome;const [a,b]=t.split('.'),k=con.get(a),c=peca.get(a);if(!k&&!c)return t;
+  const f=comCor&&(fio.get(qual)||fio.get(k?.pinos?.find(p=>+p.n===+b)?.fio)||D.fios.find(f=>f.de===t||f.para===t));
   const n=k?(k.nota&&f?'':'pino '+b):/^\d+$/.test(b)?'pino '+b:c.pinos.length>1&&PINO[b]||'';
   return [semParenteses((k||c).nome).replace(/, \d+ vias?$/,''),a==='terra_chassi'?'':n,f&&a!=='bateria'&&a!=='terra_chassi'?'fio '+corDoFio(f).toLowerCase():''].filter(Boolean).join(', ')}
 /* O conector e o número por onde um fio entra numa peça */
@@ -72,7 +72,7 @@ function telaLista(){painel.innerHTML=`${aviso()}<h2>Elétrica da ${esc(moto.nom
   cena.pinta(null,null);nomes.poe([])}
 function telaCircuito(c,aba,item){const testes=testesDe(c),L=caminho(c),emTeste=aba==='testes'&&testes.length;let corpo;const luz=aceso(c);
   if(emTeste){const t=testes.find(t=>t.id===item)||testes[0];
-    corpo=`<div class="testes">${testes.map(x=>`<section class="teste"><h3><button type="button" data-teste="${x.id}" aria-expanded="${x===t}">${esc(x.nome)}<i aria-hidden="true"></i></button></h3>${x===t?`<div>${x.aviso?`<p class="cuidado">${esc(x.aviso)}</p>`:''}<p class="valor">${esc(x.esperado)}</p><ul class="onde"><li class="vermelha">Ponta vermelha: ${esc(ponta(x.vermelha,1))}</li><li class="preta">Ponta preta: ${esc(ponta(x.preta,1))}</li></ul>${x.escala?`<p>Multímetro em ${esc(x.escala[0].toLowerCase()+x.escala.slice(1))}.</p>`:''}${x.preparo?.length?`<ul class="antes">${x.preparo.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${x.porque?`<p class="fraco">${esc(x.porque)}</p>`:''}</div>`:''}</section>`).join('')}</div>`;
+    corpo=`<div class="testes">${testes.map(x=>`<section class="teste"><h3><button type="button" data-teste="${x.id}" aria-expanded="${x===t}">${esc(x.nome)}<i aria-hidden="true"></i></button></h3>${x===t?`<div>${x.aviso?`<p class="cuidado">${esc(x.aviso)}</p>`:''}<p class="valor">${esc(x.esperado)}</p><ul class="onde"><li class="vermelha">Ponta vermelha: ${esc(ponta(x.vermelha,1,x.fio_vermelha))}</li><li class="preta">Ponta preta: ${esc(ponta(x.preta,1,x.fio_preta))}</li></ul>${x.escala?`<p>Multímetro em ${esc(x.escala[0].toLowerCase()+x.escala.slice(1))}.</p>`:''}${x.preparo?.length?`<ul class="antes">${x.preparo.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${x.porque?`<p class="fraco">${esc(x.porque)}</p>`:''}</div>`:''}</section>`).join('')}</div>`;
     /* medindo, a corrente não anda: muitos testes são com a chave desligada */for(const [k,v] of luz.fios)luz.fios.set(k,{...v,parado:true});cena.pinta(luz,null);nomes.poe([]);mostraPontas(t)}
   else{const it=item&&itemDe(c,item);corpo=`<ol class="caminho">${L.map((x,i)=>{const id=x.peca||x.fio,eu=x===it,o=x.peca?peca.get(id)||con.get(id):fio.get(id);
       return x.peca?`<li class="peca${eu?' este':''}"><button type="button" data-item="${id}" aria-expanded="${eu}"><i>${x.n}</i><strong>${esc(semParenteses(o.nome))}</strong>${x.nota?`<small>${esc(x.nota)}</small>`:''}</button>${eu?`<div class="mais">${detalhePeca(o)}</div>`:''}</li>`
