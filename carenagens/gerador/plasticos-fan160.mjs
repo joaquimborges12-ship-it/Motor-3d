@@ -1,5 +1,5 @@
 // Carenagens e tanque da CG 160 Fan de 2022 a 2024, mais o que fica junto delas (farol, painel, banco, alças, lanterna, piscas).
-// Cada peça é uma gaiola de pontos em mm (casco.mjs), com o lado direito medido no cruzamento de três fotos oficiais (U, W e V em fotocg.mjs). O farol, o para-lama e o painel são os mesmos da Titan.
+// Cada peça é uma gaiola de pontos em mm (casco.mjs), com o lado direito medido no cruzamento de três fotos oficiais (P, N e K em fotocg.mjs). O farol, o para-lama e o painel são os mesmos da Titan.
 import {casco} from './casco.mjs';
 import {allen,caixa,cil,circulo,curva,grade,lim,Malha,mix,placa,soma,sub,torno,tubo,uni} from './geo.mjs';
 import {linhas,seq,uvLado,naChapa,cunha,fura,paralama,banco,traseira,farol,painel160} from './plasticos-titan160.mjs';
@@ -51,7 +51,7 @@ export function abaInternaFan(){
   for(const [i,l] of [[1,1.5],[3,1.7]]){const A=q=>[0,1].map(k=>curva(E.map((p,j)=>[j,p[k]]))(q)),B=q=>[0,1].map(k=>curva(G.map((p,j)=>[j,p[k]]))(q));
     a.junta(grade((s,t)=>{const q=i+l*s,e=A(q),g=B(q),p=[mix(e[0],g[0],mix(0,.62*Math.sin(Math.PI*Math.min(1,s*.9+.1)),t)),mix(e[1],g[1],mix(0,.62*Math.sin(Math.PI*Math.min(1,s*.9+.1)),t))];return [...p,naChapa(base,p)+mix(9,1.5,t)]},16,4))}
   /* respiro da frente: parede preta atrás da borda da aba, com duas travessas */
-  const o=[[1018,786,196],[1032,742,200],[1050,710,195],[1066,685,186],[1084,670,168]],n=[[1022,784,112],[1044,742,112],[1062,709,112],[1077,684,112],[1090,668,112]],R=curva(o.map((p,j)=>[j,j])),at=(l,q)=>[0,1,2].map(k=>curva(l.map((p,j)=>[j,p[k]]))(q));
+  const o=[[1018,786,196],[1032,742,200],[1050,710,195],[1066,685,186],[1084,670,168]],n=[[994,784,112],[1010,742,112],[1028,709,112],[1045,685,112],[1062,669,112]],R=curva(o.map((p,j)=>[j,j])),at=(l,q)=>[0,1,2].map(k=>curva(l.map((p,j)=>[j,p[k]]))(q));
   a.junta(grade((s,t)=>{const p=at(o,R(4*s)),q=at(n,4*s);return [0,1,2].map(k=>mix(p[k],q[k],t))},20,4));
   for(const q of [1.1,2.2])a.junta(grade((s,t)=>{const p=at(o,q+.2*s),r=at(n,q+.2*s),w=[0,1,2].map(k=>mix(p[k],r[k],t));return [w[0]+4*Math.sin(Math.PI*s),w[1],w[2]]},4,3));
   return a;
@@ -149,13 +149,13 @@ const PD=[FURO[0]+18,FURO[1]+4,184],PT=[-168,759,148];
 function piscasFan(add){
   for(const [n,c,d,L,e] of [['diant',PD,1,78,1.02],['tras',PT,-1,80,1]])for(const s of [1,-1]){const p=piscaFan(c,s,d,L,e),cx=c[0]-d*4;
     add(`pisca_${n}${s}`,'preto',J(p.cor,n==='diant'?J(torno([FURO[0],FURO[1],s*136],[.05,0,s],[[27,-10],[27,6],[25,8.5],[22,9]],40),cil([FURO[0],FURO[1],s*122],[FURO[0]+3,FURO[1],s*154],23.5,36,22),cil([FURO[0]+3,FURO[1],s*152],[cx,c[1],s*(c[2]+3)],21,32,19)):cil([cx,c[1],s*90],[cx,c[1],s*(c[2]+3)],14,28,17),cil([cx,c[1],s*96],[cx,c[1],s*118],21,28,19)),44);
-    add(`pisca_fundo_${n}${s}`,'cromo',p.fundo,30);add(`pisca_lente_${n}${s}`,'cristal',p.len,30);add(`pisca_lamp_${n}${s}`,'ambar',p.lamp)}
+    add(`pisca_fundo_${n}${s}`,'refletor_pisca',p.fundo,30);add(`pisca_lente_${n}${s}`,'cristal',p.len,30);add(`pisca_lamp_${n}${s}`,'bulbo',p.lamp)}
 }
 /* O farol é o da Titan, 9 mm mais baixo e mais estreito embaixo, como na foto da Fan */
 const noFarol=m=>m.move(p=>[p[0],p[1]-9,p[2]*mix(.8,.96,lim((p[1]-785)/150))]);
 export function restoFan160(solta){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a)),baixo=(id,mat,q,a)=>add(id,mat,noFarol(q),a);
   farol(baixo);painel160(add);piscasFan(add);
-  traseira((id,mat,q,a)=>{if(!/^lanterna|^miolo_rabeta|^suporte_placa|^luz_placa/.test(id))add(id,mat,q,a)});lanternaFan(add);const cx=caixaArFan();add('caixa_ar','textura_cg',cx.corpo,24);add('janela_ar','furo',cx.furo);add('janela_ar_parede','preto',cx.parede);
+  traseira((id,mat,q,a)=>{if(!/^lanterna|^miolo_rabeta|^suporte_placa|^luz_placa/.test(id))add(id,mat,q,a)});lanternaFan(add);const cx=caixaArFan();add('caixa_ar','textura_cg2',cx.corpo,24);add('janela_ar','furo',cx.furo);add('janela_ar_parede','preto',cx.parede);
   add('miolo_rabeta','preto_fosco',placa([[-236,868],[-190,864],[-60,800],[90,722],[170,704],[60,672],[-30,690],[-120,736],[-190,768],[-214,786]],-54,54,{ch:16}),40);
   /* fundo preto entre o banco e as rabetas */
   {const T=[[-236,858,84],[-150,838,110],[-78,814,134],[-10,790,148],[51,764,150],[107,741,146],[184,712,140]];add('base_banco','preto_fosco',grade((s,v)=>{const i=Math.min(5,Math.floor(s*6)),f=s*6-i;return [mix(T[i][0],T[i+1][0],f),mix(T[i][1],T[i+1][1],f),mix(-1,1,v)*mix(T[i][2],T[i+1][2],f)]},12,4))}

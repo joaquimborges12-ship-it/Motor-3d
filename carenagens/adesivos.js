@@ -19,19 +19,17 @@ const colmeia=(x,cor,p)=>{area(x,cor,p);x.save();x.beginPath();p.forEach((q,i)=>
 const N160=[[[4,9.3],[1,12.6],[20,12.6],[20,0],[8,0],[8,9.3]],
   [[27,12.6],[60,12.6],[60,9.6],[36,9.6],[36,7.8],[55,7.8],[59,5.8],[59,2],[55,0],[27,0],[23,2],[23,10.6]],[[35,5],[47,5],[47,2.8],[35,2.8]],
   [[63,12.6],[96,12.6],[101,10.4],[101,2.4],[96,0],[63,0]],[[75,9.6],[89,9.6],[89,3],[75,3]]];
-function numero160(x,u,v,ang,larg,cor,esq){x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(larg,0);x.scale(-1,1)}x.fillStyle=cor;x.beginPath();
-  for(const l of N160){l.forEach(([a,h],i)=>x[i?'lineTo':'moveTo'](a*larg/114+h*.95,-h));x.closePath()}x.fill('evenodd');x.restore()}
-/* O 160 da tampa da Bros 160 de 2015: três blocos chanfrados, traçados na foto. Ponto de apoio em (272,291), inclinação .46 */
-const B160=[[[264.6,274.7],[271.2,275.3],[289.2,284.2],[282.3,288],[272.3,290.7],[266.6,284],[272.3,279.9]],[[278.9,293.2],[286.9,287.9],[297.7,288.2],[330.8,306.8],[323.4,307.5],[301,294.1],[298.5,295.2],[325,310],[317.7,311.5],[305.4,310.8]],[[293.5,296.8],[296.5,296.5],[308.5,303.5],[303.8,302.7]],[[319.7,315],[328.5,310.4],[340,311.2],[363,324.2],[370,330],[360.8,334.2],[351.5,333.2]],[[333.4,319.6],[338.5,317],[343.8,316.8],[356.2,324],[351.5,326],[343.8,325.8]]];
-function numero160b(x,u,v,ang,sx,sy,cor,esq){x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(108*sx,0);x.scale(-1,1)}x.scale(sx,sy);x.rotate(-.46);x.translate(-272,-291);x.fillStyle=cor;x.beginPath();for(const l of B160){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}x.fill('evenodd');x.restore()}
-/* O nome grande da laranja: começa no tanque e termina na aba, por isso as duas peças usam o mesmo desenho */
-const BROS_LARANJA=[ /* cada letra: contorno e rasgos brancos, traçados na foto; largura e altura de 0 a 1, antes de deitar */
- [[[0,0],[.89,0],[.97,.14],[.97,.4],[.91,.5],[1,.62],[1,1],[0,1]],[[0,.58],[.55,.58],[.59,.7],[0,.7]],[[.2,.27],[.55,.27],[.59,.39],[.2,.39]]],
- [[[0,0],[.27,0],[.36,.3],[.57,.3],[.68,0],[.97,0],[.89,.28],[1,.46],[1,1],[0,1]],[[0,.55],[.58,.55],[.62,.67],[0,.67]]],
- [[[0,.16],[.07,0],[.93,0],[1,.14],[1,.84],[.93,1],[.07,1],[0,.86]],[[.24,.33],[.68,.33],[.76,.47],[.76,.68],[.32,.68],[.24,.54]]],
- [[[0,0],[.91,0],[1,.14],[1,1],[.08,1],[0,.86]],[[.22,.6],[1,.6],[1,.72],[.22,.72]],[[0,.28],[.74,.28],[.78,.4],[0,.4]]]];
-const brosGrande=(x,c,esq)=>{const L=198,H=14.5,p=L/4,l=p-2;x.save();x.translate(476,283.5);x.rotate(-.134);if(esq){x.translate(L,0);x.scale(-1,1)}x.transform(1,0,esq?.7:-.7,1,0,0);x.fillStyle=c.pintura2;
-  BROS_LARANJA.forEach((f,i)=>{const k=i;x.beginPath();for(const t of f){t.forEach(([a,h],n)=>x[n?'lineTo':'moveTo'](k*p+a*l,-h*H));x.closePath()}x.fill('evenodd')});x.restore()};
+const ZERO160=[[66,12.6],[96,12.6],[101,10.4],[101,2.4],[96,0],[68,0],[63,2.2],[63,10.6]];
+function numero160(x,u,v,ang,larg,cor,esq,redondo){x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(larg,0);x.scale(-1,1)}x.fillStyle=cor;x.beginPath();
+  for(const n of N160){const l=redondo&&n===N160[3]?ZERO160:n;l.forEach(([a,h],i)=>x[i?'lineTo':'moveTo'](a*larg/114+h*.95,-h));x.closePath()}x.fill('evenodd');x.restore()}
+/* O nome da Titan em letras cheias, largas e bem deitadas. Altura 1, antes de deitar; o contorno é opcional */
+const TITAN=[[0,[[0,1],[2,1],[2,.75],[1.27,.75],[1.27,0],[.7,0],[.7,.75],[0,.75]]],[2.12,[[0,1],[.57,1],[.57,0],[0,0]]],[2.8,[[0,1],[2,1],[2,.75],[1.27,.75],[1.27,0],[.7,0],[.7,.75],[0,.75]]],
+  [4.62,[[0,0],[.86,1],[2,1],[2,0],[1.45,0],[1.45,.25],[.84,.25],[.62,0]],[[1.04,.48],[1.45,.48],[1.45,.75],[1.27,.75]]],[6.74,[[0,0],[0,1],[.68,1],[1.5,.4],[1.5,1],[2.06,1],[2.06,0],[1.4,0],[.56,.62],[.56,0]]]];
+function nomeTitan(x,u,v,ang,alt,larg,cor,esq,deita=.86,fora,borda=0){x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(larg,0);x.scale(-1,1)}const k=larg/8.8;x.beginPath();
+  for(const [d,...f] of TITAN)for(const l of f){l.forEach(([a,h],i)=>x[i?'lineTo':'moveTo']((a+d)*k+h*alt*deita,-h*alt));x.closePath()}
+  if(fora){x.strokeStyle=fora;x.lineWidth=borda*2;x.lineJoin='miter';x.miterLimit=3;x.stroke()}x.fillStyle=cor;x.fill('evenodd');x.restore()}
+/* Selo do freio combinado: letra pequena e deitada; nas motos claras vem dentro de uma tarja preta */
+function seloFreio(x,u,v,ang,cor,fundo,esq){x.save();x.translate(u,v);x.rotate(ang);area(x,fundo,[[-5,-3],[3,-9.5],[75,-9.5],[80,-6],[72,2.6],[0,2.6]]);if(esq){x.translate(75,0);x.scale(-1,1)}x.fillStyle=cor;x.font='italic 900 9.2px Arial,Helvetica,sans-serif';x.textBaseline='alphabetic';const t='Combi Brake',l=x.measureText(t).width;x.translate(5,-.6);x.scale(64/l,1);x.fillText(t,0,0);x.restore()}
 /* Titan 160 de 2016 a 2021. Cada cor tem o desenho do seu ano (c.ano): a = 2016 e 2017, b = 2018, c = 2019 e 2020, d = 25 anos e Titan S */
 const plano=l=>l.map(([a,b])=>[a,1100-b]),fio=(x,cor,l,p)=>{if(!cor)return;x.strokeStyle=cor;x.lineWidth=l;x.lineJoin='miter';x.miterLimit=8;x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.stroke()};
 const recorta=(x,p,fn)=>{x.save();x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath();x.clip();fn();x.restore()};
@@ -47,6 +45,17 @@ const LINHA_C=[[[230,403],[350,421],[446,440],[458,438],[550,398],[646,357],[722
 const FAIXAS_A=[[[507,604],[534,635],[549,656],[565,674],[584,695],[604,711],[624,725],[644,738],[664,751],[684,765],[664,764],[644,762],[626,750],[609,737],[591,723],[574,707],[557,689],[540,664],[523,634]],[[525,596],[546,617],[566,639],[586,655],[607,668],[626,680],[645,690],[665,699],[685,707],[704,715],[724,723],[744,731],[766,741],[788,750],[810,761],[832,771],[855,783],[878,795],[847,816],[826,809],[805,803],[785,797],[760,789],[735,780],[710,772],[692,757],[674,743],[655,731],[636,719],[617,707],[598,693],[579,675],[561,652],[543,624]],[[594,677],[615,689],[636,699],[658,707],[679,715],[701,722],[722,729],[744,737],[765,746],[786,756],[807,765],[828,776],[849,787],[871,799],[852,817],[828,811],[805,802],[782,794],[760,786],[737,778],[719,765],[702,752],[684,741],[666,729],[648,718],[630,706],[612,693]],[[701,717],[723,721],[744,724],[763,731],[782,738],[759,735],[737,731],[719,724]]];
 /* Nome com contorno, em letra larga */
 const nome=(x,txt,u,v,ang,alt,larg,cor,fora,esq,junto=.93)=>{for(const [k,g] of [[fora,.62],[cor,.42]])letreiro(x,txt,u,v,ang,alt,larg,k,esq,g,.5,junto)};
+/* O 160 da tampa da Bros 160 de 2015: três blocos chanfrados, traçados na foto. Ponto de apoio em (272,291), inclinação .46 */
+const B160=[[[264.6,274.7],[271.2,275.3],[289.2,284.2],[282.3,288],[272.3,290.7],[266.6,284],[272.3,279.9]],[[278.9,293.2],[286.9,287.9],[297.7,288.2],[330.8,306.8],[323.4,307.5],[301,294.1],[298.5,295.2],[325,310],[317.7,311.5],[305.4,310.8]],[[293.5,296.8],[296.5,296.5],[308.5,303.5],[303.8,302.7]],[[319.7,315],[328.5,310.4],[340,311.2],[363,324.2],[370,330],[360.8,334.2],[351.5,333.2]],[[333.4,319.6],[338.5,317],[343.8,316.8],[356.2,324],[351.5,326],[343.8,325.8]]];
+function numero160b(x,u,v,ang,sx,sy,cor,esq){x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(108*sx,0);x.scale(-1,1)}x.scale(sx,sy);x.rotate(-.46);x.translate(-272,-291);x.fillStyle=cor;x.beginPath();for(const l of B160){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}x.fill('evenodd');x.restore()}
+/* O nome grande da laranja: começa no tanque e termina na aba, por isso as duas peças usam o mesmo desenho */
+const BROS_LARANJA=[ /* cada letra: contorno e rasgos brancos, traçados na foto; largura e altura de 0 a 1, antes de deitar */
+ [[[0,0],[.89,0],[.97,.14],[.97,.4],[.91,.5],[1,.62],[1,1],[0,1]],[[0,.58],[.55,.58],[.59,.7],[0,.7]],[[.2,.27],[.55,.27],[.59,.39],[.2,.39]]],
+ [[[0,0],[.27,0],[.36,.3],[.57,.3],[.68,0],[.97,0],[.89,.28],[1,.46],[1,1],[0,1]],[[0,.55],[.58,.55],[.62,.67],[0,.67]]],
+ [[[0,.16],[.07,0],[.93,0],[1,.14],[1,.84],[.93,1],[.07,1],[0,.86]],[[.24,.33],[.68,.33],[.76,.47],[.76,.68],[.32,.68],[.24,.54]]],
+ [[[0,0],[.91,0],[1,.14],[1,1],[.08,1],[0,.86]],[[.22,.6],[1,.6],[1,.72],[.22,.72]],[[0,.28],[.74,.28],[.78,.4],[0,.4]]]];
+const brosGrande=(x,c,esq)=>{const L=198,H=14.5,p=L/4,l=p-2;x.save();x.translate(476,283.5);x.rotate(-.134);if(esq){x.translate(L,0);x.scale(-1,1)}x.transform(1,0,esq?.7:-.7,1,0,0);x.fillStyle=c.pintura2;
+  BROS_LARANJA.forEach((f,i)=>{const k=i;x.beginPath();for(const t of f){t.forEach(([a,h],n)=>x[n?'lineTo':'moveTo'](k*p+a*l,-h*H));x.closePath()}x.fill('evenodd')});x.restore()};
 /* FAN CG 160 da tampa lateral de 2022 a 2024, contorno por contorno, em mm */
 const FAN={F:[[312.8,445.2],[394.7,473.3],[378.6,472.0],[337.1,457.8],[330.6,459.2],[362.4,470.4],[348.6,469.4],[323.0,460.8],[311.2,463.1],[287.3,458.2],[318.7,451.3]],A:[[339.7,472.3],[409.2,477.6],[424.9,483.8],[400.5,493.0],[386.8,488.4],[404.4,482.0],[369.0,479.2],[386.8,485.3],[373.9,484.3]],N:[[405.3,494.7],[430.3,485.2],[444.6,489.8],[451.5,504.8],[468.8,498.5],[494.2,508.2],[478.6,506.7],[459.1,513.8],[443.3,508.6],[434.8,493.0],[419.7,500.0]],H:[[319.8,479.1],[323.1,476.5],[329.9,475.8],[372.3,489.8],[378.0,497.1],[371.5,500.3],[366.7,499.7],[324.9,485.7]],C:[[332.0,482.5],[333.2,481.3],[337.3,481.2],[350.8,485.0],[347.9,486.0],[347.5,489.7],[334.9,485.6]],G:[[354.4,490.2],[356.9,488.9],[360.9,488.5],[374.7,493.5],[364.2,491.2],[361.8,491.9],[365.8,493.9],[363.4,494.6],[356.9,493.2]],u:[[388.5,497.5],[397.3,500.4],[386.9,504.2],[381.2,502.5],[390.1,499.6]],s:[[390.9,505.4],[399.7,501.6],[424.4,509.0],[422.1,509.6],[405.4,504.5],[403.0,505.1],[419.0,510.3],[419.8,511.5],[414.2,513.1]],sf:[[398.2,505.9],[401.4,505.5],[411.8,508.9],[410.2,510.5],[399.0,507.1]],z:[[419.0,514.6],[426.6,510.2],[449.4,517.9],[439.6,522.0]],zf:[[425.9,515.6],[430.4,513.1],[441.0,516.5],[436.5,519.1],[431.2,518.0]]};
 window.ADESIVOS={
@@ -54,27 +63,27 @@ window.ADESIVOS={
  tanque:{mat:'tanque',area:[430,130,1010,870],escala:3.4,desenha(x,c){
   if(c.ano==='a')lados(x,()=>FAIXAS_A.forEach((p,i)=>area(x,c.tq[i],p)));
   if(c.ano==='b')lados(x,()=>{const p=[[500,586],[726,717],[850,757],[822,784],[700,752],[637,765],[466,872],[430,850],[621,737],[626,705]];recorta(x,p,()=>{area(x,c.tq[0],[[430,560],[709,700],[690,752],[600,870],[430,880]]);for(let i=0;i<8;i++){const u=714+i*17.5,v=719+i*5.2;fio(x,c.tq[0],9-i*.7,[[u+4,v-12],[u-26,v+42]])}});fio(x,c.tq[1],5.5,[[498,585],[726,717],[850,757]]);fio(x,c.tq[1],9,[[506,592],[627,704],[622,738],[430,846]])});
-  if(c.ano==='c'){for(const s of [1,-1]){tira(x,c.meio[0],0,37*s,486,770);tira(x,c.meio[1],43*s,50*s,486,752)}
-   x.save();x.transform(0,1,-1,0,712,500);letreiro(x,'CG',-24,0,0,15,50,c.meio[2],false,.26,.42,.72);letreiro(x,'160',-14,15,0,8,34,c.meio[3],false,.34,.42,.72);x.restore()}
+  if(c.ano==='c'){for(const s of [1,-1]){const afina=(z,a,b)=>{const l=[];for(let i=0;i<=12;i++){const u=a+(b-a)*i/12;l.push(noMeio(u,z*s*(.62+.38*Math.min(1,(u-520)/200))))}return l};area(x,c.meio[0],[noMeio(494,0),...afina(38,511,770),noMeio(770,0)]);area(x,c.meio[1],[...afina(43,511,752),...afina(51,516,752).reverse()])}
+   x.save();x.transform(0,1,-1,0,690,500);letreiro(x,'CG',-24,0,0,15,50,c.meio[2],false,.26,.42,.72);letreiro(x,'160',-14,15,0,8,34,c.meio[3],false,.34,.42,.72);x.restore()}
   if(c.ano==='d'){for(const s of [1,-1])tira(x,c.meio[0],0,(c.s?92:66)*s,470,905);
    lados(x,esq=>{area(x,c.tq[0],[[470,652],[492,660],[666,720],[785,757],[850,787],[833,800],[787,790],[657,760],[587,747],[494,697],[470,690]]);area(x,c.tq[1],[[430,715],[484,718],[590,768],[646,767],[660,900],[430,900]]);
-    recorta(x,[[430,715],[484,718],[590,768],[646,767],[660,900],[430,900]],()=>{x.transform(1,0,0,1.21,0,354.5);letreiro(x,'TITAN',478,357,.224,31,362,c.letra,esq,.42,.5,.9)});
-    if(c.texto)for(const [t,d,a,l,g] of [['25',0,13,34,.26],['TH',37,5,14,.24],['ANNIVERSARY',56,10,186,.2]]){const k=esq?242-d-l:d;letreiro(x,t,512+k*.946,668+k*.324,.33,a,l,c.texto,esq,g,.42,.76)}})}}},
+    recorta(x,[[430,715],[484,718],[590,768],[646,767],[660,900],[430,900]],()=>{x.transform(1,0,0,1.21,0,354.5);nomeTitan(x,441,349,.241,35,389,c.letra,esq)});
+    if(c.texto)for(const [t,d,a,l,g] of [['25',0,13,34,.26],['TH',37,5,14,.24],['ANNIVERSARY',56,10,186,.2]]){const k=esq?242-d-l:d;letreiro(x,t,503+k*.946,655+k*.326,.33,a,l,c.texto,esq,g,.42,.76)}})}}},
  aba:{mat:'pintura',area:[640,170,1110,560],escala:4,desenha(x,c,esq){const a=c.aba;
   if(c.ano==='a'){area(x,a[0],[[859,399],[893,402],[1012,428],[989,434],[930,552],[904,541]]);area(x,a[1],[[866,405],[898,408],[1000,430],[902,419],[912,540],[905,536]]);area(x,grad(x,[920,420],[958,510],a[2],a[3]),[[900,419],[986,430],[928,545],[914,540]]);
-   recorta(x,[[900,419],[986,430],[928,545],[914,540]],()=>{for(let i=0;i<20;i++)fio(x,a[4],1.5,[[904+i*4.6,414],[914+i*1.2,548]])});area(x,a[5],[[884,389],[914,385],[1014,425],[955,411]]);area(x,a[1],[[897,389],[916,389],[985,414],[952,407]]);comContorno(x,'160',905,434,.16,9.5,60,c.letra160,a[6],esq,.32,.06,1.7)}
-  if(c.ano==='b'){area(x,grad(x,[900,430],[945,540],a[2],a[3]),[[866,408],[974,431],[925,549],[905,540]]);recorta(x,[[872,392],[886,380],[1040,414],[991,424]],()=>{for(let i=0;i<8;i++)fio(x,a[1],8-i*.7,[[894+i*18,376],[856+i*18,424]])});fio(x,a[0],3,[[886,380],[1036,414]]);numero160(x,868,1100-676,.19,104,c.letra160,esq)}
+   recorta(x,[[900,419],[986,430],[928,545],[914,540]],()=>{for(let i=0;i<20;i++)fio(x,a[4],1.5,[[904+i*4.6,414],[914+i*1.2,548]])});area(x,a[5],[[884,389],[914,385],[1014,425],[955,411]]);area(x,a[1],[[897,389],[916,389],[985,414],[952,407]]);x.save();x.translate(903,435);x.rotate(.17);x.scale(1,.86);for(const k of [[-1,0],[1,0],[0,-1],[0,1]])numero160(x,k[0],k[1],0,64,a[6],esq,1);numero160(x,0,0,0,64,c.letra160,esq,1);x.restore()}
+  if(c.ano==='b'){area(x,grad(x,[900,430],[945,540],a[2],a[3]),[[866,408],[974,431],[925,549],[905,540]]);recorta(x,[[872,392],[886,380],[1040,414],[991,424]],()=>{for(let i=0;i<8;i++)fio(x,a[1],8-i*.7,[[894+i*18,376],[856+i*18,424]])});fio(x,a[0],3,[[886,380],[1036,414]]);numero160(x,868,1100-676,.19,104,c.letra160,esq,1)}
   if(c.ano==='c'){recorta(x,[[840,394],[862,398],[980,427],[926,554],[904,541]],()=>{area(x,a[3],[[840,390],[990,424],[990,560],[840,560]]);area(x,a[0],[[840,392],[990,427],[990,470],[840,438]]);area(x,a[1],[[840,404],[990,438],[990,461],[840,428]])});letreiro(x,'160',893,431,.2,13,80,c.letra160,esq,.34,.42,.8)}
-  if(c.s)area(x,a[3],[[655,186],[721,188],[803,210],[899,250],[940,272],[925,303],[900,297],[852,267],[811,241],[772,224],[730,203]]);
-  if(c.ano==='d'){area(x,a[0],[[872,387],[958,404],[1018,425],[970,421]]);area(x,a[3],[[862,404],[902,408],[998,432],[926,546],[908,540]]);if(c.s){letreiro(x,'S',884,452,.14,30,92,a[0],esq,.38,.42,.95);numero160(x,886,469,.14,80,c.letra160,esq)}else numero160(x,858,437,.15,112,c.letra160,esq)}}},
+  if(c.ano==='d')area(x,a[3],[[640,166],[660,150],[700,155],[775,170],[850,200],[925,240],[985,275],[925,255],[875,235],[825,218],[775,204],[725,195],[640,170]]);
+  if(c.ano==='d'){area(x,a[0],[[872,387],[958,404],[1018,425],[970,421]]);area(x,a[3],[[862,404],[902,408],[998,432],[926,546],[908,540]]);if(c.s){letreiro(x,'S',884,452,.14,30,92,a[0],esq,.38,.42,.95);numero160(x,886,469,.14,80,c.letra160,esq,1)}else numero160(x,858,437,.15,112,c.letra160,esq,1)}}},
  tampa_lateral:{mat:'lateral',area:[225,340,835,675],escala:4,desenha(x,c,esq){const t=c.tampa;
-  if(c.ano==='a'){const p=[[268,439],[329,447],[494,499],[482,542],[333,481],[276,458]];area(x,esq?grad(x,[480,520],[340,470],t[0],t[1]):grad(x,[290,450],[430,500],t[0],t[1]),p);area(x,t[2],[[275,460],[333,484],[479,549],[476,562],[319,491]]);selo(x,esq?424:277,esq?506:453,esq?.28:.2,54,c.letra,esq);nome(x,'TITAN',esq?284:342,esq?462:484,.283,11.5,140,c.letra,t[3],esq)}
-  if(c.ano==='b'){area(x,t[0],[[262,414],[352,422],[366,432],[332,424]]);area(x,t[1],[[352,421],[388,428],[380,437],[366,433]]);selo(x,esq?420:254,esq?494:437,.25,54,c.letra,esq);nome(x,'TITAN',esq?262:322,esq?446:467,.28,13,150,c.letra,t[2],esq)}
-  if(c.ano==='c'){for(let i=0;i<3;i++)area(x,t[i],[...LINHA_C[i],...[...LINHA_C[i+1]].reverse()]);nome(x,'TITAN',283,463,.262,14,196,c.letra,t[3],esq);selo(x,448,485,.25,42,t[4],esq)}
-  if(c.ano==='d'){area(x,t[0],[[232,399],[363,440],[498,502],[366,452],[243,411]]);area(x,t[1],[[243,410],[366,451],[498,502],[368,464],[247,418]]);letreiro(x,'TITAN',478,357,.224,31,362,c.letra,esq,.42,.5,.9);selo(x,416,512,.24,60,c.letra,esq)}}},
+  if(c.ano==='a'){const p=[[268,439],[329,447],[494,499],[482,542],[333,481],[276,458]];area(x,esq?grad(x,[480,520],[340,470],t[0],t[1]):grad(x,[290,450],[430,500],t[0],t[1]),p);area(x,t[2],[[275,460],[333,484],[479,549],[476,562],[319,491]]);selo(x,esq?424:277,esq?506:453,esq?.28:.2,54,c.letra,esq);nomeTitan(x,esq?284:338,esq?463:482,.283,11,140,t[4]||c.letra,esq,.62,t[3],1.3)}
+  if(c.ano==='b'){area(x,t[0],[[262,414],[352,422],[366,432],[332,424]]);area(x,t[1],[[352,421],[388,428],[380,437],[366,433]]);selo(x,esq?420:254,esq?494:437,.25,54,c.letra,esq);nomeTitan(x,esq?262:320,esq?446:466,.28,12,146,c.letra,esq,.62,t[2],1.2)}
+  if(c.ano==='c'){for(let i=0;i<3;i++)area(x,t[i],[...LINHA_C[i],...[...LINHA_C[i+1]].reverse()]);nomeTitan(x,283,463,.262,14,190,c.letra,esq,.62,t[3],1.4);selo(x,448,485,.25,42,t[4],esq)}
+  if(c.ano==='d'){area(x,t[0],[[232,399],[363,440],[498,502],[366,452],[243,411]]);area(x,t[1],[[243,410],[366,451],[498,502],[368,464],[247,418]]);nomeTitan(x,441,349,.241,35,389,c.letra,esq);selo(x,416,512,.24,60,c.letra,esq)}}},
  /* Combi Brake na orelha do para-lama; nas edições d, com o fundo preto e o friso */
  paralama_dianteiro:{mat:'pintura2',area:[960,120,1520,880],escala:3.4,desenha(x,c){lados(x,esq=>{if(c.ano==='d'){area(x,c.aba[3],[[1219,645],[1252,651],[1299,659],[1284,677],[1258,702],[1234,740],[1224,734],[1197,672],[1200,663],[1214,657]]);area(x,c.aba[0],[[1217,631],[1249,636],[1281,644],[1308,651],[1301,656],[1262,648],[1220,640]])}
-  for(const [t,i] of [['COMBI',0],['BRAKE',1]]){const k=(esq?1-i:i)*34;letreiro(x,t,1222+k,657.5+k*.165,.165,6.2,31,c.cb,esq,.3,.3,.74)}})}},
+seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
  rabeta:{mat:'rabeta',area:[-150,300,390,560],escala:3,desenha(x,c){const r=c.rab;if(!r)return;
   area(x,r[0],[[-140,317],[-70,342],[66,360],[164,383],[166,394],[48,375],[-75,358],[-140,335]]);area(x,r[1],[[-140,322],[-72,346],[64,364],[165,387],[165,391],[50,371],[-73,354],[-140,330]])}}},
 /* Nas CG as coordenadas são em mm: u = x da moto, v = 1100 - altura */
@@ -84,7 +93,7 @@ window.ADESIVOS={
   for(const k of 'FAN'){tr(FAN[k],c.contorno,4.4);area(x,c.contorno,FAN[k])}for(const k of 'FAN')area(x,c.letra,FAN[k]);
   tr(FAN.H,c.letra,2.4);area(x,c.letra,FAN.H);tr(FAN.H,'#0b0c0d',1);area(x,'#0b0c0d',FAN.C);area(x,'#0b0c0d',FAN.G);for(const k of ['u','s','z'])area(x,c.letra,FAN[k]);area(x,'#0b0c0d',FAN.sf);area(x,'#0b0c0d',FAN.zf);x.restore()}},
  paralama_dianteiro:{mat:'pintura2',area:[1180,120,1340,880],escala:6,desenha(x,c){if(!c.selo)return;
-  lados(x,esq=>{x.save();x.translate(1263,655);x.rotate(.215);x.fillStyle=c.seloFundo;x.beginPath();x.moveTo(-34,-6);x.lineTo(35,-6);x.lineTo(32,7);x.lineTo(-37,7);x.closePath();x.fill();x.scale(esq?-1:1,1.1);x.fillStyle=c.selo;x.font='italic 700 11px Arial, Helvetica, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Combi Brake',0,.6,62);x.restore()})}}},
+  lados(x,esq=>seloFreio(x,1229,649,.215,c.selo,c.seloFundo,esq))}}},
 'cg160-titan-2022':{
  tampa_lateral:{mat:'lateral',area:[225,355,822,645],escala:5,desenha(x,c,esq){const p=l=>l.map(([a,b])=>[a,1100-b]);
   area(x,c.faixa1,p([[483,667],[640,735],[652,737],[822,702],[822,682],[652,717],[640,715],[514,667]]));risco(x,c.faixa2,4.6,p([[512,661],[528,667.5],[641,711],[652,712.5],[822,678]]));

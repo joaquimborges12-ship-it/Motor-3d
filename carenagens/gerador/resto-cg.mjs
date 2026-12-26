@@ -41,8 +41,10 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={}}){
   function roda(nome,c,l,giro){
     const e=239,pf=[[e-3,-l+3],[e+1,-l+1.5],[e+1,-l-.6],[e-2,-l-1.2],[e-8,-l+1],[e-13,-l+5],[e-16,-l+10],[e-19,-l+15],[e-21,-9],[e-22,0],[e-21,9],[e-19,l-15],[e-16,l-10],[e-13,l-5],[e-8,l-1],[e-2,l+1.2],[e+1,l+.6],[e+1,l-1.5],[e-3,l-3]];
     const m=J(torno(c,Zd,pf,144)),g=Math.PI/180,pol=(r,a,q)=>[c[0]+r*Math.cos(a*g),c[1]+r*Math.sin(a*g),...(q?[1]:[])];
-    for(let i=0;i<5;i++){const a=giro+72*i,b=a+26,y=[pol(40,a-20,1),pol(75,a-9),pol(120,a-4),pol(185,a-1.8),pol(207,a-2.4),pol(220,a-6,1),pol(220,a+5.6,1),pol(207,a+2.3),pol(185,a+1.8),pol(150,a+4),pol(135,a+7.5),pol(133,a+10.5),pol(150,a+13.5),pol(185,b-3.2),pol(207,b-2.6),pol(220,b-6,1),pol(220,b+6,1),pol(207,b+2.6),pol(185,b+1),pol(150,b-3.5),pol(118,b-6),pol(75,a+23),pol(40,a+34,1)];
-      m.junta(placa(y,-11,11,{passo:6,ch:5}));m.junta(placa([pol(40,a-14,1),pol(110,a-1),pol(132,a+3),pol(110,a+13),pol(40,a+28,1)],-15,15,{passo:8,ch:4}))}
+    /* cada par já se separa logo depois do cubo e segue fino até o aro. Medidas ao longo do meio do par e para o lado */
+    for(let i=0;i<5;i++){const a=(giro+13+72*i)*g,p=([r,t,q])=>[c[0]+r*Math.cos(a)-t*Math.sin(a),c[1]+r*Math.sin(a)+t*Math.cos(a),...(q?[1]:[])],meio=[[222,64,1],[211,52.5],[198,46],[160,31.5],[122,17.5],[108,15.5],[72,17],[38,24,1]];
+      m.junta(placa([...meio.map(p),...[...meio].reverse().map(([r,t,q])=>p([r,-t,q])),...[[222,-26,1],[210,-32],[197,-33],[160,-18.5],[127,-5],[118,0],[127,5],[160,18.5],[197,33],[210,32],[222,26,1]].map(p)],-11,11,{passo:6,ch:4}));
+      m.junta(placa([[38,-26,1],[78,-11],[103,-8],[111,0],[103,8],[78,11],[38,26,1]].map(p),-15,15,{passo:8,ch:4}))}
     add("roda_"+nome,corRoda,m,38);
     add('valvula_'+nome,'borracha',J(cil([c[0]+2,c[1]-e+16,0],[c[0]+2,c[1]-e+48,0],4.4,12,3.6),cil([c[0]+2,c[1]-e+44,0],[c[0]+2,c[1]-e+55,0],4.6,12)));
   }
@@ -68,7 +70,7 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={}}){
   /* ---------- Garfo ---------- */
   const fa=[985,932],fb=[1312,300],fd=uni([fb[0]-fa[0],fb[1]-fa[1],0]),fn=[-fd[1],fd[0]],TT=Math.hypot(fb[0]-fa[0],fb[1]-fa[1]),F=(t,o=0,z=0)=>[fa[0]+fd[0]*t+fn[0]*o,fa[1]+fd[1]*t+fn[1]*o,z],tc=382;
   for(const s of LD){const z=97*s;
-    add('bengala'+s,'cromado',J(cil(F(-18,0,z),F(tc+30,0,z),15.4,36),torno(F(-18,0,z),[-fd[0],-fd[1],0],[[15.4,0],[14,2],[9,2],[9,0],[0,0]],24)));
+    add('bengala'+s,'inox',J(cil(F(-18,0,z),F(tc+30,0,z),15.4,36),torno(F(-18,0,z),[-fd[0],-fd[1],0],[[15.4,0],[14,2],[9,2],[9,0],[0,0]],24)));
     const r=curva([[0,25],[.025,25.5],[.07,25],[.11,22.5],[.3,20.5],[.82,20],[.93,21],[1,20]]);
     add('canela'+s,'canela',J(tubo(Array.from({length:30},(_,k)=>F(mix(tc,TT-20,k/29),0,z)),r,{lados:36,passo:99}),
       placa(contorno([[-30,-19,1],[24,-20],[30,-14],[30,14],[24,20],[-30,19,1]],5),-14.5,14.5,{ch:3}).move(p=>{const q=F(TT+p[0]-4,p[1]);return [q[0],q[1],p[2]+z]}),
@@ -131,7 +133,7 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={}}){
   add('cubo_tras',corRoda,torno(ct,Zd,[[20,-60],[60,-58],[70,-50],[74,-34],[76,-10],[78,20],[76,36],[70,38]],72),36);
   { const ne=new Malha();for(let i=0;i<9;i++){const g=i/9*TAU;ne.junta(cil([28*Math.cos(g),303+28*Math.sin(g),62],[60*Math.cos(g),303+60*Math.sin(g),52],3.4,8))}
     add('espelho_freio','grafite',J(torno(ct,Zd,[[18,66],[30,66],[33,61],[60,54],[68,48],[70,40],[60,34]],64),ne,torno([-34,268,50],Zd,[[12,0],[12,22],[9,24],[0,24]],24)),34);
-    const a=[-34,268,80],b=[-46,206,86];add('braco_freio','zinco',J(placa(contorno([[a[0]-9,a[1]+9],[a[0]+9,a[1]+9],[b[0]+8,b[1]-6],[b[0]-8,b[1]-6]],5),78,84,{ch:1}),tubo([[b[0]-26,b[1]-4,b[2]],b,[120,236,96],[430,262,120]],3.6,{lados:10}),cil([b[0],b[1],b[2]-9],[b[0],b[1],b[2]+9],7,16),torno([b[0]-20,b[1]-3,b[2]],[1,.1,0],[[7,0],[7,11],[0,11]],8)))}
+    const a=[-34,268,80],b=[-46,206,86];add('braco_freio','zinco',J(cil([a[0],a[1],74],[a[0],a[1],92],12,24),parafuso([a[0],a[1],92],Zd,7,6),placa(contorno([[a[0]-13,a[1]+4],[a[0]-6,a[1]+13],[a[0]+6,a[1]+13],[a[0]+13,a[1]+4],[b[0]+8,b[1]-3],[b[0]+3,b[1]-9],[b[0]-3,b[1]-9],[b[0]-8,b[1]-3]],4),80,87,{ch:1.4}),tubo([[b[0]-26,b[1]-4,b[2]],b,[120,236,96],[430,262,120]],3.6,{lados:10}),cil([b[0],b[1],b[2]-9],[b[0],b[1],b[2]+9],7,16),torno([b[0]-20,b[1]-3,b[2]],[1,.1,0],[[7,0],[7,11],[0,11]],8)))}
 
   /* ---------- Corrente com capa, lado esquerdo ---------- */
   { const cz=-62,rc=43*12.7/TAU,rp=15*12.7/TAU,pn=[546,382],cor=[];for(let i=0;i<86;i++){const g=(i+.5)/86*TAU;cor.push([(rc+(i%2?4.5:-4))*Math.cos(g),303+(rc+(i%2?4.5:-4))*Math.sin(g)])}
