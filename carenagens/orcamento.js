@@ -35,12 +35,12 @@ const linhas=(codigos,id)=>{const dela=Object.keys(modeloDe(id)?.anos||{})[0];re
 function codigo(codigos,id,ano){const l=linhas(codigos,id),todas=opcoes(id),serve=o=>l.find(x=>x.q===o.q&&x.anos.includes(o.ano))?.cods.join(' ou ');if(!l.length)return {};
   const o=todas.find(o=>o.v===ano);if(o){const c=serve(o);return c?{cods:c}:{}}
   const c=new Set(todas.map(serve));return c.size===1&&!c.has(undefined)?{cods:[...c][0]}:{ano:true}}
-/* No par são dois códigos, um de cada lado */
 /* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
 const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.lado||c.lado===lado);
+/* No par são dois códigos, um de cada lado */
 function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));return l.length<2||l[0].ano?l[0]:l.every(c=>c.cods)?{cods:l[0].cods+' e '+l[1].cods,par:l}:{}}
 /* ---------- Colocar e tirar ---------- */
-/* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "vermelha" */
+/* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "Vermelha" */
 const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase()||'cor a confirmar';
 const daMoto=id=>orc.motos[id]||={ano:'',cor:''};
 /* A mesma cor pode ter um desenho por ano: vale a do ano escolhido, se houver */
@@ -62,7 +62,9 @@ function seletor(pai){const g=cria('div',pai,null,'tipo');g.setAttribute('role',
   for(const [v,texto] of [['original','Original'],['paralela','Paralela']]){const b=botao(g,texto,'',()=>{orc.tipo=v;guarda();lista();acao();marcas()});b.setAttribute('aria-pressed',orc.tipo===v)}}
 /* Na paralela, os dois lados ocupam uma linha só da lista */
 function lista(){const c=$('#tipo');c.replaceChildren();seletor(c);cria('p',c,orc.tipo==='paralela'?'As carenagens de dois lados entram em par.':'Cada lado entra separado.','fraco');
-  for(const b of document.querySelectorAll('#lista [data-id]')){const it=peca(b.dataset.id);if(!it)continue;b.textContent=nomeNovo(it);b.nextElementSibling.setAttribute('aria-label','Colocar no orçamento: '+nomeNovo(it));b.parentNode.hidden=emPar(it)&&it.lado==='e'}conta()}
+  for(const b of document.querySelectorAll('#lista [data-id]')){const it=peca(b.dataset.id);if(!it)continue;b.textContent=nomeNovo(it);b.nextElementSibling.setAttribute('aria-label','Colocar no orçamento: '+nomeNovo(it));b.parentNode.hidden=emPar(it)&&it.lado==='e'}
+  for(const d of document.querySelectorAll('#lista details'))d.querySelector('summary span').textContent=plural(d.querySelectorAll('.linha:not([hidden])').length);
+  conta()}
 function tira(i){orc.itens.splice(orc.itens.indexOf(i),1);guarda()}
 const peca=chave=>carenagens.itens.find(i=>i.chave===chave);
 $('#lista').addEventListener('click',e=>{const b=e.target.closest('.mais');if(!b)return;const i=acha(carenagens.id,b.dataset.mais);if(i)tira(i);else poe(peca(b.dataset.mais));if(carenagens.est.sel)acao()});
@@ -70,7 +72,7 @@ $('#lista').addEventListener('click',e=>{const b=e.target.closest('.mais');if(!b
 let naFicha=null;
 function acao(){const c=$('#ficha .orcar');if(!c||!naFicha)return;const {it,codigos,id}=naFicha,i=acha(id,it.chave);c.replaceChildren();seletor(c);
   if(i){const l=cria('p',c,null,'colocada');cria('strong',l,(i.lado==='par'?'O par está':'Está')+' no orçamento');botao(l,'Tirar','tira',()=>{tira(i);acao()});
-    const perto=(window.JUNTOS?.[it.id]||[]).flatMap(j=>carenagens.itens.filter(x=>x.id===j&&(!x.lado||!it.lado||x.lado===it.lado))).slice(0,3),par=!emPar(it)&&outroLado(it);
+    const perto=(window.JUNTOS?.[it.id]||[]).flatMap(j=>carenagens.itens.filter(x=>x.id===j&&(!x.lado||(it.lado?x.lado===it.lado:!emPar(x)||x.lado==='d')))).slice(0,3),par=!emPar(it)&&outroLado(it);
     const juntos=[par,...perto].filter(x=>x&&!acha(id,x.chave));
     if(juntos.length){cria('h3',c,'Confira também');const u=cria('div',c,null,'juntos');for(const j of juntos){const b=botao(u,nomeNovo(j),'',()=>{poe(j);acao()});b.setAttribute('aria-label','Colocar no orçamento: '+nomeNovo(j))}}}
   else botao(c,emPar(it)?'Colocar o par no orçamento':'Colocar no orçamento','principal',()=>{poe(it);acao()});
