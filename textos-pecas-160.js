@@ -24,6 +24,8 @@ window.PECAS=[
  {n:'Anel de vedação da tampa lateral',ids:'oring_lateral',t:'Veda a tampa lateral para o óleo não vazar.'},
  {n:'Parafusos da tampa lateral',ids:'parafuso_tampa_lat',q:3,t:'Três parafusos que prendem a tampa lateral.'},
  {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura. Modelo do manual: CPR8EA-9, com folga de 0,8 a 0,9 mm.'},
+ {n:'Cachimbo da vela',ids:'cachimbo',t:'Encaixa na vela e leva a faísca do cabo até ela. O manual chama de supressor de ruído, porque também diminui a interferência no rádio e nos módulos da moto. Desenhado igual ao da Bros 150. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
+ {n:'Cabo da vela',ids:'cabo_vela',t:'Leva a alta tensão da bobina de ignição até o cachimbo. Aqui aparece só um pedaço, porque a bobina fica no chassi. O caminho do cabo é estimado.'},
  {n:'Sensor de oxigênio',ids:'sensor_o2',q:1,t:'Mede o oxigênio que sobra no escape, para a injeção acertar a quantidade de combustível.'}]},
 {conjunto:'Comando de válvulas',itens:[
  {n:'Eixo de comando de válvulas',ids:'comando',t:'Tem ressaltos que empurram os balancins. Dá uma volta a cada duas do virabrequim.'},

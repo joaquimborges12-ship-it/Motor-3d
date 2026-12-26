@@ -22,6 +22,8 @@ window.PECAS=[
  {n:'Retentor da válvula',ids:'retentor_adm',outras:'retentor_esc',t:'Não deixa o óleo descer pela haste e queimar no cilindro.'},
  {n:'Junta do escapamento',ids:'junta_escape',t:'Anel que veda a união do cano de escape com o cabeçote.'},
  {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura. Modelo do manual: CPR6EA-9S, com folga de 0,8 a 0,9 mm. Aperto: 16 N.m.'},
+ {n:'Cachimbo da vela',ids:'cachimbo',t:'Encaixa na vela e leva a faísca do cabo até ela. O manual chama de supressor de ruído, porque também diminui a interferência no rádio e nos módulos da moto. Nesta moto ele faz um ângulo reto. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
+ {n:'Cabo da vela',ids:'cabo_vela',t:'Leva a alta tensão da bobina de ignição até o cachimbo. Aqui aparece só um pedaço, porque a bobina fica no chassi. O caminho do cabo é estimado.'},
  {n:'Sensor de oxigênio',ids:'sensor_oxigenio',t:'Fica no cabeçote, do lado direito, na saída do escape. Mede o oxigênio que sobra da queima, para a injeção acertar a quantidade de gasolina. Aperto do manual: 25 N.m.'},
  {n:'Sensor de temperatura do óleo',ids:'sensor_temperatura',t:'Fica no lado esquerdo do cilindro, embaixo. Informa a temperatura do óleo para a injeção eletrônica. No manual, aparece como sensor EOT. Aperto: 14 N.m.'},
  {n:'Arruela do sensor de temperatura',ids:'arruela_eot',t:'Veda o sensor de temperatura para o óleo não vazar.'},

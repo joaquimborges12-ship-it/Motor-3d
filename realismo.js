@@ -57,7 +57,7 @@ const REGRAS=[
   [/^(rol_)/,'aco'],[/^(biela|garfo)/,'forjado'],[/^balancim/,'forjado'],[/^(balanceiro|comando|tambor|virabrequim)/,'escuro'],
   [/^(motora|movida|eng_|partida_|pinhao|coroa|estrela|rotor_[ei]n?t)/,'engrenagem'],[/^(eixo_|varao|pino|rolete|haste|guia_campana|colar_bal|parafuso|regulagem|valvula|bucha|anel_m|colar)/,'aco'],
   [/^(guia_val|passagem)/,'bronze'],[/^mola/,'mola'],[/^(anel_elast|anel\d|corrente$|porca|prisioneiro|roda_livre|braco_pos)/,'escuro'],
-  [/^(tensor|guia$|interruptor|sensor_pulso)/,'plastico'],[/^(coxim|oring|isolador|borracha|retentor_pedal|arruela_eot|junta_tampa)/,'borracha'],[/^retentor/,'viton'],
+  [/^(tensor|guia$|interruptor|sensor_pulso)/,'plastico'],[/^(cachimbo|cabo_vela|coxim|oring|isolador|borracha|retentor_pedal|arruela_eot|junta_tampa)/,'borracha'],[/^retentor/,'viton'],
   [/^(junta_escape)/,'cobre'],[/^junta_carcaca/,'vedante'],[/^junta/,'papelao'],[/^disco/,'friccao'],[/^(separador|arruela|placa|assento|prato|presilha|trava|bracadeira)/,'chapa'],
   [/^(chaveta|pressao)/,'aco'],[/^engrenagem_bomba/,'nylon'],[/^tela/,'latao'],[/^rotor$/,'pintado'],[/^estator/,'chapa'],[/^(vela|bujao|sensor|braco_emb)/,'zincado'],[/^pedal/,'chapa']];
 /* Detalhes de uma peça, pela cor que eles têm no modelo. */
