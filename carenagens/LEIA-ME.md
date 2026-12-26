@@ -24,4 +24,7 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - `gerador/plasticos-titan160.mjs`: carenagens, tanque, farol, banco e alças. `gerador/resto-cg.mjs`: o resto da moto, comum às CG 160.
 - `gerador/fotocg.mjs`: a posição da câmera de cada foto usada como medida. `gerador/olha.mjs`: põe o modelo ao lado da foto, visto do mesmo ponto.
 - Prova rápida: `RAIOS=0 node cg160-titan-2022.mjs`. Versão final: `RAIOS=48`.
+- `cg160-titan-2016` (Titan 160 de 2016 a 2021): `gerador/cg160-titan-2016.mjs` e `gerador/plasticos-titan160-2016.mjs`. Dez cores; o desenho dos adesivos muda com o ano (`c.ano` em `modelos.js`, letras a, b, c e d em `adesivos.js`).
+- O tanque e o para-lama dela têm os adesivos num desenho aberto: a altura 500 é o meio de cima, e cresce para o lado direito.
+- Mexeu em `resto-cg.mjs`? Gere de novo todas as CG 160 e confira cada uma.
 - Estimado: o que fica atrás do motor do lado esquerdo, as larguras da rabeta e do topo do tanque, e o tom das cores.
