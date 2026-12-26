@@ -80,6 +80,11 @@ const testesDe=c=>D.testes.filter(t=>t.circuito===c.id);
 /* ---------- Telas do painel ---------- */
 function telaLista(){painel.innerHTML=`${aviso()}<h2>Elétrica da ${esc(moto.nome)}</h2><p>Escolha um circuito para ver por onde a corrente passa.</p><ul class="lista">${circuitos.map(c=>linhaDe(c.id,desenho(c.id),c.nome,c.resumo)).join('')}${temModulo()?linhaDe('modulo',desenho('modulo'),'Módulo','O que chega e o que sai, pino por pino'):''}</ul>${D.moto.nota?`<p class="fraco">${esc(D.moto.nota)}</p>`:''}`;
   cena.pinta(null,null);nomes.poe([])}
+/* O passo da lista debaixo do mouse. No toque, o passo aberto já fica destacado */
+let destaca=null,passo=null,solta=0;
+const passa=id=>{clearTimeout(solta);if(id===passo||!destaca)return;if(id){passo=id;destaca(id)}else solta=setTimeout(()=>{passo=null;destaca?.(null)},80)};
+painel.addEventListener('pointerover',e=>{if(e.pointerType==='mouse')passa(e.target.closest('.caminho [data-item]')?.dataset.item||null)});
+painel.addEventListener('pointerleave',()=>passa(null));
 function telaCircuito(c,aba,item){const testes=testesDe(c),L=caminho(c),emTeste=aba==='testes'&&testes.length;let corpo;const luz=aceso(c);
   if(emTeste){const t=testes.find(t=>t.id===item)||testes[0];
     corpo=`<div class="testes">${testes.map(x=>`<section class="teste"><h3><button type="button" data-teste="${x.id}" aria-expanded="${x===t}">${esc(x.nome)}<i aria-hidden="true"></i></button></h3>${x===t?`<div>${x.aviso?`<p class="cuidado">${esc(x.aviso)}</p>`:''}<p class="valor${ehNumero(x.esperado)?'':' frase'}">${esc(x.esperado)}</p><ul class="onde"><li class="vermelha">Ponta vermelha: ${esc(ponta(x.vermelha,1,x.fio_vermelha))}</li><li class="preta">Ponta preta: ${esc(ponta(x.preta,1,x.fio_preta))}</li></ul>${x.escala?`<p>Multímetro em ${esc(x.escala[0].toLowerCase()+x.escala.slice(1))}.</p>`:''}${x.preparo?.length?`<ul class="antes">${x.preparo.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${x.porque?`<p class="fraco">${esc(x.porque)}</p>`:''}</div>`:''}</section>`).join('')}</div>`;
@@ -87,7 +92,9 @@ function telaCircuito(c,aba,item){const testes=testesDe(c),L=caminho(c),emTeste=
   else{const it=item&&itemDe(c,item);corpo=`<ol class="caminho">${L.map((x,i)=>{const id=x.peca||x.fio,eu=x===it,o=x.peca?peca.get(id)||con.get(id):fio.get(id);
       return x.peca?`<li class="peca${eu?' este':''}"><button type="button" data-item="${id}" aria-expanded="${eu}"><i>${x.n}</i><strong>${esc(semParenteses(o.nome))}</strong>${x.nota?`<small>${esc(x.nota)}</small>`:''}</button>${eu?`<div class="mais">${detalhePeca(o)}</div>`:''}</li>`
         :`<li class="fio${eu?' este':''}" ${tinta(o)}><button type="button" data-item="${id}" aria-expanded="${eu}"><strong>${corDoFio(o)}</strong>${x.nota?`<small>${esc(x.nota)}</small>`:''}</button>${eu?`<div class="mais">${detalheFio({...o,de:x.sai,para:x.ate})}</div>`:''}</li>`}).join('')}</ol>`;
-    const foco=it&&new Set(it.ids||D.fios.filter(f=>dono(f.de)===it.peca||dono(f.para)===it.peca).map(f=>f.id));cena.pinta(luz,it?.ids||item||null,foco);const vistos=new Set();nomes.poe(L.filter(x=>x.peca&&!vistos.has(x.peca)&&vistos.add(x.peca)).map(x=>({id:x.peca,nome:semParenteses((peca.get(x.peca)||con.get(x.peca)).nome).replace(/, \d+ vias?$/,'')})))}
+    const foco=it&&new Set(it.ids||D.fios.filter(f=>dono(f.de)===it.peca||dono(f.para)===it.peca).map(f=>f.id));const sel=it?.ids||item||null;cena.pinta(luz,sel,foco);const vistos=new Set();nomes.poe(L.filter(x=>x.peca&&!vistos.has(x.peca)&&vistos.add(x.peca)).map(x=>({id:x.peca,nome:semParenteses((peca.get(x.peca)||con.get(x.peca)).nome).replace(/, \d+ vias?$/,'')})));
+    const pontas=x=>x?x.peca?[x.peca]:[dono(x.sai),dono(x.ate)]:[],base=pontas(it);nomes.destaca(base);
+    destaca=id=>{const x=id&&itemDe(c,id);cena.pinta(luz,x?[].concat(sel||[],x.ids||x.peca||x.fio):sel,foco);nomes.destaca(x?pontas(x):base)}}
   painel.innerHTML=`${volta('Todos os circuitos')}${aviso()}<h2>${esc(c.nome)}</h2><p>${esc(c.resumo)}</p>${testes.length?`<div class="vistas" role="group" aria-label="O que ver do circuito"><button type="button" data-aba="" aria-pressed="${!emTeste}">Caminho</button><button type="button" data-aba="testes" aria-pressed="${!!emTeste}">Testes</button></div>`:''}${corpo}`}
 function telaConector(id,n){const mod=id==='modulo',k=mod?{...con.get(D.modulo.conector||D.modulo.pinos[0].conector),...D.modulo,nome:'Módulo'}:con.get(id),info=new Map((k.pinos||[]).map(p=>[+p.n,p])),vias=k.vias||Math.max(...info.keys());
   if(D.modulo&&id===D.modulo.conector)for(const p of D.modulo.pinos)info.set(+p.n,p);
@@ -107,7 +114,7 @@ function posicionaPontas(){for(const [q,lado] of [['vermelha',1],['preta',-1]]){
 
 /* ---------- Endereço → tela ---------- */
 const alvoDe=()=>decodeURIComponent(location.hash.slice(1)).split('/');
-function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=versaoVista===a+(b==='testes'?'/t':'');teste=null;cena.quaseSo=!circ&&(a==='modulo'||con.has(a));
+function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=versaoVista===a+(b==='testes'?'/t':'');teste=destaca=passo=null;cena.quaseSo=!circ&&(a==='modulo'||con.has(a));
   let alvo=null,dir=null;const foco=document.activeElement?.closest?.('#painel [data-item],#painel [data-teste],#painel [data-pino],#painel [data-aba]'),chave=foco&&Object.entries(foco.dataset)[0];
   if(circ){telaCircuito(circ,b,b==='testes'?c:b);const x=aceso(circ),t=teste;alvo=t?{pontas:[t.vermelha,t.preta],nomes:[]}:b&&fio.has(b)?{ids:itemDe(circ,b)?.ids||[b]}:b&&(peca.has(b)||con.has(b))?{nomes:[b]}:{nomes:[...x.pecas],ids:[...x.fios.keys()]}}
   else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:[K.id],longe:true}}

@@ -2,8 +2,10 @@
 /* Os nomes das peças do circuito em volta do 3D. No computador, dois lados com uma linha fina; no celular, o número da peça na lista. */
 window.criaNomesEletrica=({caixa,palco,cena,aoTocar})=>{
 const svg=caixa.querySelector('svg'),NS='http://www.w3.org/2000/svg',BORDA=20,FOLGA=10;let L=[];
-function poe(lista){for(const n of L){n.b.remove();n.l.remove()}
+function poe(lista){if(lista.length&&lista.length===L.length&&lista.every((n,i)=>n.id===L[i].id))return atualiza();for(const n of L){n.b.remove();n.l.remove()}
   L=lista.map(({id,nome},i)=>{const b=document.createElement('button'),l=svg.appendChild(document.createElementNS(NS,'line')),t=document.createElement('span'),q=document.createElement('i');b.type='button';b.tabIndex=-1;t.textContent=nome;q.textContent=i+1;b.append(t,q);b.onclick=()=>aoTocar(id);caixa.append(b);return {id,b,l,p:{},lado:0}});atualiza()}
+/* Destaca as peças de um passo. Sem nenhuma delas entre os nomes, ficam todos iguais */
+function destaca(ids=[]){const tem=L.some(n=>ids.includes(n.id));for(const n of L)for(const e of [n.b,n.l]){const eu=ids.includes(n.id);e.classList.toggle('forte',eu);e.classList.toggle('fraco',tem&&!eu)}}
 /* Alturas mais perto das desejadas, sem um nome encostar no outro */
 function espalha(l,de,ate){l.sort((a,b)=>a.p.y-b.p.y);let y=de;for(const n of l){n.vy=Math.max(y,n.p.y-n.h/2);y=n.vy+n.h+FOLGA}
   let fim=ate;for(const n of [...l].reverse()){if(n.vy+n.h>fim)n.vy=fim-n.h;fim=n.vy-FOLGA}}
@@ -21,4 +23,4 @@ function atualiza(){const W=palco.clientWidth,H=palco.clientHeight,celular=W<620
   for(const n of vivos){const q=ponta(n);n.b.style.transform=`translate(${n.lado<0?BORDA:W-BORDA-n.w}px,${n.vy}px)`;linha(n.l,q.x,q.y,n.p.x,n.p.y)}}
 const giro=(a,b,c)=>(b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x),cruza=(a,b,c,d)=>giro(a,b,c)*giro(a,b,d)<0&&giro(c,d,a)*giro(c,d,b)<0;
 const linha=(l,x1,y1,x2,y2)=>{for(const [k,v] of Object.entries({x1,y1,x2,y2}))l.setAttribute(k,v.toFixed(1))};
-return {poe,atualiza}};
+return {poe,atualiza,destaca}};
