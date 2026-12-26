@@ -160,28 +160,59 @@ export function restoCG({poe,roda:corRoda="roda"}){
     add('escape','preto',J(grade((s,t)=>EE(s,t*TAU),50,56)),46);
     add('ponteira','preto',J(grade((s,t)=>EE(0,t*TAU,-12*s**2,-16*Math.sin(s*Math.PI/2)),8,56),grade((s,t)=>EE(0,t*TAU,mix(-12,-34,s),-16+3*s),4,56),grade((s,t)=>EE(0,t*TAU,-34,-13+40*s),2,56)),40);
     add('boca_escape','furo',grade((s,t)=>EE(0,t*TAU,mix(-34,-53.9,s),14),1,56));
-    add('escape_curva','preto_fosco',tubo([ei[5],[420,232,146],[497,230,132],[600,232,124],[700,246,120],[760,270,116],[820,318,110],[868,374,102],[890,432,92],[884,480,78],[860,508,58],[828,520,36],[800,524,20]],s=>s<.06?24:18.5,{lados:24,passo:10}),60);
+    add('escape_curva','preto_fosco',tubo([[cx(.95),cy(.95),cz(.95)],ei[5],[420,232,146],[497,230,132],[600,232,124],[700,246,120],[760,270,116],[820,318,110],[868,374,102],[890,432,92],[884,480,78],[860,508,58],[828,520,36],[800,524,20]],s=>mix(24.2,18.5,suave(.03,.11,s)),{lados:24,passo:10}),60);
     add('flange_escape','fundido',J(torno([806,523,24],uni([-28,3,-16]),[[27,-8],[30,-6],[30,2],[20,4]],32),parafuso([820,556,34],[.7,0,.7],7,8)));
     /* protetor de alumínio: a borda marcada na foto lateral vira posição no tubo (s) e ângulo, e a chapa acompanha o tubo por fora */
     const noTubo=(u,v)=>{const p=naFoto('L',u,v,225);let m=null;for(let i=0;i<=800;i++){const s=i/800,d=Math.hypot(cx(s)-p[0],cy(s)-p[1]);if(!m||d<m[0])m=[d,s]}const s=m[1],d=uni([cx(Math.min(1,s+.02))-cx(Math.max(0,s-.02)),cy(Math.min(1,s+.02))-cy(Math.max(0,s-.02)),0]),n=(p[0]-cx(s))*-d[1]+(p[1]-cy(s))*d[0];return [s,Math.asin(lim(n/(rr(s)+7),-.96,.96))]};
     const cima=curva([[172,363.5],[190,370.5],[220,384],[262,405],[290,417],[306,430],[321,442],[327.5,452]].map(p=>noTubo(...p))),baixo=curva([[168,364],[174,378.5],[186,391],[205,406],[230,423],[256,438.5],[280,449.5],[298,457],[313,460.5],[326,455]].map(p=>noTubo(...p))),vin=curva([[172,372],[200,388],[240,408],[275,427],[300,440],[326,454]].map(p=>noTubo(...p)));
-    const s0=noTubo(170,364)[0],s1=noTubo(327,453.5)[0],PX=(s,q,f)=>{const S=mix(s0,s1,s),k=Math.sqrt(Math.min(1,Math.sin(Math.PI*Math.min(.5,s*4))))*Math.sqrt(Math.min(1,(1-s)*9)),v=vin(S),c=v+(cima(S)-v)*k,b=v+(baixo(S)-v)*k,g=q>0?mix(v,c,q):mix(v,b,-q);return EE(S,g,f+3.4*Math.exp(-((q*4)**2)))};
+    const s0=noTubo(170,364)[0],s1=noTubo(327,453.5)[0],PX=(s,q,f)=>{const S=mix(s0,s1,s),k=Math.sqrt(Math.min(1,Math.sin(Math.PI*Math.min(.5,s*4))))*Math.min(1,(1-s)*6.5)**.8,v=vin(S),c=v+(cima(S)-v)*k,b=v+(baixo(S)-v)*k,g=q>0?mix(v,c,q):mix(v,b,-q);return EE(S,g,f+4*Math.exp(-Math.abs(q)*4.5))};
     const capa=J(grade((s,t)=>PX(s,mix(-1,1,t),6),90,40));for(const e of [-1,1])capa.junta(grade((s,t)=>PX(s,e,mix(0,6,t)),90,2));
     add('protetor_escape','escudo_cg',capa,50);
-    {const sl=[[266,418],[282,418.5],[275,421.5],[278,428],[284,438.5],[273,430]].map(p=>{const [S,g]=noTubo(...p);return EE(S,g,8.4)}),m=new Malha(),c=sl.map(p=>m.ponto(p));m.t.push([c[0],c[1],c[2]],[c[0],c[2],c[5]],[c[5],c[2],c[3]],[c[5],c[3],c[4]]);add('rasgo_protetor','furo',m)}
-    const [ps,pg]=noTubo(313.5,443),pp=EE(ps,pg,7);add('paraf_protetor','zinco',J(allen([pp[0],pp[1],pp[2]+1],Zd,8),torno([pp[0],pp[1],pp[2]-2],Zd,[[14,0],[14,3],[11,3.6]],28)))}
+    /* recorte em V e parafuso, marcados na foto C: acha onde o raio da foto encosta na chapa */
+    const naCapa=(u,v)=>{for(let z=250;z>120;z-=.5){const p=naFoto('C',u,v,z);let m=[1e9];for(let i=0;i<=400;i++){const s=i/400,d=Math.hypot(cx(s)-p[0],cy(s)-p[1]);if(d<m[0])m=[d,s]}const s=m[1],d=uni([cx(Math.min(1,s+.02))-cx(Math.max(0,s-.02)),cy(Math.min(1,s+.02))-cy(Math.max(0,s-.02)),0]),n=(p[0]-cx(s))*-d[1]+(p[1]-cy(s))*d[0],h=(z-cz(s))/.84;if(Math.hypot(n,h)<=rr(s)+7)return [s,Math.atan2(n,h)]}};
+    const naChapaE=(S,g,f)=>{const v=vin(S),q=g>v?(g-v)/Math.max(.02,cima(S)-v):(g-v)/Math.max(.02,v-baixo(S));return EE(S,g,f+4*Math.exp(-Math.abs(q)*4.5))};
+    {const [a,b,c,d,e]=[[996,1637],[1054,1642],[1021,1657],[1035,1709],[1022,1700]].map(p=>naCapa(...p)),quad=(a,b,c,d)=>grade((s,t)=>naChapaE(...[0,1].map(i=>mix(mix(a[i],b[i],t),mix(d[i],c[i],t),s)),6.7),10,14);
+      add('rasgo_protetor','furo',J(quad(a,b,b,c),quad(a,c,d,e)))}
+    { const [ps,pg]=naCapa(1150,1748),o=naChapaE(ps,pg,6),n=uni(sub(naChapaE(ps,pg,16),o)),p=soma(o,n,.8);add('furo_protetor','furo',torno(p,n,[[13.5,0],[0,.1]],32));add('paraf_protetor','zinco',J(torno(p,n,[[14.6,-1],[14.6,1],[12.6,1.4],[12,-.4]],36),allen(soma(p,n,.2),n,6.6)))}}
 
   /* ---------- Suportes de alumínio das pedaleiras, iguais dos dois lados ---------- */
   { const fora=plano('L',[[343,392.5,1],[378,404.5],[381,410],[378,443],[372,445],[352,443],[330,432],[300,415],[286,408],[276,392],[263,374],[268,371],[276,374],[291,390],[322,395.5],[336,398.5]],168),f1=plano('L',[[303,401,1],[333,406],[340,409],[322,411],[310,408]],168),f2=plano('L',[[324,414,1],[338,411],[344,424,1],[346,427]],168);
     const c=contorno(fora,6),fr=[f1,f2].map(f=>contorno(f,5)),z=x=>mix(-14,0,suave(200,470,x));
     for(const s of LD){const pr=(a,b)=>chapa(c,fr,a,b).move(p=>[p[0],p[1],s*(p[2]+z(p[0]))]),m=pr(152,170);if(s<0)m.t=m.t.map(([a,b,d])=>[a,d,b]);const fu=[469,368];
-      add('suporte_pedal'+s,'fundido_liso',J(m,torno([fu[0],fu[1],170*s],[0,0,s],[[24,0],[23,2.5],[19,2.5],[18,-9],[0,-9]],36)),34);add('paraf_suporte'+s,'zinco',allen([fu[0],fu[1],162*s],[0,0,s],7));
+      add('suporte_pedal'+s,'fundido_liso',J(m,torno([fu[0],fu[1],170*s],[0,0,s],[[25,0],[24,2.5],[20,2.5],[18.5,-9],[0,-9]],36)),34);add('fundo_suporte'+s,'grafite',torno([fu[0],fu[1],161.4*s],[0,0,s],[[18.6,2],[18.4,0],[0,0]],36),30);add('paraf_suporte'+s,'zinco',parafuso([fu[0],fu[1],162*s],[0,0,s],8,6));
       add('pedaleira'+s,'borracha',J(...Array.from({length:9},(_,i)=>caixa([452,298+(i%2?1.5:0),s*(168+i*9)],[44,15,7.5],1.5)),caixa([452,288,s*204],[36,12,84],3),caixa([446,292,s*160],[44,22,18],4)),30);
       const a=[150,500],b=[206,418],d=uni([b[0]-a[0],b[1]-a[1],0]),nn=[-d[1],d[0]],pg=J(placa([[0,-13],[92,-13],[96,0],[92,13],[0,13],[-5,0]],-9,9,{ch:4}));for(let i=0;i<13;i++)pg.junta(caixa([8+i*6.4,0,10.5],[3.6,24,5],1));
       add('pedaleira_garupa'+s,'borracha',pg.move(p=>[a[0]+d[0]*p[0]+nn[0]*p[1],a[1]+d[1]*p[0]+nn[1]*p[1],s*(178+p[2])]),30);
       add('base_garupa'+s,'fundido_liso',J(caixa([204,424,s*172],[34,30,26],4)))}
-    add('pedal_freio','preto',J(tubo([[470,250,126],[520,238,150],[560,246,158],[620,272,160],[660,284,160]],8,{lados:12}),caixa([664,290,166],[44,9,34],2.5)));
-    add('cavalete','preto_brilho',J(tubo([[470,250,-86],[440,180,-118],[400,90,-150],[380,30,-168]],10,{lados:16}),placa(contorno([[-34,-14],[20,-18],[36,-4],[30,14],[-20,16],[-38,4]],6),-3,3,{ch:1}).move(p=>[378+p[0],24+p[2],-172+p[1]])))}
+    /* pedal de freio: chapa que passa por fora do cano, com a pisadeira na ponta */
+    { const lado=[[384,286,1],[392,268],[466,236,1],[574,243,1],[668,296],[700,300,1],[698,309,1],[664,309],[576,262],[474,257],[438,281],[420,288,1]],zp=curva([[384,192],[470,193],[574,203],[640,214],[700,220]]);
+      add('pedal_freio','preto',J(placa(contorno(lado,5),-3.5,3.5,{passo:7,ch:1.4}).move(p=>[p[0],p[1],p[2]+zp(p[0])]),placa(contorno([[652,204,1],[700,206],[706,214],[706,240],[698,246,1],[654,244,1]],4),303,311,{passo:8,ch:2}).move(p=>[p[0],p[2]+(p[0]-680)*.1,p[1]]),cil([400,276,120],[400,276,196],9,20),cil([400,276,192],[400,276,200],14,24)),34);
+      add('paraf_pedal','zinco',parafuso([400,276,199],Zd,7,5));add('arame_pedaleira','preto',tubo([[556,298,200],[566,322,199],[612,356,197],[624,350,197],[626,340,197],[596,300,198],[572,290,200]],2.6,{lados:8,passo:5}))}
+    descanso()}
+  /* ---------- Descanso lateral, aberto: posição e inclinação lidas na foto C, com o pé levado até o chão ---------- */
+  function descanso(){
+    const P=[540,226,-98],Q=[588,9,-196],d=uni(sub(Q,P)),L=Math.hypot(...sub(Q,P)),e=uni([-Zd[0]+d[0]*d[2],d[1]*d[2],-1+d[2]*d[2]]),t0=cruz(d,e),t=t0[0]<0?t0:t0.map(x=>-x);
+    /* k ao longo da haste, a para trás, b para fora */const M=(k,a,b)=>[0,1,2].map(i=>P[i]+d[i]*k+t[i]*a+e[i]*b),prende=m=>m.move(p=>M(p[0],p[1],p[2]));
+    const garfo=contorno([[-16,-9],[-9,-16],[6,-16,1],[30,-14,1],[44,-9,1],[44,9,1],[30,14,1],[6,16,1],[-9,16],[-16,9]],3),furo=circulo(0,0,5.4,20);
+    /* haste: tubo com sulco no comprimento, achatado e dobrado para fora na ponta, virando a sapata */
+    const h=uni([d[0],0,d[2]]),lado=uni(cruz([0,1,0],h)),k0=30/L,cam=[...[k0,.3,.6,.86].map(k=>soma(P,d,L*k)),soma(P,d,L*.965),[Q[0]+h[0]*12,5.5,Q[2]+h[2]*12],[Q[0]+h[0]*34,4,Q[2]+h[2]*34],[Q[0]+h[0]*66,5,Q[2]+h[2]*66]],u=[0,.25,.5,.72,.82,.88,.94,1],pt=[0,1,2].map(i=>curva(cam.map((p,j)=>[u[j],p[i]])));
+    const larg=curva([[0,10.5],[.72,10.5],[.82,13],[.9,18],[1,20]]),alt=curva([[0,10.5],[.72,10.5],[.82,8],[.9,4],[1,3.4]]);
+    const eixo=q=>uni(sub(pt.map(f=>f(Math.min(1,q+.01))),pt.map(f=>f(Math.max(0,q-.01))))),haste=grade((q,g)=>{const c=pt.map(f=>f(q)),v=eixo(q),w=uni(sub(lado,v.map(x=>x*(lado[0]*v[0]+lado[1]*v[1]+lado[2]*v[2])))),n=cruz(v,w),a=g*TAU,qd=suave(.8,.92,q),co=Math.cos(a),si=Math.sin(a),pw=x=>Math.sign(x)*Math.abs(x)**mix(1,.55,qd),su=1-.3*(1-suave(.7,.82,q))*Math.exp(-(((a-Math.PI/2)/.3)**2));
+      return soma(soma(c,w,pw(co)*larg(q)*su),n,pw(si)*alt(q)*su)},110,48);
+    const tampa=grade((s,g)=>{const c=pt.map(f=>f(1)),v=eixo(1),w=lado,n=cruz(v,w),a=g*TAU,pw=x=>Math.sign(x)*Math.abs(x)**.55;return soma(soma(c,w,pw(Math.cos(a))*larg(1)*(1-s)),n,pw(Math.sin(a))*alt(1)*(1-s))},1,48);
+    const gancho=placa(contorno([[L*.4,6,1],[L*.5,6,1],[L*.505,22],[L*.485,31],[L*.462,31],[L*.462,25],[L*.474,23],[L*.468,18],[L*.445,20],[L*.41,18]],2.5),-2.2,2.2,{passo:5,ch:.8});
+    add('cavalete','preto_brilho',J(...[-12.5,8.5].map(z=>prende(placa(garfo,z,z+4,{passo:5,ch:.8}))),prende(caixa([39,0,0],[9,22,20],2)),haste,tampa,prende(gancho),prende(placa(contorno([[L*.74,8,1],[L*.86,8,1],[L*.86,26],[L*.84,29],[L*.76,29],[L*.74,26]],3),-3,0,{passo:6,ch:.8}))),36);
+    /* borracha em bloco, presa por um parafuso na chapinha de trás */
+    add('paraf_batente','zinco',prende(parafuso([L*.8,19,0],[0,0,1],6.5,4.5)));
+    add('batente_cavalete','borracha',prende(placa([[L*.72,14,1],[L*.79,12,1],[L*.93,30,1],[L*.955,41,1],[L*.86,44,1],[L*.73,34,1]],-17,-3,{passo:8,ch:2})),30);
+    /* suporte soldado no quadro, com a orelha que segura a articulação e o pino da mola */
+    const sup=placa(contorno([[-52,-34,1],[-52,24,1],[-20,30],[8,30],[15,8],[15,-8],[6,-16],[-18,-26]],4),-6,6,{passo:8,ch:1.4});
+    add('suporte_cavalete','preto_brilho',J(prende(sup),tubo([M(-44,-4,-2),[508,262,-78],[500,262,-60]],13,{lados:18}),prende(cil([0,22,0],[0,22,20],4,14))),36);
+    add('paraf_cavalete','zinco',J(parafuso(M(0,0,12.5),e,7.6,6),parafuso(M(0,0,-12.5),e.map(x=>-x),7,6)));
+    /* mola: espiras juntas e dois ganchos */
+    const m0=[4,24,17],m1=[L*.466,24,2],mv=sub(m1,m0),mL=Math.hypot(...mv),md=uni(mv),mx=uni(cruz(md,[0,0,1])),my=cruz(md,mx),W=(k,a,b)=>soma(soma(soma(m0,md,k),mx,a),my,b),R=6.4,a0=mL*.14,a1=mL*.8,vt=17,fio=[W(-3,3,0),W(-5,-1,0),W(0,-5,0),W(a0*.6,-4,0)];for(let i=0;i<=vt*14;i++){const k=i/(vt*14);fio.push(W(mix(a0,a1,k),R*Math.cos(k*vt*TAU+Math.PI),R*Math.sin(k*vt*TAU)))}fio.push(W(a1+5,-3,0),W(mL-4,-4,0),W(mL+4,-1,0),W(mL+3,4,0));
+    add('mola_cavalete','zinco',tubo(fio.map(p=>M(...p)),1.5,{lados:7,passo:99}));
+  }
 
   /* ---------- Banco ---------- */
   return out;
