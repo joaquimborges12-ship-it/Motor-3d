@@ -476,6 +476,11 @@ window.MODELOS=[
  codigos:{
   lateral_farol:lados('61302','61303',[['2022','K2G-B00']]),bolha:um(['2022','61300-K2G-B20']),aranha:um(['2022','61310-K2G-B00']),paralama_dianteiro:um(['2022','61000-KVS-N00']),
   tampa_lateral:lados('83520','83620',[['2022','K2G-B00']]),rabeta:lados('77215','77225',[['2022','KWG-A00']]),rabeta_central:um(['2022','77220-KVS-F10'])}},
+{id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},
+ muda:['a'],
+ pecas:lista(['carenagem',{grupo:'Frente',nome:'Carenagem',cor:1,malhas:['carenagem'],texto:''}],'paralama_dianteiro',['visor',{grupo:'Frente',nome:'Visor',malhas:['visor'],texto:''}],['rabeta',{cor:0}],'paralama_traseiro'),
+ cores:[{id:'branca',nome:'Branca',bola:'#eee',pintura:'#eeeeec',pintura2:'#eeeeec',banco:'#c21a16'}],
+ codigos:{}},
 {id:'bros160-2022',titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
  muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral lisa, sem a janela da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba e tampa lateral com códigos novos, por causa do adesivo.','Rabeta, alças, lanterna e para-lama traseiro são os mesmos da 2015 a 2021.'],
  sai:{bico:[.16,.1,.3],aba:[.1,.03,.4]},
