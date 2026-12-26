@@ -35,6 +35,9 @@ const SAI=KS?inclina({
   oring_corpo:[0,22,6],corpo_acelerador:[0,44,8],parafusos_corpo:[0,2,40],borboleta:[-34,44,8],tampa_acelerador:[-74,44,8],
   sensor_tp:[34,44,8],oring_mistura:[0,46,34],mola_mistura:[0,48,46],parafuso_mistura:[0,50,62],suporte_cabo_acel:[-22,34,46],parafuso_sup_cabo:[-22,30,68]};
 
+// Fan 2009: o parafuso de aceleração vai com anel e mola, e a arruela do afogador fica entre a alavanca e o corpo
+if(window.MOTO.id==='2009')Object.assign(SAI,inclina({parafuso_lenta:[12,108,-34],oring_lenta:[38,108,-34],mola_lenta:[43,108,-34],arruela_afogador:[36,34,40],alavanca_afogador:[46,34,40],placa_afogador:[60,34,40],parafuso_afogador:[76,34,40]}));
+
 /* ---------- Itens da lista ---------- */
 const ITENS=window.INJ_ITENS,itemDaPeca={};
 for(const x of ITENS)x.lista=x.ids.split(' ');

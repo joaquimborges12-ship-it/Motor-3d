@@ -94,6 +94,7 @@ window.DIAG=[
 
 {id:'fumaca-azul',g:'Fumaça e óleo',n:'Fumaça azul ou baixando óleo',foto:'anel1',t:'Fumaça azulada é óleo queimando dentro do cilindro. A leitura pela cor vem da prática de oficina.',testes:[
   {n:'Vazamento por fora',ids:'junta_tampa junta_cilindro junta_dir junta_esq bujao_dreno retentor_saida retentor_pedal',t:'Limpe o motor, ande um pouco e procure óleo nas juntas, no bujão e nos retentores.',r:'O óleo pode estar vazando, e não queimando.'},
+  {n:'Óleo na tampa do cabeçote',so:'2009',ids:'tampa_cabecote junta_tampa coxim1 coxim2',t:'Tire a tampa. Procure trinca ou batida no canal da junta e veja se a junta está inteira.',r:'Junta ou tampa marcada. Se vazava, troque sempre as duas borrachas dos parafusos, código 90543-KRM-840: as melhoradas têm uma marca branca. Aperto de 10 N.m. É o boletim BT 001-10 da Honda.'},
   {n:'Quando a fumaça aparece',pratica:true,ids:'retentor_adm guia_val_adm anel1',t:'Só na primeira partida do dia aponta para os retentores de válvula. Acelerando, o tempo todo, aponta para os anéis.',r:'É uma pista, não uma certeza: confirme nos testes seguintes.'},
   {n:'Teste com óleo na compressão',ids:'anel1 pistao cilindro',t:'Meça a compressão ({compressao}). Pingue óleo no cilindro e meça de novo.',r:'Se subiu, são os anéis, o pistão ou o cilindro.'},
   {n:'Retentores e guias de válvula',ids:'retentor_adm guia_val_adm valvula_adm valvula_esc',t:'Tire o cabeçote e veja a folga das válvulas nas guias.',r:'Retentor ressecado ou guia gasta deixa o óleo descer.'},

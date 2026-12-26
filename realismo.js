@@ -47,7 +47,7 @@ const REGRAS=[
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
   // CG 125 Fan 2008: peças que as outras não têm
   ...(window.MOTO.id==='2008'?[[/^isolador$/,'plastico'],[/^(porcas?_|arruelas?_cab|arruela_paraf|placa_limit|prisioneiros?_)/,'zincado'],[/^(suporte_(balancins|retentor)|tampa_pinhao)/,'fundido'],[/^tubo_ar/,'chapa'],[/^(pinos_coroa|pino_guia_ar)/,'aco'],[/^anel_coroa/,'mola'],[/^(haste_|eixo_osc|eixo_comando)/,'aco'],[/^braco_osc/,'forjado'],[/^cabo_estator/,'borracha'],[/^tampao/,'fundido']]:[]),
-  ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola']]:[]),
+  ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola'],[/^(duto_oleo|espacador_par)/,'aco'],[/^arruela_tampa_lateral/,'cobre'],[/^parafuso_(tampa_lateral|carcaca)/,'zincado']]:[]),
   // Carburador da Bros 150 KS e das Fan
   ...(window.MOTO.carbInclinado?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
     [/^(junta_cuba|anel_tampa|diafragma_ar|oring_)/,'borracha'],[/^alavanca_afogador/,'plastico'],[/^(afogador|placa_afogador)/,'chapa']]:[]),

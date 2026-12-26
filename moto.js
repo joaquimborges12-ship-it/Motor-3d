@@ -177,7 +177,7 @@ const MOTOS={
   sobe:0,
   fotos:'fotos2009/',
   vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
-  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 tubo_ar oring_tubo_ar parafusos_tubo_ar',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 tubo_ar oring_tubo_ar parafusos_tubo_ar parafuso_tampa_lateral arruela_tampa_lateral parafuso_carcaca_dir',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
   aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},

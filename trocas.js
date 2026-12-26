@@ -15,6 +15,8 @@
 const id=window.MOTO.id,biz=id==='125',carb=id==='100',bros=id==='150'||id==='160'||id==='2009',vareta=id==='2008';
 const OLEO=['Óleo do motor','sempre','Ele é escoado para abrir este lado do motor.'];
 const JUNTA='Junta usada não veda de novo.';
+// O que entra novo toda vez que a tampa do cabeçote da Fan 2009 sai
+const TAMPA=[['oring_duto_oleo','Entra novo e com óleo sempre que o duto sai.'],['junta_espacador_par','Entra nova sempre que o espaçador sai da tampa.'],['arruela_tampa_lateral','Entra nova se o parafuso lateral da tampa sair.']];
 window.SERVICOS=[
 {id:'oleo',nome:'Troca de óleo',foto:'tela_oleo',alvo:['tela_oleo','bujao_dreno','medidor_oleo'],troca:[],
  explica:'O óleo lubrifica, limpa e ajuda a esfriar o motor. Com o tempo ele escurece, perde a força e deixa sujeira na tela que o filtra.',
@@ -57,7 +59,7 @@ window.SERVICOS=[
  explica:'O pistão recebe a força da queima do combustível. Os anéis vedam a folga entre ele e o cilindro.',
  sinais:['Fumaça azulada no escapamento','Óleo do motor baixando','Moto fraca'],
  compara:[['pistao','Pistão','pistao','Riscos na lateral e carvão no topo.'],['anel1','Anéis','aneis','A ponta abre, o anel perde a pressão e o óleo passa.'],['cilindro','Cilindro','cilindro','A parede lisa fica riscada de cima a baixo.']],
- sempre:[['trava_pino1','A trava perde a pressão quando é retirada.'],['junta_cabecote',JUNTA],['junta_cilindro',JUNTA],['junta_escape','Entra nova sempre que o escapamento sai.']],
+ sempre:[['trava_pino1','A trava perde a pressão quando é retirada.'],['junta_cabecote',JUNTA],['junta_cilindro',JUNTA],['junta_escape','Entra nova sempre que o escapamento sai.'],...TAMPA],
  confira:[['cilindro','Meça o desgaste: pode pedir retífica com pistão sobremedida ou cilindro novo.'],['pino','Troque se tiver degrau ou marca azulada.'],['biela','Folga embaixo pede serviço no virabrequim.'],['retentor_adm','Com o cabeçote fora, é a hora de trocar.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_lateral','Troque se estiver duro ou achatado.'],['junta_lateral_dir',JUNTA],['junta_acionador',JUNTA],['arruela_haste','Entra nova quando o tensor é aberto.']],
  fora:[['Óleo do motor','sempre','Óleo velho carrega a sujeira do desgaste para as peças novas.']]},
 {id:'valvulas',nome:'Válvulas',foto:'valvula_esc',troca:['valvula_adm','valvula_esc','retentor_adm','guia_val_adm'],
@@ -65,14 +67,14 @@ window.SERVICOS=[
  explica:'As válvulas abrem e fecham a entrada da mistura e a saída da queima. Fechadas, precisam vedar por completo.',
  sinais:['Moto difícil de pegar','Motor fraco e falhando','Fumaça azulada ao ligar ou ao reduzir'],
  compara:[['valvula_esc','Válvula','valvula','A borda queima e deixa a força do motor escapar.'],['retentor_adm','Retentor da válvula','borracha','A borracha endurece, racha e deixa o óleo descer.']],
- sempre:[['retentor_adm','Entra novo sempre que a válvula sai.'],['junta_cabecote',JUNTA],['junta_escape','Entra nova sempre que o escapamento sai.']],
+ sempre:[['retentor_adm','Entra novo sempre que a válvula sai.'],['junta_cabecote',JUNTA],['junta_escape','Entra nova sempre que o escapamento sai.'],...TAMPA],
  confira:[['mola_adm1','Meça o comprimento. Mola cansada não fecha a válvula a tempo.'],['mola_adm_int1','Meça junto com a mola externa.'],['oring_guia_adm','Entra novo quando a guia é trocada.'],['trava_adm1','Troque se estiver marcada.'],['junta_cilindro','Entra nova se o cilindro descolar da base.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_valvula_adm','Troque se estiver duro ou achatado.'],['oring_val_adm','Troque se estiver duro ou achatado.'],['oring_lateral','Troque se estiver duro ou achatado.'],['junta_lateral_dir',JUNTA],['junta_acionador',JUNTA],['arruela_haste','Entra nova quando o tensor é aberto.'],['vela','Aproveite para trocar se estiver no fim da vida.']],
  fora:[]},
 {id:'junta',nome:'Junta do cabeçote',foto:'junta_cabecote',troca:['junta_cabecote'],
  explica:'Ela veda a união entre o cabeçote e o cilindro, para a pressão da queima não escapar.',
  sinais:['Vazamento de óleo no meio do motor','Motor sem força','Sopro ou estalo perto do cabeçote'],
  compara:[['junta_cabecote','Junta','junta','Ela queima em um ponto e abre passagem para a pressão.']],
- sempre:[['junta_escape','Entra nova sempre que o escapamento sai.']],
+ sempre:[['junta_escape','Entra nova sempre que o escapamento sai.'],...TAMPA],
  confira:[['cabecote','Confira o empenamento com régua. Torto, ele queima a junta nova.'],['junta_cilindro','Entra nova se o cilindro descolar da base.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_lateral','Troque se estiver duro ou achatado.'],['junta_lateral_dir',JUNTA],['junta_acionador',JUNTA],['arruela_haste','Entra nova quando o tensor é aberto.'],['retentor_adm','Com o cabeçote fora, é a hora de trocar.'],['prisioneiro1','Veja se a rosca não espanou.']],
  fora:[]},
 {id:'corrente',nome:'Corrente de comando',foto:'corrente',troca:['corrente','coroa','tensor','guia','rolete_tensor','rolete_guia'],
@@ -80,7 +82,7 @@ window.SERVICOS=[
  explica:'Ela liga o virabrequim ao comando e faz as válvulas abrirem na hora certa.',
  sinais:['Barulho de corrente do lado esquerdo do motor','Barulho mais forte com o motor frio','Motor perdendo força'],
  compara:[['coroa','Engrenagem','dentes','Os dentes afinam e a corrente fica com folga.'],['corrente','Corrente','ferrugem','Os elos se desgastam e a corrente fica mais comprida.'],...(bros||biz?[['tensor','Tensor','sulco','A corrente cava um caminho na face de apoio.']]:[['rolete_tensor','Rolete do tensor','borracha','A borracha endurece, racha e cria folga.']])],
- sempre:[['junta_esq',JUNTA],['junta_acionador',JUNTA],['arruela_haste','Entra nova quando o tensor é aberto.'],['oring_base','Entra novo quando a base do estator sai.']],
+ sempre:[['junta_esq',JUNTA],['junta_acionador',JUNTA],['arruela_haste','Entra nova quando o tensor é aberto.'],['oring_base','Entra novo quando a base do estator sai.'],...TAMPA],
  confira:[['pinhao','Dente gasto embaixo come a corrente nova.'],['acionador_tensor','Deve empurrar firme e não voltar.'],['mola_tensor','Mola cansada deixa a corrente frouxa.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_lateral','Troque se estiver duro ou achatado.'],['retentor_vira','Com o rotor fora, é a hora de trocar.']],
  fora:[]},
 {id:'comando',nome:'Comando e balancins',foto:'comando',troca:['comando','balancim_adm','balancim_esc'],
@@ -88,7 +90,7 @@ window.SERVICOS=[
  explica:vareta?'O comando gira embaixo, ao lado do virabrequim. Ele empurra os braços e as varetas, que movem os balancins e abrem as válvulas.':'O comando gira e empurra os balancins, que abrem as válvulas.',
  sinais:['Batida metálica na parte de cima do motor','Regulagem de válvulas que não segura','Motor fraco'],
  compara:[['comando','Comando','comando','O ressalto perde altura e a superfície fica áspera.'],['rol_cam1','Rolamento','ferrugem','Pistas marcadas fazem barulho e criam folga.']],
- sempre:[],
+ sempre:[...TAMPA],
  confira:[['coroa','Olhe os dentes: é a engrenagem que gira o comando.'],['braco_osc_adm','Ressalto gasto costuma marcar a pista do braço também.'],['haste_adm','Role em uma mesa plana. Torta, troque.'],['rol_cam1','Deve girar macio e sem folga.'],['rol_cam0','Deve girar macio e sem folga.'],['eixo_bal_adm','Veja se há degrau onde o balancim trabalha.'],['regulagem_adm','A ponta que toca a válvula deve estar lisa.'],['bomba_oleo','Comando gasto cedo pode ser falta de óleo.'],['tampa_bomba','Comando gasto cedo pode ser falta de óleo.'],['corpo_bomba','Comando gasto cedo pode ser falta de óleo.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_valvula_adm','Troque se estiver duro ou achatado.'],['oring_val_adm','Troque se estiver duro ou achatado.'],['oring_suporte','Troque se estiver duro ou achatado.'],['oring_lateral','Troque se estiver duro ou achatado.'],['junta_lateral_dir',JUNTA]],
  fora:[['Regulagem das válvulas','sempre','Precisa ser refeita depois do serviço.']]},
 {id:'virabrequim',nome:'Biela e virabrequim',foto:'biela',troca:['biela','virabrequim','rol_vira0','rol_vira1'],
@@ -96,7 +98,7 @@ window.SERVICOS=[
  explica:'A biela e o virabrequim transformam o sobe e desce do pistão no giro que move a moto.',
  sinais:['Batida forte na parte de baixo do motor','Vibração fora do normal','Ronco que aumenta com a rotação'],
  compara:[['biela','Biela','biela','Sem óleo, o aço esquenta, fica azulado e cria folga.'],['rol_vira1','Rolamento','ferrugem','Pistas e esferas marcadas roncam e vibram.']],
- sempre:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['junta_cabecote',JUNTA],['junta_cilindro',JUNTA],['junta_escape','Entra nova sempre que o escapamento sai.'],['retentor_saida','Com o motor aberto, entra novo.'],['retentor_pedal','Com o motor aberto, entra novo.'],['retentor_kick','Com o motor aberto, entra novo.'],['retentor_vira','Com o motor aberto, entra novo.']],
+ sempre:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['junta_cabecote',JUNTA],['junta_cilindro',JUNTA],['junta_escape','Entra nova sempre que o escapamento sai.'],['retentor_saida','Com o motor aberto, entra novo.'],['retentor_pedal','Com o motor aberto, entra novo.'],['retentor_kick','Com o motor aberto, entra novo.'],['retentor_vira','Com o motor aberto, entra novo.'],...TAMPA],
  confira:[['pistao','Meça o pistão, os anéis e o cilindro.'],['rol_bal0','O rolamento do balanceiro deve girar macio.'],['corrente','Aproveite para ver a corrente de comando.'],['bomba_oleo','Descubra por que faltou óleo.'],['tampa_bomba','Descubra por que faltou óleo.'],['corpo_bomba','Descubra por que faltou óleo.'],['tela_oleo','Lave bem: os restos de metal param nela.']],
  fora:[OLEO]},
 {id:'cambio',nome:'Câmbio',foto:'movida3',troca:['motora2','motora3','motora4','motora5','movida1','movida2','movida3','movida4','movida5','garfo_c4','garfo_c5','garfo_m3','garfo_primario','garfo_secundario','tambor'],

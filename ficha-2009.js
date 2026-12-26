@@ -6,6 +6,7 @@ geral:[["Motor", "124,7 cm³, um cilindro, refrigerado a ar, comando no cabeçot
 padrao:[["Parafuso e porca sextavados", [["5 mm", "5,2 N.m"], ["6 mm", "10 N.m"], ["8 mm", "22 N.m"], ["10 mm", "34 N.m"], ["12 mm", "54 N.m"]]], ["Parafuso Phillips", [["5 mm", "4,2 N.m"], ["6 mm", "9,0 N.m"]]], ["Parafuso e porca com flange", [["6 mm de cabeça pequena", "10 N.m"], ["6 mm (as outras)", "12 N.m"], ["8 mm", "27 N.m"], ["10 mm", "39 N.m"]]]],
 avisoCodigo:'Código tirado de lojas, não do catálogo da Honda. Confira pelo chassi antes de comprar.',
 pecas:{
+coxim1:{"c":[["90543-KRM-840","código do boletim da Honda BT 001-10, página 23-19 do manual",["CG 125 Fan 2009"]]],"a":[["Parafusos da tampa do cabeçote (2)","10 N.m (1,0 kgf.m)"]],"o":["Se a tampa vaza óleo, troque sempre os dois. Os melhorados têm uma marca branca."]},
 medidor_oleo:{"o": ["Óleo na troca: 1,0 litro. Com o motor desmontado: 1,2 litro."]},
 tampa_cabecote:{"a": [["Parafusos da tampa do cabeçote (2)", "10 N.m (1,0 kgf.m)"]]},
 cabecote:{"m": [["Empenamento", "", "0,05 mm"], ["Largura da sede da válvula", "0,9 a 1,1 mm", "1,5 mm"]], "a": [["Porcas do suporte do comando (4)", "32 N.m (3,3 kgf.m)"]], "o": ["Passe óleo de motor na rosca e no assento."], "c": [["12200-KWG-600", "", ["CG 125 Fan 2009"]]]},
@@ -13,7 +14,7 @@ valvula_adm:{"m": [["Folga (motor frio)", "0,08 ± 0,02 mm", ""], ["Diâmetro da
 valvula_esc:{"m": [["Folga (motor frio)", "0,12 ± 0,02 mm", ""], ["Diâmetro da haste", "4,955 a 4,970 mm", "4,90 mm"], ["Folga entre haste e guia", "0,030 a 0,057 mm", "0,09 mm"], ["Largura da sede", "0,9 a 1,1 mm", "1,5 mm"]]},
 mola_adm1:{"m": [["Comprimento livre", "37,78 mm", "37,0 mm"]]},
 guia_val_adm:{"m": [["Diâmetro interno", "5,000 a 5,012 mm", "5,04 mm"], ["Altura da guia", "16,8 a 17,0 mm", ""]]},
-junta_escape:{"a": [["Porcas da união do escapamento (2)", "18 N.m (1,8 kgf.m)"], ["Prisioneiros do escapamento (2)", "11 N.m (1,1 kgf.m)"]]},
+junta_escape:{"a": [["Prisioneiros do escapamento (2)", "11 N.m (1,1 kgf.m)"]]},
 vela:{"m": [["Folga entre os eletrodos", "0,8 a 0,9 mm", ""]], "a": [["Vela", "16 N.m (1,6 kgf.m)"]], "o": ["Para uso prolongado em alta velocidade, o manual indica a CPR9EA-9."]},
 comando:{"m": [["Altura do ressalto de admissão", "33,0735 a 33,1535 mm", "32,96 mm"], ["Altura do ressalto de escape", "32,9604 a 33,0404 mm", "32,85 mm"], ["Admissão, com 1 mm de abertura", "Abre 5° antes do PMS e fecha 30° depois do PMI", ""], ["Escape, com 1 mm de abertura", "Abre 30° antes do PMI e fecha no PMS", ""]]},
 suporte_comando:{"a": [["Porcas do suporte do comando (4)", "32 N.m (3,3 kgf.m)"]], "o": ["Passe óleo de motor na rosca e no assento."]},

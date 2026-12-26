@@ -10,7 +10,7 @@ const NAO=/^(carcaca_|cabecote|corpo_acelerador|eixo_|vela|rol_|sensor_|interrup
 const SO=/paraf|^porcas_|^trava_eixo|^tb_tampa\.1$/;   // aqui a peça inteira é parafuso
 // Parafusos que são uma peça à parte e saem junto com o que eles prendem, se ainda estiverem no lugar.
 const PRENDE={base:'base_estator',pair:'tubo_pair',lat_dir:'tampa_lateral_dir',ar:'tampa_ar',carb:'carburador',cuba:'cuba',afogador:'placa_afogador',corpo:'corpo_acelerador',injetor:'junta_injetor',pinhao:'tampa_pinhao',filtro:'tampa_filtro',protetor:'protetor_dir',
-  acionador:'acionador_tensor',unidade:'unidade_sensores',livre:'roda_livre',separador:'separador_oleo',placa_rol:'placas_rolamento',bomba:'corpo_bomba',carcaca:'carcaca_dir carcaca_esq',tampa:'tampa_cabecote',tampa_lat:'tampa_lateral',conexao:'tb_conexao',sensores:'tb_sensores',tb_tampa:'tb_tampa',suporte:'tb_suporte_cabo',eixo_bal:'suporte_balancins',suporte_bal:'suporte_balancins',cabecote:'cabecote',isolador:'isolador'};
+  acionador:'acionador_tensor',unidade:'unidade_sensores',livre:'roda_livre',separador:'separador_oleo',placa_rol:'placas_rolamento',bomba:'corpo_bomba',carcaca:'carcaca_dir carcaca_esq',tampa:'tampa_cabecote',tampa_lat:'tampa_lateral',tampa_lateral:'tampa_cabecote',conexao:'tb_conexao',sensores:'tb_sensores',tb_tampa:'tb_tampa',suporte:'tb_suporte_cabo',eixo_bal:'suporte_balancins',suporte_bal:'suporte_balancins',cabecote:'cabecote',isolador:'isolador'};
 if(P.haste_adm)Object.assign(PRENDE,{pinhao:'placa_pinhao',bomba:'bomba_oleo'});   // Fan 2008
 
 /* ---------- Separa os parafusos ---------- */
