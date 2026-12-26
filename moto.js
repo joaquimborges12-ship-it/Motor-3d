@@ -143,9 +143,11 @@ window.MOTO=Object.assign({id,versao},M);
 // O arquivo de uma foto de início: a versão que tem foto própria usa o nome dela na frente (ks-inicio-func.webp).
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
+// Na escolha, todos os motores ocupam quase a mesma área: quanto da largura do cartão cada foto usa. Trocou uma foto? largura = raiz(largura ÷ altura) ÷ 1,22
+const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715};
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v,x] of Object.keys(MOTOS).flatMap(k=>[[k,'',MOTOS[k]],...Object.entries(MOTOS[k].versoes||{}).map(([v,y])=>[k,v,{...MOTOS[k],...y}])])){const a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
-  a.href=endereco(k,v)+tela;i.src=fotoDe(x,v,'inicio-func');i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
+  a.href=endereco(k,v)+tela;i.src=fotoDe(x,v,'inicio-func');i.alt='';i.style.setProperty('--l',LARGURA[v||k]);n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
   if(k===id&&v===versao){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
 
@@ -154,7 +156,7 @@ const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
 if(!id){
   // Sem motor no endereço: a entrada com as duas áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'),'')}
-  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/',todas:true})}
+  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/'})}
   else $('entrada').hidden=false}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.

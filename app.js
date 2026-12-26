@@ -326,9 +326,11 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
 // frente: as acesas aparecem por cima das quase transparentes, com a cor cheia.
+// A peça clara com luz laranja fica rosada: escurecer a cor dela deixa o laranja cheio. Volta ao normal em seguida.
+function escurece(r,sim){if(sim&&!r.cor0){r.cor0=r.mat.color.clone();r.mat.color.multiplyScalar(.22)}else if(!sim&&r.cor0){r.mat.color.copy(r.cor0);r.cor0=null}}
 function mostraPecas({solidas,fracas,acesas,cor='#ff9500',real=false,opaco=.1,frente=false}){REAL.liga(real);const tem=(l,id)=>!!l&&l.has(id);
   for(const id in P)REAL.veste(P[id],false);INJ.arruma();   // arruma troca a forma das peças da injeção, por isso vem antes do metal
-  for(const id in P){const r=P[id],a=tem(acesas,id);r.frente=frente&&a;REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
+  for(const id in P){const r=P[id],a=tem(acesas,id);r.frente=frente&&a;escurece(r,r.frente);REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
     r.mat.clippingPlanes=semCorte;r.mat.side=T.FrontSide;r.mat.emissive.set(a?cor:0);r.mat.emissiveIntensity=a?.85:0;r.mat.needsUpdate=true;if(r.face)r.face.visible=false}
   aplicaOp()}
 
@@ -341,7 +343,7 @@ const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 // O motor fechado aparece com o metal de verdade, como na aba Peças. As outras vistas ficam com as cores de estudo.
 function alvos(rapido){
   const fora=S.tela==='func'&&F.vista==='fechado',real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real||fora);
-  for(const id in P){REAL.veste(P[id],false);P[id].frente=false}
+  for(const id in P){REAL.veste(P[id],false);P[id].frente=false;escurece(P[id])}
   if(EX[S.tela]){if(EX[S.tela].alvos)EX[S.tela].alvos();if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   if(S.tela==='injecao'){INJ.alvos();if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=cortado(),pc=S.tela==='pecas',v=F.vista;
@@ -389,9 +391,10 @@ function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b
 function enquadra(suave,de){
   if(S.tela==='func'){const c=$('por-cima');if(comFogo){enquadraFogo(suave,de,c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
-  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
+  // alto e baixo = quanto o texto por cima do 3D toma em cima e embaixo, em px
+  const tl=EX[S.tela],ex=tl&&tl.vista(),{alto=0,baixo=0}=(S.tela==='tempos'?{baixo:Math.max($('recentrar').offsetHeight,$('dica').offsetHeight)+20}:tl&&tl.livre&&tl.livre())||{},so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,ty=Math.tan(cam.fov*GR/2),fv=Math.atan(ty*(1-(alto+baixo)/tela.clientHeight)),fh=Math.atan(ty*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600)}
+  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600,(alto-baixo)/2)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}

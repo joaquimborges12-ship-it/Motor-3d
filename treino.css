@@ -3,12 +3,12 @@
 #painel-treino .texto{min-height:0}
 .t-proxima{scroll-margin-bottom:90px;justify-self:start;min-width:180px}
 #painel-treino{--certo:#177a3c;gap:14px}
-.partes #painel-treino:is(.em-quiz,.em-trilha){max-width:820px;margin:0 auto}
+.partes #painel-treino:is(.em-quiz,.em-trilha){max-width:820px}
 .partes #painel-treino>h2{font-size:var(--t-pagina)}
 .t-sub,.t-conta{color:var(--tinta2);max-width:64ch}
-.t-botoes{display:flex;flex-wrap:wrap;gap:8px}
-#painel-treino :is(.t-botoes button,.t-proxima){min-height:48px;padding:8px 20px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
-#painel-treino button.principal{background:var(--destaque);border-color:var(--destaque);color:#fff}
+.t-botoes{display:flex;flex-wrap:wrap;gap:8px 24px}
+#painel-treino :is(.t-botoes button,.t-proxima){min-height:48px;padding:8px 0;border:0;background:none;font-weight:600}
+#painel-treino button.principal{padding:8px 20px;background:var(--destaque);color:#fff}
 #painel-treino button:disabled{cursor:default}
 #painel-treino .t-botoes button:disabled{opacity:.45}
 .t-link{color:var(--destaque);font-weight:600;padding:6px 0}
@@ -22,20 +22,19 @@
 .t-barra{height:8px;background:var(--linha);overflow:hidden}
 .t-barra i{display:block;height:100%;background:var(--certo)}
 .t-zera{margin-left:8px;min-height:44px;border:0;background:none;text-decoration:underline;font-size:14px}
-.t-etapas{display:grid;gap:10px;margin:6px 0 0;padding:0;list-style:none}
-.t-etapas button{display:flex;align-items:center;gap:16px;width:100%;min-height:76px;padding:12px 18px;border:1px solid var(--linha);background:var(--papel);text-align:left}
-.t-etapas b{flex:none;display:grid;place-items:center;width:40px;height:40px;background:var(--palco);font:600 19px/1 var(--titulo)}
-.t-etapas span{flex:1}
-.t-etapas strong{display:block;font:600 20px/1.2 var(--titulo)}
-.t-etapas small{display:block;margin-top:3px;font-size:15px;line-height:1.35;color:var(--tinta2)}
-.t-etapas em{flex:none;font-style:normal;font-weight:600}
-.t-etapas .feita b{background:var(--certo);color:#fff}
+.t-etapas{margin:2px 0 0;padding:0;list-style:none}
+.t-etapas li+li{border-top:1px solid var(--linha)}
+.t-etapas button{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:4px 16px;width:100%;min-height:72px;padding:14px 0;border:0;background:none;text-align:left}
+.t-etapas b{align-self:start;display:grid;place-items:center;width:28px;height:28px;border:1px solid var(--tinta2);border-radius:50%;font:700 13px/1 var(--titulo)}
+.t-etapas strong{display:block;font:600 18px/28px var(--titulo)}
+.t-etapas small{display:block;font-size:15px;line-height:1.35;color:var(--tinta2)}
+.t-etapas em{font-style:normal;font-weight:600}
+.t-etapas .feita b{border-color:var(--certo);background:var(--certo);color:#fff}
 .t-etapas .feita em{color:var(--certo)}
-.t-etapas .proxima button{border-color:var(--destaque)}
-.t-etapas .proxima b{background:var(--destaque);color:#fff}
+.t-etapas .proxima b{border-color:var(--destaque);background:var(--destaque);color:#fff}
 .t-etapas .proxima em{color:var(--destaque)}
-.t-peca{display:flex;gap:18px;align-items:center;padding:14px 16px;background:var(--palco)}
-.t-peca img{flex:none;width:108px;height:108px;object-fit:contain}
+.t-peca{display:flex;gap:18px;align-items:center}
+.t-peca img{flex:none;width:108px;height:108px;padding:10px;background:var(--palco);object-fit:contain}
 .t-peca h3{margin:0 0 6px;font-size:21px}
 .t-motos{min-width:760px;font-size:15px}
 .t-motos :is(th,td){padding:12px 10px;text-align:left;vertical-align:top}
@@ -55,14 +54,15 @@
 .t-volta.errado{border-color:var(--destaque);background:#fdecec}
 .t-volta strong{display:block;font:600 20px/1.2 var(--titulo);margin-bottom:4px}
 .t-placar strong{font:600 60px/1 var(--titulo)}
-.t-rever{display:grid;gap:8px;margin:0;padding:0;list-style:none}
-.t-rever li:not(:has(button)),.t-rever button{padding:12px 16px;border:1px solid var(--linha);background:var(--papel)}
-.t-rever button{display:flex;gap:14px;align-items:center;width:100%;text-align:left}
+.t-rever{margin:0;padding:0;list-style:none}
+.t-rever li{padding:12px 0}
+.t-rever li+li{border-top:1px solid var(--linha)}
+.t-rever button{padding:0;border:0;background:none;display:flex;gap:14px;align-items:center;width:100%;text-align:left}
 .t-rever img{flex:none;width:56px;height:56px;object-fit:contain}
 .t-rever :is(strong,small){display:block}
 .t-rever small{font-size:14.5px;color:var(--tinta2)}
-.treino-pede{position:absolute;left:20px;top:18px;max-width:calc(100% - 40px);padding:10px 16px 12px;background:var(--tinta);color:#fff;pointer-events:none}
-.treino-pede small{display:block;font-size:14px;opacity:.8}
+.treino-pede{position:absolute;left:24px;top:20px;max-width:calc(100% - 48px);pointer-events:none}
+.treino-pede small{display:block;margin-bottom:2px;font-size:15px;color:var(--tinta2)}
 .treino-pede strong{font:600 var(--t-sobre)/1.15 var(--titulo)}
 @media (max-width:1000px){
   .t-capa{grid-template-columns:minmax(0,1fr)}
@@ -79,14 +79,13 @@
   .t-cartoes h3{margin:0 0 4px;font-size:20px}
   .t-cartoes p{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px;text-align:right}
   .t-cartoes span{color:var(--tinta2);text-align:left}
-  .treino-pede{left:12px;top:12px;padding:8px 13px 9px}
-  .treino-pede small{font-size:13px}
+  .treino-pede{left:16px;top:14px;max-width:calc(100% - 32px)}
   .t-op.fotos{grid-template-columns:1fr 1fr}
   .t-op.fotos img{height:96px}
   .t-foto{height:170px}
   .t-peca img{width:84px;height:84px}
-  .t-etapas button{gap:12px;padding:11px 13px}
-  .t-etapas small{font-size:14px}
+  .t-etapas button{grid-template-columns:28px 1fr;column-gap:14px}
+  .t-etapas em{grid-column:2}
   .t-proxima{justify-self:stretch}
   .t-capa section{padding:18px}
 }
