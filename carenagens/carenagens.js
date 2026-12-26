@@ -363,7 +363,7 @@ async function troca(id){
   if(m===mod&&alvo.length){$('#espera').hidden=true;ficha();return}
   $('#espera').hidden=false;$('#espera').textContent='Carregando a moto…';
   try{await pega(m.id)}catch{if(n===pedido){$('#espera').textContent='Não carregou. Confira a internet e escolha a moto outra vez.';if(alvo.length){pedida=mod.id;nomeia(mod)}}return}
-  if(n!==pedido)return;const peca=est.sel?.chave;foca(null);escolhe(null);marcadas=new Set();mod=m;CORES=m.cores;monta(m);$('#espera').hidden=true;resto.visible=est.resto;
+  if(n!==pedido)return;const peca=est.sel?.chave;foca(null);escolhe(null);marcadas=new Set();mod=m;CORES=m.cores;poeBranca(false);monta(m);$('#espera').hidden=true;resto.visible=est.resto;
   /* Cada grupo abre e fecha, e os conjuntos têm o botão de ver desmontado */
   const inteira=m.pecas.some(p=>p.conjunto),bts=g=>itens.filter(i=>i.grupo===g).map(i=>`<div class="linha"><button data-id="${i.chave}">${i.nomeLado}</button><button class="mais" data-mais="${i.chave}" aria-label="Colocar no orçamento: ${i.nomeLado}"></button></div>`).join('');
   $('#lista').innerHTML=[...new Set(m.pecas.map(p=>p.grupo))].map(g=>{const c=m.pecas.find(p=>p.grupo===g).conjunto;const n=itens.filter(i=>i.grupo===g).length;return `<details name="grupo"><summary>${c||!inteira||g==='Tanque e banco'?g:'Carenagens, '+g.toLowerCase()}<span>${n} ${n===1?'peça':'peças'}</span></summary>${c?`<button class="desmonta" data-grupo="${g}" aria-pressed="false">${c}</button>`:''}${bts(g)}</details>`}).join('');
@@ -372,7 +372,10 @@ async function troca(id){
   escolhe(itens.find(i=>i.chave===peca)||null);sombra=true;pede=true}
 let primeira=true;
 $('#vistas').onclick=e=>{const b=e.target.closest('button');if(b)enquadra(tudo(),VISTAS[b.dataset.vista])};
-$('#so').onclick=e=>{foca(null);est.resto=!est.resto;resto.visible=est.resto;sombra=true;sombraChao();e.currentTarget.setAttribute('aria-pressed',!est.resto);enquadra(tudo())};
+$('#so').onclick=e=>{foca(null);if(est.resto&&est.branca)poeBranca(false);est.resto=!est.resto;resto.visible=est.resto;sombra=true;sombraChao();e.currentTarget.setAttribute('aria-pressed',!est.resto);enquadra(tudo())};
+/* Destacar e "Só as carenagens" não ficam ligados juntos: ligar um desliga o outro */
+const poeBranca=sim=>{est.branca=sim;$('#branca')?.setAttribute('aria-pressed',sim);pede=true};
+if($('#branca'))$('#branca').onclick=()=>{if(!est.branca&&!est.resto)$('#so').click();poeBranca(!est.branca)};
 $('#abrir').onclick=e=>{foca(null);est.abreAlvo=est.abreAlvo?0:1;e.currentTarget.setAttribute('aria-pressed',!!est.abreAlvo);const v=est.abre;est.abre=est.abreAlvo;abre();moto.updateMatrixWorld(true);enquadra(tudo());est.abre=v;abre()};
 /* ---------- Quadro a quadro ---------- */
 function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(a-cam.aspect)>.01&&alvo.length)enquadra(tudo(),null,1.05,true);pede=true}
@@ -402,9 +405,13 @@ let ant=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05
 /* A sombra só é refeita quando a moto muda. O desenhador pode ser das duas motos, por isso o aviso é de cada uma */
 function desenha(){render.shadowMap.needsUpdate=sombra;sombra=false;
   /* Só durante o desenho: assim a cor e a peça escolhida seguem valendo por baixo do cinza */
-  const era=[];if(cinza)for(const m of alvo){const i=dono.get(m);if(i&&(cinza.has(i.id)||i===est.sel)||m.material.transparent)continue;era.push([m,m.material]);m.material=CINZA}
+  const era=[],tom=cinza?CINZA:clara()?CINZA2:CINZA;if(cinza||est.branca&&!est.foco)for(const m of alvo){const i=dono.get(m);if(i&&((cinza?cinza.has(i.id):carenagem(i)&&!SEMCOR.has(i.id))||i===est.sel)||m.material.transparent)continue;era.push([m,m.material]);m.material=tom}
   render.render(cena,cam);for(const [m,o] of era)m.material=o;etiqueta()}
 /* Deixa em cinza claro tudo o que não está na lista de peças; null volta as cores */
+/* "Destacar carenagens" (est.branca): em cor ficam os plásticos e o tanque. Farol, lanterna e banco estão na mesma lista, mas não são carenagem */
+const CINZA2=P('#8d9296',.8);/* com a moto branca o resto escurece, para a carenagem aparecer; a prata já aparece no branco */
+const clara=()=>{const b=CORES.find(x=>x.id===est.cor)?.bola||'';return /^#[0-9a-f]{6}$/i.test(b)&&Math.min(...[1,3,5].map(i=>parseInt(b.slice(i,i+2),16)))>215};
+const SEMCOR=new Set(['farol','lanterna','banco']);
 let cinza=null;const CINZA=P('#dfe2e4',.8);function destaca(ids){cinza=ids&&new Set(ids);pede=true}
 /* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 ou ?moto=biz125-2015 abre a moto que serve nesse ano */
 function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,f,q,a]=e.match(/^(bros|pop|biz)(\d+)-(\d{4})$/)||[],serve=m=>Object.keys(m.anos).some(k=>(f==='bros'?k===q:k.toLowerCase().replace(/ |i$/g,'')===f+q)&&m.anos[k].includes(+a));return (MODELOS.find(m=>m.id===e)||MODELOS.find(serve)||mod).id}

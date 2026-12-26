@@ -61,9 +61,9 @@ function cores(){const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),longe=
   for(const x of A)for(const y of B){const n=longe(x.bola,y.bola)+.25*(longe(x.bola,'#c30b17')+longe(y.bola,'#c30b17'))+(!!x.bola2!==!!y.bola2?20:0);if(n<melhor){melhor=n;par=[x.id,y.id]}}return par}
 const janela=$('#troca');$('#troca-fecha').onclick=()=>janela.close();
 function escolheMoto(i){const outra=motos[1-i];$('#troca-titulo').textContent=i?'Trocar a segunda moto':'Trocar a primeira moto';
-  cartoesDeMotos(janela.querySelector('.familias'),{atual:motos[i],travada:outra,marca:outra,antes:motos[i],endereco:id=>i?endereco(outra,id):endereco(id,outra)});
+  cartoesDeMotos(janela.querySelector('.familias'),{atual:motos[i],travada:outra,marca:outra,endereco:id=>i?endereco(outra,id):endereco(id,outra)});
   janela.onclick=e=>{const a=e.target.closest('a[href]');if(e.target===janela)janela.close();else if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close();if(a.dataset.moto===motos[i])return;history.pushState(null,'',a.getAttribute('href'));doEndereco()}};
-  janela.showModal();janela.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})}
+  janela.showModal();mostraAtual(janela)}
 
 /* ---------- Endereço ---------- */
 function doEndereco(){const q=new URLSearchParams(location.search),[a,b]=['a','b'].map(k=>grupo(q.get(k))?.id);

@@ -69,6 +69,8 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   main{height:auto;overflow-anchor:none}
   #palco{min-height:320px;flex:none;height:54svh}
   .barra>div{width:100%}
+  .barra .longo{display:none}
+  .barra button{white-space:nowrap}
   .barra>div{gap:4px clamp(14px,5.5vw,24px)}
   .barra button{padding:0}
   #cores{flex-wrap:wrap}

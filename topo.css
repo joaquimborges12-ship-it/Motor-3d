@@ -37,8 +37,10 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 .familias{display:grid;gap:28px}
 .familias h3{margin:0 0 10px;font:600 17px/1.3 var(--titulo);font-stretch:106%}
 .familias h3:focus{outline:0}
-.pular{display:none}
-@media (max-width:860px){.pular{display:flex;flex-wrap:wrap;gap:0 20px;margin:-14px 0 -16px}.pular button{min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:15px}.familias section{scroll-margin-top:12px}}
+.pular{display:flex;flex-wrap:wrap;gap:0 28px;margin:-18px 0 -12px}
+.pular button{min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px}
+@media (hover:hover){.pular button:hover{color:var(--destaque)}}
+.familias section{scroll-margin-top:12px}
 .fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 4px}
 .fila>*{display:block;min-width:0;color:inherit;text-decoration:none}
 .fila .foto{display:grid;place-items:center;height:210px;margin-bottom:10px;padding:12px;background:var(--palco);font-size:14px;color:var(--tinta2)}
@@ -114,3 +116,15 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 .eletricas b{display:block;font-weight:500;color:var(--tinta)}
 .eletricas i{margin-left:10px;font-style:normal;font-weight:600;color:var(--destaque)}
 @media (max-width:860px){.eletricas{gap:20px 12px}.eletricas .foto{margin-bottom:8px;padding:4%}.eletricas strong{font-size:16px}.eletricas small{font-size:14px}.eletricas i{display:block;margin:2px 0 0}}
+/* Cada modelo da área Carenagens numa fileira só: com quatro motos, quatro no computador e 2 e 2 no celular */
+@media (min-width:861px){
+  .familias .fila:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  .familias .fila{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 4px}
+  .familias .foto{height:84px;padding:4px}
+  .familias strong{padding:0;font-size:14px}
+  .familias small{padding-right:4px;font-size:12.5px}
+  .familias .fila:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .familias .fila:has(>:nth-child(4):last-child) .foto{height:112px}
+}
