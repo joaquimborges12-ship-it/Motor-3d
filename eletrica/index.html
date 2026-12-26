@@ -10,6 +10,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="index.html" aria-current="page">Elétrica</a></nav>
   <h1 id="nome-moto"></h1><span class="moto-aberta" id="moto-aberta" aria-hidden="true"></span>
 </header>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo">Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila"></div></dialog>
 <main id="palco">
   <canvas id="tela" tabindex="0" aria-label="Moto transparente em 3D com a parte elétrica. Arraste para girar. Toque em um fio ou em uma peça para saber o que é."></canvas>
   <div id="nomes" aria-hidden="true"><svg></svg></div>
@@ -21,5 +22,5 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="motos.js?v=c4f4a167"></script><script src="cena.js?v=d94df7b5"></script><script src="nomes.js?v=4edd0872"></script><script src="eletrica.js?v=92d17f2a"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="motos.js?v=c4f4a167"></script><script src="cena.js?v=db694b47"></script><script src="nomes.js?v=4edd0872"></script><script src="eletrica.js?v=76072196"></script>
 </body></html>
