@@ -17,5 +17,6 @@ A Pop 110i só tem partida a pedal. Manual e fotos de terceiros não entram nest
 
 ## As Bros
 - `pronta.mjs`: lê a moto que já está em `carenagens/*.js`, tira peso (meshoptimizer: rode `npm i` nesta pasta) e acha sozinho os contornos dos plásticos. `fundobros.mjs` diz o que fica na moto transparente.
-- `kit.mjs`: conectores, relés, módulo e o traçado dos fios, para qualquer moto. Por moto: `fundo<N>.mjs`, `eletrica<N>.mjs` e o arquivo de montar (`bros150.mjs`, `bros160.mjs`).
+- `kit.mjs`: conectores, relés, módulo e o traçado dos fios, para qualquer moto. Por moto: `fundo<N>.mjs`, `eletrica<N>.mjs` e o arquivo de montar (`bros150.mjs`, `bros160.mjs`, `bros150carb.mjs`).
+- A `bros150carb` (2003 a 2005) usa a silhueta do motor da 150 da área Motor com carburador: o motor de verdade dela é outro e não temos o 3D (estimado).
 - Se a moto mudar em Carenagens, rode de novo o arquivo de montar. A Bros 160 foi montada com o `bros160-2025.js` do commit 8ba64df (ramo claude/project-thread-wrfgyp).
