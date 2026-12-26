@@ -1,9 +1,9 @@
 // O que muda na Biz 125 de 2025 em diante em relação a resto-biz.mjs: roda de liga com cinco raios em Y, corrente à mostra com guarda em cima, comandos dentro da capa do farol.
 // Tudo em mm, medido nas fotos oficiais de fotobiz.mjs.
-import {tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,suave,soma,sub,uni,cruz,norma} from './geo.mjs';
+import {curva,tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,suave,soma,sub,uni,cruz,norma} from './geo.mjs';
 import {EIXO_T,EIXO_D} from './resto-biz.mjs';
 const Zd=[0,0,1],TAU=2*Math.PI,LD=[1,-1],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m};
-export const FORA=/^(comando|botao|botoes|manopla|guidao|manete|reservatorio_freio|roda_|capa_corrente|cubo_diant_ex|pisca_|paralama_interno)/;
+export const FORA=/^(comando|botao|botoes|manopla|guidao|manete|reservatorio_freio|roda_|capa_corrente|cubo_diant_ex|pisca_|paralama_interno|escape$|ponteira|boca_escape|escape_curva|protetor_escape|paraf_protetor|descanso_central|cavalete|paraf_cavalete|mola_cavalete)/;
 function roda(c,e,l,giro){
   const pf=[[e+2,-l+3],[e+4,-l+1.5],[e+4,-l-.6],[e+1,-l-1.2],[e-5,-l+1],[e-9,-l+4],[e-12,-l+8],[e-15,-l+12],[e-17,-6],[e-18,0],[e-17,6],[e-15,l-12],[e-12,l-8],[e-9,l-4],[e-5,l-1],[e+1,l+1.2],[e+4,l+.6],[e+4,l-1.5],[e+2,l-3]],m=J(torno(c,Zd,pf,144)),R=e-14;
   /* contorno de um raio, medido na foto da roda da frente: [raio, ângulo]; perto do aro ele abre em dois */
@@ -12,8 +12,32 @@ function roda(c,e,l,giro){
   return m.junta(torno(c,Zd,[[16,-34],[36,-33],[42,-24],[44,-10],[44,10],[42,24],[36,33],[30,35],[26,30],[16,30]],64));
 }
 const valvula=(c,e)=>J(cil([c[0]-e*.94+10,c[1]+e*.3,0],[c[0]-e*.94+44,c[1]+e*.3-10,0],4.2,12,3.6));
-export function restoBiz25({poe,troca={}}){
+/* Escapamento medido na foto do lado direito: o corpo sobe para trás e afina até a curva da frente. capa: a chapa de proteção de cada ano */
+export const ESCAPE25=[[-128,297,190,43],[-112,295,190,46],[-50,286,190,47.5],[40,271,189,47],[160,254,187,42],[272,238,184,36],[360,226,180,29],[440,217,174,21],[510,207,167,15],[575,195,158,13]];
+export function escapeBiz(add,capa,parafusos,ei=ESCAPE25,mat='preto_fosco'){
+  const k=ei.length-1,[cx,cy,cz,rr]=[0,1,2,3].map(c=>curva(ei.map((p,i)=>[i/k,p[c]])));
+  const EE=(s,g,f=0,ex=0)=>{const d=uni([cx(Math.min(1,s+.02))-cx(Math.max(0,s-.02)),cy(Math.min(1,s+.02))-cy(Math.max(0,s-.02)),0]),r=rr(s)+f;return [cx(s)+d[0]*ex-d[1]*r*Math.sin(g),cy(s)+d[1]*ex+d[0]*r*Math.sin(g),cz(s)+r*.94*Math.cos(g)]};
+  add('escape',mat,J(grade((s,t)=>EE(s,t*TAU),70,56)),46);
+  add('ponteira',mat,J(grade((s,t)=>EE(0,t*TAU,-10*s**2,-10*Math.sin(s*Math.PI/2)),8,56),grade((s,t)=>EE(0,t*TAU,mix(-10,-15,s),-10+4*s),4,56),grade((s,t)=>EE(0,t*TAU,mix(-15,-27,s),-6+1*s),4,56)),40);
+  add('boca_escape','furo',J(grade((s,t)=>EE(0,t*TAU,mix(-24,-42.9,s),-4.6),1,56),torno([-130,299,192],uni([-1,.14,0]),[[12,-12],[12,9],[10,9],[10,-12]],28)));
+  add('escape_curva','preto_fosco',tubo([[ei.at(-1)[0]-9,ei.at(-1)[1]+1,ei.at(-1)[2]+1],[ei.at(-1)[0]+15,ei.at(-1)[1]-1,ei.at(-1)[2]-6],[626,192,140],[668,193,130],[716,194,116],[750,191,100],[786,188,78],[812,196,56],[822,208,38],[812,224,24],[794,238,16]],13,{lados:24,passo:8}),60);
+  add('protetor_escape',capa[1],capa[0],13);
+  add('paraf_protetor','zinco',J(...parafusos.map(([c,n])=>torno(c,n,[[14,-6],[14,.4],[11.6,1.2],[10.6,-.4],[8.6,-.4],[8,2.6],[5,3.4],[4.4,1.6],[0,1.6]],28))),34);
+}
+/* Cavalete central aberto, com a travessa, as sapatas, a alavanca do pé e a mola; o descanso lateral fica recolhido */
+export function descansosBiz(add){
+  const pe=s=>[[438,152,46*s],[442,128,50*s],[446,96,56*s],[456,56,76*s],[469,12,101*s]];
+  add('descanso_central','preto_brilho',J(...LD.map(s=>tubo(pe(s),11,{lados:20,passo:8})),cil([436,152,-72],[436,152,72],13,24),tubo([[446,97,-56],[446,97,56]],8,{lados:16}),
+    ...LD.map(s=>placa(contorno([[448,0],[486,3],[500,15],[497,27],[488,25],[482,14],[452,11]],3),101*s-13,101*s+13,{ch:2})),tubo([[467,20,-101],[420,20,-108],[330,24,-124],[308,25,-128]],8.5,{lados:18,passo:8}),placa(contorno([[380,20],[462,20],[454,62],[446,60],[428,34]],3),-112,-106,{ch:1}).move(([x,y,z])=>[x,y,z+(y-20)*.55+(460-x)*-.05]),
+    ...LD.map(s=>placa(contorno([[408,196],[470,196],[466,150],[450,134],[426,134],[412,152]],6),58*s-3,58*s+3,{ch:1.4}))),36);
+  add('mola_central','mola_aco',J(tubo(Array.from({length:15*14+1},(_,i)=>{const t=i/(15*14),w=t*15*TAU;return [mix(428,447,t)+6.5*Math.cos(w),mix(168,98,t),80-4*t+6.5*Math.sin(w)]}),1.8,{lados:6,passo:99}),tubo([[452,82,62],[452,84,76],[447,92,76]],2.4,{lados:8})),60);
+  const a=[520,148,-108],c=[322,132,-150],d=uni(sub(c,a)),q=t=>soma(a,d,t),L=norma(sub(c,a));
+  add('cavalete','preto',J(placa(contorno([[506,164],[534,164],[534,132],[506,132]],5),-114,-98,{ch:2}),tubo([q(0),q(40),q(L-30),q(L)],w=>mix(10,7.6,w),{lados:20}),placa(contorno([[-24,-15],[0,-19],[22,-12],[26,0],[18,13],[0,17],[-22,11]],4),-3,3,{ch:1.2}).move(p=>[c[0]+p[2],c[1]+p[0]*.7,c[2]-4+p[1]])),36);
+  add('paraf_cavalete','zinco',parafuso([520,148,-114],[0,0,-1],9,7));
+}
+export function restoBiz25({poe,troca={},capa,parafusos,ei}){
   const out=[],add=(id,mat,m,a)=>out.push(poe('r_'+id,troca[id]||mat,m,a)),cd=EIXO_D,ct=EIXO_T;
+  escapeBiz(add,capa,parafusos,ei);descansosBiz(add);
   add('roda_diant_ex','roda',roda(cd,218,25,0),36);add('roda_tras_ex','roda',roda(ct,180,29,7),36);
   add('valvula_d_ex','borracha',valvula(cd,218));add('valvula_t_ex','borracha',valvula(ct,180));
   /* corrente à mostra, com a guarda por cima */
