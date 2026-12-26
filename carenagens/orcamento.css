@@ -1,17 +1,18 @@
 /* Código da peça e orçamento, na área Carenagens (orcamento.js) */
 .topo{grid-column:1/-1}
 button,.pe a{border-radius:0}
-.volta{justify-self:start;min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
-#ver-orcamento{flex:none;min-height:48px;padding:0 16px;border:1px solid var(--tinta);background:var(--papel);text-align:left;font-weight:600;margin:14px 32px 0}
-.orcar{display:grid;gap:10px}
+#volta-pecas{flex:none;align-self:flex-start;margin:22px 32px -10px 24px}
+#volta-pecas:not([hidden])~#ficha{padding-top:20px}
+#ver-orcamento{display:flex;align-items:center;flex:none;min-height:48px;margin:14px 32px 0;padding:0;border:0;border-bottom:1px solid var(--linha);background:none;text-align:left;font-weight:600}
+.orcar{display:grid;gap:10px;margin-top:6px}
 .codigo{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border:solid var(--linha);border-width:1px 0}
 .codigo b{text-align:right;font-variant-numeric:tabular-nums;user-select:all}
 /* Código que muda com o ano: uma linha para cada período */
 .codigos{display:grid;min-width:0;margin:0;padding:0;border:0}
 .codigos legend{padding:0 0 8px;font:600 16px/1.3 var(--titulo)}
-.codigos label{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 12px;border-top:1px solid var(--linha);cursor:pointer}
+.codigos label{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 0;border-top:1px solid var(--linha);cursor:pointer}
 .codigos label:last-of-type{border-bottom:1px solid var(--linha)}
-.codigos label:has(:checked){background:var(--suave)}
+.codigos label:has(:checked) span{font-weight:600}
 .codigos label:has(:focus-visible){outline:3px solid var(--tinta);outline-offset:-3px}
 .codigos input{appearance:none;flex:none;width:18px;height:18px;margin:0;border:2px solid #85898e;border-radius:50%;background:#fff;cursor:pointer;outline:0}
 .codigos input:checked{border:6px solid var(--destaque)}
@@ -21,8 +22,9 @@ button,.pe a{border-radius:0}
 /* A tela do orçamento */
 .orcando main,.orcando aside{display:none}
 .orcando .trocar{visibility:hidden}
-#orcamento{grid-column:1/-1;overflow:auto;padding:44px 40px}
-#orcamento h2{font:600 36px/1.15 var(--titulo);margin-bottom:22px}
+#orcamento{grid-column:1/-1;overflow:auto;padding:44px 40px;scroll-margin-top:200px}
+#orcamento .volta{margin-bottom:6px}
+#orcamento h2{font:600 var(--t-pagina)/1.15 var(--titulo);margin-bottom:22px}
 #orc-lista{border:solid var(--linha);border-width:1px 0}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 220px auto 150px 70px;gap:20px;align-items:center;padding:16px 0}
 .item+.item{border-top:1px solid var(--linha)}
@@ -41,19 +43,24 @@ button,.pe a{border-radius:0}
 .preco:focus-within{outline:3px solid var(--tinta);outline-offset:1px}
 .preco input:focus{outline:0}
 .tira{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
-.vazio{padding:28px 0;color:var(--tinta2)}
+/* sem nenhuma peça: uma linha só, e o botão logo abaixo do texto */
+.vazio{padding:14px 0;color:var(--tinta2)}
+#orc-lista:has(.vazio){border-bottom:0}
+#orc-lista:has(.vazio)+.pe{margin-top:4px}
+#orc-lista:has(.vazio)+.pe p{display:none}
+#orc-lista:has(.vazio)+.pe button{padding:0}
 .pe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
 .pe p{margin-right:auto;font:600 24px/1.2 var(--titulo)}
-.pe button{min-height:48px;padding:0 20px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
+.pe button{min-height:48px;padding:0 14px;border:0;background:none;font-weight:600}
 @media (hover:hover){
-  #ver-orcamento:hover,.pe button:hover{border-color:var(--destaque)}
+  #ver-orcamento:hover,.pe button:hover{color:var(--destaque)}
 }
 #ficha h2,#orcamento h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em}
 @media (max-width:860px){
   .com-peca #palco{height:40svh;min-height:240px}
   .com-peca .barra{display:none}
   aside{display:flex}
-  #orcamento h2{margin-bottom:14px;font-size:26px}
+  #orcamento h2{margin-bottom:14px}
   .item{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 0}
   .item .cod{font-size:15px;grid-column:1/-1}
   .item .preco{width:136px;justify-self:end}
@@ -63,6 +70,8 @@ button,.pe a{border-radius:0}
   .pe p{width:100%;order:-2}
   .pe button,.pe a{flex:1;padding:0 8px}
   .pe a{flex-basis:100%;order:-1}
+  #orc-lista:has(.vazio)+.pe button{flex:none}
+  #volta-pecas{display:none}
   #ver-orcamento{margin:14px 16px 0}
   #orcamento{padding:24px 16px}
 }

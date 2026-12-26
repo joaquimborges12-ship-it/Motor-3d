@@ -1,6 +1,6 @@
 // Honda Bros 160, carenagem de 2015 a 2021. Gera ../bros160-2015.js
 // Contornos medidos em cima da foto lateral oficial (px); larguras pela foto de frente; divisão das peças pelo catálogo.
-import {allen,curva,campo,painel,grade,torno,placa,Malha,mix,uni} from './geo.mjs';
+import {allen,curva,campo,painel,grade,torno,placa,Malha,mix,lim,suave,uni} from './geo.mjs';
 import {nova,grava} from './base.mjs';
 import {rolante} from './resto.mjs';
 import {frente160,TROCA} from './frente160.mjs';
@@ -44,9 +44,14 @@ poe('paralama_dianteiro','pintura2',paralama160(p3),42);
 
 /* ---------- Tanque ---------- */
 const tt=curva([[440,296],[455,283],[466,269],[480,243],[493,221],[517,204],[540,191.5],[553,190],[572,191.4],[596,195.4],[618,204],[640,222],[652,244]]),tb=curva([[440,305],[466,309],[480,310],[518,309],[560,306],[600,304],[625,296],[652,270]]),tw=curva([[440,80],[466,88],[480,95],[510,113],[545,134],[585,146],[620,138],[640,116],[652,80]]);
-const tanque=(s,t)=>{const u=mix(440,652,s),a=mix(-1,1,t)*Math.PI/2*1.12,c=Math.cos(a),n=Math.sin(a),T=Y(u,tt(u)),B=Y(u,tb(u));const y=c>0?mix(B+(T-B)*.3,T,c**.62):B+(T-B)*.3*(1+c*2.6);return [X(u),y,tw(u)*Math.sign(n)*Math.abs(n)**.6]};
+/* Embaixo da aba a lateral do tanque abre junto com ela, para a emenda ficar rente: cl = altura da borda de baixo da aba, cz = largura dela ali */
+const cl=curva([[500,212],[530,223.2],[546,230],[572,236],[594,244.6],[616,256],[636,268.4],[652,276]]),cz=curva([[500,114],[515,122],[530,137],[546,162],[562,176],[572,188],[594,209],[616,221],[636,217],[652,200]]);
+const bl=curva([[500,304],[540,303],[560,300],[580,292],[596,286],[612,284],[640,273],[652,277]]),bz=curva([[500,100],[540,112],[560,124],[580,140],[596,148],[612,175],[640,210],[652,190]]);
+const encosta=(u,v,z)=>{if(u<500)return z;const c=cl(u),b=Math.max(bl(u),c+4),q=lim((v-c)/(b-c)),t=v<c?z+(cz(u)-z)*suave(c-mix(24,7,suave(585,612,u)),c-2,v):v<b?mix(cz(u),bz(u),q*(1.25-.25*q)):bz(u)-(v-b)*2.5;
+  const w=suave(.5,.97,z/tw(u))*suave(500,530,u)*(1-suave(637,648,u)),d=t-z;return z+w*(d>12?d:d<-12?0:(d+12)**2/48)};
+const tanque=(s,t)=>{const u=mix(440,652,s),a=mix(-1,1,t)*Math.PI/2*1.12,c=Math.cos(a),n=Math.sin(a),T=Y(u,tt(u)),B=Y(u,tb(u));const y=c>0?mix(B+(T-B)*.3,T,c**.62):B+(T-B)*.3*(1+c*2.6);return [X(u),y,encosta(u,(621+.02*(u-215)-y/E),tw(u)*Math.abs(n)**.6)*Math.sign(n)]};
 /* o lado esquerdo usa outro pedaço do desenho (400 px à frente), para o nome sair legível dos dois lados */
-const mt=new Malha().junta(grade(tanque,72,56,{tampa:true}));mt.uv=mt.v.map(p=>{const [u,v]=uvFoto(p);return [u+(p[2]<-1e-6?400:0),v]});poe('tanque','tanque',mt,50);
+const mt=new Malha().junta(grade(tanque,150,110,{tampa:true}));mt.uv=mt.v.map(p=>{const [u,v]=uvFoto(p);return [u+(p[2]<-1e-6?400:0),v]});poe('tanque','tanque',mt,50);
 bocal160(poe,[X(566),Y(566,191.2),0],uni([-.05,1,0]));
 
 traseira160({X,Y,E,p3,poe,par});

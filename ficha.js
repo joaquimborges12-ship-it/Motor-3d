@@ -12,7 +12,7 @@ function pares(pai,linhas){const d=cria('dl',pai,null,'leituras');for(const [n,v
 function medidas(pai,m){
   cria('h4',pai,'Medidas');const limite=m.some(x=>x[2]),t=cria('table',pai,null,'ft-medidas'),h=cria('tr',cria('thead',t));
   for(const n of ['Medida','Padrão'].concat(limite?'Limite de uso':[]))cria('th',h,n).scope='col';
-  const b=cria('tbody',t);for(const x of m){const l=cria('tr',b);cria('th',l,x[0]).scope='row';cria('td',l,x[1]||'–');if(limite)cria('td',l,x[2]||'–',x[2]?'ft-limite':null)}}
+  const b=cria('tbody',t);for(const x of m){const l=cria('tr',b);cria('th',l,x[0]).scope='row';cria('td',l,x[1]||'–').dataset.n='Padrão';if(limite)cria('td',l,x[2]||'–',x[2]?'ft-limite':null).dataset.n='Limite de uso'}}
 
 function padrao(pai){for(const [grupo,linhas] of F.padrao||[]){cria('h5',pai,grupo);pares(pai,linhas)}}
 

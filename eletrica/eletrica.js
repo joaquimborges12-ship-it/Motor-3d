@@ -8,10 +8,16 @@ const $=s=>document.querySelector(s),painel=$('#painel'),palco=$('#palco'),peque
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const moto=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'))||MOTOS_ELETRICA[0];
 document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica da '+moto.nome;$('#moto-aberta').textContent=moto.nome;
+/* Com mais de uma moto, o nome em cima vira o botão de troca, como nas Carenagens */
+if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.textContent=moto.nome;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome);$('#moto-aberta').replaceWith(b);
+  $('#troca .fila').innerHTML=MOTOS_ELETRICA.map(m=>`<a href="?moto=${m.id}"${m===moto?' aria-current="true"':''}><span class="foto"><img src="fotos/${m.id}.webp" alt=""></span><strong>${esc(m.nome)}</strong>${m.anos?`<small>${esc(m.anos)}</small>`:''}</a>`).join('');
+  b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
 
 let D,peca,con,fio,emenda,circuitos,cena,nomes,versaoVista='';
 const NOME_COR={azul_claro:'azul claro',verde_claro:'verde claro'},nomeCor=c=>NOME_COR[c]||c,maiuscula=t=>t[0].toUpperCase()+t.slice(1);
-const corDoFio=f=>maiuscula(nomeCor(f.cores[0]))+(f.cores[1]?' com listra '+nomeCor(f.cores[1]).replace(/o$/,'a'):'');
+/* Quando o manual não diz a cor (cor_estimada), a tela não inventa uma: mostra o que o fio é */
+const semCor=f=>f.grosso?'Cabo grosso':'Fio sem cor no manual',corDoFio=f=>f.cor_estimada?semCor(f):maiuscula(nomeCor(f.cores[0]))+(f.cores[1]?' com listra '+nomeCor(f.cores[1]).replace(/o$/,'a'):'');
+const fioCom=f=>(f.cor_estimada?'':'fio ')+corDoFio(f).toLowerCase(),mesmaCor=(a,b)=>corDoFio(a)===corDoFio(b);
 const tinta=f=>`style="--a:${cena.CORES[f.cores[0]]};--b:${cena.CORES[f.cores[1]||f.cores[0]]}"`;
 const semParenteses=t=>t.replace(/ \(.*\)/,'');
 /* "bateria.mais" → "Bateria, positivo"; "ecm.12" → "Módulo, pino 12, fio amarelo". Quando a numeração do conector não é a do manual (nota), vale só a cor do fio */
@@ -19,7 +25,7 @@ const PINO={mais:'positivo',menos:'negativo',terra:'terra',sinal:'sinal',comando
 function ponta(t,comCor,qual){if(emenda.has(t))return emenda.get(t).nome;const [a,b]=t.split('.'),k=con.get(a),c=peca.get(a);if(!k&&!c)return t;
   const f=comCor&&(fio.get(qual)||fio.get(k?.pinos?.find(p=>+p.n===+b)?.fio)||D.fios.find(f=>f.de===t||f.para===t));
   const n=k?(k.nota&&f?'':'pino '+b):/^\d+$/.test(b)?'pino '+b:c.pinos.length>1&&PINO[b]||'';
-  return [semParenteses((k||c).nome).replace(/, \d+ vias?$/,''),a==='terra_chassi'?'':n,f&&a!=='bateria'&&a!=='terra_chassi'?'fio '+corDoFio(f).toLowerCase():''].filter(Boolean).join(', ')}
+  return [semParenteses((k||c).nome).replace(/, \d+ vias?$/,''),a==='terra_chassi'?'':n,f&&a!=='bateria'&&a!=='terra_chassi'?fioCom(f):''].filter(Boolean).join(', ')}
 /* O conector e o número por onde um fio entra numa peça */
 function encaixe(t,f){const [a,b]=t.split('.');if(con.has(a))return {k:con.get(a),n:b};for(const k of D.conectores)if(k.componente===a){const p=k.pinos?.find(p=>p.pino===t||p.fio===f.id);if(p)return {k,n:p.n}}}
 
@@ -49,7 +55,7 @@ function caminho(c){if(c.lista)return c.lista;const l=[],usados=new Set(),numero
     /* um trecho inteiro, a partir do fio x, até a próxima peça ou emenda de outra cor */
     const trecho=x=>{const de=dono(x.sai);if(!emenda.has(x.sai)&&l.findLast(q=>q.peca)?.peca!==de&&!l.some(q=>q.ids?.length&&q.chega===x.sai&&q===l.at(-1)))no(de);
       const g={...x,fio:x.id,ids:[x.id],ate:x.chega};tira(x);
-      for(let y;emenda.has(g.ate)&&(y=resta.find(q=>q.sai===g.ate&&q.f.cores.join()===x.f.cores.join()));){g.ids.push(y.id);g.ate=y.chega;tira(y)}
+      for(let y;emenda.has(g.ate)&&(y=resta.find(q=>q.sai===g.ate&&mesmaCor(q.f,x.f)));){g.ids.push(y.id);g.ate=y.chega;tira(y)}
       g.ids.forEach(i=>usados.add(i));poe(g);if(emenda.has(g.ate))segue(g.ate)};
     const segue=de=>{let x;while((x=resta.find(q=>q.sai===de||dono(q.sai)===de)))trecho(x)};
     /* fio que chega na peça vindo de fora do passo (de uma emenda, por exemplo) entra antes dela */
@@ -65,6 +71,8 @@ function caminho(c){if(c.lista)return c.lista;const l=[],usados=new Set(),numero
 const aceso=c=>({pecas:new Set(caminho(c).filter(x=>x.peca).map(x=>x.peca)),fios:new Map(c.passos.flatMap(p=>p.fios||[]).map(x=>[x.id,x]))});
 /* O item da lista que tem esta peça ou este fio */
 const itemDe=(c,id)=>caminho(c).find(x=>x.peca===id||x.ids?.includes(id));
+/* A letra grande é para número com unidade; frase fica menor */
+const ehNumero=t=>/\d/.test(t)&&t.length<=22;
 const testesDe=c=>D.testes.filter(t=>t.circuito===c.id);
 
 /* ---------- Telas do painel ---------- */
@@ -72,7 +80,7 @@ function telaLista(){painel.innerHTML=`${aviso()}<h2>Elétrica da ${esc(moto.nom
   cena.pinta(null,null);nomes.poe([])}
 function telaCircuito(c,aba,item){const testes=testesDe(c),L=caminho(c),emTeste=aba==='testes'&&testes.length;let corpo;const luz=aceso(c);
   if(emTeste){const t=testes.find(t=>t.id===item)||testes[0];
-    corpo=`<div class="testes">${testes.map(x=>`<section class="teste"><h3><button type="button" data-teste="${x.id}" aria-expanded="${x===t}">${esc(x.nome)}<i aria-hidden="true"></i></button></h3>${x===t?`<div>${x.aviso?`<p class="cuidado">${esc(x.aviso)}</p>`:''}<p class="valor">${esc(x.esperado)}</p><ul class="onde"><li class="vermelha">Ponta vermelha: ${esc(ponta(x.vermelha,1,x.fio_vermelha))}</li><li class="preta">Ponta preta: ${esc(ponta(x.preta,1,x.fio_preta))}</li></ul>${x.escala?`<p>Multímetro em ${esc(x.escala[0].toLowerCase()+x.escala.slice(1))}.</p>`:''}${x.preparo?.length?`<ul class="antes">${x.preparo.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${x.porque?`<p class="fraco">${esc(x.porque)}</p>`:''}</div>`:''}</section>`).join('')}</div>`;
+    corpo=`<div class="testes">${testes.map(x=>`<section class="teste"><h3><button type="button" data-teste="${x.id}" aria-expanded="${x===t}">${esc(x.nome)}<i aria-hidden="true"></i></button></h3>${x===t?`<div>${x.aviso?`<p class="cuidado">${esc(x.aviso)}</p>`:''}<p class="valor${ehNumero(x.esperado)?'':' frase'}">${esc(x.esperado)}</p><ul class="onde"><li class="vermelha">Ponta vermelha: ${esc(ponta(x.vermelha,1,x.fio_vermelha))}</li><li class="preta">Ponta preta: ${esc(ponta(x.preta,1,x.fio_preta))}</li></ul>${x.escala?`<p>Multímetro em ${esc(x.escala[0].toLowerCase()+x.escala.slice(1))}.</p>`:''}${x.preparo?.length?`<ul class="antes">${x.preparo.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}${x.porque?`<p class="fraco">${esc(x.porque)}</p>`:''}</div>`:''}</section>`).join('')}</div>`;
     /* medindo, a corrente não anda: muitos testes são com a chave desligada */for(const [k,v] of luz.fios)luz.fios.set(k,{...v,parado:true});cena.pinta(luz,null);nomes.poe([]);mostraPontas(t)}
   else{const it=item&&itemDe(c,item);corpo=`<ol class="caminho">${L.map((x,i)=>{const id=x.peca||x.fio,eu=x===it,o=x.peca?peca.get(id)||con.get(id):fio.get(id);
       return x.peca?`<li class="peca${eu?' este':''}"><button type="button" data-item="${id}" aria-expanded="${eu}"><i>${x.n}</i><strong>${esc(semParenteses(o.nome))}</strong>${x.nota?`<small>${esc(x.nota)}</small>`:''}</button>${eu?`<div class="mais">${detalhePeca(o)}</div>`:''}</li>`
@@ -87,7 +95,7 @@ function telaConector(id,n){const mod=id==='modulo',k=mod?{...con.get(D.modulo.c
   const dono=mod?D.modulo.componente:k.id;
   cena.pinta({pecas:new Set([dono,k.id,k.componente]),/* sem pino escolhido, os fios ficam apagados: vistos de frente, eles tampam o conector */fios:new Map(f?[[f.id,{parado:true}]]:[])},f?.id||dono);nomes.poe([])}
 function telaVer(ids){const l=ids.map(i=>fio.get(i)||peca.get(i)).filter(Boolean),o=l[0],um=l.length===1;if(!o)return telaLista();const usa=circuitos.filter(c=>itemDe(c,o.id));
-  painel.innerHTML=volta('Voltar')+aviso()+(um?`<h2>${esc(o.cores?'Fio '+corDoFio(o).toLowerCase():o.nome)}</h2>${o.cores?`<p class="cor">${amostra(o)}${o.sigla?`<span class="fraco">No manual: ${esc(o.sigla)}</span>`:''}</p>${detalheFio(o)}`:detalhePeca(o)}${usa.length?`<h3>${usa.length>1?'Circuitos':'Circuito'}</h3><ul class="lista">${usa.map(c=>linhaDe(c.id+'/'+o.id,desenho(c.id),c.nome,'')).join('')}</ul>`:''}`
+  painel.innerHTML=volta('Voltar')+aviso()+(um?`<h2>${esc(o.cores?maiuscula(fioCom(o)):o.nome)}</h2>${o.cores&&!o.cor_estimada?`<p class="cor">${amostra(o)}${o.sigla?`<span class="fraco">No manual: ${esc(o.sigla)}</span>`:''}</p>`:''}${o.cores?detalheFio(o):detalhePeca(o)}${usa.length?`<h3>${usa.length>1?'Circuitos':'Circuito'}</h3><ul class="lista">${usa.map(c=>linhaDe(c.id+'/'+o.id,desenho(c.id),c.nome,'')).join('')}</ul>`:''}`
     :`<h2>Fios neste ponto</h2><p>Escolha pela cor.</p><ul class="lista">${l.map(f=>linhaDe('ver/'+f.id,amostra(f),corDoFio(f),ponta(f.de)+' até '+ponta(f.para))).join('')}</ul>`);
   cena.pinta(um?{pecas:new Set(o.cores?[o.de.split('.')[0],o.para.split('.')[0]]:[o.id]),fios:new Map(o.cores?[]:D.fios.filter(f=>[f.de,f.para].some(t=>t.split('.')[0]===o.id)).map(f=>[f.id,{parado:true}]))}:{pecas:new Set(),fios:new Map(l.map(f=>[f.id,{parado:true}]))},um?o.id:null);nomes.poe([])}
 
@@ -97,19 +105,19 @@ function posicionaPontas(){for(const [q,lado] of [['vermelha',1],['preta',-1]]){
 
 /* ---------- Endereço → tela ---------- */
 const alvoDe=()=>decodeURIComponent(location.hash.slice(1)).split('/');
-function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=versaoVista===a+(b==='testes'?'/t':'');teste=null;
+function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=versaoVista===a+(b==='testes'?'/t':'');teste=null;cena.quaseSo=!circ&&(a==='modulo'||con.has(a));
   let alvo=null,dir=null;const foco=document.activeElement?.closest?.('#painel [data-item],#painel [data-teste],#painel [data-pino],#painel [data-aba]'),chave=foco&&Object.entries(foco.dataset)[0];
   if(circ){telaCircuito(circ,b,b==='testes'?c:b);const x=aceso(circ),t=teste;alvo=t?{pontas:[t.vermelha,t.preta],nomes:[]}:b&&fio.has(b)?{ids:itemDe(circ,b)?.ids||[b]}:b&&(peca.has(b)||con.has(b))?{nomes:[b]}:{nomes:[...x.pecas],ids:[...x.fios.keys()]}}
-  else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:[K.id]}}
+  else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:[K.id],longe:true}}
   else if(a==='ver'&&b){const ids=b.split(',');telaVer(ids);alvo=ids.length===1&&!fio.has(ids[0])?{nomes:ids}:ids.length===1?{ids}:null;if(ids.length>1)alvo=undefined}
   else telaLista();
-  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.06:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
+  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.1:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
   if(chave)painel.querySelector(`[data-${chave[0]}="${chave[1]}"]`)?.focus({preventScroll:true});
   if(!versaoVista&&(b||c))requestAnimationFrame(()=>(painel.querySelector('.este,[data-teste][aria-expanded=true]'))?.scrollIntoView({block:pequena.matches?'start':'center'}));
   if(!mesma){painel.scrollTop=0;if(pequena.matches&&versaoVista)scrollTo(0,0)}
   versaoVista=a+(b==='testes'?'/t':'')}
 /* No computador sobra espaço dos lados para os nomes */
-const folga=a=>!a?1.06:a.nomes?.length>1&&!pequena.matches?1.5:1.25;
+const folga=a=>!a?1.06:a.longe?1.9:a.nomes?.length>1&&!pequena.matches?1.5:1.25;
 let ultimo=null,ultimoLado=null,fundos=0;
 /* Trocar de item na mesma camada não cria mais um passo para a volta do navegador */
 function vai(h,troca){if('#'+h===location.hash)return;if(troca)history.replaceState(history.state,'','#'+h);else{history.pushState({n:++fundos},'','#'+h)}mostra()}
@@ -140,7 +148,7 @@ const pronta=(async()=>{
   peca=mapa(D.componentes);con=mapa(D.conectores);fio=mapa(D.fios);emenda=mapa(D.emendas);circuitos=D.circuitos.filter(c=>c.passos?.length&&!c.escondido);
   cena=criaCena({tela:$('#tela'),palco,aoTocar:tocou});cena.monta(window.CARENAGENS[moto.id+'-eletrica'],traco,D.fios);
   nomes=criaNomesEletrica({caixa:$('#nomes'),palco,cena,aoTocar:id=>tocou({peca:id})});
-  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.06:.08});
-  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.06:.08})})();
+  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.1:.08});
+  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.1:.08})})();
 window.eletrica={get cena(){return cena},pronta,vai};
 })();

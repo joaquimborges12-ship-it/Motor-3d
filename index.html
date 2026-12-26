@@ -7,15 +7,15 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=c4384f80">
-<link rel="stylesheet" href="estilo.css?v=fd219bab">
-<link rel="stylesheet" href="comandos.css?v=4c950c18">
-<link rel="stylesheet" href="treino.css?v=34dc0bfd">
-<link rel="stylesheet" href="diagnostico.css?v=891b89d7">
-<link rel="stylesheet" href="cliente.css?v=daa5117b">
-<link rel="stylesheet" href="passo.css?v=159526b1">
-<link rel="stylesheet" href="ficha.css?v=407cc301">
-<link rel="stylesheet" href="desmonta.css?v=ed0528fb">
+<link rel="stylesheet" href="topo.css?v=b3539b22">
+<link rel="stylesheet" href="estilo.css?v=a8ccc065">
+<link rel="stylesheet" href="comandos.css?v=047ca68c">
+<link rel="stylesheet" href="treino.css?v=a09cb3d5">
+<link rel="stylesheet" href="diagnostico.css?v=1a5dcb65">
+<link rel="stylesheet" href="cliente.css?v=da6af18d">
+<link rel="stylesheet" href="passo.css?v=eb7aaa1d">
+<link rel="stylesheet" href="ficha.css?v=affbc842">
+<link rel="stylesheet" href="desmonta.css?v=0ef6ef74">
 <script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
@@ -41,7 +41,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </nav>
 <nav class="lado" id="lado" aria-label="Tudo que dá para fazer" hidden></nav>
 <dialog id="menu" aria-labelledby="menu-titulo">
-  <div class="troca-topo"><h2 id="menu-titulo">O que você quer fazer?</h2><button type="button" class="fechar" id="menu-fecha">Fechar</button></div>
+  <div class="troca-topo"><h2 id="menu-titulo" tabindex="-1" autofocus>O que você quer fazer?</h2><button type="button" class="fechar" id="menu-fecha">Fechar</button></div>
   <div class="funcoes"></div>
 </dialog>
 
@@ -50,7 +50,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <h2 id="entrada-titulo">O que você quer ver?</h2>
   <div class="duas">
     <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
-    <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small>Bros e CG Titan por ano, peça por peça, e orçamento</small></span></a>
+    <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small>Bros e CG 160 por ano, peça por peça, e orçamento</small></span></a>
     <a href="eletrica/index.html"><img src="eletrica/fotos/entrada.webp" alt=""><span><strong>Elétrica</strong><small>Circuitos, fios e módulo da Pop 110i</small></span></a>
   </div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
@@ -66,11 +66,11 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <!-- ====== Escolha do motor (os cartões saem de moto.js) ====== -->
 <section class="inicio" id="escolha" aria-labelledby="escolha-titulo" hidden>
   <h2 id="escolha-titulo">Qual motor você quer ver?</h2>
-  <div class="escolhas motores"></div>
+  <div class="motores quadros"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 <dialog id="troca" aria-labelledby="troca-titulo">
-  <div class="troca-topo"><h2 id="troca-titulo">Trocar motor</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div>
+  <div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar motor</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div>
   <div class="motores"></div>
 </dialog>
 
@@ -216,17 +216,17 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
-<script src="carenagens/grupos.js?v=05462dd2"></script>
-<script src="moto.js?v=14378d30"></script>
+<script src="carenagens/grupos.js?v=97e4b15f"></script>
+<script src="moto.js?v=3d8e135a"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
   100:'<script src="motor-modelo-100.js?v=9a7417f1"><\/script><script src="textos-pecas-100.js?v=e9a3a8dd"><\/script><script src="textos-injecao-100.js?v=c467c802"><\/script><script src="ficha-100.js?v=34b5fab8"><\/script><script src="passos-100.js?v=07b86f2f"><\/script>',
   110:'<script src="motor-modelo-110.js?v=94ecf7c3"><\/script><script src="textos-pecas-110.js?v=e4b2295b"><\/script><script src="textos-injecao-110.js?v=bbd9f4ec"><\/script><script src="ficha-110.js?v=667ea47c"><\/script><script src="passos-110.js?v=96b6a93b"><\/script>',
   125:'<script src="motor-modelo-125.js?v=941dfbe8"><\/script><script src="textos-pecas-125.js?v=ea68abd7"><\/script><script src="textos-injecao-125.js?v=1788be93"><\/script><script src="ficha-125.js?v=b5ddc87f"><\/script><script src="passos-125.js?v=bc7f835d"><\/script>',
-  150:'<script src="motor-modelo.js?v=25198e42"><\/script><script src="textos-pecas.js?v=9287d6ca"><\/script>'+(MOTO.carburador?'<script src="textos-injecao-ks.js?v=9006ec3f"><\/script>':'<script src="textos-injecao.js?v=5fc7457c"><\/script>')+'<script src="ficha-150.js?v=0da6baba"><\/script><script src="passos-150.js?v=a4b5375d"><\/script><script src="versoes-150.js?v=7c24a55b"><\/script>',
+  150:'<script src="motor-modelo.js?v=d4877e70"><\/script><script src="textos-pecas.js?v=9287d6ca"><\/script>'+(MOTO.carburador?'<script src="textos-injecao-ks.js?v=9006ec3f"><\/script>':'<script src="textos-injecao.js?v=5fc7457c"><\/script>')+'<script src="ficha-150.js?v=0da6baba"><\/script><script src="passos-150.js?v=a4b5375d"><\/script><script src="versoes-150.js?v=7c24a55b"><\/script>',
   160:'<script src="motor-modelo-160.js?v=b16a5232"><\/script><script src="textos-pecas-160.js?v=037504fd"><\/script><script src="textos-injecao-160.js?v=f3ce9903"><\/script><script src="ficha-160.js?v=2a1f4928"><\/script><script src="passos-160.js?v=ecca93ab"><\/script>'
-}[MOTO.id]+'<script src="nomes.js?v=0ae86b05"><\/script><script src="injecao-painel.js?v=9757b5b2"><\/script>'+(MOTO.id<150||MOTO.carburador?'<script src="alimentacao.js?v=c6bd7ffb"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=d8986297"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=0cf0698e"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=b7aec580"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=51b741bc"><\/script><script src="textos-diagnostico.js?v=aaf03004"><\/script><script src="diagnostico.js?v=829f642a"><\/script><script src="trocas.js?v=167aaa26"><\/script><script src="cliente.js?v=a22b175e"><\/script><script src="passo.js?v=5ebf17d0"><\/script><script src="ficha.js?v=a3b5b5f9"><\/script><script src="desmonta.js?v=6fad3392"><\/script><script src="queima.js?v=29cd45a0"><\/script><script src="app.js?v=221df074"><\/script><script src="comandos.js?v=b63c4ef4"><\/script>');
+}[MOTO.id]+'<script src="nomes.js?v=0ae86b05"><\/script><script src="injecao-painel.js?v=9757b5b2"><\/script>'+(MOTO.id<150||MOTO.carburador?'<script src="alimentacao.js?v=c6bd7ffb"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=d8986297"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=0cf0698e"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=b7aec580"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=f3a5426f"><\/script><script src="textos-diagnostico.js?v=aaf03004"><\/script><script src="diagnostico.js?v=829f642a"><\/script><script src="trocas.js?v=167aaa26"><\/script><script src="cliente.js?v=2c6098d9"><\/script><script src="passo.js?v=debb6870"><\/script><script src="ficha.js?v=1d3a68cc"><\/script><script src="desmonta.js?v=6fad3392"><\/script><script src="queima.js?v=9b489e69"><\/script><script src="app.js?v=7f6b3f60"><\/script><script src="comandos.js?v=b63c4ef4"><\/script>');
 </script>
 </body>
 </html>

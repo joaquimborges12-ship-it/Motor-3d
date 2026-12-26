@@ -11,7 +11,7 @@ const CHAVE='motor3d-orcamento';let itens=[];
 try{const v=JSON.parse(localStorage.getItem(CHAVE));if(Array.isArray(v))itens=v}catch(e){}
 function guarda(){try{localStorage.setItem(CHAVE,JSON.stringify(itens))}catch(e){}conta()}
 const pecas=()=>itens.reduce((n,i)=>n+i.q,0),plural=n=>n===1?'1 peça':n+' peças';
-function conta(){const b=$('#ver-orcamento');b.hidden=!itens.length;b.textContent='Ver o orçamento ('+plural(pecas())+')'}
+function conta(){const b=$('#ver-orcamento');b.hidden=!itens.length;b.textContent='Orçamento, '+plural(pecas())}
 /* ---------- Código e botão na ficha da peça ---------- */
 /* "2015 a 2019", "2020 e 2021" ou "2019" */
 function anosDe(txt){const n=txt.match(/\d{4}/g).map(Number);return / a /.test(txt)?Array.from({length:n[1]-n[0]+1},(_,i)=>n[0]+i):n}
@@ -26,9 +26,8 @@ function doEndereco({id,anos}){const a=+new URLSearchParams(location.search).get
 const serve=l=>{const s=escolha?l.filter(x=>x.q===escolha.q&&escolha.anos.every(a=>x.anos.includes(a))):[];return s.length===1?s[0]:null};
 document.addEventListener('ficha',({detail:{peca,codigos,moto}})=>{
   if(daMoto!==moto.id){daMoto=moto.id;escolha=doEndereco(moto)}
-  if(!peca)return;
+  $('#volta-pecas').hidden=!peca;if(!peca)return;
   const f=$('#ficha'),c=f.querySelector('.orcar'),{l,faltam,um}=linhas(codigos,moto.anos);let marcada=um?l[0]:serve(l);
-  f.prepend(botao(null,'‹ Todas as peças','volta',()=>carenagens.escolhe(null)));
   if(um||!l.length){const p=cria('p',c,null,'codigo');cria('span',p,'Código Honda');cria('b',p,um?l[0].cods.join(' ou '):'Ainda não conferido')}
   else{const g=cria('fieldset',c,null,'codigos');cria('legend',g,'Código Honda');
     for(const x of l){const r=cria('label',g),i=cria('input',r);i.type='radio';i.name='periodo';i.checked=x===marcada;cria('span',r,x.texto);const b=cria('b',r);for(const k of x.cods)cria('i',b,k);
@@ -61,7 +60,8 @@ function lista(){const l=$('#orc-lista');l.replaceChildren();$('#orc-envia').hid
   total()}
 function tela(){const o=location.hash==='#orcamento';$('#orcamento').hidden=!o;document.body.classList.toggle('orcando',o);if(o){lista();scrollTo(0,0)}}
 $('#ver-orcamento').onclick=()=>{location.hash='orcamento'};
-$('#orc-mais').onclick=()=>{history.pushState(null,'',location.pathname+location.search);tela()};
+$('#volta-pecas').onclick=()=>carenagens.escolhe(null);
+$('#orc-mais').onclick=$('#orc-volta').onclick=()=>{history.pushState(null,'',location.pathname+location.search);tela()};
 $('#orc-limpa').onclick=e=>{const b=e.currentTarget;if(b.dataset.certeza){itens=[];guarda();lista()}
   else{b.dataset.certeza=1;b.textContent='Apagar mesmo?';setTimeout(()=>{delete b.dataset.certeza;b.textContent='Apagar tudo'},4000);return}
   delete b.dataset.certeza;b.textContent='Apagar tudo'};

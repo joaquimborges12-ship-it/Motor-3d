@@ -1,5 +1,6 @@
-/* A queima dentro do motor, na vista "Queima" de Ligar o motor e em Ver os 4 tempos: ar, gasolina, faísca, chama e gases queimados.
-   Tudo é desenhado no plano do corte e sai só do ângulo do virabrequim (0 a 720): serve parado, em câmera lenta e de trás para a frente.
+/* A queima dentro do motor: ar, gasolina, faísca, chama e gases queimados.
+   Em Ver os 4 tempos ela é desenhada no plano do corte (grupo, poe). Em Ligar o motor ela tem volume e acontece dentro do motor transparente (vol, poeDentro).
+   Tudo sai só do ângulo do virabrequim (0 a 720): serve parado, em câmera lenta e de trás para a frente.
    Os números de cada moto ficam no bloco "queima" de moto.js: avanço da faísca na lenta (manual), ponta da vela, bico ou saída da gasolina,
    e os caminhos do ar e dos gases, em [y, z] do motor. */
 window.criaQueima=function(app){
@@ -9,7 +10,7 @@ const grupo=new T.Group();motor.add(grupo);grupo.visible=false;
 const suave=(a,b,x)=>{x=limita((x-a)/(b-a),0,1);return x*x*(3-2*x)},mistura=(p,q,e)=>[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e];
 // Do quadro do cilindro para o do motor, e de volta. O cilindro é inclinado.
 const noMotor=([y,z])=>[ct*y-st*z,st*y+ct*z],noCilindro=([y,z])=>[ct*y+st*z,-st*y+ct*z];
-const RAIO=DIM.BORE/2,VELA=C.vela.slice(1);
+const RAIO=DIM.BORE/2,VELA=C.vela.slice(1),INJETA=!MOTO.carburador;   // no carburador não há jato: o ar puxa uma névoa contínua, e ela não é cortada
 
 /* ---------- Os momentos do ciclo ---------- */
 // Quando cada válvula sai da sede e volta, direto das curvas do motor. Partem de um ângulo em que ela está aberta.
@@ -21,15 +22,15 @@ const ADM=janela('LA',110),ESC=janela('LE',610);
 const FIM_JATO=725,E={carga:0,corta:false,fogo:350,dura:60,injeta:[708,FIM_JATO]};
 function conta(rpm,carga,ligado){const x=limita((rpm-1400)/2600,0,1),ms=2+2*carga+2*carga*carga;
   E.carga=carga;E.fogo=360-(C.lenta+(28-C.lenta)*x);E.dura=60-15*x;
-  E.injeta[0]=FIM_JATO-Math.min(400,ms*rpm*.006);E.corta=!ligado||!!C.bico&&carga===0&&rpm>2300}
+  E.injeta[0]=FIM_JATO-Math.min(400,ms*rpm*.006);E.corta=!ligado||INJETA&&carga===0&&rpm>2300}
 
 /* ---------- Câmara: a área cortada entre o cabeçote e o pistão ---------- */
 const ARCO=32,pontos=new Float32Array((ARCO+4)*3),planos=new Float32Array((ARCO+4)*2),leque=[];for(let i=1;i<ARCO+3;i++)leque.push(0,i,i+1);
 const forma=new T.BufferGeometry();forma.setAttribute('position',new T.BufferAttribute(pontos,3));forma.setAttribute('q',new T.BufferAttribute(planos,2));forma.setIndex(leque);
-const U={};for(const k of ['raio','calor','mist','fum','t','real'])U[k]={value:0};U.vela={value:new T.Vector2(...noCilindro(VELA))};
+const U={};for(const k of ['raio','calor','mist','fum','t'])U[k]={value:0};U.vela={value:new T.Vector2(...noCilindro(VELA))};
 const camara=new T.Mesh(forma,new T.ShaderMaterial({uniforms:U,transparent:true,depthWrite:false,side:T.DoubleSide,toneMapped:false,
   vertexShader:'attribute vec2 q;varying vec2 p;void main(){p=q;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:`varying vec2 p;uniform vec2 vela;uniform float raio,calor,mist,fum,t,real;
+  fragmentShader:`varying vec2 p;uniform vec2 vela;uniform float raio,calor,mist,fum,t;
 float acaso(vec2 a){return fract(sin(dot(a,vec2(127.1,311.7)))*43758.5);}
 float onda(vec2 a){vec2 i=floor(a),f=fract(a);f=f*f*(3.-2.*f);return mix(mix(acaso(i),acaso(i+vec2(1,0)),f.x),mix(acaso(i+vec2(0,1)),acaso(i+vec2(1,1)),f.x),f.y);}
 float nuvem(vec2 a){return onda(a)*.55+onda(a*2.1+7.)*.3+onda(a*4.3+3.)*.15;}
@@ -45,8 +46,6 @@ void main(){
   vec3 fogo=mix(vec3(.55,.2,.1),vec3(.98,.55,.2),smoothstep(.12,.5,q));
   fogo=mix(fogo,vec3(1.,.84,.52),smoothstep(.45,.8,q));fogo=mix(fogo,vec3(1.,.97,.9),smoothstep(.75,1.1,q));
   cor=mix(cor,fogo,dentro*smoothstep(0.,.25,calor));cor=mix(cor,vec3(.30,.60,1.),borda*min(1.,calor*1.1));
-  // Em tempo real as queimas se juntam num brilho parado.
-  cor=mix(cor,vec3(1.,.62,.22),real*(.75-.5*smoothstep(10.,60.,dist)));
   gl_FragColor=vec4(cor,.88+.1*dentro*step(.1,calor));}`}));
 camara.frustumCulled=false;camara.renderOrder=4;grupo.add(camara);
 let coroa=0;   // altura do topo do pistão
@@ -85,7 +84,7 @@ const PASSOS=80;
 function caminho(l){const curva=new T.CatmullRomCurve3(l.map(([y,z])=>new T.Vector3(0,y,z))),tab=[...Array(PASSOS+1).keys()].map(i=>{const p=curva.getPoint(i/PASSOS);return[p.y,p.z]});
   return(u,lado=0)=>{const x=limita(u,0,1)*PASSOS,i=Math.min(PASSOS-1,Math.floor(x)),p=mistura(tab[i],tab[i+1],x-i);if(!lado)return{p,rumo:null};
     const a=tab[Math.max(0,Math.min(PASSOS-3,i-1))],b=tab[Math.min(PASSOS,Math.max(3,i+2))],rumo=[b[0]-a[0],b[1]-a[1]],h=Math.hypot(...rumo)||1;return{p:[p[0]-rumo[1]/h*lado,p[1]+rumo[0]/h*lado],rumo}}}
-const entra=caminho(C.entra),sai=caminho(C.sai),jato=caminho(C.bico||C.nevoa);
+const entra=caminho(C.entra),sai=caminho(C.sai),jato=caminho(INJETA?C.bico:C.nevoa);
 const V_ADM=noCilindro(C.entra.at(-1)),V_ESC=noCilindro(C.sai[0]);   // as válvulas, no quadro do cilindro
 const contorna=(i,v)=>[v[0]+(sorte(i,3)<.5?-1:1)*C.cabeca,v[1]];   // passa por um dos lados da cabeça da válvula
 // Um lugar qualquer dentro do cilindro, entre o cabeçote e o pistão.
@@ -101,7 +100,6 @@ function poeAr(a){for(let i=0;i<AR.n;i++){
   else AR.poe(i,acimaDoPistao(mistura(valvula,lugar(i,4),suave(0,.5,u-1))),2.22,AZUL,forca)}}
 /* Gasolina: sai do bico em cone, vai até a válvula e entra com o ar. O jato é um pulso, e o que chega antes espera atrás da válvula fechada.
    No carburador não há pulso: o ar puxa uma névoa contínua enquanto passa. */
-const INJETA=!!C.bico;
 function poeGasolina(a){const ini=INJETA?E.injeta[0]:0,dura=INJETA?FIM_JATO-ini:205,quantas=E.corta?0:INJETA?.5+.5*E.carga:.65+.35*E.carga;
   for(let i=0;i<GAS.n;i++){
     const nasce=ini+dura*(INJETA?sorte(i,1):.5+.45*Math.cbrt(sorte(i,1)*2-1)),voo=C.voo*(.8+.4*sorte(i,2)),idade=mod(a-nasce,720),u=idade/voo;
@@ -126,7 +124,7 @@ const DOBRAS=7,FOLGA=2.2,fio=new Float32Array(DOBRAS*18),fioG=new T.BufferGeomet
 const risco=new T.Mesh(fioG,new T.MeshBasicMaterial({color:0xffffff,transparent:true,depthTest:false,depthWrite:false,toneMapped:false,side:T.DoubleSide}));risco.frustumCulled=false;risco.renderOrder=8;grupo.add(risco);
 const brilho=criaNuvem(2,7),clarao=criaNuvem(2,3.5);
 // Um risco quebrado entre os dois eletrodos. A cada pouco mais de um grau ele muda de desenho.
-function poeFaisca(passou){const p=passou/8,viva=!E.corta&&p>=0&&p<=1;risco.visible=brilho.m.visible=viva;if(!viva)return;
+function poeFaisca(passou){const p=passou/8,viva=p>=0&&p<=1;risco.visible=brilho.m.visible=viva;if(!viva)return;
   const vez=Math.floor(passou/1.2),s=(1-.4*p)*(.85+.3*sorte(vez,9));brilho.poe(0,VELA,s*9,[.35,.58,1],.5);brilho.poe(1,VELA,s*3.6,[.85,.93,1],.9);brilho.pronto();
   let k=0,y0=0,z0=-FOLGA;for(let i=0;i<DOBRAS;i++){const y=i===DOBRAS-1?0:(sorte(i,vez)-.5)*2,z=-FOLGA+2*FOLGA*(i+1)/DOBRAS,w=.35;
     for(const [a,b] of [[y0-w,z0],[y0+w,z0],[y+w,z],[y0-w,z0],[y+w,z],[y-w,z]]){const q=noMotor([a,b]);fio[k++]=C.vela[0];fio[k++]=VELA[0]+q[0];fio[k++]=VELA[1]+q[1]}y0=y;z0=z}
@@ -135,20 +133,18 @@ function poeFaisca(passou){const p=passou/8,viva=!E.corta&&p>=0&&p<=1;risco.visi
 function poeClarao(luz){clarao.m.visible=luz>0;if(!luz)return;const meio=noMotor([0,(DIM.DECK+Math.min(coroa,DIM.DECK-6))/2]);
   clarao.poe(0,meio,RAIO*2,[1,.55,.16],luz);clarao.poe(1,meio,RAIO*1.2,[1,.8,.45],luz*.6);clarao.m.material.uniforms.corte.value.set(-st,ct,coroa);clarao.pronto()}
 
-/* ---------- Tudo no ângulo certo ----------
-   corrido: o motor está rápido demais para se ver cada queima. Aí nada se move nem pisca. */
-function poe(giro,{rpm,carga,corrido=false,ligado=true}){
-  const a=mod(giro,720);conta(rpm,carga,ligado);coroa=alturaPino(corrido?75:giro)+DIM.CH;poeCamara();
-  // Fração já queimada (curva de Wiebe). O brilho some bem antes de o escape abrir.
-  const passou=a-E.fogo,x=passou>0?1-Math.exp(-5*Math.pow(Math.min(passou/E.dura,1.3),3)):0,fogo=passou>0&&a<450&&!E.corta&&!corrido;
-  U.t.value=corrido?0:mod(giro,7200);U.real.value=corrido&&!E.corta?.45+.55*carga:0;
-  U.raio.value=fogo?Math.sqrt(x)*(RAIO*2+14):0;U.calor.value=fogo?(.78+.42*carga)*(1-suave(385,440,a)):0;
-  U.mist.value=E.corta?0:corrido?.3:a<ADM[1]?suave(ADM[0]+30,ADM[1]-60,a)*.7:passou<0?.7+.4*suave(ADM[1],E.fogo,a):fogo?.9*(1-x):0;
-  U.fum.value=corrido||E.corta?0:passou>0?suave(390,450,a)*(1-.75*suave(ESC[0]+30,ESC[1],a)):.2*(1-suave(0,60,a));
-  poeFaisca(corrido?-1:passou);poeClarao(corrido?U.real.value*.35:U.calor.value*Math.sqrt(x)*.36);
-  const move=!corrido&&rpm>60;   // com o motor parado, nada passa
-  for(const n of [AR,GAS,FUM])n.m.visible=move;
-  if(move){poeAr(a);poeGasolina(a);poeGases(a);for(const n of [AR,GAS,FUM])n.pronto()}}
+/* ---------- Tudo no ângulo certo ---------- */
+// Fração já queimada (curva de Wiebe), de 0 a 1.
+const queimado=passou=>passou>0?1-Math.exp(-5*Math.pow(Math.min(passou/E.dura,1.3),3)):0;
+function poe(giro,{rpm,carga}){
+  const a=mod(giro,720);conta(rpm,carga,true);coroa=alturaPino(giro)+DIM.CH;poeCamara();
+  const passou=a-E.fogo,x=queimado(passou),fogo=passou>0&&a<450;   // o brilho some bem antes de o escape abrir
+  U.t.value=mod(giro,7200);U.raio.value=fogo?Math.sqrt(x)*(RAIO*2+14):0;U.calor.value=fogo?(.78+.42*carga)*(1-suave(385,440,a)):0;
+  U.mist.value=a<ADM[1]?suave(ADM[0]+30,ADM[1]-60,a)*.7:passou<0?.7+.4*suave(ADM[1],E.fogo,a):fogo?.9*(1-x):0;
+  U.fum.value=passou>0?suave(390,450,a)*(1-.75*suave(ESC[0]+30,ESC[1],a)):.2*(1-suave(0,60,a));
+  poeFaisca(passou);poeClarao(U.calor.value*Math.sqrt(x)*.36);
+  poeAr(a);poeGasolina(a);poeGases(a);for(const n of [AR,GAS,FUM])n.pronto()}
+
 /* ---------- Dentro do motor em 3D, em Ligar o motor ----------
    A mesma queima, agora com volume: a chama enche a câmara entre o pistão e o cabeçote e pode ser vista de qualquer lado.
    Em cada ponto da tela o desenho anda pela câmara, de fora para dentro, somando chama, mistura e fumaça. */
@@ -177,7 +173,7 @@ void main(){
     float quente=calor*(1.42-.8*smoothstep(0.,max(frente,26.),dist)+.8*(n-.5));
     vec3 fogo=mix(vec3(.80,.20,.04),vec3(1.,.48,.08),smoothstep(.15,.5,quente));fogo=mix(fogo,vec3(1.,.80,.36),smoothstep(.5,.85,quente));fogo=mix(fogo,vec3(1.,.97,.86),smoothstep(.85,1.2,quente));
     float borda=dentro*smoothstep(frente-7.,frente-1.,dist)*step(.3,calor);fogo=mix(fogo,vec3(.35,.55,1.),borda*.55);
-    float f=dentro*smoothstep(0.,.3,calor)*(.07+.10*n);
+    float f=dentro*smoothstep(0.,.9,calor)*(.07+.10*n);   // ao esfriar, a chama também fica transparente
     // Em tempo real as queimas se juntam em um fogo que ondula devagar e não pisca.
     float r=real*(1.-smoothstep(14.,40.,dist+16.*(n-.5)))*.14;vec3 lume=mix(vec3(1.,.45,.06),vec3(1.,.93,.62),smoothstep(30.,8.,dist+22.*(n-.5)));
     float m=(1.-dentro)*mist*.006*(.4+1.2*n),g=fum*.018*(.2+1.6*n);
@@ -214,21 +210,21 @@ function poeGas3(a){const ini=INJETA?E.injeta[0]:0,dura=INJETA?FIM_JATO-ini:205,
     let p=jato(k,c*r||1e-6).p,x=s*r,forca=.95,tam=1.1+.8*sorte(i,6);
     if(w>0){const [vx,v]=volta(i,V_ADM),longe=suave(.35,1.1,w),[lx,l]=lugar3(i,7),e=suave(0,.35,w);x+=(vx-x)*e;p=mistura(p,noMotor(v),e);if(longe){x=vx+(lx-vx)*longe;p=acimaDoPistao(mistura(v,l,longe))}forca*=1-suave(.8,1.3,w)}
     GAS3.poe(i,x,p,tam,AMBAR,forca)}}
-function poeFum3(a){for(let i=0;i<FUM3.n;i++){const sopro=i<FUM3.n/2,nasce=sopro?ESC[0]+12+30*sorte(i,1):545+165*sorte(i,1),u=mod(a-nasce,720)/(sopro?34:95);if(u>1.4||E.corta||sorte(i,8)>=.5+.5*E.carga){FUM3.esconde(i);continue}
+function poeFum3(a){for(let i=0;i<FUM3.n;i++){const sopro=i<FUM3.n/2,nasce=sopro?ESC[0]+12+45*sorte(i,1):545+165*sorte(i,1),u=mod(a-nasce,720)/(sopro?34:95);if(u>1.4||E.corta||sorte(i,8)>=.5+.5*E.carga){FUM3.esconde(i);continue}
   const [vx,v]=volta(i,V_ESC),[c,s]=roda(i,2),r=C.tubo*.85*Math.sqrt(sorte(i,6)),[lx,l]=lugar3(i,4),quente=sopro?1-.7*u:0;let x,p;
   if(u<.4){const e=suave(0,.4,u);x=lx+(vx-lx)*e;p=noMotor(mistura(l,v,e))}else{const e=suave(0,.18,u-.4);x=vx+(s*r-vx)*e;p=mistura(noMotor(v),sai(u-.4,c*r||1e-6).p,e)}
-  FUM3.poe(i,x,p,5+2.5*sorte(i,6),[.5+.2*quente,.48+.1*quente,.47],(sopro?.32:.22)*(.3+.7*suave(.25,.45,u))*suave(0,.15,u)*(1-suave(1.1,1.4,u)))}}
+  const duto=suave(.35,.55,u),tom=.5-.17*duto;   // no duto do escape o gás fica mais escuro e mais forte, para aparecer contra o fundo claro
+  FUM3.poe(i,x,p,5+2.5*sorte(i,6)+1.5*duto,[tom+.2*quente,tom+.1*quente,tom],(sopro?.32:.22)*(.3+.7*suave(.25,.45,u)+2.6*duto)*suave(0,.15,u)*(1-suave(1.25,1.4,u)))}}
 /* tempo: segundos corridos, para o fogo ondular em tempo real. Devolve o quanto a chama ilumina o pistão e as válvulas. */
 function poeDentro(giro,{rpm,carga,corrido,ligado,tempo}){const a=mod(giro,720);conta(rpm,carga,ligado);coroa=alturaPino(giro)+DIM.CH;
-  const passou=a-E.fogo,x=passou>0?1-Math.exp(-5*Math.pow(Math.min(passou/E.dura,1.3),3)):0,fogo=passou>0&&a<470&&!E.corta&&!corrido;
+  const passou=a-E.fogo,x=queimado(passou),fogo=passou>0&&a<450&&!E.corta&&!corrido;
   W.coroa.value=corrido?Math.min(coroa,DIM.DECK-30):coroa;W.real.value=corrido&&!E.corta?.55+.45*carga:0;W.t.value=corrido?tempo*26:mod(giro,7200);
-  W.raio.value=fogo?Math.sqrt(x)*(RAIO*2+16):0;const luz=W.calor.value=fogo?(.82+.38*carga)*(1-suave(395,465,a)):0;
+  W.raio.value=fogo?Math.sqrt(x)*(RAIO*2+16):0;const luz=W.calor.value=fogo?(.82+.38*carga)*(1-suave(385,440,a)):0;
   W.mist.value=E.corta||corrido?0:a<ADM[1]?suave(ADM[0]+30,ADM[1]-60,a)*.7:passou<0?.7+.5*suave(ADM[1],E.fogo,a):fogo?1-x:0;
-  W.fum.value=corrido||E.corta?0:passou>0?suave(400,470,a)*(1-.8*suave(ESC[0]+30,ESC[1],a)):.2*(1-suave(0,60,a));
+  W.fum.value=corrido||E.corta?0:passou>0?suave(390,450,a)*(1-.8*suave(ESC[0]+30,ESC[1],a)):.2*(1-suave(0,60,a));
   const move=!corrido&&rpm>60;for(const n of [AR3,GAS3,FUM3])n.m.visible=move;if(move){poeAr3(a);poeGas3(a);poeFum3(a);for(const n of [AR3,GAS3,FUM3])n.pronto()}
-  const q=passou/9,viva=!E.corta&&!corrido&&q>=0&&q<=1;CENT.m.visible=viva;
+  // A faísca dura cerca de 1 milésimo de segundo: em graus, cresce com a rotação.
+  const q=passou/(9*Math.max(1,rpm/1400)),viva=!E.corta&&!corrido&&q>=0&&q<=1;CENT.m.visible=viva;
   if(viva){const s=(1-.4*q)*(.85+.3*sorte(Math.floor(passou/1.2),9));CENT.poe(0,C.vela[0],VELA,s*15,[.30,.52,1],.55);CENT.poe(1,C.vela[0],VELA,s*6,[.75,.88,1],.95);CENT.poe(2,C.vela[0],VELA,s*2.6,[1,1,1],1);CENT.pronto()}
   return corrido?W.real.value*.35:luz*Math.sqrt(x)}
-/* Para a linha do ciclo (app.js): os ângulos deste instante. */
-const marcos=()=>({faisca:E.fogo,gasolina:E.corta?null:INJETA?E.injeta:[0,205],adm:ADM,esc:ESC,corta:E.corta});
-return{grupo,vol,poe,poeDentro,marcos}};
+return{grupo,vol,poe,poeDentro}};

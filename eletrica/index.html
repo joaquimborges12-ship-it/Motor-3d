@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=c4384f80"><link rel="stylesheet" href="eletrica.css?v=57723ece"><script>
+<link rel="stylesheet" href="../topo.css?v=b3539b22"><link rel="stylesheet" href="eletrica.css?v=425bb072"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
@@ -10,6 +10,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="index.html" aria-current="page">Elétrica</a></nav>
   <h1 id="nome-moto"></h1><span class="moto-aberta" id="moto-aberta" aria-hidden="true"></span>
 </header>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila"></div></dialog>
 <main id="palco">
   <canvas id="tela" tabindex="0" aria-label="Moto transparente em 3D com a parte elétrica. Arraste para girar. Toque em um fio ou em uma peça para saber o que é."></canvas>
   <div id="nomes" aria-hidden="true"><svg></svg></div>
@@ -21,5 +22,5 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="motos.js?v=c4f4a167"></script><script src="cena.js?v=d94df7b5"></script><script src="nomes.js?v=4edd0872"></script><script src="eletrica.js?v=92d17f2a"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="motos.js?v=c3d77c5b"></script><script src="cena.js?v=3f18b7b1"></script><script src="nomes.js?v=4edd0872"></script><script src="eletrica.js?v=0608d9bc"></script>
 </body></html>

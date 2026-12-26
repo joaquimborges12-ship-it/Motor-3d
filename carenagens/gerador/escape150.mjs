@@ -22,13 +22,16 @@ export const CURVA=[[871,581,0,15.5],[886,580,2,15.5],[902,573,18,15.5],[909,560
 export function escape150({protetor='escudo',modelo='2009'}={}){
   const v03=modelo==='2003';
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
-  const e0=v03?[-181,752,121]:G09(103,210,117),e1=v03?[143,637,119]:G09(213,266,119),ed=uni(sub(e1,e0)),en=uni([-ed[1],ed[0],0]),ez=cruz(ed,en)[2]>0?cruz(ed,en):cruz(en,ed),EE=(t,g,r)=>soma(soma(soma(e0,ed,t),en,r*Math.sin(g)),ez,r*Math.cos(g)),RB=v03?45:47,L=345;
+  const e0=v03?[-166,763.7,108]:G09(103,210,117),e1=v03?[164.3,664.6,68]:G09(213,266,119),ed=uni(sub(e1,e0)),en=uni([-ed[1],ed[0],0]),ez=cruz(ed,en)[2]>0?cruz(ed,en):cruz(en,ed),EE=(t,g,r)=>soma(soma(soma(e0,ed,t),en,r*Math.sin(g)),ez,r*Math.cos(g)),RB=v03?43.5:47,L=345;
   const ei=(t,r)=>[...EE(t,0,0),r];
-  add('escape','preto',varre(trilho([ei(2,RB),ei(90,RB),ei(200,RB),ei(L-28,RB),ei(L-6,RB-.5),ei(L+10,RB-7),ei(L+42,30),ei(L+58,23),ei(L+78,20.5),[...EE(L+104,0,0).map((v,i)=>v+[0,1,-4][i]),20],[349,560,88,19],[386,549,72,18.4],[417,542,62,18]],7),64),40);
+  add('escape','preto',varre(trilho([ei(2,RB),ei(90,RB),ei(200,RB),ei(L-28,RB),ei(L-6,RB-.5),ei(L+10,RB-7),ei(L+42,30),ei(L+58,23),ei(L+78,20.5),[...EE(L+104,0,0).map((v,i)=>v+[0,v03?-3:1,v03?2:-4][i]),20],v03?[350,563,62,19]:[349,560,88,19],v03?[386,549,63,18.4]:[386,549,72,18.4],[417,542,62,18]],7),64),40);
   /* ponteira de alumínio: ombro redondo, boca funda com o lábio virado para dentro */
-  add('ponteira','aco_escovado',torno(e0,ed,[[RB-1,5],[RB+1.4,4.4],[RB+1.6,2],[RB+1.6,-5],[RB+.8,-11],[44.6,-19],[41.4,-28],[37,-36.5],[32,-43],[28,-46.4],[25,-47.4],[22.6,-46.8],[20.8,-44.6],[20,-41],[20,-26]],84),34);
-  add('boca_escape','furo',J(torno(e0,ed,[[20,-34],[19.4,-10],[0,-10]],48),torno(e0,ed,[[10,-12],[10,-33],[11.4,-34.4],[13,-33],[13,-12]],40),anel(e0,ed,15.4,19.6,-26,-23,.8,48)),36);
-  add('rebites','zinco',J(...[.35,-1.3,3.3].map(g=>torno(EE(-3,g,RB+.6),uni(sub(EE(-3,g,60),EE(-3,g,50))),[[5,0],[5,1.6],[3.6,3],[2.4,3],[2.4,1.6],[0,1.6]],20))));
+  /* 2003: ponteira cromada e curta: aro reto rebitado, ombro, degrau e a saída menor com um tubo dentro */
+  if(v03){add('ponteira','polido',torno(e0,ed,[[RB-1,16],[RB+1.2,15.4],[RB+1.5,13],[RB+1.5,-3.4],[RB+.6,-5],[41.6,-8.6],[37.6,-12.6],[33.4,-15.2],[31.6,-15.8],[31,-16.6],[30.6,-24.6],[29.8,-26],[28,-26.6],[26.6,-26],[26,-24],[26,-4]],84),30);
+    add('boca_escape','furo',J(torno(e0,ed,[[26,-18],[25.4,-4],[0,-4]],48),torno(e0,ed,[[15,-4],[15,-19],[16.6,-20.4],[18.4,-19],[18.4,-4]],40)),36)}
+  else {add('ponteira','aco_escovado',torno(e0,ed,[[RB-1,5],[RB+1.4,4.4],[RB+1.6,2],[RB+1.6,-5],[RB+.8,-11],[44.6,-19],[41.4,-28],[37,-36.5],[32,-43],[28,-46.4],[25,-47.4],[22.6,-46.8],[20.8,-44.6],[20,-41],[20,-26]],84),34);
+  add('boca_escape','furo',J(torno(e0,ed,[[20,-34],[19.4,-10],[0,-10]],48),torno(e0,ed,[[10,-12],[10,-33],[11.4,-34.4],[13,-33],[13,-12]],40),anel(e0,ed,15.4,19.6,-26,-23,.8,48)),36)}
+  add('rebites','zinco',J(...[.35,-1.3,3.3].map(g=>torno(EE(v03?6:-3,g,RB+.6),uni(sub(EE(-3,g,60),EE(-3,g,50))),[[5,0],[5,1.6],[3.6,3],[2.4,3],[2.4,1.6],[0,1.6]],20))));
   {const cord=(o,d,r,w=2.4)=>torno(o,d,Array.from({length:7},(_,i)=>[r-.6+2*Math.sin(i/6*Math.PI),mix(-w,w,i/6)]),64),m=J(cord(EE(L-4,0,0),ed,RB-.8),cord(EE(L+58,0,0),ed,23,2));
     /* orelhas do suporte e os apoios do protetor */
     m.junta(J(...LD.map(q=>placa([[-24,RB-3,1],[24,RB-3,1],[9,70],[-9,70]],q*10-1.5,q*10+1.5,{ch:.5}).move(p=>soma(soma(soma(soma(e0,ed,235),ed,p[0]),en,p[1]),ez,-24+p[2])))));

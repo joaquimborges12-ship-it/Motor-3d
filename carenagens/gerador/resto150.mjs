@@ -17,7 +17,7 @@ export function quadro150(add,mat='preto_brilho'){
   for(const s of LD){
     q.push(T(lp(s,[[470,315,4],[466,330,18],[461.5,346,43],[454,361,64],[444,374.5,79],[430,387.5,88],[409,396.5,92],[385,400.5,94],[362,399.5,95],[345,393,96],[335,380,96],[331,364,96],[331,349,96],[335,332,95.5],[341,315,94],[348,298,91],[356,281,85],[366,263,72],[374,250,52]]),13.5),
       T(lp(s,[[332.5,336,94],[318,328.5,93],[299,309.5,92],[280,291,90],[262,276,88],[238,258,84]]),10),
-      T([[655,748,44*s],[600,724,62*s],[530,706,76*s],[430,697,84*s],[330,712,84*s],[200,758,82*s],[80,810,78*s],[-34,862,74*s],[-74,880,68*s]],11.5));
+      T([[655,748,44*s],[600,724,52*s],[530,706,58*s],[430,697,66*s],[330,712,78*s],[200,758,82*s],[80,810,78*s],[-34,862,74*s],[-74,880,68*s]],11.5));
     /* chapa dos estribos, com a janela no meio, e o mancal do eixo da balança */
     const w=(a,b)=>s>0?[a,b]:[-b,-a];
     q.push(chapa(contorno(xy([[277,310],[284.5,307.5],[296,316],[310,325],[326,330],[333,338],[327,346.5],[313,340],[299,336.5],[289,330],[277,319.5]],92),4),[contorno(xy([[292,320],[301,322.5],[316,331.5],[317,335.5],[303,331],[293,325]],92),4)],...w(90,95)),
@@ -76,6 +76,7 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel=[X(661),
   const lat=laterais160().filter(([id])=>!/^r_(pedal_freio|vedador_pedal|trava_pedal|mola_freio|mola_interruptor|interruptor_freio)$/.test(id)).map(([id,mat,m,a])=>[id,mat,/cavalete/.test(id)?m.move(p=>[p[0]-28,p[1],p[2]]):m,a]);
   /* os cabos da 150 passam baixo, atrás da carenagem do farol */
   const fr=frente160().filter(([id])=>!/^r_(cabo_acelerador_[ab]|flexivel_diant|painel.*|visor_painel|suporte_painel|tampa_mestre)$/.test(id));
+  for(const f of fr)if(/tubo_bengala/.test(f[0])){f[1]='polido';f[2]=emAneis(f[2],15.5)}
   fr.push(...cabos150());
   const SAI=/^r_(quadro|suporte_motor|paraf_quadro|tambor_tras|braco_freio|motor_tampa_dir|haste_freio|suporte_freio)$/;
   let comum=rolante({X,Y,p3,poe:solta,serie:'150',lentePisca:'lente_ambar',apoioGarupa:false,eixoBalanca:false,...muda}).filter(p=>![TROCA.test(p.id)&&!/^r_(painel|visor_painel)$/.test(p.id),TROCA_LAT.test(p.id),TROCA_ESC.test(p.id),SAI.test(p.id)].some(Boolean));
@@ -86,6 +87,10 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel=[X(661),
     if(/^r_motor_(suporte_cabo|braco_embreagem)$/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]+=24}
   return [...comum,...[...novas,...fr,...lat,...escape150({protetor,modelo:escape})].map(a=>solta(...a))];
 }
+/* Tubo da bengala em anéis curtos: só com as pontas, que ficam escondidas, a sombra delas escurecia o tubo inteiro */
+function emAneis(m,r){const l=acabamento(m).pos,c=[[0,0,0,0],[0,0,0,0]];let y0=1e9,y1=-1e9;for(let i=1;i<l.length;i+=3){y0=Math.min(y0,l[i]);y1=Math.max(y1,l[i])}
+  for(let i=0;i<l.length;i+=3){const k=c[l[i+1]>(y0+y1)/2?0:1];for(let e=0;e<3;e++)k[e]+=l[i+e];k[3]++}const [a,b]=c.map(k=>[0,1,2].map(e=>k[e]/k[3]));
+  return tubo([a,a.map((v,e)=>(v+b[e])/2),b],r,{lados:36,passo:10})}
 /* Freio e acelerador: saem do guidão, passam entre o painel e a carenagem e descem rente à bengala e à coluna */
 function cabos150(){
   const bt=[842,1120,268],pn=[804,1112,388],d=uni(sub(pn,bt)),b=k=>soma(bt,d,k),mz=b(-58),lc=p=>soma(soma(soma(b(-22),d,p[2]),[1,0,0],p[0]),[0,1,0],p[1]);

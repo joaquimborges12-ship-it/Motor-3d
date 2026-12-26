@@ -61,12 +61,12 @@ function capa(){
   cria('h2',painel,'Treinamento');cria('p',painel,'Tudo aqui usa o motor da '+MOTO.nome+'. Para treinar com outra moto, toque no nome da moto, no alto da página.','t-sub');
   const g=cria('div',painel,null,'t-capa');
   const c=cria('section',g);foto(c,'inicio-func');cria('h3',c,'Ache a peça no motor');cria('p',c,'O site diz o nome e você toca na peça, no motor em 3D. São 10 peças por rodada.');
+  const r=['facil','dificil'].map(k=>nota('ache',k)&&(k==='facil'?'Fácil: ':'Difícil: ')+Math.round(nota('ache',k)*10)+' de 10').filter(Boolean);cria('small',c,r.length?'Seu recorde. '+r.join('. '):'Difícil sorteia entre '+todas.length+' peças.');
   const d=cria('div',c,null,'t-botoes');
   for(const [k,n] of [['facil','Fácil'],['dificil','Difícil']]){botao(d,n,k==='facil'?'principal':'',()=>vaiPara('ache/'+k))}
-  const r=['facil','dificil'].map(k=>nota('ache',k)&&(k==='facil'?'Fácil: ':'Difícil: ')+Math.round(nota('ache',k)*10)+' de 10').filter(Boolean);cria('small',c,r.length?'Seu recorde. '+r.join('. '):'Difícil sorteia entre '+todas.length+' peças.');
   for(const [t,f] of [['vendedor','conjunto-0'],['mecanico','conjunto-2']]){const x=TRILHAS[t],s=cria('section',g),n=feitas(t),tot=x.etapas.length;
     foto(s,f);cria('h3',s,x.nome);cria('p',s,x.texto);
-    const b=cria('div',s,null,'t-botoes');botao(b,n?n===tot?'Rever as etapas':'Continuar':'Começar','principal',()=>vaiPara(t));barra(s,n/tot,n+' de '+tot+' etapas completas')}
+    barra(s,n/tot,n+' de '+tot+' etapas completas');const b=cria('div',s,null,'t-botoes');botao(b,n?n===tot?'Rever as etapas':'Continuar':'Começar','principal',()=>vaiPara(t))}
   const p=cria('p',painel,semGuardar?'Este navegador não deixou guardar o progresso. Saia da navegação privada para guardar.':'O progresso fica guardado só neste aparelho, separado para cada moto.','nota');
   if(Object.keys(objeto(le()[MOTO.id])).length){const z=botao(p,'Zerar o progresso desta moto','t-zera',()=>{if(z.dataset.certeza){const t=le();delete t[MOTO.id];grava(t);app.refaz()}else{z.dataset.certeza=1;z.textContent='Tocar de novo para zerar'}})}}
 
@@ -75,9 +75,9 @@ function trilha(){const x=TRILHAS[E.trilha],prox=x.etapas.find(e=>nota(E.trilha,
   volta('Treinamento','');cria('h2',painel,x.nome);cria('p',painel,'Em cada etapa você estuda as peças e depois responde ao quiz. Com 80% de acerto a etapa fica completa.','t-sub');
   const l=cria('ol',painel,null,'t-etapas');
   x.etapas.forEach((e,i)=>{const n=nota(E.trilha,e.id),ok=n>=PASSA,li=cria('li',l,null,ok?'feita':e===prox?'proxima':''),b=botao(li,null,'',()=>vaiPara(E.trilha+'/'+e.id));
-    cria('b',b,ok?'✓':String(i+1));const s=cria('span',b);cria('strong',s,e.n);cria('small',s,e.t);cria('em',b,n?Math.round(n*100)+'%':e===prox?(i?'Continuar aqui':'Começar aqui'):'')});
+    cria('b',b,ok?'✓':String(i+1));const s=cria('span',b);cria('strong',s,e.n);cria('small',s,e.t);const rot=n?Math.round(n*100)+'%':e===prox?(i?'Continuar aqui':'Começar aqui'):'';if(rot)cria('em',b,rot)});
   const n=nota(E.trilha,'prova'),li=cria('li',l,null,'prova'+(n>=PASSA?' feita':fim?' proxima':'')),b=botao(li,null,'',()=>vaiPara(E.trilha+'/prova'));
-  cria('b',b,n>=PASSA?'✓':'★');const s=cria('span',b);cria('strong',s,'Prova final');cria('small',s,'15 perguntas misturando todas as etapas.');cria('em',b,n?Math.round(n*100)+'%':'')}
+  cria('b',b,n>=PASSA?'✓':'★');const s=cria('span',b);cria('strong',s,'Prova final');cria('small',s,'15 perguntas misturando todas as etapas.');if(n)cria('em',b,Math.round(n*100)+'%')}
 
 /* ---------- Estudar: uma peça de cada vez, acesa no motor ---------- */
 function estuda(){const e=E.etapa,l=pecasDe(e);volta(TRILHAS[E.trilha].nome,E.trilha);
@@ -137,7 +137,7 @@ const TUDO=new Set(Object.keys(P).filter(existe)),ehCasca=x=>CASCA.has(x.id),
   // As peças da mesma parte. Cilindro, cabeçote e tampas saem da frente quando a peça procurada fica dentro deles.
   doConjunto=x=>new Set(x.c.itens.filter(y=>ehCasca(x)||!ehCasca(y)).flatMap(y=>y.todas).filter(existe));
 const casca=()=>new Set([...CASCA].filter(existe));
-function alvos(){if(E.onde==='estuda'){app.mostra({acesas:new Set(pecaAgora().todas),fracas:casca(),opaco:.08});return}
+function alvos(){if(E.onde==='estuda'){app.mostra({acesas:new Set(pecaAgora().todas),fracas:casca(),cor:'#ff7a00',opaco:.07,frente:true});return}
   const a=atual(),z=Z(),fora=a.onde==='fora',acesas=z.resp?new Set(a.x.todas):null;
   app.mostra({solidas:fora?TUDO:doConjunto(a.x),fracas:fora?null:casca(),acesas,cor:z.resp&&z.resp.certo?'#1f9d4d':'#ff9500',real:fora,opaco:.05});
   if(z.tocada&&!z.resp)for(const id of z.tocada.todas)if(P[id]){P[id].mat.emissive.set('#d9433a');P[id].mat.emissiveIntensity=.6}}
@@ -145,7 +145,8 @@ const pecaAgora=()=>pecasDe(E.etapa)[E.i];
 function lado(x,onde){const v=ACHA[onde]&&ACHA[onde][x.id];return LADOS[v>=0?v:0]}
 // Mostra a peça com folga em volta, do lado em que ela aparece melhor.
 function perto(x,onde,minimo){const v=app.vistaDe(x.todas.filter(existe)),k=Math.max(1.6,minimo/v.r);return{...v,de:lado(x,onde),r:v.r*k,lado:v.lado*k,alto:v.alto*k}}
-function vista(){if(E.onde==='estuda'){const x=pecaAgora();return perto(x,achavel(x,E.etapa.cena==='fora')||'dentro',62)}
+function vista(){if(E.onde==='estuda'){const x=pecaAgora(),v=app.vistaDe(x.todas.filter(existe)),c=v.mundo,m=MOTO.vistas.motor;   // cabe pelo menos metade do motor, com a peça no meio
+    return{de:LADOS[c.x<-25?1:0],c:[c.x,-c.z,c.y],r:Math.max(m.r*.7,v.r*1.5)}}
   const a=atual(),z=Z();if(z.resp)return perto(a.x,a.onde,a.onde==='fora'?80:45);
   if(a.onde==='fora')return VISTAS.fechado;
   const v=app.vistaDe([...doConjunto(a.x)]);return{...v,de:LADOS[0]}}
@@ -165,6 +166,7 @@ function desenha(){painel.replaceChildren();({capa,trilha,estuda,quiz})[E.onde](
   const a=E.onde==='quiz'&&atual(),pede=!!a&&a.tipo==='achar';faixa.hidden=!pede;faixa.replaceChildren();if(pede){cria('small',faixa,Z().resp?Z().resp.certo?'Você achou':'Era esta':'Ache no motor');cria('strong',faixa,a.x.n)}}
 window.__treino={E,atual,ACHA,TRILHAS,pecasDe};
 return{painel,abre,sub,semMotor,alvos,vista,toca,
+  livre:()=>faixa.hidden?null:{alto:faixa.offsetTop+faixa.offsetHeight,baixo:44},   // o nome pedido fica acima do motor
   mesmaCena(){const c=cenaDe(),igual=c===cenaAntes;cenaAntes=c;return igual},
   sai(){faixa.hidden=true;E.quiz=null;cenaAntes=''}}}});
 })();

@@ -11,7 +11,12 @@ button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(90% 75% at 50% 45%,#fff,#e9ebed)}
 #palco{position:relative;flex:1;min-height:0}
 #tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#etiqueta{position:absolute;left:0;top:0;padding:6px 12px;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;background:var(--tinta)}
+/* O nome da peça fica no espaço vazio ao lado da moto, com uma linha fina até ela, como na Elétrica */
+#etiqueta{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#etiqueta svg{position:absolute;inset:0;width:100%;height:100%}
+#etiqueta line{stroke:var(--tinta2);stroke-width:1.2}
+#etiqueta circle{fill:var(--tinta)}
+#etiqueta span{position:absolute;left:0;top:0;padding:2px 4px;font-weight:600;font-size:15px;white-space:nowrap}
 .barra{display:flex;flex-wrap:wrap;align-items:center;background:var(--papel);border-top:1px solid var(--linha);padding:10px 32px;gap:6px 28px}
 .barra>div{display:flex;gap:2px}
 .barra button{min-height:44px;font-size:15px;padding:0 11px;border:0;background:none;color:var(--tinta2);font-weight:500}
@@ -21,27 +26,27 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radi
 }
 /* Janela "Trocar moto": o título fica parado e as fotos rolam */
 #troca[open]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
-#troca h2{font:600 26px/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+#troca h2{font:600 var(--t-painel)/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #troca .familias{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
 #cores i{display:block;width:100%;height:28px;border:1px solid #0003}
 aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);overflow:auto;border:0}
 #ficha{border-bottom:1px solid var(--linha);display:grid;gap:10px;padding:28px 32px 22px}
-#ficha h2{font:600 26px/1.2 var(--titulo)}
+#ficha h2{font:600 var(--t-painel)/1.2 var(--titulo)}
 .fraco{color:var(--tinta2);font-size:14.5px}
-.grupo{color:var(--destaque);font-size:14px;font-weight:600}
+.grupo{color:var(--tinta2);font-size:14px;font-weight:600}
 #lista{display:grid;padding:8px 32px 32px;gap:0}
 #lista button{min-height:44px;padding:8px 12px;border:1px solid var(--linha);background:none;text-align:left;font-size:15px}
 #lista button[aria-current=true]{font-weight:600;background:var(--suave);box-shadow:inset 3px 0 0 var(--destaque)}
 #espera{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 16px;background:var(--papel);border:1px solid var(--linha);font-weight:600}
-#ficha h3{font:600 16px/1.3 var(--titulo)}
+#ficha h3{margin-top:6px;font:600 16px/1.3 var(--titulo)}
 #ficha ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 #lista details[open]{padding-bottom:8px}
-#lista summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:54px;padding:8px 0;font:600 16px/1.3 var(--titulo)}
-#lista summary::-webkit-details-marker{display:none}
-#lista summary::before{content:"";flex:none;width:8px;height:8px;border:solid var(--tinta2);border-width:0 2px 2px 0;order:3;transform:rotate(45deg);margin:-4px 4px 0 2px}
+#lista summary{gap:10px;min-height:54px;padding:8px 0;font:600 16px/1.3 var(--titulo)}
+#lista summary::after{margin-left:2px}
 #lista summary span{margin-left:auto;white-space:nowrap;font:400 14px/1.3 var(--titulo);color:var(--tinta2)}
 #lista summary:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
-#lista details button{display:block;width:100%;margin:0;padding:8px 14px;border:0}
+#lista details button{display:block;width:100%;margin:0;padding:8px 0;border:0}
+#lista details button[aria-current=true]{background:none;box-shadow:none;color:var(--destaque)}
 #lista .desmonta{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;text-align:center}
 #lista .desmonta[aria-pressed=true]{background:var(--papel);color:var(--destaque)}
 #volta-moto{position:absolute;left:16px;top:16px;min-height:44px;padding:0 16px;border:1px solid var(--linha);background:var(--papel);font-size:15px;font-weight:600}
@@ -51,9 +56,9 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   button:active{transform:scale(.985)}
 }
 #cores button{width:44px;padding:8px}
+#cores button[aria-pressed=true]{box-shadow:none;background:linear-gradient(var(--destaque),var(--destaque)) 50% 100%/28px 3px no-repeat}
 #lista details{border:0;border-bottom:1px solid var(--linha)}
-#lista details[open] summary::before{transform:rotate(225deg);margin-top:4px}
-#lista details button:hover{background:var(--suave)}
+#lista details button:not(.desmonta):hover{color:var(--destaque)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
 }
@@ -62,11 +67,13 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   main{height:auto;overflow-anchor:none}
   #palco{min-height:320px;flex:none;height:54svh}
   .barra>div{width:100%}
-  .barra button{flex:1}
+  .barra>div{gap:4px clamp(14px,5.5vw,24px)}
+  .barra button{padding:0}
   #cores{flex-wrap:wrap}
-  #cores button{flex:none}
+  #cores{gap:0;margin-left:-8px}
   aside{overflow:visible}
-  #ficha .volta{display:none}
+  /* no celular o nome já está logo abaixo do 3D */
+  #etiqueta{display:none}
   #volta-topo:not([hidden])+#palco{scroll-margin-top:44px}
   .barra{padding:4px 16px;gap:0}
   #ficha{padding:22px 16px}
