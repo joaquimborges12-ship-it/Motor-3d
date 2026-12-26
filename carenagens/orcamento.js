@@ -33,6 +33,8 @@ const opcoes=id=>{const a=modeloDe(id)?.anos||{};return Object.keys(a).flatMap(q
 const linhas=(codigos,id)=>{const dela=Object.keys(modeloDe(id)?.anos||{})[0];return codigos.map(c=>({q:String(c.moto||dela),anos:anosDe(c.anos),periodo:c.anos,freio:c.freio,cods:c.codigo.split('<br>')}))};
 /* Na Biz a capa do farol muda com o freio da frente. Em modelos.js: freio:{capa_farol:[anos em que muda]}, e o código diz de qual freio ele é.
    O freio é perguntado uma vez por moto, e só com uma peça dessas no orçamento */
+/* Na Pop (deLoja em modelos.js) e em toda a Biz os códigos vieram de lojas, e não do catálogo Honda */
+const deLoja=id=>!!modeloDe(id)?.deLoja||id.startsWith('biz');
 const FREIO={tambor:'freio a tambor',disco:'freio a disco'},anoDe=id=>+(orc.motos[id]?.ano||'').split('|')[1]||0;
 const pedeFreio=i=>{const l=!i.avulsa&&modeloDe(i.moto)?.freio?.[i.id],a=anoDe(i.moto);return !!l&&(!a||l.includes(a))};
 /* O que o distribuidor precisa saber da peça daquele ano, em modelos.js: avisos:{protetor:[{anos,texto}]} */
@@ -44,7 +46,9 @@ function codigo(codigos,id,ano){const freio=orc.motos[id]?.freio,l=linhas(codigo
 /* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
 const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.lado||c.lado===lado);
 /* No par são dois códigos, um de cada lado */
-function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));return l.length<2||l[0].ano?l[0]:l.every(c=>c.cods)?{cods:l[0].cods+' e '+l[1].cods,par:l}:{}}
+function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));if(l.length<2)return l[0];if(l.some(c=>c.ano))return {ano:true};
+  /* Com o código de um lado só, ele aparece, e o outro fica como não conferido */
+  const par=l.map(c=>c.cods?c:{cods:'não conferida'});return l.some(c=>c.cods)?{cods:par[0].cods+' e '+par[1].cods,par}:{}}
 /* ---------- Colocar e tirar ---------- */
 /* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "Vermelha" */
 const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
@@ -86,7 +90,7 @@ function acao(){const c=$('#ficha .orcar');if(!c||!naFicha)return;const {it,codi
   const ano=orc.motos[id]?.ano,r=codigo(codigos,id,ano),l=linhas(codigos,id),motos=new Set(opcoes(id).map(o=>o.q)).size>1;
   if(r.cods||!l.length||ano){const o=opcoes(id).find(o=>o.v===ano),p=cria('p',c,null,'codigo');cria('span',p,'Código Honda'+(o?', '+o.texto:''));cria('b',p,r.cods||'Ainda não conferido')}
   else{const g=cria('dl',c,null,'codigos');cria('dt',g,'Código Honda');for(const x of l){const d=cria('dd',g);cria('span',d,(motos?nomeDe(x.q)+', ':'')+x.periodo+(x.freio?', '+FREIO[x.freio]:''));const b=cria('b',d);for(const k of x.cods)cria('i',b,k)}}
-  if((r.cods||l.length&&!ano)&&modeloDe(id).deLoja)cria('p',c,'Código visto em loja. Confirme com o distribuidor.','fraco')}
+  if((r.cods||l.length&&!ano)&&deLoja(id))cria('p',c,'Código visto em loja. Confirme com o distribuidor.','fraco')}
 document.addEventListener('ficha',({detail:{peca:it,codigos,moto}})=>{
   const a=+new URLSearchParams(location.search).get('ano'),o=a&&!orc.motos[moto.id]?.ano&&opcoes(moto.id).find(o=>o.ano===a);if(o)daMoto(moto.id).ano=o.v;
   $('#volta-pecas').hidden=!it;$('#tipo').hidden=!!it;naFicha=it&&{it,codigos,id:moto.id};lista();acao();
@@ -110,11 +114,10 @@ const ADESIVO={com:'com adesivo',sem:'sem adesivo'},escolhas=i=>[i.tipo,ADESIVO[
 const quantos=i=>i.q+(i.q>1?' pares de ':' par de ');
 const cheias=()=>porMoto(orc).map(([id,l])=>[id,l.filter(cheia)]).filter(([,l])=>l.length);
 /* Ao distribuidor vão o código e o lado bem visível. Ao cliente vão os preços, sem código */
-/* Na Pop e na Biz os códigos vieram de lojas, e não do catálogo Honda */
-const vistoEmLoja=(id,l)=>!!modeloDe(id)?.deLoja&&l.some(i=>doItem(i).cods);
+const vistoEmLoja=(id,l)=>deLoja(id)&&l.some(i=>doItem(i).cods);
 function paraLoja(){let t='Olá! Preciso de preço e prazo:';
   for(const [id,l] of cheias()){t+='\n\n*'+motoEscrita(orc,id,'cor a confirmar')+'*'+(orc.motos[id]?.ano||!grupoDe(id)?'':'\n(ano a confirmar)')+(vistoEmLoja(id,l)?'\n(códigos vistos em loja, favor confirmar)':'');
-    for(const i of l){const e=escolhas(i),{cods:c,par}=doItem(i),final=i.pintada?' (final da cor a confirmar)':'',ref=i.tipo==='paralela'?' Honda de referência':'';t+='\n\n'+(i.lado==='par'?quantos(i)+i.peca+' (DIREITA e ESQUERDA)':i.q+'x '+(i.lado?nome(i).replace(/ \S+$/,x=>x.toUpperCase()):i.peca||'Peça'))+(e?', '+e:'');
+    for(const i of l){const e=escolhas(i),{cods:c,par}=doItem(i),final=i.pintada&&!/Z[A-Z]$/.test(c||'')?' (final da cor a confirmar)':'',ref=i.tipo==='paralela'?' Honda de referência':'';t+='\n\n'+(i.lado==='par'?quantos(i)+i.peca+' (DIREITA e ESQUERDA)':i.q+'x '+(i.lado?nome(i).replace(/ \S+$/,x=>x.toUpperCase()):i.peca||'Peça'))+(e?', '+e:'');
       if(!i.avulsa)t+='\n'+(par?'Códigos'+ref+': direita '+par[0].cods+', esquerda '+par[1].cods+final:c?'Código'+ref+' '+c+final:'Código: não tenho, confirmar pela moto e ano')+(avisoDe(i)?'\nAtenção: '+avisoDe(i):'')+(pedeFreio(i)?'\nFreio da frente: '+({tambor:'a tambor',disco:'a disco'}[orc.motos[id]?.freio]||'a confirmar'):'')}}
   return t+'\n\nTem para pronta entrega?'}
 function paraCliente(){let t='*Orçamento Radical Moto Peças*'+(orc.cliente?'\n'+orc.cliente:'');
