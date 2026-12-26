@@ -82,7 +82,7 @@ dt{color:var(--tinta2)}
 /* Conector: um quadrado por pino, com a cor do fio embaixo */
 .pinos{display:grid;gap:5px;justify-content:start}
 .pinos div{display:grid;grid-template-columns:repeat(var(--n),minmax(30px,44px));gap:5px}
-.pinos button{height:40px;padding:0 0 6px;border:0;background:linear-gradient(var(--a) 0 33%,var(--b) 33% 67%,var(--a) 67%) bottom/100% 7px no-repeat var(--palco);font:600 13px/1 var(--titulo);box-shadow:inset 0 0 0 1px #0000000f}
+.pinos button{height:40px;padding:0 0 6px;border:0;background:linear-gradient(#0004,#0004) 0 calc(100% - 7px)/100% 1px no-repeat,linear-gradient(var(--a) 0 33%,var(--b) 33% 67%,var(--a) 67%) bottom/100% 7px no-repeat var(--palco);font:600 13px/1 var(--titulo);box-shadow:inset 0 0 0 1px #0000000f}
 .pinos button[aria-pressed=true]{background-color:var(--tinta);color:#fff}
 .pinos button:disabled{color:#a3a8ad;background:var(--palco);cursor:default}
 .pino{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--linha)}
