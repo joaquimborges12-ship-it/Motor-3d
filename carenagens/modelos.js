@@ -582,7 +582,7 @@ window.MODELOS=[
   {id:'vermelha-2015',nome:'Vermelha, 2015',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,nomeBanco:'#dfe2e6'},
   {id:'branca',nome:'Branca, 2015',bola:'#f4f4f2',pintura:'#eef0f2',pintura2:'#eef0f2',banco:ASSENTO,nome100:'#17181a',traco1:'#17181a',traco2:'#e0401c'}],
  codigos:{
-  lateral:lados('61405','61406',[['2013 a 2015','GFP-B20']]),visor:um(['2011 a 2015','61300-GFP-B20ZA']),paralama_dianteiro:um(['2014','61100-GFP-C30'])}},
+  visor:um(['2011 a 2015','61300-GFP-B20ZA']),paralama_dianteiro:um(['2014','61100-GFP-C30'])}},
 {id:'pop100-2007',titulo:'Pop 100, 2007 a 2012',anos:{'Pop 100':faixa(2007,2012)},deLoja:1,
  muda:['Primeiro corpo da Pop: a lateral é mais curta que a de 2013 e termina numa lingueta embaixo do banco. Não serve na de 2013 a 2015 sem trocar o conjunto.','Embaixo do banco aparecem os tubos do quadro e a tampa preta.','2007: o visor vem na cor da moto e as molas de trás são amarelas. De 2008 em diante o visor é preto e as molas também.','Escapamento cromado em 2007 e 2008. De 2009 em diante é preto com o protetor cromado.','2011: entrou o nome Pop 100 na lateral.'],
  sai:{lateral:[0,0,.36],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},

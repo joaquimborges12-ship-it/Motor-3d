@@ -46,7 +46,9 @@ function codigo(codigos,id,ano){const freio=orc.motos[id]?.freio,l=linhas(codigo
 /* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
 const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.lado||c.lado===lado);
 /* No par são dois códigos, um de cada lado */
-function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));return l.length<2||l[0].ano?l[0]:l.every(c=>c.cods)?{cods:l[0].cods+' e '+l[1].cods,par:l}:{}}
+function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));if(l.length<2)return l[0];if(l.some(c=>c.ano))return {ano:true};
+  /* Com o código de um lado só, ele aparece, e o outro fica como não conferido */
+  const par=l.map(c=>c.cods?c:{cods:'não conferida'});return l.some(c=>c.cods)?{cods:par[0].cods+' e '+par[1].cods,par}:{}}
 /* ---------- Colocar e tirar ---------- */
 /* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "Vermelha" */
 const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
