@@ -265,6 +265,9 @@ window.PECAS=[
  {n:'Chicote do alternador',ids:'chicote_alternador',t:'Fios que saem do alternador e do sensor CKP. A borracha veda a passagem na tampa.'},
  {n:'Sensor de posição do virabrequim (CKP)',ids:'gerador_pulsos',t:'Fica dentro da tampa esquerda. Avisa a posição e a rotação do virabrequim para o módulo comandar a faísca e a injeção. Aperto do manual: 10 N.m.'}]},
 {conjunto:'Injeção',itens:[
+ {n:'Parafuso de ar da marcha lenta',ids:'parafuso_ar_lenta',t:'É a regulagem da marcha lenta da Biz. Abre ou fecha uma passagem de ar ao lado da borboleta. O certo é 1.400 rpm, com 100 para mais ou para menos. A posição dele no desenho é aproximada.'},
+ {n:'Mola do parafuso de ar',ids:'mola_ar_lenta',t:'Não deixa o parafuso girar sozinho com a vibração.'},
+ {n:'Anel do parafuso de ar',ids:'oring_ar_lenta',t:'Veda o parafuso para não entrar ar falso. Entra novo a cada desmontagem.'},
  {n:'Corpo do acelerador',ids:'corpo_acelerador',t:'Controla quanto ar entra no motor quando você gira o acelerador. Veja a aba Injeção eletrônica para conhecer cada parte.'},
  {n:'Borboleta e polia do cabo',ids:'borboleta',t:'O cabo do acelerador gira a polia, que abre o disco dentro do corpo do acelerador.'},
  {n:'Mola da borboleta',ids:'mola_borboleta',t:'Fecha a borboleta quando você solta o acelerador.'},

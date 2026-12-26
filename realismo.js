@@ -42,7 +42,7 @@ const REGRAS=[
   ...(window.MOTO.cambio4?[
   [/^contato_neutro/,'latao'],[/^(tampao_(haste|borracha)|diafragma_ar)/,'borracha'],[/^tampa_ar/,'fundido'],[/^(protetor_|batente_|separador_oleo)/,'chapa'],[/^abracadeira_eot/,'escuro'],[/^paraf_/,'zincado'],
   [/^(rolete_(guia|tensor)$|oring_|anel_injetor)/,'borracha'],[/^(tampa_(carb|pinhao|acelerador)|medidor_oleo|sensor_tp|gerador_pulsos|injetor|junta_injetor|isolador$)/,'plastico'],[/^(boia|retentor_mola_kick)/,'nylon'],
-  [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura)|afogador|borboleta)/,'latao'],
+  [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura|ar_lenta)|pulverizador|afogador|borboleta)/,'latao'],
   [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
   // Partida a pedal da Bros 150 KS
