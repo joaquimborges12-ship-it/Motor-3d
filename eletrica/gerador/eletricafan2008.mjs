@@ -2,8 +2,8 @@
 // Lugares: figuras do suplemento da Honda KGAZ-002, p. 25-11 a 25-16, e do KGAZ-001, p. 24-14. Medidas a olho por essas figuras. Quem liga em quem vem do dados.json do eletricista.
 import {readFileSync} from 'fs';
 import {tubo,cil,torno,placa,caixa,soma,uni,parafuso,Malha} from '../../carenagens/gerador/geo.mjs';
-import {J,LD,abreMotor} from './comum.mjs';
-import {ARQ} from './fundofan2008.mjs';
+import {J,LD} from './comum.mjs';
+import {ARQ,motor} from './fundofan2008.mjs';
 import {abreMoto,leve} from './pronta.mjs';
 import {abreKit,eixos,leva,Yc,Zc} from './kit.mjs';
 const dados=JSON.parse(readFileSync(new URL('../fan2008/dados.json',import.meta.url),'utf8')),Xc=[1,0,0],Yb=[0,-1,0];
@@ -15,7 +15,7 @@ export function eletricafan2008(){
   const moto=abreMoto(ARQ),acha=de=>{const p=moto.find(p=>p.id===de);if(!p)throw new Error('sem peça '+de);return p.m},pega=(de,id,mat,erro=.3,a=36)=>add('c_'+id,mat,leve(acha(de),erro),a);
   const nos=N=>{for(const k in N)ch.no(k,N[k])};
   /* ================= Tronco: da carcaça do farol, pelo lado esquerdo do quadro, até a rabeta ================= */
-  nos({F0:[1086,826,-4],F1:[1040,796,-50],F2:[985,738,-56],F3:[935,690,-54],F4:[880,668,-46],F5:[800,666,-36],F6:[700,666,-34],F7:[620,668,-36],F8:[560,668,-48],F9:[488,668,-70],A1:[440,650,-86],A2:[370,645,-88],A3:[300,640,-74],A4:[250,636,-66],A5:[180,664,-70],A6:[60,694,-70],A7:[-40,722,-65],T1:[-120,764,-56],T2:[-160,786,-24]});
+  nos({F0:[1086,826,-4],F1:[1040,796,-50],F2:[985,738,-56],F3:[935,690,-54],F4:[880,668,-46],F5:[800,672,-36],F6:[700,680,-34],F7:[620,674,-40],F8:[560,668,-48],F9:[488,668,-70],A1:[440,650,-86],A2:[370,645,-88],A3:[300,640,-74],A4:[250,636,-66],A5:[180,664,-70],A6:[60,694,-70],A7:[-40,722,-65],T1:[-120,764,-56],T2:[-160,786,-24]});
   tronco('F0','F1','F2','F3','F4','F5','F6','F7','F8','F9','A1','A2','A3','A4','A5','A6','A7','T1','T2');
   sem('F1','F2',['e_lr_2','e_ac_2','e_vd_10','e_az']);sem('F2','F3',['e_vd_1','e_ac_1','e_lr_1']);sem('F3','F4',['e_vd_2','e_am_1']);sem('F4','F5',['e_pt_4']);
   sem('F6','F7',['e_vmpt','e_vdam']);sem('F7','F8',['e_vd_3','e_pt_2']);sem('F8','F9',['e_vd_4','e_pt_1']);sem('F9','A1',['e_vd_6','e_pt_3']);sem('A1','A2',['e_vd_5','e_am_2']);sem('A2','A3',['e_vm','e_vd_7']);sem('A5','A6',['e_vd_8']);sem('A7','T1',['e_vd_9','e_vd_11']);
@@ -37,15 +37,15 @@ export function eletricafan2008(){
   {const f=bobina([512,626,-88],Xc,Yc);add('c_bobina__suporte','preto',J(caixa([512,626,-64],[40,26,6],1.5)),36);
     con('con_bobina',[588,648,-62],[-1,-.1,-.1],{cima:Yc,L:22,h:[612,654,-48],c:[570,646,-68]});ch.liga('con_bobina.h','F7',[[626,660,-44]]);pn('bobina.comando',f([-30,0,8]),'con_bobina.c',[f([-38,8,6]),f([-24,20,4]),f([20,20,4])]);
     ch.no('BT',[474,644,-86]);tronco('BT','F9');pn('bobina.terra',f([-30,0,-8]),'BT',[f([-39,2,-7])]);
-    ch.no('V0',f([66,2,2]));ch.no('V1',[727,590,82]);ch.liga('V0','V1',[[598,652,-76],[612,694,-52],[617,738,-34],[622,758,-12],[628,758,12],[634,738,34],[660,686,58],[704,634,78]]);pn('bobina.alta',f([44,0,0]),'V0');pn('vela.terminal',[727,551,68],'V1',[[733,574,80]])}
+    ch.no('V0',f([66,2,2]));ch.no('V1',[678,606,71]);ch.liga('V0','V1',[[598,652,-76],[612,694,-52],[617,738,-34],[622,758,-12],[628,758,12],[634,738,34],[648,692,54],[660,652,63]]);pn('bobina.alta',f([44,0,0]),'V0');pn('vela.terminal',[723,560,62],'V1',[[700,585,72]])}
   /* terra do chassi: um olhal pequeno no parafuso da ponta do suporte da bobina */
   {const q=[546,606,-68],Zb=[0,0,-1];add('c_terra_chassi','preto',J(placa([[536,597],[555,597],[555,634],[536,634]],-67,-63,{ch:.6})),36);add('c_terra_chassi__parafuso','zinco',parafuso([546,606,-69.4],Zb,4,4));
     add('c_terra_chassi__terminais','metal',J(torno(q,Zb,[[3,0],[6,0],[6,1.3],[3,1.3],[3,0]],20),cil([541,605,-68.8],[532,603.5,-69.5],1.8,8)),36);pn('terra_chassi.t1',[533,603.7,-69.5],'CB',[[526,602,-72],[490,600,-84],[467,612,-91]])}
   /* ================= Motor e freio de trás ================= */
-  const VM=[-63,-52,0],m=p=>soma(p,VM);
-  ch.no('AL',m([646,512,-104]));ch.liga('con_motor.c','AL',[[488,520,-104],[530,482,-105]]);ch.liga('con_pulso.c','AL',[[500,522,-104],[540,484,-107]]);
-  pn('alternador.carga',m([682,470,-106]),'AL',[m([664,492,-107])]);pn('alternador.luzes',m([682,466,-103]),'AL',[m([662,488,-104])]);pn('alternador.terra',m([682,462,-106]),'AL',[m([660,485,-107])]);pn('sensor_pulso.sinal',m([738,452,-98]),'AL',[m([700,480,-101]),m([668,497,-103])]);
-  ch.no('NE',m([628,346,-94]));ch.liga('con_motor.c','NE',[[486,510,-112],[504,440,-112],[528,360,-106]]);pn('interruptor_neutro.sinal',m([668,326,-60]),'NE',[m([656,330,-76])]);
+  /* os fios do alternador e do gerador de pulsos saem por cima da tampa esquerda, atrás do cilindro */
+  ch.no('AL',[616,526,-66]);ch.liga('con_motor.c','AL',[[484,540,-104],[540,534,-100],[590,530,-80]]);ch.liga('con_pulso.c','AL',[[500,540,-104],[546,536,-100],[592,534,-80]]);
+  pn('alternador.carga',[622,518,-58],'AL');pn('alternador.luzes',[626,518,-54],'AL');pn('alternador.terra',[628,518,-59],'AL');pn('sensor_pulso.sinal',[682,417,-100],'AL',[[666,428,-90],[652,437,-79],[643,484,-69],[634,512,-66]]);
+  ch.no('NE',[566,328,-95]);ch.liga('con_motor.c','NE',[[478,510,-106],[492,440,-104],[520,366,-98]]);pn('interruptor_neutro.sinal',[593,314,-61],'NE',[[584,318,-74]]);
   ch.no('FT',[510,462,106]);ch.liga('con_freio_tras.c','FT',[[470,538,-98],[516,524,-96],[530,512,-52],[530,508,0],[518,504,60],[514,488,92]]);freioTras([506,448,108],[530,268,108]);pn('interruptor_freio_tras.entrada',[504.6,448,108],'FT');pn('interruptor_freio_tras.saida',[507.6,448,108],'FT');
   /* ================= Rabeta ================= */
   {const R=regulador('regulador_retificador',[-20,792,-72],[0,.1,-1],Yc);add('c_regulador_retificador__suporte','preto',J(caixa([-20,796,-56],[20,30,8],1.5)),36);con('con_regulador',R([-4,-44,0]),Yc,{cima:Zc,L:20,h:R([-4,-68,0])});ch.liga('con_regulador.h','A7',[]);}
@@ -81,8 +81,7 @@ export function eletricafan2008(){
   /* setas */
   for(const s of LD){const l=s>0?'dir':'esq',k=s>0?'d':'e';for(const q of ['diant','tras']){pega(`r_pisca_lente_${q}_${k}`,`seta_${q}_${l}`,'ambar');pega(`r_pisca_corpo_${q}_${k}`,`seta_${q}_${l}__corpo`,'preto_fosco');pega(`r_pisca_haste_${q}_${k}`,`seta_${q}_${l}__haste`,'preto_fosco');pega(`r_pisca_lampada_${q}_${k}`,`seta_${q}_${l}__lampada`,'vidro')}
     ch.no('SD'+l,[1072,858,76*s]);ch.liga('con_setas_diant.c','SD'+l,s>0?[[1074,840,-44],[1070,836,0],[1072,842,50]]:[]);for(const [n,v] of [['mais',2.4],['terra',-2.4]])pn(`seta_diant_${l}.${n}`,[1068,857+v,150*s],'SD'+l,[[1067,857+v,100*s]])}
-  /* ================= Peças do motor (silhueta emprestada da Bros 150, estimada) ================= */
-  const mot=abreMotor('motor-modelo.js',[672,356])({estator:['c_alternador','cobre'],sensor_pulso:['c_sensor_pulso','preto'],placa_chicote:['c_alternador__saida','borracha'],vela:['c_vela','leitoso'],interruptor_neutro:['c_interruptor_neutro','preto']});
-  add('c_vela__cachimbo','borracha',tubo([[770,540,22],[777,563,40],[783,585,56],[790,604,68]].map(m),q=>q<.55?9:11,{lados:16}),40);
+  /* ================= Peças do motor de vareta ================= */
+  const mot=motor({estator:['c_alternador','cobre'],cabo_estator:['c_alternador__saida','borracha'],placa_chicote:['c_alternador__presilha','zinco'],sensor_pulso:['c_sensor_pulso','preto'],vela:['c_vela','leitoso'],cachimbo:['c_vela__cachimbo','borracha'],interruptor_neutro:['c_interruptor_neutro','preto']});
   return fecha(mot,f=>f.id==='f_cabo_vela'?3.5:1.1);
 }
