@@ -605,7 +605,7 @@ window.MODELOS=[
   {id:'vermelha-2012',nome:'Vermelha, 2012',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',bico:PRETO,versao:'ex',banco:ASSENTO,asa:'#d3d6de',asaNome:'#fafafa',asaFundo:'#b30a14'},
   {id:'preta-2012',nome:'Preta, 2012',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,versao:'ex',banco:ASSENTO,asa:'#c4161f',asaNome:'#f3f3f3',asaFundo:'#17181a'}],
  codigos:{
-  lateral:lados('61405','61406',[['2007 a 2012','GFP-B20']]),visor:um(['2011 e 2012','61300-GFP-B20ZA'])}},
+  lateral:[...lados('61405','61406',[['2007 a 2011','GFP-B20']]),{lado:'d',anos:'2012',codigo:'61405-GFP-B20 ou 61405-GFP-750'},{lado:'e',anos:'2012',codigo:'61406-GFP-B20'}],visor:um(['2011 e 2012','61300-GFP-B20ZA'])}},
 {id:'bros160-2022',titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
  muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral lisa, sem a janela da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba e tampa lateral com códigos novos, por causa do adesivo.','Rabeta, alças, lanterna e para-lama traseiro são os mesmos da 2015 a 2021.'],
  sai:{bico:[.16,.1,.3],aba:[.1,.03,.4]},
