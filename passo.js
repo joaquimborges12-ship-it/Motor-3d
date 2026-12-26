@@ -46,7 +46,7 @@ function prepara(){L=monta(A.se,A.modo);const f=new Set();
 /* ---------- 3D ---------- */
 const base={},cx={};let guardou=false;
 function guarda(){if(guardou)return;guardou=true;for(const id in P){base[id]=P[id].o.matrix.clone()}}
-function solta(){destinge();if(!guardou)return;for(const id in P){P[id].o.matrix.copy(base[id]);P[id].o.matrixWorldNeedsUpdate=true}guardou=false;for(const m of lamina)m.visible=false;rot.textContent='';titulo.hidden=true}
+function solta(){destinge();if(!guardou)return;for(const id in P){P[id].o.matrix.copy(base[id]);P[id].o.matrixWorldNeedsUpdate=true}guardou=false;for(const m of lamina)m.visible=false;rot.textContent='';tocada.hidden=true}
 const motor=(()=>{let o=P.campana.o;while(o.parent&&o.parent.parent)o=o.parent;return o})(),_b=new T.Box3(),_v=new T.Vector3(),_m=new T.Matrix4(),_q=new T.Quaternion();
 function caixa(ids){ // tamanho das peças no lugar, nas medidas do motor
   motor.updateMatrixWorld(true);const b=new T.Box3(),inv=new T.Matrix4().copy(motor.matrixWorld).invert();
@@ -107,12 +107,12 @@ function vista(){const p=passoAtual()||A.se||{};guarda();
   const c=b.getCenter(new T.Vector3()),t=b.getSize(new T.Vector3());return{de:OLHA[q],c:[c.x,c.y,c.z],r:Math.max(62,t.length()/2*(p.z||.86))}}
 
 /* ---------- Letreiros sobre o 3D ---------- */
-const titulo=cria('div',palco,null,'passo-titulo');titulo.hidden=true;
+const tocada=cria('div',palco,null,'passo-tocada');tocada.hidden=true;
 const rot=cria('div',palco,null,'rotulos passo-rot');let marcas=[];
 function poeMarcas(p){rot.textContent='';marcas=[];if(!p)return;for(const q of p.q||[]){if(!q[2])continue;const ids=lista(q[2]);if(!ids.length)continue;const e=cria('span',rot,q[0]);marcas.push({e,id:ids[0]})}}
 function andaMarcas(){if(!marcas.length)return;const l=palco.clientWidth,h=palco.clientHeight;for(const m of marcas){const o=P[m.id].o,g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
   o.updateWorldMatrix(true,false);g.boundingBox.getCenter(_v).applyMatrix4(o.matrixWorld).project(app.cam);const w=m.e.offsetWidth;
-  m.e.style.transform=`translate(${Math.min(l-w-8,Math.max(8,(_v.x+1)/2*l+12)).toFixed(1)}px,${Math.min(h-60,Math.max(74,(1-_v.y)/2*h-13)).toFixed(1)}px)`}}
+  m.e.style.transform=`translate(${Math.min(l-w-8,Math.max(8,(_v.x+1)/2*l+12)).toFixed(1)}px,${Math.min(h-60,Math.max(8,(1-_v.y)/2*h-13)).toFixed(1)}px)`}}
 
 /* ---------- Painel ---------- */
 const painel=cria('div',null,null,'passo');painel.id='painel-passo';
@@ -123,8 +123,7 @@ const nomePeca=id=>itemDe[id]?itemDe[id].n:'';
 function vai(n,foco){A.n=Math.max(0,Math.min(L.length+1,n));app.refaz();if(foco){const h=painel.querySelector('.p-tit');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}}
 function entra(se,modo,n){A.se=se;A.modo=modo;prepara();A.n=n||0;app.refaz()}
 function servicos(){A.se=null;desenha();app.refaz()}
-function repete(){if(anda){anda.t=0;posiciona();mostraTitulo()}}
-function mostraTitulo(){const p=passoAtual();titulo.hidden=!p;if(p){titulo.textContent='';cria('b',titulo,String(A.n));cria('span',titulo,p.t)}}
+function repete(){if(anda){anda.t=0;posiciona()}}
 
 function telaLista(){painel.className='passo passo-lista';const c=cria('div',painel,null,'cabeca');cria('h2',c,'Passo a passo da '+MOTO.nome);
   cria('p',painel,'Escolha o serviço. O motor abre em 3D e mostra cada peça saindo e voltando, na ordem, com as ferramentas e os apertos.','p-intro');
@@ -137,7 +136,7 @@ function antesDepois(pai){const l=A.se.precisa;if(!l)return;const m=A.modo;cria(
 function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.className='passo';
   const v=bot(painel,null,'volta',servicos);v.innerHTML=SETA;v.append('Todos os serviços');
   cria('h2',painel,se.nome);
-  if(!se.linha){const l=cria('div',painel,null,'vistas duas');for(const m of modos(se)){const b=bot(l,NOME_MODO[m],'',()=>entra(se,m,0));b.setAttribute('aria-pressed',m===A.modo)}}
+  if(!se.linha){const l=cria('div',painel,null,'vistas');for(const m of modos(se)){const b=bot(l,NOME_MODO[m],'',()=>entra(se,m,0));b.setAttribute('aria-pressed',m===A.modo)}}
   const barra=cria('div',painel,null,'p-barra'),dentro=cria('i',barra);dentro.style.width=Math.min(100,A.n/total*100)+'%';
   const corpo=cria('div',painel,null,'p-corpo');
   if(!p&&A.n===0){cria('h3',corpo,'Antes de começar','p-tit');cria('p',corpo,A.modo==='montar'&&se.antesMontar||se.antes);
@@ -155,7 +154,7 @@ function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.classN
     if(p.c)cria('p',corpo,p.c,'cuidado');if(p.n)cria('p',corpo,'Não confirmado no manual: '+p.n,'p-nc');blocoFerr(corpo,p.f);
     const its=[...new Set(p.g.flatMap(g=>g.ids).concat(lista(p.acende)).map(id=>itemDe[id]).filter(Boolean))];
     if(its.length){cria('h3',corpo,'Peças deste passo');const u=cria('div',corpo,null,'p-pecas');for(const it of its.slice(0,12))bot(u,it.n,'',()=>app.abrePeca(it))}
-    if(p.p)cria('p',corpo,`Fonte: manual de serviço da ${MOTO.nome}, página ${p.p}.`,'nota')}
+    if(p.p)cria('p',corpo,`Fonte: manual de serviço da ${MOTO.versao==='ks'?'Bros 150 de 2009 a 2011':MOTO.nome}, página ${p.p}.`,'nota')}
   const nav=cria('div',painel,null,'p-nav'),ant=bot(nav,'Voltar','',()=>vai(A.n-1,true)),rep=bot(nav,'Repetir','',repete),prox=bot(nav,A.n===0?'Começar':A.n===total?'Concluir':'Próximo','principal',()=>vai(A.n+1,true));
   ant.disabled=A.n===0;rep.hidden=!(p&&anda&&anda.g.length||p&&p.gira);prox.hidden=A.n>total;if(prox.hidden)bot(nav,'Outros serviços','principal',servicos);
   const det=cria('details',painel,null,'p-todos');cria('summary',det,'Ver todos os passos');const ol=cria('ol',det);L.forEach((x,i)=>{const b=bot(cria('li',ol),x.t,'',()=>vai(i+1));if(i+1===A.n)b.setAttribute('aria-current','step')})}
@@ -166,9 +165,9 @@ return{painel,
   sub:()=>A.se?A.se.id+(A.n||A.modo!==modos(A.se)[0]?'/'+A.modo+(A.n?'/'+(A.n>L.length?'fim':A.n):''):''):'',
   semMotor:()=>!A.se,
   alvos(){const p=passoAtual();guarda();anda=null;if(p)anda=planeja(p);if(anda){if(p.gira)anda.fim=Math.max(anda.fim,3.2);if(parado)anda.t=anda.fim}
-    posiciona();alvos();posiciona();desenha();mostraTitulo();poeMarcas(p)},
+    posiciona();alvos();posiciona();desenha();tocada.hidden=true;poeMarcas(p)},
   vista,
-  toca(p,item){if(p&&item){titulo.hidden=false;titulo.textContent='';cria('span',titulo,item.n)}else mostraTitulo()},
+  toca(p,item){tocada.hidden=!(p&&item);if(p&&item)tocada.textContent=item.n},
   passo(dt){relogio+=dt;const p=passoAtual();if(anda&&anda.t<anda.fim){anda.t=Math.min(anda.fim,anda.t+dt);posiciona();if(p.gira)gira(p)}calibre(p);andaMarcas()},
   sai(){anda=null;solta()},
   _:{A,L:()=>L,D,fora:()=>fora,anda:()=>anda}};

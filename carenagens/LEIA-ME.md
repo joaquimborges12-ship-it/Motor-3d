@@ -8,6 +8,7 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - `gerador/tras160.mjs`: a traseira da mesma moto peça por peça (roda, freio a disco, balança, amortecedor, corrente, coroa e pinhão). Os lados de fora vêm de foto; o que fica dentro do cubo e da balança é estimado.
 - `gerador/baixo160.mjs`: chassi, bateria com a partida, chicote e parte elétrica da mesma moto. O que se vê do chassi por fora vem de foto; o que fica debaixo do tanque e do banco é estimado.
 - `gerador/laterais160.mjs`: pedaleiras, pedais, cavalete lateral e escapamento da mesma moto. O que o motor e os protetores escondem é estimado.
+- `gerador/resto150.mjs`: o resto das Bros 150. Junta a frente e as laterais da 160 (o conjunto rolante é igual) com o quadro, a tampa do motor, o freio a tambor e os cabos da 150. `gerador/escape150.mjs`: escapamento e os dois protetores. `gerador/farol150.mjs`: farol. As meias larguras das abas foram medidas cruzando a foto lateral com fotos de três quartos e de cima, com erro de uns 15 mm. `escape150` tem um formato próprio para a 2003 (`modelo:"2003"`). Em `adesivos.js`, `faixaLetras` deita as letras traçadas (BROS13, N150, NXR, KS) numa faixa entre duas beiradas.
 - Peça fora das carenagens: em `modelos.js`, um grupo com `conjunto` ganha o botão de ver desmontado; `sai` diz para onde a peça vai e `dentro` marca a que fica escondida.
 - `modelos.js` tem as motos, cores, nomes, textos e códigos Honda por ano; `adesivos.js`, os adesivos.
 - Para refazer uma só: `RAIOS=48 node bros150-2009.mjs`.
@@ -16,7 +17,10 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - Fotos e desenhos usados na pesquisa não entram aqui, porque são de terceiros. Os logotipos da Honda também ficaram de fora.
 
 - `grupos.js`: as motos da tela "Qual é a moto?". Para liberar uma moto no site, ponha `pronta:1` nela e a foto de lado em `fotos/<id>.webp`.
-- `orcamento.js` e `orcamento.css`: botão "Colocar no orçamento" e a tela do orçamento, guardado só no aparelho.
+- `orcamento.js` e `orcamento.css`: a aba Orçamento do painel. Vários orçamentos, cada um com cliente, ano e cor da moto e preço de venda, guardados só no aparelho (`motor3d-orcamentos` no localStorage; o primeiro da lista é o aberto). Uma mensagem vai ao distribuidor, com código e lado, e outra ao cliente, com preço e sem código.
+- O código Honda não fica guardado no orçamento: vem sempre de `modelos.js`, pelo ano escolhido. Corrigiu um código lá, os orçamentos guardados mudam juntos.
+- `juntos.js`: as sugestões de "Confira também", por peça. Só hábito de balcão, sem ligação com o catálogo. No mesmo arquivo, `PARALELA_POR_LADO` guarda as exceções à regra do par.
+- Original ou paralela: a original entra por lado; a paralela de dois lados entra como par, numa linha e com um preço só (`lado:'par'`, com os dois lados em `lados`).
 
 ## CG 160
 

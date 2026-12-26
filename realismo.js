@@ -45,6 +45,9 @@ const REGRAS=[
   [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura|ar_lenta)|pulverizador|afogador|borboleta)/,'latao'],
   [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
+  // Carburador da Bros 150 KS
+  ...(window.MOTO.versao==='ks'?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
+    [/^(junta_cuba|anel_tampa|diafragma_ar|oring_)/,'borracha'],[/^alavanca_afogador/,'plastico'],[/^(afogador|placa_afogador)/,'chapa']]:[]),
   // Partida a pedal da Bros 150 KS
   ...(window.MOTO.pedalKS?[[/^retentor_mola_kick/,'nylon'],[/^(junta_pedal_partida|pedal_partida)/,'forjado'],[/^parafusos?_/,'zincado'],[/^(catraca|engrenagem_kick)/,'engrenagem']]:[]),
   // Peças que só existem na Bros 160
@@ -54,7 +57,7 @@ const REGRAS=[
   [/^(rol_)/,'aco'],[/^(biela|garfo)/,'forjado'],[/^balancim/,'forjado'],[/^(balanceiro|comando|tambor|virabrequim)/,'escuro'],
   [/^(motora|movida|eng_|partida_|pinhao|coroa|estrela|rotor_[ei]n?t)/,'engrenagem'],[/^(eixo_|varao|pino|rolete|haste|guia_campana|colar_bal|parafuso|regulagem|valvula|bucha|anel_m|colar)/,'aco'],
   [/^(guia_val|passagem)/,'bronze'],[/^mola/,'mola'],[/^(anel_elast|anel\d|corrente$|porca|prisioneiro|roda_livre|braco_pos)/,'escuro'],
-  [/^(tensor|guia$|interruptor|sensor_pulso)/,'plastico'],[/^(coxim|oring|isolador|borracha|retentor_pedal|arruela_eot|junta_tampa)/,'borracha'],[/^retentor/,'viton'],
+  [/^(tensor|guia$|interruptor|sensor_pulso)/,'plastico'],[/^(cachimbo|cabo_vela|coxim|oring|isolador|borracha|retentor_pedal|arruela_eot|junta_tampa)/,'borracha'],[/^retentor/,'viton'],
   [/^(junta_escape)/,'cobre'],[/^junta_carcaca/,'vedante'],[/^junta/,'papelao'],[/^disco/,'friccao'],[/^(separador|arruela|placa|assento|prato|presilha|trava|bracadeira)/,'chapa'],
   [/^(chaveta|pressao)/,'aco'],[/^engrenagem_bomba/,'nylon'],[/^tela/,'latao'],[/^rotor$/,'pintado'],[/^estator/,'chapa'],[/^(vela|bujao|sensor|braco_emb)/,'zincado'],[/^pedal/,'chapa']];
 /* Detalhes de uma peça, pela cor que eles têm no modelo. */

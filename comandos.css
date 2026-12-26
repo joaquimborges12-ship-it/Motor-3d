@@ -19,25 +19,33 @@ body[data-tela=func] .painel{overflow:visible;padding:0;border-top:1px solid var
 #f-acel{display:block;width:100%;height:48px;margin:0;accent-color:var(--destaque);touch-action:pan-y}
 .f-acel:has(:disabled){opacity:.4}
 /* Em cima do 3D */
-.chip{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--linha);background:var(--papel);font-size:14px;font-weight:600}
-.chip .icone{width:22px;height:22px}
-.por-cima{position:absolute;z-index:3;left:20px;right:20px;top:18px;display:flex;gap:12px;pointer-events:none}
+.por-cima{position:absolute;z-index:3;left:12px;right:16px;top:18px;display:flex;gap:12px;pointer-events:none}
 .por-cima>*{pointer-events:auto}
-.juntos{display:flex;border:1px solid var(--linha);background:var(--papel)}
-.juntos+.juntos{margin-left:auto}
-.juntos button{min-height:42px;padding:0 13px;border:0;background:none;font-size:14px;font-weight:600;white-space:nowrap}
-.juntos button[aria-pressed=true],#f-som[aria-pressed=true]{background:var(--tinta);color:#fff}
+/* O som é só o desenho: aceso quando toca, cinza e riscado quando mudo */
+.so-icone{display:grid;place-items:center;width:44px;height:44px;margin-left:auto;padding:0;border:0;background:none;color:var(--tinta)}
+.so-icone .icone{width:24px;height:24px}
+.so-icone[aria-pressed=false]{color:var(--tinta2)}
 .curto,#f-som[aria-pressed=true] .mudo,#f-som[aria-pressed=false] .ondas,.recentrar .icone{display:none}
-#f-abre-dados{position:absolute;z-index:3;left:20px;bottom:20px}
+#f-abre-dados{position:absolute;z-index:3;left:12px;bottom:20px;min-height:44px;padding:0 12px;border:0;background:none;font-size:15px;font-weight:600}
 body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
-#f-abre-dados[aria-expanded=true]{background:var(--tinta);color:#fff}
+#f-abre-dados[aria-expanded=true]{color:var(--destaque)}
 .dados-marcha{position:absolute;z-index:4;left:20px;bottom:76px;width:min(380px,calc(100% - 40px));max-height:calc(100% - 96px);overflow-y:auto;display:grid;gap:12px;padding:18px 20px;border:1px solid var(--linha);background:var(--papel)}
-#bloco-lento{position:absolute;z-index:3;right:148px;bottom:20px;width:230px;height:44px;display:grid;align-content:center;padding:0 14px;border:1px solid var(--linha);background:var(--papel);font-size:13px;line-height:1.2;font-weight:600}
-#bloco-lento[hidden]{display:none}
-#bloco-lento input{width:100%;height:20px;margin:0;accent-color:var(--tinta)}
+/* Câmera lenta: uma chave de liga e desliga e, ao lado, o quanto */
+#bloco-lento{position:absolute;z-index:3;right:148px;bottom:20px;height:44px;padding:0 12px;display:flex;flex-direction:row-reverse;align-items:center;gap:20px}
+#f-devagar{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:600;white-space:nowrap}
+.chave{position:relative;width:38px;height:22px;border-radius:11px;background:#b4b9be;transition:background-color .15s}
+.chave::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s ease-out}
+[aria-pressed=true]>.chave{background:var(--destaque)}
+[aria-pressed=true]>.chave::after{transform:translateX(16px)}
+#lento-quanto{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--tinta2)}
+#lento-quanto[hidden]{display:none}
+#lento-quanto output{float:none;min-width:62px;font-weight:500}
+#lento-quanto input{width:150px;height:44px;margin:0;accent-color:var(--tinta)}
+/* Fundo da cor do palco: não aparece, mas deixa ler quando o motor passa por trás */
+.abas,.so-icone,#bloco-lento,#f-abre-dados{background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9}
 @media (hover:hover){
-  #marchas button:not([aria-pressed=true]):hover,.juntos button:not([aria-pressed=true]):hover{background:var(--linha)}
-  .chip:not([aria-pressed=true],[aria-expanded=true]):hover{border-color:var(--tinta2)}
+  #marchas button:not([aria-pressed=true]):hover{background:var(--linha)}
+  .so-icone:hover,#f-abre-dados:hover{color:var(--destaque)}
 }
 @media (max-width:1180px){
   .painel>#painel-func{grid-template-columns:auto 150px auto minmax(120px,1fr);gap:16px 22px;padding:14px 20px}
@@ -46,18 +54,19 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
 }
 /* Celular: tudo cabe na tela, sem rolar */
 @media (max-width:860px){
-  body[data-tela=func] main{display:grid;flex:none;height:calc(100svh - 116px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:270px}
+  body[data-tela=func] main{display:grid;flex:none;height:calc(100svh - 152px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:270px}
   body[data-tela=func] .palco{position:relative;height:auto;min-height:0}
-  .por-cima{left:8px;right:8px;top:8px;gap:4px}
-  .juntos button{min-height:42px;padding:0 9px;font-size:12px}
-  .longo,#f-som span,body[data-tela=func] .recentrar span{display:none}
+  .por-cima{left:4px;right:4px;top:4px;gap:0}
+  .longo,body[data-tela=func] .recentrar span{display:none}
   .curto,body[data-tela=func] .recentrar .icone{display:inline}
-  #f-som{width:44px;padding:0}
   body[data-tela=func] .recentrar{right:8px;bottom:8px;width:44px;padding:0;display:grid;place-items:center}
-  #f-abre-dados{left:8px;bottom:8px;padding:0 10px;font-size:12.5px}
+  #f-abre-dados{left:4px;bottom:8px;font-size:14px}
   body[data-tela=func] .peca{left:8px;bottom:60px;max-width:calc(100% - 16px)}
   .dados-marcha{left:8px;bottom:60px;width:min(380px,calc(100% - 16px));max-height:calc(100% - 68px);padding:14px 16px}
-  #bloco-lento{right:60px;bottom:8px;width:min(230px,calc(100% - 150px));padding:0 10px;font-size:12px}
+  #bloco-lento{right:52px;bottom:8px;gap:12px;padding:0 8px}
+  #f-devagar{font-size:14px;gap:8px}
+  #lento-quanto output{display:none}
+  #lento-quanto input{width:clamp(56px,calc(100vw - 300px),180px)}
 }
 @media (max-width:759px){
   body[data-tela=func] main{min-height:460px}
@@ -68,32 +77,4 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
   .f-marchas,.f-acel{grid-column:1/-1}
   .f-marchas>span,.f-acel>span{margin-bottom:5px}
   #f-acel{height:36px}
-}
-
-/* ---------- Vista Queima: o momento e a linha do ciclo ---------- */
-.ciclo{position:absolute;z-index:3;left:20px;top:78px;width:336px;box-sizing:border-box;padding:12px 16px 10px;border:1px solid var(--linha);background:var(--papel);display:grid;gap:2px;pointer-events:none}
-.ciclo[hidden],.c-nota[hidden]{display:none}
-.ciclo strong{font-size:22px;line-height:1.2}
-.ciclo span{min-height:20px;font-size:14px;line-height:1.4}
-.c-linha{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:10px;padding-top:10px}
-.c-linha i{border-top:3px solid #c3c8cd;padding-top:5px;font-style:normal;font-size:11px;color:var(--tinta2)}
-.c-linha b{position:absolute;top:10px;height:3px}
-#c-bico{background:#e08a00}
-#c-vela{width:7px;height:7px;top:8px;margin-left:-3px;border-radius:50%;background:#2f6df0}
-#c-agora{width:2px;height:15px;top:4px;background:var(--tinta)}
-.c-nota{position:absolute;z-index:2;left:20px;bottom:20px;margin:0;font-size:12px;color:var(--tinta2)}
-body[data-queima] :is(#f-abre-dados,#f-dados){display:none}
-@media (max-width:860px){
-  #f-real{display:none}   /* aqui a Lenta liga e desliga sozinha */
-  .c-nota{left:8px;bottom:8px;width:72px;height:44px;box-sizing:border-box;padding:6px 8px;border:1px solid var(--linha);background:var(--papel);font-size:11px;line-height:1.3}
-}
-@media (max-width:759px){
-  .juntos button{padding:0 8px}
-  .ciclo{left:8px;right:8px;top:56px;width:auto;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;padding:6px 10px 5px}
-  .ciclo strong{font-size:18px}
-  .ciclo span{min-height:0;font-size:12px;white-space:nowrap;overflow:hidden}
-  .c-linha{grid-column:1/-1;margin-top:2px;padding-top:6px}
-  .c-linha b{top:6px}
-  #c-vela{top:4px}
-  #c-agora{top:0}
 }

@@ -30,7 +30,9 @@ window.PECAS=[
  {n:'Anel de vedação da guia',ids:'oring_guia_adm',outras:'oring_guia_esc',t:'Veda a guia no cabeçote para o óleo não descer por fora dela.'},
  {n:'Retentor da válvula',ids:'retentor_adm',outras:'retentor_esc',t:'Não deixa o óleo descer pela haste e queimar no cilindro.'},
  {n:'Junta do escapamento',ids:'junta_escape',t:'Anel que veda a união do cano de escape com o cabeçote.'},
- {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura. Modelo do manual: C7HSA, da NGK, com folga de 0,60 a 0,70 mm. Aperto: 16 N.m.'}]},
+ {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura. Modelo do manual: C7HSA, da NGK, com folga de 0,60 a 0,70 mm. Aperto: 16 N.m.'},
+ {n:'Cachimbo da vela',ids:'cachimbo',t:'Encaixa na vela e leva a faísca do cabo até ela. O manual chama de supressor de ruído, porque também diminui a interferência no rádio e nos módulos da moto. Nesta moto ele faz um ângulo reto, com o cabo saindo para cima. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
+ {n:'Cabo da vela',ids:'cabo_vela',t:'Leva a alta tensão da bobina de ignição até o cachimbo. Aqui aparece só um pedaço, porque a bobina fica no chassi.'}]},
 {conjunto:'Comando e corrente',itens:[
  {n:'Eixo de comando de válvulas',ids:'comando',t:'Tem ressaltos que empurram os balancins. Dá uma volta a cada duas do virabrequim.'},
  {n:'Rolamento do comando, lado da corrente',ids:'rol_cam1',t:'Apoia o eixo de comando perto da engrenagem.'},

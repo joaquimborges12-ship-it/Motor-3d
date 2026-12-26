@@ -5,14 +5,14 @@ import {motor} from './motor.mjs';
 /* Ponto da foto (2000 px de largura) para mm, descontando a perspectiva: z é a distância do meio da moto. */
 export const G=(u,v,z=0)=>{const k=1.319*(1-Math.abs(z)/3250);return [678+(u-950)*k,1090+(400-v)*k,z]};
 const Zd=[0,0,1],TAU=2*Math.PI;
-/* `sanfona`: bengalas com sanfona; `canela`: material da parte de baixo da bengala; `espelho`: 'redondo' ou 'angular'; `escape`: '2015', '2025' (capa inteira) ou '2003'; `serie`: '160' ou '150' (motor, freio traseiro a tambor, painel de ponteiro e escapamento); `colo`: quanto o tubo da direção fica à frente das bengalas; `apoioGarupa`: braços da pedaleira de trás junto com o quadro; `piscas`: [nome,[x,y],z,sentido] de cada par. */
+/* `sanfona`: bengalas com sanfona; `canela`: material da parte de baixo da bengala; `espelho`: 'redondo' ou 'angular'; `escape`: '2015', '2025' (capa inteira) ou '2003'; `serie`: '160' ou '150' (motor, freio traseiro a tambor, painel de ponteiro e escapamento); `colo`: quanto o tubo da direção fica à frente das bengalas; `apoioGarupa`: braços da pedaleira de trás junto com o quadro; `escora`: tubo inclinado do quadro de trás, que na 2022 apareceria no vão acima do silencioso; `tamPisca`: tamanho dos piscas (1 = os da 2015); `piscas`: [nome,[x,y],z,sentido] de cada par. */
 /* Ponto da foto da 2025 para o da foto da 2022, para reaproveitar o que foi medido nela */
 const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 /* O mesmo para a foto da 150 de 2009 */
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,eixoBalanca=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',tamPisca=1,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -121,18 +121,18 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
 
   /* ---------- Piscas: corpo preto em gota, lente clara, lâmpada âmbar ---------- */
   for(const s of LD)for(const [n,q,z,d] of piscas){
-    const novo=serie==='160',c=[...q,(z+66)*s],gt=novo?contorno([[-34,3,1],[-27,11],[-8,18.5,1],[10,17],[38,-1,1],[22,-13],[8,-19,1],[-17,-18],[-31,-9,1]],2):contorno([[-32,-15],[0,-18],[30,-16],[34,0],[30,16],[0,18],[-32,15],[-35,0]],2.2),N=gt.length,em1=(q,x)=>[c[0]+d*x,c[1]+q[1],c[2]+q[0]*s];
+    const novo=serie==='160',c=[...q,(z+66)*s],gt=novo?contorno([[-34,3,1],[-27,11],[-8,18.5,1],[10,17],[38,-1,1],[22,-13],[8,-19,1],[-17,-18],[-31,-9,1]],2):contorno([[-32,-15],[0,-18],[30,-16],[34,0],[30,16],[0,18],[-32,15],[-35,0]],2.2),N=gt.length,kp=tamPisca,em1=(q,x)=>[c[0]+d*x*kp,c[1]+q[1]*kp,c[2]+q[0]*s*kp];
     add('pisca_haste_'+n+s,'preto',J(tubo([[c[0]-d*22,c[1],(z-30)*s],[c[0]-d*16,c[1],(z+6)*s],[c[0]-d*12,c[1],(z+36)*s]],q=>novo?mix(13,10,q)-1.6*(q>.72&&Math.round(q*60)%3===0):mix(13,9,q),{lados:20,passo:novo?3:14}),
       grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.62;return em1([q[0]*k+(1-k)*-6,q[1]*k],-34*Math.sin(a*Math.PI/2)-2)},14,N),grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=mix(1,.9,a);return em1([q[0]*k,q[1]*k],-2+(a>.5?-1:1.5))},3,N)),novo?38:50);
     /* espelho do fundo, com nervuras em pé na serie 160, e lente: na 160 em losango facetado, com a face da frente chata */
     add('pisca_fundo_'+n+s,'cromo',novo?grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.94*(1-a),x=q[0]*k,y=q[1]*k;return em1([x,y],-1-15*Math.sin(a*Math.PI/2)+1.5*Math.min(1,a*4)*Math.abs(((x+60)/4.4)%1*2-1))},34,N):grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.92*(1-a*.96);return em1([q[0]*k,q[1]*k],-1-17*Math.sin(a*Math.PI/2))},8,N),novo?12:50);
     add('pisca_lente_'+n+s,lentePisca,novo?grade((a,b)=>{const q=gt[Math.round(b*N)%N],[k,x]=[[.965,-1],[.95,2],[.9,4.5],[.7,8],[.62,8.8],[.3,9.4],[0,9.6]][Math.round(a*6)];return em1([q[0]*k,q[1]*k],x)},6,N):grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.75;return em1([q[0]*k*.99,q[1]*k*.99],26*Math.sin(a*Math.PI/2)**1.1)},14,N),novo?24:50);
-    add('pisca_lampada_'+n+s,'ambar',novo?torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[4.5,-6],[4.5,0],[6.6,3],[6.6,8],[4.4,12],[0,13.4]],20):torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[6,-6],[6,0],[9.5,6],[9.5,13],[6,19],[0,21]],20))}
+    add('pisca_lampada_'+n+s,'ambar',novo?torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[4.5,-6],[4.5,0],[6.6,3],[6.6,8],[4.4,12],[0,13.4]].map(l=>l.map(x=>x*kp)),20):torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[6,-6],[6,0],[9.5,6],[9.5,13],[6,19],[0,21]],20))}
 
   /* ---------- Quadro ---------- */
   const T=(l,r,o)=>tubo(l,r,o),q=[T(em([[1196,490,0],[1165,640,0],[1130,790,0],[1106,880,0],[1098,905,0]]),19,{lados:20}),T([p3(652,205,0),p3(600,245,0),p3(530,285,0),p3(470,310,0)],22,{lados:20})];
   for(const s of LD){q.push(T(em([[1104,880,6*s],[1096,925,36*s],[1078,965,66*s],[1046,1002,84*s],[1000,1022,90*s],[930,1028,92*s],[865,1022,92*s],[825,995,92*s],[806,950,92*s],[812,905,92*s],[832,850,92*s],[852,795,88*s],[868,730,78*s],[890,660,50*s]]),13.5,{lados:18}),
-      T([p3(645,222,20*s),p3(590,262,40*s),p3(500,292,58*s),p3(400,322,84*s),p3(300,290,82*s),p3(200,240,74*s)],11),T(em([[822,900,88*s],[700,812,84*s],[600,740,80*s],[500,660,76*s]]),10),
+      T([p3(645,222,20*s),p3(590,262,40*s),p3(500,292,58*s),p3(400,322,84*s),p3(300,290,82*s),p3(200,240,74*s)],11),...(escora?[T(em([[822,900,88*s],[700,812,84*s],[600,740,80*s],[500,660,76*s]]),10)]:[]),
       ...(!apoioGarupa?[]:[T(em([[618,925,112*s],[668,898,106*s],[744,872,92*s],[770,862,88*s]]),7.5,{lados:12}),T(em([[612,905,112*s],[650,880,104*s],[690,850,90*s]]),7.5,{lados:12})]));
     q.push(placa(plano([[806,880],[826,872],[850,880],[856,930],[846,985],[826,1008],[806,990],[798,940]],100),s>0?99:-106,s>0?106:-99,{ch:2}))}
   q.push(cil(F(-10,colo),F(118,colo),27,28));

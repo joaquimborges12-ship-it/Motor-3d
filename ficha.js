@@ -12,7 +12,7 @@ function pares(pai,linhas){const d=cria('dl',pai,null,'leituras');for(const [n,v
 function medidas(pai,m){
   cria('h4',pai,'Medidas');const limite=m.some(x=>x[2]),t=cria('table',pai,null,'ft-medidas'),h=cria('tr',cria('thead',t));
   for(const n of ['Medida','Padrão'].concat(limite?'Limite de uso':[]))cria('th',h,n).scope='col';
-  const b=cria('tbody',t);for(const x of m){const l=cria('tr',b);cria('th',l,x[0]).scope='row';cria('td',l,x[1]||'–');if(limite)cria('td',l,x[2]||'–',x[2]?'ft-limite':null)}}
+  const b=cria('tbody',t);for(const x of m){const l=cria('tr',b);cria('th',l,x[0]).scope='row';cria('td',l,x[1]||'–').dataset.n='Padrão';if(limite)cria('td',l,x[2]||'–',x[2]?'ft-limite':null).dataset.n='Limite de uso'}}
 
 function padrao(pai){for(const [grupo,linhas] of F.padrao||[]){cria('h5',pai,grupo);pares(pai,linhas)}}
 
@@ -22,6 +22,7 @@ function codigos(pai,c){
     if(nota)cria('span',l,nota,'ft-nota');
     const outras=motos.filter(m=>!m.startsWith(moto));if(outras.length)cria('small',l,'O mesmo código serve em: '+junta(outras)+'.')}
   if(!c.some(x=>x[2].some(m=>!m.startsWith(moto))))cria('p',pai,'Entre as cinco motos, só aparece nesta.','nota');
+  if(F.avisoCodigo)cria('p',pai,F.avisoCodigo,'nota');
   // Dois códigos com a mesma explicação: o catálogo muda a peça conforme o lote da moto.
   const n=c.filter(y=>!y[1].includes('sobremedida')).map(y=>y[1].replace(/,? ?substitui.*/,''));
   if(new Set(n).size<n.length)cria('p',pai,'O catálogo traz mais de um código para esta peça. Confirme pelo número do chassi antes de comprar.','nota')}

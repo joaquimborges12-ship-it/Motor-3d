@@ -3,7 +3,7 @@
    Cada sintoma: id (vira o endereço, não mudar), g = grupo, n = nome, foto = peça da foto, t = explicação curta, testes = lista na ordem.
    Cada teste:   n = nome, t = como testar, r = o que costuma ser quando dá errado,
      ids = peças que acendem no 3D (não mudar; as que a moto não tem são puladas),
-     so  = só vale nestas motos,  fora = o que testar fica fora do motor em 3D,
+     so  = só vale nestas motos (ks = Bros 150 KS, com carburador; 150 = Bros 150 com injeção),  fora = o que testar fica fora do motor em 3D,
      pratica = veio da prática de oficina e não está no manual da moto.
    {vela}, {valvulas} e os outros nomes entre chaves trocam pelo número da moto, na lista DIAG_NUM. */
 window.DIAG_NUM={
@@ -15,10 +15,12 @@ window.DIAG_NUM={
 
 (function(){
 // Testes que aparecem em mais de um sintoma.
-const INJ='110 125 150 160', CARB='100', MANETE='100 110 150 160', ELETRICA='125 150 160';
+const INJ='110 125 150 160', CARB='100 ks', MANETE='100 110 150 ks 160', ELETRICA='125 150 160';
 const vela={n:'Vela de ignição',ids:'vela',t:'Tire a vela e olhe a ponta. Confira a folga. Vela certa: {vela}.',r:'Vela gasta, suja, com folga errada ou de outro tipo.'};
-const faisca={n:'Faísca',ids:'vela gerador_pulsos sensor_pulso rotor',t:'Encoste a vela no cabeçote, dê partida e veja se a faísca sai forte. Faça isso longe de gasolina.',r:'Cabo ou cachimbo da vela, bobina, conector solto, sensor de pulso do virabrequim ou módulo.'};
-const faisca100={...faisca,ids:'vela gerador_pulsos estator rotor',so:CARB,r:'Cabo ou cachimbo da vela, bobina de ignição, gerador de pulsos, bobina de excitação do estator ou módulo (ICM).'};
+const faisca={n:'Faísca',ids:'vela cachimbo cabo_vela gerador_pulsos sensor_pulso rotor',t:'Encoste a vela no cabeçote, dê partida e veja se a faísca sai forte. Faça isso longe de gasolina.',r:'Cabo ou cachimbo da vela, bobina, conector solto, sensor de pulso do virabrequim ou módulo.'};
+const faisca100={...faisca,ids:'vela cachimbo cabo_vela gerador_pulsos estator rotor',so:'100',r:'Cabo ou cachimbo da vela, bobina de ignição, gerador de pulsos, bobina de excitação do estator ou módulo (ICM).'};
+const faiscaKS={...faisca,ids:'vela cachimbo cabo_vela sensor_pulso rotor',so:'ks',r:'Cabo ou cachimbo da vela, bobina de ignição, sensor de pulso, CDI ou bateria descarregada.'};
+const torneira={n:'Torneira do tanque',so:'ks',fora:true,ids:'',t:'Veja se a torneira está aberta (ON). Com pouca gasolina, passe para a reserva (RES).',r:'Torneira fechada, tanque na reserva ou filtro da torneira entupido.'};
 const bomba={n:'Bomba de combustível',so:INJ,fora:true,ids:'injetor bi_corpo',t:'Ligue a chave e escute a bomba trabalhar por uns 2 segundos. Depois meça. {bomba}',r:'Tanque vazio, filtro entupido, mangueira dobrada, fusível queimado ou bomba fraca.'};
 const luz={n:'Luz da injeção',so:INJ,ids:'injetor bi_corpo tb_sensores unidade_sensores sensor_tp sensor_temperatura',t:'Veja se a luz da injeção pisca. Se piscar, conte e abra o sintoma “Luz da injeção”.',r:'O código diz qual circuito está com defeito.'};
 const compressao={n:'Compressão',ids:'valvula_adm valvula_esc anel1 pistao cilindro junta_cabecote',t:'Meça com o acelerador todo aberto. O certo é {compressao}. Se vier baixa, pingue um pouco de óleo no cilindro e meça de novo.',r:'Subiu com o óleo: anéis, pistão ou cilindro. Não subiu: válvulas ou junta do cabeçote.'};
@@ -39,10 +41,11 @@ const carvao={n:'Carvão na câmara',ids:'pistao cabecote',t:'Tire o cabeçote e
 
 window.DIAG=[
 {id:'nao-pega',g:'Partida',n:'Não pega ou custa a pegar',foto:'vela',t:'O motor gira na partida, mas não funciona ou demora.',testes:[
-  {n:'Combustível no carburador',so:CARB,ids:'carburador cuba boia valvula_boia',t:'Veja se a gasolina chega ao carburador.',r:'Tanque vazio, respiro da tampa do tanque, filtro ou mangueira entupidos, ou válvula da boia presa.'},
+  torneira,{n:'Combustível no carburador',so:CARB,ids:'carburador cuba boia valvula_boia',t:'Veja se a gasolina chega ao carburador.',r:'Tanque vazio, respiro da tampa do tanque, filtro ou mangueira entupidos, ou válvula da boia presa.'},
   vela,
+  {n:'Afogador na partida a frio',so:'ks',ids:'alavanca_afogador afogador placa_afogador',t:'Com o motor frio, feche o afogador pela alavanca e veja se a borboleta dele fecha toda. Com o motor quente, ele fica aberto.',r:'Alavanca fora do lugar ou borboleta do afogador presa.'},
   {n:'Motor afogado',so:CARB,ids:'vela afogador pistonete',t:'Se a vela saiu molhada, confira o afogador e o pistão de aceleração.',r:'Afogador fechado, pistão preso aberto ou filtro de ar sujo.'},
-  faisca100,{...faisca,so:INJ},bomba,luz,
+  faisca100,faiscaKS,{...faisca,so:INJ},bomba,luz,
   {n:'Álcool com tempo frio',so:'160',fora:true,ids:'',t:'Com muito álcool no tanque e menos de 15 °C, o indicador de etanol pisca ao ligar a chave.',r:'Ponha 3 litros de gasolina e deixe 2 minutos em marcha lenta.'},
   compressao,regula,arFalso]},
 {id:'partida-nao-gira',g:'Partida',so:ELETRICA,n:'O motor de partida não gira',foto:'motor_partida',t:'Aperta o botão e nada acontece, ou só faz um clique.',testes:[
@@ -61,7 +64,7 @@ window.DIAG=[
   {n:'Parafuso de mistura e marcha lenta',so:CARB,ids:'parafuso_mistura parafuso_lenta gicleur_lenta',t:'Com o motor quente, acerte a marcha lenta e o parafuso de mistura.',r:'Desregulado ou giclê de lenta entupido.'},
   {n:'Ajuste da marcha lenta',so:'125',ids:'parafuso_ar_lenta',t:'Com o motor quente, acerte o parafuso de ar da marcha lenta, no corpo do acelerador.',r:'Parafuso desregulado ou passagem suja.'},
   {n:'IACV, o ar da marcha lenta',so:'150 160',ids:'tb_iacv',t:'Ligue a chave e veja se a luz da injeção pisca 29 vezes. Confira se a válvula se move livre.',r:'IACV presa: fechada, a lenta cai; aberta, a lenta sobe.'},
-  vela,faisca100,luz,bomba,carbSujo,regula,compressao]},
+  vela,faisca100,faiscaKS,luz,bomba,carbSujo,regula,compressao]},
 {id:'sem-forca',g:'Funcionamento',n:'Perdeu força',foto:'pistao',t:'A moto anda, mas ficou fraca.',testes:[
   {n:'Roda presa ou pneu vazio',fora:true,ids:'',t:'Levante a roda de trás e gire com a mão. Calibre os pneus.',r:'Freio pegando, rolamento da roda, corrente muito apertada ou pneu murcho.'},
   {n:'Embreagem',ids:'disco1 separador1 mola_emb1 contrapesos',t:'Acelere e passe da 1ª para a 2ª. Se o motor sobe de giro e a moto não acompanha, ela patina.',r:'Abra o sintoma “Embreagem patina”.'},
@@ -70,7 +73,7 @@ window.DIAG=[
   vela,oleo,compressao,bomba,luz,carbSujo,
   {n:'Lubrificação do comando',ids:'comando balancim_adm balancim_esc bomba_oleo tampa_bomba corpo_bomba tela_oleo passagem_oleo',t:'Abra a tampa de cima e veja se chega óleo no comando.',r:'Tela de óleo suja, passagem entupida ou bomba de óleo gasta.'}]},
 {id:'falha-em-alta',g:'Funcionamento',n:'Falha em alta rotação',foto:'mola_adm1',t:'Vai bem devagar, mas falha ou não passa de certa velocidade.',testes:[
-  bomba,{n:'Combustível no carburador',so:CARB,ids:'carburador cuba',t:'Solte a mangueira no carburador e veja se a gasolina desce livre.',r:'Filtro, mangueira ou respiro da tampa do tanque entupidos.'},
+  bomba,torneira,{n:'Combustível no carburador',so:CARB,ids:'carburador cuba',t:'Solte a mangueira no carburador e veja se a gasolina desce livre.',r:'Filtro, mangueira ou respiro da tampa do tanque entupidos.'},
   vela,filtroAr,luz,carbSujo,ponto,
   {n:'Molas das válvulas',ids:'mola_adm1 mola_adm_int1',t:'Tire as molas e meça o comprimento solto.',r:'Mola fraca: a válvula não acompanha o comando.'},
   {n:'Comando gasto',ids:'comando',t:'Meça a altura dos ressaltos do comando.',r:'Ressalto gasto abre menos a válvula.'}]},
@@ -79,7 +82,8 @@ window.DIAG=[
   {n:'Combustível',fora:true,ids:'',t:'Pergunte onde o cliente abasteceu e troque o combustível se tiver dúvida.',r:'Combustível ruim ou de tipo errado.'},
   {n:'Aletas limpas',pratica:true,ids:'cilindro cabecote',t:'Veja se há barro ou óleo entre as aletas do cilindro.',r:'Com as aletas cobertas, o motor não solta o calor.'},
   {n:'Embreagem patinando',ids:'disco1 separador1 mola_emb1',t:'Veja se o motor sobe de giro sem a moto acompanhar.',r:'A embreagem patinando esquenta o motor.'},
-  {n:'Mistura pobre',so:CARB,ids:'gicleur_principal valvula_boia isolador coletor',t:'Confira os giclês, o nível da boia (10,7 mm) e a entrada falsa de ar.',r:'Pouca gasolina para o ar que entra.'},
+  {n:'Mistura pobre',so:'ks',ids:'gicleur_principal valvula_boia boia isolador bracadeira',t:'Veja se os giclês estão livres, se a boia não prende e se não entra ar pelo isolador. O nível certo da boia desta moto não está confirmado.',r:'Pouca gasolina para o ar que entra.'},
+  {n:'Mistura pobre',so:'100',ids:'gicleur_principal valvula_boia isolador coletor',t:'Confira os giclês, o nível da boia (10,7 mm) e a entrada falsa de ar.',r:'Pouca gasolina para o ar que entra.'},
   carvao,
   {n:'Pistão e cilindro',ids:'pistao cilindro anel1',t:'Meça a folga e procure riscos.',r:'Pistão ou cilindro gasto.'}]},
 
@@ -91,8 +95,9 @@ window.DIAG=[
   {n:'Anéis, pistão e cilindro',ids:'anel1 pistao cilindro',t:'Tire o cilindro. Procure riscos e confira a posição dos anéis.',r:'Anéis gastos ou montados errado, ou cilindro riscado.'}]},
 {id:'fumaca-preta',g:'Fumaça e óleo',n:'Fumaça preta ou gastando muito',foto:'inicio-injecao',t:'Fumaça preta é combustível sobrando: a mistura está rica. A leitura pela cor vem da prática de oficina.',testes:[
   filtroAr,
-  {n:'Afogador',so:CARB,ids:'afogador',t:'Veja se o afogador volta todo.',r:'Afogador preso ligado.'},
-  {n:'Boia e válvula da boia',so:CARB,ids:'boia valvula_boia cuba',t:'Meça o nível da boia: 10,7 mm.',r:'Nível alto ou válvula que não veda. O nível desta boia não tem ajuste: troque a peça.'},
+  {n:'Afogador',so:CARB,ids:'afogador alavanca_afogador',t:'Veja se o afogador volta todo.',r:'Afogador preso ligado.'},
+  {n:'Boia e válvula da boia',so:'ks',ids:'boia valvula_boia cuba',t:'Veja se há gasolina dentro da boia e se a ponta da válvula está gasta ou suja. O nível certo desta moto não está confirmado.',r:'Nível alto ou válvula que não veda. A boia não tem ajuste: troque a peça.'},
+  {n:'Boia e válvula da boia',so:'100',ids:'boia valvula_boia cuba',t:'Meça o nível da boia: 10,7 mm.',r:'Nível alto ou válvula que não veda. O nível desta boia não tem ajuste: troque a peça.'},
   {n:'Giclês de ar',so:CARB,ids:'carburador gicleur_principal gicleur_lenta',t:'Limpe as passagens de ar do carburador.',r:'Passagem de ar entupida.'},
   luz,
   {n:'Bico injetor',so:INJ,ids:'injetor bi_corpo',t:'Veja se o bico pinga com a moto desligada. Resistência a 20 °C: {injetor}.',r:'Bico que não fecha direito.'},
@@ -111,7 +116,7 @@ window.DIAG=[
   {n:'Nível do óleo',ids:'medidor_oleo tela_oleo',t:'Antes de abrir o motor, confira o nível e a cor do óleo.',r:'Pouco óleo faz barulho e gasta tudo.',pratica:true},
   {n:'Biela',ids:'biela',t:'Meça a folga da biela no virabrequim e no pino do pistão.',r:'Rolamento da biela gasto. Costuma bater mais forte ao acelerar.'},
   {n:'Rolamentos do virabrequim',ids:'rol_vira0 rol_vira1 virabrequim',t:'Gire o virabrequim com a mão e sinta se arranha ou tem folga.',r:'Rolamento gasto.'},
-  {n:'Rolamentos do balanceiro',so:'150 160',ids:'rol_bal0 rol_bal1 balanceiro',t:'Gire o eixo do balanceiro com a mão e sinta se arranha.',r:'Rolamento do balanceiro gasto.'},
+  {n:'Rolamentos do balanceiro',so:'150 ks 160',ids:'rol_bal0 rol_bal1 balanceiro',t:'Gire o eixo do balanceiro com a mão e sinta se arranha.',r:'Rolamento do balanceiro gasto.'},
   {n:'Câmbio',ids:'rol_prim_d rol_prim_e rol_sec_d rol_sec_e eixo_primario eixo_secundario',t:'Veja se o som muda de uma marcha para outra. Procure dentes marcados.',r:'Engrenagem ou rolamento do câmbio gasto.'}]},
 
 {id:'embreagem-patina',g:'Embreagem e câmbio',n:'Embreagem patina',foto:'disco1',t:'O motor sobe de giro e a moto não acompanha.',testes:[
