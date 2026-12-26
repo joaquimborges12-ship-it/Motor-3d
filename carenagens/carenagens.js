@@ -46,22 +46,23 @@ float relevo(vec3 p){vec3 n=abs(normalize(vNe));vec2 q=n.z>.6?p.xy:n.y>.55?p.xz:
 #endif
 }`;
 /* 0 com a moto montada; perto de 1 quando a peça aparece solta, longe das vizinhas que faziam sombra nela */
-const SOLTA={value:0};
+const SOLTA={value:0},DENTRO={value:new T.Color()};
 function veste(m,s={}){m.userData.s=s;m.defines={...m.defines,TRAMA:s.trama||0};m.customProgramCacheKey=()=>JSON.stringify(s);
-  m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;varying vec3 vPe;varying vec3 vNe;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPe=position*1000.;vNe=normal;vLuz=luz;');
+  m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.uniforms.dentro=DENTRO;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;varying vec3 vPe;varying vec3 vNe;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPe=position*1000.;vNe=normal;vLuz=luz;');
     let f=c.fragmentShader.replace('#include <common>','#include <common>\n'+RUIDO);
-    /* por dentro a peça não tem pintura nem adesivo */
-    if(s.avesso)f=f.replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.02);');
+    /* por dentro a peça não tem pintura nem adesivo; avesso 2 é plástico tingido, da cor da peça dos dois lados */
+    if(s.avesso===2)f=f.replace('#include <common>','#include <common>\nuniform vec3 dentro;').replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=dentro;');
+    else if(s.avesso)f=f.replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.02);');
     if(s.grao||s.trama||s.escova)f=f.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       float px=length(fwidth(vPe));float mancha=rui(vPe*.05)*.6+rui(vPe*.35)*.4;roughnessFactor=clamp(roughnessFactor*(${s.trama?'.97+.06':'.88+.24'}*mancha)+${(+(s.escova||0)).toFixed(3)}*(rui(vPe*vec3(2.,2.,2.))-.5)*(1.-smoothstep(.2,1.2,px)),.05,1.);`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       {float g=${(+(s.grao||0)).toFixed(3)}*(1.-smoothstep(${s.trama?'.5,1.5':'.25,1.1'},px));if(g>0.){const float e=.25;float r0=relevo(vPe);vec3 dn=(vec3(relevo(vPe+vec3(e,0,0)),relevo(vPe+vec3(0,e,0)),relevo(vPe+vec3(0,0,e)))-r0)/e*g;vec3 nv=normalize(vNe);dn-=nv*dot(nv,dn);normal=normalize(normal-normalMatrix*dn*faceDirection);}}`);
-    /* pintura sob o teto de luz: segura a luz difusa perto de 1 para a cor não lavar (laranja virava salmão, vermelho virava rosa) */
+    /* o adesivo preto puro (#000) reflete menos que o verniz, senão fica cinza; pintura sob o teto de luz: segura a luz difusa perto de 1 para a cor não lavar (laranja virava salmão, vermelho virava rosa) */
     const segura=s.avesso?`{vec3 cor=max(diffuseColor.rgb,vec3(.004)),lu=(reflectedLight.indirectDiffuse+reflectedLight.directDiffuse)/cor;float l=max(lu.r,max(lu.g,lu.b)),k=pow(1.+pow(l/.92,5.),-.2);reflectedLight.indirectDiffuse*=k;reflectedLight.directDiffuse*=k;}`:'';
     c.fragmentShader=f.replace('#include <aomap_fragment>',`float lz=mix(vLuz,1.,solta),som=lz*(1.6-.6*lz);reflectedLight.indirectDiffuse*=som;reflectedLight.indirectSpecular*=mix(lz,1.,.12);reflectedLight.directDiffuse*=mix(som,1.,.45);reflectedLight.directSpecular*=mix(som,1.,.3);
       ${segura}
       #ifdef USE_CLEARCOAT
-      clearcoatSpecularIndirect*=mix(som,1.,.12);${s.avesso?'{vec3 cor=max(diffuseColor.rgb,vec3(.004));clearcoatSpecularIndirect*=mix(vec3(1.),mix(vec3(1.),cor/max(cor.r,max(cor.g,cor.b)),.65)*.5,smoothstep(.55,.95,abs(inverseTransformDirection(normal,viewMatrix).y)));}':''}
+      clearcoatSpecularIndirect*=mix(som,1.,.12);${s.avesso?'if(max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))<.0008)clearcoatSpecularIndirect*=.25;{vec3 cor=max(diffuseColor.rgb,vec3(.004));clearcoatSpecularIndirect*=mix(vec3(1.),mix(vec3(1.),cor/max(cor.r,max(cor.g,cor.b)),.65)*.5,smoothstep(.55,.95,abs(inverseTransformDirection(normal,viewMatrix).y)));}':''}
       #endif
       `)};return m}
 const copia=m=>veste(m.clone(),m.userData.s);
@@ -249,19 +250,19 @@ let lonas=[];
 function adesivo(id,{mat,area:[u0,v0,u1,v1],escala=8,desenha}){
   const e=escala,w=Math.round((u1-u0)*e),h=Math.round((v1-v0)*e),cv=['d','e'].map(()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}),tx=cv.map(c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t});
   lonas.push(cor=>cv.forEach((c,i)=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=cor[mat];x.fillRect(0,0,w,h);x.setTransform(e,0,0,e,-u0*e,-v0*e);desenha(x,cor,i===1);tx[i].needsUpdate=true}));
-  ['d','e'].forEach((l,i)=>{const malha=malhas[id+'_'+l]||(i===0&&malhas[id]);if(!malha)return;const a=malha.geometry.attributes.uv;for(let k=0;k<a.count;k++)a.setXY(k,(a.getX(k)-u0)/(u1-u0),1-(a.getY(k)-v0)/(v1-v0));const o=malha.material;malha.material=veste(o.clone(),{...o.userData.s,avesso:1});malha.material.color.set('#ffffff');malha.material.map=tx[i];malha.material.userData.base=o})}
+  ['d','e'].forEach((l,i)=>{const malha=malhas[id+'_'+l]||(i===0&&malhas[id]);if(!malha)return;const a=malha.geometry.attributes.uv;for(let k=0;k<a.count;k++)a.setXY(k,(a.getX(k)-u0)/(u1-u0),1-(a.getY(k)-v0)/(v1-v0));const o=malha.material;malha.material=veste(o.clone(),{...o.userData.s,avesso:o.userData.s.avesso||1});malha.material.color.set('#ffffff');malha.material.map=tx[i];malha.material.userData.base=o})}
 
 /* ---------- Monta a moto ---------- */
 const moto=new T.Group();cena.add(moto);let malhas={},resto=new T.Group(),alvo=[],itens=[],dono=new Map(),copias=[];
 function desmonta(){moto.traverse(m=>{if(!m.isMesh)return;m.geometry.dispose();if(!Object.values(M).includes(m.material)){m.material.map?.dispose();m.material.dispose()}});moto.clear();malhas={};alvo=[];itens=[];dono=new Map();copias=[];lonas=[];resto=new T.Group();moto.add(resto)}
 function monta(m0){
-  desmonta();const DADOS=window.CARENAGENS[m0.id];bruto=abreBloco(DADOS.bin);poeChao(DADOS.chao);
+  desmonta();if(!!mod.dentroPintado!==(M.pintura2.userData.s.avesso===2)){M.pintura2.userData.s.avesso=mod.dentroPintado?2:1;M.pintura2.needsUpdate=true}const DADOS=window.CARENAGENS[m0.id];bruto=abreBloco(DADOS.bin);poeChao(DADOS.chao);
   for(const d of DADOS.pecas){
     const g=new T.BufferGeometry(),q=le(d.p,d.n,3,Int16Array),p=new Float32Array(q.length);for(let i=0;i<q.length;i+=3){p[i]=(q[i]/20+660-678)/1000;p[i+1]=(q[i+1]/20+560)/1000;p[i+2]=q[i+2]/20000}
     g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(d.nf?Float32Array.from(le(d.q,d.n,3,Int16Array),x=>x/16000):le(d.q,d.n,3,Int8Array),3,!d.nf));g.setAttribute('luz',new T.BufferAttribute(le(d.a,d.n,1,Uint8Array),1,true));
     if(d.u!==undefined){const t=le(d.u,d.n,2,Int16Array),k=d.eu||20,f=new Float32Array(t.length);for(let i=0;i<t.length;i++)f[i]=t[i]/k;g.setAttribute('uv',new T.BufferAttribute(f,2))}
     g.setIndex(new T.BufferAttribute(le(d.i,d.t,1,d.w===2?Uint16Array:Uint32Array),1));
-    const m=new T.Mesh(g,M[d.mat]);m.name=d.id;m.castShadow=!M[d.mat].transparent;m.receiveShadow=!/faixa/.test(d.mat)&&!(d.id==='r_banco'&&/^pop/.test(m0.id));malhas[d.id]=m;(d.id.startsWith('r_')?resto:moto).add(m);alvo.push(m)}
+    const m=new T.Mesh(g,M[d.mat]);m.name=d.id;m.castShadow=!M[d.mat].transparent;m.receiveShadow=!/faixa/.test(d.mat)&&!(/^(r_banco|paralama_dianteiro)$/.test(d.id)&&/^pop/.test(m0.id));malhas[d.id]=m;(d.id.startsWith('r_')?resto:moto).add(m);alvo.push(m)}
   bruto=null;for(const [id,a] of Object.entries(window.ADESIVOS[m0.id]||{}))adesivo(id,a);
   /* Cada item da lista vira uma ou duas peças (direita e esquerda) */
   for(const p of m0.pecas)for(const l of p.par?['d','e']:['']){const it={...p,lado:l,chave:p.id+(l&&'_'+l),nomeLado:p.nome+(l==='d'?' direita':l==='e'?' esquerda':'').replace(/a$/,p.masc?'o':'a'),ms:p.malhas.map(n=>malhas[n+(l&&'_'+l)]).filter(Boolean)};itens.push(it);it.ms.forEach(m=>dono.set(m,it))}
@@ -290,7 +291,7 @@ function sombraChao(){if(chao)chao.visible=!est.foco;if(chao)chao.material.opaci
 function abre(){sombraChao();for(const i of itens){const s=(mod.sai||{})[i.id]||i.sai||SAI[i.id]||[0,0,0],k=est.foco?+(i.grupo===est.foco)*est.abre:carenagem(i)?est.abre:0;i.ms.forEach(m=>m.position.set(s[0]*k,s[1]*k,s[2]*k*(i.lado==='e'?-1:1)))}sombra=true}
 /* A mesma cor em mais de um ano muda só o adesivo: vira um quadradinho só, com os anos ao lado */
 const anoDa=c=>(/, (20.+)$/.exec(c.nome)||[])[1]||'',semAno=c=>c.nome.replace(/, 20.+$/,''),iguais=c=>CORES.filter(x=>semAno(x)===semAno(c)&&x.bola===c.bola&&x.bola2===c.bola2);
-function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);
+function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);if(c.pintura2)DENTRO.value.set(c.pintura2);
   /* tampa lateral: plástico fosco ou pintada, conforme a cor */
   for(const n of ['tampa_lateral_d','tampa_lateral_e']){const m=malhas[n]?.material;if(!m)continue;m.clearcoat=c.lateralPintada?1:.25;m.clearcoatRoughness=c.lateralPintada?.05:.4;m.roughness=c.lateralPintada?.34:.5;m.specularIntensity=c.lateralPintada?.25:1}
   for(const k of ['pintura','pintura2','bico','rabeta','tanque'])M[k].metalness=(k==='tanque'&&c.metalTanque)||c.metal||0;
@@ -387,7 +388,8 @@ function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;c
   const t=e.querySelector('span'),lt=t.offsetWidth,at=t.offsetHeight;
   const chave=[mod.id,est.foco,est.abre,est.resto].join();
   if(chave!==molde){molde=chave;pontosMoto.length=0;for(const m of tudo()){const q=m.geometry.attributes.position,passo=Math.max(1,q.count/40|0);for(let i=0;i<q.count;i+=passo)pontosMoto.push(new T.Vector3().fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld))}lugarNome=null}
-  caixa(est.sel.ms).getCenter(v).project(cam);const px=(v.x+1)/2*w,py=(1-v.y)/2*h,tela=pontosMoto.map(p=>{v.copy(p).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]});
+  /* alvo: ponto da peça, em mm, para quando o meio da caixa cai fora dela */
+  const al=est.sel.alvo;(al?v.set((al[0]-678)/1000,al[1]/1000,al[2]/1000).add(est.sel.ms[0].position):caixa(est.sel.ms).getCenter(v)).project(cam);const px=(v.x+1)/2*w,py=(1-v.y)/2*h,tela=pontosMoto.map(p=>{v.copy(p).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]});
   const cobre=([x,y])=>{let n=0;for(const [a,b] of tela)if(a>x-10&&a<x+lt+10&&b>y-8&&b<y+at+8)n++;return n};
   if(!lugarNome||lugarNome[2]!==w||cobre(lugarNome)){let melhor=1e9;
     // Quanto da linha passaria por cima da moto: por cima de outra peça, ela parece apontar para a peça errada

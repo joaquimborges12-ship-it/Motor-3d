@@ -40,7 +40,7 @@ poe('tras_farol','fosco',tr);
 {const pf=new Malha();for(const s of [1,-1])pf.junta(allen([X(698),Y(698,223),(zT(698,223)-3)*s],[0,0,s],5));poe('paraf_tras_farol','preto',pf)}
 
 /* ---------- Para-lama dianteiro ---------- */
-poe('paralama_dianteiro','pintura2',paralama160(p3),42);
+{const pl=paralama160();poe('paralama_dianteiro','pintura2',pl,42);poe('furos_paralama','furo',pl.furos)}
 
 /* ---------- Tanque ---------- */
 const tt=curva([[440,296],[455,283],[466,269],[480,243],[493,221],[517,204],[540,191.5],[553,190],[572,191.4],[596,195.4],[618,204],[640,222],[652,244]]),tb=curva([[440,305],[466,309],[480,310],[518,309],[560,306],[600,304],[625,296],[652,270]]),tw=curva([[440,80],[466,88],[480,95],[510,113],[545,134],[585,146],[620,138],[640,116],[652,80]]);

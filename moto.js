@@ -159,7 +159,7 @@ if(!id){
   else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');
     // ?comparar pergunta a primeira moto, e ?comparar=bros160-2015 pergunta a segunda
     const comparar=new URLSearchParams(location.search).get('comparar'),primeira=comparar&&GRUPOS_BROS.find(g=>g.id===comparar)?.id;
-    cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/',...comparar!==null&&(primeira?{atual:primeira,travada:primeira,marca:primeira,antes:primeira,endereco:id=>`carenagens/comparar.html?a=${primeira}&b=${id}`}:{endereco:id=>'index.html?area=carenagens&comparar='+id})});
+    cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/',...comparar!==null&&(primeira?{atual:primeira,travada:primeira,marca:primeira,endereco:id=>`carenagens/comparar.html?a=${primeira}&b=${id}`}:{endereco:id=>'index.html?area=carenagens&comparar='+id})});
     if(comparar!==null){$('bros-titulo').textContent=primeira?'E a segunda?':'Qual é a primeira?';$('qual-bros').classList.add('escolhendo');$('ir-comparar').textContent='Cancelar';$('ir-comparar').className='';$('ir-comparar').href='index.html?area=carenagens'}
     // O orçamento que ficou esperando preço volta com um toque
     let todos=[],guardados=[];try{todos=JSON.parse(localStorage.getItem('motor3d-orcamentos'))||[];guardados=todos.filter(o=>o.itens.length)}catch(e){}
