@@ -42,7 +42,7 @@ par('pisca_tras_fundo','visor_pisca',B.refletorTras(),24);
 par('pisca_tras_aro','preto_brilho',B.contornoPisca(),40);
 poe('carcaca_lanterna','preto_brilho',B.carcaca(),34);
 poe('olho_gato','lente_vermelha',B.olhoGato().move(([x,y,z])=>[x-(y-668)*.35,668+(y-668)*1.5,z*1.12]),30);
-const pld=N.paralamaD();poe('paralama_dianteiro','pintura2',pld,8);poe('selo_combi_pa','visor_combi',N.seloCombi(pld.fora),40);
+const pld=N.paralamaD();poe('paralama_dianteiro','pintura2',pld,13);poe('selo_combi_pa','visor_combi',N.seloCombi(pld.fora),40);
 poe('paralama_dentro','fosco',B.paralamaDentro(),40);
 poe('paralama_traseiro','fosco',B.paralamaT(),16);
 poe('suporte_placa','preto',B.suportePlaca(),30);

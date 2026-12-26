@@ -1,42 +1,60 @@
 // Para-lama dianteiro pintado das Biz de 2018 em diante: uma pele só, lisa, puxada por três linhas medidas nas fotos (meio, vinco e beirada de baixo).
 // Tudo em mm: x para a frente a partir do eixo traseiro, y para cima, z para a direita.
 import {Malha,curva,mix,suave,soma,sub,uni,cruz} from './geo.mjs';
-const L=s=>s.trim().split(/\s*;\s*/).map(x=>x.split(/[\s,]+/).map(Number));
+const L=s=>s.replace(/[!~]/g,'').trim().split(/\s*;\s*/).map(x=>x.split(/[\s,]+/).map(Number));
 /* Linha lisa por pontos "x,y,z", andando de 0 (atrás) a 1 (ponta) pelo comprimento */
-const linha=(s,liso=.09)=>{const p=L(s),o=[0];for(let i=1;i<p.length;i++)o.push(o[i-1]+Math.hypot(...sub(p[i],p[i-1])));const f=[0,1,2].map(e=>{
+const reta=(s,liso=.09)=>{const p=L(s),o=[0];for(let i=1;i<p.length;i++)o.push(o[i-1]+Math.hypot(...sub(p[i],p[i-1])));const f=[0,1,2].map(e=>{
     /* Catmull-Rom com o comprimento de cada trecho: passa pelos pontos sem formar barriga */
     const t=o.map(v=>v/o.at(-1)),y=p.map(q=>q[e]),n=p.length,m=y.map((_,i)=>{if(!i)return (y[1]-y[0])/(t[1]-t[0]);if(i===n-1)return (y[i]-y[i-1])/(t[i]-t[i-1]);const a=t[i]-t[i-1],b=t[i+1]-t[i];return ((y[i]-y[i-1])/a*b+(y[i+1]-y[i])/b*a)/(a+b)});
     return s=>{s=Math.max(0,Math.min(1,s));let i=1;while(i<n-1&&t[i]<s)i++;const h=t[i]-t[i-1],k=(s-t[i-1])/h,k2=k*k,k3=k2*k;return y[i-1]*(2*k3-3*k2+1)+h*m[i-1]*(k3-2*k2+k)+y[i]*(3*k2-2*k3)+h*m[i]*(k3-k2)}});
   /* alisa: tira as ondas que sobram de cada ponto lido, sem mexer nas duas pontas */
   const N=400,q=Array.from({length:N+1},(_,i)=>f.map(g=>g(i/N))),r=q.map((_,i)=>{const w=Math.min(liso*N,i,N-i);if(w<1)return q[i];let k=0,o=[0,0,0];for(let j=-Math.floor(w);j<=w;j++){const c=1+Math.cos(j/w*Math.PI);k+=c;o=soma(o,q[i+j],c)}return o.map(v=>v/k)});
   return s=>{const u=Math.max(0,Math.min(1,s))*N,i=Math.min(N-1,Math.floor(u));return r[i].map((v,e)=>mix(v,r[i+1][e],u-i))}};
+/* Dobra da aba: o ponto marcado cai sempre em u=DOBRA, para a dobra descer reta do vinco até a beirada.
+   "!" quebra a linha ali (aba plana de um lado, corpo do outro), "~" só acerta o passo */
+const DOBRA=.24;
+const linha=(s,liso=.09)=>{const l=s.split(';'),k=l.findIndex(x=>/[!~]/.test(x));if(k<0)return reta(s,liso);
+  let f;if(l[k].includes('!')){const A=reta(l.slice(0,k+1).join(';'),liso),B=reta(l.slice(k).join(';'),liso);f=u=>u<DOBRA?A(u/DOBRA):B((u-DOBRA)/(1-DOBRA))}
+  else{const p=L(s),o=[0];for(let i=1;i<p.length;i++)o.push(o[i-1]+Math.hypot(...sub(p[i],p[i-1])));const m=o[k]/o.at(-1),g=reta(s,liso);f=u=>g(u<DOBRA?u/DOBRA*m:m+(u-DOBRA)/(1-DOBRA)*(1-m))}
+  /* dobra com raio pequeno, como no plástico */
+  return u=>{const w=.022*Math.max(0,1-Math.abs(u-DOBRA)/.06);if(w<1e-4)return f(u);let r=[0,0,0];for(let i=-4;i<=4;i++)r=soma(r,f(u+i/4*w),1/9);return r}};
 /* meio, vinco e beira: linhas de trás (0) até a ponta (1); tras: três pontos da borda de trás (meio, canto, pé), depois da dobra;
    some: onde o vinco começa a sumir e onde acaba; bojo: quanto o lado estufa */
 /* aresta (só na de 2025): a quina viva no meio do lado, que desce até sumir na beirada perto da ponta */
-export function paralamaLiso({meio,vinco,aresta,beira,tras,some=[.55,.8],bojo=.5,quina=1,esp=2.6,nu=100,nt=14,ns=36,nd=6}){
+export function paralamaLiso({meio,vinco,aresta,beira,tras,some=[.55,.8],bojo=.5,quina=1,canto=.5,esp=2.6,nu=100,nt=14,ns=36,nd=6}){
   const C=linha(meio),V=linha(vinco),E=linha(beira),R=aresta&&linha(aresta),T=L(tras),nv=nt+ns,
     corte=(u,j)=>{const c=C(u),v=V(u),e=E(u);if(j<=nt){const t=j/nt;return [mix(c[0],v[0],t*t),mix(c[1],v[1],t*t),v[2]*t]}
-      if(R){const r=R(u),t=(j-nt)/ns*2;if(t>1){const q=t-1,g=4*q*(1-q)*1.2*Math.min(1,Math.hypot(...sub(e,r))/60);return [mix(r[0],e[0],q),mix(r[1],e[1],q),mix(r[2],e[2],q)+g]}
+      if(R){const r=R(u),t=(j-nt)/ns*2;if(t>1){const q=t-1,g=4*q*(1-q)*1.2*suave(DOBRA,DOBRA+.2,u)*Math.min(1,Math.hypot(...sub(e,r))/60);return [mix(r[0],e[0],q),mix(r[1],e[1],q),mix(r[2],e[2],q)+g]}
         const d=sub(r,v),a=[v[0]+d[0]*.35,v[1]+d[1]*.24,v[2]+d[2]*.36],b=[r[0]-d[0]*.3,r[1]-d[1]*.34,r[2]-d[2]*.42],w=1-t;return [0,1,2].map(q=>w*w*w*v[q]+3*w*w*t*a[q]+3*w*t*t*b[q]+t*t*t*r[q])}
-      const t=(j-nt)/ns,d=sub(e,v),k=quina*(1-suave(some[0],some[1],u)),
+      const t=(j-nt)/ns,d=sub(e,v),k=quina*(1-suave(some[0],some[1],u)),bo=bojo*suave(DOBRA,DOBRA+.3,u),
         /* saída lisa: continua a inclinação do topo; com vinco: já desce mais inclinada */
-        topo=[2*(v[0]-c[0]),2*(v[1]-c[1]),v[2]],g=Math.hypot(...d)*.36/(Math.hypot(...topo)||1),liso=soma(v,topo,Math.min(g,.9)),duro=[v[0]+d[0]*.3,v[1]+d[1]*.27,v[2]+d[2]*(.33+bojo*.55)],
-        a=[0,1,2].map(q=>mix(liso[q],duro[q],k)),b=[e[0]-d[0]*.3,e[1]-d[1]*.36,e[2]-d[2]*(.3-bojo*.4)],s=1-t;
+        topo=[2*(v[0]-c[0]),2*(v[1]-c[1]),v[2]],g=Math.hypot(...d)*.36/(Math.hypot(...topo)||1),liso=soma(v,topo,Math.min(g,.9)),duro=[v[0]+d[0]*.3,v[1]+d[1]*.27,v[2]+d[2]*(.33+bo*.55)],
+        a=[0,1,2].map(q=>mix(liso[q],duro[q],k)),b=[e[0]-d[0]*.3,e[1]-d[1]*.36,e[2]-d[2]*(.3-bo*.4)],s=1-t;
       return [0,1,2].map(q=>s*s*s*v[q]+3*s*s*t*a[q]+3*s*t*t*b[q]+t*t*t*e[q])},
     fim=j=>j<=nt?[mix(T[0][0],T[1][0],(j/nt)**2),mix(T[0][1],T[1][1],(j/nt)**2),T[1][2]*j/nt]:(()=>{const t=(j-nt)/ns,q=T.slice(1);return [0,1,2].map(e=>mix(mix(q[0][e],q[1][e],t),mix(q[1][e],q[2][e],t),t))})(),
-    P=(i,j)=>{const a=Math.abs(j),p=i<nd?(()=>{const x=fim(a),y=corte(0,a),k=i/nd;return x.map((v,q)=>mix(v,y[q],k))})():corte((i-nd)/nu,a);return j<0?[p[0],p[1],-p[2]]:p};
+    /* cantos da aba arredondados: a borda de trás recua perto do canto de cima e do pé */
+    redondo=a=>{const t=(a-nt)/ns,q=canto*Math.max(0,1-Math.abs(t)/.22)**2,r=canto*Math.max(0,(t-.78)/.22)**2;return Math.max(q,r)},
+    P=(i,j)=>{const a=Math.abs(j),p=i<nd?(()=>{const x=fim(a),y=corte(0,a),c=redondo(a),k=c+(1-c)*i/nd;return x.map((v,q)=>mix(v,y[q],k))})():corte((i-nd)/nu,a);return j<0?[p[0],p[1],-p[2]]:p};
   const ni=nd+nu,nj=2*nv+1,F=[];for(let i=0;i<=ni;i++)for(let j=-nv;j<=nv;j++)F.push(P(i,j));
   /* na ponta os vincos se desfazem: cada corte vai virando um arco só */
-  for(let i=nd;i<=ni;i++){const k=suave(R?.72:.62,.97,(i-nd)/nu),v=Math.round(k*260);for(let r=0;r<v;r++){const o=F.slice(i*nj,i*nj+nj);for(let j=1;j<nj-1;j++)F[i*nj+j]=o[j].map((c,e)=>c*.5+(o[j-1][e]+o[j+1][e])*.25)}}
+  for(let i=nd;i<=ni;i++){const k=suave(R?.72:.42,R?.97:.9,(i-nd)/nu),v=Math.round(k*260);for(let r=0;r<v;r++){const o=F.slice(i*nj,i*nj+nj);for(let j=1;j<nj-1;j++)F[i*nj+j]=o[j].map((c,e)=>c*.5+(o[j-1][e]+o[j+1][e])*.25)}}
   const at=(i,j)=>F[Math.max(0,Math.min(ni,i))*nj+Math.max(0,Math.min(nj-1,j))],
     normal=(i,j)=>{const n=cruz(sub(at(i,j+1),at(i,j-1)),sub(at(i+1,j),at(i-1,j)));return uni(n)},
     fora=new Malha(),m=new Malha();for(const p of F)fora.ponto(p);
   for(let i=0;i<ni;i++)for(let j=0;j<nj-1;j++){const a=i*nj+j,b=a+nj;fora.t.push([a,b+1,b],[a,a+1,b+1])}
   const sinal=normal(nd+(nu>>1),nv)[1]>0?1:-1;if(sinal<0)fora.t=fora.t.map(([a,b,c])=>[a,c,b]);
-  /* a mesma pele por dentro, com a espessura do plástico, e a borda que fecha as duas */
-  m.junta(fora);const D=F.map((p,k)=>soma(p,normal(Math.floor(k/nj),k%nj),-esp*sinal*Math.min(1,.12+(ni-Math.floor(k/nj))/12))),b0=m.v.length;for(const p of D)m.ponto(p);for(const [a,b,c] of fora.t)m.t.push([a+b0,c+b0,b+b0]);
+  /* a mesma pele por dentro e a borda redonda que fecha as duas: 2,6 mm atrás, bem mais cheia na ponta */
+  m.junta(fora);const gr=i=>esp+3.4*suave(.72,.95,(i-nd)/nu),D=F.map((p,k)=>soma(p,normal(Math.floor(k/nj),k%nj),-gr(Math.floor(k/nj))*sinal)),b0=m.v.length;for(const p of D)m.ponto(p);for(const [a,b,c] of fora.t)m.t.push([a+b0,c+b0,b+b0]);
   const volta=[];for(let j=0;j<nj;j++)volta.push(j);for(let i=1;i<=ni;i++)volta.push(i*nj+nj-1);for(let j=nj-2;j>=0;j--)volta.push(ni*nj+j);for(let i=ni-1;i>0;i--)volta.push(i*nj);
-  volta.forEach((a,k)=>{const b=volta[(k+1)%volta.length];m.t.push(...(sinal<0?[[a,b,b+b0],[a,b+b0,a+b0]]:[[a,b+b0,b],[a,a+b0,b+b0]]))});
+  const nb=16,n0=volta.length,b1=m.v.length,dir=[];
+  volta.forEach((a,k)=>{const p=F[a],i=Math.floor(a/nj),j=a%nj,e=sub(F[volta[(k+1)%n0]],F[volta[(k+n0-1)%n0]]);let d=uni(cruz(e,sub(D[a],p)));
+    const den=F[Math.max(0,Math.min(ni,i+(i===ni?-1:i===0?1:0)))*nj+Math.max(0,Math.min(nj-1,j+(j===nj-1?-1:j===0?1:0)))];if(d[0]*(den[0]-p[0])+d[1]*(den[1]-p[1])+d[2]*(den[2]-p[2])>0)d=d.map(v=>-v);dir.push(d)});
+  /* nos dois cantos da ponta a direção da borda vira aos poucos, senão fica um dente */
+  const viz=k=>{const i=Math.floor(volta[k]/nj);return i>ni-9?9:0},med=(l,k)=>{const w=viz(k);if(!w)return l[k];let r=[0,0,0];for(let h=-w;h<=w;h++)r=soma(r,l[(k+h+n0)%n0],1+Math.cos(h/(w+1)*Math.PI));return r},
+    esps=volta.map(a=>sub(D[a],F[a])),En=esps.map((e,k)=>{const g=Math.hypot(...e);return uni(med(esps,k)).map(v=>v*g)});
+  volta.forEach((a,k)=>{D[a]=soma(F[a],En[k]);m.v[b0+a]=D[a];const p=F[a],n=En[k],g=Math.hypot(...n),d=uni(med(dir,k)),c=soma(p,n,.5);
+    for(let h=0;h<=nb;h++){const t=h/nb*Math.PI;m.ponto([0,1,2].map(x=>c[x]-n[x]/2*Math.cos(t)+d[x]*g/2*Math.sin(t)))}});
+  volta.forEach((_,k)=>{const l=(k+1)%n0;for(let h=0;h<nb;h++){const a=b1+k*(nb+1)+h,b=b1+l*(nb+1)+h;m.t.push(...(sinal<0?[[a,b,b+1],[a,b+1,a+1]]:[[a,b+1,b],[a,a+1,b+1]]))}});
   m.fora=fora;return m}
 
 /* Para-lama traseiro das Biz de 2018 em diante: rebaixo no meio que afina para baixo, um degrau de cada lado em V, a quina comprida e a parede do lado.
