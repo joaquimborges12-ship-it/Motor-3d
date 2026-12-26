@@ -79,7 +79,7 @@ const CARBURADOR=[
  {n:'Alavanca do afogador',ids:'alavanca_afogador',t:'Fica do lado esquerdo do carburador. Uma esfera nela encaixa no furo da placa e segura a posição.'},
  {n:'Placa de ajuste do afogador',ids:'placa_afogador',t:'Segura a alavanca na posição aberta ou fechada.'},
  {n:'Parafuso da alavanca do afogador',ids:'parafuso_afogador',t:'Prende a placa e a alavanca no carburador.'},
- {n:'Válvula de corte de ar',ids:'diafragma_ar',t:'Quando você solta o acelerador, ela fecha uma passagem de ar e evita estouros no escape.'},
+ {n:'Válvula de corte de ar',ids:'diafragma_ar',t:'Quando você solta o acelerador, ela fecha uma passagem de ar e evita estouros no escape. A lista das peças dela vem do catálogo da CG 150 de 2008.'},
  {n:'Mola da válvula de corte de ar',ids:'mola_ar',t:'Empurra o diafragma de volta para o lugar.'},
  {n:'Tampa da válvula de corte de ar',ids:'tampa_ar',t:'Fecha a válvula de corte de ar, do lado esquerdo do carburador.'},
  {n:'Parafusos da válvula de corte de ar',ids:'parafusos_ar',q:2,t:'Prendem a tampa da válvula no carburador.'}];

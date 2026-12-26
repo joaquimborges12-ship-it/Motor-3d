@@ -161,16 +161,20 @@ P.corrente.o.frustumCulled=false;
 const ct=DIM.TILT?Math.cos(DIM.TILT*GR):.9659258,st=DIM.TILT?Math.sin(DIM.TILT*GR):.2588190;   // inclinação do cilindro
 const QUEIMA=window.criaQueima({T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st});
 const naQueima=()=>S.tela==='func'&&F.vista==='queima',cortado=()=>S.tela==='tempos'||naQueima();   // telas com o motor aberto ao meio
-// A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete, que sobe com a agulha. O da Bros 150 KS é inclinado.
-const abreBorboleta=(()=>{let partes=null,meio,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4();
+// A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete: ele sobe com a agulha e aperta a mola contra a tampa. O da Bros 150 KS é inclinado.
+const abreBorboleta=(()=>{let partes=null,mola,meio,topo,alto,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4(),SOBE=MOTO.pedalKS?19:9,INC=MOTO.pedalKS?17.25*GR:0,eixo=[0,-Math.sin(INC),Math.cos(INC)];
+  const solta=l=>l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}}),anda=l=>{for(const {o,m} of l){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}};
   // As formas só são procuradas quando a borboleta mexe pela primeira vez, já com tudo montado no lugar.
-  const acha=()=>{const l=P.pistonete?[P.pistonete,P.agulha_carb,P.arruela_agulha,P.retentor_agulha].filter(Boolean):P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();
-    partes=l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}});
+  const acha=()=>{
+    if(P.pistonete){partes=solta(['pistonete','agulha_carb','arruela_agulha','retentor_agulha'].map(id=>P[id]).filter(Boolean));mola=solta([P.mola_carb]);
+      const v=new T.Vector3(),a=mola[0].o.geometry.attributes.position;let base=1e9;topo=-1e9;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mola[0].m);const h=v.y*eixo[1]+v.z*eixo[2];base=Math.min(base,h);topo=Math.max(topo,h)}alto=topo-base;return}
+    const l=P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();partes=solta(l);
     for(const r of l){r.o.geometry.computeBoundingBox();b.union(r.o.geometry.boundingBox.clone().applyMatrix4(r.o.matrix))}
     meio=b.getCenter(new T.Vector3());volta.makeTranslation(-meio.x,-meio.y,-meio.z)};
   return c=>{if(c===aberta)return;if(!partes)acha();aberta=c;
-    if(P.pistonete)gira.makeTranslation(0,MOTO.pedalKS?-4.7*c:0,(MOTO.pedalKS?15.3:16)*c);else gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);
-    for(const {o,m} of partes){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}}})();
+    if(!P.pistonete){gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);anda(partes);return}
+    const [,y,z]=eixo,s=SOBE*c,k=-s/alto;gira.makeTranslation(0,y*s,z*s);anda(partes);
+    gira.set(1,0,0,0, 0,1+k*y*y,k*y*z,-k*y*topo, 0,k*y*z,1+k*z*z,-k*z*topo, 0,0,0,1);anda(mola)}})();
 
 /* ---------- Movimento de tudo que depende do virabrequim ---------- */
 const z0=alturaPino(0), K1=MOTO.primaria[0]/MOTO.primaria[1];
