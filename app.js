@@ -343,10 +343,10 @@ function alvos(rapido){
     if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
-  gas.visible=S.tela==='tempos';INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
+  gas.visible=false;INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==(tr||!!r.frente)){r.mat.transparent=tr||!!r.frente;r.mat.needsUpdate=true}r.mat.depthWrite=!tr;
-  r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!((S.tela==='tempos'||naQueima())&&r.fora);if(QUEIMA)QUEIMA.grupo.visible=naQueima()}}
+  r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!((S.tela==='tempos'||naQueima())&&r.fora);if(QUEIMA)QUEIMA.grupo.visible=naQueima()||S.tela==='tempos'}}
 
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
@@ -591,7 +591,7 @@ const VOLTA=$('volta-topo');
 function poeVolta(){const b=[...document.querySelectorAll('.painel .volta')].find(x=>!x.closest('[hidden]'));VOLTA.hidden=!b;if(b){VOLTA.lastElementChild.textContent=b.textContent;VOLTA.onclick=()=>b.click()}}
 function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
   const plana=t==='pecas'&&!L.item||!!(ex&&ex.semMotor&&ex.semMotor()),semMotor=t==='inicio'||plana;
-  document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
+  if(bPecas)abreBorboleta(0);document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
   $('inicio').hidden=t!=='inicio';$('conteudo').hidden=t==='inicio';
   for(const k of TELAS)$('painel-'+k).hidden=k!==t;
   marcaMenu(t);
@@ -634,11 +634,11 @@ tela.addEventListener('keydown',e=>{if(S.tela==='func'&&tela.dataset.mouse)retur
 /* ---------- Relógio ---------- */
 function passo(dt,semDesenho){let de=null;
   if(S.tela==='inicio'||document.body.classList.contains('partes')){poeSom();return}
-  if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);poeGas(Q.giro)}
+  if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);QUEIMA.poe(Q.giro,4000,false,.5)}
   else if(S.tela==='pecas')poeMotor(0);
   else if(EX[S.tela]){if(EX[S.tela].passo)EX[S.tela].passo(dt);aplicaOp(dt)}
   else if(S.tela==='injecao'){INJ.passo(dt);faisca.visible=false;aplicaOp(dt)}
-  else{if(window.COMANDOS)COMANDOS.anda(dt);de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);if(naQueima())QUEIMA.poe(F.giro,F.rot*F.ritmo,F.w>1500,F.carga=(F.carga||0)+((+$('f-acel').value/100)-(F.carga||0))*(dt>0?1-Math.exp(-dt/.12):0)<.004?0:(F.carga||0)+((+$('f-acel').value/100)-(F.carga||0))*(1-Math.exp(-dt/.12)));faisca.visible=false;aplicaOp(dt);if(naQueima())poeCiclo(F.w>1500)}
+  else{if(window.COMANDOS)COMANDOS.anda(dt);de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);if(!naQueima())abreBorboleta(+$('f-acel').value/100);else QUEIMA.poe(F.giro,F.rot*F.ritmo,F.w>1500,F.carga=(F.carga||0)+((+$('f-acel').value/100)-(F.carga||0))*(dt>0?1-Math.exp(-dt/.12):0)<.004?0:(F.carga||0)+((+$('f-acel').value/100)-(F.carga||0))*(1-Math.exp(-dt/.12)));faisca.visible=false;aplicaOp(dt);if(naQueima())poeCiclo(F.w>1500)}
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.y0!==viagem.y1)poeDesvio(viagem.y0+(viagem.y1-viagem.y0)*s);if(viagem.t===1)viagem=null}
