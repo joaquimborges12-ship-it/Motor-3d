@@ -21,12 +21,12 @@ const uv=volta(G,470,220),P=oficina(G,uv);
 const foraDoTanque=(u,v,z)=>G(u,v,u<518?Math.max(z,tq.z(u,v)+9):z);
 par('aba','pintura',aba13(oficina(foraDoTanque,uv)).junta(allen(foraDoTanque(416,187,100),[0,0,1],7)),42);
 /* avesso preto e fosco, e uma parede escura no fundo da boca da aba */
-{const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-4.4]},uv);par('forro_aba','preto_fosco',aba13((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
+{const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-5.6]},uv);par('forro_aba','preto_fosco',aba13((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
 {const l=[[478,232],[496,226],[506,243],[486,268],[472,280],[467,270]].map(([u,v])=>G(u,v,115).slice(0,2)),m=new Malha();for(const [a,b] of [[76,118],[-118,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
 poe('bico','bico',bico13(P),42);
 farol150({poe,F:G,...VIDRO13});
 {const [t,pf]=tras13(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
 poe('paralama_dianteiro','pintura2',paralama13(G),42);
 poe('r_miolo_banco','preto_fosco',miolo150());
-pecas.push(...resto150({X,Y,p3,solta,protetor:'plastico_preto',piscaLosango:true,piscas:[['f',[1038,1062],112,1],['t',[-248,936],66,-1]]}));
+pecas.push(...resto150({X,Y,p3,solta,protetor:'plastico_preto',piscaLosango:true,piscas:[['f',[1040,1008],112,1],['t',[-248,936],66,-1]]}));
 await grava('bros150-2013',pecas,/^aba|^tampa_lateral|^bico/,true);

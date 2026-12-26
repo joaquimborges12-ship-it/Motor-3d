@@ -8,5 +8,5 @@ export function farol150({poe,F,c,a,b,e,lampada,y0,raio=[66,72]}){
   /* borda clara: uma faixa em volta toda, logo atrás do vidro */
   const w=.075,n=160,v=(s,q)=>{const p=V.na(s,q);return [p[0]-1.1,p[1],p[2]]},anda=(t,k)=>{const g=t*4,i=Math.floor(g)%4,f=g-Math.floor(g),d=k*w,D=k*w*1.15;return i===0?v(D*.8,mix(-1+d,1-d,f)):i===1?v(mix(D*.8,1-D*.8,f),1-d):i===2?v(1-D*.8,mix(1-d,-1+d,f)):v(mix(1-D*.8,D*.8,f),-1+d)};
   poe('farol_borda','friso_vidro',grade((k,t)=>{const p=anda(t,k);return [p[0]-1.6*Math.sin(k*Math.PI),p[1],p[2]]},6,n),60);
-  poe('farol_lampada','preto',capa(x,l[1],12.5));
+  poe('farol_lampada','cromado',capa(x,l[1],12.5));
 }
