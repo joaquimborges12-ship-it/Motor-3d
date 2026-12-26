@@ -50,12 +50,14 @@ export function painel2003(poe,{centro,graus=57}){
 }
 /* Bandeja preta que fecha o vão entre a beira de dentro da carenagem e a caixa do painel.
    beira: pontos da borda de cima da carenagem do meio para a direita [x y z] */
-export function bandeja(beira,{centro,graus=57,fundo=-26}){
+export function bandeja(beira,{centro,graus=57,fundo=-26,quadrado}){
   const {P}=plano(centro,graus),Z=beira.map(p=>p[2]),fx=curva(Z.map((z,i)=>[z,beira[i][0]])),fy=curva(Z.map((z,i)=>[z,beira[i][1]])),zm=Z.at(-1);
-  return grade((s,t)=>{const a=mix(-1,1,s),z=Math.abs(a)*zm,sg=Math.sign(a),r=[fx(z)-5,fy(z)-7,z*.965*sg],q=P(mix(0,82,Math.abs(a))*sg,mix(30,-32,Math.abs(a)**2.2),fundo);return t<.12?r:[0,1,2].map(e=>mix(r[e],q[e],(t-.12)/.88)-(e===1?26*Math.sin(Math.PI*(t-.12)/.88):0))},44,12);
+  return grade((s,t)=>{const a=mix(-1,1,s),z=Math.abs(a)*zm,sg=Math.sign(a),meio=Math.max(0,1-z/40),r=quadrado?[fx(z)-5,fy(z)-7,z*.965*sg]:[fx(z)-2-6*meio,fy(z)-3-3*meio,z*.975*sg],q=P(mix(0,82,Math.abs(a))*sg,mix(30,-32,Math.abs(a)**2.2),fundo);if(!quadrado&&t<.04)return [r[0]+11-8*meio,r[1]-15,r[2]];return t<.12?r:[0,1,2].map(e=>mix(r[e],q[e],(t-.12)/.88)-(e===1?26*Math.sin(Math.PI*(t-.12)/.88):0))},44,quadrado?12:26);
 }
 /* Costas pretas do farol: fecham a vista do para-lama por baixo do painel */
-export const fundoFarol=(x=1064,k=1)=>placa(contorno([[-96,1040],[-90,1066],[90,1066],[96,1040],[84,975],[-84,975]],6),-2,2,{passo:12,ch:1}).move(([z,y,h])=>[x+(1066-y)*.1+h,y,z*k]);
+export const fundoFarol=(x=1064,k=1)=>placa(contorno([[-96,1040],[-90,1066],[90,1066],[96,1040],...(k<1?[[84,975],[-84,975]]:[[93,945],[-93,945]])],6),-2,2,{passo:12,ch:1}).move(([z,y,h])=>[x+(1066-y)*.1+h,y,z*k]);
+/* Chão preto entre a mesa e as costas do farol: sem ele o para-lama aparece por baixo do painel para quem olha de cima */
+export const chaoFarol=()=>placa(contorno([[-94,996],[-92,1072],[92,1072],[94,996]],6),-1.5,1.5,{passo:12,ch:.8}).move(([z,x,h])=>[x,1012-(x-996)*.35+h,z]);
 /* Chave: espelho prateado de seis lados na mesa de cima, à direita do meio, entre o painel e o guidão */
 export function chave150(poe,[x,y,z0],graus=34){
   const pl=plano([x,y],graus),P=(z,b,h)=>pl.P(z+z0,b,h),N=pl.N,b=canto([[-33,-4,1],[-24,17,1],[12,20,1],[33,8,1],[31,-10,1],[12,-19,1],[-22,-19,1]],3);

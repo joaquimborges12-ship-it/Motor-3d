@@ -1,6 +1,6 @@
 // O resto da Bros 150 de 2009 a 2014, que não é carenagem: quadro, tampa do motor, freio traseiro com pedal e as peças que são iguais às da 160 (frente, estribos, descanso).
 // Medidas em px da foto lateral da 2009 (G09, z em mm).
-import {painel2009,painel2003,bandeja,fundoFarol,chave150} from './painel150.mjs';
+import {painel2009,painel2003,bandeja,fundoFarol,chaoFarol,chave150} from './painel150.mjs';
 import {tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,acabamento,mix,suave,curva,soma,sub,uni} from './geo.mjs';
 import {G09} from './traseira150.mjs';
 import {rolante,G} from './resto.mjs';
@@ -69,7 +69,7 @@ export function freio150(add){
 /* Tudo junto. muda: opções do rolante; corQuadro e protetor: materiais */
 export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,piscaLosango=false,...muda}){
   const novas=[],add=(id,mat,m,a)=>novas.push(['r_'+id,mat,m,a]);
-  quadro150(add,corQuadro);tampaMotor150(add);freio150(add);painel.quadrado?painel2003(add,painel):painel2009(add,painel);add('bandeja_painel','preto_fosco',J(bandeja(beira,painel),painel.quadrado?fundoFarol(1046,.7):fundoFarol()),60);chave150(add,[996,1052,34]);
+  quadro150(add,corQuadro);tampaMotor150(add);freio150(add);painel.quadrado?painel2003(add,painel):painel2009(add,painel);add('bandeja_painel','preto_fosco',J(bandeja(beira,painel),painel.quadrado?fundoFarol(1046,.7):fundoFarol(),painel.quadrado?[]:chaoFarol()),60);chave150(add,[996,1052,34]);
   const lat=laterais160().filter(([id])=>!/^r_(pedal_freio|vedador_pedal|trava_pedal|mola_freio|mola_interruptor|interruptor_freio)$/.test(id)).map(([id,mat,m,a])=>[id,mat,/cavalete/.test(id)?m.move(p=>[p[0]-28,p[1],p[2]]):m,a]);
   /* os cabos da 150 passam baixo, entre o guidão e o painel */
   const fr=frente160().filter(([id])=>!/^r_(cabo_acelerador_[ab]|flexivel_diant|painel.*|\w+_painel|tampa_mestre|chave.*)$/.test(id));
@@ -94,5 +94,5 @@ function cabos150(porBaixo=false){
   const bt=[842,1120,268],pn=[804,1112,388],d=uni(sub(pn,bt)),b=k=>soma(bt,d,k),mz=b(-58),lc=p=>soma(soma(soma(b(-22),d,p[2]),[1,0,0],p[0]),[0,1,0],p[1]);
   const ap=2.98,er=[Math.cos(ap),Math.sin(ap)],es=[-er[1],er[0]],C=[1356,321],Q=(r,q,z)=>[C[0]+er[0]*r+es[0]*q,C[1]+er[1]*r+es[1]*q,z],fa=[995,988],fb=[1200,574],fd=uni([fb[0]-fa[0],fb[1]-fa[1],0]),fn=[-fd[1],fd[0]],F=(t,o,z)=>[fa[0]+fd[0]*t+fn[0]*o,fa[1]+fd[1]*t+fn[1]*o,z];
   const ac=k=>tubo([lc(k?[22,26,-4]:[9,34,-4]),soma(lc(k?[22,26,-4]:[9,34,-4]),k?[16,10,-6]:[8,13,-4]),[k?912:902,1150+k*6,200],[950,1126+k*7,160],[996,1080+k*7,122-k*4],[1042,1030,74-k*6],[1046,965,52-k*8],[1000,890,46+k*8],[930,810,48+k*7],[905,715,46+k*6],G(968,742-k*12,50)],3.4,{lados:10});
-  return [['r_flexivel_diant','borracha',tubo([Q(140,20,-84),Q(145,-12,-86),F(520,-46,-112),F(330,-40,-126),F(150,-34,-130),F(40,-22,-128),...(porBaixo?[[1012,1000,-124],[1034,1004,-92],[1058,1006,-30],[1058,1010,40],[1036,1030,96],[985,1082,128],[925,1120,164]]:[[1008,1010,-128],[1000,1058,-120],[985,1086,-80],[985,1088,-50],[990,1075,0],[994,1071,50],[962,1098,112],[920,1122,160]]),[mz[0]+40,mz[1]+20,mz[2]-32],[mz[0]+16,mz[1]+4,mz[2]-32]],5.2,{lados:12}),70],['r_cabo_acelerador_a','borracha',ac(0),70],['r_cabo_acelerador_b','borracha',ac(1),70]];
+  return [['r_flexivel_diant','borracha',tubo([Q(140,20,-84),Q(145,-12,-86),F(520,-46,-112),F(330,-40,-126),F(150,-34,-130),F(40,-22,-128),...(porBaixo?[[1012,1000,-124],[1034,1004,-92],[1058,1006,-30],[1058,1010,40],[1036,1030,96],[985,1082,128],[925,1120,164]]:[[1008,1008,-128],[1002,1034,-112],[997,1040,-80],[997,1040,-42],[996,1046,-12],[993,1062,12],[991,1070,36],[988,1077,60],[962,1098,112],[920,1122,160]]),[mz[0]+40,mz[1]+20,mz[2]-32],[mz[0]+16,mz[1]+4,mz[2]-32]],5.2,{lados:12}),70],['r_cabo_acelerador_a','borracha',ac(0),70],['r_cabo_acelerador_b','borracha',ac(1),70]];
 }
