@@ -2,8 +2,8 @@
    A família é o começo do nome ("CG 160") e a versão é o resto ("Titan"): moto nova entra sozinha na família dela.
    As duas Pop ficam juntas: com "familia", o nome inteiro aparece embaixo dos anos. */
 window.GRUPOS_BROS=[
- {id:'cg160-titan-2025',nome:'CG 160 Titan',periodo:'2025 e 2026'},
- {id:'cg160-fan-2025',nome:'CG 160 Fan',periodo:'2025 e 2026'},
+ {id:'cg160-titan-2025',nome:'CG 160 Titan',periodo:'2025 e 2026',pronta:1},
+ {id:'cg160-fan-2025',nome:'CG 160 Fan',periodo:'2025 e 2026',pronta:1},
  {id:'cg160-titan-2022',nome:'CG 160 Titan',periodo:'2022 a 2024',pronta:1},
  {id:'cg160-titan-2016',nome:'CG 160 Titan',periodo:'2016 a 2021',pronta:1},
  {id:'cg160-fan-2022',nome:'CG 160 Fan',periodo:'2022 a 2024',pronta:1},
@@ -15,7 +15,7 @@ window.GRUPOS_BROS=[
  {id:'bros150-2013',nome:'Bros 150',periodo:'2013 e 2014',pronta:1},
  {id:'bros150-2009',nome:'Bros 150',periodo:'2009 a 2012',tambem:'Serve também na Bros 125 de 2013 a 2015',pronta:1},
  {id:'bros150-2003',nome:'Bros 150',periodo:'2003 a 2008',tambem:'Serve também na Bros 125 de 2003 a 2005',pronta:1},
- {id:'pop110-2016',nome:'Pop 110i',periodo:'2016 a 2025',familia:'Pop'},
+ {id:'pop110-2016',nome:'Pop 110i',periodo:'2016 a 2025',familia:'Pop',pronta:1},
  {id:'pop100-2013',nome:'Pop 100',periodo:'2013 a 2015',familia:'Pop'},
  {id:'pop100-2007',nome:'Pop 100',periodo:'2007 a 2012',familia:'Pop'},
  {id:'biz125-2025',nome:'Biz 125',periodo:'2025 e 2026'},
