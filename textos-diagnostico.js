@@ -17,9 +17,9 @@ window.DIAG_NUM={
 // Testes que aparecem em mais de um sintoma.
 const INJ='110 125 150 160', CARB='100 ks', MANETE='100 110 150 ks 160', ELETRICA='125 150 160';
 const vela={n:'Vela de ignição',ids:'vela',t:'Tire a vela e olhe a ponta. Confira a folga. Vela certa: {vela}.',r:'Vela gasta, suja, com folga errada ou de outro tipo.'};
-const faisca={n:'Faísca',ids:'vela gerador_pulsos sensor_pulso rotor',t:'Encoste a vela no cabeçote, dê partida e veja se a faísca sai forte. Faça isso longe de gasolina.',r:'Cabo ou cachimbo da vela, bobina, conector solto, sensor de pulso do virabrequim ou módulo.'};
-const faisca100={...faisca,ids:'vela gerador_pulsos estator rotor',so:'100',r:'Cabo ou cachimbo da vela, bobina de ignição, gerador de pulsos, bobina de excitação do estator ou módulo (ICM).'};
-const faiscaKS={...faisca,ids:'vela sensor_pulso rotor',so:'ks',r:'Cabo ou cachimbo da vela, bobina de ignição, sensor de pulso, CDI ou bateria descarregada.'};
+const faisca={n:'Faísca',ids:'vela cachimbo cabo_vela gerador_pulsos sensor_pulso rotor',t:'Encoste a vela no cabeçote, dê partida e veja se a faísca sai forte. Faça isso longe de gasolina.',r:'Cabo ou cachimbo da vela, bobina, conector solto, sensor de pulso do virabrequim ou módulo.'};
+const faisca100={...faisca,ids:'vela cachimbo cabo_vela gerador_pulsos estator rotor',so:'100',r:'Cabo ou cachimbo da vela, bobina de ignição, gerador de pulsos, bobina de excitação do estator ou módulo (ICM).'};
+const faiscaKS={...faisca,ids:'vela cachimbo cabo_vela sensor_pulso rotor',so:'ks',r:'Cabo ou cachimbo da vela, bobina de ignição, sensor de pulso, CDI ou bateria descarregada.'};
 const torneira={n:'Torneira do tanque',so:'ks',fora:true,ids:'',t:'Veja se a torneira está aberta (ON). Com pouca gasolina, passe para a reserva (RES).',r:'Torneira fechada, tanque na reserva ou filtro da torneira entupido.'};
 const bomba={n:'Bomba de combustível',so:INJ,fora:true,ids:'injetor bi_corpo',t:'Ligue a chave e escute a bomba trabalhar por uns 2 segundos. Depois meça. {bomba}',r:'Tanque vazio, filtro entupido, mangueira dobrada, fusível queimado ou bomba fraca.'};
 const luz={n:'Luz da injeção',so:INJ,ids:'injetor bi_corpo tb_sensores unidade_sensores sensor_tp sensor_temperatura',t:'Veja se a luz da injeção pisca. Se piscar, conte e abra o sintoma “Luz da injeção”.',r:'O código diz qual circuito está com defeito.'};

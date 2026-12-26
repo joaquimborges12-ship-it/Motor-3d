@@ -20,6 +20,8 @@ window.PECAS=[
  {n:'Retentor da válvula',ids:'retentor_adm',outras:'retentor_esc',t:'Não deixa o óleo descer pela haste e queimar no cilindro.'},
  {n:'Junta do escapamento',ids:'junta_escape',t:'Anel que veda a união do cano de escape com o cabeçote.'},
  {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura.'},
+ {n:'Cachimbo da vela',ids:'cachimbo',t:'Encaixa na vela e leva a faísca do cabo até ela. O manual chama de supressor de ruído, porque também diminui a interferência no rádio e nos módulos da moto. Nesta moto ele é inclinado, com o cabo saindo para trás. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
+ {n:'Cabo da vela',ids:'cabo_vela',t:'Leva a alta tensão da bobina de ignição até o cachimbo. Aqui aparece só um pedaço, porque a bobina fica no chassi.'},
  {n:'Sensor de oxigênio',ids:'sensor_o2',q:1,t:'Mede o oxigênio que sobra no escape, para a injeção acertar a quantidade de combustível.'}]},
 {conjunto:'Comando de válvulas',itens:[
  {n:'Eixo de comando de válvulas',ids:'comando',t:'Tem ressaltos que empurram os balancins. Dá uma volta a cada duas do virabrequim.'},
