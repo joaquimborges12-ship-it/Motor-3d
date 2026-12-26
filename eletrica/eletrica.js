@@ -19,6 +19,8 @@ const NOME_COR={azul_claro:'azul claro',verde_claro:'verde claro'},nomeCor=c=>NO
 const semCor=f=>f.grosso?'Cabo grosso':'Fio sem cor no manual',corDoFio=f=>f.cor_estimada?semCor(f):maiuscula(nomeCor(f.cores[0]))+(f.cores[1]?' com listra '+nomeCor(f.cores[1]).replace(/o$/,'a'):'');
 const fioCom=f=>(f.cor_estimada?'':'fio ')+corDoFio(f).toLowerCase(),mesmaCor=(a,b)=>corDoFio(a)===corDoFio(b);
 const tinta=f=>`style="--a:${cena.CORES[f.cores[0]]};--b:${cena.CORES[f.cores[1]||f.cores[0]]}"`;
+/* "o relé de partida", "a bateria", "os terminais do freio": o artigo sai da primeira palavra do nome */
+const comArtigo=t=>(/^(Bateria|Bobina|Vela|Bomba|Luz|Iluminação|Lanterna|Lâmpada|Seta|Buzina|Unidade|Válvula|Caixa|Chave|Tomada)\b/.test(t)?'a ':/^(Terminais|Interruptores|Fusíveis|Conectores)\b/.test(t)?'os ':'o ')+t[0].toLowerCase()+t.slice(1);
 const semParenteses=t=>t.replace(/ \(.*\)/,'');
 /* "bateria.mais" → "Bateria, positivo"; "ecm.12" → "Módulo, pino 12, fio amarelo". Quando a numeração do conector não é a do manual (nota), vale só a cor do fio */
 const PINO={mais:'positivo',menos:'negativo',terra:'terra',sinal:'sinal',comando:'comando',entrada:'entrada',saida:'saída'};
@@ -66,7 +68,7 @@ function caminho(c){if(c.lista)return c.lista;const l=[],usados=new Set(),numero
   }
   /* diz as pontas quando o fio não liga as duas peças vizinhas na lista */
   const nome=t=>{const a=dono(t);return emenda.has(t)?'':semParenteses((peca.get(a)||con.get(a)).nome).replace(/, \d+ vias?$/,'')};
-  l.forEach((x,i)=>{if(!x.fio)return;const a=nome(x.sai),b=nome(x.ate),antes=l.slice(0,i).findLast(q=>q.peca)?.peca,depois=l[i+1]?.peca;if(!x.nota&&b&&depois!==dono(x.ate))x.nota=antes===dono(x.sai)||!a?'Até '+b:a+' até '+b});
+  l.forEach((x,i)=>{if(!x.fio)return;const a=nome(x.sai),b=nome(x.ate),antes=l.slice(0,i).findLast(q=>q.peca)?.peca,depois=l[i+1]?.peca;if(!x.nota&&b&&depois!==dono(x.ate))x.nota=antes===dono(x.sai)||!a?'Até '+comArtigo(b):'D'+comArtigo(a)+' até '+comArtigo(b)});
   return c.lista=l}
 const aceso=c=>({pecas:new Set(caminho(c).filter(x=>x.peca).map(x=>x.peca)),fios:new Map(c.passos.flatMap(p=>p.fios||[]).map(x=>[x.id,x]))});
 /* O item da lista que tem esta peça ou este fio */
@@ -111,13 +113,13 @@ function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=
   else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:[K.id],longe:true}}
   else if(a==='ver'&&b){const ids=b.split(',');telaVer(ids);alvo=ids.length===1&&!fio.has(ids[0])?{nomes:ids}:ids.length===1?{ids}:null;if(ids.length>1)alvo=undefined}
   else telaLista();
-  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.1:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
+  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.062:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
   if(chave)painel.querySelector(`[data-${chave[0]}="${chave[1]}"]`)?.focus({preventScroll:true});
   if(!versaoVista&&(b||c))requestAnimationFrame(()=>(painel.querySelector('.este,[data-teste][aria-expanded=true]'))?.scrollIntoView({block:pequena.matches?'start':'center'}));
   if(!mesma){painel.scrollTop=0;if(pequena.matches&&versaoVista)scrollTo(0,0)}
   versaoVista=a+(b==='testes'?'/t':'')}
 /* No computador sobra espaço dos lados para os nomes */
-const folga=a=>!a?1.06:a.longe?1.9:a.nomes?.length>1&&!pequena.matches?1.5:1.25;
+const folga=a=>!a?1.06:a.longe?1.45:a.nomes?.length>1&&!pequena.matches?1.7:1.25;
 let ultimo=null,ultimoLado=null,fundos=0;
 /* Trocar de item na mesma camada não cria mais um passo para a volta do navegador */
 function vai(h,troca){if('#'+h===location.hash)return;if(troca)history.replaceState(history.state,'','#'+h);else{history.pushState({n:++fundos},'','#'+h)}mostra()}
@@ -148,7 +150,7 @@ const pronta=(async()=>{
   peca=mapa(D.componentes);con=mapa(D.conectores);fio=mapa(D.fios);emenda=mapa(D.emendas);circuitos=D.circuitos.filter(c=>c.passos?.length&&!c.escondido);
   cena=criaCena({tela:$('#tela'),palco,aoTocar:tocou});cena.monta(window.CARENAGENS[moto.id+'-eletrica'],traco,D.fios);
   nomes=criaNomesEletrica({caixa:$('#nomes'),palco,cena,aoTocar:id=>tocou({peca:id})});
-  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.1:.08});
-  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.1:.08})})();
+  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.062:.08});
+  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.062:.08})})();
 window.eletrica={get cena(){return cena},pronta,vai};
 })();
