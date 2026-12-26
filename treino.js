@@ -137,7 +137,7 @@ const TUDO=new Set(Object.keys(P).filter(existe)),ehCasca=x=>CASCA.has(x.id),
   // As peças da mesma parte. Cilindro, cabeçote e tampas saem da frente quando a peça procurada fica dentro deles.
   doConjunto=x=>new Set(x.c.itens.filter(y=>ehCasca(x)||!ehCasca(y)).flatMap(y=>y.todas).filter(existe));
 const casca=()=>new Set([...CASCA].filter(existe));
-function alvos(){if(E.onde==='estuda'){app.mostra({acesas:new Set(pecaAgora().todas),fracas:casca(),opaco:.08});return}
+function alvos(){if(E.onde==='estuda'){app.mostra({acesas:new Set(pecaAgora().todas),fracas:casca(),cor:'#ff7a00',opaco:.07,frente:true});return}
   const a=atual(),z=Z(),fora=a.onde==='fora',acesas=z.resp?new Set(a.x.todas):null;
   app.mostra({solidas:fora?TUDO:doConjunto(a.x),fracas:fora?null:casca(),acesas,cor:z.resp&&z.resp.certo?'#1f9d4d':'#ff9500',real:fora,opaco:.05});
   if(z.tocada&&!z.resp)for(const id of z.tocada.todas)if(P[id]){P[id].mat.emissive.set('#d9433a');P[id].mat.emissiveIntensity=.6}}
@@ -145,7 +145,8 @@ const pecaAgora=()=>pecasDe(E.etapa)[E.i];
 function lado(x,onde){const v=ACHA[onde]&&ACHA[onde][x.id];return LADOS[v>=0?v:0]}
 // Mostra a peça com folga em volta, do lado em que ela aparece melhor.
 function perto(x,onde,minimo){const v=app.vistaDe(x.todas.filter(existe)),k=Math.max(1.6,minimo/v.r);return{...v,de:lado(x,onde),r:v.r*k,lado:v.lado*k,alto:v.alto*k}}
-function vista(){if(E.onde==='estuda'){const x=pecaAgora();return perto(x,achavel(x,E.etapa.cena==='fora')||'dentro',62)}
+function vista(){if(E.onde==='estuda'){const x=pecaAgora(),v=app.vistaDe(x.todas.filter(existe)),c=v.mundo,m=MOTO.vistas.motor;   // cabe pelo menos metade do motor, com a peça no meio
+    return{de:LADOS[c.x<-25?1:0],c:[c.x,-c.z,c.y],r:Math.max(m.r*.7,v.r*1.5)}}
   const a=atual(),z=Z();if(z.resp)return perto(a.x,a.onde,a.onde==='fora'?80:45);
   if(a.onde==='fora')return VISTAS.fechado;
   const v=app.vistaDe([...doConjunto(a.x)]);return{...v,de:LADOS[0]}}
