@@ -3733,8 +3733,8 @@
      "texto": "Com o botão apertado, ela segue até a buzina. No conector o fio muda de verde-claro para preto/marrom.",
      "acende": [
       "interruptor_buzina",
-      "buzina",
-      "con_guidao"
+      "con_guidao",
+      "buzina"
      ],
      "fios": [
       {
