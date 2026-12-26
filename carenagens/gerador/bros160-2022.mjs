@@ -3,7 +3,6 @@
 import {allen,curva,campo,painel,grade,tubo,torno,Malha,dentro,distancia,mix,lim,suave,uni} from './geo.mjs';
 import {nova,grava,tanque} from './base.mjs';
 import {rolante} from './resto.mjs';
-import {T160} from './frente-plastico160.mjs';
 import {G,capa22,ladoTanque22,frenteTanque22,bracoRabeta22,paredeBanco22,paredeAba22,aba22,abaInferior22,bico22,lente22,moldura22,paralama22,refletor22,tampaLateral22} from './plasticos160-2022.mjs';
 import {escape160,TROCA_ESC} from './escape160.mjs';
 import {laterais160,TROCA_LAT} from './laterais160.mjs';
@@ -49,7 +48,7 @@ poe('tras_farol','fosco',tr);
  pecas.push(solta('r_tampa_farol','preto_fosco',grade((s,t)=>{const a=mix(-1,1,t),z=a*mix(88,99,s),q=Math.min(97,Math.abs(z)),x1=fx(q)-3,y1=fy(q)+5,x0=1090,y0=1088;return [mix(x0,x1,s),mix(y0,y1,s)+Math.sin(s*Math.PI)*-6,z]},14,30),40))}
 
 /* ---------- Para-lama dianteiro ---------- */
-poe('paralama_dianteiro','pintura2',paralama22(T160.map(l=>l.map(q=>p3(...q)))),42);
+{const pl=paralama22();poe('paralama_dianteiro','pintura2',pl,42);poe('furos_paralama','furo',pl.furos)}
 
 /* Na foto de 3/4 da 2022 o banco, a rabeta e o silencioso ficam mais altos do que na foto da 2015: 18 mm no meio do banco e 21 na ponta da rabeta, na altura medida pelo conferente */
 pecas.push(solta('r_parede_banco','preto',paredeBanco22()));

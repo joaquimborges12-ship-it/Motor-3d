@@ -3,8 +3,9 @@
 import {allen,curva,placa,torno,Malha} from './geo.mjs';
 import {nova,grava,tanque} from './base.mjs';
 import {traseira150,G09 as G,uv09} from './traseira150.mjs';
-import {aba09,bico09,oficina,paralama09,tras09,VIDRO09} from './plasticos150.mjs';
+import {aba09,bico09,oficina,tras09,VIDRO09} from './plasticos150.mjs';
 import {miolo150} from './traseira150.mjs';
+import {paralama150} from './paralama-bros150.mjs';
 import {resto150} from './resto150.mjs';
 import {farol150} from './farol150.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z];
@@ -24,7 +25,7 @@ const foraDoTanque=(u,v,z)=>G(u,v,u<512?Math.max(z,tq.z(u,v)+9):z);
 poe('bico','bico',bico09(P),42);
 farol150({poe,F:G,...VIDRO09});
 {const [t,pf]=tras09(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
-poe('paralama_dianteiro','pintura2',paralama09(G),42);
+poe('paralama_dianteiro','pintura2',paralama150(2009),36);
 /* parede escura no fundo da boca da aba: de frente não se vê o outro lado da moto */
 {const l=[[476,214],[492,210],[500,228],[470,253],[452,264],[449,252]].map(([u,v])=>G(u,v,120).slice(0,2)),m=new Malha();for(const [a,b] of [[76,122],[-122,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
 poe('r_miolo_banco','preto_fosco',miolo150());

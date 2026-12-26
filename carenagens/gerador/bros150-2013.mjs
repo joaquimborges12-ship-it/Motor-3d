@@ -3,7 +3,8 @@
 import {allen,curva,placa,torno,Malha,suave} from './geo.mjs';
 import {nova,grava,tanque} from './base.mjs';
 import {miolo150,traseira150} from './traseira150.mjs';
-import {aba13,bico13,oficina,paralama13,tras13,VIDRO13,volta} from './plasticos150.mjs';
+import {aba13,bico13,oficina,tras13,VIDRO13,volta} from './plasticos150.mjs';
+import {paralama150} from './paralama-bros150.mjs';
 import {resto150} from './resto150.mjs';
 import {farol150} from './farol150.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z];
@@ -29,7 +30,7 @@ par('aba','pintura',aba13(oficina(foraDoTanque,uvAba)).junta(allen(foraDoTanque(
 poe('bico','bico',bico13(P),42);
 farol150({poe,F:G,...VIDRO13});
 {const [t,pf]=tras13(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
-poe('paralama_dianteiro','pintura2',paralama13(G),42);
+poe('paralama_dianteiro','pintura2',paralama150(2013),36);
 poe('r_miolo_banco','preto_fosco',miolo150());
 pecas.push(...resto150({X,Y,p3,solta,painel:{centro:[1001,1089],graus:50,fundo:-46},beira:[[527.5,124.2,0],[520.5,120.6,54],[511.3,116.8,111],[512.6,121,118],[521.5,141,139]].map(p=>G(...p)),protetor:'plastico_preto',piscaLosango:true,piscas:[['f',[1040,1008],112,1],['t',[-248,936],66,-1]]}));
 await grava('bros150-2013',pecas,/^aba|^tampa_lateral|^bico|^r_mostrador/,true);

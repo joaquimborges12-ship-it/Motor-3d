@@ -3,7 +3,7 @@
 import {allen,curva,grade,placa,caixa,painel,campo,Malha,mix,suave} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {nova,grava,tanque,calha,tronco} from './base.mjs';
-import {G25 as G,fioAba25,avessoParalama25,aba25,banco25,bico25,centro25,cobertura25,costas25,led25,lente25,moldura25,paraBrisa25,paralama25,parede25,paredeBanco25,pretoFarol25,rabeta25,refletor25,tampaDianteira25,tampaMeio25,tampaTras25} from './plasticos160-2025.mjs';
+import {G25 as G,fioAba25,aba25,banco25,bico25,centro25,cobertura25,costas25,led25,lente25,moldura25,paraBrisa25,paralama25,parede25,paredeBanco25,pretoFarol25,rabeta25,refletor25,tampaDianteira25,tampaMeio25,tampaTras25} from './plasticos160-2025.mjs';
 import {rolante} from './resto.mjs';
 import {escape2025} from './escape2025.mjs';
 import {TROCA_ESC} from './escape160.mjs';
@@ -46,7 +46,6 @@ poe('tras_farol','fosco',costas25(),30);
 
 /* ---------- Para-lama dianteiro ---------- */
 poe('paralama_dianteiro','pintura2',paralama25(),30);
-pecas.push(solta('r_avesso_paralama','preto_fosco',avessoParalama25()));
 
 /* ---------- Banco ---------- */
 poe('banco','banco',banco25(),40);
