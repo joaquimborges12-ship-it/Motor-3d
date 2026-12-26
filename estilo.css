@@ -39,7 +39,7 @@ button,input,output{font:inherit;color:inherit}
 .duas small{display:block;margin-top:6px;font-size:17px;color:var(--tinta2)}
 /* Qual é a moto? */
 @media (min-width:861px){
-  #qual-bros .fila{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4px}
+  #qual-bros .fila{row-gap:28px}
   #qual-bros .foto{height:clamp(200px,19vw,300px);padding:16px}
   #qual-bros .familias{gap:40px}
 }
@@ -145,7 +145,6 @@ th{font-weight:600;color:var(--tinta2)}
 .busca input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tinta);font-size:17px}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
 #p-conjunto{display:grid;gap:14px}
-.volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
 #p-conj-nome{margin-bottom:16px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 4px}
 #p-achadas{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
