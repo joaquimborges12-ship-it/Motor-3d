@@ -39,6 +39,8 @@ button{border-radius:0}
 .campo:focus-within{box-shadow:0 2px var(--tinta)}
 .vazio{padding:22px 0;color:var(--tinta2)}
 .qual{display:flex;align-items:center;gap:0 14px;min-height:54px;padding-top:4px}
+.freio{display:flex;align-items:center;justify-content:space-between;margin-top:-6px;color:var(--tinta2);font-size:15px}
+#orcamento .freio select:not(.falta){color:var(--tinta)}
 .qual>:first-child{margin-right:auto;text-align:left;white-space:nowrap}
 #orcamento select{field-sizing:content;height:44px;padding:0;border:0;background:none;color:inherit;font:600 16px/1 var(--titulo);cursor:pointer}
 #orcamento select.falta{color:var(--destaque)}

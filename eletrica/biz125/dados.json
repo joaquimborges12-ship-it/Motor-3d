@@ -1,0 +1,5478 @@
+{
+ "moto": {
+  "id": "biz125",
+  "nome": "Biz 125 ES",
+  "anos": "2009 e 2010",
+  "manual": "Manual de Serviços Biz 125 KS, ES e +, 00X6B-KSS-004",
+  "nota": "Vale para a Biz 125 ES injetada, a gasolina, de 2009 e 2010. A KS e a + têm diferenças. A Biz Flex, de 2011 em diante, não está aqui."
+ },
+ "componentes": [
+  {
+   "id": "bateria",
+   "nome": "Bateria",
+   "onde": "Na frente, atrás da tampa dianteira, abaixo do guidão",
+   "texto": "Guarda a energia. É de 12 V e 5 Ah.",
+   "pinos": [
+    "mais",
+    "menos"
+   ],
+   "fonte": "p. 1-21, 16-2, 16-4 e 16-7"
+  },
+  {
+   "id": "rele_partida",
+   "nome": "Relé de partida",
+   "onde": "Na frente, ao lado da bateria, no lado esquerdo",
+   "texto": "É a chave forte do motor de partida. Um fio fino liga, e o cabo grosso passa a corrente.",
+   "pinos": [
+    "bateria",
+    "motor",
+    "bobina_mais",
+    "bobina_comando"
+   ],
+   "fonte": "p. 1-21, 18-2 e 18-14"
+  },
+  {
+   "id": "fusivel_principal",
+   "nome": "Fusível principal (15 A)",
+   "onde": "Dentro do relé de partida, na frente da moto",
+   "texto": "Protege toda a moto, menos o motor de partida.",
+   "pinos": [
+    "entrada",
+    "saida_chave",
+    "saida_carga"
+   ],
+   "fonte": "p. 1-11, 1-21 e p. 20-3"
+  },
+  {
+   "id": "fusivel_secundario",
+   "nome": "Fusível secundário (10 A)",
+   "onde": "Na caixa de fusíveis, na frente, atrás da tampa dianteira",
+   "texto": "Protege painel, setas, buzina, luz de freio e o comando da partida.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 1-11, 1-21 e p. 20-3"
+  },
+  {
+   "id": "motor_partida",
+   "nome": "Motor de partida",
+   "onde": "Em cima do motor, na frente do alternador",
+   "texto": "Gira o motor da moto quando você aperta o botão.",
+   "pinos": [
+    "mais"
+   ],
+   "fonte": "p. 18-2 e 18-6"
+  },
+  {
+   "id": "interruptor_partida",
+   "nome": "Botão de partida",
+   "onde": "No punho direito",
+   "texto": "Apertado em ponto morto, liga o relé de partida.",
+   "pinos": [
+    "st",
+    "e"
+   ],
+   "fonte": "p. 18-2, 19-24 e p. 20-3"
+  },
+  {
+   "id": "regulador_retificador",
+   "nome": "Regulador e retificador",
+   "onde": "Na frente, ao lado da bateria, no lado direito",
+   "texto": "Transforma a corrente do alternador em contínua e segura a tensão. Também manda energia para o farol e a lanterna.",
+   "pinos": [
+    "terra",
+    "lamp",
+    "saida",
+    "bateria",
+    "carga",
+    "rele"
+   ],
+   "fonte": "p. 1-23, 2-21 e 16-12"
+  },
+  {
+   "id": "rele_carga",
+   "nome": "Relé de distribuição de carga",
+   "onde": "Ao lado do módulo, atrás do porta-objetos",
+   "texto": "Liga o regulador à bateria quando o módulo manda. Assim a partida no pedal funciona mesmo com a bateria fraca.",
+   "pinos": [
+    "regulador",
+    "bateria",
+    "comando",
+    "mais"
+   ],
+   "fonte": "p. 2-21, 16-2 e 16-12"
+  },
+  {
+   "id": "alternador",
+   "nome": "Alternador",
+   "onde": "Dentro da tampa esquerda do motor",
+   "texto": "Gera energia quando o motor gira. Produz até 126 W a 5.000 rpm.",
+   "pinos": [
+    "carga",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 11-6 e 16-2"
+  },
+  {
+   "id": "interruptor_ignicao",
+   "nome": "Interruptor de ignição (chave)",
+   "onde": "Na frente, abaixo do guidão, no lado direito",
+   "texto": "Liga duas linhas ao mesmo tempo: a da injeção e a do painel e sinais.",
+   "pinos": [
+    "bat1",
+    "vo1",
+    "bat2",
+    "vo2"
+   ],
+   "fonte": "p. 1-23, 19-23 e p. 20-3"
+  },
+  {
+   "id": "ecm",
+   "nome": "Módulo (ECM)",
+   "onde": "Atrás do porta-objetos, debaixo do banco",
+   "texto": "É o cérebro. Lê os sensores e comanda bomba, bico, faísca e o relé de carga.",
+   "pinos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33"
+   ],
+   "fonte": "p. 2-20, 6-6 e 6-47"
+  },
+  {
+   "id": "sensor_ckp",
+   "nome": "Sensor de rotação (CKP)",
+   "onde": "Dentro da tampa esquerda, junto do rotor do alternador",
+   "texto": "Avisa o módulo a posição e a rotação do virabrequim.",
+   "pinos": [
+    "sinal_a",
+    "sinal_b"
+   ],
+   "fonte": "p. 2-13, 17-2 e 17-7"
+  },
+  {
+   "id": "bobina",
+   "nome": "Bobina de ignição",
+   "onde": "Em cima do motor, presa no quadro",
+   "texto": "Transforma os 12 V em alta tensão para a vela.",
+   "pinos": [
+    "mais",
+    "comando",
+    "alta"
+   ],
+   "fonte": "p. 1-28, 1-29 e 17-8"
+  },
+  {
+   "id": "vela",
+   "nome": "Vela",
+   "onde": "No cabeçote, no lado direito",
+   "texto": "Solta a faísca. É a NGK CPR6EA-9.",
+   "pinos": [
+    "terminal"
+   ],
+   "fonte": "p. 1-11, 1-27 e 17-5"
+  },
+  {
+   "id": "injetor",
+   "nome": "Bico injetor",
+   "onde": "No corpo do acelerador, em cima do cabeçote",
+   "texto": "Solta a gasolina no tempo que o módulo manda.",
+   "pinos": [
+    "comando",
+    "mais"
+   ],
+   "fonte": "p. 1-28, 2-16 e 6-42"
+  },
+  {
+   "id": "bomba_combustivel",
+   "nome": "Bomba de combustível",
+   "onde": "Dentro do tanque, debaixo do banco",
+   "texto": "Manda a gasolina com pressão para o bico.",
+   "pinos": [
+    "mais",
+    "comando"
+   ],
+   "fonte": "p. 2-17, 6-6 e 6-32"
+  },
+  {
+   "id": "sensor_nivel",
+   "nome": "Sensor de nível de combustível",
+   "onde": "Dentro do tanque, junto com a bomba",
+   "texto": "A boia muda a resistência conforme o nível da gasolina.",
+   "pinos": [
+    "sinal",
+    "terra"
+   ],
+   "fonte": "p. 19-30 e p. 20-3"
+  },
+  {
+   "id": "unidade_sensores",
+   "nome": "Unidade de sensores (MAP, TP e IAT)",
+   "onde": "No corpo do acelerador, no lado direito",
+   "texto": "São três sensores numa peça só: pressão do ar, posição do acelerador e temperatura do ar.",
+   "pinos": [
+    "alimentacao",
+    "tp",
+    "map",
+    "iat",
+    "terra"
+   ],
+   "fonte": "p. 1-27, 2-10 a 2-12 e 6-6"
+  },
+  {
+   "id": "sensor_eot",
+   "nome": "Sensor de temperatura do óleo (EOT)",
+   "onde": "Embaixo do motor, no lado esquerdo",
+   "texto": "Diz ao módulo se o motor está frio ou quente.",
+   "pinos": [
+    "sinal",
+    "terra"
+   ],
+   "fonte": "p. 1-28, 2-15 e 6-44"
+  },
+  {
+   "id": "sensor_inclinacao",
+   "nome": "Sensor de inclinação",
+   "onde": "No quadro, atrás da bobina, debaixo do porta-objetos",
+   "texto": "Se a moto tomba, avisa o módulo, que desliga a bomba, o bico e a faísca.",
+   "pinos": [
+    "alimentacao",
+    "sinal",
+    "terra"
+   ],
+   "fonte": "p. 1-28, 2-18 e 6-45"
+  },
+  {
+   "id": "sensor_oxigenio",
+   "nome": "Sensor de oxigênio (O2)",
+   "onde": "Embaixo do cabeçote, no lado direito, junto do escapamento",
+   "texto": "Confere a queima, para o módulo corrigir a gasolina.",
+   "pinos": [
+    "sinal"
+   ],
+   "fonte": "p. 1-27, 2-14 e 6-47"
+  },
+  {
+   "id": "dlc",
+   "nome": "Conector de diagnóstico (DLC)",
+   "onde": "Atrás do porta-objetos, perto do módulo",
+   "texto": "É onde se liga o scanner da Honda.",
+   "pinos": [
+    "mais",
+    "dados",
+    "scs",
+    "terra"
+   ],
+   "fonte": "p. 6-6 e 6-9"
+  },
+  {
+   "id": "terra_chassi",
+   "nome": "Terra no chassi",
+   "onde": "Na frente do quadro, perto da chave, no lado direito",
+   "texto": "Quatro terminais presos no quadro, num parafuso só. O quadro leva a corrente até o motor.",
+   "pinos": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+   ],
+   "fonte": "p. 1-24 e p. 20-3"
+  },
+  {
+   "id": "terra_motor",
+   "nome": "Terra no motor",
+   "onde": "No parafuso do motor de partida",
+   "texto": "É onde o cabo negativo da bateria se prende. O quadro e o motor voltam por aqui.",
+   "pinos": [
+    "cabo"
+   ],
+   "fonte": "p. 1-24, 1-27 e 18-6"
+  },
+  {
+   "id": "painel",
+   "nome": "Painel de instrumentos",
+   "onde": "No centro do guidão",
+   "texto": "O velocímetro é por cabo. As luzes são lâmpadas e o medidor de gasolina é de ponteiro.",
+   "pinos": [
+    "nenhum"
+   ],
+   "fonte": "p. 19-11 e 19-15"
+  },
+  {
+   "id": "medidor_combustivel",
+   "nome": "Medidor de combustível",
+   "onde": "Dentro do painel",
+   "texto": "O ponteiro anda conforme a resistência da boia.",
+   "pinos": [
+    "mais",
+    "sinal",
+    "terra"
+   ],
+   "fonte": "p. 19-28 e p. 20-3"
+  },
+  {
+   "id": "luz_neutro",
+   "nome": "Luz do ponto morto",
+   "onde": "Dentro do painel",
+   "texto": "Acende com a moto em ponto morto. Lâmpada de 3 W.",
+   "pinos": [
+    "comando",
+    "mais"
+   ],
+   "fonte": "p. 1-11, 19-11 e p. 20-3"
+  },
+  {
+   "id": "luz_seta_dir",
+   "nome": "Luz da seta direita",
+   "onde": "Dentro do painel",
+   "texto": "Pisca junto com as setas do lado direito. Lâmpada de 3 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-11 e p. 20-3"
+  },
+  {
+   "id": "luz_seta_esq",
+   "nome": "Luz da seta esquerda",
+   "onde": "Dentro do painel",
+   "texto": "Pisca junto com as setas do lado esquerdo. Lâmpada de 3 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-11 e p. 20-3"
+  },
+  {
+   "id": "luz_painel",
+   "nome": "Iluminação do painel",
+   "onde": "Dentro do painel",
+   "texto": "Ilumina o velocímetro. São duas lâmpadas de 3 W.",
+   "pinos": [
+    "mais",
+    "terra",
+    "mais2",
+    "terra2"
+   ],
+   "fonte": "p. 1-11, 19-11 e p. 20-3"
+  },
+  {
+   "id": "luz_farol_alto",
+   "nome": "Luz do farol alto",
+   "onde": "Dentro do painel",
+   "texto": "Acende junto com o farol alto. Lâmpada de 3 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-11 e p. 20-3"
+  },
+  {
+   "id": "luz_injecao",
+   "nome": "Luz da injeção (MIL)",
+   "onde": "Dentro do painel",
+   "texto": "Acende quando o módulo encontra uma falha. Lâmpada de 3 W.",
+   "pinos": [
+    "mais",
+    "comando"
+   ],
+   "fonte": "p. 1-11, 19-11 e p. 20-3"
+  },
+  {
+   "id": "comutador_farol",
+   "nome": "Comutador do farol",
+   "onde": "No guidão, no punho esquerdo",
+   "texto": "Escolhe entre farol alto e baixo. O farol não tem botão de desligar.",
+   "pinos": [
+    "lo",
+    "hi",
+    "hl"
+   ],
+   "fonte": "p. 19-24 e p. 20-3"
+  },
+  {
+   "id": "interruptor_setas",
+   "nome": "Interruptor das setas",
+   "onde": "No guidão, no punho esquerdo",
+   "texto": "Manda a energia do relé para a direita ou para a esquerda.",
+   "pinos": [
+    "r",
+    "l",
+    "w"
+   ],
+   "fonte": "p. 19-24 e p. 20-3"
+  },
+  {
+   "id": "interruptor_buzina",
+   "nome": "Botão da buzina",
+   "onde": "No guidão, no punho esquerdo",
+   "texto": "Apertado, leva energia até a buzina.",
+   "pinos": [
+    "bat",
+    "ho"
+   ],
+   "fonte": "p. 19-24 e p. 20-3"
+  },
+  {
+   "id": "farol",
+   "nome": "Farol",
+   "onde": "No guidão",
+   "texto": "Lâmpada de 12 V, 32/32 W, com alto e baixo.",
+   "pinos": [
+    "alto",
+    "baixo",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-7 e p. 20-3"
+  },
+  {
+   "id": "lanterna",
+   "nome": "Lanterna e luz de freio",
+   "onde": "Na traseira da moto",
+   "texto": "Uma lâmpada com dois filamentos: 5 W na lanterna e 21 W no freio. Ilumina também a placa.",
+   "pinos": [
+    "freio",
+    "terra",
+    "lanterna"
+   ],
+   "fonte": "p. 1-11, 19-10 e p. 20-3"
+  },
+  {
+   "id": "seta_diant_dir",
+   "nome": "Seta dianteira direita",
+   "onde": "Na tampa dianteira, no lado direito",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-8, 19-9 e p. 20-3"
+  },
+  {
+   "id": "seta_diant_esq",
+   "nome": "Seta dianteira esquerda",
+   "onde": "Na tampa dianteira, no lado esquerdo",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-8, 19-9 e p. 20-3"
+  },
+  {
+   "id": "seta_tras_dir",
+   "nome": "Seta traseira direita",
+   "onde": "Na traseira, no lado direito",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-8, 19-9 e p. 20-3"
+  },
+  {
+   "id": "seta_tras_esq",
+   "nome": "Seta traseira esquerda",
+   "onde": "Na traseira, no lado esquerdo",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 1-11, 19-8, 19-9 e p. 20-3"
+  },
+  {
+   "id": "rele_setas",
+   "nome": "Relé das setas",
+   "onde": "No guidão, atrás do painel",
+   "texto": "Liga e desliga a corrente para as setas piscarem.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 1-19, 19-31 e p. 20-3"
+  },
+  {
+   "id": "buzina",
+   "nome": "Buzina",
+   "onde": "Na frente, abaixo do regulador, no lado direito",
+   "texto": "Toca quando recebe 12 V.",
+   "pinos": [
+    "menos",
+    "mais"
+   ],
+   "fonte": "p. 1-23, 19-30 e p. 20-3"
+  },
+  {
+   "id": "interruptor_freio_diant",
+   "nome": "Interruptor do freio dianteiro",
+   "onde": "Na alavanca do freio, no punho direito",
+   "texto": "Fecha o contato quando a alavanca é puxada.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 1-19, 19-25 e p. 20-3"
+  },
+  {
+   "id": "interruptor_freio_tras",
+   "nome": "Interruptor do freio traseiro",
+   "onde": "Perto do pedal de freio, no lado direito",
+   "texto": "Fecha o contato quando o pedal é pisado.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 1-27, 19-26 e p. 20-3"
+  },
+  {
+   "id": "interruptor_neutro",
+   "nome": "Interruptor do ponto morto",
+   "onde": "Na carcaça esquerda, atrás da tampa do pinhão",
+   "texto": "Em ponto morto, liga o fio ao terra.",
+   "pinos": [
+    "sinal"
+   ],
+   "fonte": "p. 1-28, 19-26 e 19-27"
+  }
+ ],
+ "conectores": [
+  {
+   "id": "con_ecm",
+   "nome": "Conector do módulo, 33 vias",
+   "vias": 33,
+   "onde": "Encaixado no módulo, atrás do porta-objetos",
+   "fonte": "p. 6-7, 6-13 e 6-47",
+   "componente": "ecm",
+   "cor": "preto",
+   "linhas": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ],
+    [
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ]
+   ],
+   "vista": "Visto de frente, do lado do módulo (p. 6-7)",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "ecm.1",
+     "fio": "f_ecm_mais"
+    },
+    {
+     "n": 2,
+     "pino": "ecm.2",
+     "fio": "f_ecm_lg"
+    },
+    {
+     "n": 3,
+     "pino": "ecm.3",
+     "fio": "f_o2_sinal"
+    },
+    {
+     "n": 4,
+     "pino": "ecm.4",
+     "fio": "f_sensores_terra"
+    },
+    {
+     "n": 5,
+     "pino": "ecm.5",
+     "fio": "f_tp_sinal"
+    },
+    {
+     "n": 6,
+     "pino": "ecm.6",
+     "fio": "f_sensores_mais"
+    },
+    {
+     "n": 7,
+     "pino": "ecm.7",
+     "fio": "f_rele_comando"
+    },
+    {
+     "n": 8,
+     "pino": "ecm.8",
+     "fio": "f_bomba_comando"
+    },
+    {
+     "n": 9,
+     "pino": "ecm.9",
+     "fio": "f_ecm_pg1"
+    },
+    {
+     "n": 10,
+     "pino": "ecm.10",
+     "fio": "f_ecm_pg2"
+    },
+    {
+     "n": 11,
+     "pino": "ecm.11",
+     "fio": "f_bobina_comando"
+    },
+    {
+     "n": 12,
+     "pino": "ecm.12",
+     "fio": "f_ckp_a"
+    },
+    {
+     "n": 14,
+     "pino": "ecm.14",
+     "fio": "f_iat_sinal"
+    },
+    {
+     "n": 15,
+     "pino": "ecm.15",
+     "fio": "f_dlc_scs"
+    },
+    {
+     "n": 16,
+     "pino": "ecm.16",
+     "fio": "f_injetor_comando"
+    },
+    {
+     "n": 18,
+     "pino": "ecm.18",
+     "fio": "f_painel_injecao"
+    },
+    {
+     "n": 23,
+     "pino": "ecm.23",
+     "fio": "f_ckp_b"
+    },
+    {
+     "n": 24,
+     "pino": "ecm.24",
+     "fio": "f_eot_sinal"
+    },
+    {
+     "n": 26,
+     "pino": "ecm.26",
+     "fio": "f_inclinacao_sinal"
+    },
+    {
+     "n": 27,
+     "pino": "ecm.27",
+     "fio": "f_map_sinal"
+    },
+    {
+     "n": 29,
+     "pino": "ecm.29",
+     "fio": "f_ecm_neutro"
+    },
+    {
+     "n": 30,
+     "pino": "ecm.30",
+     "fio": "f_dlc_dados"
+    }
+   ]
+  },
+  {
+   "id": "con_rele_partida",
+   "nome": "Conector do relé de partida, 4 vias",
+   "vias": 4,
+   "onde": "No próprio relé de partida",
+   "fonte": "p. 1-21, 18-14 e p. 20-3",
+   "componente": "rele_partida",
+   "cor": "vermelho",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "rele_partida.bobina_comando",
+     "fio": "f_partida_botao"
+    },
+    {
+     "n": 2,
+     "pino": "rele_partida.bobina_mais",
+     "fio": "f_pt_rele_partida"
+    },
+    {
+     "n": 3,
+     "pino": "fusivel_principal.saida_chave",
+     "fio": "f_fusivel_chave"
+    },
+    {
+     "n": 4,
+     "pino": "fusivel_principal.saida_carga",
+     "fio": "f_fusivel_carga"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_regulador",
+   "nome": "Conector do regulador, 6 vias",
+   "vias": 6,
+   "onde": "No próprio regulador",
+   "fonte": "p. 1-23, 16-10 e p. 20-3",
+   "componente": "regulador_retificador",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "regulador_retificador.terra",
+     "fio": "f_regulador_terra"
+    },
+    {
+     "n": 2,
+     "pino": "regulador_retificador.lamp",
+     "fio": "f_luzes_saida"
+    },
+    {
+     "n": 3,
+     "pino": "regulador_retificador.saida",
+     "fio": "f_regulador_vm"
+    },
+    {
+     "n": 4,
+     "pino": "regulador_retificador.bateria",
+     "fio": "f_regulador_bateria"
+    },
+    {
+     "n": 5,
+     "pino": "regulador_retificador.carga",
+     "fio": "f_alternador_regulador"
+    },
+    {
+     "n": 6,
+     "pino": "regulador_retificador.rele",
+     "fio": "f_regulador_rele"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_rele_carga",
+   "nome": "Conector do relé de carga, 4 vias",
+   "vias": 4,
+   "onde": "No próprio relé, ao lado do módulo",
+   "fonte": "p. 16-12 e p. 20-3",
+   "componente": "rele_carga",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "rele_carga.regulador",
+     "fio": "f_regulador_rele"
+    },
+    {
+     "n": 2,
+     "pino": "rele_carga.bateria",
+     "fio": "f_rele_bateria"
+    },
+    {
+     "n": 3,
+     "pino": "rele_carga.comando",
+     "fio": "f_rele_comando"
+    },
+    {
+     "n": 4,
+     "pino": "rele_carga.mais",
+     "fio": "f_vm_rele"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_ignicao",
+   "nome": "Conector da chave, 4 vias",
+   "vias": 4,
+   "onde": "Na frente, atrás da tampa dianteira, no lado direito",
+   "fonte": "p. 1-23, 19-23 e p. 20-3",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_chave_fusivel2"
+    },
+    {
+     "n": 2,
+     "fio": "f_fusivel_chave"
+    },
+    {
+     "n": 3,
+     "fio": "f_chave_ptaz"
+    },
+    {
+     "n": 4,
+     "fio": "f_vm_chave"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_guidao_branco",
+   "nome": "Conector branco do guidão, 9 vias",
+   "vias": 9,
+   "onde": "Na frente, atrás da tampa dianteira, abaixo da bateria, no lado esquerdo",
+   "fonte": "p. 1-21 e p. 20-3",
+   "cor": "branco",
+   "pinos": [
+    {
+     "n": 2,
+     "fio": "f_farol_terra"
+    },
+    {
+     "n": 3,
+     "fio": "f_painel_terra"
+    },
+    {
+     "n": 4,
+     "fio": "f_dir_desce"
+    },
+    {
+     "n": 5,
+     "fio": "f_freio_diant"
+    },
+    {
+     "n": 6,
+     "fio": "f_luzes_frente"
+    },
+    {
+     "n": 7,
+     "fio": "f_neutro_desce"
+    },
+    {
+     "n": 8,
+     "fio": "f_esq_tras"
+    },
+    {
+     "n": 9,
+     "fio": "f_buzina_mais"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_guidao_preto",
+   "nome": "Conector preto do guidão, 9 vias",
+   "vias": 9,
+   "onde": "Na frente, atrás da tampa dianteira, abaixo da bateria, no lado esquerdo",
+   "fonte": "p. 1-21 e p. 20-3",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_partida_botao"
+    },
+    {
+     "n": 5,
+     "fio": "f_pt_guidao"
+    },
+    {
+     "n": 6,
+     "fio": "f_painel_injecao"
+    },
+    {
+     "n": 7,
+     "fio": "f_nivel_sinal"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_comutador",
+   "nome": "Conector do comutador do farol, 3 vias",
+   "vias": 3,
+   "onde": "No guidão, atrás do painel, no lado esquerdo",
+   "fonte": "p. 1-19, 19-24 e p. 20-3",
+   "componente": "comutador_farol",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "comutador_farol.lo",
+     "fio": "f_farol_baixo"
+    },
+    {
+     "n": 2,
+     "pino": "comutador_farol.hi",
+     "fio": "f_farol_alto1"
+    },
+    {
+     "n": 3,
+     "pino": "comutador_farol.hl",
+     "fio": "f_luzes_comutador"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_int_setas",
+   "nome": "Conector do interruptor das setas, 3 vias",
+   "vias": 3,
+   "onde": "No guidão, atrás do painel, no lado esquerdo",
+   "fonte": "p. 1-19, 19-24 e p. 20-3",
+   "componente": "interruptor_setas",
+   "cor": "vermelho",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "interruptor_setas.r",
+     "fio": "f_dir_saida"
+    },
+    {
+     "n": 2,
+     "pino": "interruptor_setas.l",
+     "fio": "f_esq_saida"
+    },
+    {
+     "n": 3,
+     "pino": "interruptor_setas.w",
+     "fio": "f_rele_interruptor"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_int_buzina",
+   "nome": "Conector do botão da buzina, 3 vias",
+   "vias": 3,
+   "onde": "No guidão, atrás do painel, no lado esquerdo",
+   "fonte": "p. 1-19, 19-24 e p. 20-3",
+   "componente": "interruptor_buzina",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "interruptor_buzina.bat",
+     "fio": "f_pt_buzina"
+    },
+    {
+     "n": 3,
+     "pino": "interruptor_buzina.ho",
+     "fio": "f_buzina_mais"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_int_partida",
+   "nome": "Conector do botão de partida, 3 vias",
+   "vias": 3,
+   "onde": "No guidão, atrás do painel, no lado direito",
+   "fonte": "p. 1-19, 19-24 e p. 20-3",
+   "componente": "interruptor_partida",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "interruptor_partida.e",
+     "fio": "f_partida_neutro"
+    },
+    {
+     "n": 3,
+     "pino": "interruptor_partida.st",
+     "fio": "f_partida_botao"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_farol",
+   "nome": "Conector do farol, 3 vias",
+   "vias": 3,
+   "onde": "No guidão, atrás do painel, perto do farol",
+   "fonte": "p. 1-19, 16-11 e p. 20-3",
+   "cor": "branco",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_farol_alto2"
+    },
+    {
+     "n": 2,
+     "fio": "f_farol_baixo"
+    },
+    {
+     "n": 3,
+     "fio": "f_farol_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_rele_setas",
+   "nome": "Conector do relé das setas, 2 vias",
+   "vias": 2,
+   "onde": "No próprio relé, atrás do painel",
+   "fonte": "p. 1-19, 19-32 e p. 20-3",
+   "componente": "rele_setas",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "rele_setas.entrada",
+     "fio": "f_pt_rele_setas"
+    },
+    {
+     "n": 2,
+     "pino": "rele_setas.saida",
+     "fio": "f_rele_interruptor"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_freio_diant",
+   "nome": "Terminais do freio dianteiro",
+   "vias": 2,
+   "onde": "No guidão, atrás do painel, no lado direito",
+   "fonte": "p. 1-19, 19-25 e p. 20-3",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_pt_freio_diant"
+    },
+    {
+     "n": 2,
+     "fio": "f_freio_diant"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_seta_esq",
+   "nome": "Conector da seta dianteira esquerda, 2 vias",
+   "vias": 2,
+   "onde": "Na frente, atrás da tampa dianteira, no lado esquerdo",
+   "fonte": "p. 1-21 e p. 20-3",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_seta_de_terra"
+    },
+    {
+     "n": 2,
+     "fio": "f_esq_frente"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_seta_dir",
+   "nome": "Conector da seta dianteira direita, 2 vias",
+   "vias": 2,
+   "onde": "Na frente, atrás da tampa dianteira, no lado direito",
+   "fonte": "p. 1-23 e p. 20-3",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_dir_frente"
+    },
+    {
+     "n": 2,
+     "fio": "f_seta_dd_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_motor",
+   "nome": "Conector do alternador, do sensor de rotação e do ponto morto, 6 vias",
+   "vias": 6,
+   "onde": "Acima do motor, no lado direito, atrás do protetor de pernas",
+   "fonte": "p. 1-27, 16-9, 17-7 e p. 20-3",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 2,
+     "fio": "f_neutro"
+    },
+    {
+     "n": 3,
+     "fio": "f_ckp_b"
+    },
+    {
+     "n": 4,
+     "fio": "f_ckp_a"
+    },
+    {
+     "n": 5,
+     "fio": "f_alternador_regulador"
+    },
+    {
+     "n": 6,
+     "fio": "f_alternador_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_sensores",
+   "nome": "Conector da unidade de sensores, 5 vias",
+   "vias": 5,
+   "onde": "No corpo do acelerador, no lado direito",
+   "fonte": "p. 1-27, 6-8, 6-15 e p. 20-3",
+   "componente": "unidade_sensores",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "unidade_sensores.alimentacao",
+     "fio": "f_unidade_mais"
+    },
+    {
+     "n": 2,
+     "pino": "unidade_sensores.tp",
+     "fio": "f_tp_sinal"
+    },
+    {
+     "n": 3,
+     "pino": "unidade_sensores.map",
+     "fio": "f_map_sinal"
+    },
+    {
+     "n": 4,
+     "pino": "unidade_sensores.iat",
+     "fio": "f_iat_sinal"
+    },
+    {
+     "n": 5,
+     "pino": "unidade_sensores.terra",
+     "fio": "f_unidade_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_injetor",
+   "nome": "Conector do bico, 2 vias",
+   "vias": 2,
+   "onde": "No próprio bico",
+   "fonte": "p. 1-28, 6-8 e p. 20-3",
+   "componente": "injetor",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "injetor.comando",
+     "fio": "f_injetor_comando"
+    },
+    {
+     "n": 2,
+     "pino": "injetor.mais",
+     "fio": "f_injetor_mais"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_eot",
+   "nome": "Conector do sensor de temperatura, 2 vias",
+   "vias": 2,
+   "onde": "Embaixo do motor, no lado esquerdo",
+   "fonte": "p. 1-28, 6-8 e p. 20-3",
+   "componente": "sensor_eot",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "sensor_eot.sinal",
+     "fio": "f_eot_sinal"
+    },
+    {
+     "n": 2,
+     "pino": "sensor_eot.terra",
+     "fio": "f_eot_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_inclinacao",
+   "nome": "Conector do sensor de inclinação, 3 vias",
+   "vias": 3,
+   "onde": "No próprio sensor, debaixo do porta-objetos",
+   "fonte": "p. 1-28, 6-45 e p. 20-3",
+   "componente": "sensor_inclinacao",
+   "cor": "cinza",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "sensor_inclinacao.alimentacao",
+     "fio": "f_inclinacao_mais"
+    },
+    {
+     "n": 2,
+     "pino": "sensor_inclinacao.sinal",
+     "fio": "f_inclinacao_sinal"
+    },
+    {
+     "n": 3,
+     "pino": "sensor_inclinacao.terra",
+     "fio": "f_inclinacao_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_o2",
+   "nome": "Conector do sensor de oxigênio, 2 vias",
+   "vias": 2,
+   "onde": "Acima do motor, no lado direito, atrás do protetor de pernas",
+   "fonte": "p. 1-27, 6-8 e p. 20-3",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 2,
+     "fio": "f_o2_sinal"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_bomba",
+   "nome": "Conector da bomba, 5 vias",
+   "vias": 5,
+   "onde": "Em cima da bomba, debaixo do banco",
+   "fonte": "p. 6-32, 19-29 e p. 20-3",
+   "cor": "branco",
+   "pinos": [
+    {
+     "n": 2,
+     "fio": "f_nivel_sinal"
+    },
+    {
+     "n": 3,
+     "fio": "f_nivel_terra"
+    },
+    {
+     "n": 4,
+     "fio": "f_bomba_mais"
+    },
+    {
+     "n": 5,
+     "fio": "f_bomba_comando"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_dlc",
+   "nome": "Conector de diagnóstico, 4 vias",
+   "vias": 4,
+   "onde": "Atrás do porta-objetos, perto do módulo",
+   "fonte": "p. 6-9, 6-11 e p. 20-3",
+   "componente": "dlc",
+   "cor": "vermelho",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "dlc.mais",
+     "fio": "f_dlc_mais"
+    },
+    {
+     "n": 2,
+     "pino": "dlc.dados",
+     "fio": "f_dlc_dados"
+    },
+    {
+     "n": 3,
+     "pino": "dlc.scs",
+     "fio": "f_dlc_scs"
+    },
+    {
+     "n": 4,
+     "pino": "dlc.terra",
+     "fio": "f_dlc_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_freio_tras",
+   "nome": "Conector do freio traseiro, 2 vias",
+   "vias": 2,
+   "onde": "Debaixo do porta-objetos, no lado direito",
+   "fonte": "p. 19-26 e p. 20-3",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_freio_tras_b"
+    },
+    {
+     "n": 2,
+     "fio": "f_pt_freio_tras"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_traseiro",
+   "nome": "Conector da traseira, 6 vias",
+   "vias": 6,
+   "onde": "Na traseira, debaixo da carenagem",
+   "fonte": "p. 19-10 e p. 20-3",
+   "cor": "natural",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_dir_tras"
+    },
+    {
+     "n": 2,
+     "fio": "f_freio_lanterna"
+    },
+    {
+     "n": 3,
+     "fio": "f_terra_54"
+    },
+    {
+     "n": 4,
+     "fio": "f_luzes_lanterna"
+    },
+    {
+     "n": 5,
+     "fio": "f_esq_tras"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  }
+ ],
+ "emendas": [
+  {
+   "id": "e_vm",
+   "nome": "Emenda vermelha, chave e relé de carga",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vmbr",
+   "nome": "Emenda vermelho/branco, regulador e relé de carga",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_ptaz_1",
+   "nome": "Emenda preto/azul, módulo e diagnóstico",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_ptaz_2",
+   "nome": "Emenda preto/azul, bobina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_ptaz_3",
+   "nome": "Emenda preto/azul, bico e bomba",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_pt_1",
+   "nome": "Emenda preta, painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_pt_2",
+   "nome": "Emenda preta, freio traseiro e relé de partida",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_pt",
+   "nome": "Emenda preta do chicote do guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_vd",
+   "nome": "Emenda verde do chicote do guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_ac",
+   "nome": "Emenda azul-claro do chicote do guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_lr",
+   "nome": "Emenda laranja do chicote do guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_am",
+   "nome": "Emenda amarela do chicote do guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_az",
+   "nome": "Emenda azul do farol alto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_painel_vcvm",
+   "nome": "Emenda verde-claro/vermelho do chicote do guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vcvm",
+   "nome": "Emenda verde-claro/vermelho do ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_am",
+   "nome": "Emenda amarela, saída do regulador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_ac",
+   "nome": "Emenda azul-claro, seta dianteira direita",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vdam",
+   "nome": "Emenda verde/amarelo dos freios",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vd_1",
+   "nome": "Emenda verde do painel e da boia",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vd_2",
+   "nome": "Emenda verde da seta direita e da buzina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vd_3",
+   "nome": "Emenda verde do módulo e da traseira",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vd_4",
+   "nome": "Emenda verde do alternador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vd_5",
+   "nome": "Emenda verde da lanterna e das setas",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vdpt",
+   "nome": "Emenda verde/preto do módulo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_amvm",
+   "nome": "Emenda amarelo/vermelho dos sensores",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vdbr_1",
+   "nome": "Emenda verde/branco da unidade de sensores",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "e_vdbr_2",
+   "nome": "Emenda verde/branco dos outros sensores",
+   "fonte": "p. 20-3"
+  }
+ ],
+ "fios": [
+  {
+   "id": "f_bat_rele",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "bateria.mais",
+   "para": "rele_partida.bateria",
+   "funcao": "Cabo grosso do positivo da bateria. O manual não diz a cor deste cabo: no diagrama ele é só um traço grosso.",
+   "fonte": "p. 1-21 e p. 20-3",
+   "grosso": true,
+   "cor_estimada": true
+  },
+  {
+   "id": "f_rele_motor",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "rele_partida.motor",
+   "para": "motor_partida.mais",
+   "funcao": "Cabo grosso do motor de partida. O manual não diz a cor deste cabo: no diagrama ele é só um traço grosso.",
+   "fonte": "p. 1-21, 1-27 e p. 20-3",
+   "grosso": true,
+   "cor_estimada": true
+  },
+  {
+   "id": "f_bat_terra",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "bateria.menos",
+   "para": "terra_motor.cabo",
+   "funcao": "Cabo grosso do negativo da bateria, até o motor. O manual não diz a cor deste cabo: no diagrama ele é só um traço grosso.",
+   "fonte": "p. 1-24, 1-27, 18-6 e p. 20-3",
+   "grosso": true,
+   "cor_estimada": true
+  },
+  {
+   "id": "f_fusivel_chave",
+   "cores": [
+    "vermelho",
+    "azul"
+   ],
+   "sigla": "VM/AZ",
+   "de": "fusivel_principal.saida_chave",
+   "para": "interruptor_ignicao.bat2",
+   "passa": [
+    "con_rele_partida",
+    "con_ignicao"
+   ],
+   "funcao": "Energia da bateria até a chave, para o painel e os sinais",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_fusivel_carga",
+   "cores": [
+    "vermelho",
+    "branco"
+   ],
+   "sigla": "VM/BR",
+   "de": "fusivel_principal.saida_carga",
+   "para": "e_vmbr",
+   "passa": [
+    "con_rele_partida"
+   ],
+   "funcao": "Liga a bateria ao regulador e ao relé de carga",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_regulador_bateria",
+   "cores": [
+    "vermelho",
+    "branco"
+   ],
+   "sigla": "VM/BR",
+   "de": "e_vmbr",
+   "para": "regulador_retificador.bateria",
+   "funcao": "Energia da bateria para o regulador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_rele_bateria",
+   "cores": [
+    "vermelho",
+    "branco"
+   ],
+   "sigla": "VM/BR",
+   "de": "e_vmbr",
+   "para": "rele_carga.bateria",
+   "funcao": "Por aqui a carga chega à bateria",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_regulador_rele",
+   "cores": [
+    "vermelho",
+    "amarelo"
+   ],
+   "sigla": "VM/AM",
+   "de": "regulador_retificador.rele",
+   "para": "rele_carga.regulador",
+   "funcao": "Leva a carga do regulador até o relé",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_regulador_vm",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "regulador_retificador.saida",
+   "para": "e_vm",
+   "funcao": "Energia para a injeção, a ignição e o relé de carga",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_vm_chave",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "e_vm",
+   "para": "interruptor_ignicao.bat1",
+   "passa": [
+    "con_ignicao"
+   ],
+   "funcao": "Energia para a injeção e a ignição, até a chave",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_vm_rele",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "e_vm",
+   "para": "rele_carga.mais",
+   "funcao": "Alimenta a bobina do relé de carga",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_rele_comando",
+   "cores": [
+    "amarelo",
+    "verde"
+   ],
+   "sigla": "AM/VD",
+   "de": "rele_carga.comando",
+   "para": "ecm.7",
+   "funcao": "O módulo liga o relé de carga por este fio, fechando para o terra",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_alternador_regulador",
+   "cores": [
+    "branco"
+   ],
+   "sigla": "BR",
+   "de": "alternador.carga",
+   "para": "regulador_retificador.carga",
+   "passa": [
+    "con_motor"
+   ],
+   "funcao": "Corrente alternada do alternador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_alternador_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "alternador.terra",
+   "para": "e_vd_4",
+   "passa": [
+    "con_motor"
+   ],
+   "funcao": "Terra da bobina do alternador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_regulador_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "regulador_retificador.terra",
+   "para": "terra_chassi.t4",
+   "funcao": "Terra do regulador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ecm_pg1",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "ecm.9",
+   "para": "e_vd_3",
+   "funcao": "Terra de força do módulo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ecm_pg2",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "ecm.10",
+   "para": "terra_chassi.t2",
+   "funcao": "Terra de força do módulo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ecm_lg",
+   "cores": [
+    "verde",
+    "preto"
+   ],
+   "sigla": "VD/PT",
+   "de": "ecm.2",
+   "para": "e_vdpt",
+   "funcao": "Terra dos circuitos internos do módulo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dlc_terra",
+   "cores": [
+    "verde",
+    "preto"
+   ],
+   "sigla": "VD/PT",
+   "de": "dlc.terra",
+   "para": "e_vdpt",
+   "funcao": "Terra do conector de diagnóstico",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_vdpt_terra",
+   "cores": [
+    "verde",
+    "preto"
+   ],
+   "sigla": "VD/PT",
+   "de": "e_vdpt",
+   "para": "terra_chassi.t2",
+   "funcao": "Terra do módulo e do diagnóstico",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_chave_ptaz",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "interruptor_ignicao.vo1",
+   "para": "e_ptaz_1",
+   "passa": [
+    "con_ignicao"
+   ],
+   "funcao": "Energia da chave para a injeção e a ignição",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ecm_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "ecm.1",
+   "funcao": "Alimenta o módulo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dlc_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "dlc.mais",
+   "funcao": "Alimenta o conector de diagnóstico",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ptaz_12",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "e_ptaz_2",
+   "funcao": "Segue a linha preto/azul",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_bobina_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_2",
+   "para": "bobina.mais",
+   "funcao": "Alimenta a bobina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ptaz_23",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_2",
+   "para": "e_ptaz_3",
+   "funcao": "Segue a linha preto/azul",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_injetor_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_3",
+   "para": "injetor.mais",
+   "funcao": "Alimenta o bico",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_bomba_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_3",
+   "para": "bomba_combustivel.mais",
+   "passa": [
+    "con_bomba"
+   ],
+   "funcao": "Alimenta a bomba",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_bomba_comando",
+   "cores": [
+    "marrom"
+   ],
+   "sigla": "MR",
+   "de": "bomba_combustivel.comando",
+   "para": "ecm.8",
+   "passa": [
+    "con_bomba"
+   ],
+   "funcao": "O módulo liga a bomba por este fio, fechando para o terra",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_injetor_comando",
+   "cores": [
+    "rosa",
+    "branco"
+   ],
+   "sigla": "RS/BR",
+   "de": "injetor.comando",
+   "para": "ecm.16",
+   "funcao": "O módulo abre o bico por este fio, fechando para o terra",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_bobina_comando",
+   "cores": [
+    "rosa",
+    "azul"
+   ],
+   "sigla": "RS/AZ",
+   "de": "bobina.comando",
+   "para": "ecm.11",
+   "funcao": "O módulo comanda a faísca por este fio",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_cabo_vela",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "bobina.alta",
+   "para": "vela.terminal",
+   "funcao": "Cabo de vela, alta tensão",
+   "fonte": "p. 1-28 e 17-8"
+  },
+  {
+   "id": "f_ckp_a",
+   "cores": [
+    "azul",
+    "amarelo"
+   ],
+   "sigla": "AZ/AM",
+   "de": "sensor_ckp.sinal_a",
+   "para": "ecm.12",
+   "passa": [
+    "con_motor"
+   ],
+   "funcao": "Sinal do sensor de rotação",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ckp_b",
+   "cores": [
+    "branco",
+    "amarelo"
+   ],
+   "sigla": "BR/AM",
+   "de": "sensor_ckp.sinal_b",
+   "para": "ecm.23",
+   "passa": [
+    "con_motor"
+   ],
+   "funcao": "Outra ponta do sensor de rotação",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_sensores_mais",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "ecm.6",
+   "para": "e_amvm",
+   "funcao": "Os 5 V que o módulo manda para os sensores",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_unidade_mais",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "e_amvm",
+   "para": "unidade_sensores.alimentacao",
+   "funcao": "5 V da unidade de sensores",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_inclinacao_mais",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "e_amvm",
+   "para": "sensor_inclinacao.alimentacao",
+   "funcao": "5 V do sensor de inclinação",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_tp_sinal",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "unidade_sensores.tp",
+   "para": "ecm.5",
+   "funcao": "Sinal do acelerador",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_map_sinal",
+   "cores": [
+    "verde_claro",
+    "amarelo"
+   ],
+   "sigla": "VC/AM",
+   "de": "unidade_sensores.map",
+   "para": "ecm.27",
+   "funcao": "Sinal da pressão do ar na admissão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_iat_sinal",
+   "cores": [
+    "cinza",
+    "azul"
+   ],
+   "sigla": "CZ/AZ",
+   "de": "unidade_sensores.iat",
+   "para": "ecm.14",
+   "funcao": "Sinal da temperatura do ar",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_unidade_terra",
+   "cores": [
+    "verde",
+    "branco"
+   ],
+   "sigla": "VD/BR",
+   "de": "unidade_sensores.terra",
+   "para": "e_vdbr_1",
+   "funcao": "Terra da unidade de sensores",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_sensores_terra",
+   "cores": [
+    "verde",
+    "branco"
+   ],
+   "sigla": "VD/BR",
+   "de": "e_vdbr_1",
+   "para": "ecm.4",
+   "funcao": "Terra de todos os sensores, até o módulo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_vdbr_21",
+   "cores": [
+    "verde",
+    "branco"
+   ],
+   "sigla": "VD/BR",
+   "de": "e_vdbr_2",
+   "para": "e_vdbr_1",
+   "funcao": "Junta o terra dos sensores",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_eot_sinal",
+   "cores": [
+    "amarelo",
+    "azul"
+   ],
+   "sigla": "AM/AZ",
+   "de": "sensor_eot.sinal",
+   "para": "ecm.24",
+   "funcao": "Sinal da temperatura do óleo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_eot_terra",
+   "cores": [
+    "verde",
+    "branco"
+   ],
+   "sigla": "VD/BR",
+   "de": "sensor_eot.terra",
+   "para": "e_vdbr_2",
+   "funcao": "Terra do sensor de temperatura",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_inclinacao_sinal",
+   "cores": [
+    "vermelho",
+    "azul"
+   ],
+   "sigla": "VM/AZ",
+   "de": "sensor_inclinacao.sinal",
+   "para": "ecm.26",
+   "funcao": "Sinal da inclinação da moto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_inclinacao_terra",
+   "cores": [
+    "verde",
+    "branco"
+   ],
+   "sigla": "VD/BR",
+   "de": "sensor_inclinacao.terra",
+   "para": "e_vdbr_2",
+   "funcao": "Terra do sensor de inclinação",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_o2_sensor",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "sensor_oxigenio.sinal",
+   "para": "con_o2.2",
+   "funcao": "Fio do próprio sensor",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_o2_sinal",
+   "cores": [
+    "preto",
+    "branco"
+   ],
+   "sigla": "PT/BR",
+   "de": "con_o2.2",
+   "para": "ecm.3",
+   "funcao": "Sinal do sensor de oxigênio",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dlc_scs",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "dlc.scs",
+   "para": "ecm.15",
+   "funcao": "Linha para ler os códigos de falha",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dlc_dados",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "dlc.dados",
+   "para": "ecm.30",
+   "funcao": "Conversa entre o módulo e o scanner",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_chave_fusivel2",
+   "cores": [
+    "preto",
+    "vermelho"
+   ],
+   "sigla": "PT/VM",
+   "de": "interruptor_ignicao.vo2",
+   "para": "fusivel_secundario.entrada",
+   "passa": [
+    "con_ignicao"
+   ],
+   "funcao": "Energia da chave até o fusível secundário",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_saida",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "fusivel_secundario.saida",
+   "para": "e_pt_1",
+   "funcao": "Energia do painel, dos sinais e do comando da partida",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_guidao",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt_1",
+   "para": "e_painel_pt",
+   "passa": [
+    "con_guidao_preto"
+   ],
+   "funcao": "Leva a energia para o guidão e o painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_12",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt_1",
+   "para": "e_pt_2",
+   "funcao": "Segue a linha preta",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_rele_partida",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt_2",
+   "para": "rele_partida.bobina_mais",
+   "passa": [
+    "con_rele_partida"
+   ],
+   "funcao": "Alimenta a bobina do relé de partida",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_freio_tras",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt_2",
+   "para": "interruptor_freio_tras.entrada",
+   "passa": [
+    "con_freio_tras"
+   ],
+   "funcao": "Alimenta o interruptor do freio traseiro",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_medidor",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_painel_pt",
+   "para": "medidor_combustivel.mais",
+   "funcao": "Alimenta o medidor de combustível",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_neutro",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_painel_pt",
+   "para": "luz_neutro.mais",
+   "funcao": "Alimenta a luz do ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_injecao",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_painel_pt",
+   "para": "luz_injecao.mais",
+   "funcao": "Alimenta a luz da injeção",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_freio_diant",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_painel_pt",
+   "para": "interruptor_freio_diant.entrada",
+   "passa": [
+    "con_freio_diant"
+   ],
+   "funcao": "Alimenta o interruptor do freio dianteiro",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_rele_setas",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_painel_pt",
+   "para": "rele_setas.entrada",
+   "funcao": "Alimenta o relé das setas",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_pt_buzina",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_painel_pt",
+   "para": "interruptor_buzina.bat",
+   "funcao": "Alimenta o botão da buzina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_partida_botao",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "rele_partida.bobina_comando",
+   "para": "interruptor_partida.st",
+   "passa": [
+    "con_rele_partida",
+    "con_guidao_preto"
+   ],
+   "funcao": "Do relé de partida até o botão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_partida_neutro",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "interruptor_partida.e",
+   "para": "e_painel_vcvm",
+   "funcao": "Do botão de partida até a linha do ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_painel_neutro",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "luz_neutro.comando",
+   "para": "e_painel_vcvm",
+   "funcao": "Da luz até a linha do ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_neutro_desce",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "e_painel_vcvm",
+   "para": "e_vcvm",
+   "passa": [
+    "con_guidao_branco"
+   ],
+   "funcao": "Linha do ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_neutro",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "e_vcvm",
+   "para": "interruptor_neutro.sinal",
+   "passa": [
+    "con_motor"
+   ],
+   "funcao": "Vai até o interruptor do ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_ecm_neutro",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "ecm.29",
+   "para": "e_vcvm",
+   "funcao": "Avisa o módulo que está em ponto morto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_painel_injecao",
+   "cores": [
+    "branco",
+    "azul"
+   ],
+   "sigla": "BR/AZ",
+   "de": "luz_injecao.comando",
+   "para": "ecm.18",
+   "passa": [
+    "con_guidao_preto"
+   ],
+   "funcao": "O módulo acende a luz da injeção",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_nivel_sinal",
+   "cores": [
+    "amarelo",
+    "branco"
+   ],
+   "sigla": "AM/BR",
+   "de": "medidor_combustivel.sinal",
+   "para": "sensor_nivel.sinal",
+   "passa": [
+    "con_guidao_preto",
+    "con_bomba"
+   ],
+   "funcao": "Liga o medidor à boia do tanque",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_nivel_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "sensor_nivel.terra",
+   "para": "e_vd_1",
+   "passa": [
+    "con_bomba"
+   ],
+   "funcao": "Terra da boia",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luzes_saida",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "regulador_retificador.lamp",
+   "para": "e_am",
+   "funcao": "Energia das luzes, só com o motor funcionando",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luzes_frente",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_am",
+   "para": "e_painel_am",
+   "passa": [
+    "con_guidao_branco"
+   ],
+   "funcao": "Leva a energia das luzes para o guidão",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luzes_lanterna",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_am",
+   "para": "lanterna.lanterna",
+   "passa": [
+    "con_traseiro"
+   ],
+   "funcao": "Alimenta a lanterna",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luzes_comutador",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_painel_am",
+   "para": "comutador_farol.hl",
+   "funcao": "Alimenta o comutador do farol",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luzes_painel",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_painel_am",
+   "para": "luz_painel.mais",
+   "funcao": "Alimenta uma lâmpada do painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luzes_painel2",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_painel_am",
+   "para": "luz_painel.mais2",
+   "funcao": "Alimenta a outra lâmpada do painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_farol_baixo",
+   "cores": [
+    "branco"
+   ],
+   "sigla": "BR",
+   "de": "comutador_farol.lo",
+   "para": "farol.baixo",
+   "passa": [
+    "con_farol"
+   ],
+   "funcao": "Farol baixo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_farol_alto1",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "comutador_farol.hi",
+   "para": "e_painel_az",
+   "funcao": "Farol alto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_farol_alto2",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "e_painel_az",
+   "para": "farol.alto",
+   "passa": [
+    "con_farol"
+   ],
+   "funcao": "Farol alto, até a lâmpada",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_farol_alto_painel",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "e_painel_az",
+   "para": "luz_farol_alto.mais",
+   "funcao": "Acende a luz do farol alto no painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_farol_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "farol.terra",
+   "para": "terra_chassi.t4",
+   "passa": [
+    "con_farol",
+    "con_guidao_branco"
+   ],
+   "funcao": "Terra do farol",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_medidor_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "medidor_combustivel.terra",
+   "para": "e_painel_vd",
+   "funcao": "Terra: medidor",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luz_dir_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "luz_seta_dir.terra",
+   "para": "e_painel_vd",
+   "funcao": "Terra: luz da seta direita",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_luz_esq_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "luz_seta_esq.terra",
+   "para": "e_painel_vd",
+   "funcao": "Terra: luz da seta esquerda",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_painel_luz_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "luz_painel.terra",
+   "para": "e_painel_vd",
+   "funcao": "Terra: iluminação do painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_painel_luz_terra2",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "luz_painel.terra2",
+   "para": "e_painel_vd",
+   "funcao": "Terra: iluminação do painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_painel_alto_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "luz_farol_alto.terra",
+   "para": "e_painel_vd",
+   "funcao": "Terra: luz do farol alto",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_painel_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_painel_vd",
+   "para": "e_vd_1",
+   "passa": [
+    "con_guidao_branco"
+   ],
+   "funcao": "Terra do painel e da seta dianteira esquerda",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_frente_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_1",
+   "para": "terra_chassi.t1",
+   "funcao": "Terra do painel, da seta dianteira esquerda e da boia",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_seta_de_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_diant_esq.terra",
+   "para": "e_painel_vd",
+   "passa": [
+    "con_seta_esq"
+   ],
+   "funcao": "Terra da seta",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_seta_dd_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_diant_dir.terra",
+   "para": "e_vd_2",
+   "passa": [
+    "con_seta_dir"
+   ],
+   "funcao": "Terra da seta",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dir_buzina_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_2",
+   "para": "terra_chassi.t3",
+   "funcao": "Terra da seta dianteira direita e da buzina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_traseira_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_3",
+   "para": "terra_chassi.t3",
+   "funcao": "Terra do módulo, do alternador e da traseira",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_terra_43",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_4",
+   "para": "e_vd_3",
+   "funcao": "Junta o terra do alternador e da traseira",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_terra_54",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_5",
+   "para": "e_vd_4",
+   "passa": [
+    "con_traseiro"
+   ],
+   "funcao": "Terra da lanterna e das setas traseiras",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_lanterna_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "lanterna.terra",
+   "para": "e_vd_5",
+   "funcao": "Terra da lanterna e do freio",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_seta_td_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_tras_dir.terra",
+   "para": "e_vd_5",
+   "funcao": "Terra da seta",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_seta_te_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_tras_esq.terra",
+   "para": "e_vd_5",
+   "funcao": "Terra da seta",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_rele_interruptor",
+   "cores": [
+    "cinza"
+   ],
+   "sigla": "CZ",
+   "de": "rele_setas.saida",
+   "para": "interruptor_setas.w",
+   "funcao": "Corrente que pisca",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dir_saida",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "interruptor_setas.r",
+   "para": "e_painel_ac",
+   "funcao": "Lado direito",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dir_painel",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_painel_ac",
+   "para": "luz_seta_dir.mais",
+   "funcao": "Luz da seta direita no painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dir_desce",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_painel_ac",
+   "para": "e_ac",
+   "passa": [
+    "con_guidao_branco"
+   ],
+   "funcao": "Segue o lado direito",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dir_frente",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_ac",
+   "para": "seta_diant_dir.mais",
+   "passa": [
+    "con_seta_dir"
+   ],
+   "funcao": "Seta dianteira direita",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_dir_tras",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_ac",
+   "para": "seta_tras_dir.mais",
+   "passa": [
+    "con_traseiro"
+   ],
+   "funcao": "Seta traseira direita",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_esq_saida",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "interruptor_setas.l",
+   "para": "e_painel_lr",
+   "funcao": "Lado esquerdo",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_esq_painel",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "e_painel_lr",
+   "para": "luz_seta_esq.mais",
+   "funcao": "Luz da seta esquerda no painel",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_esq_frente",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "e_painel_lr",
+   "para": "seta_diant_esq.mais",
+   "passa": [
+    "con_seta_esq"
+   ],
+   "funcao": "Seta dianteira esquerda",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_esq_tras",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "e_painel_lr",
+   "para": "seta_tras_esq.mais",
+   "passa": [
+    "con_guidao_branco",
+    "con_traseiro"
+   ],
+   "funcao": "Seta traseira esquerda",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_buzina_mais",
+   "cores": [
+    "verde_claro"
+   ],
+   "sigla": "VC",
+   "de": "interruptor_buzina.ho",
+   "para": "buzina.mais",
+   "passa": [
+    "con_guidao_branco"
+   ],
+   "funcao": "Leva a energia até a buzina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_buzina_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "buzina.menos",
+   "para": "e_vd_2",
+   "funcao": "Terra da buzina",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_freio_diant",
+   "cores": [
+    "verde",
+    "amarelo"
+   ],
+   "sigla": "VD/AM",
+   "de": "interruptor_freio_diant.saida",
+   "para": "e_vdam",
+   "passa": [
+    "con_freio_diant",
+    "con_guidao_branco"
+   ],
+   "funcao": "Sinal do freio dianteiro",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_freio_tras_a",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "interruptor_freio_tras.saida",
+   "para": "con_freio_tras.1",
+   "funcao": "Do interruptor até o conector. Depois dele o fio muda de cor",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_freio_tras_b",
+   "cores": [
+    "verde",
+    "amarelo"
+   ],
+   "sigla": "VD/AM",
+   "de": "con_freio_tras.1",
+   "para": "e_vdam",
+   "funcao": "Sinal do freio traseiro",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "f_freio_lanterna",
+   "cores": [
+    "verde",
+    "amarelo"
+   ],
+   "sigla": "VD/AM",
+   "de": "e_vdam",
+   "para": "lanterna.freio",
+   "passa": [
+    "con_traseiro"
+   ],
+   "funcao": "Acende a luz de freio",
+   "fonte": "p. 20-3"
+  }
+ ],
+ "circuitos": [
+  {
+   "id": "partida",
+   "nome": "Partida elétrica",
+   "resumo": "O botão liga o relé, e o relé liga o motor de partida. Também há pedal.",
+   "passos": [
+    {
+     "texto": "Com a chave ligada, a energia da bateria passa pelos dois fusíveis e espera no relé de partida.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_fusivel2",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_12",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_rele_partida",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Outra linha passa pelo regulador e acorda o módulo.",
+     "acende": [
+      "regulador_retificador",
+      "interruptor_ignicao",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_fusivel_carga",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_bateria",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_vm",
+       "sentido": 1
+      },
+      {
+       "id": "f_vm_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_ptaz",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_lg",
+       "sentido": 1
+      },
+      {
+       "id": "f_vdpt_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo liga a bomba por cerca de 2 segundos para dar pressão à gasolina.",
+     "acende": [
+      "bomba_combustivel",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ptaz_12",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_23",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_comando",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Você aperta o botão. A corrente da bobina do relé só acha o terra se a moto estiver em ponto morto.",
+     "acende": [
+      "rele_partida",
+      "interruptor_partida",
+      "interruptor_neutro"
+     ],
+     "fios": [
+      {
+       "id": "f_partida_botao",
+       "sentido": 1
+      },
+      {
+       "id": "f_partida_neutro",
+       "sentido": 1
+      },
+      {
+       "id": "f_neutro_desce",
+       "sentido": 1
+      },
+      {
+       "id": "f_neutro",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O relé fecha e o cabo grosso leva a corrente até o motor de partida. A volta é pelo cabo negativo.",
+     "acende": [
+      "rele_partida",
+      "motor_partida",
+      "terra_motor",
+      "bateria"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_motor",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_terra",
+       "sentido": -1
+      }
+     ]
+    },
+    {
+     "texto": "O sensor de rotação avisa o módulo que o motor está girando.",
+     "acende": [
+      "sensor_ckp",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ckp_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_ckp_b",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo abre o bico e a gasolina entra.",
+     "acende": [
+      "injetor",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ptaz_23",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_comando",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo comanda a bobina, a vela solta a faísca e o motor pega.",
+     "acende": [
+      "bobina",
+      "ecm",
+      "vela"
+     ],
+     "fios": [
+      {
+       "id": "f_ptaz_12",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_comando",
+       "sentido": 1
+      },
+      {
+       "id": "f_cabo_vela",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carga",
+   "nome": "Carga",
+   "resumo": "O motor funcionando repõe a energia da bateria e alimenta as luzes.",
+   "passos": [
+    {
+     "texto": "O motor gira o rotor em volta do estator, e o alternador gera corrente alternada.",
+     "acende": [
+      "alternador"
+     ],
+     "fios": [
+      {
+       "id": "f_alternador_regulador",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "O regulador transforma em corrente contínua e segura a tensão.",
+     "acende": [
+      "regulador_retificador"
+     ],
+     "fios": [
+      {
+       "id": "f_alternador_regulador",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo liga o relé de carga, fechando o fio amarelo/verde para o terra.",
+     "acende": [
+      "rele_carga",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_regulador_vm",
+       "sentido": 1
+      },
+      {
+       "id": "f_vm_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_rele_comando",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Com o relé ligado, a carga passa por ele e pelo fusível principal e chega à bateria.",
+     "acende": [
+      "regulador_retificador",
+      "rele_carga",
+      "fusivel_principal",
+      "rele_partida",
+      "bateria"
+     ],
+     "fios": [
+      {
+       "id": "f_regulador_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_rele_bateria",
+       "sentido": -1
+      },
+      {
+       "id": "f_fusivel_carga",
+       "sentido": -1
+      },
+      {
+       "id": "f_bat_rele",
+       "sentido": -1
+      }
+     ]
+    },
+    {
+     "texto": "Ela volta para o alternador pelo cabo negativo, pelo motor e pelos fios verdes.",
+     "acende": [
+      "bateria",
+      "terra_motor",
+      "terra_chassi",
+      "alternador"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_terra",
+       "sentido": -1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": -1
+      },
+      {
+       "id": "f_terra_43",
+       "sentido": -1
+      },
+      {
+       "id": "f_alternador_terra",
+       "sentido": -1
+      }
+     ]
+    },
+    {
+     "texto": "Com a chave ligada, o regulador também alimenta a injeção e a ignição.",
+     "acende": [
+      "regulador_retificador",
+      "interruptor_ignicao",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_regulador_vm",
+       "sentido": 1
+      },
+      {
+       "id": "f_vm_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_ptaz",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Outra saída do regulador acende o farol e a lanterna. Por isso eles só acendem com o motor funcionando.",
+     "acende": [
+      "regulador_retificador",
+      "comutador_farol",
+      "lanterna",
+      "luz_painel"
+     ],
+     "fios": [
+      {
+       "id": "f_luzes_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_comutador",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_lanterna",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_painel",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_painel2",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ignicao",
+   "nome": "Ignição",
+   "resumo": "Solta a faísca na hora certa.",
+   "passos": [
+    {
+     "texto": "Com a chave ligada, a bobina recebe energia pelo fio preto/azul.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "regulador_retificador",
+      "interruptor_ignicao",
+      "bobina"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_carga",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_bateria",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_vm",
+       "sentido": 1
+      },
+      {
+       "id": "f_vm_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_ptaz",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_12",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O sensor de rotação informa a posição do virabrequim.",
+     "acende": [
+      "sensor_ckp",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ckp_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_ckp_b",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo puxa a corrente da bobina para o terra e ela se carrega.",
+     "acende": [
+      "bobina",
+      "ecm",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_bobina_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_comando",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_pg2",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_pg1",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Quando o módulo corta essa corrente, a bobina gera alta tensão e a vela solta a faísca.",
+     "acende": [
+      "ecm",
+      "bobina",
+      "vela"
+     ],
+     "fios": [
+      {
+       "id": "f_cabo_vela",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "injecao",
+   "nome": "Injeção",
+   "resumo": "Mede o motor e solta a gasolina certa.",
+   "passos": [
+    {
+     "texto": "A linha preto/azul alimenta o módulo, a bomba e o bico.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "regulador_retificador",
+      "interruptor_ignicao",
+      "ecm",
+      "injetor",
+      "bomba_combustivel"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_carga",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_bateria",
+       "sentido": 1
+      },
+      {
+       "id": "f_regulador_vm",
+       "sentido": 1
+      },
+      {
+       "id": "f_vm_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_ptaz",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_12",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_23",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo manda 5 V para a unidade de sensores e para o sensor de inclinação.",
+     "acende": [
+      "ecm",
+      "unidade_sensores",
+      "sensor_inclinacao"
+     ],
+     "fios": [
+      {
+       "id": "f_sensores_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_unidade_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_inclinacao_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_unidade_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_sensores_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_inclinacao_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_vdbr_21",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Os sensores respondem: rotação, acelerador, pressão e temperatura do ar, temperatura do óleo, inclinação e oxigênio.",
+     "acende": [
+      "sensor_ckp",
+      "unidade_sensores",
+      "sensor_eot",
+      "sensor_inclinacao",
+      "sensor_oxigenio",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ckp_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_ckp_b",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_tp_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_map_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_iat_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_eot_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_eot_terra",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_vdbr_21",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_inclinacao_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_o2_sensor",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_o2_sinal",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo liga a bomba, fechando o fio marrom para o terra.",
+     "acende": [
+      "bomba_combustivel",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_bomba_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_comando",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo abre o bico pelo tempo calculado, fechando o fio rosa/branco para o terra.",
+     "acende": [
+      "injetor",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_injetor_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_comando",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "farol",
+   "nome": "Farol e lanterna",
+   "resumo": "Ilumina com a energia do alternador, sem gastar a bateria.",
+   "passos": [
+    {
+     "texto": "Com o motor funcionando, o regulador manda energia pelo fio amarelo.",
+     "acende": [
+      "alternador",
+      "regulador_retificador"
+     ],
+     "fios": [
+      {
+       "id": "f_alternador_regulador",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_luzes_saida",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "A lanterna e as luzes do painel acendem direto.",
+     "acende": [
+      "lanterna",
+      "luz_painel"
+     ],
+     "fios": [
+      {
+       "id": "f_luzes_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_lanterna",
+       "sentido": 1
+      },
+      {
+       "id": "f_lanterna_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_54",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_43",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_painel",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_luz_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_painel2",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_luz_terra2",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "No farol baixo, o comutador manda a energia pelo fio branco.",
+     "acende": [
+      "comutador_farol",
+      "farol"
+     ],
+     "fios": [
+      {
+       "id": "f_luzes_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_comutador",
+       "sentido": 1
+      },
+      {
+       "id": "f_farol_baixo",
+       "sentido": 1
+      },
+      {
+       "id": "f_farol_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "No farol alto, a energia vai pelo fio azul e acende também a luz do painel.",
+     "acende": [
+      "comutador_farol",
+      "farol",
+      "luz_farol_alto"
+     ],
+     "fios": [
+      {
+       "id": "f_luzes_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_luzes_comutador",
+       "sentido": 1
+      },
+      {
+       "id": "f_farol_alto1",
+       "sentido": 1
+      },
+      {
+       "id": "f_farol_alto2",
+       "sentido": 1
+      },
+      {
+       "id": "f_farol_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_farol_alto_painel",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_alto_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setas",
+   "nome": "Setas",
+   "resumo": "O relé corta e solta a corrente, e a luz pisca.",
+   "passos": [
+    {
+     "texto": "A energia da bateria passa pelos dois fusíveis e pela chave, e chega ao relé das setas.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "rele_setas"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_fusivel2",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_guidao",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_rele_setas",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O relé manda a corrente piscando pelo fio cinza até o interruptor.",
+     "acende": [
+      "rele_setas",
+      "interruptor_setas"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_interruptor",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Seta direita: a corrente segue pelo fio azul-claro e acende também a luz do painel.",
+     "acende": [
+      "interruptor_setas",
+      "luz_seta_dir",
+      "seta_diant_dir",
+      "seta_tras_dir"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_interruptor",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_painel",
+       "sentido": 1
+      },
+      {
+       "id": "f_luz_dir_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_desce",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_dd_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_buzina_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_tras",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_td_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_54",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_43",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Seta esquerda: o caminho é igual, pelo fio laranja.",
+     "acende": [
+      "interruptor_setas",
+      "luz_seta_esq",
+      "seta_diant_esq",
+      "seta_tras_esq"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_interruptor",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_painel",
+       "sentido": 1
+      },
+      {
+       "id": "f_luz_esq_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_de_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_tras",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_te_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_54",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_43",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buzina",
+   "nome": "Buzina",
+   "resumo": "O botão leva a energia até a buzina.",
+   "passos": [
+    {
+     "texto": "A energia da chave espera no botão da buzina.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "interruptor_buzina"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_fusivel2",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_guidao",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_buzina",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Com o botão apertado, ela segue pelo fio verde-claro até a buzina.",
+     "acende": [
+      "interruptor_buzina",
+      "buzina"
+     ],
+     "fios": [
+      {
+       "id": "f_buzina_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "A volta é pelo fio verde, até o terra do chassi.",
+     "acende": [
+      "buzina",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_buzina_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_buzina_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "freio",
+   "nome": "Luz de freio",
+   "resumo": "Qualquer um dos dois freios acende a luz.",
+   "passos": [
+    {
+     "texto": "A energia da chave chega aos dois interruptores de freio.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "interruptor_freio_diant",
+      "interruptor_freio_tras"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_fusivel2",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_guidao",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_freio_diant",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_12",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_freio_tras",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Ao frear, o interruptor manda a energia pelo fio verde/amarelo.",
+     "acende": [
+      "interruptor_freio_diant",
+      "interruptor_freio_tras"
+     ],
+     "fios": [
+      {
+       "id": "f_freio_diant",
+       "sentido": 1
+      },
+      {
+       "id": "f_freio_tras_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_freio_tras_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O filamento de 21 W da lanterna acende.",
+     "acende": [
+      "lanterna",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_freio_lanterna",
+       "sentido": 1
+      },
+      {
+       "id": "f_lanterna_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_54",
+       "sentido": 1
+      },
+      {
+       "id": "f_terra_43",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "painel",
+   "nome": "Painel",
+   "resumo": "Mostra a gasolina e avisa ponto morto e falha na injeção.",
+   "passos": [
+    {
+     "texto": "A linha preta alimenta o medidor de combustível e as luzes de aviso.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "medidor_combustivel",
+      "luz_neutro",
+      "luz_injecao"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_fusivel_chave",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_fusivel2",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_guidao",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_medidor",
+       "sentido": 1
+      },
+      {
+       "id": "f_medidor_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_neutro",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_injecao",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Em ponto morto, o interruptor do câmbio fecha para o terra e a luz acende. O módulo também recebe esse aviso.",
+     "acende": [
+      "luz_neutro",
+      "interruptor_neutro",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_painel_neutro",
+       "sentido": 1
+      },
+      {
+       "id": "f_neutro_desce",
+       "sentido": 1
+      },
+      {
+       "id": "f_neutro",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_neutro",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "A boia muda a corrente que passa pelo medidor, e o ponteiro mostra o nível. O módulo não participa.",
+     "acende": [
+      "medidor_combustivel",
+      "sensor_nivel",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_nivel_sinal",
+       "sentido": 1
+      },
+      {
+       "id": "f_nivel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Se o módulo encontra uma falha, acende a luz da injeção.",
+     "acende": [
+      "luz_injecao",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_painel_injecao",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "modulo": {
+  "componente": "ecm",
+  "pinos": [
+   {
+    "n": 1,
+    "conector": "con_ecm",
+    "fio": "f_ecm_mais",
+    "nome": "IGP",
+    "texto": "Recebe a energia da chave",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 2,
+    "conector": "con_ecm",
+    "fio": "f_ecm_lg",
+    "nome": "LG",
+    "texto": "Terra dos circuitos internos",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 3,
+    "conector": "con_ecm",
+    "fio": "f_o2_sinal",
+    "nome": "O2",
+    "texto": "Sinal do sensor de oxigênio",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 4,
+    "conector": "con_ecm",
+    "fio": "f_sensores_terra",
+    "nome": "SG",
+    "texto": "Terra dos sensores",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 5,
+    "conector": "con_ecm",
+    "fio": "f_tp_sinal",
+    "nome": "THL",
+    "texto": "Sinal do acelerador",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 6,
+    "conector": "con_ecm",
+    "fio": "f_sensores_mais",
+    "nome": "VCC",
+    "texto": "Manda 5 V para os sensores",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 7,
+    "conector": "con_ecm",
+    "fio": "f_rele_comando",
+    "nome": "PRC",
+    "texto": "Liga o relé de carga",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 8,
+    "conector": "con_ecm",
+    "fio": "f_bomba_comando",
+    "nome": "FFP",
+    "texto": "Liga a bomba de combustível",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 9,
+    "conector": "con_ecm",
+    "fio": "f_ecm_pg1",
+    "nome": "PG1",
+    "texto": "Terra de força",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 10,
+    "conector": "con_ecm",
+    "fio": "f_ecm_pg2",
+    "nome": "PG2",
+    "texto": "Terra de força",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 11,
+    "conector": "con_ecm",
+    "fio": "f_bobina_comando",
+    "nome": "IGPLS",
+    "texto": "Comanda a bobina de ignição",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 12,
+    "conector": "con_ecm",
+    "fio": "f_ckp_a",
+    "nome": "PCP",
+    "texto": "Sinal do sensor de rotação",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 13,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 14,
+    "conector": "con_ecm",
+    "fio": "f_iat_sinal",
+    "nome": "TA",
+    "texto": "Sinal da temperatura do ar",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 15,
+    "conector": "con_ecm",
+    "fio": "f_dlc_scs",
+    "nome": "SCS",
+    "texto": "Leitura dos códigos de falha",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 16,
+    "conector": "con_ecm",
+    "fio": "f_injetor_comando",
+    "nome": "INJ",
+    "texto": "Abre o bico injetor",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 17,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 18,
+    "conector": "con_ecm",
+    "fio": "f_painel_injecao",
+    "nome": "WARN",
+    "texto": "Acende a luz da injeção",
+    "entra": false,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 19,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 20,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 21,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 22,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 23,
+    "conector": "con_ecm",
+    "fio": "f_ckp_b",
+    "nome": "PCM",
+    "texto": "Outra ponta do sensor de rotação",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 24,
+    "conector": "con_ecm",
+    "fio": "f_eot_sinal",
+    "nome": "TO",
+    "texto": "Sinal da temperatura do óleo",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 25,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 26,
+    "conector": "con_ecm",
+    "fio": "f_inclinacao_sinal",
+    "nome": "BA",
+    "texto": "Sinal do sensor de inclinação",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 27,
+    "conector": "con_ecm",
+    "fio": "f_map_sinal",
+    "nome": "PB",
+    "texto": "Sinal da pressão do ar",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 28,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 29,
+    "conector": "con_ecm",
+    "fio": "f_ecm_neutro",
+    "nome": "NLSW",
+    "texto": "Aviso do ponto morto",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 30,
+    "conector": "con_ecm",
+    "fio": "f_dlc_dados",
+    "nome": "K-LINE",
+    "texto": "Conversa com o scanner",
+    "entra": true,
+    "fonte": "p. 6-7 e p. 20-3"
+   },
+   {
+    "n": 31,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 32,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 33,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   }
+  ]
+ },
+ "testes": [
+  {
+   "id": "t_bateria",
+   "circuito": "carga",
+   "nome": "Tensão da bateria",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave desligada"
+   ],
+   "vermelha": "bateria.mais",
+   "preta": "bateria.menos",
+   "esperado": "13,0 a 13,2 V",
+   "min": 13.0,
+   "max": 13.2,
+   "unidade": "V",
+   "porque": "Abaixo de 12,4 V, precisa carregar",
+   "fonte": "p. 16-4 e 16-7"
+  },
+  {
+   "id": "t_tensao_carga",
+   "circuito": "carga",
+   "nome": "Tensão de carga",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Bateria boa",
+    "Motor quente",
+    "Farol alto ligado",
+    "Motor a 5.000 rpm"
+   ],
+   "vermelha": "bateria.mais",
+   "preta": "bateria.menos",
+   "esperado": "Mais que a bateria parada e menos de 15,5 V",
+   "max": 15.5,
+   "unidade": "V",
+   "porque": "Se não subir, a bateria não está carregando",
+   "fonte": "p. 16-8"
+  },
+  {
+   "id": "t_estator",
+   "circuito": "carga",
+   "nome": "Bobina do alternador",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Protetor de pernas fora",
+    "Chave desligada",
+    "Conector de 6 vias do motor solto",
+    "Medir no lado do motor"
+   ],
+   "vermelha": "con_motor.5",
+   "preta": "con_motor.6",
+   "esperado": "0,2 a 1,2 Ω a 20 °C",
+   "min": 0.2,
+   "max": 1.2,
+   "unidade": "Ω",
+   "fonte": "p. 16-9"
+  },
+  {
+   "id": "t_regulador_bateria",
+   "circuito": "carga",
+   "nome": "Fio da bateria no regulador",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave desligada",
+    "Conector do regulador solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_regulador.4",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 16-10"
+  },
+  {
+   "id": "t_regulador_terra",
+   "circuito": "carga",
+   "nome": "Terra do regulador",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave desligada",
+    "Conector do regulador solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_regulador.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 16-10"
+  },
+  {
+   "id": "t_regulador_vm",
+   "circuito": "carga",
+   "nome": "Saída do regulador para a chave",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Conector do regulador ligado",
+    "Chave ligada"
+   ],
+   "vermelha": "con_regulador.3",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 16-11"
+  },
+  {
+   "id": "t_regulador_rele",
+   "circuito": "carga",
+   "nome": "Linha do relé de carga",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Conector do regulador ligado",
+    "Chave ligada"
+   ],
+   "vermelha": "con_regulador.6",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "porque": "Sem tensão aqui, confira o relé de carga e o fio vermelho com listra amarela",
+   "fonte": "p. 16-11"
+  },
+  {
+   "id": "t_rele_carga",
+   "circuito": "carga",
+   "nome": "Relé de carga",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Chave desligada",
+    "Relé fora do lugar",
+    "Bateria de 12 V ligada nos outros dois terminais do relé"
+   ],
+   "vermelha": "rele_carga.regulador",
+   "preta": "rele_carga.bateria",
+   "esperado": "Apita com os 12 V. Não apita sem eles",
+   "fonte": "p. 16-12"
+  },
+  {
+   "id": "t_fusivel_principal",
+   "circuito": "carga",
+   "nome": "Fusível principal",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave desligada",
+    "Fusível fora do suporte"
+   ],
+   "vermelha": "fusivel_principal.entrada",
+   "preta": "fusivel_principal.saida_chave",
+   "esperado": "Tem que apitar",
+   "porque": "São 15 A",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "t_fusivel_secundario",
+   "circuito": "painel",
+   "nome": "Fusível secundário",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave desligada",
+    "Fusível fora do suporte"
+   ],
+   "vermelha": "fusivel_secundario.entrada",
+   "preta": "fusivel_secundario.saida",
+   "esperado": "Tem que apitar",
+   "porque": "São 10 A",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "t_partida_mais",
+   "circuito": "partida",
+   "nome": "Alimentação do relé de partida",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Conector do relé ligado",
+    "Chave ligada"
+   ],
+   "vermelha": "con_rele_partida.2",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 18-4 e 18-14"
+  },
+  {
+   "id": "t_partida_terra",
+   "circuito": "partida",
+   "nome": "Linha do botão de partida",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave desligada",
+    "Conector do relé de partida solto",
+    "Medir no lado do chicote",
+    "Moto em ponto morto",
+    "Botão de partida apertado"
+   ],
+   "vermelha": "con_rele_partida.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "porque": "Este caminho passa pelo botão e pelo interruptor do ponto morto",
+   "fonte": "p. 18-4 e 18-14"
+  },
+  {
+   "id": "t_botao_partida",
+   "circuito": "partida",
+   "nome": "Botão de partida",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave desligada",
+    "Conector do botão solto",
+    "Medir no lado do botão",
+    "Botão apertado"
+   ],
+   "vermelha": "con_int_partida.3",
+   "preta": "con_int_partida.1",
+   "esperado": "Apita apertado. Não apita solto",
+   "fonte": "p. 19-24"
+  },
+  {
+   "id": "t_rele_partida",
+   "circuito": "partida",
+   "nome": "Relé de partida",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Chave desligada",
+    "Relé fora da moto",
+    "Bateria de 12 V ligada nos terminais dos fios amarelo/vermelho e preto"
+   ],
+   "vermelha": "rele_partida.bateria",
+   "preta": "rele_partida.motor",
+   "esperado": "Apita com os 12 V. Não apita sem eles",
+   "fonte": "p. 18-15"
+  },
+  {
+   "id": "t_chave_injecao",
+   "circuito": "partida",
+   "nome": "Chave, linha da injeção",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Conector de 4 vias da chave solto",
+    "Medir no lado da chave",
+    "Chave ligada"
+   ],
+   "vermelha": "con_ignicao.4",
+   "preta": "con_ignicao.3",
+   "esperado": "Apita ligada. Não apita desligada",
+   "fonte": "p. 19-23"
+  },
+  {
+   "id": "t_chave_sinais",
+   "circuito": "painel",
+   "nome": "Chave, linha do painel",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Conector de 4 vias da chave solto",
+    "Medir no lado da chave",
+    "Chave ligada"
+   ],
+   "vermelha": "con_ignicao.2",
+   "preta": "con_ignicao.1",
+   "esperado": "Apita ligada. Não apita desligada",
+   "fonte": "p. 19-23"
+  },
+  {
+   "id": "t_ecm_mais",
+   "circuito": "partida",
+   "nome": "Alimentação do módulo",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Chave ligada"
+   ],
+   "vermelha": "ecm.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "No máximo 1,1 V abaixo da bateria",
+   "fonte": "p. 6-46"
+  },
+  {
+   "id": "t_ecm_terra_2",
+   "circuito": "partida",
+   "nome": "Terra do módulo, pino 2",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Chave desligada",
+    "Fiação de teste da Honda no conector do módulo"
+   ],
+   "vermelha": "ecm.2",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 6-47"
+  },
+  {
+   "id": "t_ecm_terra_9",
+   "circuito": "partida",
+   "nome": "Terra do módulo, pino 9",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Chave desligada",
+    "Fiação de teste da Honda no conector do módulo"
+   ],
+   "vermelha": "ecm.9",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 6-47"
+  },
+  {
+   "id": "t_ecm_terra_10",
+   "circuito": "partida",
+   "nome": "Terra do módulo, pino 10",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Chave desligada",
+    "Fiação de teste da Honda no conector do módulo"
+   ],
+   "vermelha": "ecm.10",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 6-47"
+  },
+  {
+   "id": "t_ckp",
+   "circuito": "partida",
+   "nome": "Sensor de rotação",
+   "escala": "Tensão de pico (V), com adaptador de pico",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Moto em ponto morto",
+    "Chave ligada",
+    "Dar partida"
+   ],
+   "vermelha": "ecm.12",
+   "preta": "ecm.23",
+   "esperado": "0,7 V de pico ou mais",
+   "min": 0.7,
+   "unidade": "V",
+   "fonte": "p. 17-7"
+  },
+  {
+   "id": "t_bobina_inicial",
+   "circuito": "ignicao",
+   "nome": "Tensão inicial da bobina",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fios da bobina ligados",
+    "Chave ligada"
+   ],
+   "vermelha": "bobina.mais",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 17-6"
+  },
+  {
+   "id": "t_bobina_pico",
+   "circuito": "ignicao",
+   "nome": "Pico do primário da bobina",
+   "escala": "Tensão de pico (V), com adaptador de pico",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fios da bobina ligados",
+    "Conector da bomba solto",
+    "Vela boa encaixada no cabo e aterrada no cabeçote",
+    "Moto em ponto morto",
+    "Chave ligada",
+    "Dar partida"
+   ],
+   "vermelha": "bobina.comando",
+   "preta": "terra_chassi.t1",
+   "esperado": "100 V de pico ou mais",
+   "min": 100,
+   "unidade": "V",
+   "aviso": "Alta tensão, dá choque: não encoste nas pontas",
+   "fonte": "p. 17-5 e 17-6"
+  },
+  {
+   "id": "t_injetor",
+   "circuito": "injecao",
+   "nome": "Resistência do bico",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Protetor de pernas fora",
+    "Chave desligada",
+    "Conector do bico solto"
+   ],
+   "vermelha": "injetor.mais",
+   "preta": "injetor.comando",
+   "esperado": "9 a 12 Ω a 20 °C",
+   "min": 9,
+   "max": 12,
+   "unidade": "Ω",
+   "fonte": "p. 6-3 e 6-22"
+  },
+  {
+   "id": "t_injetor_mais",
+   "circuito": "injecao",
+   "nome": "Alimentação do bico",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Protetor de pernas fora",
+    "Conector do bico solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_injetor.2",
+   "preta": "terra_chassi.t1",
+   "esperado": "No máximo 1,1 V abaixo da bateria",
+   "fonte": "p. 6-21"
+  },
+  {
+   "id": "t_bomba",
+   "circuito": "injecao",
+   "nome": "Energia na bomba",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa do fecho do assento fora",
+    "Conector da bomba solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_bomba.4",
+   "preta": "con_bomba.5",
+   "esperado": "No máximo 1,1 V abaixo da bateria, por alguns segundos",
+   "fonte": "p. 6-33"
+  },
+  {
+   "id": "t_sensores_mais",
+   "circuito": "injecao",
+   "nome": "Alimentação da unidade de sensores",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Protetor de pernas fora",
+    "Conector da unidade solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_sensores.1",
+   "preta": "con_sensores.5",
+   "esperado": "4,75 a 5,25 V",
+   "min": 4.75,
+   "max": 5.25,
+   "unidade": "V",
+   "fonte": "p. 6-15"
+  },
+  {
+   "id": "t_tp_fechado",
+   "circuito": "injecao",
+   "nome": "Sensor do acelerador, fechado",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Chave ligada",
+    "Acelerador solto"
+   ],
+   "vermelha": "ecm.5",
+   "preta": "ecm.4",
+   "esperado": "0,29 a 0,71 V",
+   "min": 0.29,
+   "max": 0.71,
+   "unidade": "V",
+   "fonte": "p. 6-19"
+  },
+  {
+   "id": "t_tp_aberto",
+   "circuito": "injecao",
+   "nome": "Sensor do acelerador, aberto",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Chave ligada",
+    "Acelerador todo aberto"
+   ],
+   "vermelha": "ecm.5",
+   "preta": "ecm.4",
+   "esperado": "4,13 a 4,76 V",
+   "min": 4.13,
+   "max": 4.76,
+   "unidade": "V",
+   "fonte": "p. 6-19"
+  },
+  {
+   "id": "t_map",
+   "circuito": "injecao",
+   "nome": "Sensor de pressão do ar",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Chave ligada",
+    "Motor parado"
+   ],
+   "vermelha": "ecm.27",
+   "preta": "ecm.4",
+   "esperado": "2,6 a 3,2 V a 20 °C",
+   "min": 2.6,
+   "max": 3.2,
+   "unidade": "V",
+   "fonte": "p. 6-16"
+  },
+  {
+   "id": "t_iat",
+   "circuito": "injecao",
+   "nome": "Sensor de temperatura do ar",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Chave desligada",
+    "Fiação de teste da Honda no conector do módulo",
+    "Unidade de sensores ligada"
+   ],
+   "vermelha": "ecm.14",
+   "preta": "ecm.4",
+   "esperado": "1 a 4 kΩ a 20 °C",
+   "min": 1,
+   "max": 4,
+   "unidade": "kΩ",
+   "fonte": "p. 6-21"
+  },
+  {
+   "id": "t_eot",
+   "circuito": "injecao",
+   "nome": "Sensor de temperatura do óleo",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Chave desligada",
+    "Conector do sensor solto",
+    "Motor frio"
+   ],
+   "vermelha": "sensor_eot.sinal",
+   "preta": "sensor_eot.terra",
+   "esperado": "2,5 a 2,8 kΩ a 20 °C",
+   "min": 2.5,
+   "max": 2.8,
+   "unidade": "kΩ",
+   "fonte": "p. 6-3 e 6-18"
+  },
+  {
+   "id": "t_inclinacao_mais",
+   "circuito": "injecao",
+   "nome": "Alimentação do sensor de inclinação",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Conector do sensor solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_inclinacao.1",
+   "preta": "con_inclinacao.3",
+   "esperado": "4,75 a 5,25 V",
+   "min": 4.75,
+   "max": 5.25,
+   "unidade": "V",
+   "fonte": "p. 6-24"
+  },
+  {
+   "id": "t_inclinacao_pe",
+   "circuito": "injecao",
+   "nome": "Sensor de inclinação em pé",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Sensor solto do quadro, na vertical",
+    "Chave ligada"
+   ],
+   "vermelha": "ecm.26",
+   "preta": "ecm.4",
+   "esperado": "3,6 a 4,4 V",
+   "min": 3.6,
+   "max": 4.4,
+   "unidade": "V",
+   "fonte": "p. 6-46"
+  },
+  {
+   "id": "t_inclinacao_deitado",
+   "circuito": "injecao",
+   "nome": "Sensor de inclinação deitado",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Fiação de teste da Honda no conector do módulo",
+    "Sensor solto do quadro, inclinado uns 55 graus",
+    "Chave ligada"
+   ],
+   "vermelha": "ecm.26",
+   "preta": "ecm.4",
+   "esperado": "0,7 a 1,3 V",
+   "min": 0.7,
+   "max": 1.3,
+   "unidade": "V",
+   "fonte": "p. 6-46"
+  },
+  {
+   "id": "t_nivel_cheio",
+   "circuito": "painel",
+   "nome": "Boia no alto (cheio)",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Chave desligada",
+    "Bomba fora do tanque"
+   ],
+   "vermelha": "sensor_nivel.sinal",
+   "preta": "sensor_nivel.terra",
+   "esperado": "6 a 10 Ω",
+   "min": 6,
+   "max": 10,
+   "unidade": "Ω",
+   "fonte": "p. 19-30"
+  },
+  {
+   "id": "t_nivel_vazio",
+   "circuito": "painel",
+   "nome": "Boia embaixo (vazio)",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Chave desligada",
+    "Bomba fora do tanque"
+   ],
+   "vermelha": "sensor_nivel.sinal",
+   "preta": "sensor_nivel.terra",
+   "esperado": "90 a 100 Ω",
+   "min": 90,
+   "max": 100,
+   "unidade": "Ω",
+   "fonte": "p. 19-30"
+  },
+  {
+   "id": "t_medidor_mais",
+   "circuito": "painel",
+   "nome": "Alimentação do medidor de combustível",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave ligada"
+   ],
+   "vermelha": "medidor_combustivel.mais",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 19-29"
+  },
+  {
+   "id": "t_luzes_regulador",
+   "circuito": "farol",
+   "nome": "Saída das luzes no regulador",
+   "escala": "Tensão alternada (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Conector do regulador ligado",
+    "Moto em ponto morto",
+    "Motor a 5.000 rpm"
+   ],
+   "vermelha": "con_regulador.2",
+   "preta": "terra_chassi.t1",
+   "esperado": "12,6 a 13,6 V",
+   "min": 12.6,
+   "max": 13.6,
+   "unidade": "V",
+   "fonte": "p. 16-11"
+  },
+  {
+   "id": "t_farol_tensao",
+   "circuito": "farol",
+   "nome": "Tensão no farol baixo",
+   "escala": "Tensão alternada (V)",
+   "preparo": [
+    "Tampa dianteira do guidão fora",
+    "Conector do farol ligado",
+    "Farol baixo",
+    "Moto em ponto morto",
+    "Motor a 5.000 rpm"
+   ],
+   "vermelha": "con_farol.2",
+   "preta": "con_farol.3",
+   "esperado": "12,6 a 13,6 V",
+   "min": 12.6,
+   "max": 13.6,
+   "unidade": "V",
+   "fonte": "p. 16-11"
+  },
+  {
+   "id": "t_farol_baixo",
+   "circuito": "farol",
+   "nome": "Comutador no farol baixo",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave desligada",
+    "Conector do comutador solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_comutador.3",
+   "preta": "con_comutador.1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 20-3 (tabela do comutador)"
+  },
+  {
+   "id": "t_farol_alto",
+   "circuito": "farol",
+   "nome": "Comutador no farol alto",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave desligada",
+    "Conector do comutador solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_comutador.3",
+   "preta": "con_comutador.2",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 20-3 (tabela do comutador)"
+  },
+  {
+   "id": "t_seta_dir",
+   "circuito": "setas",
+   "nome": "Interruptor na seta direita",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave desligada",
+    "Conector vermelho das setas solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_int_setas.3",
+   "preta": "con_int_setas.1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 19-24"
+  },
+  {
+   "id": "t_seta_esq",
+   "circuito": "setas",
+   "nome": "Interruptor na seta esquerda",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave desligada",
+    "Conector vermelho das setas solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_int_setas.3",
+   "preta": "con_int_setas.2",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 19-24"
+  },
+  {
+   "id": "t_rele_mais",
+   "circuito": "setas",
+   "nome": "Alimentação do relé das setas",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira do guidão fora",
+    "Conector do relé solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_rele_setas.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "t_botao_buzina",
+   "circuito": "buzina",
+   "nome": "Botão da buzina",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa traseira do guidão fora",
+    "Chave desligada",
+    "Conector preto da buzina solto",
+    "Medir no lado do interruptor",
+    "Botão apertado"
+   ],
+   "vermelha": "con_int_buzina.1",
+   "preta": "con_int_buzina.3",
+   "esperado": "Apita apertado. Não apita solto",
+   "fonte": "p. 19-24"
+  },
+  {
+   "id": "t_buzina_mais",
+   "circuito": "buzina",
+   "nome": "Energia na buzina",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa dianteira fora",
+    "Chave ligada",
+    "Botão da buzina apertado"
+   ],
+   "vermelha": "buzina.mais",
+   "preta": "buzina.menos",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 20-3"
+  },
+  {
+   "id": "t_freio_diant",
+   "circuito": "freio",
+   "nome": "Interruptor do freio dianteiro",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa dianteira do guidão fora",
+    "Chave desligada",
+    "Terminais do interruptor soltos",
+    "Alavanca do freio puxada"
+   ],
+   "vermelha": "interruptor_freio_diant.entrada",
+   "preta": "interruptor_freio_diant.saida",
+   "esperado": "Apita freando. Não apita solto",
+   "fonte": "p. 19-25"
+  },
+  {
+   "id": "t_freio_tras",
+   "circuito": "freio",
+   "nome": "Interruptor do freio traseiro",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Porta-objetos fora",
+    "Chave desligada",
+    "Conector do interruptor solto",
+    "Pedal do freio pisado"
+   ],
+   "vermelha": "interruptor_freio_tras.entrada",
+   "preta": "interruptor_freio_tras.saida",
+   "esperado": "Apita freando. Não apita solto",
+   "fonte": "p. 19-26"
+  },
+  {
+   "id": "t_neutro",
+   "circuito": "painel",
+   "nome": "Interruptor do ponto morto",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa do pinhão fora",
+    "Chave desligada",
+    "Fio do interruptor solto",
+    "Moto em ponto morto"
+   ],
+   "vermelha": "interruptor_neutro.sinal",
+   "preta": "terra_motor.cabo",
+   "esperado": "Apita em ponto morto. Não apita engatada",
+   "fonte": "p. 19-26"
+  }
+ ]
+}
