@@ -137,12 +137,12 @@ export const bordaPainel=()=>tubo([...JP,JP[0]].map(p=>daRampa(p[0]*.985,p[1],1.
 export const seloPainel=()=>new Malha().junta(caixa([0,0,0],[1.6,17,17],.6)).move(p=>{const q=daRampa(p[2],114+p[1]*1,8.2+p[0]);return q});
 
 /* ---------- Para-lama dianteiro pintado (gira) ---------- */
-export const paralamaD=()=>peca(`A0 1108,632,0;A1 1171,653,0;A2 1229,647,0;A3 1313,621,0;A4 1391,580,0;A5 1446,533,0;S0 1104,620,72;S1 1168,640,72;S2 1228,632,66;S3 1312,605,57;S4 1390,565,42;S5 1438,532,16;
-  E0 1054,596,114;M1 1140,590,113;K0 1066,545,117;K1 1093,487,121;K2 1150,512,113;L2 1190,547,94;L3 1259,560,74;L4 1353,554,46`,
- 'A0 S0 S1 A1,A1 S1 S2 A2,A2 S2 S3 A3,A3 S3 S4 A4,A4 S4 S5 A5,S0 E0 M1 S1,S1 M1 L2 S2,S2 L2 L3 S3,S3 L3 L4 S4,S4 L4 S5,E0 K0 K2 M1,K0 K1 K2,M1 K2 L2',
- [],{A5:1.5,K1:2,E0:1.5},{...FR,aba:4,fora:()=>[.3,1,.3]});
+export const paralamaD=()=>peca(`A0 1108,632,0;A1 1171,653,0;A2 1229,647,0;A3 1313,621,0;A4 1391,580,0;A5 1428,553,0;A6 1449,530,0;S0 1104,622,72;S1 1168,644,74;S2 1228,639,59;S3 1312,613,47;S4 1389,572,39;S5 1422,548,29;S6 1441,530,22;
+  T2 1205,600,88;T3 1285,592,70;T4 1368,565,59;T5 1404,547,48;E0 1054,596,114;M1 1140,590,113;K0 1066,545,117;K1 1093,487,121;K2 1150,512,113;L2 1190,547,92;L3 1259,560,75;L4 1353,554,63;L5 1394,543,52;L6 1424,531,37`,
+ 'A0 S0 S1 A1,A1 S1 S2 A2,A2 S2 S3 A3,A3 S3 S4 A4,A4 S4 S5 A5,A5 S5 S6 A6,S0 E0 M1 S1,S1 M1 T2 S2,S2 T2 T3 S3,S3 T3 T4 S4,S4 T4 T5 S5,S5 T5 L6 S6,T5 L5 L6,E0 K0 K2 M1,K0 K1 K2,M1 K2 L2 T2,T2 L2 L3 T3,T3 L3 L4 T4,T4 L4 L5 T5',
+ [K('E0 M1',1.6),K('M1 T2',1.1),K('T2 T3',.5)],{K1:2,E0:1.5},{...FR,aba:6,fora:()=>[.3,1,.3]});
 /* Para-lama de dentro, preto, atrás da roda */
-export const paralamaDentro=()=>calha((u,v,z)=>[1261-Math.cos(u)*v,274+Math.sin(u)*v,z],[-.2,1.05],()=>336,()=>78,()=>-46,40);
+export const paralamaDentro=()=>grade((s,t)=>{const a=mix(-1,1,t),b=Math.abs(a),g=b*Math.PI/2,u=mix(-.2+.13*Math.max(0,b-.5)**1.5,1.05,s),w=mix(62,76,s),d=mix(38,60,s),v=338-d*(1-Math.cos(g)**.8);return [1261-Math.cos(u)*v,274+Math.sin(u)*v,Math.sign(a)*w*Math.sin(g)**.85]},44,32);
 
 /* ---------- Banco ---------- */
 export const bancoBiz=()=>banco({de:-136,ate:636,topo:alt([[-136,806],[-117,823],[-35,812],[84,801],[173,792],[232,774],[307,762],[403,756],[470,761],[515,754],[575,712],[615,676],[636,645]]),baixo:alt([[-136,798],[-33,774],[47,732],[128,711],[239,680],[385,626],[473,597],[524,592],[600,618],[636,630]]),larg:curva([[-136,58],[-110,84],[-33,118],[60,122],[150,130],[260,150],[380,156],[460,150],[520,126],[560,98],[600,68],[636,48]]),P:D,k:.32,frente:.05}).move(p=>[p[0]-suave(430,600,p[0])*16*Math.min(1.6,(p[2]/80)**2),p[1],p[2]]);
@@ -157,12 +157,13 @@ export function alca(){const m=new Malha(),l=[[24,722,112],[30,716,136],[31,714,
 
 /* ---------- Para-lama traseiro com o suporte da placa ---------- */
 export function paralamaT(){
-  return peca(`a0 -158,684,0;a1 -156,684,62;b0 -160,611,0;b1 -158,611,88;c0 -232,520,0;c1 -230,520,84;d0 -285,440,0;d1 -283,440,74;e0 -340,341,0;e1 -338,341,58;f1 -322,345,60;g1 -254,470,86;h1 -140,560,92;i1 -126,639,90;j1 -90,640,96;k1 -51,560,94;l0 -60,640,0`,
-   'a0 a1 b1 b0,b0 b1 c1 c0,c0 c1 d1 d0,d0 d1 e1 e0,e1 d1 f1,d1 c1 g1 f1,c1 b1 h1 g1,b1 a1 i1 h1,i1 j1 k1 h1',
-   [K('a1 b1 c1 d1 e1',1.2)],{e1:1.5,k1:1.5},{espelha:true,aba:4,fora:()=>[-1,.2,.2]})}
+  /* w: o ressalto do meio, largo embaixo da lanterna e que afina até sumir perto da ponta */
+  return peca(`a0 -164,684,0;aw -163,684,48;a1 -156,684,62;b0 -170,611,0;bw -169,611,56;b1 -158,611,84;c0 -243,520,0;cw -241,520,32;c1 -230,520,69;d0 -290,440,0;dw -287,440,11;d1 -282,440,54;e0 -341,340,0;e1 -338,341,27;e2 -330,354,40;f1 -314,360,43;g1 -250,470,72;h1 -140,560,92;i1 -126,639,90;j1 -90,640,96;k1 -51,560,94`,
+   'a0 aw bw b0,aw a1 b1 bw,b0 bw cw c0,bw b1 c1 cw,c0 cw dw d0,cw c1 d1 dw,d0 dw e1 e0,dw d1 e2 e1,e2 d1 f1,d1 c1 g1 f1,c1 b1 h1 g1,b1 a1 i1 h1,i1 j1 k1 h1',
+   [K('a1 b1 c1 d1 e2',2.4),K('aw bw cw dw',2)],{e1:2.5,e2:2.5,k1:1.5},{espelha:true,aba:6,fora:()=>[-1,.2,.2]})}
 /* Chapa escura embaixo do banco: fecha o vão entre a lateral, a lanterna e o banco */
 export const fundoRabeta=()=>peca('t0 -225,742,58;t1 -120,736,94;t2 -22,730,126;t3 100,718,130;t4 210,688,140;t5 330,648,148;t6 429,617,148;u0 -225,765,30;u1 -120,780,62;u2 -22,780,96;u3 100,765,106;u4 210,740,118;u5 330,710,126;u6 429,690,126','t0 t1 u1 u0,t1 t2 u2 u1,t2 t3 u3 u2,t3 t4 u4 u3,t4 t5 u5 u4,t5 t6 u6 u5',[],{},{aba:2});
-export const placaMoto=()=>tronco([-172,617,0],[-271,479,0],92,92,1.2,1.2);
+export const placaMoto=()=>tronco([-184,617,0],[-283,479,0],92,92,1.2,1.2);
 
 /* ---------- Capa preta do quadro, atrás do motor, embaixo da lateral ---------- */
 export const capaQuadro=()=>peca(`b4 190,507,145;b5 299,429,141;b6 386,413,150;b7 480,393,133;j 524,378,130;k1 225,468,118;a1 312,394,150;c1 352,284,152;c2 382,250,142;c3 420,234,132;e 466,216,124;f 480,244,124;g 459,300,138;h 458,334,142;i 484,362,136;n1 372,398,158;n2 396,300,158;n3 424,262,146`,
@@ -176,7 +177,7 @@ export const coluna=()=>torno([915,770,0],[.05,1,0],[[50,0],[52,40],[56,100],[48
 export const refletorLanterna=()=>grade((s,t)=>{const q=mix(-1,1,t),y=mix(776,682,s),w=curva([[0,50],[.25,58],[.45,59],[.8,56],[1,52]])(s),z=q*w,x0=curva([[678,-190],[754,-262],[779,-274]])(y)+18*q*q,friso=[0,.34,-.34].some(c=>Math.abs(q-c)<.028)?4:0,cen=Math.abs(q)<.5?1:.35;
   return [x0+9+cen*2.4*Math.abs((s*13)%1*2-1)+1.6*Math.abs((t*22)%1*2-1)-friso,y,z]},104,176);
 /* Refletor vermelho chato, encaixado no suporte logo embaixo da lanterna */
-export const refletorTras=()=>placa([[-39,672,1],[39,672,1],[37,645,1],[-37,645,1]],0,5,{ch:1}).move(p=>[-155.5-p[2]-(684-p[1])*.14,p[1],p[0]]);
+export const refletorTras=()=>placa([[-39,672,1],[39,672,1],[37,645,1],[-37,645,1]],0,5,{ch:1}).move(p=>[-164.5-p[2]-(684-p[1])*.09,p[1],p[0]]);
 /* Fecho preto entre o protetor de pernas e o capô: de cima não se vê o fundo dos piscas */
 export const fechoFrente=()=>{const A=[[846,815,0],[866,829,76],[898,847,126],[921,861,162],[932,824,192]],B=[[966,866,0],[962,868,70],[940,862,128],[934,856,158],[936,822,192]],c=(l,k)=>curva(l.map((p,i)=>[i/4,p[k]])),a=[0,1,2].map(k=>c(A,k)),b=[0,1,2].map(k=>c(B,k));
   return grade((s,t)=>{const q=mix(-1,1,t),w=Math.abs(q);return [0,1,2].map(k=>mix(a[k](w),b[k](w),s)*(k===2&&q<0?-1:1))},6,60)};
