@@ -137,10 +137,11 @@ export const bordaPainel=()=>tubo([...JP,JP[0]].map(p=>daRampa(p[0]*.985,p[1],1.
 export const seloPainel=()=>new Malha().junta(caixa([0,0,0],[1.6,17,17],.6)).move(p=>{const q=daRampa(p[2],114+p[1]*1,8.2+p[0]);return q});
 
 /* ---------- Para-lama dianteiro pintado (gira) ---------- */
-export const paralamaD=()=>peca(`A0 1108,632,0;A1 1171,653,0;A2 1229,647,0;A3 1313,621,0;A4 1391,580,0;A5 1428,553,0;A6 1449,530,0;S0 1104,622,72;S1 1168,644,74;S2 1228,639,59;S3 1312,613,47;S4 1389,572,39;S5 1422,548,29;S6 1441,530,22;
-  T2 1205,600,88;T3 1285,592,70;T4 1368,565,59;T5 1404,547,48;E0 1054,596,114;M1 1140,590,113;K0 1066,545,117;K1 1093,487,121;K2 1150,512,113;L2 1190,547,92;L3 1259,560,75;L4 1353,554,63;L5 1394,543,52;L6 1424,531,37`,
- 'A0 S0 S1 A1,A1 S1 S2 A2,A2 S2 S3 A3,A3 S3 S4 A4,A4 S4 S5 A5,A5 S5 S6 A6,S0 E0 M1 S1,S1 M1 T2 S2,S2 T2 T3 S3,S3 T3 T4 S4,S4 T4 T5 S5,S5 T5 L6 S6,T5 L5 L6,E0 K0 K2 M1,K0 K1 K2,M1 K2 L2 T2,T2 L2 L3 T3,T3 L3 L4 T4,T4 L4 L5 T5',
- [K('E0 M1',1.6),K('M1 T2',1.1),K('T2 T3',.5)],{K1:2,E0:1.5},{...FR,aba:6,fora:()=>[.3,1,.3]});
+/* Pontos ajustados pelo contorno das fotos da peça solta. A = meio, S = topo, R = vinco que nasce na orelha e corre até a ponta, K e L = beirada de baixo */
+export const paralamaD=()=>peca(`A0 1088,628,0;A1 1150,648,0;A2 1200,653,0;A3 1257,641,0;A4 1313,621,0;A5 1391,580,0;A6 1428,553,0;A7 1456,526,0;S0 1037,626,62;S1 1124,643,62;S2 1188,650,47;S3 1251,638,33;S4 1312,618,28;S5 1390,577,25;S6 1425,551,20;N1 1448,527,23;
+  R0 1044,600,105;R1 1104,606,101;R2 1172,618,77;R3 1244,619,55;R4 1311,603,53;R5 1384,566,50;R6 1418,545,37;N2 1431,530,40;K0 1057,543,112;K1 1106,480,117;K2 1150,499,110;K3 1130,546,110;L1 1175,538,95;L2 1204,550,81;L3 1272,560,74;L4 1353,554,66;L5 1400,540,52`,
+ 'A0 S0 S1 A1,A1 S1 S2 A2,A2 S2 S3 A3,A3 S3 S4 A4,A4 S4 S5 A5,A5 S5 S6 A6,A6 S6 N1 A7,S0 R0 R1 S1,S1 R1 R2 S2,S2 R2 R3 S3,S3 R3 R4 S4,S4 R4 R5 S5,S5 R5 R6 S6,S6 R6 N2 N1,R0 K0 K3 R1,K0 K1 K2 K3,R1 K3 L1 R2,K3 K2 L1,R2 L1 L2 R3,R3 L2 L3 R4,R4 L3 L4 R5,R5 L4 L5 R6,R6 L5 N2',
+ [K('R0 R1 R2 R3 R4 R5',1.6),K('R5 R6',.8)],{K1:1.6,R0:1},{...FR,aba:6,fora:()=>[.3,1,.3]});
 /* Para-lama de dentro, preto, atrás da roda */
 export const paralamaDentro=()=>grade((s,t)=>{const a=mix(-1,1,t),b=Math.abs(a),g=b*Math.PI/2,u=mix(-.2+.13*Math.max(0,b-.5)**1.5,1.05,s),w=mix(62,76,s),d=mix(38,60,s),v=338-d*(1-Math.cos(g)**.8);return [1261-Math.cos(u)*v,274+Math.sin(u)*v,Math.sign(a)*w*Math.sin(g)**.85]},44,32);
 
