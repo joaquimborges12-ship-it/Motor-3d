@@ -18,11 +18,14 @@ const tq=tanque({de:359,ate:518,topo,baixo:curva([[359,253],[380,256],[405,262],
 /* ---------- Plásticos ---------- */
 const uv=volta(G,470,220),P=oficina(G,uv);
 /* a aba nunca entra no tanque: cada ponto fica pelo menos 9 mm para fora dele */
-const foraDoTanque=(u,v,z)=>G(u,v,u<518?Math.max(z,tq.z(u,v)+9):z);
-par('aba','pintura',aba13(oficina(foraDoTanque,uv)).junta(allen(foraDoTanque(416,187,100),[0,0,1],7)),42);
+/* na foto a ponta da frente fica 28 mm mais alta e 14 mais à frente do que G dá; as pontas de trás e de baixo não mudam */
+const ponta=(u,v)=>{const w=suave(430,541,u)*Math.max(0,Math.min(1,1-(v-231)/65));return [u+4.5*w,v-9*w]};
+const foraDoTanque=(u0,v0,z)=>{const [u,v]=ponta(u0,v0);if(u>=518)return G(u,v,z);const t=tq.z(u,v)+9,h=Math.max(0,14-Math.abs(z-t));return G(u,v,Math.max(z,t)+h*h/56*suave(518,500,u))};
+const uvAba=volta((u,v,z)=>G(...ponta(u,v),z),470,220);
+par('aba','pintura',aba13(oficina(foraDoTanque,uvAba)).junta(allen(foraDoTanque(416,187,100),[0,0,1],7)),42);
 /* avesso preto e fosco, e uma parede escura no fundo da boca da aba */
-{const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-5.6]},uv);par('forro_aba','preto_fosco',aba13((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
-{const l=[[478,232],[496,226],[506,243],[486,268],[472,280],[467,270]].map(([u,v])=>G(u,v,115).slice(0,2)),m=new Malha();for(const [a,b] of [[76,118],[-118,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
+{const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-5.6]},uvAba);par('forro_aba','preto_fosco',aba13((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
+{const l=[[478,232],[496,226],[506,243],[486,268],[472,280],[467,270]].map(([u,v])=>G(...ponta(u,v),115).slice(0,2)),m=new Malha();for(const [a,b] of [[76,118],[-118,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
 poe('bico','bico',bico13(P),42);
 farol150({poe,F:G,...VIDRO13});
 {const [t,pf]=tras13(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
