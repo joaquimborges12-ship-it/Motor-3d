@@ -28,17 +28,17 @@ export function painel100(poe,{mat='preto_brilho'}={}){
   poe('chave_corte','furo',placa([[-1.3,-6.5],[1.3,-6.5],[1.3,6.5],[-1.3,6.5]],2.7,3,{passo:9,ch:.05}).move(q=>P(K[0]+q[0],K[1]+q[1],q[2])),30);
   poe('painel_plaquinha','aco_escuro',placa(contorno([[28,4,1],[49,4,1],[48.4,22,1],[28.6,22,1]],2),-.4,1.3,{passo:6,ch:.5}).move(q=>P(...q)),32);
   poe('painel_parafusos','preto',J(...[-62,62].map(z=>torno(P(z,-56,-1),N,[[5.5,0],[5.5,2.4],[4,3.4],[0,3.4]],20))),34);
-  /* etiqueta branca de aviso, sem texto legível, colada na aba */
+  /* etiqueta de aviso colada na aba; o texto está em adesivos.js, em mm: u para a direita, v para baixo */
   const borda=[[106,38],[99,40],[88,41],[60,40.5],[30,40.2],[0,40]],vis=[[1001,938,99],[1002,951,90],[995,964,76],[990,975,60],[995,986,34],[998,990,0]];
   const suaviza=l=>{const c=[0,1,2].slice(0,l[0].length).map(e=>curva(l.map((p,i)=>[i/(l.length-1),p[e]])));return x=>c.map(k=>k(lim(x)))},cb=suaviza(borda),cv=suaviza(vis);
   const aba=(s,x,l,f=0)=>{const a=cb(x),A=P(a[0],a[1],-2.5),B=cv(x),y=Math.sin(Math.PI*s)*-5*x;return [mix(A[0],B[0],s)-f*.95,mix(A[1],B[1],s)+y+f*.3,l*mix(A[2],B[2],s)]};
-  poe('painel_aba',mat,grade((s,t)=>aba(s,1-Math.abs(1-2*t),t<.5?1:-1),10,80),40);
-  poe('painel_etiqueta','leitoso',grade((s,t)=>{const z=mix(-34,24,t);return aba(mix(.32,.5,s),1-Math.abs(z)/106,Math.sign(z)||1,.6)},4,30),40);
+  poe('painel_aba',mat,grade((s,t)=>aba(s,1-Math.abs(1-2*t),t<.5?-1:1),10,80),40);
+  const et=grade((s,t)=>{const z=mix(-34,24,t);return aba(mix(.3,.52,s),1-Math.abs(z)/106,Math.sign(z)||1,.6)},4,30);et.uv=et.uv.map(([s,t])=>[t*58,(1-s)*14]);poe('painel_etiqueta','leitoso',et,40);
 }
 /* Fundo escuro embaixo do painel e em volta da coluna */
-export function fechaVao100(){
+export function fechaVao100([w0,w1]=[58,110],k=4.5){
   const A=t=>mix(-1,1,t);
-  return J(grade((s,t)=>{const x=mix(862,1060,s),y=mix(766,800,s**1.4),w=mix(58,110,Math.min(1,s*4.5));return [x,y+14*Math.abs(A(t))**4,w*A(t)]},20,24),grade((s,t)=>[mix(1060,1040,s),mix(800,930,s),mix(100,66,s)*A(1-t)],10,20));
+  return J(grade((s,t)=>{const x=mix(862,1060,s),y=mix(766,800,s**1.4),w=mix(w0,w1,Math.min(1,s*k));return [x,y+14*Math.abs(A(t))**4,w*A(t)]},20,24),grade((s,t)=>[mix(1060,1040,s),mix(800,930,s),mix(100,66,s)*A(1-t)],10,20));
 }
 export function cabosGuidao100(){
   const l=[];for(const [s,n] of [[1,2],[-1,1]])for(let k=0;k<n;k++){const d=k*8.5;l.push(tubo([[818,978-d*.6,(218-d)*s],[852,962-d*.4,(176-d*.6)*s],[886+d*.3,926-d*.3,(126-d*.6)*s],[912+d*.3,880-d*.3,(84-d*.7)*s],[912+d*.3,842-d*.2,(56-d*.8)*s],[908,806,(36-d*.8)*s],[916,770,(24-d*.6)*s],[934,735,(18-d*.5)*s]],[4.4,3.6][k],{lados:12,passo:7}))}
