@@ -1,6 +1,6 @@
 // Para-lama da frente das três Pops: ponta, duas abas por fora das bengalas, pescoço e saia de trás, tudo numa peça só, pintada também por baixo.
 // Formas medidas nas fotos da peça solta e da moto. Medidas em mm na moto montada.
-import {grade,curva,Malha,mix,soma,uni,cruz,sub} from './geo.mjs';
+import {grade,curva,Malha,mix,suave,soma,uni,cruz,sub} from './geo.mjs';
 import {casco} from './casco.mjs';
 const J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m};
 const pts=t=>Object.fromEntries(t.split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const [n,p]=x.split(/\s+/);return [n,p.split(',').map(Number)]}));
@@ -23,8 +23,9 @@ export const VINCOS=[[seq('m',0,2),2.2],[['m2','m3'],1.8],[seq('m',3,8),2.2],[['
 const LISO=[1395,390];
 /* Pele de dentro, com 2 mm de parede: a peça é da mesma cor dos dois lados */
 function pele(m,esp=2){const n=m.v.map(()=>[0,0,0]);for(const [a,b,c] of m.t){const q=cruz(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a]));for(const i of [a,b,c])n[i]=soma(n[i],q)}
+ for(let k=0;k<4;k++){const a=n.map(v=>uni(v)),t=a.map(v=>[...v]);for(const f of m.t)for(const i of f)for(const j of f)if(i!==j)t[i]=soma(t[i],a[j],.5);t.forEach((v,i)=>n[i]=v)}
  const d=new Malha();m.v.forEach((p,i)=>d.ponto(soma(p,uni(n[i]),-esp),LISO));d.t=m.t.map(([a,b,c])=>[a,c,b]);return d}
-export function ponta(p,{nivel=4,uv,simples}={}){const o={pontos:p,faces:FACES,espelha:true,nivel,fio:.8,fora:()=>[.3,1,0],uv,cantos:CANTOS,vincos:VINCOS};const m=casco({...o,aba:simples?0:3});return simples?m:J(m,pele(casco({...o,aba:0})))}
+export function ponta(p,{nivel=4,uv,simples}={}){const o={pontos:p,faces:FACES,espelha:true,nivel,fio:.8,fora:()=>[.3,1,0],uv,cantos:CANTOS,vincos:VINCOS};const m=casco({...o,aba:simples?0:2});return simples?m:J(m,pele(casco({...o,aba:0})))}
 export const SAIA={
  p110:{tras:[[1062,652],[1010,622],[975,582],[948,538],[931,494],[921,448],[915,400],[914,350],[915,303],[919,270]],frente:[[1084,632],[1029,566],[1004,527],[985,490],[971,452],[961,410],[951,365],[941,325],[931,296],[922,271]],largura:[[0,58],[.2,58],[.4,58],[.6,52],[.75,47],[.87,40],[.95,28],[.985,15],[1,3]],degraus:[.565,.05]},
  p100:{tras:[[1070,662],[1016,632],[968,578],[930,512],[907,430],[901,352],[907,287],[921,262]],frente:[[1092,634],[1055,580],[1019,533],[993,497],[968,438],[946,358],[936,300],[925,264]],largura:[[0,58],[.4,58],[.7,55],[.85,46],[.94,32],[.98,19],[1,4]],degraus:[.58,.05]}};
@@ -38,6 +39,19 @@ export function saia({tras,frente,largura,degraus:[g0,g1]},{fino=1}={}){
  for(const [a,b] of [[0,.01],[1,.99]])m.junta(grade((s,j)=>soma(P(s,a),N(s,b),-2*(a?1-j:j)),nu,1));m.junta(grade((t,j)=>soma(P(1,t),N(1,mix(.01,.99,t)),-2*j),nv,1));
  /* quatro degraus em cunha: saem devagar e voltam de uma vez, retos no meio e sumindo dos lados */
  for(let i=0;i<4;i++){const s0=g0+i*g1;for(const [d0,dir] of [[0,1],[-2,-1]])m.junta(grade((u,v)=>{const s=s0+g1*.93*u,t=mix(.8,.2,dir>0?v:1-v),h=6.5*Math.min(1,u/.82)*(u>.82?(1-u)/.18:1)*Math.min(1,Math.sin(Math.PI*v)*3.2);return soma(P(s,t),N(s,t),(dir>0?.5:-2.4)+h)},14,28))}
+ m.boca=(t,d)=>d?soma(P(0,t),N(0,mix(.01,.99,t)),d):P(0,t);return m}
+/* Altura da casca da frente em cima do ponto (x,z) */
+function altura(pt,x,z){let y=-1;for(const [a,b,c] of pt.t){const A=pt.v[a],B=pt.v[b],C=pt.v[c],d=(B[0]-A[0])*(C[2]-A[2])-(C[0]-A[0])*(B[2]-A[2]);if(Math.abs(d)<1e-6)continue;
+   const u=((x-A[0])*(C[2]-A[2])-(C[0]-A[0])*(z-A[2]))/d,v=((B[0]-A[0])*(z-A[2])-(x-A[0])*(B[2]-A[2]))/d;if(u>-.001&&v>-.001&&u+v<1.001)y=Math.max(y,A[1]+u*(B[1]-A[1])+v*(C[1]-A[1]))}return y}
+export const alturaPop=(q,x,z)=>altura(ponta(FRENTE[q],{nivel:3,simples:1}),x,z);
+/* Tira de dentro do para-lama o que passaria por ele (o queixo preto encosta por fora): em cima da frente sobe, junto da saia vai para trás dela */
+export function porCima(q,m,folga=7){const pt=ponta(FRENTE[q],{nivel:3,simples:1}),l=SAIA[q].tras,costas=y=>{for(let i=1;i<l.length;i++)if(y>=l[i][1])return mix(l[i][0],l[i-1][0],(y-l[i][1])/(l[i-1][1]-l[i][1]));return 1e9};
+ m.v=m.v.map(([x,y,z])=>{const h=altura(pt,x,z)+folga;if(h>folga&&y<h&&(x>1044||y>h-22))return [x,h,z];
+  const k=1-suave(62,92,Math.abs(z)),c=y<l[0][1]?costas(y)-folga:1e9;return x>c?[mix(x,c,k),y,z]:[x,y,z]});return m}
+/* Pescoço: sobe da boca da saia até encostar por baixo da frente, sem fresta entre as duas */
+function pescoco(sa,pt){const alto=(x,z)=>altura(pt,x,z);
+ const m=new Malha();for(const [d,inv] of [[0,0],[-2,1]]){const l=Array.from({length:51},(_,i)=>sa.boca(i/50,d)),t=l.map(p=>{const y=alto(p[0],p[2]);return [p[0],y>p[1]?y-1.2:p[1],p[2]]});
+  m.junta(grade((k,t0)=>{const i=Math.round((inv?1-t0:t0)*50);return [l[i][0],mix(l[i][1]-1,t[i][1],k),l[i][2]]},4,50))}
  return m}
 /* O desenho do adesivo cai na aba direita: u é x e v é 1100 menos a altura */
-export function paralamaPop(q){const l=saia(SAIA[q]);l.uv=l.uv.map(()=>LISO);return J(ponta(FRENTE[q],{uv:([x,y,z])=>z>20?[x,1100-y]:LISO}),l)}
+export function paralamaPop(q){const l=saia(SAIA[q]);l.junta(pescoco(l,ponta(FRENTE[q],{nivel:3,simples:1})));l.uv=l.v.map(()=>LISO);return J(ponta(FRENTE[q],{uv:([x,y,z])=>z>20?[x,1100-y]:LISO}),l)}

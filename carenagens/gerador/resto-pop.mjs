@@ -1,5 +1,6 @@
 // O que não é carenagem nas Pop: rodas raiadas, freios a tambor, garfo, guidão, quadro, motor, escapamento, banco. Nada daqui se toca na tela.
 // Quadro, tanque, bandeja da bateria e filtro de ar vêm do desenho da área Elétrica (fundo110.mjs), que já foi medido e aprovado. O resto foi medido em foto-pop110.mjs.
+import {alturaPop} from './paralama-pop.mjs';
 import {topoMotor} from './motor-pop.mjs';
 import Delaunator from 'delaunator';
 import {tubo,cil,torno,placa,caixa,grade,painel,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,suave,curva,soma,sub,uni,cruz,dentro} from './geo.mjs';
@@ -77,14 +78,16 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
   /* ---------- Garfo, mesa e coluna ---------- */
   const gx=y=>1226-(y-278)*.4986,g=(y,z,o=0)=>[gx(y)+o,y,z],eg=uni([-.4986,1,0]);
   for(const s of LD){const n=s>0?'_d':'_e',z=78*s;
-    add('bengala'+n,'inox',tubo(aneis(g(470,z),g(655,z)),13,{lados:32,passo:99}),40);
+    add('bengala'+n,'inox',tubo(aneis(g(470,z),g(662,z)),13,{lados:32,passo:99}),40);
     /* canela: larga embaixo do guarda-pó, afina e volta a abrir na orelha do eixo */
     add('canela'+n,'canela_pop',J(tubo(aneis(g(206,z,-10),g(478,z,-3)),q=>curva([[0,17],[.06,20.5],[.3,20],[.55,19.5],[.8,21],[.94,23.5],[1,23]])(q),{lados:32,passo:99}),torno(g(206,z,-10),[.4463,-.8949,0],[[17,-1],[16,3],[8,3],[7,-2],[0,-2]],28),
       tubo([g(330,z,2),g(300,z,8),[1232,276,z]],q=>mix(16,21,q),{lados:24,passo:6}),torno([1234,278,z-20*s],[0,0,s],[[0,0],[22,0],[23,3],[23,36],[21,39],[0,39]],36)),40);
     add('guarda_po'+n,'borracha',torno(g(462,z,-3),eg,[[24.4,-4],[25.6,0],[25.6,20],[24.5,26],[22.6,30],[22.6,42],[20,46],[15,48],[13,48]],36),36);
     add('paraf_eixo'+n,'zinco',J(parafuso([1234,278,z+19*s],[0,0,s],9,10)),34);
     if(s<0)add('trava_canela','canela_pop',J(placa(contorno([[1150,408],[1166,414],[1160,436],[1144,430]],3),z-34,z-14,{ch:2})),34)}
-  add('mesa','preto',J(...[600,632].map(y=>J(cil(g(y,-94),g(y,94),16,20))),...LD.map(s=>cil(g(592,78*s),g(642,78*s),21,28)),cil(g(596,0),g(640,0),27,28)),40);
+  /* a mesa fica por cima do para-lama: por baixo só aparece a luva preta de cada bengala e as cabeças dos parafusos */
+  add('mesa','preto',J(cil(g(694,-62),g(694,62),16,20),...LD.map(s=>cil(g(622,78*s),g(666,78*s),21,28)),cil(g(690,0),g(724,0),27,28)),40);
+  add('paraf_paralama','zinco',J(...LD.flatMap(s=>[parafuso([1108,alturaPop(novo?'p110':'p100',1108,28)-3,28*s],[0,-1,0],7,5),parafuso(g(616,78*s,21),[.9,-.3,0],7,6)])),34);
   copia('f_coluna');add('eixo_diant','zinco',cil([1234,278,-100],[1234,278,100],7,14));
 
   /* ---------- Guidão, manoplas, comandos, manetes e espelhos ---------- */
