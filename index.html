@@ -7,7 +7,7 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=e7fd7064">
+<link rel="stylesheet" href="topo.css?v=434f0944">
 <link rel="stylesheet" href="estilo.css?v=a8ccc065">
 <link rel="stylesheet" href="comandos.css?v=047ca68c">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
@@ -50,7 +50,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <h2 id="entrada-titulo">O que você quer ver?</h2>
   <div class="duas">
     <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
-    <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small>Bros e CG 160 por ano, peça por peça, e orçamento</small></span></a>
+    <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small id="familias-prontas">Bros e CG por ano, peça por peça, e orçamento</small></span></a>
     <a href="eletrica/index.html"><img src="eletrica/fotos/entrada.webp" alt=""><span><strong>Elétrica</strong><small>Circuitos, fios e módulo da Pop 110i</small></span></a>
   </div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
@@ -217,8 +217,8 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </main>
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
-<script src="carenagens/grupos.js?v=b0cdbf2b"></script>
-<script src="moto.js?v=baa2698f"></script>
+<script src="carenagens/grupos.js?v=180c8b32"></script>
+<script src="moto.js?v=fd14ef79"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{

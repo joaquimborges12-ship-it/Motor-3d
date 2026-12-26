@@ -265,8 +265,8 @@ let ant=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05
   if(anda){anda.t=Math.min(1,anda.t+dt/.6);const k=anda.t,s=k*k*(3-2*k);orb.target.lerpVectors(anda.c0,anda.c1,s);const r0=anda.p0.clone().sub(anda.c0),r1=anda.p1.clone().sub(anda.c1),r=r0.clone().normalize().lerp(r1.clone().normalize(),s);if(r.length()<.05)r.set(.1,.1,1);r.normalize().multiplyScalar(r0.length()+(r1.length()-r0.length())*s);cam.position.copy(orb.target).add(r);if(k>=1)anda=null;pede=true}
   if(est.abre!==est.abreAlvo){const d=dt/.6;est.abre=est.abreAlvo?Math.min(1,est.abre+d):Math.max(0,est.abre-d);abre();pede=true}
   orb.update();if(pede&&palco.clientWidth){pede=false;render.render(cena,cam);etiqueta()}}
-/* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 abre a moto que serve nesse ano */
-function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,q,a]=e.match(/^bros(\d+)-(\d{4})$/)||[];return (MODELOS.find(m=>m.id===e)||MODELOS.find(m=>m.anos[q]?.includes(+a))||mod).id}
+/* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 ou ?moto=biz125-2015 abre a moto que serve nesse ano */
+function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,f,q,a]=e.match(/^(bros|pop|biz)(\d+)-(\d{4})$/)||[],serve=m=>Object.keys(m.anos).some(k=>(f==='bros'?k===q:k.toLowerCase().replace(/ |i$/g,'')===f+q)&&m.anos[k].includes(+a));return (MODELOS.find(m=>m.id===e)||MODELOS.find(serve)||mod).id}
 addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
 tamanho();const pronta=troca(doEndereco());
 document.fonts?.ready.then(()=>{if(alvo.length)pinta(est.cor)});
