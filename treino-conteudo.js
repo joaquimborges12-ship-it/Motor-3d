@@ -4,27 +4,28 @@
    so = só nestas motos; menos = em todas, menos nestas. */
 (function(){
 'use strict';
-const id=window.MOTO.id||'150',M=window.MOTO,CARB=!!M.carburador,KS=M.versao==='ks',eu=KS?'ks':id;   // nas perguntas, so e menos = só nestas motos e menos nestas; ks = Bros 150 KS, com carburador; 2008 = CG 125 Fan 2008
-/* Valores dos manuais de serviço: Pop 100 (2007 a 2011), Pop 110i (2016), Biz 125 (2009), Bros 150 (2009 a 2011), Bros 160 CBS/ABS e CG 125 Fan 2006 (a 2008 tem o mesmo motor) */
+const id=window.MOTO.id||'150',M=window.MOTO,CARB=!!M.carburador,KS=M.versao==='ks',eu=KS?'ks':id;   // nas perguntas, so e menos = só nestas motos e menos nestas; ks = Bros 150 KS, com carburador; 2008 e 2009 = CG 125 Fan
+/* Valores dos manuais de serviço: Pop 100 (2007 a 2011), Pop 110i (2016), Biz 125 (2009), Bros 150 (2009 a 2011), Bros 160 CBS/ABS, CG 125 Fan 2006 (a 2008 tem o mesmo motor) e CG 125 Fan 2009 a 2011 */
 const V={
  100:{adm:'0,10',esc:'0,10',oleo:'0,7',desm:'0,9',sae:'20W-50',vela:'C7HSA',eletrodo:'0,60 a 0,70',dreno:24,taxa:'8,8',disco:'2,6'},
  110:{adm:'0,10',esc:'0,15',oleo:'0,8',desm:'1,0',sae:'10W-30',vela:'CPR6EA-9S',eletrodo:'0,8 a 0,9',dreno:24,taxa:'9,3',disco:'2,70'},
  125:{adm:'0,10',esc:'0,10',oleo:'0,7',desm:'0,9',sae:'20W-50',vela:'CPR6EA-9',eletrodo:'0,80 a 0,90',dreno:24,taxa:'9,3',disco:'2,2'},
  150:{adm:'0,08',esc:'0,12',oleo:'1,0',desm:'1,2',sae:'20W-50',vela:'CPR8EA-9',eletrodo:'0,8 a 0,9',dreno:30,taxa:'9,5',disco:'2,6'},
  160:{adm:'0,08',esc:'0,24',oleo:'1,0',desm:'1,2',sae:'10W-30',vela:'CPR8EA-9',eletrodo:'0,8 a 0,9',dreno:30,taxa:'9,5',disco:'2,70'},
- 2008:{adm:'0,08',esc:'0,08',oleo:'0,9',desm:'1,1',sae:'20W-50',vela:'DPR8EA-9',eletrodo:'0,8 a 0,9',dreno:15,taxa:'9,5',disco:'2,6'}}[id],FAN=id==='2008';
+ 2008:{adm:'0,08',esc:'0,08',oleo:'0,9',desm:'1,1',sae:'20W-50',vela:'DPR8EA-9',eletrodo:'0,8 a 0,9',dreno:15,taxa:'9,5',disco:'2,6'},
+ 2009:{adm:'0,08',esc:'0,12',oleo:'1,0',desm:'1,2',sae:'20W-50',vela:'CPR8EA-9',eletrodo:'0,8 a 0,9',dreno:30,taxa:'9,2',disco:'2,6'}}[id],FAN=id==='2008';
 // Monta as respostas de um valor: a certa e três erradas da lista.
 const op=(certa,lista,un='')=>[certa,...lista.filter(x=>x!==certa).slice(0,3)].map(x=>x+un);
 const NOME=M.nome||'';
-const DO_MANUAL=KS?' (manuais da Bros 150 e da CG 150 Titan, motores de mesma medida).':FAN?' (suplemento da CG 125 Fan 2006, mesmo motor).':' (manual de serviço da '+NOME+').';
+const DO_MANUAL=KS?' (manuais da Bros 150 e da CG 150 Titan, motores de mesma medida).':FAN?' (suplemento da CG 125 Fan 2006, mesmo motor).':' (manual de serviço da '+(M.manual||NOME)+').';
 
-window.TREINO_MOTOS=[['','Pop 100','Pop 110i','Biz 125','Bros 150','Bros 160','CG 125 Fan 2008'],
- ['Cilindrada','97,1 cc','109,1 cc','124,9 cc','149,2 cc','162,7 cc','124,1 cc'],
- ['Alimentação','Carburador','Injeção','Injeção','KS até 2008: carburador. 2009 em diante: injeção','Injeção','Carburador'],
- ['Marchas','4','4','4','5','5','5'],
- ['Embreagem','Com manete','Com manete','Automática, sem manete','Com manete','Com manete','Com manete'],
- ['Partida','Pedal','Pedal','KS: pedal. ES e +: elétrica','KS: pedal. ES e ESD: elétrica','Elétrica','Pedal'],
- ['Comando','Corrente','Corrente','Corrente','Corrente','Corrente','Engrenagem e varetas']];
+window.TREINO_MOTOS=[['','Pop 100','Pop 110i','Biz 125','Bros 150','Bros 160','CG 125 Fan 2008','CG 125 Fan 2009'],
+ ['Cilindrada','97,1 cc','109,1 cc','124,9 cc','149,2 cc','162,7 cc','124,1 cc','124,7 cc'],
+ ['Alimentação','Carburador','Injeção','Injeção','KS até 2008: carburador. 2009 em diante: injeção','Injeção','Carburador','Carburador'],
+ ['Marchas','4','4','4','5','5','5','5'],
+ ['Embreagem','Com manete','Com manete','Automática, sem manete','Com manete','Com manete','Com manete','Com manete'],
+ ['Partida','Pedal','Pedal','KS: pedal. ES e +: elétrica','KS: pedal. ES e ESD: elétrica','Elétrica','Pedal','KS: pedal. ES: elétrica'],
+ ['Comando','Corrente','Corrente','Corrente','Corrente','Corrente','Engrenagem e varetas','Corrente']];
 
 const etapas={
 vendedor:[
@@ -37,7 +38,7 @@ vendedor:[
  {p:'O que o alternador, atrás da tampa esquerda, faz?',r:['Gera a energia elétrica da moto','Leva a gasolina ao motor','Troca as marchas','Bombeia o óleo'],x:'O rotor gira junto com o virabrequim e o estator, parado, gera a energia.'}]},
 {id:'motos',n:'Qual é a moto do cliente?',t:'As diferenças entre as motos que mais geram venda errada.',tabela:true,pecas:'',
  perguntas:[
- {p:'Qual destas motos usa carburador?',r:['Pop 100','Pop 110i','Biz 125 de 2009','Bros 150 de 2009'],x:'O “i” da Pop 110i vem de injeção. Aqui no site, a Pop 100, a Bros 150 KS de 2006 a 2008 e a CG 125 Fan 2008 têm carburador.'},
+ {p:'Qual destas motos usa carburador?',r:['Pop 100','Pop 110i','Biz 125 de 2009','Bros 150 de 2009'],x:'O “i” da Pop 110i vem de injeção. Aqui no site, a Pop 100, a Bros 150 KS de 2006 a 2008 e as CG 125 Fan de 2008 e 2009 têm carburador.'},
  {p:'Quais destas têm câmbio de 5 marchas?',r:['Bros 150 e Bros 160','Biz 125 e Pop 110i','Só a Bros 160','Pop 100 e Biz 125'],x:'As duas Bros e a CG 125 Fan têm 5 marchas. As duas Pop e a Biz têm 4.'},
  {p:'O cliente pede manete de embreagem para a Biz 125. O que responder?',r:['A Biz não tem manete de embreagem: a embreagem é automática','Serve a da Bros 150','Serve a da Pop 100','Só existe para a versão KS'],x:'Na Biz a embreagem trabalha sozinha e com o pedal de câmbio. Confirme se ele quer o manete do freio ou se a moto é outra.'},
  {p:'O cliente pede bico injetor para a Pop 100. O que está errado?',r:['A Pop 100 tem carburador e não usa bico','Nada, é só pegar o da Pop 110i','O bico só vem com o corpo do acelerador','A Pop 100 usa dois bicos'],x:'Confirme o modelo: se a moto tem bico injetor, é a Pop 110i.',menos:'ks'},
@@ -84,8 +85,8 @@ vendedor:[
  pecas:'vela rotor estator sensor_pulso gerador_pulsos bi_corpo injetor tb_corpo corpo_acelerador carburador boia gicleur_principal gicleur_lenta coletor',
  perguntas:[
  {p:'Qual vela NGK o manual indica para a '+NOME+'?',r:op(V.vela,FAN?['CPR8EA-9','C7HSA','CPR6EA-9']:['CPR8EA-9','C7HSA',id==='110'?'BKR6E':'CPR6EA-9','DPR8EA-9']),x:V.vela+DO_MANUAL+' Vela parecida pode ter rosca, tamanho ou calor diferentes.'},
- {p:'A luz da injeção acendeu e o cliente quer comprar o bico. O que fazer?',r:['Indicar o diagnóstico antes de vender peça','Vender o bico e a bomba juntos','Vender uma bateria nova'],x:'A luz avisa que existe uma falha, mas não que é o bico. O código da falha aponta onde olhar.',menos:'100 ks 2008'},
- {p:'O que é o giclê do carburador?',r:['Um furo calibrado que dosa a gasolina','A borracha que veda a cuba','A mola do acelerador'],x:'Há um para marcha lenta e um principal. O número gravado é a medida do furo.',so:'100 ks 2008'},
+ {p:'A luz da injeção acendeu e o cliente quer comprar o bico. O que fazer?',r:['Indicar o diagnóstico antes de vender peça','Vender o bico e a bomba juntos','Vender uma bateria nova'],x:'A luz avisa que existe uma falha, mas não que é o bico. O código da falha aponta onde olhar.',menos:'100 ks 2008 2009'},
+ {p:'O que é o giclê do carburador?',r:['Um furo calibrado que dosa a gasolina','A borracha que veda a cuba','A mola do acelerador'],x:'Há um para marcha lenta e um principal. O número gravado é a medida do furo.',so:'100 ks 2008 2009'},
  {p:'O cliente pede “aquilo que gera energia e fica parado, com fios de cobre”. O que é?',r:['O estator do alternador','O rotor do alternador','O motor de partida','A bobina de ignição'],x:'O estator tem as bobinas e fica parado. O rotor tem os ímãs e gira.'}]},
 {id:'transmissao',n:'Pinhão, correntes e pedal',t:'Para nunca confundir corrente de comando com corrente de transmissão.',
  pecas:'pinhao_saida placa_pinhao retentor_saida pedal eixo_pedal corrente tampa_pinhao guia_pinhao',
@@ -172,12 +173,12 @@ mecanico:[
  veja:[[CARB?'Ver o carburador por dentro':'Ver a injeção desmontada','injecao'],['Diagnóstico: luz da injeção','diagnostico/luz-injecao']],
  pecas:'tb_corpo corpo_acelerador tb_borboleta borboleta bi_corpo injetor tb_sensores unidade_sensores sensor_tp tb_iacv sensor_o2 sensor_oxigenio sensor_temperatura carburador cuba boia valvula_boia gicleur_principal gicleur_lenta agulha_carb pistonete afogador',
  perguntas:[
- {p:'O que a boia do carburador controla?',r:['O nível de gasolina na cuba','A abertura do acelerador','A entrada de ar da marcha lenta'],x:'Quando a cuba enche, a boia sobe e fecha a válvula.',so:'100 ks 2008'},
- {p:'O carburador pinga gasolina com a moto parada. O que conferir primeiro?',r:['A válvula da boia e a sede dela','O giclê principal','A agulha do pistão'],x:'Sujeira ou desgaste na válvula deixa a gasolina passar mesmo com a cuba cheia.',so:'100 ks 2008'},
- {p:'A moto só morre em marcha lenta e anda bem acelerada. Qual giclê olhar?',r:['O de marcha lenta','O principal','Nenhum dos dois'],x:'O furo dele é muito fino e entope primeiro.',so:'100 ks 2008'},
- {p:'O que o sensor TP informa?',r:['Quanto o acelerador está aberto','A temperatura do óleo','A rotação do motor'],x:'Ele fica no eixo da borboleta.',menos:'100 ks 2008'},
- {p:'O que o sensor de oxigênio mede?',r:['O oxigênio que sobra no escape','O ar que entra pelo filtro','O oxigênio dentro do tanque'],x:'Com isso o módulo acerta a mistura, para mais ou para menos gasolina.',menos:'100 ks 2008'},
- {p:'Qual a pressão de combustível em marcha lenta na '+NOME+'?',r:['Perto de 300 kPa','30 kPa','600 kPa','1.400 kPa'],x:(id==='160'?'De 288 a 300 kPa':id==='150'?'294 kPa no manual de 2009 e 299,8 kPa no de 2011':'294 kPa, cerca de 3 kgf/cm²')+DO_MANUAL+' Meça antes de condenar o bico.',menos:'100 ks 2008'},
+ {p:'O que a boia do carburador controla?',r:['O nível de gasolina na cuba','A abertura do acelerador','A entrada de ar da marcha lenta'],x:'Quando a cuba enche, a boia sobe e fecha a válvula.',so:'100 ks 2008 2009'},
+ {p:'O carburador pinga gasolina com a moto parada. O que conferir primeiro?',r:['A válvula da boia e a sede dela','O giclê principal','A agulha do pistão'],x:'Sujeira ou desgaste na válvula deixa a gasolina passar mesmo com a cuba cheia.',so:'100 ks 2008 2009'},
+ {p:'A moto só morre em marcha lenta e anda bem acelerada. Qual giclê olhar?',r:['O de marcha lenta','O principal','Nenhum dos dois'],x:'O furo dele é muito fino e entope primeiro.',so:'100 ks 2008 2009'},
+ {p:'O que o sensor TP informa?',r:['Quanto o acelerador está aberto','A temperatura do óleo','A rotação do motor'],x:'Ele fica no eixo da borboleta.',menos:'100 ks 2008 2009'},
+ {p:'O que o sensor de oxigênio mede?',r:['O oxigênio que sobra no escape','O ar que entra pelo filtro','O oxigênio dentro do tanque'],x:'Com isso o módulo acerta a mistura, para mais ou para menos gasolina.',menos:'100 ks 2008 2009'},
+ {p:'Qual a pressão de combustível em marcha lenta na '+NOME+'?',r:['Perto de 300 kPa','30 kPa','600 kPa','1.400 kPa'],x:(id==='160'?'De 288 a 300 kPa':id==='150'?'294 kPa no manual de 2009 e 299,8 kPa no de 2011':'294 kPa, cerca de 3 kgf/cm²')+DO_MANUAL+' Meça antes de condenar o bico.',menos:'100 ks 2008 2009'},
  {p:'Qual a marcha lenta da '+NOME+'?',r:[FAN?'1.500 rpm':'1.400 rpm','900 rpm','2.000 rpm','2.500 rpm'],x:'São '+(FAN?'1.500':'1.400')+' rpm, com 100 para mais ou para menos'+DO_MANUAL}]}
 ]};
 const vale=q=>q.so?q.so.split(' ').includes(eu):!(q.menos||'').split(' ').includes(eu);

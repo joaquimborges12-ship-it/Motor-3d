@@ -169,12 +169,12 @@ const cortado=()=>S.tela==='tempos';   // tela com o motor aberto ao meio
 const mostraFogo=()=>S.tela==='func'&&F.vista==='dentro'&&F.ligado;let comFogo=false;   // comFogo: como a câmera está arrumada
 // Com o motor ligado, o que fica entre o olho e o cilindro também fica quase transparente, e o caminho do ar também.
 const NA_FRENTE=/^(coxim|prisioneiro|junta_c|pino_guia|tensor$|guia$|guia_corrente|corrente$|coroa$|cabo|cachimbo|rolete_guia|pino_rolete|arruela_cab|porca_cab|parafuso_lat|isolador|bracadeira|oring_isolador|coletor|oring_coletor|parafusos_coletor|junta_acionador|acionador_tensor|sensor_temperatura|arruela_eot|tb_corpo|tb_conexao|tb_suporte|corpo_carb|carburador)/;
-// A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete: ele sobe com a agulha e aperta a mola contra a tampa. O da Bros 150 KS é inclinado.
-const abreBorboleta=(()=>{let partes=null,mola,meio,topo,alto,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4(),SOBE=MOTO.pedalKS?19:9,INC=MOTO.pedalKS?17.25*GR:0,eixo=[0,-Math.sin(INC),Math.cos(INC)];
+// A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete: ele sobe com a agulha e aperta a mola contra a tampa. O da Bros 150 KS e o das Fan são inclinados.
+const abreBorboleta=(()=>{let partes=null,mola,meio,topo,alto,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4(),SOBE=MOTO.carbInclinado?19:9,INC=MOTO.carbInclinado?17.25*GR:0,eixo=[0,-Math.sin(INC),Math.cos(INC)];
   const solta=l=>l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}}),anda=l=>{for(const {o,m} of l){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}};
   // As formas só são procuradas quando a borboleta mexe pela primeira vez, já com tudo montado no lugar.
   const acha=()=>{
-    if(P.pistonete){partes=solta(['pistonete','agulha_carb','arruela_agulha','retentor_agulha'].map(id=>P[id]).filter(Boolean));mola=solta([P.mola_carb]);
+    if(P.pistonete){partes=solta(['pistonete','agulha_carb','arruela_agulha','mola_agulha','retentor_agulha'].map(id=>P[id]).filter(Boolean));mola=solta([P.mola_carb]);
       const v=new T.Vector3(),a=mola[0].o.geometry.attributes.position;let base=1e9;topo=-1e9;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mola[0].m);const h=v.y*eixo[1]+v.z*eixo[2];base=Math.min(base,h);topo=Math.max(topo,h)}alto=topo-base;return}
     const l=P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();partes=solta(l);
     for(const r of l){r.o.geometry.computeBoundingBox();b.union(r.o.geometry.boundingBox.clone().applyMatrix4(r.o.matrix))}
