@@ -84,8 +84,8 @@ export function farol(poe){
   /* lâmpada de vidro com a base de metal */
   poe('farol_lampada','friso_vidro',torno([x-20,y,0],[1,0,0],[[7,-6],[7.5,2],[8,12],[7.4,18],[5,23],[0,25]],32),40);poe('farol_soquete','prata',torno([x-20,y,0],[1,0,0],[[15,-6],[14,-1],[10,1],[4,1],[3,14],[0,15]],36),40);
 }
-/* ---------- Para-lama da frente: ponta comprida e duas abas largas por fora das bengalas ---------- */
-export function paralama(){
+/* ---------- Para-lama da frente: ponta comprida, duas abas largas por fora das bengalas e a parte de trás, tudo numa peça ---------- */
+function pontaParalama(){
   const p=pts(`c0 1043,625,0; c1 1085,648,0; c2 1122,661,0; c3 1158,666,0; c4 1205,658,0; c5 1258,642,0; c6 1310,622,0; c7 1352,604,0; c8 1385,588,0;
     k0 1040,626,58; k1 1082,646,62; k2 1120,657,62; k3 1156,661,60; k4 1204,651,57; k5 1257,634,52; k6 1309,614,44; k7 1351,598,34; k8 1383,586,14;
     m0 1024,616,98; m1 1066,618,108; m2 1098,621,106; m3 1128,622,94; m4 1186,623,77; m5 1246,609,66; m6 1302,596,55; m7 1346,588,42; m8 1379,583,20;
@@ -94,13 +94,18 @@ export function paralama(){
   f.push(['m0','m1','e1','e0'],['m1','m2','e2','e1'],['m2','m3','e3','e2'],['m3','m4','e4','e3'],['m4','e5','e4'],['m4','m5','e6','e5'],['m5','m6','e7','e6'],['m6','m7','e8','e7'],['m7','m8','e8']);
   return casco({pontos:p,faces:f,espelha:true,nivel:4,aba:4,fio:.8,fora:()=>[.3,1,0],uv:([x,y,z])=>[x,500+200*Math.atan2(z,y-470)],cantos:{e0:1.3,e2:1.6,e3:1.4},vincos:[[seq('k',0,7),1.5],[['m0','m1','m2','m3'],1.6],[['m2','e2'],2],[['m3','m4','m5'],.9]]});
 }
-/* Saia de trás da roda da frente, com cinco frisos de cada lado */
-export function saia(){
-  const tras=trilho([S(1103,618,60),S(1086,665,62),S(1070,715,63),S(1065,765,62),S(1064,820,58),S(1070,872,46)]),frente=trilho([S(1172,622,60),S(1152,672,63),S(1122,730,64),S(1106,790,63),S(1096,838,58),S(1080,880,46)]);
-  const P=(s,t,d=0)=>{const a=mix(-1,1,t),b=Math.abs(a),k=b<.62?0:(b-.62)/.38,q=tras(s),r=frente(s);return [mix(q[0],r[0],k)-d*(b<.62?1:0),mix(q[1],r[1],k),Math.sign(a)*(q[2]*(b<.62?b/.62*.9:.9+.1*Math.sqrt(k))+(b<.62?0:d))]};
-  const m=J(grade((s,t)=>P(s,1-t),40,56));for(let i=0;i<5;i++){const s0=.5+i*.062;for(const l of [0,1])m.junta(grade((u,v)=>{const s=mix(s0,s0+.03,u),t=l?mix(.93,.8,v):mix(.2,.07,v);return P(s+.012*v,t,.4+4*Math.sin(Math.PI*u)*Math.min(1,(1-v)*4+.1))},6,10))}
-  return m;
+/* Parte de trás do para-lama da frente: nasce embaixo da ponta, desce atrás da roda e acaba em ponta redonda, com quatro degraus no meio das costas.
+   Medida nas fotos de estúdio (três quartos) e na lateral, já nas medidas certas: não passa pela correção geral */
+function costasParalama(){
+  const tras=trilho([[1034,646,0],[985,618,0],[948,577,0],[921,538,0],[904,494,0],[894,448,0],[888,400,0],[888,350,0],[891,303,0],[900,268,0]]),frente=trilho([[1062,612,0],[1029,562,0],[1004,526,0],[985,490,0],[971,452,0],[961,410,0],[951,365,0],[941,325,0],[928,296,0],[904,270,0]]);
+  const largura=curva([[0,54],[.3,57],[.6,55],[.8,50],[.9,43],[.95,33],[.98,21],[1,4]]);
+  const P=(s,t,d=0)=>{const a=mix(-1,1,t),g=a*Math.PI/2,k=(1-Math.cos(g))**1.6,q=tras(s),r=frente(s);return [mix(q[0],r[0],k)-d,mix(q[1],r[1],k),Math.sign(g)*largura(s)*Math.abs(Math.sin(g))**.8]};
+  const m=J(grade((s,t)=>P(s,1-t),64,50),grade((s,t)=>{const o=P(s,t),e=1-Math.abs(2*t-1)**10;return [o[0]+2.5*e*(1-s**12),o[1]+1.5*s**12,o[2]*(1-.06*e)]},64,50));
+  for(let i=0;i<4;i++){const s0=.6+i*.055;m.junta(grade((u,v)=>P(mix(s0,s0+.045,u),mix(.77,.23,v),1+7*Math.sin(Math.PI*u**.6)*Math.min(1,Math.sin(Math.PI*v)*4)),10,24))}
+  m.uv=m.uv.map(()=>[1010,260]);return m;
 }
+/* O para-lama inteiro, numa peça só. corrige acerta a parte da frente */
+export const paralama=()=>J(pontaParalama().move(p=>corrige(p)),costasParalama());
 /* ---------- Setas: carcaça preta e lente de dois planos com friso. T, M e B são as linhas de cima, do meio (a quina) e de baixo; b é a altura da quina ---------- */
 const adensa=(l,k)=>l.flatMap((p,i)=>{const q=l[(i+1)%l.length];return Array.from({length:k},(_,j)=>[0,1,2].map(e=>mix(p[e],q[e],j/k)))});
 function seta(poe,id,{T,M,B,b,base,n=13}){

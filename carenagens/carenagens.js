@@ -384,7 +384,8 @@ function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;c
   const t=e.querySelector('span'),lt=t.offsetWidth,at=t.offsetHeight;
   const chave=[mod.id,est.foco,est.abre,est.resto].join();
   if(chave!==molde){molde=chave;pontosMoto.length=0;for(const m of tudo()){const q=m.geometry.attributes.position,passo=Math.max(1,q.count/40|0);for(let i=0;i<q.count;i+=passo)pontosMoto.push(new T.Vector3().fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld))}lugarNome=null}
-  caixa(est.sel.ms).getCenter(v).project(cam);const px=(v.x+1)/2*w,py=(1-v.y)/2*h,tela=pontosMoto.map(p=>{v.copy(p).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]});
+  /* alvo: ponto da peça, em mm, para quando o meio da caixa cai fora dela */
+  const al=est.sel.alvo;(al?v.set((al[0]-678)/1000,al[1]/1000,al[2]/1000).add(est.sel.ms[0].position):caixa(est.sel.ms).getCenter(v)).project(cam);const px=(v.x+1)/2*w,py=(1-v.y)/2*h,tela=pontosMoto.map(p=>{v.copy(p).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]});
   const cobre=([x,y])=>{let n=0;for(const [a,b] of tela)if(a>x-10&&a<x+lt+10&&b>y-8&&b<y+at+8)n++;return n};
   if(!lugarNome||lugarNome[2]!==w||cobre(lugarNome)){let melhor=1e9;
     // Quanto da linha passaria por cima da moto: por cima de outra peça, ela parece apontar para a peça errada

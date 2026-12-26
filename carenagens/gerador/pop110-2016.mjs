@@ -1,13 +1,13 @@
 // Pop 110i, 2016 a 2025. Uma forma só; em 2025 mudam os adesivos e o garfo e o escapamento ficam pretos.
 import {nova,grava} from './base.mjs';
-import {lateral,visor,queixo,farol,paralama,saia,setas,rabeta,tampaRabeta,lanterna,paralamaTras,banco,fundoBanco,ganchoBanco,alca} from './plasticos-pop110.mjs';
+import {lateral,visor,queixo,farol,paralama,setas,rabeta,tampaRabeta,lanterna,paralamaTras,banco,fundoBanco,ganchoBanco,alca} from './plasticos-pop110.mjs';
 import {painel110,fechaVao,suporteGuidao,cabosGuidao} from './painel-pop110.mjs';
 import {restoPop} from './resto-pop.mjs';
 import {corrige as c} from './foto-pop110.mjs';
 import {suave,curva,lim,caixa} from './geo.mjs';
 import {fundo110} from '../../eletrica/gerador/fundo110.mjs';
 const {pecas,poe,par}=nova(),K=(id,mat,m,a)=>poe(id,mat,m.move(p=>c(p)),a),KP=(id,mat,m,a)=>par(id,mat,m.move(p=>c(p)),a);
-par('lateral','pintura',lateral(),13);K('visor','fume',visor(),40);K('queixo','preto',queixo(),40);farol(poe);K('paralama_dianteiro','pintura2',paralama(),36);K('r_saia','pintura2',saia(),40);
+par('lateral','pintura',lateral(),13);K('visor','fume',visor(),40);K('queixo','preto',queixo(),40);farol(poe);poe('paralama_dianteiro','pintura2',paralama(),36);
 /* A correção geral deixou a traseira larga demais. A meia largura certa vem da foto exata de trás: rabeta por fora, lanterna 91, placa 100 */
 const larguraR=curva([[-300,66],[-250,92],[-190,101],[-100,113],[0,127],[100,132],[200,142],[290,146]]),eraR=curva([[-310,126],[-240,140],[-170,150],[-90,152],[0,150],[80,150],[140,147],[190,130],[280,110]]);
 const justa=p=>{const q=c(p),x=lim(q[0],-300,290),k=Math.min(1,larguraR(x)/eraR(x));return [q[0],q[1],q[2]*k*(1-.5*suave(270,380,q[0]))]};
