@@ -100,7 +100,7 @@ const MOTOS={
   fotos:'fotos/',
   vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
   // Peças de fora e do câmbio que ficam depois da lista antiga do modelo.
-  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 parafuso_tampa_lateral arruela_tampa_lateral',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
   resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.',
