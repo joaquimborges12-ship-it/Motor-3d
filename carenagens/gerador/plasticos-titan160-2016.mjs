@@ -231,7 +231,7 @@ export const uvPara=([x,y,z])=>[x,500+200*Math.atan2(z,y-470)];
 /* Painel preto que fecha o recorte da lateral do farol, por dentro */
 function painelFarol(add){for(const s of [1,-1])add('painel_farol'+s,'plastico',placa([[2064,1000],[2120,985],[2200,1050],[2205,1115],[2135,1140],[2112,1112],[2085,1055]].map(([u,v])=>naFoto('c',u,v,100).slice(0,2)),-2,2,{passo:12,ch:1}).move(p=>[p[0],p[1],s*(p[2]+100-(p[0]-1040)*.12)]),30)}
 export function restoTitan2016(solta){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a));
-  bocal(add);farol(add);painelFarol(add);painel160(add);piscas(add);traseira(add);add('banco','banco',banco(),60);for(const s of [1,-1]){add('furo_caixa'+s,'furo',s>0?furoCaixa():furoCaixa().espelhada());{const p=A(518.8,419.5,171);add('paraf_caixa'+s,'zinco',allen([p[0],p[1],s*(naChapa(tampaB(),p)+.2)],[0,0,s],4.2))}add('alca'+s,'alca',s>0?alca():alca().espelhada(),44);add('janela_rabeta'+s,'fosco',s>0?janelaRabeta():janelaRabeta().espelhada(),25)}return o}
+  bocal(add);farol(add);painelFarol(add);painel160(add,{bolha:bolha()});piscas(add);traseira(add);add('banco','banco',banco(),60);for(const s of [1,-1]){add('furo_caixa'+s,'furo',s>0?furoCaixa():furoCaixa().espelhada());{const p=A(518.8,419.5,171);add('paraf_caixa'+s,'zinco',allen([p[0],p[1],s*(naChapa(tampaB(),p)+.2)],[0,0,s],4.2))}add('alca'+s,'alca',s>0?alca():alca().espelhada(),44);add('janela_rabeta'+s,'fosco',s>0?janelaRabeta():janelaRabeta().espelhada(),25)}return o}
 export function plasticosTitan2016({poe,par}){
   const tq=tanque();poe('tanque','tanque',tq.corpo,60);poe('tampa_tanque','aco_escovado',aroBocal(),34);
   par('aba','pintura',abaExterna(),40);par('aba_interna','fosco',abaInterna(),34);

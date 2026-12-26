@@ -85,7 +85,9 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={},suporte=null}
   { const cheia=(t,e)=>placa([[-128,-10],[-120,20],[-96,25],[-70,12],[0,16],[70,12],[96,25],[120,20],[128,-10],[108,-26],[80,-30],[44,-70],[0,-80],[-44,-70],[-80,-30],[-108,-26]],-e/2,e/2,{passo:8,ch:3}).move(p=>{const q=F(t+p[2],p[1]);return [q[0],q[1],p[0]]});
     add('mesa_cima','preto',cheia(0,22),36);add('mesa_baixo','preto',J(cheia(200,30),...LD.map(s=>cil(F(182,0,97*s),F(220,0,97*s),24,32))),36);
     add('coluna','preto_brilho',cil(F(14,-48),F(186,-48),27,32));add('porca_coluna','zinco',torno(F(-11,-48),[-fd[0],-fd[1],0],[[17,0],[17,6],[13,8],[13,13],[0,13]],6));
-    add('chave','zinco',J(torno(F(-11,14),[-fd[0],-fd[1],0],[[17,-4],[17,20],[14,22],[4,22],[4,19],[0,19]],32)))}
+    /* chave de ignição na mesa: aro preto, miolo de metal e a fenda */
+    { const k=F(-13,0),v=[-fd[0],-fd[1],0],w=[v[1],-v[0],0];add('chave','preto',torno(k,v,[[21,-4],[21,14],[19,17],[13,17.5],[12.5,15.5],[0,15.5]],40),30);add('miolo_chave','inox',torno(k,v,[[12,15],[12,16.8],[10.5,17.6],[0,17.6]],32),30);
+      add('fenda_chave','furo',placa([[-1.6,-7,1],[1.6,-7,1],[1.6,7,1],[-1.6,7,1]],17.3,18,{passo:9}).move(([a,b,c])=>[k[0]+w[0]*b+v[0]*c,k[1]+w[1]*b+v[1]*c,a]),30)}}
 
   /* ---------- Guidão cromado ---------- */
   const gc=[F(-54,-30)[0],F(-54,-30)[1]],barra=[[gc[0],gc[1],0],[gc[0],gc[1],74],[gc[0]-1,gc[1]+4,96],[gc[0]-8,gc[1]+22,116],[gc[0]-26,gc[1]+66,146],[gc[0]-38,gc[1]+86,168],[gc[0]-58,gc[1]+92,206],[841,1057,242],[826,1054,290],[804,1049,364]];
