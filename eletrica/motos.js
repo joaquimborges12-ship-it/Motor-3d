@@ -1,6 +1,7 @@
 /* As motos da área Elétrica. Cada uma tem uma pasta com modelo.js (o 3D) e dados.js (textos, fios e testes). v e vd são escritos por ferramentas/junta.mjs. */
 /* Na janela Trocar moto: curto é o nome quando ele se repete, tipo diz o que muda; cor e pintada são da foto (ferramentas/foto.mjs), nas cores da área Carenagens. */
 window.MOTOS_ELETRICA=[
+  {id:'fan2008',nome:'CG 125 Fan',anos:'2006 a 2008',cor:'#6b7175',pintada:'tanque',preta:'paralama_dianteiro rabeta_d rabeta_e tampa_lateral_d tampa_lateral_e tampa_ponta_d tampa_ponta_e tampa_baixo_d tampa_baixo_e',v:'8e3ee330',vd:'6842361e'},
   {id:'pop110',nome:'Pop 110i',anos:'2016 a 2024',cor:'#c1121c',pintada:'carenagem_central paralama_diant traseira',v:'2d4c30c7',vd:'e0a333c3'},
   {id:'biz125',nome:'Biz 125 ES',anos:'2009 e 2010',cor:'#c1121c',pintada:'tampa_dianteira carenagem_lateral paralama_diant paralama_diant_aba capa_guidao',v:'351b4ef5',vd:'847f14bd'},
   {id:'bros150carb',nome:'Bros 150 ESD carburador',curto:'Bros 150 ESD',anos:'2003 a 2005',tipo:'Carburador',cor:'#c1121c',pintada:'aba_d aba_e bico paralama_dianteiro rabeta tampa_lateral_d tampa_lateral_e',v:'678305c5',vd:'0652b80b'},
