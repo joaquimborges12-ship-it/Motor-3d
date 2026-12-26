@@ -21,7 +21,7 @@ function codigos(pai,c){
   for(const [codigo,nota,motos] of c){const l=cria('li',u),b=cria('button',l,codigo);b.type='button';b.title='Copiar o código';b.onclick=()=>copia(b,codigo);
     if(nota)cria('span',l,nota,'ft-nota');
     const outras=motos.filter(m=>!m.startsWith(moto));if(outras.length)cria('small',l,'O mesmo código serve em: '+junta(outras)+'.')}
-  if(!c.some(x=>x[2].some(m=>!m.startsWith(moto))))cria('p',pai,'Entre as cinco motos, só aparece nesta.','nota');
+  if(!c.some(x=>x[2].some(m=>!m.startsWith(moto))))cria('p',pai,'Entre as motos deste site, só aparece nesta.','nota');
   if(F.avisoCodigo)cria('p',pai,F.avisoCodigo,'nota');
   // Dois códigos com a mesma explicação: o catálogo muda a peça conforme o lote da moto.
   const n=c.filter(y=>!y[1].includes('sobremedida')).map(y=>y[1].replace(/,? ?substitui.*/,''));

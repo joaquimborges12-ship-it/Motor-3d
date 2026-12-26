@@ -21,7 +21,7 @@ const OLHA=DEITADO?V(.24,-.5,.84):V(.42,-1,.36);
 
 /* ---------- Partes: nome, e os conjuntos da aba Peças que entram nela ---------- */
 const PARTES=[
- ['cabecote','Cabeçote e válvulas',/^Cabeçote/],['comando','Comando e corrente',/^Comando/],['alimentacao','Alimentação',/^(Alimentação|Injeção|Carburador)/],
+ ['cabecote','Cabeçote e válvulas',/^Cabeçote/],['comando',P.haste_adm?'Comando e varetas':'Comando e corrente',/^Comando/],['alimentacao','Alimentação',/^(Alimentação|Injeção|Carburador)/],
  ['cilindro','Cilindro, pistão e virabrequim',/^Cilindro/],['balanceiro','Balanceiro',/^Balanceiro/],['embreagem','Embreagem',/^Embreagem/],['cambio','Câmbio',/^Câmbio/],
  ['partida','Partida e parte elétrica',/^(Partida|Alternador)/],['lubrificacao','Lubrificação',/^Lubrificação/],['carcaca','Carcaça e tampas',/^Carcaça/]];
 
@@ -32,8 +32,8 @@ function doEixo(peca,lado){for(const s of window.PASSOS.servicos.find(s=>s.id===
 const SO_PEDAL=DEITADO?[0,170,0]:[0,250,0];   // na parte Câmbio, o eixo e o pedal ficam fora da linha dos dois eixos
 const FILAS=[
  // Virabrequim no meio, com as duas metades da carcaça
- {l:'virabrequim biela chaveta chaveta1 chaveta2'},
- {de:'virabrequim',d:'E',l:'rol_vira1 | mola_empuxo pino_empuxo | placa_empuxo placas_rol_vira | junta_carcaca pino_carc* | carcaca_esq batente_oleo paraf_batente pressao_rolamento retentor_pedal tampao_borracha'},
+ {l:'virabrequim biela rolamento_biela chaveta chaveta1 chaveta2'},
+ {de:'virabrequim',d:'E',l:'rol_vira1 | '+(P.haste_adm?'':'mola_empuxo pino_empuxo | placa_empuxo ')+'placas_rol_vira | junta_carcaca pino_carc* | carcaca_esq batente_oleo paraf_batente pressao_rolamento retentor_pedal tampao_borracha'},
  {de:'virabrequim',d:'D',l:'rol_vira0 | carcaca_dir placas_rolamento'},
  // Coluna do cilindro
  {de:'biela',d:'C',l:'pistao | anel3 anel_oleo* | anel2 | anel1 | junta_cilindro pino_guia_b* $guiaBaixo | cilindro borracha_cima borracha_baixo | junta_cabecote $guiaAlto | +100 cabecote'},
@@ -42,16 +42,20 @@ const FILAS=[
  {de:'carcaca_dir',d:'C',l:'$prisDir'},{de:'carcaca_esq',d:'C',l:'$prisEsq'},
  {de:'cabecote',d:'-VA',l:'valvula_adm'},{de:'cabecote',d:'VA',l:'oring_guia_adm | guia_val_adm | presilha_adm | assento_adm | retentor_adm | mola_adm* | prato_adm | trava_adm*'},
  {de:'cabecote',d:'-VE',l:'valvula_esc'},{de:'cabecote',d:'VE',l:'oring_guia_esc | guia_val_esc | presilha_esc | assento_esc | retentor_esc | mola_esc* | prato_esc | trava_esc*'},
- {de:'cabecote',d:'C',livre:'trava_adm1 trava_esc1',l:'oring_suporte | suporte_comando | balancim_adm balancim_esc | porca_reg_* | regulagem_*'},
+ {de:'cabecote',d:'C',livre:'trava_adm1 trava_esc1',l:'oring_suporte | suporte_comando suporte_balancins | balancim_adm balancim_esc | porca_reg_* | regulagem_*'},
+ // Fan 2008: os balancins ficam em um suporte parafusado, e o ar limpo entra por um tubo na frente do cabeçote
+ {de:'suporte_balancins',d:'D',l:'eixo_bal_adm eixo_bal_esc'},{de:'suporte_balancins',d:'C',livre:'balancim_* porca_reg_* regulagem_*',l:'parafusos_eixo_bal parafusos_suporte_bal'},{de:'cabecote',d:'F',l:'oring_tubo_ar | tubo_ar'},
  {de:'balancim_adm',d:'E',l:'rolete_adm'},{de:'balancim_esc',d:'E',l:'rolete_esc'},
  {de:'suporte_comando cabecote',d:'D',l:'eixo_bal_adm eixo_bal_esc'},{de:'eixo_bal_adm',d:'C',l:'trava_eixo_adm trava_eixo_esc'},
- {de:'suporte_comando cabecote',d:'C',livre:'suporte_comando',l:'$prisAlto | arruela_cab* | porca_cab*'},
- {de:'suporte_comando cabecote',d:'C',todo:1,livre:'prisioneiro* porca_cab* balancim_* regulagem_* retentor_adm retentor_esc mola_* prato_* trava_adm* trava_esc*',l:parte=>(parte?'+120 ':'')+'junta_tampa | tampa_cabecote | borracha_tampa* coxim* | parafuso_tampa parafuso_tampa1 parafuso_tampa2'},
+ {de:'suporte_comando cabecote',d:'C',livre:'suporte_comando',l:'$prisAlto | arruela_cab* arruelas_cabecote | porca_cab* porcas_cabecote'},
+ {de:'suporte_comando cabecote',d:'C',todo:1,livre:'prisioneiro* porca_cab* balancim_* regulagem_* retentor_adm retentor_esc mola_* prato_* trava_adm* trava_esc*',l:parte=>(parte?'+120 ':'')+'junta_tampa | tampa_cabecote | borracha_tampa* coxim* | parafusos_tampa_cabecote parafuso_tampa parafuso_tampa1 parafuso_tampa2'},
  {de:'cabecote',d:'A',livre:'mola_adm* prato_adm trava_adm* regulagem_adm',l:'oring_val_adm oring_valvula_adm | tampa_val_adm tampa_valvula_adm'},{de:'cabecote',d:DEITADO?'C':'F',todo:DEITADO,livre:'mola_esc* prato_esc trava_esc* regulagem_esc porca_reg_esc',l:'oring_val_esc oring_valvula_esc | tampa_val_esc tampa_valvula_esc'},
- {de:'cilindro',d:'C',mais:[60,0,0],l:'parafuso_lat1 parafuso_lat2'},
+ {de:'cilindro',d:'C',mais:[60,0,0],l:'parafuso_lat1 parafuso_lat2 | parafusos_cilindro | arruela_parafuso_cabecote | parafuso_cabecote'},
  // Comando e corrente, para a esquerda
  {de:'suporte_comando cabecote',d:'E',l:'rol_cam0 | came_descompressor | comando | rol_cam1 | placa_limitadora | parafuso_limitador | pino_comando | coroa | parafuso_coroa | oring_lateral | tampa_lateral | parafuso_tampa_lat'},
  {de:'cabecote',d:'D',l:'junta_lateral_dir | tampa_lateral_dir | arruela_longo | parafuso_longo'},
+ // Fan 2008: comando embaixo, movido por engrenagem. Os braços oscilantes e as varetas saem por cima dele
+ ...(P.haste_adm?[{de:'carcaca_esq',d:'E',l:'pino_empuxo | mola_empuxo | oring_empuxo | placa_empuxo | parafuso_empuxo'},{de:'cilindro',d:'E',mais:[60,-150,60],so:[0,0,0],l:'comando | coroa | mola_coroa | coroa_b | aneltrava_coroa | oring_eixo_comando | eixo_comando | mola_eixo_comando | placa_limitadora | parafuso_placa_limitadora'},{de:'comando',d:'C',l:'braco_osc_adm braco_osc_esc | haste_adm haste_esc'},{de:'braco_osc_adm',d:'E',l:'arruela_ondulada | oring_eixo_osc | eixo_osc'},{de:'comando',mais:[0,-140,0],so:[0,-110,0],l:'pinhao'}]:[]),
  {de:'cilindro',d:'E',so:[0,-160,0],l:'pinhao | guia guia_corrente rolete_guia | pino_rolete | tensor braco_tensor rolete_tensor | corrente'},
  {de:'braco_tensor',d:'E',l:'colar_tensor | arruela_tensor | parafuso_tensor'},
  {de:'tensor',d:'E',l:'placa_tensor | parafuso_placa_tensor'},{de:'tensor',d:'B',l:'embolo_tensor | mola_embolo'},
@@ -60,13 +64,13 @@ const FILAS=[
  {de:'cabecote',d:'B',l:'embolo_comando | mola_comando | arruela_embolo | parafuso_embolo'},
  // Vela e sensores
  {de:'cabecote',d:'V',l:'vela | cachimbo | cabo_vela'},
- {de:'cabecote',d:'S',mais:DEITADO?[-150,60,0]:[0,0,0],l:'junta_escape'},{de:'cabecote',d:'S',mais:DEITADO?[190,110,0]:[-190,-40,0],so:DEITADO?[0,0,0]:[-120,-60,0],l:'sensor_o2 sensor_oxigenio'},{de:'cabecote',d:'D',l:'protetor_o2 | paraf_protetor_o2'},
+ {de:'cabecote',d:'S',mais:DEITADO?[-150,60,0]:[0,0,0],l:'junta_escape | prisioneiros_escape'},{de:'cabecote',d:'S',mais:DEITADO?[190,110,0]:[-190,-40,0],so:DEITADO?[0,0,0]:[-120,-60,0],l:'sensor_o2 sensor_oxigenio'},{de:'cabecote',d:'D',l:'protetor_o2 | paraf_protetor_o2'},
  {de:'cabecote',d:'E',l:'junta_pair | tubo_pair'},
  {de:DEITADO?'cilindro':'cabecote',d:DEITADO?'E':'T',so:DEITADO?[0,0,0]:[-60,-190,0],l:'arruela_eot | sensor_temperatura | protetor_eot | paraf_protetor_eot'},
  {de:'cilindro',d:'E',l:'suporte_escudo_esq | borracha_suporte_esq | bucha_suporte_esq | parafuso_suporte_esq'},{de:'cilindro',d:'D',l:'suporte_escudo_dir | borracha_suporte_dir | bucha_suporte_dir | parafuso_suporte_dir'},
  // Alimentação
- {de:'cabecote',d:'I',mais:DEITADO?[-250,150,0]:[230,210,0],l:'oring_isolador oring_coletor | isolador | oring_coletor2 bracadeira | coletor | parafusos_coletor abracadeira'},
- {de:'coletor isolador',d:DEITADO?'T':'I',l:'junta_carburador oring_corpo | tb_corpo tb_batente corpo_acelerador carburador | parafusos_corpo parafusos_carb'},
+ {de:'cabecote',d:'I',mais:DEITADO?[-250,150,0]:[230,210,0],l:'junta_isolador | oring_isolador oring_coletor | isolador | oring_coletor2 bracadeira | coletor | parafusos_coletor abracadeira parafusos_isolador prisioneiros_carburador'},
+ {de:'coletor isolador',d:DEITADO?'T':'I',l:'junta_carburador oring_corpo oring_carburador | tb_corpo tb_batente corpo_acelerador carburador | parafusos_corpo parafusos_carb porcas_carburador'},
  {de:'tb_corpo',d:'E',l:'tb_anel_sensores | tb_iat tb_map tb_sensores'},{de:'tb_corpo',d:'D',l:'tb_borboleta | tb_mola | tb_tampa'},
  {de:'tb_corpo',d:'A',l:'tb_iacv_valvula | tb_iacv_placa | tb_iacv'},{de:'tb_corpo',d:'A',l:'tb_suporte_cabo'},
  {de:'tb_corpo',d:'A',l:'bi_anel_baixo | bi_corpo bi_bobina bi_agulha bi_sede bi_mola bi_filtro | bi_anel_cima | tb_conexao'},
@@ -74,24 +78,24 @@ const FILAS=[
  {de:'corpo_acelerador',d:'E',l:'mola_borboleta | sensor_tp | oring_mistura | mola_mistura | parafuso_mistura'},{de:'corpo_acelerador',d:'D',l:'borboleta | unidade_sensores | tampa_acelerador | oring_ar_lenta | mola_ar_lenta | parafuso_ar_lenta'},
  {de:'corpo_acelerador',d:'A',l:'suporte_cabo_acel | parafuso_sup_cabo'},
  {de:'carburador',d:'A',l:'pistonete | arruela_agulha | agulha_carb | retentor_agulha | mola_carb | anel_tampa | tampa_carb'},
- {de:'carburador',d:'B',l:'gicleur_agulha | pulverizador | gicleur_principal gicleur_lenta | valvula_boia | boia pino_boia | junta_cuba | cuba'},{de:'cuba',d:'E',l:'oring_dreno_cuba | parafuso_dreno_cuba'},
+ {de:'carburador',d:'B',l:'gicleur_agulha | pulverizador | gicleur_principal gicleur_lenta | valvula_boia | boia pino_boia | junta_cuba | cuba | parafusos_cuba'},{de:'cuba',d:'E',l:'oring_dreno_cuba | parafuso_dreno_cuba'},
  {de:'carburador',d:'E',l:'diafragma_ar | mola_ar | tampa_ar'},{de:'carburador',d:DEITADO?'D':'T',l:'afogador'},{de:'carburador',d:'E',l:'alavanca_afogador | placa_afogador'},{de:'carburador',d:'A',l:'parafuso_afogador'},
  {de:'carburador',d:window.MOTO.pedalKS?'B':'E',l:'oring_mistura | arruela_mistura | mola_mistura | parafuso_mistura'},{de:'carburador',d:window.MOTO.pedalKS?'D':'E',l:'oring_lenta | parafuso_lenta'},
  // Lado direito: ponta do virabrequim, embreagem, balanceiro, bomba e a tampa
- {de:'carcaca_dir',d:'D',so:parte=>/embreagem|lubrificacao/.test(parte)&&P.carcaca_centrifuga?[0,150,0]:[0,0,0],l:'+170 motora_bomba pino_motora_bomba | eng_motora | eng_primaria | colar_primaria colar_filtro | $tambor | rotor_filtro | porca_filtro | junta_filtro | tampa_filtro | passagem_oleo | mola_passagem'},
+ {de:'carcaca_dir',d:'D',so:parte=>/embreagem|lubrificacao/.test(parte)&&P.carcaca_centrifuga?[0,150,0]:[0,0,0],l:'+170 motora_bomba pino_motora_bomba | eng_motora | eng_primaria | colar_primaria colar_filtro | $tambor | rotor_filtro | arruela_filtro | porca_filtro | junta_filtro | tampa_filtro | parafusos_filtro | passagem_oleo | mola_passagem'},
  {de:'carcaca_dir',d:'D',l:'+70 colar_balanceiro | bucha_balanceiro | eng_movida chaveta3 | mola_am* borracha1 borracha2 | arruela_bal_b | mola_encosto | arruela_bal_a | anel_elastico_bal | contrapeso_a | arruela_porca_bal | porca_balanceiro'},
- {de:'carcaca_dir',d:'D',mais:[-20,-120,0],l:'tela_oleo'},{de:'carcaca_dir',d:'D',mais:[0,-90,0],l:'+120 '+(P.corpo_bomba?'pino_bomba engrenagem_bomba | placa_bomba | eixo_bomba | rotor_interno | rotor_externo | corpo_bomba | presilha_bomba':'eixo_bomba | rotor_interno | rotor_externo | bomba_oleo tampa_bomba'+(P.tampa_bomba?'':' | engrenagem_bomba'))},
+ {de:'carcaca_dir',d:P.haste_adm?'B':'D',mais:[-20,P.haste_adm?0:-120,0],l:P.haste_adm?'tela_oleo | mola_tela | oring_tela | bujao_dreno':'tela_oleo'},{de:'carcaca_dir',d:'D',mais:[0,-90,0],l:'+120 '+(P.corpo_bomba?'pino_bomba engrenagem_bomba | placa_bomba | eixo_bomba | rotor_interno | rotor_externo | corpo_bomba | presilha_bomba':'eixo_bomba | rotor_interno | rotor_externo | bomba_oleo tampa_bomba'+(P.haste_adm?' | engrenagem_bomba | parafusos_bomba':P.tampa_bomba?'':' | engrenagem_bomba'))},
  {de:'carcaca_esq eixo_bomba',d:'E',livre:'corrente',l:'engrenagem_bomba'}   /* nas duas Pops ela mora na carcaça esquerda, movida pela corrente */,
- {de:'carcaca_dir',d:'D',l:'+60 placa_rol1 placa_rol2 | colar_primario | guia_campana | campana | arruela_campana | plato | disco1 | separador1 | disco2 | separador2 | disco3 | separador3 | disco4 | separador4 | disco5 | mola_judder | assento_judder | cubo_embreagem | arruela_embreagem | porca_embreagem | mola_emb* | placa_acionador | rol_6003 rol_embreagem | placa_came | acionador_esferas mola_acionador | placa_ajuste | parafuso_ajuste | haste_acionador receptor_embreagem | separador_oleo | paraf_separador'},
- {de:'carcaca_dir',d:'D',mais:[0,-150,0],so:SO_PEDAL,l:'+60 mola_posicionador | arruela_posicionador | braco_posicionador | parafuso_posicionador | estrela | prato_estrela | parafuso_estrela | pino_seletor | mola_seletor garra_mudanca | eixo_pedal | alavanca_embreagem | mola_freio | freio_embreagem | arruela_freio | presilha_freio'},
+ {de:'carcaca_dir',d:'D',l:'+60 placa_rol1 placa_rol2 | colar_primario | arruela_manga | guia_campana | campana | arruela_campana | plato | disco1 | separador1 | disco2 | separador2 | disco3 | separador3 | disco4 | separador4 | disco5 | mola_judder | assento_judder | cubo_embreagem | arruela_embreagem trava_embreagem | porca_embreagem | mola_emb* | placa_acionador | rol_6003 rol_embreagem | placa_came | acionador_esferas mola_acionador | placa_ajuste | parafuso_ajuste | haste_acionador receptor_embreagem | separador_oleo | paraf_separador'},
+ {de:'carcaca_dir',d:'D',mais:[0,-150,0],so:SO_PEDAL,l:'+60 mola_posicionador | arruela_posicionador | braco_posicionador | parafuso_posicionador | estrela | prato_estrela | parafuso_estrela | pino_seletor | mola_seletor garra_mudanca | arruela_eixo_pedal | eixo_pedal | alavanca_embreagem | mola_freio | freio_embreagem | arruela_freio | presilha_freio'},
  {de:'carcaca_dir haste_acionador receptor_embreagem',d:'D',livre:'mola_passagem tampa_filtro haste_acionador receptor_embreagem porca_balanceiro engrenagem_bomba presilha_bomba eixo_pedal presilha_freio parafuso_ajuste placa_acionador',l:'junta_dir pino_dir* | rol_ponta | tampa_dir | protetor_dir | parafusos_tampa_dir suporte_cabo | retentor_kick | junta_pedal_partida | pedal_partida | borracha_pedal_partida'},
  {de:'junta_pedal_partida',d:'B',l:'arruela_pedal_partida | trava_pedal_partida'},{de:'carcaca_dir',d:'D',l:'placa_kick injetor_oleo'},{de:'tampa_dir',d:'D',l:'anel_ajuste | porca_ajuste'},
  {de:'tampa_dir',d:'A',l:'oring_medidor | medidor_oleo'},{de:'tampa_dir haste_acionador receptor_embreagem placa_acionador',d:'A',l:'mola_retorno_braco | retentor_braco | braco_embreagem'},
  // Lado esquerdo: partida, alternador, tampa e pinhão da corrente
  {de:'carcaca_esq',d:'E',l:'parafusos_carcaca'},
- {de:'carcaca_esq',d:'E',livre:'corrente',l:'oring_base | base_estator | retentor_vira | $estatorAntes | rolamento_agulhas | partida_movida | roda_livre | rolete_livre mola_livre roletes_livre molas_livre guias_mola_livre | placa_livre | rotor | paraf_livre | arruela_rotor | porca_rotor'},
+ {de:'carcaca_esq',d:'E',livre:'corrente',l:'oring_base | base_estator | suporte_retentor | retentor_vira | parafusos_suporte_retentor | $estatorAntes | rolamento_agulhas | partida_movida | roda_livre | rolete_livre mola_livre roletes_livre molas_livre guias_mola_livre | placa_livre | rotor | paraf_livre | arruela_rotor | porca_rotor'},
  {de:'carcaca_esq',d:'E',l:'partida_intermediaria | eixo_intermediaria | colar_intermediaria'},{de:'carcaca_esq',d:'E',l:'partida_redutora | eixo_redutora | bucha_redutora'},
- {de:'carcaca_esq',d:'E',todo:1,livre:'rotor paraf_livre porca_rotor colar_intermediaria bucha_redutora',l:'paraf_estator | placa_chicote chicote_alternador sensor_pulso gerador_pulsos | estator | junta_esq pino_esq* | tampa_esq | parafusos_tampa_esq abracadeira_eot oring_32 oring_14 oring_30 | tampao_32 tampao_14 tampao_30'},
+ {de:'carcaca_esq',d:'E',todo:1,livre:'rotor paraf_livre porca_rotor colar_intermediaria bucha_redutora',l:'paraf_estator | placa_chicote chicote_alternador cabo_estator sensor_pulso gerador_pulsos | estator | junta_esq pino_esq* | tampa_esq | parafusos_tampa_esq abracadeira_eot oring_32 oring_14 oring_30 | tampao_32 tampao_14 tampao_30'},
  {de:'carcaca_esq',d:'E',mais:[0,DEITADO?-110:110,0],so:parte=>parte==='cambio'?[215,-120,0]:[0,0,0],l:'retentor_saida | pinhao_saida | placa_pinhao | guia_pinhao buchas_tampa_pinhao | tampa_pinhao | paraf_tampa_pinhao parafusos_pinhao'},
  {de:'carcaca_esq',d:'E',todo:1,so:SO_PEDAL,livre:'rotor porca_rotor',l:'pedal'},
  {de:'carcaca_esq',d:'E',mais:[60,-140,0],so:[190,-210,0],l:'contato_marcha | interruptor_neutro interruptor_marcha | paraf_neutro placa_interruptor | parafuso_interruptor'},
@@ -101,11 +105,11 @@ const FILAS=[
  // Balanceiro e câmbio, que moram entre as duas metades: descem para um lugar livre
  {de:'virabrequim',mais:[0,-120,0],l:'balanceiro'},{de:'balanceiro',d:'E',l:'rol_bal1 | contrapeso_b | arruela_bal_esq | porca_bal_esq'},{de:'balanceiro',d:'D',l:'rol_bal0'},
  {de:'virabrequim',mais:[0,-330,0],l:'eixo_primario'},{de:'eixo_primario',d:'E',l:()=>doEixo('motora3','E')+' | rol_prim_e'},{de:'eixo_primario',d:'D',l:()=>doEixo('motora3','D')+' | rol_prim_d'},
- {de:'virabrequim',mais:[0,-460,0],so:[0,-120,0],l:'eixo_secundario'},{de:'eixo_secundario',d:'E',l:()=>doEixo('movida3','E')+' | rol_sec_e'},{de:'eixo_secundario',d:'D',l:()=>doEixo('movida3','D')+' | rol_sec_d | arruela_ponta arruela_kick1 | bucha_kick | engrenagem_kick | arruela_kick2 | anel_ponta aneltrava_kick'},
+ {de:'virabrequim',mais:[0,-460,0],so:[0,-120,0],l:'eixo_secundario'},{de:'eixo_secundario',d:'E',l:()=>doEixo('movida3','E')+' | rol_sec_e'},{de:'eixo_secundario',d:'D',l:()=>doEixo('movida3','D')+' | rol_sec_d | arruela_ponta arruela_kick1 | bucha_kick | engrenagem_kick | arruela_kick2 | anel_ponta'+(P.haste_adm?'':' aneltrava_kick')},
  {de:'virabrequim',mais:[0,-550,0],so:[0,-210,0],l:'tambor'},{de:'tambor',mais:[0,-120,0],so:[0,-120,0],l:'garfo_c4 garfo_c5 garfo_m3 garfo_primario garfo_secundario'},
  {de:'garfo_c4',d:'E',l:'varao_a varao_b'},{de:'garfo_c4',d:'D',l:'trava_varao_a trava_varao_b'},{de:'garfo_primario',d:'E',l:'eixo_garfos'},{de:'garfo_primario',d:'A',l:'pino_garfo_primario pino_garfo_secundario | presilha_primario presilha_secundario'},
  {de:'tambor',d:'E',l:'contato_neutro | parafuso_tambor'},
- {de:'virabrequim',mais:[0,-740,0],so:[0,-330,0],l:'eixo_kick'},...(window.MOTO.pedalKS?[{de:'eixo_kick',d:'E',l:'catraca_kick | mola_catraca | arruela_kick3'},{de:'eixo_kick',d:'D',l:'arruela_kick4 | arruela_kick5 | pinhao_kick | arruela_kick6 | aneltrava_kick2 | mola_kick | retentor_mola_kick'}]
+ {de:'virabrequim',mais:[0,-740,0],so:[0,-330,0],l:'eixo_kick'},...(window.MOTO.pedalKS?P.placa_kick&&P.haste_adm?[{de:'eixo_kick',d:'E',l:'catraca_kick | arruela_kick3 | mola_catraca | placa_kick | aneltrava_kick | arruela_kick4'},{de:'eixo_kick',d:'D',l:'pinhao_kick | arruela_kick6 | aneltrava_kick2 | arruela_kick5 | mola_kick | retentor_mola_kick'}]:[{de:'eixo_kick',d:'E',l:'catraca_kick | mola_catraca | arruela_kick3'},{de:'eixo_kick',d:'D',l:'arruela_kick4 | arruela_kick5 | pinhao_kick | arruela_kick6 | aneltrava_kick2 | mola_kick | retentor_mola_kick'}]
   :P.base_estator?[{de:'eixo_kick',d:'D',l:'pinhao_kick | catraca_kick mola_catraca | mola_kick | retentor_mola_kick'}]   // na Pop 100, tudo sai pelo lado do pedal
   :[{de:'eixo_kick',d:'E',x:1,l:'pinhao_kick catraca_kick mola_catraca arruela_kick* aneltrava_kick2'},{de:'eixo_kick',d:'D',l:'retentor_mola_kick mola_kick'}]),
 ];
@@ -113,7 +117,7 @@ const FILAS=[
 // Na Biz, a embreagem centrífuga fica na ponta do virabrequim: primeiro o tambor, depois a embreagem de um sentido e os contrapesos.
 const JUNTOS={$tambor:P.carcaca_centrifuga?'retentor_secundaria | mola_secundaria | presilha_secundaria | engrenagem_secundaria pino_secundaria | carcaca_centrifuga | embreagem_interna | roletes_catraca molas_catraca | arruela_catraca | presilha_catraca | presilhas_centrifuga | placa_lateral | mola_friccao | assento_friccao | contrapesos molas_centrifuga borrachas_centrifuga | placa_centrifuga | arruela_trava | arruela_centrifuga | porca_centrifuga':'',
  $estatorAntes:P.base_estator?'estator gerador_pulsos | paraf_estator':'',   // na Pop 100 o rotor cobre o estator e sai antes dele
- $prisDir:DEITADO?'prisioneiro1 prisioneiro2':'',$prisEsq:DEITADO?'prisioneiro3 prisioneiro4':'',$prisAlto:DEITADO?'':'prisioneiro*',$guiaBaixo:P.pino_guia3?'pino_guia1 pino_guia2':'',$guiaAlto:P.pino_guia3?'pino_guia3 pino_guia4':'pino_guia1 pino_guia2'};
+ $prisDir:DEITADO?'prisioneiro1 prisioneiro2':'',$prisEsq:DEITADO?'prisioneiro3 prisioneiro4':'',$prisAlto:DEITADO?'':P.haste_adm?'prisioneiro1 prisioneiro2 prisioneiro3 prisioneiro4':'prisioneiro*',$guiaBaixo:P.pino_guia3?'pino_guia1 pino_guia2':'',$guiaAlto:P.pino_guia3?'pino_guia3 pino_guia4':'pino_guia1 pino_guia2'};
 
 /* ---------- Unidades: as mesmas de Desmontar, com as formas que andam juntas ---------- */
 let U=null,desm,motor;const q0=new T.Quaternion(),_m=new T.Matrix4(),_v=V(0,0,0),_w=V(0,0,0);

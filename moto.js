@@ -1,10 +1,11 @@
-/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150 ou Bros 160.
+/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160 ou CG 125 Fan 2008.
    Aqui ficam os números e os textos que mudam de uma moto para a outra. As peças ficam em:
      Bros 150: motor-modelo.js,     textos-pecas.js,     textos-injecao.js     e pasta fotos/
      Bros 160: motor-modelo-160.js, textos-pecas-160.js, textos-injecao-160.js e pasta fotos160/
      Pop 100:  motor-modelo-100.js, textos-pecas-100.js, textos-injecao-100.js e pasta fotos100/
      Pop 110i: motor-modelo-110.js, textos-pecas-110.js, textos-injecao-110.js e pasta fotos110/
      Biz 125:  motor-modelo-125.js, textos-pecas-125.js, textos-injecao-125.js e pasta fotos125/
+     Fan 2008: motor-modelo-2008.js, textos-pecas-2008.js, textos-injecao-2008.js e pasta fotos2008/
    Só os arquivos da moto escolhida são baixados. */
 (function(){
 'use strict';
@@ -132,6 +133,34 @@ const MOTOS={
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado a partir de uma Bros 160 CBS/ABS, de 162,7 cc. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
   },
   resumo:'Explore em 3D um motor de moto de 160 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.'
+},
+// CG 125 Fan 2008. O comando fica embaixo e abre as válvulas por varetas: não há corrente de comando.
+2008:{
+  // A faísca vai de 15 graus na lenta a 35 graus a 5.500 rpm (suplemento da Fan 2006, p. 25-8).
+  queima:{lenta:15,alta:35,sobe:4000,vela:[-18,-41,155],voo:55,cabeca:12,tubo:10,nevoa:[[97,208],[69,199],[27,187],[6,182],[-13,178],[-26,171],[-30,161]],entra:[[106,211],[69,199],[27,187],[6,182],[-13,178],[-26,171],[-30,161]],sai:[[-61,157],[-72,159],[-89,155],[-108,147],[-129,140]],vista:{c:[0,-17,160],r:92}},
+  nome:'CG 125 Fan 2008', curto:'Fan 125 2008', dados:'124,1 cc, 2008, com carburador, partida a pedal', quadro:'Carburador, varetas',   // curto = o nome na tela de escolha, para caber em uma linha no celular
+  carburador:true, pedalKS:true,
+  marchas:{1:[13,36],2:[17,32],3:[20,28],4:[23,26],5:[25,24]},
+  primaria:[18,60], pinhao:14, coroa:44, raioRoda:.3,
+  // Quanto cada garfo anda da 1ª, neutro, 2ª, 3ª, 4ª e 5ª, a engrenagem que vai junto e as que giram soltas no eixo.
+  cambio5:{garfos:{m3:[0,0,0,-4,0,4],c4:[-4,0,0,0,4,0],c5:[0,0,4,0,0,0]},leva:{m3:'motora4',c4:'movida3',c5:'movida5'},soltas:{movida:[1,2,4],motora:[3,5]}},
+  kick:{dentes:[18,38,29],mola:[-73.1,-80.6]},   // campana, intermediária e pinhão do pedal: estimados
+  molaValvula:29.4, escalaValvula:8, taxa:'9,5', lenta:1500,
+  bomba:-18/33, rotorBomba:-18/33*.8,
+  sobe:20.58,
+  fotos:'fotos2008/',
+  vistas:{tempos:{c:[0,8,110],r:212},motor:{c:[0,-12,74],r:255},cambio:{c:[-10,55,0],r:175}},
+  inteiras:'comando braco_osc_adm braco_osc_esc eixo_osc haste_adm haste_esc balancim_adm balancim_esc regulagem_adm regulagem_esc porca_reg_adm porca_reg_esc',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq parafusos_tampa_cabecote parafusos_cilindro parafuso_cabecote arruela_parafuso_cabecote tubo_ar oring_tubo_ar tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo suporte_retentor parafusos_suporte_retentor pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  fica:'rolamento_biela mola_empuxo pino_empuxo placa_empuxo',
+  cambio:'mola_seletor pino_seletor mola_posicionador parafuso_posicionador mola_retorno_braco retentor_braco retentor_saida',
+  aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
+  textos:{
+    'm-primaria':'18 e 60 dentes',
+    'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 44 dentes e o raio da roda estimado em 300 mm.',
+    'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado do zero para a CG 125 Fan 2008, de 124,1 cc, com comando por varetas, carburador e partida a pedal. As medidas vêm do manual da CG 125 Titan e do suplemento da CG 125 Fan 2006, porque não existe manual com o ano 2008 na capa. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
+  },
+  resumo:'Explore em 3D o motor da CG 125 Fan 2008, com comando por varetas, carburador e partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o carburador por dentro e cada peça com o nome.'
 }};
 
 // Cada motor tem o próprio endereço (?moto=160). Sem motor no endereço, abre a escolha.
@@ -144,10 +173,10 @@ window.MOTO=Object.assign({id,versao},M);
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
 // Na escolha, todos os motores ocupam quase a mesma área: quanto da largura livre cada foto usa. Trocou uma foto? largura = raiz(largura ÷ altura) ÷ 1,22
-const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715};
+const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715,2008:.71};
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v,x] of Object.keys(MOTOS).flatMap(k=>[[k,'',MOTOS[k]],...Object.entries(MOTOS[k].versoes||{}).map(([v,y])=>[k,v,{...MOTOS[k],...y}])])){const a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
-  a.href=endereco(k,v)+(tela||'');i.src=fotoDe(x,v,'inicio-func');i.alt='';i.style.setProperty('--l',LARGURA[v||k]);n.textContent=x.nome;if(tela==null)d.append(x.dados.split(' cc')[0]+' cc',document.createElement('br'),x.quadro);else d.textContent=x.dados;t.append(n,d);a.append(i,t);
+  a.href=endereco(k,v)+(tela||'');i.src=fotoDe(x,v,'inicio-func');i.alt='';i.style.setProperty('--l',LARGURA[v||k]);n.textContent=tela==null&&x.curto||x.nome;if(tela==null)d.append(x.dados.split(' cc')[0]+' cc',document.createElement('br'),x.quadro);else d.textContent=x.dados;t.append(n,d);a.append(i,t);
   if(k===id&&v===versao){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
 
