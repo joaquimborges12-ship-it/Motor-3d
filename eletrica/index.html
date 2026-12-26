@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
+<link rel="stylesheet" href="../topo.css"><link rel="stylesheet" href="eletrica.css"><script>
+// Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
+for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
+</script>
+</head><body>
+<header class="topo">
+  <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><img src="../fotos/logo-radical.webp" width="320" height="178" alt=""></a>
+  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="index.html" aria-current="page">Elétrica</a></nav>
+  <h1 id="nome-moto"></h1><span class="moto-aberta" id="moto-aberta" aria-hidden="true"></span>
+</header>
+<main id="palco">
+  <canvas id="tela" tabindex="0" aria-label="Moto transparente em 3D com a parte elétrica. Arraste para girar. Toque em um fio ou em uma peça para saber o que é."></canvas>
+  <div id="nomes" aria-hidden="true"><svg></svg></div>
+  <!-- As pontas do multímetro, na aba Testes -->
+  <svg id="ponta-preta" class="ponta" viewBox="0 0 28 84" aria-hidden="true" hidden><path d="M14 84V58" stroke="#5d6166" stroke-width="3"/><path d="M9 58h10l3-38a8 8 0 0 0-16 0z" fill="#17181a" stroke="#fff" stroke-width="2"/><path d="M10 26h8" stroke="#fff" stroke-width="3"/></svg>
+  <svg id="ponta-vermelha" class="ponta" viewBox="0 0 28 84" aria-hidden="true" hidden><path d="M14 84V58" stroke="#5d6166" stroke-width="3"/><path d="M9 58h10l3-38a8 8 0 0 0-16 0z" fill="#d8201a" stroke="#fff" stroke-width="2"/><path d="M10 26h8M14 22v8" stroke="#fff" stroke-width="3"/></svg>
+  <div class="abas" id="fundo" role="group" aria-label="O que mostrar"><button type="button" data-fundo="1" aria-pressed="true">Moto toda</button><button type="button" data-fundo="0" aria-pressed="false">Só a elétrica</button></div>
+  <button type="button" class="recentrar" id="recentrar">Recentrar</button>
+  <p id="espera" role="status">Carregando a moto…</p>
+</main>
+<aside id="painel" aria-live="polite"></aside>
+<script src="../carenagens/biblioteca.js"></script><script src="motos.js"></script><script src="cena.js"></script><script src="nomes.js"></script><script src="eletrica.js"></script>
+</body></html>
