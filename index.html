@@ -7,7 +7,7 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=dd41c06e">
+<link rel="stylesheet" href="topo.css?v=03b57b83">
 <link rel="stylesheet" href="estilo.css?v=713db5d9">
 <link rel="stylesheet" href="comandos.css?v=047ca68c">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
@@ -41,7 +41,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </nav>
 <nav class="lado" id="lado" aria-label="Tudo que dá para fazer" hidden></nav>
 <dialog id="menu" aria-labelledby="menu-titulo">
-  <div class="troca-topo"><h2 id="menu-titulo">O que você quer fazer?</h2><button type="button" class="fechar" id="menu-fecha">Fechar</button></div>
+  <div class="troca-topo"><h2 id="menu-titulo" tabindex="-1" autofocus>O que você quer fazer?</h2><button type="button" class="fechar" id="menu-fecha">Fechar</button></div>
   <div class="funcoes"></div>
 </dialog>
 
@@ -70,7 +70,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 <dialog id="troca" aria-labelledby="troca-titulo">
-  <div class="troca-topo"><h2 id="troca-titulo">Trocar motor</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div>
+  <div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar motor</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div>
   <div class="motores"></div>
 </dialog>
 

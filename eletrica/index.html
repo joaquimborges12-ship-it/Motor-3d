@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=dd41c06e"><link rel="stylesheet" href="eletrica.css?v=8e7c9b82"><script>
+<link rel="stylesheet" href="../topo.css?v=03b57b83"><link rel="stylesheet" href="eletrica.css?v=8e7c9b82"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
@@ -10,7 +10,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="index.html" aria-current="page">Elétrica</a></nav>
   <h1 id="nome-moto"></h1><span class="moto-aberta" id="moto-aberta" aria-hidden="true"></span>
 </header>
-<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo">Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila"></div></dialog>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila"></div></dialog>
 <main id="palco">
   <canvas id="tela" tabindex="0" aria-label="Moto transparente em 3D com a parte elétrica. Arraste para girar. Toque em um fio ou em uma peça para saber o que é."></canvas>
   <div id="nomes" aria-hidden="true"><svg></svg></div>
