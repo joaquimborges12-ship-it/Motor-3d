@@ -4,7 +4,7 @@ import {tubo,torno,placa,caixa,grade,contorno,curva,mix,soma,uni,suave,parafuso}
 import {casco} from './casco.mjs';
 import {farol150} from './farol150.mjs';
 import {J,pts,faces,trilho,uvLado} from './plasticos-pop110.mjs';
-const seq=(k,a,b)=>Array.from({length:b-a+1},(_,i)=>k+(a+i));
+const TAU=2*Math.PI,seq=(k,a,b)=>Array.from({length:b-a+1},(_,i)=>k+(a+i));
 
 /* F beira do farol, g vinco de cima, T e m beira de cima e vinco do meio, q beira da faixa do pescoço, p e n faixa até o meio da moto,
    a e b degrau do parafuso, r campo da frente, c chanfro e l beira de baixo; v e w as duas quinas da frente do motor;
@@ -82,8 +82,8 @@ export function paralama(){
 /* ---------- Setas quadradas da frente: pé preto na lateral e lente âmbar na ponta ---------- */
 export function setas(poe){
   const o=[1024,704,132],d=uni([.18,0,1]),x=uni([1,0,-.18]),P=(a,b,h)=>soma(soma([o[0],o[1]+b,o[2]],x,a),d,h),LL=m=>J(m,m.espelhada());
-  const an=(w,h,r)=>contorno([[-w,-h],[w,-h],[w,h],[-w,h]],r),seco=(l,n=48)=>grade((s,t)=>{const i=Math.min(l.length-2,Math.floor(s*(l.length-1))),k=s*(l.length-1)-i,[w,h,z,r]=[0,1,2,3].map(e=>mix(l[i][e],l[i+1][e],k)),c=an(Math.max(.2,w),Math.max(.2,h),Math.min(r,w*.95,h*.95)),L=[0];
-    for(let j=0;j<c.length;j++)L.push(L[j]+Math.hypot(c[(j+1)%c.length][0]-c[j][0],c[(j+1)%c.length][1]-c[j][1]));const g=(t%1)*L.at(-1);let j=0;while(L[j+1]<g&&j<c.length-1)j++;const q=(g-L[j])/(L[j+1]-L[j]||1),a=c[j],b=c[(j+1)%c.length];return P(mix(a[0],b[0],q),mix(a[1],b[1],q),z)},(l.length-1)*4,n);
+  /* contorno de cantos redondos, esticado para cada fatia: [meia largura, meia altura, distância da lateral] */
+  const N=48,sg=(x,k)=>Math.sign(x)*Math.abs(x)**k,seco=l=>grade((s,t)=>{const u=s*(l.length-1),i=Math.min(l.length-2,Math.floor(u)),[w,h,z]=[0,1,2].map(e=>mix(l[i][e],l[i+1][e],u-i)),g=t*TAU;return P(w*sg(Math.cos(g),.42),h*sg(Math.sin(g),.42),z)},(l.length-1)*4,N);
   poe('r_pisca_f','preto',LL(seco([[24,30,-8,10],[20,25,2,9],[17,22,9,8],[20,25,14,8],[23,27,18,8],[23,27,30,8],[21,25,30,8]])),34);
   poe('r_pisca_f_lente','lente_ambar',LL(seco([[22,26,29,8],[22.5,26.5,46,9],[21.5,25.5,58,10],[18,22,65,11],[10,13,68,9],[0,0,69,0]])),34);
   poe('r_pisca_f_fundo','ambar',LL(seco([[20,24,30,7],[0,0,31,0]])),34);
