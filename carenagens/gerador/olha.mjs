@@ -1,7 +1,7 @@
 /* Compara o modelo com a foto: põe a câmera no mesmo lugar da foto (fotocg.mjs) e grava foto | modelo | os dois misturados.
    Uso: node olha.mjs <moto> <saida.png> <letra da foto> <arquivo da foto> [x0,y0,x1,y1 na foto] [largura]   ou   node olha.mjs <moto> <saida.png> az,el[,folga[,peças]] */
 import {createRequire} from 'module';import fs from 'fs';import path from 'path';import {fileURLToPath,pathToFileURL} from 'url';
-import {FOTOS} from './fotocg.mjs';
+const {FOTOS}=await import(process.argv[2].startsWith('biz')?'./fotobiz.mjs':'./fotocg.mjs');
 const {chromium}=createRequire(import.meta.url)('playwright');
 const [id,saida,k,foto,rec,larg]=process.argv.slice(2),nav=await chromium.launch({args:['--use-gl=swiftshader','--allow-file-access-from-files']}),pg=await nav.newPage({viewport:{width:1500,height:1000}});
 pg.on('pageerror',e=>console.log('erro',e.message));

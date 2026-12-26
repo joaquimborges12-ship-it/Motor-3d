@@ -77,7 +77,7 @@ function monta(modelo,traco,listaFios){
     g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(d.nf?Float32Array.from(le(d.q,d.n,3,Int16Array),x=>x/16000):le(d.q,d.n,3,Int8Array),3,!d.nf));
     g.setIndex(new T.BufferAttribute(le(d.i,d.t,1,d.w===2?Uint16Array:Uint32Array),1));
     const tipo=d.id[0],m=new T.Mesh(g,tipo==='c'||tipo==='x'?material(d.mat):/^f_linha_/.test(d.id)?TRACO:/^f_vinco_/.test(d.id)?VINCO:FUNDO);moto.add(m);
-    if(d.id[0]==='f'){m.renderOrder=5;continue}
+    if(d.id[0]==='f'){m.name=d.id.slice(2);m.renderOrder=5;continue}
     const nome=d.id.slice(2).split('__')[0];if(!pecas.has(nome))pecas.set(nome,{nome,tipo,ms:[],acesa:true});m.userData={nome,material:m.material};pecas.get(nome).ms.push(m)}
   bruto=null;
   for(const f of listaFios){const t=traco.fios?.[f.id];if(!t)continue;const raio=Math.max(t.raio||1,f.grosso?3:0)/1000,grosso=f.grosso?1.7:1,linha=linhaLisa(t.pontos.map(mm)),g=tubo(linha,raio),m=new T.Mesh(g,materialFio(f.cores,raio)),b=new T.Mesh(g,beirada(raio)),clara=CLARAS.has(f.cores[0]);
@@ -149,13 +149,17 @@ let ant=0;function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;
   orb.update();if(pede){pede=false;desenha()}requestAnimationFrame(quadro)}
 if(!window.PARADO)requestAnimationFrame(quadro);
 /* De que lado se vê o conector de frente: do componente para ele */
-const centro=n=>{const p=pecas.get(n);if(!p)return null;const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));return b.getCenter(new V())};
+const caixaDe=n=>{const p=pecas.get(n);if(!p)return null;const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));return b},centro=n=>caixaDe(n)?.getCenter(new V());
+/* Conector que sai claramente por um lado só do componente: a frente é esse lado, mesmo quando ele fica perto de um canto */
+function sobraDe(con,comp){const a=caixaDe(con),b=caixaDe(comp),l=[];['x','y','z'].forEach(e=>l.push([a.max[e]-b.max[e],e,1],[b.min[e]-a.min[e],e,-1]));l.sort((p,q)=>q[0]-p[0]);const [[s,e,lado],[outra]]=l;if(s<.012||outra>s/2)return null;const d=new V();d[e]=lado;return d}
 /* A face plana do conector que mais olha para esse lado, para os pinos ficarem de frente mesmo quando ele está fora do centro do componente */
 function faceDe(con,d){const l=[],a=new V(),b=new V(),c=new V();let total=0;
   for(const m of pecas.get(con).ms){const g=m.geometry,p=g.attributes.position,n=g.index?g.index.count:p.count,q=i=>g.index?g.index.getX(i):i;
     for(let i=0;i<n;i+=3){a.fromBufferAttribute(p,q(i));b.fromBufferAttribute(p,q(i+1)).sub(a);c.fromBufferAttribute(p,q(i+2)).sub(a);b.cross(c);const area=b.length();if(!area)continue;b.divideScalar(area);total+=area;
       const f=l.find(f=>f.n.dot(b)>.97);if(f)f.area+=area;else l.push({n:b.clone(),area})}}
   const f=l.filter(f=>f.area>total*.04).sort((a,b)=>b.n.dot(d)-a.n.dot(d))[0];return f&&f.n.dot(d)>.5?f.n:d}
-const frenteDe=(con,comp)=>{const a=centro(con),b=centro(comp);if(!a||!b||a.distanceTo(b)<.004)return null;const d=faceDe(con,a.sub(b).normalize());return [d.x,d.y+.16,d.z]};
+const frenteDe=(con,comp)=>{const a=centro(con),b=centro(comp);if(!a||!b||a.distanceTo(b)<.004)return null;const d=faceDe(con,sobraDe(con,comp)||a.sub(b).normalize());return [d.x,d.y+.16,d.z]};
 const meio=n=>{const p=pecas.get(n);if(!p)return pinos.get(n);const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));const c=b.getCenter(new V());c.y=b.max.y;return c};
-return {CORES,monta,set quaseSo(v){quaseSo=v;pede=true},set forcaFundo(v){forcaFundo=v},pinta,mostraFundo,enquadra,naTela,meio,frenteDe,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};
+/* Só para a foto da janela Trocar moto: os plásticos pintados na cor da moto, ainda transparentes */
+const pintaPlasticos=(cor,nomes)=>{const t=vidro(1,cor,'.28','.5');for(const n of nomes)for(const m of moto.children)if(m.name===n){m.material=t;m.renderOrder=4}};
+return {CORES,monta,pintaPlasticos,set quaseSo(v){quaseSo=v;pede=true},set forcaFundo(v){forcaFundo=v},pinta,mostraFundo,enquadra,naTela,meio,frenteDe,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};
