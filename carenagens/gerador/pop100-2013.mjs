@@ -4,8 +4,8 @@ import {lateral,visor,painel,queixo,farol,paralama,setas,lanterna,paralamaTras,b
 import {restoPop} from './resto-pop.mjs';
 import {pop100} from './resto-pop100.mjs';
 const {pecas,poe,par}=nova();
-par('lateral','pintura',lateral(),30);poe('visor','preto_brilho',visor(),40);painel((id,...a)=>poe('r_'+id,...a));poe('r_queixo','preto',queixo(),40);farol(poe);poe('paralama_dianteiro','pintura2',paralama(),36);
+par('lateral','pintura',lateral(),11);poe('visor','fume',visor(),40);painel((id,...a)=>poe('r_'+id,...a));poe('r_queixo','preto',queixo(),40);farol(poe);poe('paralama_dianteiro','pintura2',paralama(),36);
 paralamaTras(poe);lanterna(poe);setas(poe);
 const r=pop100();r.troca.banco=['banco',banco(),44];
 pecas.push(...restoPop({poe,...r}));
-await grava('pop100-2013',pecas,/^lateral|^paralama_d|^visor/);
+await grava('pop100-2013',pecas,/^lateral|^paralama_d|^visor|^r_banco/);

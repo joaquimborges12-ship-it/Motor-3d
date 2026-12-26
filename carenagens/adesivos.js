@@ -101,7 +101,18 @@ const POP=[[[833.5,433],[838.6,436.4],[814.3,452.4],[830.2,453.3],[851.6,441.6],
 /* leva o POP do adesivo para o nome em relevo, perto da ponta de trás */
 const relevo=(l,a,b)=>l.map(p=>p.map(([x,y])=>{const u=(x-814)/176,w=(y-(433+u*22))/(20-u*0);return [a[0]+(b[0]-a[0])*u+w*-16,a[1]+(b[1]-a[1])*u+w*13]}));
 const RELEVO=relevo(POP,[292,533],[424,564]);
+/* Pop 100 de 2013 a 2015: nome e traço traçados na foto de estúdio. POP100 leva as letras da 110i para um retângulo inclinado [u,v,largura,altura,inclinação] */
+const TRACO100=[[[[833.6,447.4],[891.2,445.3],[919.7,447],[941.3,434.8],[962.8,426.7],[994.2,436.8],[976.5,440.8],[948.3,440.4],[930.2,453.3],[891,452.3]]],[[[883.8,453],[930.1,455.8],[951.7,443.3],[980,443.6],[1004.8,432.8],[1025.9,431.7],[983.4,446.4],[954.7,462.8],[933.4,465.3]]]];
+const traco100=i=>TRACO100[i].map(l=>l.map(([x,y])=>[846+(x-833.6)*.8,446+(y-447)*.9]));
+const POP100=(u,v,w,h,g)=>POP.map(l=>l.map(([x,y])=>{const a=(x-814)/176,b=(y-(433+a*18))/22,X=a*w-b*h*.35,Y=b*h;return [u+X*Math.cos(g)-Y*Math.sin(g),v+X*Math.sin(g)+Y*Math.cos(g)]}));
 window.ADESIVOS={
+'pop100-2013':{
+ lateral:{mat:'pintura',area:[560,180,1160,620],escala:4,desenha(x,c,esq){if(!c.traco1)return;
+  x.fillStyle=c.traco1;caminho(x,traco100(0));x.fill();x.fillStyle=c.traco2;caminho(x,traco100(1));x.fill();
+  x.fillStyle=c.nome100;caminho(x,vira(POP100(882,406,100,16,.2),[931,424],.2,esq));x.fill('evenodd')}},
+ r_banco:{mat:'banco',area:[-140,250,200,440],escala:4,desenha(x,c,esq){if(!c.nomeBanco)return;const m=[15,358],g=.21;
+  x.lineJoin='round';x.lineWidth=3.2;x.strokeStyle=c.nomeBanco;caminho(x,vira(POP100(-60,330,128,30,g),m,g,esq));x.stroke();
+  x.save();x.translate(esq?-62:84,esq?352:383);x.rotate(g);if(esq)x.scale(-1,1);x.fillStyle=c.nomeBanco;x.font='italic 900 17px Inter,Arial';x.textAlign='center';x.fillText('100',0,0);x.restore()}}},
 'pop110-2016':{
  lateral:{mat:'pintura',area:[200,212,1156,696],escala:4,desenha(x,c,esq){
   const cheio=(ls,cor,g,m)=>{x.fillStyle=cor;caminho(x,vira(ls,m,g,esq));x.fill('evenodd')};

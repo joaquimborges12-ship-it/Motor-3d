@@ -567,6 +567,22 @@ window.MODELOS=[
   {id:'preta-2025',nome:'Preta, 2025',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1,novo:1,nome25:'#4b4e52',seta25:'#4b4e52',risco25:'#2b2d30',es25:'#e0401c',visorBorda:'#b9bbbf',visorMeio:'#5a5d61'}],
  codigos:{
   lateral:lados('61405','61406',[['2016 a 2024','K62-B00'],['2025','K62-BC0']]),visor:um(['2016 a 2024','61300-K62-BA0ZA']),rabeta:lados('80110','80120',[['2016 a 2025','K62-B00']]),rabeta_central:um(['2016 a 2025','80115-K62-B00'])}},
+{id:'pop100-2013',titulo:'Pop 100, 2013 a 2015',anos:{'Pop 100':faixa(2013,2015)},deLoja:1,
+ muda:['Corpo novo em 2013: a lateral ganhou vincos e chega até o farol. Não serve na Pop 100 de 2007 a 2012 sem trocar o conjunto.','Lateral comprida, uma peça só de cada lado: vai do farol até embaixo do banco.','O para-lama da frente e a saia que fica na frente do motor são uma peça só.','A lanterna traz as setas de trás dentro dela.','2015: a vermelha saiu sem o traço na lateral e com o nome no banco. A branca só existe em 2015.'],
+ sai:{lateral:[0,0,.36],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
+ pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada comprida, uma de cada lado, do farol até embaixo do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
+  ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Peça preta brilhante, em cima do farol. É o mesmo visor de 2011 em diante.'}],
+  ['paralama_dianteiro',{texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
+  ['paralama_traseiro',{texto:'Plástico preto que começa embaixo do banco e desce atrás da roda. Segura a placa.'}]),
+ cores:[
+  {id:'vermelha-2013',nome:'Vermelha, 2013 e 2014',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,nome100:'#f3f3f3',traco1:'#f3f3f3',traco2:'#17181a'},
+  {id:'laranja',nome:'Laranja, 2013',bola:'#ec4a10',pintura:'#e8400a',pintura2:'#e8400a',banco:ASSENTO,nome100:'#f3f3f3',traco1:'#f3f3f3',traco2:'#17181a'},
+  {id:'preta-2013',nome:'Preta, 2013 a 2015',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,nome100:'#f3f3f3',traco1:'#f3f3f3',traco2:'#c4141b'},
+  {id:'azul',nome:'Azul, 2014',bola:'#1746a6',pintura:'#123f9e',pintura2:'#123f9e',banco:ASSENTO,nome100:'#f3f3f3',traco1:'#f3f3f3',traco2:'#17181a'},
+  {id:'vermelha-2015',nome:'Vermelha, 2015',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,nomeBanco:'#dfe2e6'},
+  {id:'branca',nome:'Branca, 2015',bola:'#f4f4f2',pintura:'#eef0f2',pintura2:'#eef0f2',banco:ASSENTO,nome100:'#17181a',traco1:'#17181a',traco2:'#e0401c'}],
+ codigos:{
+  lateral:lados('61405','61406',[['2013 a 2015','GFP-B20']]),visor:um(['2011 a 2015','61300-GFP-B20ZA']),paralama_dianteiro:um(['2014','61100-GFP-C30'])}},
 {id:'bros160-2022',titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
  muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral lisa, sem a janela da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba e tampa lateral com códigos novos, por causa do adesivo.','Rabeta, alças, lanterna e para-lama traseiro são os mesmos da 2015 a 2021.'],
  sai:{bico:[.16,.1,.3],aba:[.1,.03,.4]},
