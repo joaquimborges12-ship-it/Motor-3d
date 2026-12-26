@@ -10,7 +10,7 @@ const moto=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).ge
 document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica da '+moto.nome;$('#moto-aberta').textContent=moto.nome;
 /* Com mais de uma moto, o nome em cima vira o botão de troca, como nas Carenagens */
 if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.textContent=moto.nome;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome);$('#moto-aberta').replaceWith(b);
-  $('#troca .fila').innerHTML=MOTOS_ELETRICA.map(m=>`<a href="?moto=${m.id}"${m===moto?' aria-current="true"':''}><span class="foto"><img src="fotos/${m.id}.webp" alt=""></span><strong>${esc(m.nome)}</strong>${m.anos?`<small>${esc(m.anos)}</small>`:''}</a>`).join('');
+  cartoesDaEletrica($('#troca .fila'),{atual:moto});
   b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
 
 let D,peca,con,fio,emenda,circuitos,cena,nomes,versaoVista='';

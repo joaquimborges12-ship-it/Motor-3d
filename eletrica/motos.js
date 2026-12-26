@@ -1,2 +1,10 @@
 /* As motos da área Elétrica. Cada uma tem uma pasta com modelo.js (o 3D) e dados.js (textos, fios e testes). v e vd são escritos por ferramentas/junta.mjs. */
-window.MOTOS_ELETRICA=[{id:'pop110',nome:'Pop 110i',anos:'2016 a 2024',v:'2d4c30c7',vd:'e0a333c3'},{id:'biz125',nome:'Biz 125 ES',anos:'2009 e 2010',v:'351b4ef5',vd:'847f14bd'},{id:'bros150',nome:'Bros 150 ESD',anos:'2009 e 2010',v:'5d68c78a',vd:'7d78d8c1'},{id:'bros160',nome:'Bros 160 CBS',anos:'2025',v:'a23d2b76',vd:'bf80b421'},{id:'bros150carb',nome:'Bros 150 ESD carburador',anos:'2003 a 2005',v:'678305c5',vd:'0652b80b'}];
+/* Na janela Trocar moto: curto é o nome quando ele se repete, tipo diz o que muda; cor e pintada são da foto (ferramentas/foto.mjs), nas cores da área Carenagens. */
+window.MOTOS_ELETRICA=[
+  {id:'pop110',nome:'Pop 110i',anos:'2016 a 2024',cor:'#c1121c',pintada:'carenagem_central paralama_diant traseira',v:'2d4c30c7',vd:'e0a333c3'},
+  {id:'biz125',nome:'Biz 125 ES',anos:'2009 e 2010',cor:'#c1121c',pintada:'tampa_dianteira carenagem_lateral paralama_diant paralama_diant_aba capa_guidao',v:'351b4ef5',vd:'847f14bd'},
+  {id:'bros150carb',nome:'Bros 150 ESD carburador',curto:'Bros 150 ESD',anos:'2003 a 2005',tipo:'Carburador',cor:'#c1121c',pintada:'aba_d aba_e bico paralama_dianteiro rabeta tampa_lateral_d tampa_lateral_e',v:'678305c5',vd:'0652b80b'},
+  {id:'bros150',nome:'Bros 150 ESD',anos:'2009 e 2010',tipo:'Injeção eletrônica',cor:'#f0b400',pintada:'aba_d aba_e bico paralama_dianteiro',v:'5d68c78a',vd:'7d78d8c1'},
+  {id:'bros160',nome:'Bros 160 CBS',anos:'2025',cor:'#3b4248',pintada:'tanque cobertura_tanque_d cobertura_tanque_e cobertura_central bico paralama_dianteiro tampa_dianteira_d tampa_dianteira_e aba_d aba_e',v:'a23d2b76',vd:'bf80b421'}];
+/* Os cartões com foto, na escolha da área (index.html do site) e na janela Trocar moto. raiz = caminho até a pasta eletrica; atual = a moto aberta */
+window.cartoesDaEletrica=(caixa,{raiz='',atual})=>{caixa.innerHTML=MOTOS_ELETRICA.map(m=>`<a href="${raiz}index.html?moto=${m.id}"${m===atual?' aria-current="true"':''}><span class="foto"><img src="${raiz}fotos/${m.id}.webp" alt=""${atual?' loading="lazy"':''}></span><strong>${m.curto||m.nome}</strong><small>${m.tipo?`<b>${m.tipo}</b>`:''}${m.anos}${m===atual?'<i>Aberta agora</i>':''}</small></a>`).join('')};
