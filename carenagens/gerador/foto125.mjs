@@ -15,3 +15,7 @@ export const FOTOS={
  F:{tam:[1280, 720],f:1108.9,c:[678.6, 361.4],p:[-603.4, 1208.3, -1538.7],R:[[-0.866667, -0.339123, 0.365902], [0.121808, -0.855079, -0.503987], [0.483789, -0.392219, 0.782376]]},
  f:{tam:[1280, 720],f:1108.9,c:[678.6, 361.4],p:[-387.6, 1314.9, -1706.1],R:[[-0.905966, -0.358546, 0.225103], [0.191112, -0.820827, -0.538256], [0.37776, -0.444622, 0.812163]]},
 };
+/* Leva um ponto da foto k para a moto, na distância z do meio (lado esquerdo: z negativo) */
+/* No fim da montagem a moto sobe 6 mm, para o pneu encostar no chão (as medidas daqui e do gerador são de antes disso) */
+export const SOBE=6;
+export function naFoto(k,u,v,z){const F=FOTOS[k],d=[0,1,2].map(j=>(u-F.c[0])/F.f*F.R[0][j]+(v-F.c[1])/F.f*F.R[1][j]+F.R[2][j]),t=(z-F.p[2])/d[2];return [F.p[0]+d[0]*t,F.p[1]+d[1]*t,z]}
