@@ -35,12 +35,13 @@ export function abreKit(dados,ladoPeca=[]){
     add('c_'+id,'preto_fosco',J(caixa([0,0,0],[26,15,20],1.6),caixa([-15,0,0],[8,11,16],1.4),caixa([2,-9,0],[18,4,10],1)).move(f),36);
     add('c_'+id+'__fusivel',cor,J(caixa([19,0,0],[8,6,17],.8),caixa([24,0,0],[3,7,18],.6)).move(f),36);return s=>f([-20,0,3.4*s])};
   /* Bateria em pé: c centro, [comprimento em X, altura, largura em Z]; os polos ficam na frente (fr=1) ou atrás (-1); positivo do lado `mais` */
-  const bateria=(c,[lx,h,lz],fr,mais)=>{const y=c[1]+h/2,x=c[0]+fr*(lx/2-10);
+  /* gira: deitada de lado, com os polos na borda de fora (fr=1: esquerda) e um em cada ponta; mais=-1: positivo atrás */
+  const bateria=(c,[lx,h,lz],fr,mais,gira=false)=>{const add=(id,mat,m,a)=>out.push([id,mat,gira?m.move(q=>[c[0]+q[2]-c[2],q[1],c[2]-q[0]+c[0]]):m,a]),y=c[1]+h/2,x=c[0]+fr*(lx/2-10);
     add('c_bateria','preto_fosco',J(caixa([c[0],c[1]-4,c[2]],[lx,h-8,lz],2.5),caixa([c[0],c[1]-10,c[2]+lz/2],[lx*.8,h*.5,1.4],.4),caixa([c[0]+lx/2,c[1]-10,c[2]],[1.4,h*.5,lz*.8],.4)),38);
     add('c_bateria__tampa','bateria',J(caixa([c[0]-fr*9,y-4,c[2]],[lx-19,10,lz-1],2),caixa([x,y-5,c[2]],[19,8,lz*.4],1.5)),38);
     add('c_bateria__polos','metal',J(...LD.map(s=>J(caixa([x,y,c[2]+(lz/2-21)*s],[13,8,13],1),torno([x,y+4,c[2]+(lz/2-21)*s],Yc,[[5.4,0],[5.4,3.4],[3,3.8],[0,2.8]],18)))));
     add('c_bateria__capa_mais','vermelho',J(caixa([x+fr*3,y+10,c[2]+(lz/2-21)*mais],[22,6,19],2.5),caixa([x+fr*12,y+5,c[2]+(lz/2-21)*mais],[7,13,17],2.5)),40);
-    return s=>[x+fr*8,y+6,c[2]+(lz/2-21)*mais*s]};
+    return s=>{const q=[x+fr*8,y+6,c[2]+(lz/2-21)*mais*s];return gira?[c[0]+q[2]-c[2],q[1],c[2]-q[0]+c[0]]:q}};
   /* Terminais olhal presos num parafuso no quadro. devolve(i): ponta do terminal i, para onde o fio sai */
   const terra=(id,c,d,u,nt,angs,chapa)=>{const e=eixos(d,u),f=leva(c,e),ag=angs,an=(g,r)=>f([3,Math.cos(g)*(12+r),Math.sin(g)*(12+r)]);
     add('c_'+id,'preto',J(chapa,cil(f([-14,0,0]),f([-1,0,0]),8,16)),36);add('c_'+id+'__parafuso','zinco',parafuso(f([nt*1.5+1,0,0]),e[0],6.5,6));
