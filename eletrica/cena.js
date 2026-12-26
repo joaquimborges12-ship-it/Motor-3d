@@ -16,8 +16,9 @@ const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor
 /* ---------- Cores dos fios e materiais ---------- */
 const CORES={preto:'#1c1d1f',branco:'#f7f7f4',vermelho:'#d8201a',verde:'#12803c',azul:'#1c49b8',azul_claro:'#57b4ea',verde_claro:'#7fd13b',amarelo:'#f6cf1b',laranja:'#f07d1a',marrom:'#7a4a24',rosa:'#ee7fae',cinza:'#8b9095',violeta:'#7b3fa8'};
 /* [cor, aspereza, metal]; os nomes são os mesmos de carenagens.js */
-const MAT={plastico:['#26282b',.48,0],preto:['#1d1f21',.44,0],preto_fosco:['#222426',.6,0],borracha:['#1a1b1c',.75,0],metal:['#c3c6c9',.25,1],inox:['#cfd3d6',.24,1],zinco:['#c9c6b8',.3,1],fundido:['#b9bbbc',.48,.9],aco_escuro:['#6d6a66',.42,.9],cromado:['#e6e9eb',.08,1],polido:['#dcdfe1',.2,1],bateria:['#3b3e42',.5,0],vermelho:['#c4201c',.45,0],verde:['#1b7d45',.45,0],azul:['#2456b8',.45,0],branco:['#eceeee',.45,0],natural:['#e4dfcf',.5,0],cinza:['#84898d',.5,0],amarelo:['#e8bd1c',.45,0],marrom:['#6b4326',.55,0],cobre:['#b8632f',.35,.9],fusivel:['#3f7fc4',.3,0],fusivel2:['#c8362c',.3,0],lente_ambar:['#f07a14',.2,0],lente_vermelha:['#b8101a',.2,0],visor:['#e9ebec',.3,0],lampada:['#fbf7e6',.2,0],vidro:['#dfe7ea',.1,0],cristal:['#eef3f5',.1,0]};
-const material=n=>{const [cor,roughness,metalness]=MAT[n]||MAT.plastico;return new T.MeshPhysicalMaterial({color:cor,roughness,metalness,side:T.DoubleSide,envMapIntensity:1.1})};
+const MAT={aco:['#9b9ea1',.35,1],prata:['#c9cccf',.35,.8],fundido_liso:['#c2c4c5',.36,.9],preto_brilho:['#17181a',.2,0],leitoso:['#e6e4da',.45,0],ambar:['#f07a14',.2,0,.8],lente:['#b8101a',.2,0,.85],plastico:['#26282b',.48,0],preto:['#1d1f21',.44,0],preto_fosco:['#222426',.6,0],borracha:['#1a1b1c',.75,0],metal:['#c3c6c9',.25,1],inox:['#cfd3d6',.24,1],zinco:['#c9c6b8',.3,1],fundido:['#b9bbbc',.48,.9],aco_escuro:['#6d6a66',.42,.9],cromado:['#e6e9eb',.08,1],polido:['#dcdfe1',.2,1],bateria:['#3b3e42',.5,0],vermelho:['#c4201c',.45,0],verde:['#1b7d45',.45,0],azul:['#2456b8',.45,0],branco:['#eceeee',.45,0],natural:['#e4dfcf',.5,0],cinza:['#84898d',.5,0],amarelo:['#e8bd1c',.45,0],marrom:['#6b4326',.55,0],cobre:['#b8632f',.35,.9],fusivel:['#3f7fc4',.3,0],fusivel2:['#c8362c',.3,0],lente_ambar:['#f07a14',.2,0],lente_vermelha:['#b8101a',.2,0],visor:['#e9ebec',.3,0],lampada:['#fbf7e6',.2,0],vidro:['#dfe7ea',.1,0,.4],cristal:['#eef3f5',.1,0]};
+/* o quarto valor é a opacidade: lentes deixam ver a lâmpada */
+const material=n=>{const [cor,roughness,metalness,opacity=1]=MAT[n]||MAT.plastico;return new T.MeshPhysicalMaterial({color:cor,roughness,metalness,opacity,transparent:opacity<1,side:T.DoubleSide,envMapIntensity:1.1})};
 /* Vidro: quase nada de frente e mais forte na beirada, para a moto se ler pelo contorno */
 const vidro=(forca,cor='#5f6a72',meio='.05',beira='.6')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',
@@ -148,7 +149,15 @@ let ant=0;function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;
   orb.update();if(pede){pede=false;desenha()}requestAnimationFrame(quadro)}
 if(!window.PARADO)requestAnimationFrame(quadro);
 /* De que lado se vê o conector de frente: do componente para ele */
-const centro=n=>{const p=pecas.get(n);if(!p)return null;const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));return b.getCenter(new V())};
-const frenteDe=(con,comp)=>{const a=centro(con),b=centro(comp);if(!a||!b||a.distanceTo(b)<.004)return null;const d=a.sub(b).normalize();return [d.x,Math.max(d.y,0)+.25,d.z]};
+const caixaDe=n=>{const p=pecas.get(n);if(!p)return null;const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));return b},centro=n=>caixaDe(n)?.getCenter(new V());
+/* Conector que sai claramente por um lado só do componente: a frente é esse lado, mesmo quando ele fica perto de um canto */
+function sobraDe(con,comp){const a=caixaDe(con),b=caixaDe(comp),l=[];['x','y','z'].forEach(e=>l.push([a.max[e]-b.max[e],e,1],[b.min[e]-a.min[e],e,-1]));l.sort((p,q)=>q[0]-p[0]);const [[s,e,lado],[outra]]=l;if(s<.012||outra>s/2)return null;const d=new V();d[e]=lado;return d}
+/* A face plana do conector que mais olha para esse lado, para os pinos ficarem de frente mesmo quando ele está fora do centro do componente */
+function faceDe(con,d){const l=[],a=new V(),b=new V(),c=new V();let total=0;
+  for(const m of pecas.get(con).ms){const g=m.geometry,p=g.attributes.position,n=g.index?g.index.count:p.count,q=i=>g.index?g.index.getX(i):i;
+    for(let i=0;i<n;i+=3){a.fromBufferAttribute(p,q(i));b.fromBufferAttribute(p,q(i+1)).sub(a);c.fromBufferAttribute(p,q(i+2)).sub(a);b.cross(c);const area=b.length();if(!area)continue;b.divideScalar(area);total+=area;
+      const f=l.find(f=>f.n.dot(b)>.97);if(f)f.area+=area;else l.push({n:b.clone(),area})}}
+  const f=l.filter(f=>f.area>total*.04).sort((a,b)=>b.n.dot(d)-a.n.dot(d))[0];return f&&f.n.dot(d)>.5?f.n:d}
+const frenteDe=(con,comp)=>{const a=centro(con),b=centro(comp);if(!a||!b||a.distanceTo(b)<.004)return null;const d=faceDe(con,sobraDe(con,comp)||a.sub(b).normalize());return [d.x,d.y+.16,d.z]};
 const meio=n=>{const p=pecas.get(n);if(!p)return pinos.get(n);const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));const c=b.getCenter(new V());c.y=b.max.y;return c};
 return {CORES,monta,set quaseSo(v){quaseSo=v;pede=true},set forcaFundo(v){forcaFundo=v},pinta,mostraFundo,enquadra,naTela,meio,frenteDe,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};
