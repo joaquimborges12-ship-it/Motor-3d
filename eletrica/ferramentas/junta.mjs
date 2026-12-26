@@ -1,0 +1,10 @@
+// Prepara uma moto para a tela. Uso: node eletrica/ferramentas/junta.mjs pop110
+// Lê <moto>/dados.json (textos, fios e testes) e <moto>/fios.json (as linhas dos fios) e grava <moto>/dados.js. Põe em motos.js o código de cada arquivo, para o navegador não usar um antigo guardado.
+import {readFileSync,writeFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const id=process.argv[2],pasta=new URL(`../${id}/`,import.meta.url),le=n=>readFileSync(new URL(n,pasta),'utf8'),dados=JSON.parse(le('dados.json')),t=JSON.parse(le('fios.json'));
+const curto=p=>p.map(v=>Math.round(v*10)/10),cada=(o,f)=>Object.fromEntries(Object.entries(o||{}).map(([k,v])=>[k,f(v)]));
+const traco={fios:cada(t.fios,f=>({raio:f.raio,pontos:f.pontos.map(curto)})),emendas:cada(t.emendas,curto),pinos:cada(t.pinos,curto),capas:(t.capas||[]).map(c=>({raio:c.raio,pontos:c.pontos.map(curto)}))};
+writeFileSync(new URL('dados.js',pasta),`(window.ELETRICA=window.ELETRICA||{})[${JSON.stringify(id)}]=${JSON.stringify({dados,traco})};\n`);
+const h=n=>createHash('sha256').update(le(n)).digest('hex').slice(0,8),lista=new URL('../motos.js',import.meta.url);
+writeFileSync(lista,readFileSync(lista,'utf8').replace(new RegExp(`(\\{id:'${id}',nome:'[^']*')[^}]*\\}`),`$1,v:'${h('modelo.js')}',vd:'${h('dados.js')}'}`));
