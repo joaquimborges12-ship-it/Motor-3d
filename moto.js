@@ -12,6 +12,7 @@ const MOTOS={
 100:{
   queima:{lenta:9,vela:[-14,-145,25],voo:55,cabeca:12,tubo:9,nevoa:[[-83,132],[-100,137],[-129,137],[-145,128],[-150,110],[-154,81],[-155,61],[-148,48],[-141,39]],entra:[[-72,138],[-100,137],[-129,137],[-145,128],[-150,110],[-154,81],[-155,61],[-148,48],[-141,39]],sai:[[-152,8],[-162,6],[-166,-8],[-169,-25],[-172,-42]],vista:{c:[0,-130,72],r:104}},
   nome:'Pop 100', dados:'97,1 cc, 4 marchas, carburador',
+  carburador:true,   // a tela Ver o carburador no lugar da injeção
   marchas:{1:[12,34],2:[17,29],3:[21,26],4:[24,23]},
   primaria:[17,69], pinhao:14, coroa:35, raioRoda:.25,
   molaValvula:26.6, escalaValvula:8, taxa:'8,8',

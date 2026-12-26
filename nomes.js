@@ -20,7 +20,8 @@ const estreito=()=>tela.clientWidth<ESTREITO;
 let foi=null,dito='';const v=new T.Vector3();
 // O nome da peça tocada: no palco largo toma o lugar do título; no estreito fica embaixo do 3D, no lugar da dica.
 function diz(t){dito=t;$('aviso').textContent=t&&!estreito()?t:titulo;tocado.textContent=estreito()?t:'';tocado.hidden=!tocado.textContent}
-const daVez=()=>{const e=estado();return L.filter(n=>{const sel=e.item===n.item;n.a=(sel||n.modos.includes(e.modo))&&(n.mira&&n.mira.r.alvo>.01?n.mira:n.ancoras.find(a=>a.r.alvo>.01));return n.a})};
+// Os números do celular são os da lista de peças. No caminho da gasolina, que tem os números dos passos, eles não aparecem.
+const daVez=()=>{const e=estado();if(e.aba==='caminho'&&estreito())return[];return L.filter(n=>{const sel=e.item===n.item;n.a=(sel||n.modos.includes(e.modo))&&(n.mira&&n.mira.r.alvo>.01?n.mira:n.ancoras.find(a=>a.r.alvo>.01));return n.a})};
 const larguraDe=l=>{let w=0;for(const n of l){n.b.hidden=false;w=Math.max(w,n.b.offsetWidth)}return w};
 const alturas=()=>({alto:$('aviso').offsetTop+$('aviso').offsetHeight+(estreito()?8:16),baixo:estreito()?66:76});
 /* Espaço que sobra para o conjunto. app.js usa para afastar a câmera. */
