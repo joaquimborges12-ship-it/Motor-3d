@@ -33,8 +33,20 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - Mexeu em `resto-cg.mjs`? Gere de novo todas as CG 160 e confira cada uma.
 - Estimado: o que fica atrás do motor do lado esquerdo, as larguras da rabeta e do topo do tanque, e o tom das cores.
 
+## Pop
+
+- `pop110-2016`, `pop100-2013` e `pop100-2007` estão no site. Cada uma tem o seu `gerador/<id>.mjs`.
+- `gerador/plasticos-pop110.mjs`, `plasticos-pop100.mjs` e `plasticos-pop100-2007.mjs`: carenagens. `painel-pop110.mjs` e `painel-pop100.mjs`: painel. `motor-pop.mjs`, `resto-pop.mjs` e `resto-pop100.mjs`: o resto da moto.
+- Peça com nome terminado em `_es` ou `_ex` só aparece nas cores com aquela `versao` em `modelos.js`.
+- A lateral de 2013 a 2015 fica sem código: o GFP-B20 é da peça de 2007 a 2012, que não serve nela.
+- Não conferido por falta de foto: os rasgos do protetor do escape de 2008 e a seta do adesivo na roxa de 2011.
+
+## Painel das Bros 150
+
+- `gerador/painel150.mjs`: `painel2009` serve de 2009 a 2014; `painel2003` tem o mostrador quadrado (`_es`, até 2005) e o redondo (`_ex`, de 2006 a 2008). Os números são desenhados em `adesivos.js`, em milímetros.
+
 ## Pop e Biz: o que muda no orçamento
-- As motos já estão em `grupos.js` sem `pronta:1`, por isso não aparecem. Para liberar uma: o modelo em `modelos.js`, o arquivo `<id>.js`, a foto `fotos/<id>.webp` e `pronta:1` na linha dela. O texto da entrada muda sozinho.
+- Uma moto sem `pronta:1` em `grupos.js` não aparece. Para liberar: o modelo em `modelos.js`, o arquivo `<id>.js`, a foto `fotos/<id>.webp` e `pronta:1` na linha dela. O texto da entrada muda sozinho.
 - `anos`: use o nome inteiro, como `'Pop 110i'`, `'Pop 100'`, `'Biz 125'`.
 - `deLoja:1` no modelo: a ficha avisa que o código foi visto em loja, e não no catálogo Honda.
 - `freio:{capa_farol:[anos]}` no modelo: nesses anos o orçamento pergunta o freio da frente. Nos códigos: `{anos:'2011 a 2017',freio:'tambor',codigo:'...'}` e outro com `freio:'disco'`.

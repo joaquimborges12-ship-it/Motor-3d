@@ -49,5 +49,5 @@ poe('lanterna_lente','lente_vermelha',new Malha().junta(grade(lz(0),24,36)));
 const pt=new Malha(),cx=lado([[112,240,1],[140,250],[172,265.5,1],[158,274],[138,278],[122,266]],(u,v)=>mix(50,72,(u-112)/60),{h:3.4});pt.junta(cx).junta(cx,true);
 pt.junta(calha(G,[116,330],curva([[116,260],[150,268],[200,288],[260,330],[330,366]]),curva([[116,48],[150,66],[230,80],[330,62]]),curva([[116,4],[180,12],[330,10]]))).junta(tronco(G(150,268),G(126,284),62,50,22,14)).junta(tronco(G(128,280),G(63,341),62,38,9,4));poe('paralama_traseiro','fosco',pt);
 poe('refletor','lente_vermelha',caixa(G(108,287),[7,24,84],3));poe('placa','placa',tronco(G(104.5,291),G(64.5,328),98,98,1.2,1.2));
-pecas.push(...resto150({X,Y,p3,solta,corQuadro:'prata',protetor:'plastico_preto',escape:'2003',painel:[X(645),Y(645,170)],cabos:.1,recuoPainel:[-30,-8],piscas:[['f',G(653,175,190).slice(0,2),112,1],['t',G(127,250,120).slice(0,2),58,-1]]}));
-await grava('bros150-2003',pecas);
+pecas.push(...resto150({X,Y,p3,solta,corQuadro:'prata',protetor:'plastico_preto',escape:'2003',painel:{centro:[1000,1090],quadrado:1},beira:[[642.6,144.6,0],[642.8,145.6,56],[644.2,150,95],[650.5,173,115],[656.5,189,129]].map(p=>G(...p)),cabos:.1,piscas:[['f',G(653,175,190).slice(0,2),112,1],['t',G(127,250,120).slice(0,2),58,-1]]}));
+await grava('bros150-2003',pecas,/^aba|^tampa_lateral|^bico|^r_mostrador/);
