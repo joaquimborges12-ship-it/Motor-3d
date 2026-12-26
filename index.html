@@ -25,8 +25,8 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 
 <header class="topo">
   <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><img src="fotos/logo-radical.webp" width="320" height="178" alt=""></a>
-  <!-- As duas áreas do site -->
-  <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a></nav>
+  <!-- As áreas do site -->
+  <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a><a href="eletrica/index.html">Elétrica</a></nav>
   <h1 id="nome-motor">Motos em 3D</h1>
   <!-- O nome da moto é o botão de troca; moto.js escreve -->
   <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden></button>
@@ -45,12 +45,13 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <div class="funcoes"></div>
 </dialog>
 
-<!-- ====== Entrada: as duas áreas ====== -->
+<!-- ====== Entrada: as três áreas ====== -->
 <section class="inicio" id="entrada" aria-labelledby="entrada-titulo" hidden>
   <h2 id="entrada-titulo">O que você quer ver?</h2>
   <div class="duas">
     <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
     <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small>Bros e CG Titan por ano, peça por peça, e orçamento</small></span></a>
+    <a href="eletrica/index.html"><img src="eletrica/fotos/entrada.webp" alt=""><span><strong>Elétrica</strong><small>Circuitos, fios e módulo da Pop 110i</small></span></a>
   </div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>

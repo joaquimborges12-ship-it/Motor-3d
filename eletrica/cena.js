@@ -50,8 +50,8 @@ const FRAG=`uniform vec3 base,friso,luz;uniform float temFriso,tempo,sentido,mod
 void main(){float l=.62+.38*dot(normalize(n),normalize(vec3(.2,.8,.6)));vec3 c=base;
   if(temFriso>.5&&abs(fract(q.y*2.)-.5)<.12)c=friso;c=c*l+vec3(.10)*pow(max(0.,dot(normalize(n),normalize(vec3(.1,.7,.7)))),24.);
   /* Corrente: pontos andando no sentido real. Alternada: vão e voltam. Sinal: traços curtos. Parado (menos movimento): a ponta clara mostra o sentido */
-  if(modo>.5){float passo=.05*escala,vai=modo>1.5&&modo<2.5?sin(tempo*2.2)*passo*.3:tempo*.12*sentido,x=fract((q.x-vai)/passo)-.5;if(sentido<0.)x=-x;
-    float b=parada>.5&&modo<1.5?step(-.3,x)*step(x,.3)*step(abs(fract(q.y*2.)-.5),.5*(.3-x)/.6):1.-smoothstep(modo>2.5?.09:.15,modo>2.5?.12:.19,abs(x));
+  if(modo>.5){float passo=.07*escala,vai=modo>1.5&&modo<2.5?sin(tempo*2.2)*passo*.3:tempo*.12*sentido,x=fract((q.x-vai)/passo)-.5;if(sentido<0.)x=-x;
+    float b=parada>.5&&modo<1.5?step(-.3,x)*step(x,.3)*step(abs(fract(q.y*2.)-.5),.5*(.3-x)/.6):1.-smoothstep(modo>2.5?.05:.08,modo>2.5?.065:.1,abs(x));
     c=mix(c,luz,b);}
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
@@ -139,4 +139,4 @@ let ant=0;function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;
   orb.update();if(pede){pede=false;desenha()}requestAnimationFrame(quadro)}
 if(!window.PARADO)requestAnimationFrame(quadro);
 const meio=n=>{const p=pecas.get(n);if(!p)return pinos.get(n);const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));const c=b.getCenter(new V());c.y=b.max.y;return c};
-return {CORES,monta,pinta,mostraFundo,enquadra,naTela,meio,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};
+return {CORES,FUNDO,monta,pinta,mostraFundo,enquadra,naTela,meio,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};

@@ -228,15 +228,14 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 h2,.inicio h2,.cabeca h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
 h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0;font-stretch:106%;font-weight:600}
 .inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:36px;line-height:1.1}
-#entrada .duas{flex:1;gap:4px;min-height:440px;max-height:720px}
+#entrada .duas{grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:4px;min-height:440px;max-height:720px}
 #entrada .duas a{position:relative;justify-content:flex-end;gap:0;padding:0;border:0;background:var(--palco);overflow:hidden}
-#entrada .duas img{position:absolute;inset:36px 10% 124px;width:80%;height:calc(100% - 160px)}
+#entrada .duas img{position:absolute;inset:36px 4% 124px;width:92%;height:calc(100% - 160px)}
 #entrada .duas a>span{padding:0 32px 28px}
 #entrada .duas strong{font:600 34px/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #entrada .duas small{font-size:16px}
 /* a sombra do chão se desfaz antes da borda da foto */
-#entrada .duas a+a img{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
-#entrada .duas a+a img{width:auto;left:50%;right:auto;aspect-ratio:936/884;transform:translateX(-50%)}
+#entrada .duas a:nth-child(2) img{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
 #entrada .duas img,.escolhas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
 .escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(6,minmax(0,1fr));--alto:clamp(300px,calc(100vh - 420px),500px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
 .escolhas a>span{padding:20px 18px 0;border-top:2px solid transparent}
@@ -323,11 +322,13 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   #p-conj-nome{font-size:25px}
   .painel .volta{display:none}
   .inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:26px}
-  #entrada .duas{display:grid;min-height:0;max-height:none;grid-auto-rows:calc((100svh - 190px)/2);gap:4px}
-  #entrada .duas a{padding:0}
-  #entrada .duas img{inset:16px 10% 84px;height:calc(100% - 100px)}
-  #entrada .duas a>span{padding:0 18px 16px}
-  #entrada .duas strong{font-size:24px}
+  /* uma linha para cada área: o nome à esquerda e a foto à direita */
+  #entrada .duas{flex:none;grid-template-columns:1fr;min-height:0;max-height:none;grid-auto-rows:clamp(150px,calc((100svh - 250px)/3),188px);gap:4px}
+  #entrada .duas a{flex-direction:row;align-items:center;justify-content:flex-start;padding:0}
+  #entrada .duas a>span{flex:0 0 46%;padding:0 0 0 18px}
+  #entrada .duas strong{font-size:25px}
+  #entrada .duas small{font-size:14px}
+  #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
   .escolhas.motores{display:block;background:none}
   .escolhas img{width:112px;height:100px;padding:10px;background:var(--palco);object-position:center}
   .escolhas a>span{padding:0;border:0}
