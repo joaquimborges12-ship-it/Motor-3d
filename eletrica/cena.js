@@ -57,11 +57,11 @@ void main(){float l=.62+.38*dot(normalize(n),normalize(vec3(.2,.8,.6)));vec3 c=b
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
 }`;
-const BRANCO=new T.Color('#ffffff'),TINTA=new T.Color('#17181a'),AZUL=new T.Color('#1273e6'),CLARAS=new Set(['branco','amarelo','azul_claro','verde_claro','rosa','laranja','cinza']),parada={value:menosMovimento.matches?1:0};
+const BRANCO=new T.Color('#ffffff'),TINTA=new T.Color('#17181a'),GRAFITE=new T.Color('#3a3f45'),CLARAS=new Set(['branco','amarelo','azul_claro','verde_claro','rosa','laranja','cinza']),parada={value:menosMovimento.matches?1:0};
 function materialFio(cores,raio){const cor=c=>new T.Color(CORES[c]||'#888');
   return new T.ShaderMaterial({uniforms:{px,tempo,passo:{value:.05},palido:{value:0},raio:{value:raio},min_:{value:1.1},sobra:{value:0},base:{value:cor(cores[0])},friso:{value:cor(cores[1]||cores[0])},temFriso:{value:cores[1]?1:0},luz:{value:CLARAS.has(cores[0])?TINTA:BRANCO},parada,sentido:{value:1},modo:{value:0}},vertexShader:VERT,fragmentShader:FRAG})}
-/* Contorno do fio aceso: branco nos escuros, cinza escuro e fino nos claros. É ele que separa o fio preto e o branco do fundo */
-const beirada=(raio,cores)=>new T.ShaderMaterial({side:T.BackSide,uniforms:{px,raio:{value:raio},min_:{value:2.8},sobra:{value:1.3},c:{value:TINTA}},vertexShader:VERT,fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
+/* Contorno do fio aceso: branco nos escuros, grafite e fino nos claros. É ele que separa o fio preto e o branco do fundo */
+const beirada=(raio,cores)=>new T.ShaderMaterial({side:T.BackSide,uniforms:{px,raio:{value:raio},min_:{value:2.8},sobra:{value:1.3},c:{value:GRAFITE}},vertexShader:VERT,fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
 const FIO_APAGADO=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{px,raio:{value:.001},min_:{value:.6},sobra:{value:0}},vertexShader:VERT,fragmentShader:'void main(){gl_FragColor=vec4(.55,.6,.64,.5);\n#include <colorspace_fragment>\n}'});
 
 /* ---------- Montagem ---------- */
@@ -83,13 +83,13 @@ function monta(modelo,traco,listaFios){
 
 /* ---------- O que aparece aceso ---------- */
 /* foco = os fios que continuam fortes quando uma peça ou um fio foi tocado; os outros do circuito clareiam.
-   aceso = null (tudo na cor de verdade) ou {pecas:Set, fios:Map(id → {sentido,sinal,alternada,parado})}. escolhido = peça ou fio com contorno azul */
+   aceso = null (tudo na cor de verdade) ou {pecas:Set, fios:Map(id → {sentido,sinal,alternada,parado})}. escolhido = peça (contorno azul) ou fio (mais grosso, com o contorno de sempre: azul pareceria cor do fio) */
 let anima=false;
 function pinta(aceso,escolhido,foco){anima=false;const marcados=new Set([].concat(escolhido||[]));
   for(const p of pecas.values()){const on=!aceso||aceso.pecas.has(p.nome)||marcados.has(p.nome);p.acesa=on;for(const m of p.ms){m.material=on?m.userData.material:APAGADA;m.renderOrder=on?0:4;m.children.slice().forEach(c=>m.remove(c));if(marcados.has(p.nome)){const c=new T.Mesh(m.geometry,CONTORNO);c.raycast=()=>{};m.add(c)}}}
   for(const f of fios.values()){const a=aceso?.fios.get(f.id),eu=marcados.has(f.id),u=f.m.userData.material.uniforms;
     const fraco=a&&foco&&!foco.has(f.id);u.palido.value=fraco?.72:0;f.estado=a||eu?'aceso':aceso?'apagado':'solto';f.m.material=f.estado==='apagado'?FIO_APAGADO:f.m.userData.material;f.m.renderOrder=f.estado==='apagado'?4:0;f.b.visible=f.estado==='aceso'&&!fraco;
-    const w=f.b.material.uniforms;w.c.value=eu?AZUL:f.clara?TINTA:BRANCO;w.sobra.value=eu?2:f.clara?.8:1.8;u.min_.value=w.min_.value=eu?3.2:fraco?1.4:f.estado==='aceso'?2.5:1.1;
+    const w=f.b.material.uniforms;w.c.value=f.clara?GRAFITE:BRANCO;w.sobra.value=f.clara?.8:eu?2:1.8;u.min_.value=w.min_.value=eu?3.2:fraco?1.4:f.estado==='aceso'?2.5:1.1;
     u.modo.value=a&&!a.parado&&!fraco?a.sinal?3:a.alternada?2:1:0;u.sentido.value=a?.sentido||1;if(u.modo.value)anima=true}
   pede=true}
 
