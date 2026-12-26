@@ -137,7 +137,7 @@ export function eletrica110(){
     const b=[-176,690,0];add('c_lanterna__lampada','vidro',J(torno(b,[-1,-.1,0],[[7,-10],[7,2],[10,10],[10,18],[7,24],[0,26]],18)),40);
     [['lanterna',5],['terra',0],['freio',-5]].forEach(([n,z])=>pn('lanterna.'+n,[-146,706,z],'R8',[[-128,710,z*1.2+4]]))}
   const seta=(id,p,s,mat,lente,dx)=>{/* corpo na ponta da haste; dx: para onde a lente aponta */
-    const c=contorno([[-26,-14],[-18,-24],[14,-24],[28,-6],[20,18],[-12,24],[-26,12]],8),k=c.length,em=(q,x)=>[p[0]+dx*x,p[1]+q[1],p[2]+q[0]*s*.9];
+    const c=contorno([[-30,-14,1],[-20,-29,1],[16,-29,1],[34,-4,1],[22,25,1],[-18,30,1],[-30,14,1]],8),k=c.length,em=(q,x)=>[p[0]+dx*x,p[1]+q[1],p[2]+q[0]*s*.9];
     add('c_'+id,mat,J(cil([p[0]-dx*6,p[1],p[2]-s*52],[p[0]-dx*10,p[1],p[2]-s*14],11,18),grade((a,b)=>{const q=c[Math.round(b*k)%k],r=Math.cos(a*Math.PI/2)**.7;return em([q[0]*r,q[1]*r],-26*Math.sin(a*Math.PI/2))},7,k)),40);
     add('c_'+id+'__lente',lente,grade((a,b)=>{const q=c[Math.round(b*k)%k],r=Math.cos(a*Math.PI/2)**.5;return em([q[0]*r*.97,q[1]*r*.97],10*Math.sin(a*Math.PI/2)+.5)},6,k),40);
     return [p[0]-dx*10,p[1],p[2]-s*50]};
@@ -153,7 +153,7 @@ export function eletrica110(){
   ch.liga('con_guidao.c','G1').liga('con_painel.c','PN').no('CH',[1002,786,62]).liga('con_ignicao.c','CH');
   con('con_freio_diant',[972,676,66],[-.2,1,0],{cima:[1,0,0],mat:'borracha',L:22,h:[978,650,60],c:[966,712,64]});ch.liga('con_freio_diant.h','N1').no('H4',[873,858,90]).no('H5',[857,912,146]).liga('con_freio_diant.c','H4',[[946,762,50],[915,808,44],[893,826,48]]).liga('H4','H5');
   /* farol */
-  {const ax=uni([.985,-.17,0]),b=[1102,767,0],e=eixos(ax),f=leva(b,e),fr=(s,t)=>{const a=t*2*Math.PI,r=mix(.32,1,Math.sin(s*Math.PI/2)),y=Math.sin(a),z=Math.cos(a),k=(Math.abs(y)**3+Math.abs(z)**3)**(-1/3);return f([58*(1-Math.cos(s*Math.PI/2)),y*k*48*r,z*k*80*r])};
+  {const ax=uni([.985,-.17,0]),b=[1086,765,0],e=eixos(ax),f=leva(b,e),fr=(s,t)=>{const a=t*2*Math.PI,r=mix(.32,1,Math.sin(s*Math.PI/2)),y=Math.sin(a),z=Math.cos(a),k=(Math.abs(y)**3+Math.abs(z)**3)**(-1/3);return f([58*(1-Math.cos(s*Math.PI/2)),y*k*48*r,z*k*80*r])};
     add('c_farol__refletor','cromado',grade(fr,12,40),40);
     add('c_farol__lente','vidro',grade((s,t)=>{const p=fr(1,t),c=f([74,0,0]);return p.map((v,i)=>mix(v,c[i]+(i===0?0:0),1-s)).map((v,i)=>v+(ax[i]*10*(1-s*s)))},8,40),60);
     add('c_farol','preto_fosco',J(torno(f([-16,0,0]),ax,[[0,0],[15,0],[24,5],[27,14],[27,18]],32)),40);
