@@ -47,6 +47,7 @@ button{border-radius:0}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:0 16px;align-items:center;padding:10px 0 4px;border-top:1px solid var(--linha)}
 .item .nome{min-width:0;min-height:44px;padding:0;border:0;outline:0;background:none;color:inherit;text-align:left;font:600 16px/1.25 var(--titulo)}
 .item .nome span,.item .nome small{display:block}
+.item small i{display:block;font-style:normal}
 .item small{margin-top:2px;font-weight:400;font-size:14px;line-height:1.35;color:var(--tinta2);font-variant-numeric:tabular-nums}
 .quantos{display:flex;align-items:center;justify-self:end;margin-right:-14px}
 .quantos button{min-width:44px;height:44px;padding:0;border:0;background:none;font-size:20px}
@@ -75,6 +76,7 @@ button{border-radius:0}
 /* O pé fica sempre à vista: o total e a próxima ação */
 #orc-pe{position:sticky;bottom:0;display:grid;margin:auto -32px 0;padding:14px 32px 10px;background:var(--papel);border-top:1px solid var(--linha)}
 #orcamento>.aviso:last-of-type{padding-bottom:18px}
+#orc-pe .fraco{margin-bottom:10px}
 #orc-pe:empty{display:none}
 #orc-pe a:not(.principal){display:grid;place-items:center;min-height:46px;color:inherit;font-weight:600;text-decoration:none}
 .total{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px;font-weight:600}

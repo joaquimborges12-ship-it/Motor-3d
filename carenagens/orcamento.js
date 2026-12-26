@@ -8,7 +8,7 @@ const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto
 const botao=(pai,texto,classe,faz)=>{const b=cria('button',pai,texto,classe);b.type='button';b.onclick=faz;return b};
 /* ---------- O que fica guardado ---------- */
 const CHAVE='motor3d-orcamentos',ANTIGA='motor3d-orcamento';
-/* motos: {id da moto: {ano:'160|2019',cor:'vermelha'}}, perguntados uma vez só por orçamento */
+/* motos: {id da moto: {ano:'160|2019',cor:'Vermelha'}}, perguntados uma vez só por orçamento */
 const novo=()=>({id:Date.now(),cliente:'',prazo:'',tipo:'original',motos:{},itens:[]});
 const le=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 let todos=le(CHAVE);
@@ -36,7 +36,9 @@ function codigo(codigos,id,ano){const l=linhas(codigos,id),todas=opcoes(id),serv
   const o=todas.find(o=>o.v===ano);if(o){const c=serve(o);return c?{cods:c}:{}}
   const c=new Set(todas.map(serve));return c.size===1&&!c.has(undefined)?{cods:[...c][0]}:{ano:true}}
 /* No par são dois códigos, um de cada lado */
-function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(p.codigos,i.moto,orc.motos[i.moto]?.ano));return l.length<2||l[0].ano?l[0]:l.every(c=>c.cods)?{cods:l[0].cods+' e '+l[1].cods,par:l}:{}}
+/* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
+const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.lado||c.lado===lado);
+function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));return l.length<2||l[0].ano?l[0]:l.every(c=>c.cods)?{cods:l[0].cods+' e '+l[1].cods,par:l}:{}}
 /* ---------- Colocar e tirar ---------- */
 /* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "vermelha" */
 const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase()||'cor a confirmar';
@@ -46,11 +48,13 @@ function pintaMoto(id){const m=orc.motos[id];if(!m?.cor||id!==carenagens.id)retu
 /* A original é vendida por unidade, cada lado é uma linha. Na paralela, a carenagem de dois lados só vem em par: uma linha e um preço para os dois */
 const outroLado=it=>it.lado&&carenagens.itens.find(x=>x.id===it.id&&x.lado&&x.lado!==it.lado),emPar=it=>orc.tipo==='paralela'&&!PARALELA_POR_LADO.includes(it.id)&&carenagens.carenagem(it)&&!!outroLado(it);
 const nomeNovo=it=>emPar(it)?it.nome+', par':it.nomeLado;
-function poe(it){const id=carenagens.id;if(acha(id,it.chave))return;daMoto(id);const dados=x=>({chave:x.chave,peca:x.nomeLado,codigos:carenagens.codigosDe(x)}),outro=carenagens.carenagem(it)&&outroLado(it),i={moto:id,id:it.id,tipo:orc.tipo,toque:it.lado||'',...dados(it),pintada:!!it.cor,q:1,preco:''};
-  if(outro)Object.assign(i,{peca:it.nome,lado:emPar(it)?'par':it.lado,lados:{[it.lado]:dados(it),[outro.lado]:dados(outro)}});else i.lado=it.lado||'';
-  orc.itens.push(i);delete orc.enviado;guarda()}
+function poe(it){const id=carenagens.id;if(acha(id,it.chave))return;daMoto(id);const dados=x=>({chave:x.chave,peca:x.nomeLado,lado:x.lado||''}),outro=carenagens.carenagem(it)&&outroLado(it),i={moto:id,id:it.id,tipo:orc.tipo,toque:it.lado||'',...dados(it),pintada:!!it.cor};
+  if(outro)Object.assign(i,{peca:it.nome,lado:emPar(it)?'par':it.lado,lados:{[it.lado]:dados(it),[outro.lado]:dados(outro)}});
+  entra(i)}
+/* Com peça nova, falta pedir o preço dela, mesmo num orçamento já pedido ou enviado */
+function entra(i){orc.itens.push({...i,q:1,preco:''});delete orc.pedido;delete orc.enviado;guarda()}
 /* Trocar o tipo na linha junta os dois lados no par, ou devolve o lado que foi tocado. O preço é outro, por isso fica em branco. Não fica peça repetida do mesmo tipo */
-function trocaTipo(i,tipo){if(i.tipo===tipo)return;delete orc.enviado;Object.assign(i,{tipo,preco:''});
+function trocaTipo(i,tipo){if(i.tipo===tipo)return;delete orc.pedido;delete orc.enviado;Object.assign(i,{tipo,preco:''});
   if(i.lados)i.lado=tipo==='paralela'&&!PARALELA_POR_LADO.includes(i.id)?'par':i.toque;
   const dele=partes(i).map(p=>p.chave);orc.itens=orc.itens.filter(x=>x===i||x.moto!==i.moto||x.tipo!==tipo||!partes(x).some(p=>dele.includes(p.chave)));guarda()}
 /* O seletor fica na lista e na ficha da peça, e vale para as próximas que entrarem */
@@ -80,12 +84,14 @@ document.addEventListener('ficha',({detail:{peca:it,codigos,moto}})=>{
   /* Tocar numa peça da moto com o orçamento aberto leva para a ficha dela */
   if(aberto()&&it&&!daLinha)fecha();else if(aberto()&&naTela!==moto.id)tela();else marcas()});
 /* Com o orçamento aberto, a cor escolhida embaixo da moto também é a do orçamento */
-$('#cores').addEventListener('click',e=>{if(aberto()&&orc.motos[carenagens.id]&&e.target.closest('button')){Object.assign(orc.motos[carenagens.id],{outra:false,cor:semAnos(modeloDe(carenagens.id).cores.find(c=>c.id===carenagens.est.cor).nome)});guarda();pinta()}});
+$('.barra').addEventListener('click',e=>{if(aberto()&&orc.motos[carenagens.id]&&e.target.closest('[data-cor]')){Object.assign(orc.motos[carenagens.id],{outra:false,cor:semAnos(modeloDe(carenagens.id).cores.find(c=>c.id===carenagens.est.cor).nome)});guarda();pinta()}});
 $('#volta-pecas').onclick=()=>carenagens.escolhe(null);
 /* ---------- A aba do orçamento ---------- */
 const valor=t=>{const n=parseFloat(String(t).replace(/[^\d.,]/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.'));return n>=0?n:null};
 const reais=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const faltam=o=>o.itens.filter(i=>valor(i.preco)===null).length,soma=o=>o.itens.reduce((s,i)=>s+(valor(i.preco)||0)*i.q,0);
+/* Linha escrita à mão que ficou em branco não conta nem vai nas mensagens */
+const cheia=i=>!i.avulsa||!!i.peca.trim()||valor(i.preco)!==null;
+const faltam=o=>o.itens.filter(i=>cheia(i)&&valor(i.preco)===null).length,soma=o=>o.itens.reduce((s,i)=>s+(valor(i.preco)||0)*i.q,0);
 const dia=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
 const situacao=o=>!o.itens.length?'Sem peças':o.enviado?'Enviado ao cliente em '+dia(o.enviado):!faltam(o)?'Pronto para enviar':o.pedido?'Esperando preço desde '+dia(o.pedido):'Falta pedir o preço';
 /* As peças juntas por moto, na ordem em que entraram */
@@ -93,14 +99,15 @@ const porMoto=o=>[...Map.groupBy?Map.groupBy(o.itens,i=>i.moto||i.nome):o.itens.
 function motoEscrita(o,id){const g=grupoDe(id);if(!g)return id;const a=opcoes(id).find(x=>x.v===o.motos[id]?.ano),nome=a&&Object.keys(modeloDe(id).anos).length>1?nomeDe(a.q):g.nome;return [nome,a?a.ano:g.periodo,corDe(o,id)].filter(Boolean).join(', ')}
 const ADESIVO={com:'com adesivo',sem:'sem adesivo'},escolhas=i=>[i.tipo,ADESIVO[i.adesivo],i.nota].filter(Boolean).join(', ');
 const quantos=i=>i.q+(i.q>1?' pares de ':' par de ');
+const cheias=()=>porMoto(orc).map(([id,l])=>[id,l.filter(cheia)]).filter(([,l])=>l.length);
 /* Ao distribuidor vão o código e o lado bem visível. Ao cliente vão os preços, sem código */
 function paraLoja(){let t='Olá! Preciso de preço e prazo:';
-  for(const [id,l] of porMoto(orc)){t+='\n\n*'+motoEscrita(orc,id)+'*'+(orc.motos[id]?.ano||!grupoDe(id)?'':'\n(ano a confirmar)');
-    for(const i of l){const e=escolhas(i),{cods:c,par}=doItem(i),final=i.pintada?' (final da cor a confirmar)':'',ref=i.tipo==='paralela'?' Honda de referência':'';t+='\n\n'+(i.lado==='par'?quantos(i)+i.peca+' (DIREITA e ESQUERDA)':i.q+'x '+(i.lado?nome(i).replace(/ \S+$/,x=>x.toUpperCase()):i.peca))+(e?', '+e:'');
+  for(const [id,l] of cheias()){t+='\n\n*'+motoEscrita(orc,id)+'*'+(orc.motos[id]?.ano||!grupoDe(id)?'':'\n(ano a confirmar)');
+    for(const i of l){const e=escolhas(i),{cods:c,par}=doItem(i),final=i.pintada?' (final da cor a confirmar)':'',ref=i.tipo==='paralela'?' Honda de referência':'';t+='\n\n'+(i.lado==='par'?quantos(i)+i.peca+' (DIREITA e ESQUERDA)':i.q+'x '+(i.lado?nome(i).replace(/ \S+$/,x=>x.toUpperCase()):i.peca||'Peça'))+(e?', '+e:'');
       if(!i.avulsa)t+='\n'+(par?'Códigos'+ref+': direita '+par[0].cods+', esquerda '+par[1].cods+final:c?'Código'+ref+' '+c+final:'Código: não tenho, confirmar pela moto e ano')}}
   return t+'\n\nTem para pronta entrega?'}
 function paraCliente(){let t='*Orçamento Radical Moto Peças*'+(orc.cliente?'\n'+orc.cliente:'');
-  for(const [id,l] of porMoto(orc)){t+='\n\n*'+motoEscrita(orc,id)+'*';for(const i of l){const e=escolhas(i),v=valor(i.preco);t+='\n'+(i.lado==='par'?quantos(i)+i.peca:i.q+'x '+nome(i))+(e?', '+e:'')+': '+(v===null?'a confirmar':reais(v*i.q))}}
+  for(const [id,l] of cheias()){t+='\n\n*'+motoEscrita(orc,id)+'*';for(const i of l){const e=escolhas(i),v=valor(i.preco);t+='\n'+(i.lado==='par'?quantos(i)+i.peca:i.q+'x '+(nome(i)||'Peça'))+(e?', '+e:'')+': '+(v===null?'a confirmar':reais(v*i.q))}}
   return t+'\n'+(faltam(orc)?'':'\n*Total: '+reais(soma(orc))+'*')+(orc.prazo?'\nPrazo: '+orc.prazo:'')}
 const zap=t=>'https://wa.me/?text='+encodeURIComponent(t);
 let daLinha=false;
@@ -109,8 +116,8 @@ function mostra(i){if(!partes(i).length||i.moto!==carenagens.id)return;daLinha=t
 function marcas(){const it=carenagens.est.sel;carenagens.marca(aberto()?orc.itens.filter(i=>i.moto===carenagens.id).flatMap(partes).map(p=>p.chave):it&&emPar(it)?[outroLado(it).chave]:[])}
 /* A mesma peça cotada nos dois tipos soma duas vezes no total */
 const repetida=()=>{const l=orc.itens.flatMap(i=>partes(i).map(p=>i.moto+p.chave));return new Set(l).size<l.length};
-function pe(){const f=$('#orc-pe');if(!f)return;f.replaceChildren();if(!orc.itens.length)return;const n=faltam(orc),pronto=!n;
-  const t=cria('p',f,null,'total');cria('span',t,pronto?'Total':n===orc.itens.length?situacao(orc):n===1?'Falta 1 preço':'Faltam '+n+' preços');if(n<orc.itens.length)cria('strong',t,reais(soma(orc)));
+function pe(){const f=$('#orc-pe');if(!f)return;f.replaceChildren();if(!orc.itens.some(cheia))return;const n=faltam(orc),pronto=!n;
+  const t=cria('p',f,null,'total');cria('span',t,pronto?'Total':n===orc.itens.filter(cheia).length?situacao(orc):n===1?'Falta 1 preço':'Faltam '+n+' preços');if(n<orc.itens.filter(cheia).length)cria('strong',t,reais(soma(orc)));
   if(repetida())cria('p',f,'Há peça em original e em paralela. Tire uma antes de enviar ao cliente.','fraco');
   const manda=(quem,texto)=>{const a=cria('a',f,texto);a.href=zap(quem==='loja'?paraLoja():paraCliente());a.target='_blank';a.rel='noopener';a.onclick=()=>{orc[quem==='loja'?'pedido':'enviado']=Date.now();guarda();setTimeout(pinta)};return a};
   const a=manda('loja','Pedir preço ao distribuidor'),b=manda('cliente',pronto?'Enviar ao cliente':'Enviar ao cliente sem todos os preços');(pronto?b:a).className='principal';if(pronto)f.append(a)}
@@ -120,7 +127,7 @@ let detalhe=null,naTela='';
 /* Uma linha do orçamento. Tocar no nome acende a peça na moto e abre os detalhes, que ficam recolhidos */
 function linhaDe(i,pai){const r=cria('div',pai,null,'item');
   if(i.avulsa){const n=cria('input',r,null,'nome');n.value=i.peca;n.placeholder='Nome da peça';n.setAttribute('aria-label','Nome da peça');n.oninput=()=>{i.peca=n.value;guarda();pe()}}
-  else{const n=botao(r,'','nome',()=>{detalhe=detalhe===i?null:i;mostra(i);pinta()});n.setAttribute('aria-expanded',detalhe===i);const k=doItem(i);cria('span',n,nome(i));cria('small',n,[k.cods||(k.ano?'Falta o ano':partes(i).some(p=>p.codigos?.length)?'Código não conferido para este ano':'Código não conferido'),ADESIVO[i.adesivo],i.nota].filter(Boolean).join(', '))}
+  else{const n=botao(r,'','nome',()=>{detalhe=detalhe===i?null:i;mostra(i);pinta()});n.setAttribute('aria-expanded',detalhe===i);const k=doItem(i);cria('span',n,nome(i));const d=cria('small',n);if(k.par)k.par.forEach((c,x)=>cria('i',d,(x?'Esquerda ':'Direita ')+c.cods));cria('i',d,[k.par?'':k.cods||(k.ano?'Falta o ano':partes(i).some(p=>codigosDe(i.moto,i.id,p.lado).length)?'Não conferido para este ano':'Código não conferido'),ADESIVO[i.adesivo],i.nota].filter(Boolean).join(', '))}
   const p=cria('label',r,null,'preco');cria('span',p,'R$');const v=cria('input',p);v.inputMode='decimal';v.autocomplete='off';v.placeholder='preço';v.value=i.preco;v.setAttribute('aria-label','Preço de cada: '+nome(i));v.oninput=()=>{i.preco=v.value;guarda();pe()};v.onchange=()=>{const n=valor(v.value);if(n!==null){v.value=i.preco=n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});guarda()}};
   const c=cria('div',r,null,'tipo');if(!i.avulsa&&i.moto)for(const [v,texto] of [['original','Original'],['paralela','Paralela']]){const b=botao(c,texto,'',()=>{detalhe=null;trocaTipo(i,v);pinta();marcas()});b.setAttribute('aria-pressed',i.tipo===v)}
   /* Com uma peça só, o − vira o botão de tirar */
@@ -129,7 +136,8 @@ function linhaDe(i,pai){const r=cria('div',pai,null,'item');
   const mostraQ=()=>{o.textContent=i.q;m.textContent=i.q<2?'Tirar':'−';m.className=i.q<2?'tira':'';m.setAttribute('aria-label',(i.q<2?'Tirar ':'Menos uma: ')+nome(i))};mostraQ();
   if(detalhe===i){const d=cria('div',r,null,'detalhes');if(i.pintada)escolher(d,'Adesivo',[['','Com ou sem adesivo'],['com','Com adesivo'],['sem','Sem adesivo']],i.adesivo,x=>i.adesivo=x).classList.remove('falta');
     campo(d,'Observação','vai nas duas mensagens',i.nota,x=>i.nota=x)}}
-function pinta(){const s=$('#orcamento'),y=$('aside').scrollTop;naTela=carenagens.id;s.replaceChildren();
+const comFoco=()=>[...document.querySelectorAll('#orcamento :is(button,select,input,a)')];
+function pinta(){const s=$('#orcamento'),y=$('aside').scrollTop,antes=document.activeElement,lugar=comFoco().indexOf(antes);naTela=carenagens.id;s.replaceChildren();
   campo(s,'Cliente','Nome do cliente',orc.cliente,x=>orc.cliente=x).parentNode.classList.add('cliente');
   if(!orc.itens.length){cria('p',s,'Nenhuma peça ainda. Toque na peça da moto, ou no + da lista.','vazio');botao(s,'Escolher as peças','principal',fecha)}
   for(const [id,l] of porMoto(orc)){const g=grupoDe(id),c=cria('div',s,null,'moto'),t=cria('div',c,null,'qual');
@@ -138,14 +146,16 @@ function pinta(){const s=$('#orcamento'),y=$('aside').scrollTop;naTela=carenagen
       if(m.outra)campo(c,'Cor','Escreva a cor da moto',m.cor,x=>m.cor=x);
       if(!m.ano)cria('p',c,'É o ano do modelo, no documento da moto.','fraco')}
     for(const i of l)linhaDe(i,c);
-    if(g)botao(c,'Outra peça, parafuso ou presilha','avulsa',()=>{orc.itens.push({moto:id,avulsa:1,peca:'',codigos:[],q:1,preco:''});guarda();pinta();const n=[...document.querySelectorAll('.item input.nome')].filter(x=>!x.value).pop();n?.focus()})}
+    if(g)botao(c,'Outra peça, parafuso ou presilha','avulsa',()=>{entra({moto:id,avulsa:1,peca:''});pinta();const n=[...document.querySelectorAll('.item input.nome')].filter(x=>!x.value).pop();n?.focus()})}
   if(orc.itens.length){campo(s,'Prazo','opcional',orc.prazo,x=>orc.prazo=x);if(orc.itens.some(i=>i.pintada))cria('p',s,'Nas peças pintadas, o final do código depende da cor. O distribuidor confirma.','fraco aviso')}
   const outros=todos.filter(o=>o!==orc);
   if(orc.itens.length||outros.length){const g=cria('div',s,null,'outros');if(outros.length)cria('h3',g,'Outros orçamentos');
     for(const o of outros){const b=botao(g,'','seta-vai',()=>abre(o)),t=cria('span',b);cria('strong',t,o.cliente||'Sem nome');cria('small',t,plural(pecas(o))+'. '+situacao(o))}
     if(orc.itens.length){const l=cria('p',g,null,'fim');botao(l,'Novo orçamento','',()=>abre(novo()));
       const b=botao(l,'Apagar este','tira',()=>{if(!b.dataset.certeza){b.dataset.certeza=1;b.textContent='Apagar mesmo?';setTimeout(()=>{delete b.dataset.certeza;b.textContent='Apagar este'},4000);return}todos=todos.filter(o=>o!==orc);abre(todos[0]||novo())})}}
-  cria('p',s,'Fica guardado só neste aparelho.','fraco aviso');cria('div',s).id='orc-pe';pe();$('aside').scrollTop=y}
+  cria('p',s,'Fica guardado só neste aparelho.','fraco aviso');cria('div',s).id='orc-pe';pe();$('aside').scrollTop=y;
+  /* A tela é refeita a cada escolha: o foco do teclado volta para o mesmo botão ou lista */
+  const n=comFoco()[lugar];if(n&&n.tagName===antes.tagName&&n.tagName!=='INPUT')n.focus({preventScroll:true})}
 const vai=id=>{history.replaceState(null,'','?moto='+id+location.hash);carenagens.troca(id)};
 /* Troca o orçamento aberto: ele passa para o começo da lista, e os vazios sem nome não ficam guardados */
 function abre(o){orc=o;detalhe=null;todos=[o,...todos.filter(x=>x!==o&&(x.itens.length||x.cliente))];guarda();pinta();$('aside').scrollTop=0;const id=o.itens.find(i=>i.moto)?.moto;
