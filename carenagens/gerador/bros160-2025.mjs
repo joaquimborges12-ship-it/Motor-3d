@@ -3,7 +3,7 @@
 import {allen,curva,grade,placa,caixa,painel,campo,Malha,mix,suave} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {nova,grava,tanque,calha,tronco} from './base.mjs';
-import {G25 as G,avessoParalama25,aba25,banco25,bico25,centro25,cobertura25,costas25,led25,lente25,moldura25,paraBrisa25,paralama25,parede25,paredeBanco25,pretoFarol25,rabeta25,refletor25,tampaDianteira25,tampaMeio25,tampaTras25} from './plasticos160-2025.mjs';
+import {G25 as G,fioAba25,avessoParalama25,aba25,banco25,bico25,centro25,cobertura25,costas25,led25,lente25,moldura25,paraBrisa25,paralama25,parede25,paredeBanco25,pretoFarol25,rabeta25,refletor25,tampaDianteira25,tampaMeio25,tampaTras25} from './plasticos160-2025.mjs';
 import {rolante} from './resto.mjs';
 import {escape2025} from './escape2025.mjs';
 import {TROCA_ESC} from './escape160.mjs';
@@ -25,6 +25,7 @@ bocal160(poe,[800,1036.5,0],[-.05,.99875,0]);
 
 /* ---------- Plásticos do lado ---------- */
 par('aba','pintura',aba25(),26);
+pecas.push(solta('r_fio_aba','fio_luz',fioAba25(),70));
 pecas.push(solta('r_parede_aba','preto',parede25()));
 par('tampa_dianteira','fosco',tampaDianteira25(),30);
 par('tampa_meio','fosco',tampaMeio25(),30);
@@ -36,7 +37,7 @@ poe('bico','bico',bico25(),30);
 poe('moldura','fosco',moldura25(),30);
 poe('para_brisa','fume',paraBrisa25(),34);
 poe('farol_lente','vidro',lente25(),60);
-poe('farol_refletor','cromo',refletor25(),14);
+poe('farol_refletor','cromo',refletor25(),24);
 poe('farol_preto','preto',pretoFarol25(),30);
 poe('farol_lampada','lampada',led25());
 poe('tras_farol','fosco',costas25(),30);

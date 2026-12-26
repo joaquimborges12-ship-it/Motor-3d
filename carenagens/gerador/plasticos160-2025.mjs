@@ -1,7 +1,7 @@
 // Plásticos da Bros 160 de 2025 e 2026, em gaiolas de poucos pontos. Tudo em mm (x para a frente a partir do eixo traseiro, y para cima, z para a direita),
 // medido cruzando as fotos oficiais de lado, de 3/4 da frente e de 3/4 de trás. Só o para-lama usa px da foto lateral (1280 de largura).
 import {casco} from './casco.mjs';
-import {Malha,allen,caixa,curva,grade,torno,mix,suave} from './geo.mjs';
+import {Malha,tubo,allen,caixa,curva,grade,torno,mix,suave} from './geo.mjs';
 import {paralama} from './frente-plastico160.mjs';
 import {vidro} from './farol.mjs';
 export const G25=(u,v,z=0)=>{const k=1-Math.abs(z)/3250;return [678+(u-701.5)*2.07*k,647+(480-v)*2.1*k,z]};
@@ -14,8 +14,8 @@ const FR={espelha:true,fora:()=>[1,.2,.25]};
 
 /* ---------- Tanque ---------- */
 /* Cobertura pintada: o ombro reto sobe do banco até o alto e segue por cima da aba até a ponta da frente; embaixo, um rodapé dobrado */
-export const cobertura25=()=>peca(`q1 630,961,57;q2 680,1003,67;q3 729,1031,70;q34 786,1025,88;q4 844,1013,118;q5 903,999,160;q6 1013,947,197;q7 1076,913,205;q8 1123,856,214;
-  l0 1080,876,214;l1 984,916,222;l2 864,984,204;l3 786,973,180;l4 712,953,150;l5 750,905,162;l6 829,865,182;l7 873,757,172;
+export const cobertura25=()=>peca(`q1 630,961,57;q2 680,1003,67;q3 729,1031,70;q34 786,1025,88;q4 844,1013,118;q5 903,999,160;q6 1013,947,197;q7 1076,913,203;q8 1123,855,183;
+  l0 1078,877,205;l1 984,916,222;l2 864,984,204;l3 786,973,180;l4 712,953,150;l5 750,905,162;l6 829,865,182;l7 873,757,172;
   n0 661,954,104;n1 749,887,140;n3 690,981,86;n4 772,1003,104;p1 672,860,131;r1 568,846,86;r2 613,915,86;s1 766,782,126;s2 558,734,114;s3 489,745,98;c1 509,767,108;c2 569,762,126;c3 768,820,148;c4 859,801,172`,
  `q1 q2 n3 n0,q2 q3 n4 n3,q3 q34 n4,q34 q4 l2 n4,q4 q5 l2,q5 q6 l1 l2,q6 q7 l0 l1,q7 q8 l0,n3 n4 l3,n4 l2 l3,n3 l3 l4 n0,n0 l4 l5 n1,q1 n0 r2,r2 n0 p1 r1,n0 n1 p1,p1 n1 c3 c2,r1 p1 c2 c1,n1 l5 l6 c3,c3 l6 c4,l6 l7 c4,c1 c2 s2 s3,c2 c3 s1 s2,c3 c4 l7 s1`,
  [K('q2 n3 n4 l2',1.1),K('n0 n1',1.8),K('n0 l4',.8),K('c1 c2 c3 c4',2.4),K('n3 n0',.6)],{q3:2,q5:1.6,q8:2.5,l4:2.2,l5:1,l7:2,s3:2.5,c1:1.5,n1:1.5,q1:1.5,s2:1.2,s1:1.2},{aba:7});
@@ -35,12 +35,20 @@ export function parede25(){
 }
 
 /* ---------- Aba: faixa inclinada do nome, placa de lado quase plana, vinco vivo que a separa da placa da frente (que entra uns 5 cm até o vão) e a placa triangular de baixo ---------- */
-export const aba25=()=>peca(`g0 727,951,152;g1 792,968,186;g2 865,978,206;g3 911,956,219;g4 1009,906,232;g5 1100,872,211;ga 1124,858,203;g6 1134,832,190;h1 818,926,203;h2 905,899,220;h3 985,873,234;h4 1072,850,220;
-  b1 760,900,167;b2 836,864,184;b3 874,762,176;b4 893,703,166;m1 912,850,207;m2 920,775,188;m3 928,700,176;vm 1006,858,235;vt 981,838,231;v1 976,785,215;v2 969,712,192;vb 961,634,165;
+export const aba25=()=>peca(`g0 727,951,152;g1 792,968,186;g2 865,978,206;g3 911,956,219;g4 1009,906,232;g5 1097,867,193;ga 1114,857,180;g6 1132,832,187;h1 818,926,203;h2 905,899,225;h3 996,866,231;h4 1072,848,215;
+  b1 760,900,167;b2 836,864,184;b3 874,762,176;b4 893,703,166;m1 912,850,207;m2 920,775,188;m3 928,700,176;vt 981,838,231;v1 976,785,215;v2 969,712,192;vb 961,634,165;
   a4 1100,824,192;a0 1019,805,189;a1 1008,780,185;a2 988,700,164;a3 961,590,139;t1 882,676,150;t3 890,641,138`,
- `g0 g1 h1,g1 g2 h2 h1,g2 g3 h2,g3 g4 h3 h2,g4 g5 h4 h3,g5 ga g6 h4,g0 h1 b2 b1,h1 h2 m1 b2,h2 h3 vt m1,h3 vm vt,h3 h4 vm,b2 m1 m2 b3,m1 vt v1 m2,b3 m2 m3 b4,m2 v1 v2 m3,b4 m3 vb,m3 v2 vb,
-  vm h4 a4 a0,h4 g6 a4,vt vm a0 a1,vt a1 v1,v1 a1 a2 v2,v2 a2 a3 vb,b4 vb t1,t1 vb a3 t3`,
- [K('g0 h1 h2 h3',2.8),K('vm vt v1 v2 vb',2.8),K('vm h4',1.2),K('h3 h4',.8),K('b4 vb',3),K('t1 vb',2.8),K('vb a3',2.4)],{g0:2.5,g2:1.6,g6:2.5,b2:1.8,b4:2.4,vb:2.6,a3:2.6,t1:2.4,t3:2,a4:.8,vm:.4,vt:.4},{aba:6});
+ `g0 g1 h1,g1 g2 h2 h1,g2 g3 h2,g3 g4 h3 h2,g4 g5 h4 h3,g5 ga g6 h4,g0 h1 b2 b1,h1 h2 m1 b2,h2 h3 vt m1,b2 m1 m2 b3,m1 vt v1 m2,b3 m2 m3 b4,m2 v1 v2 m3,b4 m3 vb,m3 v2 vb,
+  h3 h4 a4 a0,h4 g6 a4,vt h3 a0 a1,vt a1 v1,v1 a1 a2 v2,v2 a2 a3 vb,b4 vb t1,t1 vb a3 t3`,
+ [K('g0 h1 h2 h3',3.2),K('h3 vt v1 v2 vb',3.2),K('h3 h4',1.6),K('b4 vb',3.4),K('t1 vb',3.2),K('vb a3',2.8)],{g0:2.5,g2:1.6,g6:2.5,b2:1.8,b4:2.4,vb:2.6,a3:2.6,t1:2.4,t3:2,a4:.8},{aba:6});
+
+/* Fio de luz em cima dos vincos vivos da aba preta: a quina de uns 2 mm que pega o brilho na moto de verdade */
+export function fioAba25(){
+  const linha=l=>{const p=l.map(q=>q),n=p.length,a=[p[0].map((x,c)=>2*x-p[1][c]),...p,p[n-1].map((x,c)=>2*x-p[n-2][c])],o=[];
+    for(let i=1;i<n;i++)for(let k=0;k<(i===n-1?13:12);k++){const t=k/12,b=[(1-t)**3,3*t**3-6*t*t+4,-3*t**3+3*t*t+3*t+1,t**3];o.push([0,1,2].map(c=>b.reduce((s,w,j)=>s+w*a[i-1+j][c],0)/6))}return o};
+  const m=new Malha();for(const [l,r] of [[[[996,866,231],[981,838,231],[976,785,215],[969,712,192],[961,634,165]],1.1],[[[893,703,166],[961,634,165]],1],[[[882,676,150],[961,634,165]],.8]])m.junta(tubo(linha(l),s=>r*Math.min(1,.25+5*s,.25+5*(1-s)),{lados:8,passo:99}));
+  return m.junta(m.espelhada());
+}
 
 /* ---------- Tampas dos lados ---------- */
 export const tampaDianteira25=()=>peca(`T0 402,741,132;T1 489,745,106;T2 558,735,116;T3 664,763,122;T4 766,783,128;T5 875,760,170;T6 895,706,161;B0 501,691,137;B1 567,668,141;B2 577,654,135;B3 669,681,133;B4 748,699,136;B5 787,696,146;B6 836,672,154;B7 880,645,155;v4 922,620,129;
@@ -100,9 +108,9 @@ export function refletor25(){
   const {na}=filas25(),m=new Malha();
   const modulo=(topo,pe,larg,cols,deg,fundo)=>grade((s,t)=>{const y0=mix(-1,1,t),W=curva(larg),z=y0*W(s),yt=curva(topo)(Math.abs(y0)),yb=curva(pe)(Math.abs(y0)),y=mix(yt,yb,s),
     q=(y0+1)/2*cols,f=q-Math.floor(Math.min(q,cols-1e-6))-.5,g=s*deg,h=g-Math.floor(Math.min(g,deg-1e-6)),b=Math.min(1,Math.min(s,1-s,(1-Math.abs(y0))*.6)*9);
-    const p=na(Math.max(0,Math.min(1,(1028-y)/138)),Math.max(-1,Math.min(1,z/90)));return [p[0]-10-b*fundo*(.55+.45*Math.cos(y0*1.3))+(Math.abs(f)*-9+h*7)*b,y,z]},deg*12,cols*10);
-  m.junta(modulo([[0,1017],[.5,1020],[1,1026]],[[0,968],[.3,970],[.62,975],[1,1000]],[[0,79],[.5,76],[1,66]],6,4,26));
-  m.junta(modulo([[0,963],[.5,964],[1,966]],[[0,910],[.5,905],[.75,908],[1,926]],[[0,56],[.35,54],[1,40]],5,3,22));
+    const p=na(Math.max(0,Math.min(1,(1028-y)/138)),Math.max(-1,Math.min(1,z/90)));return [p[0]-10-b*fundo*(.55+.45*Math.cos(y0*1.3))+(f*f*-12+h*6)*b,y,z]},deg*12,cols*10);
+  m.junta(modulo([[0,1017],[.5,1020],[1,1026]],[[0,968],[.3,970],[.62,975],[1,1000]],[[0,79],[.5,76],[1,66]],4,2,26));
+  m.junta(modulo([[0,963],[.5,964],[1,966]],[[0,910],[.5,905],[.75,908],[1,926]],[[0,56],[.35,54],[1,40]],3,2,22));
   return m;
 }
 /* fundo preto do farol, com a travessa entre os dois módulos */
