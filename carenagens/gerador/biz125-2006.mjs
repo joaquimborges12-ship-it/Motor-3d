@@ -1,0 +1,25 @@
+// Honda Biz 125, carenagem de 2006 a 2010. Gera ../biz125-2006.js
+import {caixa} from './geo.mjs';
+import {nova,grava} from './base.mjs';
+import {restoBiz} from './resto-biz.mjs';
+import {paralamaDentro} from './plasticos-biz.mjs';
+import * as B from './plasticos-biz2006.mjs';
+const {pecas,poe,par,solta}=nova();
+par('tampa_lateral','lateral',B.lateral(),30);poe('rabeta','rabeta',B.rabeta(),40);poe('porta_objetos','rabeta',B.porta(),40);
+poe('escudo','pintura',B.bico(),30);
+par('pisca_lente','vidro',B.pisca(),50);par('pisca_fundo','refletor_pisca',B.fundoPisca(),18);par('pisca_lampada','ambar',B.lampadaPisca(),30);par('pisca_borda','preto',B.bordaPisca(),50);
+for(const v of ['pa','pb'])poe('protetor_'+v,'plastico_cor',B.protetor(v),30);
+poe('chave','preto',B.chaveBiz(),34);poe('gancho','plastico_cor',B.gancho(),40);poe('paraf_protetor','preto',B.parafProtetor(),34);
+par('tampa_inferior','plastico_cor',B.tampaInferior(),30);
+poe('capa_farol_es','bico',B.capaFarol(),30);poe('capa_farol_ex','bico',B.capaFarol(true),30);
+poe('farol_lente','vidro',B.lenteFarol(),50);poe('farol_refletor','visor_farol',B.fundoFarol(),18);poe('farol_lampada','cromo',B.capaLampada(),30);poe('farol_borda','preto',B.bordaFarol(),50);
+poe('capa_tras','carbono',B.capaTras(),30);
+poe('visor_painel','visor_biz06',B.mostrador(),50);poe('visor_borda','cromado',B.bordaMostrador(),50);poe('visor_selo','preto_brilho',B.selo(),30);poe('paraf_painel','preto',B.parafPainel(),34);
+poe('paralama_dianteiro','pintura2',B.paralamaD(),30);poe('paralama_dentro','fosco',paralamaDentro(),40);
+poe('banco','banco',B.bancoBiz(),40);poe('alca','preto',B.alca(),50);
+poe('lanterna_lente','lente_lanterna',B.lanterna(),40);poe('lanterna_fundo','lanterna_acesa',B.fundoLanterna(),14);
+par('lanterna_pisca','vidro',B.piscaT(),50);par('lanterna_pisca_fundo','refletor_pisca',B.fundoPiscaT(),16);par('lanterna_pisca_lampada','ambar',B.lampadaT(),30);par('lanterna_pisca_borda','preto',B.bordaPiscaT(),50);
+poe('paralama_traseiro','fosco',B.paralamaT(),30);poe('suporte_lanterna','fosco',B.suporteLanterna(),40);poe('refletor','vermelho_escuro',B.refletorT(),30);poe('placa','placa_moto',B.placaMoto());
+pecas.push(solta('r_miolo_farol','preto_fosco',caixa([880,1000,0],[40,40,330],10),40),solta('r_coluna','preto_fosco',B.coluna(),40),solta('r_fundo_rabeta','preto_fosco',B.fundoRabeta(),40),solta('r_fecho_frente','preto_fosco',B.fechoFrente(),40));
+pecas.push(...restoBiz({poe:solta,sem:/^pisca_/}));
+await grava('biz125-2006',pecas,/^(tampa_lateral|escudo$)/,true);
