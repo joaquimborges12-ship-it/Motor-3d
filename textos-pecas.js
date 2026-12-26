@@ -6,6 +6,8 @@ window.PECAS=[
 {conjunto:'Cabeçote e válvulas',itens:[
  {n:'Tampa do cabeçote',ids:'tampa_cabecote',t:'Fecha a parte de cima do motor e guarda o óleo que lubrifica o comando.'},
  {n:'Junta da tampa do cabeçote',ids:'junta_tampa',t:'Borracha que veda a tampa para o óleo não vazar.'},
+ {n:'Parafuso lateral da tampa',ids:'parafuso_tampa_lateral',t:'Fecha a passagem de óleo da tampa do cabeçote. Sai para limpar a passagem com ar comprimido.'},
+ {n:'Arruela do parafuso lateral da tampa',ids:'arruela_tampa_lateral',t:'Veda o parafuso lateral. Entra nova na montagem.'},
  {n:'Coxim da tampa do cabeçote',ids:'coxim1',outras:'coxim2',t:'Borracha embaixo do parafuso da tampa. Veda o óleo e reduz a vibração.'},
  {n:'Cabeçote',ids:'cabecote',t:'Fecha o cilindro por cima. Nele ficam as válvulas, a vela e os dutos de admissão e escape.'},
  {n:'Junta do cabeçote',ids:'junta_cabecote',t:'Veda a união entre o cabeçote e o cilindro, para a pressão não escapar.'},
@@ -28,7 +30,8 @@ window.PECAS=[
  {n:'Rolamento do comando, lado da corrente (6003)',ids:'rol_cam1',t:'Apoia o eixo de comando perto da engrenagem. Medida: 17 x 35 x 10 mm.'},
  {n:'Rolamento do comando, lado direito (6001)',ids:'rol_cam0',t:'Apoia a outra ponta do eixo de comando. Medida: 12 x 28 x 8 mm.'},
  {n:'Mesa dos balancins (suporte do comando)',ids:'suporte_comando',t:'Segura o comando e os eixos dos balancins em cima do cabeçote.'},
- {n:'Anel de vedação do suporte',ids:'oring_suporte',t:'Veda a passagem de óleo entre o suporte do comando e o cabeçote.'},
+ {n:'Conduto de óleo',ids:'duto_oleo',t:'Tubinho encaixado em cima do suporte do comando. Leva o óleo até a tampa do cabeçote, que pinga nos balancins e no comando.'},
+ {n:'Anel de vedação do conduto de óleo',ids:'oring_duto_oleo',t:'Veda o conduto no suporte do comando. Entra novo e com óleo na montagem.'},
  {n:'Placa limitadora do comando',ids:'placa_limitadora',t:'Impede que o eixo de comando saia do lugar para os lados.'},
  {n:'Balancim de admissão',ids:'balancim_adm',t:'Alavanca que recebe o movimento do comando e abre a válvula de admissão.'},
  {n:'Balancim de escape',ids:'balancim_esc',t:'Alavanca que recebe o movimento do comando e abre a válvula de escape.'},
