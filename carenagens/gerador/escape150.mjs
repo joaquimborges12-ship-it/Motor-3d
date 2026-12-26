@@ -18,9 +18,11 @@ export function meiaCana(q,folga,abre,esp=1.8){
 }
 /* A curva sai da frente do cabeçote, passa ao lado do cilindro, entra por dentro do tubo do quadro e sobe até o silencioso */
 export const CURVA=[[871,581,0,15.5],[886,580,2,15.5],[902,573,18,15.5],[909,560,42,15.5],[906,548,70,15.5],[892,541,94,15.5],[868,541,110,15.5],[843,545,117,15.5],[776,556,119,15.5],[722,568,117,15.5],[675,575,111,15.5],[637,570,101,15.5],[604,553,86,15.5],[575,534,70,16],[545,526,60,17],[486,528,58,17.5],[417,542,62,18]];
-export function escape150({protetor='escudo'}={}){
+/* modelo '2003': silencioso mais baixo e mais fino atrás, protetor curto e a chapinha de dois parafusos na curva */
+export function escape150({protetor='escudo',modelo='2009'}={}){
+  const v03=modelo==='2003';
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
-  const e0=G09(103,210,117),e1=G09(213,266,119),ed=uni(sub(e1,e0)),en=uni([-ed[1],ed[0],0]),ez=cruz(ed,en)[2]>0?cruz(ed,en):cruz(en,ed),EE=(t,g,r)=>soma(soma(soma(e0,ed,t),en,r*Math.sin(g)),ez,r*Math.cos(g)),RB=47,L=345;
+  const e0=v03?[-181,752,121]:G09(103,210,117),e1=v03?[143,637,119]:G09(213,266,119),ed=uni(sub(e1,e0)),en=uni([-ed[1],ed[0],0]),ez=cruz(ed,en)[2]>0?cruz(ed,en):cruz(en,ed),EE=(t,g,r)=>soma(soma(soma(e0,ed,t),en,r*Math.sin(g)),ez,r*Math.cos(g)),RB=v03?45:47,L=345;
   const ei=(t,r)=>[...EE(t,0,0),r];
   add('escape','preto',varre(trilho([ei(2,RB),ei(90,RB),ei(200,RB),ei(L-28,RB),ei(L-6,RB-.5),ei(L+10,RB-7),ei(L+42,30),ei(L+58,23),ei(L+78,20.5),[...EE(L+104,0,0).map((v,i)=>v+[0,1,-4][i]),20],[349,560,88,19],[386,549,72,18.4],[417,542,62,18]],7),64),40);
   /* ponteira de alumínio: ombro redondo, boca funda com o lábio virado para dentro */
@@ -35,8 +37,14 @@ export function escape150({protetor='escudo'}={}){
     const c=soma(soma(soma(e0,ed,235),en,61),ez,-24);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-9,9,1.6,32),anel(c,Zd,6,9.5,-13,13,1,32)));
     add('paraf_escape','zinco',J(parafuso([c[0],c[1],c[2]+13.5],Zd,5.5,6),cil([c[0],c[1],c[2]-34],[c[0],c[1],c[2]+14],4,14)),36);
     add('suporte_escape','preto_brilho',J(placa(contorno([[-14,-13],[13,-13],[15,8],[26,44],[10,48],[-6,20]],4),-1.8,1.8,{ch:.6}).move(p=>[c[0]+p[0],c[1]+p[1],c[2]-16+p[2]])),40)}
-  /* ---------- Protetor do silencioso: chapa que abraça o lado de fora, com a quina comprida em cima e o rasgo em asa ---------- */
-  {const dir=[.8911,.4538],TN=(u,v)=>{const a=u-103,b=v-210;return [(a*dir[0]+b*dir[1])*2.73,(a*dir[1]-b*dir[0])*2.73]};
+  /* ---------- Protetor curto da 2003 a 2008: começa em bico atrás, alarga para a frente, tem a beirada de cima dobrada e a orelha com o furo ---------- */
+  if(v03){const q=[];for(let t=34;t<=306;t+=4)q.push({p:EE(t,0,0),r:RB,x:ez,y:en,d:ed});
+    const baixo=curva([[0,1.05],[.08,.82],[.3,.42],[.6,-.12],[.85,-.55],[1,-.68]]),cima=curva([[0,1.2],[.1,1.5],[.3,1.72],[1,1.86]]);
+    /* folga: cresce para a frente, com uma quina comprida perto da dobra de cima */
+    add('protetor_escape',protetor,J(meiaCana(q,(x,g)=>4+3*suave(0,.3,x)+3.4*Math.exp(-(((g-cima(x)+.42)/.16)**2))-3*suave(cima(x)-.22,cima(x),g),x=>[baixo(x),cima(x)],2),
+      placa(contorno([[-13,-10],[13,-10],[14,6],[8,17],[-8,17],[-14,6]],4),-1.2,1.2,{ch:.4}).move(p=>soma(soma(soma(EE(276,Math.PI/2,RB+8),ed,p[0]),en,p[1]),ez,-10+p[2]))),32);
+    const w=EE(276,Math.PI/2,RB+13);add('paraf_protetor','zinco',J(parafuso(soma(w,ez,-8.6),ez,5.5,5)))}
+  else  {const dir=[.8911,.4538],TN=(u,v)=>{const a=u-103,b=v-210;return [(a*dir[0]+b*dir[1])*2.73,(a*dir[1]-b*dir[0])*2.73]};
     const topo=curva([[-22,64],[60,76],[117,82],[165,84],[220,85],[265,72],[298,60],[374,29],[470,-9]]),afina=curva([[-30,0],[290,0],[345,-5],[400,-20],[475,-42]]);
     const A=[171.5,226.5],B=[209.5,244.5],C=[183,255.5],ladoDe=(p,a,b)=>((b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]))/Math.hypot(b[0]-a[0],b[1]-a[1]);
     const z=(u,v)=>{const [t,n]=TN(u,v),T=topo(t),k=T-n; /* k: quanto falta para a beirada de cima */
@@ -62,6 +70,9 @@ export function escape150({protetor='escudo'}={}){
     add('vedante_escape','grafite',anel(c,e,17.8,19.6,-15,-9,.4,36));const lado=uni(cruz(e,Zd)),k=lado[1]>0?-1:1;
     add('abracadeira','preto',J(anel(c,e,19,21.6,-9,9,.6,44),...LD.map(s=>placa([[19,-8,1],[34,-8,1],[34,8,1],[19,8,1]],s*5-1.3,s*5+1.3,{ch:.4}).move(p=>soma(soma(soma(c,lado,k*p[0]),e,p[1]),Zd,p[2])))),36);
     add('paraf_abracadeira','zinco',J(parafuso(soma(soma(c,lado,k*27),Zd,6.5),Zd,5,5),cil(soma(soma(c,lado,k*27),Zd,-13),soma(soma(c,lado,k*27),Zd,8),3,12)),36);
+    /* 2003: chapinha curta, presa por dois parafusos */
+    if(v03){const i0=q.findIndex(o=>o.p[0]<800&&o.p[2]>100),i1=q.findIndex(o=>o.p[0]<640),k=q.slice(i0,i1+1),n=k.length-1,ab=x=>{const w=.95*Math.sqrt(Math.max(.02,1-Math.abs(2*x-1)**5));return [-w,w]};
+      add('protetor_curva','preto',meiaCana(k,()=>5,ab,2),34);add('paraf_curva','zinco',J(...[.13,.87].map(x=>{const o=k[Math.round(x*n)];return parafuso(em(o,0,o.r+6.6),o.x,5.4,4.6)})));return out}
     /* protetor da curva: meia-cana larga com um parafuso em cada ponta, mais estreita na frente */
     const i0=q.findIndex(o=>o.p[0]<846&&o.p[2]>100),i1=q.findIndex(o=>o.p[0]<598&&o.p[2]<95),s=q.slice(i0,i1+1),n=s.length-1,ab=x=>{const w=curva([[0,.9],[.05,1.35],[.16,1.75],[.9,1.8],[1,1.5]])(x);return [-w*.92,w]};
     const quina=g=>5.6*Math.exp(-(((g-.95)/.3)**2))+4.2*Math.exp(-(((g+.95)/.32)**2));

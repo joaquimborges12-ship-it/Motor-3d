@@ -70,7 +70,7 @@ function aroPainel(add,pc){const q=-.86,pl=(x,y,z)=>[pc[0]+x*Math.cos(q)-y*Math.
   const o=pl(-1.4,2,-15),d=uni(sub(pl(-10,2,-15),pl(0,2,-15)));add('aro_painel','cromado',torno(o,d,[[25.6,-1],[25.8,3],[27.4,5],[29.6,5.4],[31,4],[31.4,0],[31.4,-3]],64),40)}
 
 /* Tudo junto. muda: opções do rolante; corQuadro e protetor: materiais */
-export function resto150({X,Y,p3,solta,corQuadro,protetor,painel=[X(661),Y(661,151)],piscaLosango=false,...muda}){
+export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel=[X(661),Y(661,151)],piscaLosango=false,...muda}){
   const novas=[],add=(id,mat,m,a)=>novas.push(['r_'+id,mat,m,a]);
   quadro150(add,corQuadro);tampaMotor150(add);freio150(add);aroPainel(add,painel);
   const lat=laterais160().filter(([id])=>!/^r_(pedal_freio|vedador_pedal|trava_pedal|mola_freio|mola_interruptor|interruptor_freio)$/.test(id)).map(([id,mat,m,a])=>[id,mat,/cavalete/.test(id)?m.move(p=>[p[0]-28,p[1],p[2]]):m,a]);
@@ -84,7 +84,7 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,painel=[X(661),Y(661,1
   for(const p of comum){if(p.id==='r_motor_tampa_pinhao')p.mat='fundido_liso';
     /* o braço da embreagem e o suporte do cabo ficam em cima da oval */
     if(/^r_motor_(suporte_cabo|braco_embreagem)$/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]+=24}
-  return [...comum,...[...novas,...fr,...lat,...escape150({protetor})].map(a=>solta(...a))];
+  return [...comum,...[...novas,...fr,...lat,...escape150({protetor,modelo:escape})].map(a=>solta(...a))];
 }
 /* Freio e acelerador: saem do guidão, passam entre o painel e a carenagem e descem rente à bengala e à coluna */
 function cabos150(){
