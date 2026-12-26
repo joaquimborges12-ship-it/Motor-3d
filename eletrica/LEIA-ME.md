@@ -7,6 +7,7 @@ A moto transparente com o chicote, um circuito por vez, os testes com multímetr
 - `pop110/dados.json`: componentes, conectores, fios, circuitos, módulo e testes, com a página do manual em `fonte`. `pop110/fios.json`: a linha do meio de cada fio, em mm. `pop110/modelo.js`: as peças. `pop110/dados.js` é gerado.
 - Mudou algum desses? `node eletrica/ferramentas/confere.mjs pop110` e depois `node eletrica/ferramentas/junta.mjs pop110`.
 - `ferramentas/foto.mjs`: refaz a foto da página inicial; com o id da moto, refaz a da janela Trocar moto (de lado, com os plásticos pintados). `gerador/`: refaz o 3D.
+- A área começa na escolha das motos, em `../index.html?area=eletrica`; sem `?moto=`, esta página leva para lá.
 - Moto nova: uma pasta com os mesmos três arquivos, uma linha em `motos.js` e uma foto de cada moto (`ferramentas/foto.mjs <id>`). O nome em cima é o botão Trocar moto.
 - Campos de `motos.js` para a janela Trocar moto: `cor` é a cor dos plásticos na foto e `pintada` são os plásticos que recebem essa cor (nomes das peças `f_...` do modelo, sem o `f_`). Se o nome se repetir, `curto` é o nome no cartão e `tipo` diz o que muda, como Carburador. A cor é só da foto: no 3D a moto continua cinza. Motos da mesma família ficam juntas, da mais antiga para a mais nova.
 - No fio, `grosso` engrossa o tubo e `cor_estimada` troca o nome da cor por "Cabo grosso".
