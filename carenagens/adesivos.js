@@ -110,15 +110,36 @@ const TRACO100=[[[[833.6,447.4],[891.2,445.3],[919.7,447],[941.3,434.8],[962.8,4
 const traco100=i=>TRACO100[i].map(l=>l.map(([x,y])=>[846+(x-833.6)*.8,446+(y-447)*.9]));
 const POP100=(u,v,w,h,g)=>POP.map(l=>l.map(([x,y])=>{const a=(x-814)/176,b=(y-(433+a*18))/22,X=a*w-b*h*.35,Y=b*h;return [u+X*Math.cos(g)-Y*Math.sin(g),v+X*Math.sin(g)+Y*Math.cos(g)]}));
 /* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na peça solta e posta no lugar pela foto de estúdio. Pontos em px da foto da peça */
-const ASA=[[[1418,428],[1480,300],[1515,215],[1600,222],[1630,232],[1641,250],[1636,330],[1578,352],[1560,375],[1556,358],[1470,398]],[[1503,250],[1562,252],[1552,266],[1608,268],[1596,300],[1484,302],[1488,290],[1580,286],[1586,280],[1536,278],[1546,264],[1498,264]]];
-const naLateral=([a,b])=>{const d=a-1418,e=b-428,X=752+.947*d-.348*e,Y=620-.287*d-.525*e;return [X>900?900+(X-900)*.5:X,1100-Y]};
-const asa100=(x,c,esq)=>{x.fillStyle=c.asa;caminho(x,ASA.map(l=>l.map(naLateral)));x.fill('evenodd');
- nomeBanco(x,822,436,.17,c.asaFundo,c.asaNome,.8,esq,[15,9]);x.fillStyle=c.asaNome;x.strokeStyle=c.asaFundo;x.lineJoin='round';
- x.save();x.translate(esq?824:921,esq?473:485);x.rotate(.17);if(esq)x.scale(-1,1);x.font='italic 900 9px Inter,Arial';x.textAlign='center';x.lineWidth=2.4;x.strokeText('100',0,0);x.fillText('100',0,0);x.restore()};
-/* POP em contorno no banco: letras de cantos redondos, traço largo claro com o miolo preto por cima */
-const nomeBanco=(x,u,v,g,cor,miolo='#141516',e=1,esq=0,larg=[11,7.4])=>{x.save();x.translate(u,v);x.rotate(g);if(esq)x.transform(-1,0,0,1,130*e,0);x.scale(e,e);x.transform(1,0,-.38,1,14,0);x.lineJoin=x.lineCap='round';
- const letras=()=>{x.beginPath();x.moveTo(4,32);x.lineTo(4,6);x.roundRect(4,5,28,14,5);x.roundRect(46,5,28,18,6);x.moveTo(88,32);x.lineTo(88,6);x.roundRect(88,5,28,14,5);x.stroke()};
- x.strokeStyle=cor;x.lineWidth=larg[0];letras();if(larg[1]){x.strokeStyle=miolo;x.lineWidth=larg[1];letras()};x.restore()};
+const PX_ASA=[.4017,-.0131,.0658,.3442,727,328]; /* px da foto da peça direita (canto do recorte no zero) para o plano da lateral */
+const ASA=[[[350,250],[410,275],[465,325],[497,372],[508,412],[502,448],[476,484],[398,541],[250,536],[300,506],[400,500],[430,455],[454,428],[452,418],[405,364],[411,380],[295,292]],
+ [[250,309],[190,354],[310,415],[306,398],[428,452],[446,430],[340,366],[352,385]],
+ [[140,384],[0,472],[262,504],[330,470],[160,395]]];
+const asa100=(x,c,esq)=>{x.save();x.transform(...PX_ASA);x.fillStyle=c.asa;caminho(x,ASA);x.fill();x.restore();
+ letreiro100(x,{u:840,v:477,ang:.2,k:1,larg:1.08,cor:c.asaNome,borda:c.asaFundo,grosso:2.6,cem:1,esq})};
+/* Nome da Pop 100: letras quadradas, inclinadas, com a perna do P descendo e o 100 pequeno embaixo do último P.
+   u, v no meio da palavra. Sem miolo é letra cheia (com borda opcional); com miolo é letra só de contorno, como no banco */
+const letreiro100=(x,{u,v,ang=0,k=1,larg=1,cor,borda,grosso=2,miolo,traco=6.4,cem,esq})=>{x.save();x.translate(u,v);x.rotate(ang);if(esq)x.scale(-1,1);x.scale(k,k);x.transform(1,0,-.36,1,0,0);x.lineJoin='miter';x.lineCap='butt';x.miterLimit=3;
+ const L=larg,linha=l=>l.forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](a*L,b)),letras=()=>{x.beginPath();
+   for(const d of [-46,17])linha([[d-4,-10],[d+25,-10],[d+28,-7],[d+28,3],[d+25,6],[d+9,6]]),linha([[d+4,-10],[d+4,17]]);
+   x.moveTo(-12*L,-10);linha([[-12,-10],[8,-10],[11,-7],[11,3],[8,6],[-12,6],[-15,3],[-15,-7]]);x.closePath();x.stroke()};
+ const num=()=>{x.beginPath();linha([[23,11.5],[27,11.5],[27,20.5]]);for(const d of [31.5,42])x.rect(d*L,12.4,6.6*L,7.4);x.stroke()};
+ if(borda){x.strokeStyle=borda;x.lineWidth=traco+grosso*2;letras();if(cem){x.lineWidth=2.4+grosso*1.6;num()}}
+ x.strokeStyle=cor;x.lineWidth=traco;letras();if(miolo){x.strokeStyle=miolo;x.lineWidth=traco-3.2;letras()}
+ if(cem){x.strokeStyle=cor;x.lineWidth=2.3;num()}x.restore()};
+/* Mostradores das Bros 150, em mm: u para a direita, v para baixo, no mesmo plano do painel (gerador/painel150.mjs) */
+const luzes150={
+ seta(x,u,v,cor,k=1){x.strokeStyle=cor;x.lineWidth=.6;for(const s of [1,-1]){x.beginPath();[[.8,-1.1],[2.6,-1.1],[2.6,-2.4],[5,0],[2.6,2.4],[2.6,1.1],[.8,1.1]].forEach(([a,b],i)=>x[i?'lineTo':'moveTo'](u+a*s*k,v+b*k));x.closePath();x.stroke()}},
+ alto(x,u,v,cor){x.strokeStyle=cor;x.lineWidth=.65;x.beginPath();x.arc(u+.6,v,2.4,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(u-4.6,v-2+i*1.33);x.lineTo(u-.6,v-2+i*1.33);x.stroke()}},
+ neutro(x,u,v,cor){x.fillStyle=cor;x.font='700 6.4px Inter,Arial';x.fillText('N',u,v)}};
+const odometro=(x,u,v,n,ult='#e9e9e4')=>{x.fillStyle='#000';x.fillRect(u-n*2.1-.6,v-2.6,n*4.2+1.2,5.2);x.font='600 5px "Courier New",monospace';for(let i=0;i<n;i++){const a=u-n*2.1+i*4.2;x.fillStyle=i===n-1?ult:'#1c1d1f';x.fillRect(a+.15,v-2.3,3.9,4.6);x.fillStyle=i===n-1?'#111':'#eee';x.fillText('0',a+2.1,v+.1)}};
+const escala=(x,[cu,cv],{r,de,passo,ate,nr,fonte,cor='#f1f2f2',corN='#f1f2f2',grande=5,curto=3,meio=1})=>{const G=Math.PI/180,p=(q,g)=>[cu+q*Math.cos(g*G),cv-q*Math.sin(g*G)];x.textAlign='center';x.textBaseline='middle';
+ for(let v=0;v<=ate;v+=20/(meio*2)){const g=de-v/20*passo,m=v%20===0;x.strokeStyle=cor;x.lineWidth=m?1.1:.6;x.beginPath();x.moveTo(...p(r,g));x.lineTo(...p(r-(m?grande:curto),g));x.stroke();if(m){x.fillStyle=corN;x.font=fonte;x.fillText(v,...p(nr,g))}}};
+const mostrador2009={mat:'preto',area:[-86,-50,80,42],escala:9,desenha(x){
+ x.fillStyle='#0b0c0d';x.fillRect(-86,-50,166,92);const c=[-42,0],f=x.createRadialGradient(-42,0,8,-42,0,27);f.addColorStop(0,'#3a3d40');f.addColorStop(.8,'#2a2c2e');f.addColorStop(1,'#0b0c0d');x.fillStyle=f;x.beginPath();x.arc(-42,0,27,0,7);x.fill();
+ escala(x,c,{r:36,de:247,passo:34.5,ate:140,nr:26,fonte:'italic 700 6.2px Inter,Arial',meio:2});odometro(x,-41,-11.5,6);odometro(x,-41,12.5,4);x.fillStyle='#f1f2f2';x.font='italic 700 4.4px Inter,Arial';x.fillText('km/h',-22,13);
+ const G=Math.PI/180;for(const [g,cor,w] of [[72,'#f1f2f2',1.5],[45,'#f1f2f2',.8],[18,'#f1f2f2',1.5],[-9,'#f1f2f2',.8],[-36,'#d8362a',2]]){x.strokeStyle=cor;x.lineWidth=w;x.beginPath();x.moveTo(8+13*Math.cos(g*G),-23-13*Math.sin(g*G));x.lineTo(8+18*Math.cos(g*G),-23-18*Math.sin(g*G));x.stroke()}
+ x.fillStyle='#f1f2f2';x.font='700 4px Inter,Arial';x.fillText('F',15,-35.6);x.fillStyle='#d8362a';x.fillText('E',27.4,-9);
+ luzes150.seta(x,42,-25,'#56705f');luzes150.alto(x,42,-13,'#5a6fb0');luzes150.neutro(x,62,-13,'#5e8a6c')}};
 window.ADESIVOS={
 'biz125-2025':{
  tampa_lateral:{mat:'lateral',area:[-52, 366, 125, 456],escala:9,desenha(x,c,esq){x.save();if(esq)x.transform(-1,-0.6157,0,1,72.6,22.35);
@@ -127,10 +148,9 @@ window.ADESIVOS={
 'pop100-2013':{
  lateral:{mat:'pintura',area:[560,180,1160,620],escala:4,desenha(x,c,esq){if(!c.traco1)return;
   x.fillStyle=c.traco1;caminho(x,traco100(0));x.fill();x.fillStyle=c.traco2;caminho(x,traco100(1));x.fill();
-  nomeBanco(x,882,394,.2,c.nome100,0,.68,esq,[8.5,0])}},
+  letreiro100(x,{u:926,v:412,ang:.2,k:.72,larg:.86,cor:c.nome100,traco:6.6,esq})}},
  /* nome no banco: o lado direito à esquerda da textura e o esquerdo à direita (ver uvBanco) */
- r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;x.lineJoin='round';x.strokeStyle=x.fillStyle=c.nomeBanco;x.font='italic 900 15px Inter,Arial';x.textAlign='center';
-  for(const [u,v,g,a,b] of [[-60,330,.21,74,379],[323,356,-.21,461,349]]){nomeBanco(x,u,v,g,c.nomeBanco);x.save();x.translate(a,b);x.rotate(g);x.fillText('100',0,0);x.restore()}}},
+ r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;for(const [u,v,g] of [[5,360,.21],[395,357,-.21]])letreiro100(x,{u,v,ang:g,k:1.02,larg:1.65,cor:c.nomeBanco,miolo:'#141516',traco:8.4,cem:1})}},
  r_painel_etiqueta:{mat:'leitoso',area:[0,0,58,14],escala:14,desenha(x){x.fillStyle='#efe6d2';x.fillRect(0,0,58,14);x.strokeStyle='#b5362c';x.lineWidth=.35;x.strokeRect(.8,.8,56.4,12.4);x.fillStyle='#a92f26';x.textAlign='center';x.textBaseline='middle';x.font='600 3.3px Inter,Arial';
   ['Para sua segurança, pilote','sempre equipado com capacete.','Leia o manual do proprietário.'].forEach((t,i)=>x.fillText(t,29,3.6+i*3.5))}},
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
@@ -290,11 +310,13 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
  paralama_dianteiro:{mat:'pintura2',area:[1040,150,1240,310],escala:6,desenha(x,c){area(x,'#2b2d30',[[1112,229],[1217,269],[1208,276],[1150,290],[1132,290]]);area(x,c.risco,[[1108,225],[1113,226],[1220,266],[1210,271],[1116,234]])}},
  tampa_lateral:{mat:'lateral',area:[-90,190,350,460],escala:5,desenha(x,c){area(x,c.faixaFundo,[[-35,216],[-27,225],[5,247],[45,266],[123,312],[191,350],[243,385],[218,352],[103,286],[34,245]]);area(x,c.faixaLat,[[-35,216],[34,236],[79,255],[123,273],[165,292],[177,300],[218,352],[103,289],[94,275],[34,251],[-27,225]])}}},
 'bros150-2009':{
+ r_mostrador:mostrador2009,
  aba:{mat:'pintura',area:[386,150,549,284],escala:11,desenha(x,c,esq){
   colmeia(x,c.colmeia,[[479.5,169],[490,173],[508,182],[525,193],[540,206],[543.4,211.4],[541.5,214.4],[534,217.8],[524,222],[515,221],[518.4,214],[517,211],[508,204],[495,189.5],[486,179]]);
   const M=[461.2, 262.1, 0.03711, -0.02071, 0.00642, -0.07952];brosTraco(x,[[FUNDO09]],M,c.contorno,0,esq);brosTraco(x,BROS09,M,c.letra,c.contorno,esq,.9);brosTraco(x,NXR09,M,c.letra2,0,esq);brosTraco(x,KS09,M,c.letra3,0,esq)}},
  tampa_lateral:{mat:'lateral',area:[152,196,330,298],escala:9,desenha(x,c,esq){area(x,c.contorno,[[222,238],[262,258],[290,271],[309,283],[318,291],[298,291.5],[287,281],[272,269],[250,256]]);area(x,c.contorno,[[224,216],[240,222.5],[256,233],[250,234],[238,227]]);colmeia(x,c.colmeia,[[268,266],[290,272.5],[309,284],[317,290.5],[298,291],[287,281]]);brosTraco(x,BROS09,[277, 272.5, 0.01316, 0.00825, 0.03173, -0.05062],c.letra,c.contorno,esq,.6,true)}}},
 'bros150-2013':{
+ r_mostrador:mostrador2009,
  aba:{mat:'pintura',area:[393,172,545,300],escala:11,desenha(x,c,esq){
   /* a seta de cima, o fundo só do tamanho do nome e a cauda clara com o 150, medidos na foto de lado */
   if(c.aro)area(x,c.aro,[[452.6,177.8],[458,181],[466,188.5],[462.5,186.6],[455.5,182.6]]);
@@ -306,6 +328,17 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
   area(x,c.contorno,[[540,230],[515,226.5],[492,230],[480,239],[469,257],[471,263],[482,247],[494,237],[512,232]]);risco(x,c.friso,1.1,[[535,230.6],[512,232.6],[494,237.6],[482,247.6],[471,263]])}},
  tampa_lateral:{mat:'lateral',area:[152,196,330,298],escala:9,desenha(x,c){area(x,c.contorno,[[236,248],[262,259],[290,273],[316,288.5],[300,284],[276,275],[254,262]]);area(x,c.contorno,[[318,289.5],[296,291.5],[266,291.5],[300,289.4]]);risco(x,c.friso,.9,[[238,250.5],[256,263.5],[278,276.5],[302,286]]);area(x,c.contorno,[[224,216],[240,222.5],[256,233],[250,234],[238,227]])}}},
 'bros150-2003':{
+ /* 2003 a 2005: quadrado, faixa cinza dobrada nos cantos e números vermelhos */
+ r_mostrador_es:{mat:'preto',area:[-78,-24,82,34],escala:9,desenha(x){x.fillStyle='#0b0c0d';x.fillRect(-78,-24,160,58);x.textAlign='center';x.textBaseline='middle';
+  const c=[[-60.5,20],[-60.5,-6],[-54,-12.5],[-24,-12.5],[-17.5,-6],[-17.5,12]],q=()=>{x.beginPath();x.moveTo(...c[0]);x.lineTo(...c[1]);x.quadraticCurveTo(-60.5,-12.5,...c[2]);x.lineTo(...c[3]);x.quadraticCurveTo(-17.5,-12.5,...c[4]);x.lineTo(...c[5]);x.stroke()};x.strokeStyle='#c9cdd0';x.lineWidth=3.6;q();
+  x.strokeStyle='#0b0c0d';x.lineWidth=.7;for(const [a,b,d,e] of [[-63,19,-58,17.6],[-63,8,-58,7],[-63,-4,-58,-3],[-53,-15,-51.6,-10],[-39,-15,-39,-10],[-26,-15,-27.4,-10],[-20,-1,-15,-2],[-20,11,-15,12]]){x.beginPath();x.moveTo(a,b);x.lineTo(d,e);x.stroke()}
+  x.fillStyle='#d23a30';x.font='italic 700 5px Inter,Arial';for(const [t,a,b] of [[0,-66.5,20],[20,-67,8.4],[40,-67,-6],[60,-52,-17.6],[80,-39,-17.6],[100,-25.4,-17.6],[120,-10,-4],[140,-10,11.6]])x.fillText(t,a,b);x.fillText('km/h',-15.6,21);
+  odometro(x,-38.6,-6,6);odometro(x,-38.6,17.6,4);
+  luzes150.seta(x,20,-11,'#33463a');luzes150.alto(x,43,-11,'#39457a');luzes150.neutro(x,66,-11,'#33503d')}},
+ /* 2006 a 2008: redondo, fundo azulado e números brancos */
+ r_mostrador_ex:{mat:'preto',area:[-78,-40,78,38],escala:9,desenha(x){x.fillStyle='#0d0e10';x.fillRect(-78,-40,156,78);const f=x.createRadialGradient(-40,0,10,-40,0,37);f.addColorStop(0,'#15161c');f.addColorStop(1,'#23234a');x.fillStyle=f;x.beginPath();x.arc(-40,0,37,0,7);x.fill();
+  escala(x,[-40,0],{r:33.5,de:214,passo:32,ate:140,nr:26.4,fonte:'600 6px Inter,Arial'});odometro(x,-39,-10,6);odometro(x,-39,11.6,4);x.fillStyle='#f1f2f2';x.font='600 5.4px Inter,Arial';x.fillText('km/h',-39,24);
+  luzes150.seta(x,18,-24,'#d5dcd8');luzes150.alto(x,38,-24,'#8c9fe0');luzes150.neutro(x,57,-24,'#d5dcd8')}},
  aba:{mat:'pintura',area:[440,214,672,372],escala:8,desenha(x,c,esq){
   if(c.faixa2){ /* 2003: três faixas em ponta, BROS branco com sombra e a linha fina embaixo */
    area(x,c.faixa1,[[548,292],[563,284],[575,281.2],[585,277.5],[650.5,298.4],[640,312],[622,330],[560,320],[488,312.6],[500,308],[540,300.5]]);

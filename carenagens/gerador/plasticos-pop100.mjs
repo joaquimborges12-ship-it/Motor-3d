@@ -54,7 +54,7 @@ export function queixo(){
 export function farol(poe){
   const c=[[1152,836],[1167,810],[1178,782],[1184,752],[1182,730],[1168,712]],e=[[1090,838,82],[1104,812,77],[1118,784,73],[1129,754,69],[1132,732,66],[1130,712,60]],fila=(q,fx)=>c.map((p,i)=>[mix(p[0],e[i][0],fx),mix(p[1],e[i][1],fx),e[i][2]*q]),y=768,x=1150;
   const V=vidro({c:c.map(p=>[...p,0]),a:fila(.36,.08),b:fila(.7,.36),e});
-  poe('farol_lente','vidro',V.lente(),60);poe('farol_refletor','visor_farol',espelho(V.na,{y,raio:[56,74],funda:46,cols:[-1,-.8,-.6,-.42,-.25,-.08,.08,.25,.42,.6,.8,1],uv:p=>[(p[2]+110)/220,(p[1]-680)/190]}),42);
+  poe('farol_lente','vidro',V.lente(),60);poe('farol_refletor','visor_farol',espelho(V.na,{y,raio:[56,74],funda:46,cols:Array.from({length:16},(_,i)=>(i*2-15)/15),uv:p=>[(p[2]+110)/220,(p[1]-680)/190]}),42);
   poe('farol_lampada','friso_vidro',torno([x-20,y,0],[1,0,0],[[7,-6],[7.5,2],[8,12],[7.4,18],[5,23],[0,25]],32),40);poe('farol_soquete','prata',torno([x-20,y,0],[1,0,0],[[15,-6],[14,-1],[10,1],[4,1],[3,14],[0,15]],36),40);
   /* borracha preta em volta da lente */
   const l=[...e,[1158,707,30],[1168,706,0]],volta=[...l,...l.slice(0,-1).reverse().map(p=>[p[0],p[1],-p[2]])];
