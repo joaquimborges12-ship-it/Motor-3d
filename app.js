@@ -82,6 +82,12 @@ for(const n in grupos){const g=new T.Group();g.matrixAutoUpdate=false;G[n]=g;eix
 for(const n in grupos)G[grupos[n].pai].add(G[n]);
 function gira(n,graus){const g=G[n],o=origV[n];g.matrix.makeRotationAxis(eixoV[n],graus*GR);_v.copy(o).applyMatrix4(g.matrix);g.matrix.setPosition(o.x-_v.x,o.y-_v.y,o.z-_v.z);g.matrixWorldNeedsUpdate=true}
 function desliza(n,mm){const e=eixoV[n];G[n].matrix.makeTranslation(e.x*mm,e.y*mm,e.z*mm);G[n].matrixWorldNeedsUpdate=true}
+// Mola de torção: a ponta em x0 fica presa, a ponta em x1 gira junto com o grupo n, e as voltas do meio acompanham aos poucos.
+function torce(id,n,graus,x0,x1){const r=P[id];if(!r||(r.torcida||0)===graus)return;r.torcida=graus;
+  const {position:p,normal:q}=r.o.geometry.attributes,a=r.solta||(r.solta={p:p.array.slice(),q:q.array.slice()}),{y,z}=origV[n];
+  for(let i=0;i<p.count;i++){const k=i*3,t=graus*GR*Math.min(1,Math.max(0,(a.p[k]-x0)/(x1-x0))),c=Math.cos(t),s=Math.sin(t),u=a.p[k+1]-y,v=a.p[k+2]-z;
+    p.array[k+1]=y+u*c-v*s;p.array[k+2]=z+u*s+v*c;q.array[k+1]=a.q[k+1]*c-a.q[k+2]*s;q.array[k+2]=a.q[k+1]*s+a.q[k+2]*c}
+  p.needsUpdate=q.needsUpdate=true}
 function aperta(n,s){ // comprime a mola ao longo do próprio eixo, com a base parada
   const e=eixoV[n],o=origV[n],k=s-1,m=G[n].matrix,a=[e.x,e.y,e.z],r=[];
   for(let i=0;i<3;i++){for(let j=0;j<3;j++)r.push((i===j?1:0)+k*a[i]*a[j]);r.push(-k*a[i]*(e.x*o.x+e.y*o.y+e.z*o.z))}
@@ -214,7 +220,7 @@ function poeCambio(s){
   for(const m of [4,5])gira('giro_motora'+m,-s.saida*MARCHAS[m][1]/MARCHAS[m][0]);
   gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
   if(MOTO.pedalKS){ // Bros 150 KS: o pedal gira a campana direto, pela engrenagem intermediária
-    gira('kick_eixo',s.part);desliza('kick_engate',-3*s.engk);desliza('kick_mola',-1.5*s.engk);gira('kick_pinhao',anguloKick(s));gira('kick_inter',-anguloKick(s)*24/29)}
+    gira('kick_eixo',s.part);torce('mola_kick','kick_eixo',s.part||0,-73.1,-80.6);desliza('kick_engate',-3*s.engk);desliza('kick_mola',-1.5*s.engk);gira('kick_pinhao',anguloKick(s));gira('kick_inter',-anguloKick(s)*24/29)}
   else{gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part)}
   gira('pedal_gira',s.pedal||0)}
 
