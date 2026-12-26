@@ -25,14 +25,16 @@ window.GRUPOS_BROS=[
  {id:'biz125-2011',nome:'Biz 125',periodo:'2011 a 2017',tambem:'Serve também na Biz 100 de 2013 a 2015 e na Biz 110i de 2016 e 2017',pronta:1},
  {id:'biz125-2006',nome:'Biz 125',periodo:'2006 a 2010',pronta:1}
 ];
+/* Só se comparam motos da mesma linha: entre linhas, peças de mesmo nome nunca foram a mesma peça */
+window.mesmaLinha=(a,b)=>{const linha=id=>GRUPOS_BROS.find(g=>g.id===id)?.nome.split(' ')[0];return linha(a)===linha(b)};
 /* Os cartões com foto, separados por família, na ordem da lista. raiz = caminho até a pasta carenagens; atual = a moto aberta. A moto sem pronta:1 não aparece */
-/* sem = moto que não aparece; travada = aparece, mas não dá para escolher; antes = moto cuja família vem primeiro; endereco = para onde o cartão leva */
-window.cartoesDeMotos=(caixa,{raiz='',atual,sem,travada,antes,endereco=id=>raiz+'index.html?moto='+id})=>{
+/* sem = moto que não aparece; travada = aparece, mas não dá para escolher; marca = só as da mesma linha desta moto (Bros com Bros, CG com CG); antes = moto cuja família vem primeiro; endereco = para onde o cartão leva */
+window.cartoesDeMotos=(caixa,{raiz='',atual,sem,travada,marca,antes,endereco=id=>raiz+'index.html?moto='+id})=>{
   const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;pai.append(e);return e},filas={};caixa.replaceChildren();
   /* No celular a página é comprida: os nomes das famílias levam até cada uma */
   const pular=raiz&&cria('nav',caixa,null,'pular');pular&&pular.setAttribute('aria-label','Famílias');
   const familiaDe=g=>g.familia||g.nome.match(/^\S+ \d+/)?.[0]||g.nome,primeira=antes&&familiaDe(GRUPOS_BROS.find(g=>g.id===antes)),naFrente=g=>familiaDe(g)===primeira;
-  for(const g of [...GRUPOS_BROS.filter(naFrente),...GRUPOS_BROS.filter(g=>!naFrente(g))]){if(!g.pronta||g.id===sem)continue;const familia=familiaDe(g),versao=g.familia?g.nome:g.nome.slice(familia.length).trim();
+  for(const g of [...GRUPOS_BROS.filter(naFrente),...GRUPOS_BROS.filter(g=>!naFrente(g))]){if(!g.pronta||g.id===sem||marca&&!mesmaLinha(g.id,marca))continue;const familia=familiaDe(g),versao=g.familia?g.nome:g.nome.slice(familia.length).trim();
     if(!filas[familia]){const s=cria('section',caixa);const t=cria('h3',s,familia);if(pular){t.tabIndex=-1;const b=cria('button',pular,familia);b.type='button';b.onclick=()=>{s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});t.focus({preventScroll:true})}}
       filas[familia]=cria('div',s,null,'fila')}
     const a=cria('a',filas[familia]),f=cria('span',a,'','foto'),i=cria('img',f);

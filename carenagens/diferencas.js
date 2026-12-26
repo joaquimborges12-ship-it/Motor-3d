@@ -93,6 +93,18 @@ window.DIFERENCAS={
   tampa_lateral_b:["adesivo","Vem com o adesivo de cada moto."],
   paralama_dianteiro:["adesivo","Vem com a cor e o adesivo de cada moto."]
  },
+ 'cg160-titan-2016|cg160-fan-2022':{
+  paralama_dianteiro:["adesivo","Mesma forma nas fotos da peça. O código muda com a cor e o adesivo."]
+ },
+ 'cg160-fan-2016|cg160-titan-2022':{
+  paralama_dianteiro:["adesivo","Mesma forma nas fotos da peça. O código muda com a cor e o adesivo."]
+ },
+ 'biz125-2011|biz125-2025':{
+  paralama_dianteiro:["nao-conferido","Formas diferentes nas fotos. Falta confirmar o código da 2025."],
+  escudo:["so-a","Na 2025 a frente tem três peças: o bico e um painel de cada lado."],
+  bico:["so-b","Na 2011 a frente é uma peça só, o escudo."],
+  painel_frente:["so-b","Na 2011 a frente é uma peça só, o escudo."]
+ },
  'biz125-2006|biz125-2011':{
   capa_farol:["nao-conferido","Falta o código da 2006. Nas duas, a peça muda com o freio da frente."],
   escudo:["mudou","Na 2006 o pisca é em triângulo. Na 2011 é comprido."],

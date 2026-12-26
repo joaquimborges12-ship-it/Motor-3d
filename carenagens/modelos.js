@@ -796,7 +796,7 @@ window.MODELOS=[
   {id:'preta-es',nome:'Preta (ES)',bola:'#17181a',pintura:'#0d0e10',pintura2:'#0d0e10',bico:'#0d0e10',rabeta:'#0d0e10',lateral:'#0d0e10',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'es',letra:'#dfe3ea',pingo:'#c4402f'},
   {id:'branca-es',nome:'Branca (ES)',bola:'#f1f2f2',pintura:'#ecedee',pintura2:'#ecedee',bico:'#ecedee',rabeta:'#ecedee',lateral:'#ecedee',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'es',letra:'#17181a',pingo:'#b3161d'}],
  codigos:{
-  capa_farol:um(['2025','53205-K1H-B50']),bico:um(['2025 e 2026','64310-K1H-B50']),painel_frente:[{lado:'d',anos:'2025',codigo:'64361-K1H-B50'},{lado:'e',anos:'2025 e 2026',codigo:'64371-K1H-B50'}],tampa_lateral:lados('64410','64420',[['2025','K1H-B50']]),paralama_dianteiro:um(['2025','61100-KSS-C00'])}},
+  capa_farol:um(['2025','53205-K1H-B50']),bico:um(['2025 e 2026','64310-K1H-B50']),painel_frente:[{lado:'d',anos:'2025',codigo:'64361-K1H-B50'},{lado:'e',anos:'2025 e 2026',codigo:'64371-K1H-B50'}],tampa_lateral:lados('64410','64420',[['2025','K1H-B50']])}},
 {id:'bros160-2025',titulo:'Bros 160, 2025 e 2026',anos:{160:[2025,2026]},
  muda:['Farol novo, com a carenagem pintada numa peça só em volta dele.','Tanque coberto por plástico: duas coberturas pintadas e uma central preta.','Aba do tanque grande, toda preta, com o nome BROS em cima.','Lateral em três peças: dianteira e do meio pretas, traseira pintada.','Rabeta, alças, lanterna, banco e para-lama traseiro novos. Não servem os da 2015 a 2024.'],
  sai:{aba:[.12,.02,.42],tampa_lateral:[-.16,-.02,.32],banco:[-.12,.34,0]},
