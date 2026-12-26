@@ -30,10 +30,10 @@ export function restoBiz25({poe,troca={}}){
     const b=[829,1016,179*s],a=[772,1003,342*s],d=uni(sub(a,b)),N=norma(sub(a,b)),x=uni(cruz(d,[0,1,0])),y=cruz(d,x),at=(t,r,g)=>soma(soma(soma(b,d,t),x,r*Math.cos(g)),y,r*Math.sin(g)),t0=26,L=N-t0-12;
     add('manopla'+s,'borracha',J(grade((u,v)=>{const t=u*L,g=v*TAU;let r=15.6;if(t<5)r=17.4;else if(t>L-4)r=17;else{const w=((t+(Math.sin(g*2)>0?1:-1)*Math.abs(Math.sin(g))*7)/17)%1;r+=1.5*suave(.08,.2,Math.abs(w-.5))}return at(t0+t,r,g)},110,56),torno(soma(b,d,t0+L-1),d,[[15,0],[18.6,1],[19.4,4],[19,11],[15,15],[6,16.5],[0,16]],36)),40);
     add('punho'+s,'preto',J(torno(soma(b,d,4),d,[[0,8],[19,8],[21,10],[21,20],[18,24],[14,24]],40),cil(soma(b,d,-4),soma(b,d,12),11,20)),40);
-    add('comandos'+s,'preto',J(caixa([888,1000,186*s],[34,52,26],7),caixa([896,972,184*s],[34,36,24],6),tubo([[878,970,196*s],[874,946,192*s],[886,926,172*s],[904,902,130*s],[915,872,90*s]],5,{lados:12}),tubo([[892,975,198*s],[886,946,194*s],[896,922,168*s],[912,898,124*s],[922,868,84*s]],4.4,{lados:12})),36);
+    add('comandos'+s,'preto',J(caixa([894,996,182*s],[26,38,16],5),caixa([900,968,180*s],[34,36,24],6),tubo([[878,970,196*s],[874,946,192*s],[882,930,166*s],[880,918,116*s],[882,908,74*s],[892,902,46*s]],5,{lados:12}),tubo([[892,975,198*s],[886,946,194*s],[894,922,160*s],[892,907,112*s],[892,898,72*s],[902,892,46*s]],4.4,{lados:12})),36);
     add('suporte_manete'+s,'fundido_liso',J(placa(contorno([[880,1006],[912,1000],[914,984],[896,976],[878,988]],4),s>0?192:-206,s>0?206:-192,{ch:2}),parafuso([898,1000,200*s],[0,1,0],6,5)),34);
     add('manete'+s,'preto_brilho',J(tubo([[898,990,204*s],[904,986,240*s],[896,981,290*s],[880,977,325*s],[873,974,338*s]],q=>mix(8,5.6,Math.min(1,q*1.4)),{lados:16,passo:5}),torno([875,975,332*s],[-.35,-.1,s*.9],[[4,0],[8,3],[10,8],[9.4,13],[5,17],[0,18]],24)),44);
-    add('interruptor'+s,'preto_brilho',J(...(s>0?[caixa([800,978,178],[10,26,22],3)]:[caixa([806,1016,-176],[9,18,26],3),caixa([799,992,-178],[9,24,30],4),caixa([802,964,-176],[14,16,28],3)])),36);
+/* as teclas ficam com a capa do guidão, em plasticos-biz25.mjs */
   }
   return out;
 }
