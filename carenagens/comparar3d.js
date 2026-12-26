@@ -31,7 +31,7 @@ async function troca(i,id){quer[i]=id;montada[i]=false;op.espera(i,'carregando')
   await motos[i].troca(id);chegou(i,id)}
 function chegou(i,id){if(quer[i]!==id)return;const m=motos[i];if(m.id!==id||!m.itens.length||!window.CARENAGENS?.[id]){op.espera(i,'falhou');return}
   /* a moto montada não precisa mais do arquivo de 6 MB; se voltar, ele vem do guardado do navegador */
-  delete window.CARENAGENS[id];m.pinta(cor[i]);montada[i]=true;const primeira=prontas().length===1;marca(i);op.espera(i,'pronta');vai(primeira?peca?null:direcao('tres'):peca?mao.position.clone().normalize():null,true)}
+  delete window.CARENAGENS[id];m.pinta(cor[i]);montada[i]=true;lente(i);const primeira=prontas().length===1;marca(i);op.espera(i,'pronta');vai(primeira?peca?null:direcao('tres'):peca?mao.position.clone().normalize():null,true)}
 (async()=>{for(const i of [0,1]){const id=quer[i];motos[i]=abreMoto({raiz:bastidor(),render,luz:motos[0]?.cena.environment,moto:id,soContorno:true});await motos[i].pronta;chegou(i,id);
   await new Promise(ok=>setTimeout(ok,60))}})(); // a primeira aparece antes de a segunda começar
 

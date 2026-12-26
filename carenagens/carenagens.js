@@ -7,7 +7,7 @@ const raiz=op.raiz||document,sozinha=!op.raiz,T=window.THREE,$=s=>raiz.querySele
 let mod=MODELOS.find(m=>m.id==='bros160-2015'),CORES=mod.cores;
 const tela=$('#tela'),palco=$('#palco');
 const render=op.render||new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});let sombra=true;
-if(!op.render)render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;render.toneMappingExposure=1;render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap;render.shadowMap.autoUpdate=false;
+if(!op.render)render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;render.toneMappingExposure=1;render.shadowMap.enabled=true;/* Não use PCFSoftShadowMap: a biblioteca troca por este no primeiro desenho da sombra, e o material criado antes da troca some da tela */render.shadowMap.type=T.PCFShadowMap;render.shadowMap.autoUpdate=false;
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,60);
 /* Estúdio fotográfico: teto de luz, painéis compridos dos lados e faixas escuras, que é o que desenha o brilho da pintura */
 cena.environment=op.luz||(()=>{const c=new T.Scene(),q=(l,a,x,y,z,f,cor='#ffffff')=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
