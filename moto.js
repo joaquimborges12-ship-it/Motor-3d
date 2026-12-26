@@ -63,7 +63,7 @@ const MOTOS={
   sobe:0,
   fotos:'fotos125/',
   vistas:{tempos:{c:[0,-102,22],r:182},motor:{c:[0,-40,34],r:250},cambio:{c:[-20,55,-5],r:190}},
-  cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
+  cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},rotativo:true,deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
     livres:{1:'movida',2:'motora',3:'motora',4:'movida'},
     kick:14/22,engata:-2.1},
   // Embreagem centrífuga: a rotação em que os contrapesos começam a encostar e a rotação em que já não patinam. As duas são estimadas.

@@ -5,7 +5,8 @@
 const M=window.__motor;if(!M)return;
 const F=M.S.func,MOTO=window.MOTO,$=id=>document.getElementById(id),num=(v,c=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
 const PEDAL=MOTO.cambio4&&!MOTO.centrifuga,   // as Pop só pegam no pedal de partida; as outras têm partida elétrica
-  ULTIMA=MOTO.cambio4?4:5,LENTA=1400,CORTE=8500,acel=$('f-acel');
+  ULTIMA=MOTO.cambio4?4:5,LENTA=1400,ROTATIVO=!!(MOTO.cambio4&&MOTO.cambio4.rotativo),   // Biz: depois da 4ª vem o neutro, só com a moto parada
+  CORTE=8500,acel=$('f-acel');
 // liga: o que a pessoa pediu, que vale antes de o motor pegar. marcha: a que ela tocou durante a partida, para entrar logo depois.
 const C={liga:false,marcha:null,som:true};
 const diz=t=>{$('f-aviso').textContent=t},daVez=()=>C.marcha??F.marcha;
@@ -24,7 +25,7 @@ function marchaPara(m){if(m===daVez())return;
 function mostra(){
   $('f-liga').classList.toggle('ligado',C.liga);$('f-liga').lastElementChild.textContent=C.liga?'Desligar':'Ligar o motor';acel.disabled=!C.liga;
   const m=daVez();for(const b of $('marchas').children)b.setAttribute('aria-pressed',+b.dataset.m===m);
-  $('f-marcha').textContent=m?`Na ${m}ª, a engrenagem de ${MOTO.marchas[m][0]} dentes gira a de ${MOTO.marchas[m][1]}. ${F.vista==='cambio'?'As duas estão acesas no desenho.':'Mostrando só o câmbio, dá para ver as duas acesas.'}`:'Em neutro, nenhum par de engrenagens prende os dois eixos. O motor gira e a roda não recebe força.';
+  $('f-marcha').textContent=m?`Na ${m}ª, a engrenagem de ${MOTO.marchas[m][0]} dentes gira a de ${MOTO.marchas[m][1]}. ${F.vista==='cambio'?'As duas estão acesas no desenho.':'Mostrando só o câmbio, dá para ver as duas acesas.'}${ROTATIVO&&m===ULTIMA?' Com a moto parada, mais um toque no pedal volta para o neutro. Andando, o câmbio trava na 4ª.':''}`:'Em neutro, nenhum par de engrenagens prende os dois eixos. O motor gira e a roda não recebe força.';
   $('l-dentes').textContent=m?MOTO.marchas[m].join(' e ')+' dentes':'Nenhuma';$('l-rel').textContent=m?num(M.rel(m)/M.K1,2):'Não gira'}
 
 /* ---------- A cada imagem ---------- */
@@ -49,7 +50,7 @@ $('f-abre-dados').onclick=()=>dados($('f-dados').hidden);
 // Setas para os lados trocam a marcha; para cima e para baixo, o acelerador. Com o 3D escolhido pelo Tab, elas giram o motor.
 addEventListener('keydown',e=>{if(M.S.tela!=='func'||e.target===$('cena')&&!$('cena').dataset.mouse||e.target===$('f-lento')||e.altKey||e.ctrlKey||e.metaKey||document.querySelector('dialog[open]'))return;
   const lado={ArrowRight:1,ArrowLeft:-1}[e.key],gas={ArrowUp:5,ArrowDown:-5}[e.key];
-  if(lado){e.preventDefault();const m=daVez()+lado;if(!e.repeat&&m>=0&&m<=ULTIMA)marchaPara(m)}
+  if(lado){e.preventDefault();const m=daVez()+lado;if(e.repeat)return;if(m>=0&&m<=ULTIMA)marchaPara(m);else if(ROTATIVO&&m>ULTIMA){if(M.giraTudo())marchaPara(0);else diz('Andando, o câmbio trava na 4ª')}}
   else if(gas){e.preventDefault();if(C.liga)acelera(+acel.value+gas)}
   else if(e.key==='Escape'&&!$('f-dados').hidden){dados(false);$('f-abre-dados').focus()}});
 
