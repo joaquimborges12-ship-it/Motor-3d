@@ -333,8 +333,8 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
   x.fillStyle='#000';x.fillRect(-15.4,16.3,35.2,7.4);x.font='600 6.2px "Courier New",monospace';for(let i=0;i<6;i++){x.fillStyle=i===5?'#eceae2':'#1a1b1d';x.fillRect(-15+i*5.75,16.7,5.3,6.6);x.fillStyle=i===5?'#111':'#f1f2f2';x.fillText('0',-12.3+i*5.75,20.2)}
   x.fillStyle='#f1f2f2';x.font='italic 700 5px Inter,Arial';x.fillText('km/h',1.6,31);for(const u of [-14,15]){x.fillStyle='#3a3d40';x.beginPath();x.arc(u,1.2,2,0,7);x.fill()}}},
  /* relógio da direita: três luzes em cima, disco escuro no meio e CG 125 em vermelho e branco */
- r_mostrador_d:{mat:'preto',area:[-52,-52,52,52],escala:11,desenha(x){const G=Math.PI/180;aro09(x,21,23);x.fillStyle='#08090a';x.beginPath();x.arc(0,0,20,0,7);x.fill();x.textAlign='center';x.textBaseline='middle';
-  x.strokeStyle='#8d1319';x.lineWidth=1.2;x.beginPath();x.arc(0,0,20.5,0,7);x.stroke();
+ r_mostrador_d:{mat:'preto',area:[-52,-52,52,52],escala:11,desenha(x){const G=Math.PI/180;aro09(x,25,26);x.fillStyle='#020203';x.beginPath();x.arc(0,0,24.6,0,7);x.fill();x.textAlign='center';x.textBaseline='middle';
+  x.strokeStyle='#8d1319';x.lineWidth=1.2;x.beginPath();x.arc(0,0,25,0,7);x.stroke();
   const giro=(a,r,f)=>{x.save();x.rotate((90-a)*G);x.translate(0,-r);f();x.restore()};
   for(const [a,cor,t] of [[154,'#0f5f3e','NEUTRAL'],[90,'#1d7a43','TURN'],[26,'#1c2f63','HI-BEAM']]){x.fillStyle=cor;x.strokeStyle='#050506';x.lineWidth=1;x.beginPath();x.arc(0,0,41,-(a+17)*G,-(a-17)*G);x.arc(0,0,27,-(a-15)*G,-(a+15)*G,true);x.closePath();x.fill();x.stroke();x.fillStyle='#eceeee';x.font='600 3.6px Inter,Arial';[...t].forEach((l,i)=>giro(a-(i-(t.length-1)/2)*4.4,44.4,()=>x.fillText(l,0,0)))}
   x.fillStyle='#f1f2f2';x.font='700 7.4px Inter,Arial';x.fillText('N',-30.4,-14.6);
