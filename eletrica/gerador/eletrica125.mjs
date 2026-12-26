@@ -36,7 +36,7 @@ export function eletrica125(){
   /* chave: o miolo sai no protetor de pernas, do lado direito */
   {const K=[910,807,88],d=uni([-.5,.3,.81]),c=soma(K,d,-26),e=eixos(d),f=leva(c,e);
     add('c_interruptor_ignicao','preto_fosco',torno(c,d,[[0,-46],[13,-46],[16,-44],[16,-6],[18,-4],[18,16],[15,22]],28),36);add('c_interruptor_ignicao__chave','zinco',J(torno(c,d,[[14.6,20],[14.6,24],[0,24]],28),caixa([40,0,0],[32,2.4,14],.8).move(f)),36);
-    con('con_ignicao',[1000,786,36],[-.5,.8,.2],{cima:Zc,mat:'leitoso',h:[1000,752,40],c:[978,796,42]});tronco('con_ignicao.h','F0');ch.no('CH',f([-66,0,0]));tronco('con_ignicao.c','CH');
+    con('con_ignicao',[1000,786,36],[-.5,.8,.2],{cima:Zc,mat:'leitoso',h:[1000,752,40],c:[978,796,42]});tronco('con_ignicao.h','F0');ch.no('CH',f([-66,0,0]));ch.liga('con_ignicao.c','CH',[[968,800,52],[960,800,58]]);
     [['bat1',4,4],['vo1',4,-4],['bat2',-4,4],['vo2',-4,-4]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,f([-46,u,s]),'CH',[f([-56,u,s])]))}
   {const c=[1002,806,2],g=fusivel('fusivel_secundario',c,'fusivel2',Yc,[1,0,0]);add('c_fusivel_secundario__suporte','preto_fosco',caixa([986,806,2],[8,30,24],1.5));ch.no('FS',[998,768,14]);tronco('FS','F0');pn('fusivel_secundario.entrada',g(1),'FS',[[1002,776,8]]);pn('fusivel_secundario.saida',g(-1),'FS',[[1002,776,0]])}
   {const f=buzina([1046,648,104],uni([.75,-.05,.66]));add('c_buzina__suporte','preto',J(tubo([f([-18,0,0]),f([-30,10,0]),[1006,690,80]],4,{lados:8})),36);ch.no('BZ',[1000,668,84]);tronco('BZ','F1');pn('buzina.mais',f([-14,31,9]),'BZ',[f([-18,40,8])]);pn('buzina.menos',f([-14,31,-9]),'BZ',[f([-18,40,-6])])}
