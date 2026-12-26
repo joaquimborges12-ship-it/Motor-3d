@@ -196,7 +196,7 @@ function ficha(){const i=est.sel,f=$('#ficha'),e=$('#etiqueta');document.body.cl
   const cod=(mod.codigos[i.id]||[]).filter(c=>!c.lado||c.lado===i.lado);
   /* Os códigos e o botão do orçamento entram em .orcar, por orcamento.js */
   f.innerHTML=`<p class="grupo">${i.grupo}</p><h2>${i.nomeLado}</h2>${i.outros?`<p class="fraco">Outros nomes: ${i.outros}</p>`:''}<p>${i.texto}</p><div class="orcar"></div>${cod.length&&i.cor?'<p class="fraco">O final do código muda com a cor da moto. Confira a cor antes de pedir.</p>':''}`;
-  e.textContent=i.nomeLado;e.hidden=false;avisa(i,cod)}
+  e.querySelector('span').textContent=i.nomeLado;e.hidden=false;lugarNome=null;avisa(i,cod)}
 /* Outras partes do site (o orçamento, por exemplo) escutam este aviso */
 function avisa(peca,codigos){document.dispatchEvent(new CustomEvent('ficha',{detail:{peca,codigos,moto:{id:mod.id,anos:mod.anos,cor:est.cor}}}))}
 /* ---------- Toque ---------- */
@@ -233,7 +233,19 @@ $('#abrir').onclick=e=>{foca(null);est.abreAlvo=est.abreAlvo?0:1;e.currentTarget
 function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(a-cam.aspect)>.01&&alvo.length)enquadra(tudo(),null,1.05,true);pede=true}
 new ResizeObserver(tamanho).observe(palco);
 const v=new T.Vector3();
-function etiqueta(){const e=$('#etiqueta');if(!est.sel)return;const b=caixa(est.sel.ms);b.getCenter(v);v.y=b.max.y;v.project(cam);const w=palco.clientWidth,h=palco.clientHeight,l=e.offsetWidth/2+8;e.style.transform=`translate(${Math.max(l,Math.min(w-l,(v.x+1)/2*w))}px,${Math.max(44,Math.min(h-10,(1-v.y)/2*h-14))}px) translate(-50%,-100%)`}
+/* O nome da peça escolhida vai para a beirada do 3D, na altura mais perto dela em que não cubra a moto. Só muda de lugar quando a moto passa por baixo */
+let lugarNome=null;const pontosMoto=[];let molde='';
+function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;const w=palco.clientWidth,h=palco.clientHeight,t=e.querySelector('span'),lt=t.offsetWidth,at=t.offsetHeight;
+  const chave=[mod.id,est.foco,est.abre,est.resto].join();
+  if(chave!==molde){molde=chave;pontosMoto.length=0;for(const m of tudo()){const q=m.geometry.attributes.position,passo=Math.max(1,q.count/40|0);for(let i=0;i<q.count;i+=passo)pontosMoto.push(new T.Vector3().fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld))}lugarNome=null}
+  caixa(est.sel.ms).getCenter(v).project(cam);const px=(v.x+1)/2*w,py=(1-v.y)/2*h,tela=pontosMoto.map(p=>{v.copy(p).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]});
+  const cobre=([x,y])=>{let n=0;for(const [a,b] of tela)if(a>x-10&&a<x+lt+10&&b>y-8&&b<y+at+8)n++;return n};
+  if(!lugarNome||lugarNome[2]!==w||cobre(lugarNome)){let melhor=1e9;
+    // Quanto da linha passaria por cima da moto: por cima de outra peça, ela parece apontar para a peça errada
+    const cheio=new Set(tela.map(p=>(p[0]>>4)+','+(p[1]>>4))),passa=(x,y)=>{const a=x+lt<px?x+lt:x>px?x:px,b=y+at/2,n=Math.hypot(px-a,py-b)/8|0;let s=0;for(let i=0;i<n;i++)if(cheio.has((a+(px-a)*i/n>>4)+','+(b+(py-b)*i/n>>4)))s+=8;return s};
+    for(const x of [28,w-lt-28])for(let y=24;y<h-at-20;y+=22){const c=cobre([x,y])*400+Math.hypot(x+lt/2-px,(y+at/2-py)*1.3)+passa(x,y)*3;if(c<melhor){melhor=c;lugarNome=[x,y,w]}}}
+  const [x,y]=lugarNome,l=e.querySelector('line'),b=e.querySelector('circle');t.style.transform=`translate(${x}px,${y}px)`;
+  for(const [k,n] of Object.entries({x1:x<px?x+lt+4:x-4,y1:y+at/2,x2:px,y2:py}))l.setAttribute(k,n.toFixed(1));b.setAttribute('cx',px.toFixed(1));b.setAttribute('cy',py.toFixed(1))}
 let ant=0;function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;
   if(anda){anda.t=Math.min(1,anda.t+dt/.6);const k=anda.t,s=k*k*(3-2*k);orb.target.lerpVectors(anda.c0,anda.c1,s);const r0=anda.p0.clone().sub(anda.c0),r1=anda.p1.clone().sub(anda.c1),r=r0.clone().normalize().lerp(r1.clone().normalize(),s);if(r.length()<.05)r.set(.1,.1,1);r.normalize().multiplyScalar(r0.length()+(r1.length()-r0.length())*s);cam.position.copy(orb.target).add(r);if(k>=1)anda=null;pede=true}
   if(est.abre!==est.abreAlvo){const d=dt/.6;est.abre=est.abreAlvo?Math.min(1,est.abre+d):Math.max(0,est.abre-d);abre();pede=true}
