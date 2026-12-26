@@ -114,8 +114,7 @@ export function plasticosFan16({poe,par}){
   par('aba','pintura',aba16(tq.corpo),46);par('aba_interna','fosco',abaInterna16(),34);
   par('tampa_lateral','lateral',tampaFan(true),30);par('tampa_moldura_a1617','fosco',molduraTampa(true),24);par('tampa_moldura_a1821','lateral',molduraTampa(),30);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),44);poe('rabeta_central','fosco',rabetaCentralFan(),44);
-  /* nas três fotos de 2016 a crista do para-lama é mais alta que na Titan, e mais ainda na quina de trás */
-  const pl=paralama();pl.move(p=>{const r=x=>{x=lim(x);return x*x*(3-2*x)};return [p[0],p[1]+r((p[0]-1135)/30)*Math.max(r((p[1]-575)/40),r((78-Math.abs(p[2]))/34)*r((p[0]-1300)/80))*mix(14,8,r((p[0]-1170)/110)),p[2]]});pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
+  const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
   par('lateral_farol','bico',lateralFarol16(),38);
   poe('bolha','fosco',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);
 }
