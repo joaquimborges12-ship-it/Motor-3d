@@ -4,7 +4,7 @@ import {allen,curva,campo,painel,grade,tubo,torno,Malha,dentro,distancia,mix,lim
 import {nova,grava,tanque} from './base.mjs';
 import {rolante} from './resto.mjs';
 import {T160} from './frente-plastico160.mjs';
-import {G,capa22,aba22,abaInferior22,bico22,lente22,moldura22,paralama22,refletor22,tampaLateral22} from './plasticos160-2022.mjs';
+import {G,capa22,ladoTanque22,frenteTanque22,bracoRabeta22,paredeBanco22,paredeAba22,aba22,abaInferior22,bico22,lente22,moldura22,paralama22,refletor22,tampaLateral22} from './plasticos160-2022.mjs';
 import {escape160,TROCA_ESC} from './escape160.mjs';
 import {laterais160,TROCA_LAT} from './laterais160.mjs';
 import {bocal160} from './bocal160.mjs';
@@ -19,20 +19,16 @@ const rebaixo=(poli,fundo,larg)=>(u,v)=>{const [d]=distancia([u,v],poli);return 
 const topoT=curva([[831,652],[877,594],[911,540],[921,503],[938,481],[958,462],[974,451.5],[984,448.2],[1000,447.5],[1030,449],[1065,454],[1109,462],[1150,480],[1190,503],[1235,545]]);
 const tq=tanque({de:831,ate:1235,topo:topoT,baixo:curva([[831,657],[900,651],[1000,633],[1060,621],[1110,612],[1170,640],[1235,610]]),larg:curva([[831,112],[880,118],[920,124],[960,130],[1010,136],[1060,140],[1110,138],[1170,122],[1235,70]]),
   perfil:[[0,0],[.004,.3],[.012,.5],[.024,.6],[.05,.655],[.14,.77],[.3,.9],[.55,.985],[.8,1],[.86,.995],[.93,.955],[1,.9]],P:(u,v,z)=>G(u,v,z)});
+{const l=ladoTanque22();tq.junta(l).junta(l,true)}
 poe('tanque','tanque',tq,30);
 {const c=G(1034,449.5,0);bocal160(poe,c,uni([-.07,1,0]))}
 
 /* ---------- Plásticos ---------- */
-/* Dobra de cima da aba: a borda vira para dentro e encosta no tanque, para não sobrar vão visto de cima ou de frente */
-const cristaAba=curva([[1005,470],[1065,465],[1128,467],[1187,489],[1231,509]]),zAba=curva([[1005,121],[1065,115],[1128,114],[1187,118],[1231,126]]);
-const dobra=(s,t)=>{const u=mix(972,1228,s),v=cristaAba(Math.max(u,1005))+(u<1005?(1005-u)*.42:0)+1.5+9*t,z=zAba(Math.max(u,1005))+(u<1005?(1005-u)*.3:0)-2;return G(u,v,mix(z,Math.min(z,Math.max(tq.z(Math.min(u,1200),v+2)-4,z-34)),t))};
-par('aba','pintura',aba22().junta(grade(dobra,40,4)),28);
-/* Parede do respiro, por dentro da aba: fecha o vão entre a bengala e a aba visto de frente */
-const parede=x=>grade((s,t)=>{const v=mix(520,665,t);return G(x,v,mix(78,mix(128,168,Math.min(1,t*1.5)),s))},6,8);
+par('aba','pintura',aba22(),28);
 par('aba_inferior','fosco',abaInferior22(),24);
-{const p=parede(1186).junta(parede(1183));pecas.push(solta('r_parede_respiro','preto',p.junta(p.espelhada())))}
+pecas.push(solta('r_parede_aba','preto',(m=>paredeAba22().junta(m).junta(m,true))(frenteTanque22())));
 par('tampa_lateral','lateral',tampaLateral22(),28);
-par('paraf_lateral','inox',allen([...G(812,830,0).slice(0,2),141],[0,0,1],6.5));
+par('paraf_lateral','inox',allen([...G(812,830,0).slice(0,2),163],[0,0,1],6.5));
 
 /* ---------- Frente ---------- */
 par('bico','bico',bico22(),42);
@@ -50,6 +46,9 @@ poe('tras_farol','fosco',tr);
 /* ---------- Para-lama dianteiro ---------- */
 poe('paralama_dianteiro','pintura2',paralama22(T160.map(l=>l.map(q=>p3(...q)))),42);
 
-traseira160({X,Y,E,p3,poe,par});
-pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,apoioGarupa:false,escora:false,piscas:[['f',G(1262,403,200).slice(0,2),132,1],['t',[X(137),Y(137,219)],104,-1]]}).filter(p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id)),...[...laterais160(),...escape160(p3)].map(a=>solta(...a)));
+/* Na foto de 3/4 da 2022 o banco, a rabeta e o silencioso ficam mais altos do que na foto da 2015: 38 mm no meio do banco e 56 na ponta da rabeta */
+pecas.push(solta('r_parede_banco','preto',paredeBanco22()));
+const sobe=x=>38+18*lim((200-x)/550),Ya=(u,v)=>Y(u,v)+sobe(X(u)),pa=(u,v,z)=>[X(u),Ya(u,v),z];
+traseira160({X,Y:Ya,E,p3:pa,poe,par,braco:bracoRabeta22(),lentePlana:true});
+pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,apoioGarupa:false,escora:false,piscas:[['f',G(1262,403,200).slice(0,2),132,1],['t',[X(137),Ya(137,219)],104,-1]]}).filter(p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id)),...[...laterais160(),...escape160(p3).map(([id,mat,m,a])=>[id,mat,m.move(p=>[p[0],p[1]+33*suave(500,250,p[0]),p[2]]),a])].map(a=>solta(...a)));
 await grava('bros160-2022',pecas,/^aba|^tampa_lateral|^bico|^tanque$/,true);

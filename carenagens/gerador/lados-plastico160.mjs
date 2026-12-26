@@ -52,12 +52,14 @@ export function tampaLateral160(p3,uv){
 
 /* Rabeta: tampo em bico com a borda caída, braços pintados embaixo das alças e os quatro coxins */
 const topo=curva([[66,192.2],[72,190.2],[84,189.6],[110,191.3],[140,195.5],[160,199.3],[176,203]]);
-export function rabeta160(p3){
+/* `braco`: outro braço pintado no lugar do de 2015 (a 2022 tem um mais estreito) */
+export function rabeta160(p3,braco){
   const est=[[84,.5,36,89,.6,69,88,199.5,77],[110,-.3,40,110,1.2,80,112,204,88],[140,-.5,44,140,1.2,90,142,209,97]];
   const v={c0:[66,192.2,0],s0:[79,192,60],d0:[67.5,197.5,0],e0:[81,198.3,66],c4:[157,198.6,0],p4:[163,199.4,50],s4:[174,203.5,97],e4:[172,213,102]};
   est.forEach(([u,dp,zp,us,ds,zs,ue,ve,ze],i)=>{const k=i+1;v['c'+k]=[u,topo(u)+.6,0];v['p'+k]=[u,topo(u)+dp-.4,zp];v['s'+k]=[us,topo(us)+ds,zs];v['e'+k]=[ue,ve,ze]});
   const f=['c0 c1 p1 s0','s0 p1 s1','d0 c0 s0 e0','e0 s0 s1 e1'];for(let i=1;i<4;i++)f.push(`c${i} c${i+1} p${i+1} p${i}`,`p${i} p${i+1} s${i+1} s${i}`,`s${i} s${i+1} e${i+1} e${i}`);
   const m=peca(p3,v,{aba:4,espelha:true,fora:()=>[-.2,1,0],faces:L(f.join(',')),vincos:[[['c0','s0'],2.2],[['s0','s1','s2','s3','s4'],1.8],[['p1','p2','p3','p4'],1.4]],cantos:{c0:1,s0:1.6,e0:1.5,d0:1,s4:2,e4:2}});
+  if(braco)return m.junta(braco).junta(braco,true);
   const b={t1:[140,208,95],t2:[168,213.5,100],t3:[200,225,105],t4:[233,243,109],t5:[241,256,110],t6:[259.5,284.6,112],n1:[146,220,99],n2:[172,230,106],n3:[204,243,111],n4:[230,260,114],b1:[152,232.6,95],b2:[171,243,100],b3:[196,256.8,105],b4:[220,271,109],b5:[241,283.6,111]};
   const br=peca(p3,b,{aba:4,faces:L('t1 t2 n2 n1,n1 n2 b2 b1,t2 t3 n3 n2,n2 n3 b3 b2,t3 t4 n4 n3,n3 n4 b4 b3,t4 t5 n4,n4 t5 t6 b5,n4 b5 b4'),vincos:[[['n1','n2','n3','n4'],1.6]],cantos:{t6:3,b5:2,b1:2,t1:2}});
   return m.junta(br).junta(br,true);
