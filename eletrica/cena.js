@@ -1,6 +1,6 @@
 'use strict';
 /* O 3D da área Elétrica: a moto de vidro, os componentes e os fios. Não conhece textos nem telas; quem manda é eletrica.js.
-   Peças do modelo: f_ = fundo (vira vidro), c_ = componente, x_ = conector. Tudo antes de "__" é o nome da peça.
+   Peças do modelo: f_ = fundo (vira vidro; f_linha_ = contornos e f_vinco_ = vincos, em linha fina), c_ = componente, x_ = conector. Tudo antes de "__" é o nome da peça.
    Os fios chegam só como uma linha de pontos; o tubo, o friso e a corrente andando são desenhados aqui. */
 window.criaCena=({tela,palco,aoTocar})=>{
 const T=window.THREE,V=T.Vector3,menosMovimento=matchMedia('(prefers-reduced-motion:reduce)');
@@ -19,10 +19,14 @@ const CORES={preto:'#1c1d1f',branco:'#f7f7f4',vermelho:'#d8201a',verde:'#12803c'
 const MAT={plastico:['#26282b',.48,0],preto:['#1d1f21',.44,0],preto_fosco:['#222426',.6,0],borracha:['#1a1b1c',.75,0],metal:['#c3c6c9',.25,1],inox:['#cfd3d6',.24,1],zinco:['#c9c6b8',.3,1],fundido:['#b9bbbc',.48,.9],aco_escuro:['#6d6a66',.42,.9],cromado:['#e6e9eb',.08,1],polido:['#dcdfe1',.2,1],bateria:['#3b3e42',.5,0],vermelho:['#c4201c',.45,0],verde:['#1b7d45',.45,0],azul:['#2456b8',.45,0],branco:['#eceeee',.45,0],cinza:['#84898d',.5,0],amarelo:['#e8bd1c',.45,0],marrom:['#6b4326',.55,0],cobre:['#b8632f',.35,.9],fusivel:['#3f7fc4',.3,0],fusivel2:['#c8362c',.3,0],lente_ambar:['#f07a14',.2,0],lente_vermelha:['#b8101a',.2,0],visor:['#e9ebec',.3,0],lampada:['#fbf7e6',.2,0],vidro:['#dfe7ea',.1,0],cristal:['#eef3f5',.1,0]};
 const material=n=>{const [cor,roughness,metalness]=MAT[n]||MAT.plastico;return new T.MeshPhysicalMaterial({color:cor,roughness,metalness,side:T.DoubleSide,envMapIntensity:1.1})};
 /* Vidro: quase nada de frente e mais forte na beirada, para a moto se ler pelo contorno */
-const vidro=(forca,cor='#5f6a72')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
+const vidro=(forca,cor='#5f6a72',meio='.05',beira='.6')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',
-  fragmentShader:'uniform float f;uniform vec3 c;varying vec3 n,v;void main(){float k=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,f*(.05+.6*k*k*k));\n#include <colorspace_fragment>\n}'});
+  fragmentShader:'uniform float f;uniform vec3 c;varying vec3 n,v;void main(){float k=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,f*('+meio+'+'+beira+'*k*k*k));\n#include <colorspace_fragment>\n}'});
 let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55});
+/* Contornos e vincos da moto: linhas finas; as do lado de lá ficam mais claras, para não embaralhar */
+const linhaMoto=forca=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{f:FUNDO.uniforms.f,c:{value:new T.Color('#46515a')}},
+  vertexShader:'varying float a;void main(){a=mix(.3,1.,smoothstep(-.09,.03,position.z*normalize(cameraPosition).z+.02));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  fragmentShader:'uniform float f;uniform vec3 c;varying float a;void main(){gl_FragColor=vec4(c,min(1.,f*a*'+forca+'));\n#include <colorspace_fragment>\n}'}),TRACO=linhaMoto('1.35'),VINCO=linhaMoto('.62');
 const CONTORNO=new T.ShaderMaterial({side:T.BackSide,uniforms:{c:{value:new T.Color('#1273e6')},px:{value:.001}},vertexShader:'uniform float px;void main(){vec4 p=modelViewMatrix*vec4(position,1.);p.xyz+=normalize(normalMatrix*normal)*px*2.5*-p.z;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
 
 /* ---------- Leitura do modelo: um bloco comprimido, cada valor guardado como diferença para o anterior (gravado por carenagens/gerador/base.mjs) ---------- */
@@ -71,8 +75,8 @@ function monta(modelo,traco,listaFios){
     for(let i=0;i<q.length;i+=3){p[i]=(q[i]/20+660-678)/1000;p[i+1]=(q[i+1]/20+560)/1000;p[i+2]=q[i+2]/20000}
     g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(d.nf?Float32Array.from(le(d.q,d.n,3,Int16Array),x=>x/16000):le(d.q,d.n,3,Int8Array),3,!d.nf));
     g.setIndex(new T.BufferAttribute(le(d.i,d.t,1,d.w===2?Uint16Array:Uint32Array),1));
-    const tipo=d.id[0],m=new T.Mesh(g,tipo==='c'||tipo==='x'?material(d.mat):FUNDO);moto.add(m);
-    if(m.material===FUNDO){m.renderOrder=5;continue}
+    const tipo=d.id[0],m=new T.Mesh(g,tipo==='c'||tipo==='x'?material(d.mat):/^f_linha_/.test(d.id)?TRACO:/^f_vinco_/.test(d.id)?VINCO:FUNDO);moto.add(m);
+    if(d.id[0]==='f'){m.renderOrder=5;continue}
     const nome=d.id.slice(2).split('__')[0];if(!pecas.has(nome))pecas.set(nome,{nome,tipo,ms:[],acesa:true});m.userData={nome,material:m.material};pecas.get(nome).ms.push(m)}
   bruto=null;
   for(const f of listaFios){const t=traco.fios?.[f.id];if(!t)continue;const raio=(t.raio||1)/1000,linha=linhaLisa(t.pontos.map(mm)),g=tubo(linha,raio),m=new T.Mesh(g,materialFio(f.cores,raio)),b=new T.Mesh(g,beirada(raio)),clara=CLARAS.has(f.cores[0]);
@@ -93,7 +97,7 @@ function pinta(aceso,escolhido,foco){anima=false;const marcados=new Set([].conca
     u.modo.value=a&&!a.parado&&!fraco?a.sinal?3:a.alternada?2:1:0;u.sentido.value=a?.sentido||1;if(u.modo.value)anima=true}
   pede=true}
 
-const mostraFundo=v=>{for(const m of moto.children)if(m.material===FUNDO)m.visible=v;pede=true};
+const mostraFundo=v=>{for(const m of moto.children)if(m.renderOrder===5)m.visible=v;pede=true};
 
 /* ---------- Câmera ---------- */
 let pede=true,anda=null;

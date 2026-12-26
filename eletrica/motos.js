@@ -1,2 +1,2 @@
 /* As motos da área Elétrica. Cada uma tem uma pasta com modelo.js (o 3D) e dados.js (textos, fios e testes). v e vd são escritos por ferramentas/junta.mjs. */
-window.MOTOS_ELETRICA=[{id:'pop110',nome:'Pop 110i',v:'deddc08a',vd:'dbd2fa7f'}];
+window.MOTOS_ELETRICA=[{id:'pop110',nome:'Pop 110i',v:'dd3bd296',vd:'e0a333c3'}];
