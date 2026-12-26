@@ -69,3 +69,31 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
   .f-marchas>span,.f-acel>span{margin-bottom:5px}
   #f-acel{height:36px}
 }
+
+/* ---------- Vista Queima: o momento e a linha do ciclo ---------- */
+.ciclo{position:absolute;z-index:3;left:20px;top:78px;width:336px;box-sizing:border-box;padding:12px 16px 10px;border:1px solid var(--linha);background:var(--papel);display:grid;gap:2px;pointer-events:none}
+.ciclo[hidden],.c-nota[hidden]{display:none}
+.ciclo strong{font-size:22px;line-height:1.2}
+.ciclo span{min-height:20px;font-size:14px;line-height:1.4}
+.c-linha{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:10px;padding-top:10px}
+.c-linha i{border-top:3px solid #c3c8cd;padding-top:5px;font-style:normal;font-size:11px;color:var(--tinta2)}
+.c-linha b{position:absolute;top:10px;height:3px}
+#c-bico{background:#e08a00}
+#c-vela{width:7px;height:7px;top:8px;margin-left:-3px;border-radius:50%;background:#2f6df0}
+#c-agora{width:2px;height:15px;top:4px;background:var(--tinta)}
+.c-nota{position:absolute;z-index:2;left:20px;bottom:20px;margin:0;font-size:12px;color:var(--tinta2)}
+body[data-queima] :is(#f-abre-dados,#f-dados){display:none}
+@media (max-width:860px){
+  #f-real{display:none}   /* aqui a Lenta liga e desliga sozinha */
+  .c-nota{left:8px;bottom:8px;width:72px;height:44px;box-sizing:border-box;padding:6px 8px;border:1px solid var(--linha);background:var(--papel);font-size:11px;line-height:1.3}
+}
+@media (max-width:759px){
+  .juntos button{padding:0 8px}
+  .ciclo{left:8px;right:8px;top:56px;width:auto;grid-template-columns:auto 1fr;align-items:baseline;column-gap:10px;padding:6px 10px 5px}
+  .ciclo strong{font-size:18px}
+  .ciclo span{min-height:0;font-size:12px;white-space:nowrap;overflow:hidden}
+  .c-linha{grid-column:1/-1;margin-top:2px;padding-top:6px}
+  .c-linha b{top:6px}
+  #c-vela{top:4px}
+  #c-agora{top:0}
+}
