@@ -194,7 +194,8 @@ function cabe(dir,futuro){ // centro e distância para tudo que está à vista c
     m[0]=Math.max(m[0],a+kx*e);m[1]=Math.max(m[1],-a+kx*e);m[2]=Math.max(m[2],b+ky*e);m[3]=Math.max(m[3],-b+ky*e);m[4]=Math.max(m[4],e);m[5]=Math.min(m[5],e)}}
   const meio=(m[4]+m[5])/2,dist=Math.max((m[0]+m[1])/2/kx,(m[2]+m[3])/2/ky)-meio;
   return{dist,c:x.multiplyScalar((m[0]-m[1])/2).addScaledVector(y,(m[2]-m[3])/2).addScaledVector(f,meio)}}
-const livre=()=>({alto:12,baixo:barra.offsetHeight+8});
+// No celular, enquanto a dica está na tela, nenhuma peça fica atrás dela.
+const livre=()=>({alto:12,baixo:barra.offsetHeight+8+(tela.clientWidth<620?document.getElementById('dica').offsetHeight:0)});
 const noMundo=v=>V(v.x,v.z,-v.y),direcao=()=>cam.position.clone().sub(orb.target);
 let indo=null;   // passagem entre duas partes: de onde a câmera saiu
 function segue(){const d=direcao(),g=cabe(d,true),a=ultimo||g,zoom=d.length()/a.dist,anda=orb.target.clone().sub(a.c);ultimo=g;let c=g.c.clone(),t=g.dist;

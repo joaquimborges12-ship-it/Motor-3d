@@ -138,7 +138,7 @@ const MOTOS={
 2008:{
   // A faísca vai de 15 graus na lenta a 35 graus a 5.500 rpm (suplemento da Fan 2006, p. 25-8).
   queima:{lenta:15,alta:35,sobe:4000,vela:[-18,-41,155],voo:55,cabeca:12,tubo:10,nevoa:[[97,208],[69,199],[27,187],[6,182],[-13,178],[-26,171],[-30,161]],entra:[[106,211],[69,199],[27,187],[6,182],[-13,178],[-26,171],[-30,161]],sai:[[-61,157],[-72,159],[-89,155],[-108,147],[-129,140]],vista:{c:[0,-17,160],r:92}},
-  nome:'CG 125 Fan 2008', curto:'Fan 125 2008', dados:'124,1 cc, 2008, com carburador, partida a pedal', quadro:'Carburador, varetas',   // curto = o nome na tela de escolha, para caber em uma linha no celular
+  nome:'CG 125 Fan 2008', curto:'CG 125 Fan', dados:'124,1 cc, 2008, com carburador, partida a pedal', quadro:'2008, carburador',   // curto = o nome na tela de escolha, sem o ano, que vai embaixo
   carburador:true, pedalKS:true,
   marchas:{1:[13,36],2:[17,32],3:[20,28],4:[23,26],5:[25,24]},
   primaria:[18,60], pinhao:14, coroa:44, raioRoda:.3,
@@ -174,8 +174,10 @@ const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'
 
 // Na escolha, todos os motores ocupam quase a mesma área: quanto da largura livre cada foto usa. Trocou uma foto? largura = raiz(largura ÷ altura) ÷ 1,22
 const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715,2008:.71};
+// A ordem na escolha, a mesma das Carenagens e da Elétrica. Moto nova entra aqui.
+const ORDEM=['2008','150 ks','150','160','100','110','125'].map(o=>o.split(' '));
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
-function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v,x] of Object.keys(MOTOS).flatMap(k=>[[k,'',MOTOS[k]],...Object.entries(MOTOS[k].versoes||{}).map(([v,y])=>[k,v,{...MOTOS[k],...y}])])){const a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
+function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v=''] of ORDEM){const x=v?{...MOTOS[k],...MOTOS[k].versoes[v]}:MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
   a.href=endereco(k,v)+(tela||'');i.src=fotoDe(x,v,'inicio-func');i.alt='';i.style.setProperty('--l',LARGURA[v||k]);n.textContent=tela==null&&x.curto||x.nome;if(tela==null)d.append(x.dados.split(' cc')[0]+' cc',document.createElement('br'),x.quadro);else d.textContent=x.dados;t.append(n,d);a.append(i,t);
   if(k===id&&v===versao){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
