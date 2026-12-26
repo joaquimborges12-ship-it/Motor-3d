@@ -11,7 +11,7 @@ const NOME_MODO={desmontar:'Desmontar',montar:'Montar',ajustar:'Ajustar'};
 const inc=(window.MOTOR.tabelas.dim.TILT||15)*Math.PI/180;
 // Para onde a peça sai, nas medidas do modelo: D lado direito, E lado esquerdo, C ao longo do cilindro, B baixo, A alto, T trás, F frente.
 const RUMO={D:[-1,0,0],E:[1,0,0],C:[0,-Math.sin(inc),Math.cos(inc)],B:[0,0,-1],A:[0,0,1],T:[0,1,0],F:[0,-1,0],V:D.eixoVela};
-const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7],T:inc>1?[-.7,.9,1.1]:[-.8,1,.65]};
+const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],I:[-.45,.95,-.6],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7],T:inc>1?[-.7,.9,1.1]:[-.8,1,.65]};
 
 /* ---------- Dados ---------- */
 const existe=id=>!!P[id];
