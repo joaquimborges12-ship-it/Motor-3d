@@ -46,12 +46,13 @@ float relevo(vec3 p){vec3 n=abs(normalize(vNe));vec2 q=n.z>.6?p.xy:n.y>.55?p.xz:
 #endif
 }`;
 /* 0 com a moto montada; perto de 1 quando a peça aparece solta, longe das vizinhas que faziam sombra nela */
-const SOLTA={value:0};
+const SOLTA={value:0},DENTRO={value:new T.Color()};
 function veste(m,s={}){m.userData.s=s;m.defines={...m.defines,TRAMA:s.trama||0};m.customProgramCacheKey=()=>JSON.stringify(s);
-  m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;varying vec3 vPe;varying vec3 vNe;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPe=position*1000.;vNe=normal;vLuz=luz;');
+  m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.uniforms.dentro=DENTRO;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;varying vec3 vPe;varying vec3 vNe;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPe=position*1000.;vNe=normal;vLuz=luz;');
     let f=c.fragmentShader.replace('#include <common>','#include <common>\n'+RUIDO);
-    /* por dentro a peça não tem pintura nem adesivo */
-    if(s.avesso)f=f.replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.02);');
+    /* por dentro a peça não tem pintura nem adesivo; avesso 2 é plástico tingido, da cor da peça dos dois lados */
+    if(s.avesso===2)f=f.replace('#include <common>','#include <common>\nuniform vec3 dentro;').replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=dentro;');
+    else if(s.avesso)f=f.replace('#include <map_fragment>','#include <map_fragment>\nif(!gl_FrontFacing)diffuseColor.rgb=vec3(.02);');
     if(s.grao||s.trama||s.escova)f=f.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
       float px=length(fwidth(vPe));float mancha=rui(vPe*.05)*.6+rui(vPe*.35)*.4;roughnessFactor=clamp(roughnessFactor*(${s.trama?'.97+.06':'.88+.24'}*mancha)+${(+(s.escova||0)).toFixed(3)}*(rui(vPe*vec3(2.,2.,2.))-.5)*(1.-smoothstep(.2,1.2,px)),.05,1.);`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
@@ -249,13 +250,13 @@ let lonas=[];
 function adesivo(id,{mat,area:[u0,v0,u1,v1],escala=8,desenha}){
   const e=escala,w=Math.round((u1-u0)*e),h=Math.round((v1-v0)*e),cv=['d','e'].map(()=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c}),tx=cv.map(c=>{const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t});
   lonas.push(cor=>cv.forEach((c,i)=>{const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.fillStyle=cor[mat];x.fillRect(0,0,w,h);x.setTransform(e,0,0,e,-u0*e,-v0*e);desenha(x,cor,i===1);tx[i].needsUpdate=true}));
-  ['d','e'].forEach((l,i)=>{const malha=malhas[id+'_'+l]||(i===0&&malhas[id]);if(!malha)return;const a=malha.geometry.attributes.uv;for(let k=0;k<a.count;k++)a.setXY(k,(a.getX(k)-u0)/(u1-u0),1-(a.getY(k)-v0)/(v1-v0));const o=malha.material;malha.material=veste(o.clone(),{...o.userData.s,avesso:1});malha.material.color.set('#ffffff');malha.material.map=tx[i];malha.material.userData.base=o})}
+  ['d','e'].forEach((l,i)=>{const malha=malhas[id+'_'+l]||(i===0&&malhas[id]);if(!malha)return;const a=malha.geometry.attributes.uv;for(let k=0;k<a.count;k++)a.setXY(k,(a.getX(k)-u0)/(u1-u0),1-(a.getY(k)-v0)/(v1-v0));const o=malha.material;malha.material=veste(o.clone(),{...o.userData.s,avesso:o.userData.s.avesso||1});malha.material.color.set('#ffffff');malha.material.map=tx[i];malha.material.userData.base=o})}
 
 /* ---------- Monta a moto ---------- */
 const moto=new T.Group();cena.add(moto);let malhas={},resto=new T.Group(),alvo=[],itens=[],dono=new Map(),copias=[];
 function desmonta(){moto.traverse(m=>{if(!m.isMesh)return;m.geometry.dispose();if(!Object.values(M).includes(m.material)){m.material.map?.dispose();m.material.dispose()}});moto.clear();malhas={};alvo=[];itens=[];dono=new Map();copias=[];lonas=[];resto=new T.Group();moto.add(resto)}
 function monta(m0){
-  desmonta();const DADOS=window.CARENAGENS[m0.id];bruto=abreBloco(DADOS.bin);poeChao(DADOS.chao);
+  desmonta();if(!!mod.dentroPintado!==(M.pintura2.userData.s.avesso===2)){M.pintura2.userData.s.avesso=mod.dentroPintado?2:1;M.pintura2.needsUpdate=true}const DADOS=window.CARENAGENS[m0.id];bruto=abreBloco(DADOS.bin);poeChao(DADOS.chao);
   for(const d of DADOS.pecas){
     const g=new T.BufferGeometry(),q=le(d.p,d.n,3,Int16Array),p=new Float32Array(q.length);for(let i=0;i<q.length;i+=3){p[i]=(q[i]/20+660-678)/1000;p[i+1]=(q[i+1]/20+560)/1000;p[i+2]=q[i+2]/20000}
     g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(d.nf?Float32Array.from(le(d.q,d.n,3,Int16Array),x=>x/16000):le(d.q,d.n,3,Int8Array),3,!d.nf));g.setAttribute('luz',new T.BufferAttribute(le(d.a,d.n,1,Uint8Array),1,true));
@@ -290,7 +291,7 @@ function sombraChao(){if(chao)chao.visible=!est.foco;if(chao)chao.material.opaci
 function abre(){sombraChao();for(const i of itens){const s=(mod.sai||{})[i.id]||i.sai||SAI[i.id]||[0,0,0],k=est.foco?+(i.grupo===est.foco)*est.abre:carenagem(i)?est.abre:0;i.ms.forEach(m=>m.position.set(s[0]*k,s[1]*k,s[2]*k*(i.lado==='e'?-1:1)))}sombra=true}
 /* A mesma cor em mais de um ano muda só o adesivo: vira um quadradinho só, com os anos ao lado */
 const anoDa=c=>(/, (20.+)$/.exec(c.nome)||[])[1]||'',semAno=c=>c.nome.replace(/, 20.+$/,''),iguais=c=>CORES.filter(x=>semAno(x)===semAno(c)&&x.bola===c.bola&&x.bola2===c.bola2);
-function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);
+function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);if(c.pintura2)DENTRO.value.set(c.pintura2);
   /* tampa lateral: plástico fosco ou pintada, conforme a cor */
   for(const n of ['tampa_lateral_d','tampa_lateral_e']){const m=malhas[n]?.material;if(!m)continue;m.clearcoat=c.lateralPintada?1:.25;m.clearcoatRoughness=c.lateralPintada?.05:.4;m.roughness=c.lateralPintada?.34:.5;m.specularIntensity=c.lateralPintada?.25:1}
   for(const k of ['pintura','pintura2','bico','rabeta','tanque'])M[k].metalness=(k==='tanque'&&c.metalTanque)||c.metal||0;
