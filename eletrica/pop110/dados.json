@@ -3933,6 +3933,7 @@
      "texto": "Em ponto morto, o interruptor do câmbio fecha para o terra e a luz acende. O módulo também recebe esse aviso.",
      "acende": [
       "luz_neutro",
+      "con_neutro",
       "interruptor_neutro",
       "ecm"
      ],
@@ -4639,7 +4640,7 @@
    "preparo": [
     "Chave desligada",
     "Conector da bomba solto",
-    "Medir no lado da bomba"
+    "Medir no lado da bomba, nos encaixes desses dois fios"
    ],
    "vermelha": "con_bomba.3",
    "preta": "con_bomba.4",
@@ -4657,7 +4658,7 @@
    "preparo": [
     "Chave desligada",
     "Conector da bomba solto",
-    "Medir no lado da bomba"
+    "Medir no lado da bomba, nos encaixes desses dois fios"
    ],
    "vermelha": "con_bomba.3",
    "preta": "con_bomba.4",
@@ -4756,6 +4757,7 @@
    "vermelha": "con_guidao.7",
    "preta": "con_guidao.8",
    "esperado": "Apita apertado. Não apita solto",
+   "fio_preta": "f_buzina_botao",
    "fonte": "diagrama elétrico, última página (continuidade)"
   },
   {

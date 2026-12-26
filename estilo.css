@@ -65,8 +65,9 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 .aviso-fase::before{content:"";display:block;width:44px;height:6px;margin-bottom:10px;background:var(--fase)}
 .peca{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 170px);padding:8px 14px;background:var(--tinta);color:#fff;font-weight:600;border:0;text-align:left}
 .peca u{margin-left:12px;font-weight:400;white-space:nowrap}
-.dica{position:absolute;left:24px;bottom:24px;max-width:calc(100% - 170px);color:var(--tinta2);pointer-events:none;padding:2px 8px;margin-left:-8px;background:#ffffffd9;font-size:14px}
-.recentrar{position:absolute;right:20px;bottom:20px}
+.dica{position:absolute;left:24px;bottom:24px;max-width:calc(100% - 170px);color:var(--tinta2);pointer-events:none;padding:2px 8px;margin-left:-8px;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9;font-size:14px}
+.recentrar{position:absolute;right:12px;bottom:20px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9;font-size:15px;font-weight:600}
+.recentrar .icone{width:20px;height:20px}
 .painel{overflow-y:auto;background:var(--papel);border:0;padding:28px 32px}
 .partes .painel{overflow:visible;border:0;background:none;padding:36px 40px}
 .painel>div{display:grid;gap:16px}
@@ -75,14 +76,15 @@ h3{font:700 17px/1.2 var(--titulo);margin-bottom:-8px}
 .texto{max-width:60ch;min-height:6em}
 .nota{font-size:14px;color:var(--tinta2)}
 button{cursor:pointer}
-.painel :is(.fases,.linha-controle,.vistas)>button,.recentrar,.peca-modo button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
+.painel :is(.fases,.linha-controle)>button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
 @media (hover:hover){
-  .painel button:hover,.recentrar:hover,.peca-modo button:hover{border-color:var(--tinta2)}
+  .painel :is(.fases,.linha-controle)>button:hover{border-color:var(--tinta2)}
+  :is(.abas,.vistas,.peca-modo)>button:hover,.recentrar:hover{color:var(--tinta)}
 }
 :focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 #cena:focus-visible{outline-offset:-3px}
 .painel .linha-controle .principal{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;min-width:112px}
-.painel :is(.linha-controle,.vistas)>button[aria-pressed=true],.peca-modo button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.painel .linha-controle>button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .painel .fases>button{display:grid;justify-items:start;padding:8px 9px;font-size:13px;text-align:left;border-top:4px solid var(--c)}
 .fases b{font-size:18px;line-height:1.2}
@@ -113,8 +115,13 @@ summary{cursor:pointer;font-size:14px;padding:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--linha)}
 th{font-weight:600;color:var(--tinta2)}
-.vistas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.painel .vistas>button{padding:8px 4px;font-size:14px}
+/* Escolher como ver: só o nome, com o traço vermelho no escolhido. O mesmo no 3D e no painel */
+.abas,.vistas,.peca-modo{display:flex;gap:26px}
+.abas{padding:0 12px}
+:is(.abas,.vistas,.peca-modo)>button{position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
+:is(.abas,.vistas,.peca-modo)>button[aria-pressed=true]{color:var(--tinta);font-weight:600}
+:is(.abas,.vistas,.peca-modo)>button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
+:is(.abas,.vistas,.peca-modo)>button[aria-pressed=true]::after{transform:none}
 /* Peças com foto */
 .cabeca{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:22px}
 .busca{display:flex;align-items:center;gap:10px;width:340px;max-width:100%;height:50px;padding:0 18px;color:var(--tinta2);background:var(--palco)}
@@ -122,10 +129,6 @@ th{font-weight:600;color:var(--tinta2)}
 .busca input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tinta);font-size:17px}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
 #p-conjunto{display:grid;gap:14px}
-/* abas: linha embaixo e traço vermelho na aberta */
-#p-abas{display:flex;gap:0;margin-bottom:4px;border-bottom:1px solid var(--linha)}
-#p-abas button{flex:1;margin-bottom:-1px;padding:8px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--tinta2);font-size:15px;font-weight:700}
-#p-abas button[aria-pressed=true]{border-bottom-color:var(--destaque);background:none;color:var(--tinta)}
 .volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
 #p-conj-nome{font-size:31px;margin-bottom:6px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 4px}
@@ -140,9 +143,9 @@ th{font-weight:600;color:var(--tinta2)}
 [data-tela=pecas] .peca-ficha{display:block;min-height:142px;padding:28px 32px 0}
 .peca-ficha h2{margin-bottom:6px;font-size:32px}
 .peca-ficha p{max-width:56ch}
-[data-tela=pecas] .peca-modo{display:flex;gap:8px;padding:8px 32px 24px}
+[data-tela=pecas] .peca-modo{display:flex;padding:8px 32px 24px}
 [data-tela=pecas] .dica{bottom:78px}
-[data-tela=pecas] .recentrar{right:32px;bottom:24px}
+[data-tela=pecas] .recentrar{right:20px;bottom:24px}
 /* Localização e edição da peça */
 .p-local{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
 .p-local span{color:var(--tinta2);font-size:15px}
@@ -158,7 +161,6 @@ th{font-weight:600;color:var(--tinta2)}
 .p-copias{margin-top:28px;max-width:560px}
 .p-copias .nota{margin-bottom:10px}
 /* Injeção eletrônica */
-.vistas.duas{grid-template-columns:1fr 1fr}
 .lista h3{margin:18px 0 6px}
 .lista ul{list-style:none;margin:0;padding:0}
 .lista li{border-top:1px solid var(--linha)}
@@ -248,9 +250,6 @@ h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0
 .lado [aria-current=page] strong{color:var(--tinta);font-weight:600}
 .lado [aria-current=page] img{padding:0;background:none}
 .lado:not([hidden])~#conteudo{margin-left:var(--lado)}
-.painel .vistas:not(#p-abas)>button{border-color:transparent;background:var(--suave)}
-.recentrar,.peca-modo button{border-color:transparent}
-.painel .vistas:not(#p-abas)>button[aria-pressed=true]{background:var(--tinta);color:#fff}
 .grade button[aria-pressed=true] img{box-shadow:inset 0 -3px var(--destaque)}
 button,a,input{transition:background-color .12s,border-color .12s,color .12s,transform .08s}
 :is(.funcoes,.cartoes,.escolhas,#entrada>.duas,.grade)>:active{transform:scale(.985)}
@@ -304,7 +303,9 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .aviso-fase{left:16px;top:14px}
   .peca{left:16px;bottom:14px;padding:6px 12px;font-size:15px}
   .dica{left:16px;bottom:16px;max-width:55%}
-  .recentrar{right:12px;bottom:12px}
+  .recentrar{right:4px;bottom:12px}
+  .abas,.vistas,.peca-modo{gap:clamp(14px,5vw,24px)}
+  :is(.abas,.vistas,.peca-modo)>button{font-size:15px}
   .texto{min-height:0}
   .rotulos button{height:24px;padding:0 7px;font-size:12px}
   .cabeca{margin-bottom:16px}
@@ -358,7 +359,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .cartoes img{height:128px;padding:14px}
   .grade img{height:96px}
   [data-tela=pecas] .peca-modo{padding:8px 16px 14px}
-  [data-tela=pecas] .recentrar{bottom:14px;right:16px}
+  [data-tela=pecas] .recentrar{bottom:14px;right:4px}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:860px){
   #menu{transform:translateY(24px)}
