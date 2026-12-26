@@ -3,7 +3,7 @@
    Cada sintoma: id (vira o endereço, não mudar), g = grupo, n = nome, foto = peça da foto, t = explicação curta, testes = lista na ordem.
    Cada teste:   n = nome, t = como testar, r = o que costuma ser quando dá errado,
      ids = peças que acendem no 3D (não mudar; as que a moto não tem são puladas),
-     so  = só vale nestas motos (ks = Bros 150 KS, com carburador; 150 = Bros 150 com injeção; 2008 = CG 125 Fan 2008),  fora = o que testar fica fora do motor em 3D,
+     so  = só vale nestas motos (ks = Bros 150 KS, com carburador; 150 = Bros 150 com injeção; 2008 e 2009 = CG 125 Fan),  fora = o que testar fica fora do motor em 3D,
      pratica = veio da prática de oficina e não está no manual da moto.
    {vela}, {valvulas} e os outros nomes entre chaves trocam pelo número da moto, na lista DIAG_NUM. */
 window.DIAG_NUM={
@@ -12,22 +12,23 @@ window.DIAG_NUM={
 125:{oleo:'20W-50',vela:'CPR6EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'0,10 mm nas duas',compressao:'1.265 kPa (184 psi) a 700 rpm',disco:'2,2 mm',bomba:'Pressão em marcha lenta: 294 kPa (43 psi).',eot:'A 20 °C, o certo é de 2,5 a 2,8 kΩ.',iat:'A 20 °C, a resistência é de 1 a 4 kΩ.',injetor:'9 a 12 Ω'},
 150:{oleo:'20W-50',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,12 mm (± 0,02)',compressao:'1.402 kPa (203 psi) a 1.000 rpm',disco:'2,6 mm no disco A',bomba:'Pressão em marcha lenta: 294 kPa (43 psi). Na Mix: 299,8 kPa.',eot:'A 20 °C, o certo é de 2,5 a 2,8 kΩ.',iat:'A 20 °C, a resistência é de 1 a 4 kΩ.',injetor:'9 a 12 Ω'},
 160:{oleo:'10W-30',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,24 mm (± 0,02)',compressao:'1.400 kPa (203 psi) a 650 rpm',disco:'2,7 mm',bomba:'Pressão em marcha lenta: de 288 a 300 kPa.',injetor:'11 a 13 Ω'},
-2008:{oleo:'20W-50',vela:'DPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'0,08 mm nas duas (± 0,02)',compressao:'1.294 kPa (188 psi) a 450 rpm',disco:'2,6 mm'}};
+2008:{oleo:'20W-50',vela:'DPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'0,08 mm nas duas (± 0,02)',compressao:'1.294 kPa (188 psi) a 450 rpm',disco:'2,6 mm'},
+2009:{oleo:'20W-50',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,12 mm (± 0,02)',compressao:'1.402 kPa (203 psi) a 500 rpm',disco:'2,6 mm'}};
 
 (function(){
 // Testes que aparecem em mais de um sintoma.
-const INJ='110 125 150 160', CARB='100 ks 2008', MANETE='100 110 150 ks 160 2008', ELETRICA='125 150 160';
+const INJ='110 125 150 160', CARB='100 ks 2008 2009', MANETE='100 110 150 ks 160 2008 2009', ELETRICA='125 150 160 2009';
 const vela={n:'Vela de ignição',ids:'vela',t:'Tire a vela e olhe a ponta. Confira a folga. Vela certa: {vela}.',r:'Vela gasta, suja, com folga errada ou de outro tipo.'};
 const faisca={n:'Faísca',ids:'vela cachimbo cabo_vela gerador_pulsos sensor_pulso rotor',t:'Encoste a vela no cabeçote, dê partida e veja se a faísca sai forte. Faça isso longe de gasolina.',r:'Cabo ou cachimbo da vela, bobina, conector solto, sensor de pulso do virabrequim ou módulo.'};
 const faisca100={...faisca,ids:'vela cachimbo cabo_vela gerador_pulsos estator rotor',so:'100',r:'Cabo ou cachimbo da vela, bobina de ignição, gerador de pulsos, bobina de excitação do estator ou módulo (ICM).'};
-const faiscaKS={...faisca,ids:'vela cachimbo cabo_vela sensor_pulso rotor',so:'ks 2008',r:'Cabo ou cachimbo da vela, bobina de ignição, sensor de pulso, CDI ou bateria descarregada.'};
-const torneira={n:'Torneira do tanque',so:'ks 2008',fora:true,ids:'',t:'Veja se a torneira está aberta (ON). Com pouca gasolina, passe para a reserva (RES).',r:'Torneira fechada, tanque na reserva ou filtro da torneira entupido.'};
+const faiscaKS={...faisca,ids:'vela cachimbo cabo_vela sensor_pulso rotor',so:'ks 2008 2009',r:'Cabo ou cachimbo da vela, bobina de ignição, sensor de pulso, CDI ou bateria descarregada.'};
+const torneira={n:'Torneira do tanque',so:'ks 2008 2009',fora:true,ids:'',t:'Veja se a torneira está aberta (ON). Com pouca gasolina, passe para a reserva (RES).',r:'Torneira fechada, tanque na reserva ou filtro da torneira entupido.'};
 const bomba={n:'Bomba de combustível',so:INJ,fora:true,ids:'injetor bi_corpo',t:'Ligue a chave e escute a bomba trabalhar por uns 2 segundos. Depois meça. {bomba}',r:'Tanque vazio, filtro entupido, mangueira dobrada, fusível queimado ou bomba fraca.'};
 const luz={n:'Luz da injeção',so:INJ,ids:'injetor bi_corpo tb_sensores unidade_sensores sensor_tp sensor_temperatura',t:'Veja se a luz da injeção pisca. Se piscar, conte e abra o sintoma “Luz da injeção”.',r:'O código diz qual circuito está com defeito.'};
 const compressao={n:'Compressão',ids:'valvula_adm valvula_esc anel1 pistao cilindro junta_cabecote',t:'Meça com o acelerador todo aberto. O certo é {compressao}. Se vier baixa, pingue um pouco de óleo no cilindro e meça de novo.',r:'Subiu com o óleo: anéis, pistão ou cilindro. Não subiu: válvulas ou junta do cabeçote.'};
 const regula={n:'Folga das válvulas',ids:'regulagem_adm porca_reg_adm balancim_adm balancim_esc valvula_adm valvula_esc',t:'Com o motor frio, meça com o calibre de lâminas: {valvulas}.',r:'Folga pequena deixa a válvula aberta e tira a compressão. Folga grande faz barulho.'};
 const ponto2008={n:'Ponto do comando',so:'2008',ids:'coroa pinhao comando',t:'Com a tampa esquerda e o volante fora, veja se as marcas de punção das duas engrenagens ficam frente a frente.',r:'Comando montado um dente fora.'};
-const ponto={n:'Ponto do comando',so:'100 110 125 150 ks 160',ids:'coroa pinhao corrente comando',t:'Confira se as marcas da engrenagem do comando batem com o ponto alto do pistão.',r:'Engrenagem montada fora do ponto ou corrente que pulou dente.'};
+const ponto={n:'Ponto do comando',so:'100 110 125 150 ks 160 2009',ids:'coroa pinhao corrente comando',t:'Confira se as marcas da engrenagem do comando batem com o ponto alto do pistão.',r:'Engrenagem montada fora do ponto ou corrente que pulou dente.'};
 const arFalso={n:'Entrada falsa de ar',ids:'isolador oring_carburador coletor oring_coletor oring_isolador junta_carburador bracadeira abracadeira oring_corpo',t:'Olhe trincas e apertos entre o cabeçote e o {admissao}.',r:'Isolador, coletor ou anel de vedação solto ou estragado.'};
 const carbSujo={n:'Carburador sujo',so:CARB,ids:'carburador gicleur_principal gicleur_lenta agulha_carb',t:'Desmonte e olhe se os giclês e as passagens estão livres.',r:'Sujeira que passou pelo filtro de ar ou falta de limpeza.'};
 const filtroAr={n:'Filtro de ar',fora:true,ids:'',t:'Tire o filtro e olhe contra a luz.',r:'Filtro entupido deixa a mistura rica e tira força.'};
@@ -45,7 +46,7 @@ window.DIAG=[
 {id:'nao-pega',g:'Partida',n:'Não pega ou custa a pegar',foto:'vela',t:'O motor gira na partida, mas não funciona ou demora.',testes:[
   torneira,{n:'Combustível no carburador',so:CARB,ids:'carburador cuba boia valvula_boia',t:'Veja se a gasolina chega ao carburador.',r:'Tanque vazio, respiro da tampa do tanque, filtro ou mangueira entupidos, ou válvula da boia presa.'},
   vela,
-  {n:'Afogador na partida a frio',so:'ks 2008',ids:'alavanca_afogador afogador placa_afogador',t:'Com o motor frio, feche o afogador pela alavanca e veja se a borboleta dele fecha toda. Com o motor quente, ele fica aberto.',r:'Alavanca fora do lugar ou borboleta do afogador presa.'},
+  {n:'Afogador na partida a frio',so:'ks 2008 2009',ids:'alavanca_afogador afogador placa_afogador',t:'Com o motor frio, feche o afogador pela alavanca e veja se a borboleta dele fecha toda. Com o motor quente, ele fica aberto.',r:'Alavanca fora do lugar ou borboleta do afogador presa.'},
   {n:'Motor afogado',so:CARB,ids:'vela afogador pistonete',t:'Se a vela saiu molhada, confira o afogador e o pistão de aceleração.',r:'Afogador fechado, pistão preso aberto ou filtro de ar sujo.'},
   faisca100,faiscaKS,{...faisca,so:INJ},bomba,luz,
   {n:'Álcool com tempo frio',so:'160',fora:true,ids:'',t:'Com muito álcool no tanque e menos de 15 °C, o indicador de etanol pisca ao ligar a chave.',r:'Ponha 3 litros de gasolina e deixe 2 minutos em marcha lenta.'},
@@ -53,7 +54,7 @@ window.DIAG=[
 {id:'partida-nao-gira',g:'Partida',so:ELETRICA,n:'O motor de partida não gira',foto:'motor_partida',t:'Aperta o botão e nada acontece, ou só faz um clique.',testes:[
   {n:'Fusível',fora:true,ids:'',t:'Olhe o fusível principal, de 15 A, e os secundários.',r:'Fusível queimado. Procure o curto antes de trocar.'},
   {n:'Bateria e cabos',fora:true,ids:'',t:'Meça a bateria. Carregada, ela marca cerca de 13 V. Veja se os cabos estão limpos e apertados.',r:'Bateria descarregada ou cabo com mau contato.'},
-  {n:'Neutro e embreagem',so:'150 160',ids:'interruptor_neutro interruptor_marcha contato_marcha',t:'Tente em neutro e depois com a manete apertada.',r:'Interruptor de neutro, interruptor da manete ou diodo com defeito.'},
+  {n:'Neutro e embreagem',so:'150 160 2009',ids:'interruptor_neutro interruptor_marcha contato_marcha',t:'Tente em neutro e depois com a manete apertada.',r:'Interruptor de neutro, interruptor da manete ou diodo com defeito.'},
   {n:'Relé de partida',fora:true,ids:'',t:'Aperte o botão e escute o clique do relé.',r:'Sem clique: botão, fio ou relé. Com clique: siga para o próximo teste.'},
   {n:'Motor de partida',ids:'motor_partida',t:'Tire o cabo do motor de partida e ligue nele, por um instante, o positivo da bateria com um cabo grosso. A moto precisa estar em neutro.',r:'Se girar, o defeito é o relé ou o cabo. Se não girar, é o motor de partida.'}]},
 {id:'partida-gira-falso',g:'Partida',so:ELETRICA,n:'A partida gira, mas o motor não',foto:'roda_livre',t:'O motor de partida faz barulho, mas o motor da moto fica parado.',testes:[
@@ -85,6 +86,7 @@ window.DIAG=[
   {n:'Aletas limpas',pratica:true,ids:'cilindro cabecote',t:'Veja se há barro ou óleo entre as aletas do cilindro.',r:'Com as aletas cobertas, o motor não solta o calor.'},
   {n:'Embreagem patinando',ids:'disco1 separador1 mola_emb1',t:'Veja se o motor sobe de giro sem a moto acompanhar.',r:'A embreagem patinando esquenta o motor.'},
   {n:'Mistura pobre',so:'ks',ids:'gicleur_principal valvula_boia boia isolador bracadeira',t:'Veja se os giclês estão livres, se a boia não prende e se não entra ar pelo isolador. O nível certo da boia desta moto não está confirmado.',r:'Pouca gasolina para o ar que entra.'},
+  {n:'Mistura pobre',so:'2009',ids:'gicleur_principal valvula_boia boia isolador bracadeira oring_isolador',t:'Confira os giclês, o nível da boia (13,8 mm) e a entrada falsa de ar.',r:'Pouca gasolina para o ar que entra.'},
   {n:'Mistura pobre',so:'2008',ids:'gicleur_principal valvula_boia boia isolador oring_carburador',t:'Confira os giclês, o nível da boia (14 mm) e a entrada falsa de ar.',r:'Pouca gasolina para o ar que entra.'},
   {n:'Mistura pobre',so:'100',ids:'gicleur_principal valvula_boia isolador coletor',t:'Confira os giclês, o nível da boia (10,7 mm) e a entrada falsa de ar.',r:'Pouca gasolina para o ar que entra.'},
   carvao,
@@ -100,6 +102,7 @@ window.DIAG=[
   filtroAr,
   {n:'Afogador',so:CARB,ids:'afogador alavanca_afogador',t:'Veja se o afogador volta todo.',r:'Afogador preso ligado.'},
   {n:'Boia e válvula da boia',so:'ks',ids:'boia valvula_boia cuba',t:'Veja se há gasolina dentro da boia e se a ponta da válvula está gasta ou suja. O nível certo desta moto não está confirmado.',r:'Nível alto ou válvula que não veda. A boia não tem ajuste: troque a peça.'},
+  {n:'Boia e válvula da boia',so:'2009',ids:'boia valvula_boia cuba',t:'Meça o nível da boia: 13,8 mm.',r:'Nível alto ou válvula que não veda. A boia não tem ajuste: troque a peça.'},
   {n:'Boia e válvula da boia',so:'2008',ids:'boia valvula_boia cuba',t:'Meça o nível da boia: 14 mm.',r:'Nível alto ou válvula que não veda. A boia não tem ajuste: troque a peça.'},
   {n:'Boia e válvula da boia',so:'100',ids:'boia valvula_boia cuba',t:'Meça o nível da boia: 10,7 mm.',r:'Nível alto ou válvula que não veda. O nível desta boia não tem ajuste: troque a peça.'},
   {n:'Giclês de ar',so:CARB,ids:'carburador gicleur_principal gicleur_lenta',t:'Limpe as passagens de ar do carburador.',r:'Passagem de ar entupida.'},
@@ -111,10 +114,10 @@ window.DIAG=[
 
 {id:'barulho-em-cima',g:'Barulho',n:'Barulho na parte de cima',foto:'corrente balancim_adm',t:'Encoste o estetoscópio no cabeçote para localizar.',testes:[
   regula,
-  {n:'Corrente e tensor',so:'100 110 125 150 ks 160',ids:'corrente tensor acionador_tensor rolete_tensor braco_tensor haste_tensor mola_tensor embolo_tensor guia guia_corrente rolete_guia',t:'Veja se a corrente de comando está frouxa e se o tensor empurra.',r:'Corrente alongada, tensor travado ou guia gasta.'},
+  {n:'Corrente e tensor',so:'100 110 125 150 ks 160 2009',ids:'corrente tensor acionador_tensor rolete_tensor braco_tensor haste_tensor mola_tensor embolo_tensor guia guia_corrente rolete_guia',t:'Veja se a corrente de comando está frouxa e se o tensor empurra.',r:'Corrente alongada, tensor travado ou guia gasta.'},
   {n:'Varetas e braços',so:'2008',ids:'haste_adm haste_esc braco_osc_adm braco_osc_esc eixo_osc',t:'Role as varetas em uma mesa plana. Olhe as pontas e a pista dos braços.',r:'Vareta torta, ponta gasta ou braço marcado.'},
   {n:'Balancins e eixos',ids:'balancim_adm balancim_esc eixo_bal_adm eixo_bal_esc rolete_adm',t:'Procure folga e marcas nos balancins.',r:'Balancim ou eixo gasto.'},
-  {n:'Comando e engrenagem',so:'100 110 125 150 ks 160',ids:'comando coroa rol_cam0 rol_cam1',t:'Olhe os ressaltos do comando, os rolamentos e os dentes da engrenagem.',r:'Comando, rolamento ou engrenagem gasto.'},
+  {n:'Comando e engrenagem',so:'100 110 125 150 ks 160 2009',ids:'comando coroa rol_cam0 rol_cam1',t:'Olhe os ressaltos do comando, os rolamentos e os dentes da engrenagem.',r:'Comando, rolamento ou engrenagem gasto.'},
   {n:'Comando e engrenagem',so:'2008',ids:'comando coroa eixo_comando',t:'Olhe o ressalto do comando, o furo dele, o eixo e os dentes das engrenagens. Neste motor o comando gira direto no eixo, sem rolamento.',r:'Ressalto, eixo ou engrenagem gasto.'},
   {n:'Válvulas e molas',ids:'valvula_adm valvula_esc mola_adm1',t:'Veja se alguma válvula prende ou se há mola quebrada.',r:'Válvula presa, mola quebrada ou sede gasta.'},
   {n:'Pistão e pino',ids:'pistao pino anel1 cilindro',t:'Se o som vem do meio do cilindro, meça o pistão, o pino e o cilindro.',r:'Pistão, pino ou cilindro com folga.'}]},

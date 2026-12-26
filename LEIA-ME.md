@@ -45,12 +45,13 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `motor-modelo-110.js`, `textos-pecas-110.js`, `textos-injecao-110.js`, `fotos110/` | O mesmo, para a Pop 110i |
 | `motor-modelo-125.js`, `textos-pecas-125.js`, `textos-injecao-125.js`, `fotos125/` | O mesmo, para a Biz 125 |
 | `motor-modelo-2008.js`, `textos-pecas-2008.js`, `textos-injecao-2008.js`, `ficha-2008.js`, `passos-2008.js`, `fotos2008/` | O mesmo, para a CG 125 Fan 2008, a única com comando de varetas |
+| `motor-modelo-2009.js`, `textos-pecas-2009.js`, `textos-injecao-2009.js`, `ficha-2009.js`, `passos-2009.js`, `fotos2009/` | O mesmo, para a CG 125 Fan de 2009 a 2011, com comando no cabeçote, carburador e partida elétrica (ES) |
 | `alimentacao.js` | A aba do carburador (Pop 100) e da injeção (Pop 110i e Biz 125), feita com as peças do próprio motor |
 | `fontes/` | Letra do site (Archivo). Oswald e Inter ficam só para os desenhos do 3D das carenagens. Licença livre OFL |
 | `biblioteca-3d.js` | Three.js, que desenha o 3D no navegador |
 | `LICENCAS.txt` | Licenças das bibliotecas usadas |
 
-Para ver no computador, abra `index.html` com dois cliques e escolha o motor. Cada um também abre direto pelo endereço: `?moto=100`, `?moto=110`, `?moto=125`, `?moto=150`, `?moto=160` ou `?moto=2008` (CG 125 Fan 2008). Não precisa instalar nada.
+Para ver no computador, abra `index.html` com dois cliques e escolha o motor. Cada um também abre direto pelo endereço: `?moto=100`, `?moto=110`, `?moto=125`, `?moto=150`, `?moto=160`, `?moto=2008` ou `?moto=2009` (CG 125 Fan 2008 e 2009). Não precisa instalar nada.
 
 ## O que é medido e o que é estimado
 

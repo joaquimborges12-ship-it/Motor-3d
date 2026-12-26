@@ -12,7 +12,7 @@
      explica = para que serve;  sinais = o que o cliente percebe na moto */
 (function(){
 'use strict';
-const id=window.MOTO.id,biz=id==='125',carb=id==='100',bros=id==='150'||id==='160',vareta=id==='2008';
+const id=window.MOTO.id,biz=id==='125',carb=id==='100',bros=id==='150'||id==='160'||id==='2009',vareta=id==='2008';
 const OLEO=['Óleo do motor','sempre','Ele é escoado para abrir este lado do motor.'];
 const JUNTA='Junta usada não veda de novo.';
 window.SERVICOS=[
@@ -79,7 +79,7 @@ window.SERVICOS=[
  junto:{corrente:['sempre','Corrente nova em peça gasta dura pouco.'],'*':['confira','Olhe o conjunto todo com a tampa aberta.']},
  explica:'Ela liga o virabrequim ao comando e faz as válvulas abrirem na hora certa.',
  sinais:['Barulho de corrente do lado esquerdo do motor','Barulho mais forte com o motor frio','Motor perdendo força'],
- compara:[['coroa','Engrenagem','dentes','Os dentes afinam e a corrente fica com folga.'],['corrente','Corrente','ferrugem','Os elos se desgastam e a corrente fica mais comprida.'],...(id==='150'||id==='160'||biz?[['tensor','Tensor','sulco','A corrente cava um caminho na face de apoio.']]:[['rolete_tensor','Rolete do tensor','borracha','A borracha endurece, racha e cria folga.']])],
+ compara:[['coroa','Engrenagem','dentes','Os dentes afinam e a corrente fica com folga.'],['corrente','Corrente','ferrugem','Os elos se desgastam e a corrente fica mais comprida.'],...(bros||biz?[['tensor','Tensor','sulco','A corrente cava um caminho na face de apoio.']]:[['rolete_tensor','Rolete do tensor','borracha','A borracha endurece, racha e cria folga.']])],
  sempre:[['junta_esq',JUNTA],['junta_acionador',JUNTA],['arruela_haste','Entra nova quando o tensor é aberto.'],['oring_base','Entra novo quando a base do estator sai.']],
  confira:[['pinhao','Dente gasto embaixo come a corrente nova.'],['acionador_tensor','Deve empurrar firme e não voltar.'],['mola_tensor','Mola cansada deixa a corrente frouxa.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_lateral','Troque se estiver duro ou achatado.'],['retentor_vira','Com o rotor fora, é a hora de trocar.']],
  fora:[]},

@@ -47,13 +47,14 @@ const REGRAS=[
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
   // CG 125 Fan 2008: peças que as outras não têm
   ...(window.MOTO.id==='2008'?[[/^isolador$/,'plastico'],[/^(porcas?_|arruelas?_cab|arruela_paraf|placa_limit|prisioneiros?_)/,'zincado'],[/^(suporte_(balancins|retentor)|tampa_pinhao)/,'fundido'],[/^tubo_ar/,'chapa'],[/^(pinos_coroa|pino_guia_ar)/,'aco'],[/^anel_coroa/,'mola'],[/^(haste_|eixo_osc|eixo_comando)/,'aco'],[/^braco_osc/,'forjado'],[/^cabo_estator/,'borracha'],[/^tampao/,'fundido']]:[]),
-  // Carburador da Bros 150 KS e da Fan 2008
-  ...(window.MOTO.versao==='ks'||window.MOTO.id==='2008'?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
+  ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola']]:[]),
+  // Carburador da Bros 150 KS e das Fan
+  ...(window.MOTO.carbInclinado?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
     [/^(junta_cuba|anel_tampa|diafragma_ar|oring_)/,'borracha'],[/^alavanca_afogador/,'plastico'],[/^(afogador|placa_afogador)/,'chapa']]:[]),
   // Partida a pedal da Bros 150 KS e da Fan 2008
   ...(window.MOTO.pedalKS?[[/^retentor_mola_kick/,'nylon'],[/^(junta_pedal_partida|pedal_partida)/,'forjado'],[/^parafusos?_/,'zincado'],[/^(catraca|engrenagem_kick)/,'engrenagem']]:[]),
   // Peças que só existem na Bros 160
-  [/^medidor_oleo/,'plastico'],[/^tampa_pinhao/,window.MOTO.id==='150'?'fundido':'plastico'],[/^suporte_cabo/,'chapa'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
+  [/^medidor_oleo/,'plastico'],[/^tampa_pinhao/,window.MOTO.id==='150'||window.MOTO.id==='2009'?'fundido':'plastico'],[/^suporte_cabo/,'chapa'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
   [/^(carcaca|cabecote|cilindro|suporte_comando|bomba_oleo|acionador)/,'fundido'],[/^(tampa_(cab|dir|esq)|motor_partida)/,'fundido'],
   [/^(pistao|tampa_filtro|cubo_emb|plato|placa_acion)/,'usinado'],[/^rotor_filtro/,'usinado'],[/^campana/,'fundido'],
   [/^(rol_)/,'aco'],[/^(biela|garfo)/,'forjado'],[/^balancim/,'forjado'],[/^(balanceiro|comando|tambor|virabrequim)/,'escuro'],
