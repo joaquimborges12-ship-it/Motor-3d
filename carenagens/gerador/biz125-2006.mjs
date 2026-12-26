@@ -9,7 +9,7 @@ par('tampa_lateral','lateral',B.lateral(),30);poe('rabeta','rabeta',B.rabeta(),4
 poe('escudo','pintura',B.bico(),30);
 par('r_pisca_lente','vidro',B.pisca(),50);par('r_pisca_fundo','refletor_pisca',B.fundoPisca(),18);par('r_pisca_lampada','ambar',B.lampadaPisca(),30);par('r_pisca_borda','preto',B.bordaPisca(),50);
 for(const v of ['pa','pb'])poe('protetor_'+v,'plastico_cor',B.protetor(v),30);
-poe('chave','aluminio_claro',B.chaveBiz(),34);poe('gancho','plastico_cor',B.gancho(),40);poe('paraf_protetor','preto',B.parafProtetor(),34);
+poe('chave','aluminio_claro',B.chaveBiz(),34);poe('furo_chave','furo',B.furoChave(),34);poe('gancho','plastico_cor',B.gancho(),40);poe('paraf_protetor','preto',B.parafProtetor(),34);
 par('tampa_inferior','plastico_cor',B.tampaInferior(),30);
 poe('capa_farol_es','bico',B.capaFarol(),30);poe('capa_farol_ex','bico',B.capaFarol(true),30);
 poe('r_farol_lente','vidro',B.lenteFarol(),50);poe('r_farol_refletor','visor_farol',B.fundoFarol(),18);poe('r_farol_lampada','cromo',B.capaLampada(),30);poe('r_farol_borda','preto',B.bordaFarol(),50);

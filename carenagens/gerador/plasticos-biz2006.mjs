@@ -36,10 +36,18 @@ const inteiro=()=>peca(`c0 844,827,0;c1 854,779,0;c2 886,718,0;c3 880,665,0;c4 8
  [K('r2 r3 r4 r5 r6 r7',.9),K('f0 f1 f2 f3 t',1.8),K('s6 s5',.6),K('r6 r7',.6),K('f1 s3 s4 s5',.9)],{o0:1.2,t:3,h0:2,r0:1.2,tt:2},{espelha:true,aba:5,fora:()=>[-.8,.4,.3]});
 const JANELA=contorno([[868,520],[873,470],[862,404],[826,404],[778,426],[806,462]],14),RASGO=contorno([[880,527],[830,481],[777,431],[760,432],[737,446],[800,482]],4);
 const fura=l=>p=>{if(Math.abs(p[2])<72)return 99;const q=[p[0],p[1]],d=distancia(q,l)[0];return dentro(q,l)?-d:d};
-const abreDois=(l,v)=>{const m=abre(inteiro(),p=>p[2]<0?99:fura(l)(p),[.1,0,-1],v);return abre(m,p=>p[2]>0?99:fura(l)(p),[.1,0,1],v)};
+/* Os dois rebaixos dos joelhos, com a beirada de cima em arco, e o lombo do meio que nasce embaixo do gancho */
+const degrau=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const comJoelhos=m=>m.move(p=>{const y=p[1],z=Math.abs(p[2]);if(p[0]<740||y>700)return p;
+  const arco=(cz,r,topo)=>{const cy=topo-r;return r-(y>cy?Math.hypot(z-cz,y-cy):Math.abs(z-cz))};
+  const j=9*degrau(0,13,arco(138,57,655))*degrau(500,590,y),l=6*degrau(0,16,arco(0,48,688))*degrau(570,640,y);return [p[0]+j-l*.8,p[1]+l*.4,p[2]]});
+const abreDois=(l,v)=>{const m=abre(comJoelhos(inteiro()),p=>p[2]<0?99:fura(l)(p),[.1,0,-1],v);return abre(m,p=>p[2]>0?99:fura(l)(p),[.1,0,1],v)};
 export const protetor=ano=>ano==='pa'?abreDois(JANELA,11):abreDois(RASGO,9);
-export const chaveBiz=()=>torno([896,811,106],uni([-.85,-.27,.46]),[[26,-10],[26,3],[23,6],[19,6],[18,3],[16,3],[15,6],[5,6],[4,3],[0,3]],44);
-export function parafProtetor(){const m=new Malha();for(const s of [1,-1])for(const [x,y,z,d] of [[917,668,101,[-.6,.3,.72]],[979,700,178,[-.55,.2,.8]],[660,420,106,[0,0,1]],[838,232,163,[0,0,1]]])m.junta(torno([x,y,z*s],uni([d[0],d[1],d[2]*s]),[[9.5,-6],[9.5,1.4],[7.6,2.4],[5.4,2.4],[4.8,.5],[0,.5]],26));return m}
+/* Chave: disco liso de aço, com o miolo em cima e a trava do banco embaixo */
+const CH=[896,811,106],CN=uni([-.85,-.27,.46]),noDisco=(u,h=0)=>{const w=[-CN[1],CN[0],0],l=Math.hypot(...w);return CH.map((c,i)=>c-w[i]/l*u+CN[i]*h)};
+export const chaveBiz=()=>junta(torno(CH,CN,[[29,-10],[29,2],[27.6,3.4],[25,3.4],[24.4,2.6],[0,2.6]],56),torno(noDisco(9),CN,[[9,2],[9,6],[8,7],[5.6,7],[5,4],[0,4]],30),torno(noDisco(-13),CN,[[6.6,2],[6.6,5],[5.6,6],[0,6]],24));
+export const furoChave=()=>junta(torno(noDisco(9),CN,[[5.2,4.2],[0,4.4]],24),torno(CH,CN,[[31.5,-6],[31.5,1],[29,1],[29,-6]],56));
+export function parafProtetor(){const m=new Malha();for(const s of [1,-1])for(const [x,y,z,d] of [[930,795,144,[-.72,.15,.68]],[917,668,101,[-.6,.3,.72]],[979,700,178,[-.55,.2,.8]],[660,420,106,[0,0,1]],[838,232,163,[0,0,1]]])m.junta(torno([x,y,z*s],uni([d[0],d[1],d[2]*s]),[[9.5,-6],[9.5,1.4],[7.6,2.4],[5.4,2.4],[4.8,.5],[0,.5]],26));return m}
 export const gancho=()=>junta(caixa([872,735,0],[14,30,26],3),tubo([[866,734,0],[850,727,0],[842,714,0],[846,701,0],[856,698,0]],4.5,{lados:14,passo:3}));
 
 /* ---------- Lateral pintada: vinco comprido da lanterna até a ponta da frente ---------- */
