@@ -112,18 +112,38 @@ export function rabetaCentral(){
   return casco({...g,vincos:[[seq('b',0,3),1.2]],nivel:3,espelha:true,meio:.5,aba:4,fora:p=>[0,1,0]});
 }
 
-/* ---------- Para-lama dianteiro: frente com os dois ombros e as lâminas, e a parte de trás junto ao pneu ---------- */
-export function paralama(){
-  const h=[tf(2408,1370,84),tf(2500,1362,81),tf(2600,1370,74),tf(2720,1394,66),tf(2850,1440,54),tf(2925,1477,41),[1480,563,30]],meio=curva([[1150,611],[1165,617],[1215,630],[1262,637],[1310,641],[1355,637],[1410,619],[1460,595],[1503,569]]),cx=[1168,1229,1291,1349,1417,1466,1503],P={},Y=p=>[p[0],p[1]+10,p[2]];h.forEach((p,i)=>{if(i<6)h[i]=Y(p)});
-  h.forEach((p,i)=>{P['h'+i]=p;P['c'+i]=[cx[i],meio(cx[i]),0];const X=mix(cx[i],p[0],.4);P['a'+i]=[X,mix(meio(X),p[1],i>5?.3:.08)+(i<6?1.5:0),p[2]*.52]});
-  for(const [k,p] of Object.entries({j:tf(2580,1404,92),k2:tf(2632,1468,93),k3:tf(2706,1467,79),k4:tf(2805,1470,66),q0:tf(2441,1394,97),q1:tf(2446,1442,105),q2:tf(2524,1456,107),q3:tf(2612,1482,99),b0:tf(2413,1488,107),b1:tf(2455,1600,114),b2:tf(2474,1598,114),b3:tf(2540,1534,107)}))P[k]=Y(p);
-  const Fa=[];for(let i=0;i<6;i++)Fa.push(['c'+i,'c'+(i+1),'a'+(i+1),'a'+i],['a'+i,'a'+(i+1),'h'+(i+1),'h'+i]);
-  Fa.push(['h0','h1','j','q0'],['q0','j','q2','q1'],['h1','h2','j'],['j','k2','q3','q2'],['h2','h3','k3','j'],['j','k3','k2'],['h3','h4','k4','k3'],['h4','h5','k4'],['q1','q2','b3','b0'],['q2','q3','b3'],['b0','b3','b2','b1']);
-  const f=casco({pontos:P,faces:Fa,vincos:[[seq('h',0,5),2.2],[['h1','j','k2'],2.5],[['q1','q2','q3'],1.8],[['a2','a3','a4'],.6]],cantos:{b1:9,b2:3,h0:3,c0:3,c6:1,h6:1,k2:9,q3:2,q0:3,q1:2},nivel:4,espelha:true,aba:3,fio:0,fora:p=>[0,1,0]});
-  const C=[1315,306],q=[[184,326],[172,338],[156,346],[140,347],[126,345],[112,343]],pol=(a,r,z)=>[C[0]+r*Math.cos(a*Math.PI/180),C[1]+r*Math.sin(a*Math.PI/180),z],zz=[52,58,62,64,65,66];
-  const r=linhas({c:q.map(([a,r])=>pol(a,r,0)),a:q.map(([a,r],i)=>pol(a,r-1,zz[i]*.62)),h:q.map(([a,r],i)=>pol(a,r-7,zz[i])),e:q.map(([a,r],i)=>pol(a+(i?0:-2),r-(i?34:20),zz[i]+7))});
-  const tr=casco({...r,vincos:[[seq('h',0,5),1]],cantos:{e0:2},nivel:3,espelha:true,aba:2,fio:0,fora:p=>[p[0]-C[0],p[1]-C[1],0]});
-  return J(f,tr);
+/* ---------- Para-lama dianteiro de 2016 a 2024: frente com as duas orelhas, a gola em U no meio, as lâminas do lado, e a parte de trás que passa entre as bengalas ---------- */
+export function pontosParalama(){
+  const P={m:[1271.6,580.1,97.5],
+    h0:[1189.5,618.5,91.6],h1:[1245.1,620.2,84.4],h2:[1300.6,610.4,83.5],h3:[1362.3,600.3,75.4],h4:[1425.5,581.7,67.8],h5:[1456.9,569.3,58.3],h6:[1476.2,559.5,50.5],
+    c0:[1301.9,639.6,0],c1:[1331.8,635.4,0],c2:[1364.5,629.4,0],c3:[1402.4,620.7,0],c4:[1442.5,607.4,0],c5:[1476.9,587.9,0],c6:[1508,564,0],
+    a0:[1286.4,638.2,38.9],a1:[1302.2,637.8,50.2],a2:[1341.9,630.8,45.6],a3:[1388.1,621.5,40.6],a4:[1436.1,604.3,34.8],a5:[1468.3,586.8,32.7],a6:[1497.2,563.1,29.3],
+    v:[1224.7,638.9,53.4],
+    o:[1174.5,636,71.8],
+    j:[1285.8,596.4,94.8],
+    k2:[1317.7,555.7,84.4],k3:[1357.6,559.7,74.9],k4:[1411.9,561.4,70.2],k5:[1450,560,61.9],
+    q0:[1202.1,598.9,94.1],q1:[1206.2,562.8,106],q2:[1266.7,565.1,108.9],q3:[1308.6,546.6,93.5],
+    b0:[1196.4,556.6,104.4],b1:[1231.8,503.5,106.9],b2:[1241.5,505.2,107.1],b3:[1278.7,526.9,100.6]},
+  /* parte de trás: meio, ombro e beirada, da gola até a ponta redonda atrás do pneu */
+    r={c:[[1302,628.9,0],[1225.7,626.3,0],[1160.9,607,0],[1102.4,576.7,0],[1050.9,527.3,0],[1000.6,449.8,0],[984.3,354.9,0],[983.4,275.4,0]],
+    h:[[1296,620.9,58.1],[1217.7,620.8,62],[1149.8,605.1,62.8],[1103.6,565.3,59.2],[1052.9,520,62.1],[1012.3,444.5,53.2],[992.9,353.7,54.6],[989.1,279.6,33.9]],
+    e:[[1235.4,549.9,64.9],[1192,523.3,65.6],[1161.5,506,68.6],[1135.2,506.7,67.8],[1088.2,470,63.7],[1041.2,408.7,57.9],[1015.9,344.8,52.7],[996,296.3,47]],
+    a:[[1301.1,627.6,34.8],[1223.9,623.8,36.5],[1156.8,606.5,37.5],[1101.1,577.3,36.8],[1050.2,526,38.7],[1001.3,450.2,36],[986.7,354.7,32.7],[982.7,276.8,14.3]]};
+  return {P,r}}
+export function paralama({P,r}=pontosParalama()){
+  const Fa=[['a0','a1','h1','v'],['v','h1','h0','o'],['c0','c1','a1','a0']];for(let i=1;i<6;i++)Fa.push(['c'+i,'c'+(i+1),'a'+(i+1),'a'+i],['a'+i,'a'+(i+1),'h'+(i+1),'h'+i]);
+  Fa.push(['h0','h1','j'],['h0','j','q0'],['q0','j','m'],['q0','m','q2','q1'],['h1','h2','j'],['j','k2','m'],['m','k2','q3','q2'],['h2','h3','k3','j'],['j','k3','k2'],['h3','h4','k4','k3'],['h4','h5','k5','k4'],['h5','h6','k5'],['q1','q2','b3','b0'],['q2','q3','b3'],['b0','b3','b2','b1']);
+  const f=casco({pontos:P,faces:Fa,vincos:[[seq('h',0,3),.65],[['h3','h4'],.3],[['h0','j','k2'],2.6],[['q1','q2','q3'],2]],cantos:{b1:9,b2:3,h0:3,o:3,q0:3,q1:2,q3:1},nivel:4,espelha:true,aba:3,fio:0,fora:p=>[0,1,0]});
+  const C=[1315,306],tr=casco({...linhas({c:r.c,a:r.a,h:r.h,e:r.e}),vincos:[[seq('h',0,6),.9]],cantos:{e3:2,e0:3},nivel:4,espelha:true,aba:2.5,fio:0,fora:p=>[p[0]-C[0],p[1]-C[1],p[2]*2]});
+  /* parede de dentro da gola e das orelhas, que desce até a parte de trás */
+  const g=linhas({c:[P.c0,P.a0,P.v,P.o,P.h0,P.q0].map(p=>[p[0]+.5,p[1]-1.5,p[2]]),b:[[1300,626,0],[1287,624,34],[1222,617,58],[1177,602,64],[1186,585,72],[1204,574,70]]});
+  const gola=casco({...g,cantos:{c3:2,c4:9,b4:3,c5:9,b5:9},nivel:3,espelha:true,aba:2,fio:0,fora:p=>[-1,0,-p[2]*.01]});
+  /* ressalto de trás com o furo redondo do segundo parafuso: abre a chapa e cobre a abertura com o ressalto, que desce até a beirada */
+  const H=[1134,537],perto=(m,x,y)=>{let w=0,z=0;for(const p of m.v){if(p[2]<20)continue;const q=1/((p[0]-x)**2+(p[1]-y)**2+4)**2;w+=q;z+=q*p[2]}return z/w},chapaT={v:tr.v.map(p=>[...p])};
+  const abre=tr.t.filter(t=>!t.every(k=>Math.abs(tr.v[k][2])>20&&Math.hypot(tr.v[k][0]-H[0],tr.v[k][1]-H[1])<13));tr.t=abre;
+  const borda=(g,d)=>{const c=Math.cos(g),n=Math.sin(g);return n>0?16+d:Math.min((16+d)/Math.max(Math.abs(c),1e-6),(29+d*.3)/Math.max(-n,1e-6))},voltas=[[3,-2.5],[1.2,1.6],[0,2.8],['c',2.8,8.6],['c',2,7.4],['c',-9,7.2]],apoio=new Malha();
+  for(const s of [1,-1])apoio.junta(grade((a,b)=>{const [d,h,rc]=voltas[Math.round(a*(voltas.length-1))],g=b*2*Math.PI*s,R=d==='c'?rc:borda(g,d),x=H[0]+R*Math.cos(g),y=H[1]+R*Math.sin(g);return [x,y,s*(perto(chapaT,x,y)+h)]},voltas.length-1,72));
+  return J(f,tr,gola,apoio);
 }
 
 /* ---------- Frente ---------- */
