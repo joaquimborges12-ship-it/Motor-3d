@@ -7,6 +7,7 @@ import {G25 as G,fioAba25,avessoParalama25,aba25,banco25,bico25,centro25,cobertu
 import {rolante} from './resto.mjs';
 import {escape2025} from './escape2025.mjs';
 import {TROCA_ESC} from './escape160.mjs';
+import {painelK1s} from './painel160.mjs';
 import {laterais160,TROCA_LAT} from './laterais160.mjs';
 import {bocal160} from './bocal160.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z]; // foto da 2015, só para o que não é carenagem
@@ -79,6 +80,6 @@ poe('luz_placa','preto',placa([[-326,836],[-300,845],[-250,848],[-246,828],[-288
 poe('refletor','lente_vermelha',tronco([-287,798,0],[-280,758,0],33,33,3.4,3.4));
 poe('placa','placa_moto',tronco([-307,746,0],[-379,620,0],98,98,1.2,1.2));
 
-const fora=p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id);
-pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,canela:'preto_brilho',espelho:'angular',apoioGarupa:false,escora:false,recuoPainel:[14,8],tamPisca:1.32,piscas:[['f',[1089,1084],156,1],['t',[-189,928],144,-1]]}).filter(fora),...[...laterais160(),...escape2025(p3)].map(a=>solta(...a)));
+const fora=p=>!/^r_(painel|visor_painel)$/.test(p.id)&&!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id);
+pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,canela:'preto_brilho',espelho:'angular',apoioGarupa:false,escora:false,guidaoMat:'fundido_liso',tamPisca:1.32,piscas:[['f',[1089,1084],156,1],['t',[-189,928],144,-1]]}).filter(fora),...[...painelK1s({centro:[1030,1106],inclina:-.82}),...laterais160(),...escape2025(p3)].map(a=>solta(...a)));
 await grava('bros160-2025',pecas,/^aba|^tampa_lateral|^cobertura_tanque|^paralama_dianteiro/,true);
