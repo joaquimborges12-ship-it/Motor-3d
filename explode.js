@@ -30,6 +30,7 @@ const PARTES=[
 function doEixo(peca,lado){for(const s of window.PASSOS.servicos.find(s=>s.id==='cambio').passos){const t=typeof s==='object'&&s.s||'',g=t.split('|').map(x=>x.trim());
   if(g.length>5&&new RegExp('\\b'+peca+'\\b').test(t)&&!/eixo_/.test(t))return g.filter(x=>x.startsWith(lado+'>')).map(x=>x.slice(2)).reverse().join(' | ')}return ''}
 const LADO_KICK=window.MOTO.pedalKS?'D':'E';
+const SO_PEDAL=DEITADO?[0,170,0]:[0,250,0];   // na parte Câmbio, o eixo e o pedal ficam fora da linha dos dois eixos
 const FILAS=[
  // Virabrequim no meio, com as duas metades da carcaça
  {l:'virabrequim biela chaveta chaveta1 chaveta2'},
@@ -46,7 +47,7 @@ const FILAS=[
  {de:'balancim_adm',d:'E',l:'rolete_adm'},{de:'balancim_esc',d:'E',l:'rolete_esc'},
  {de:'suporte_comando cabecote',d:'D',l:'eixo_bal_adm eixo_bal_esc'},{de:'eixo_bal_adm',d:'C',l:'trava_eixo_adm trava_eixo_esc'},
  {de:'suporte_comando cabecote',d:'C',livre:'suporte_comando',l:'$prisAlto | arruela_cab* | porca_cab*'},
- {de:'suporte_comando cabecote',d:'C',todo:1,livre:'prisioneiro* porca_cab* balancim_* regulagem_* retentor_adm retentor_esc mola_* prato_* trava_adm* trava_esc*',l:'junta_tampa | tampa_cabecote | borracha_tampa* coxim* | parafuso_tampa parafuso_tampa1 parafuso_tampa2'},
+ {de:'suporte_comando cabecote',d:'C',todo:1,livre:'prisioneiro* porca_cab* balancim_* regulagem_* retentor_adm retentor_esc mola_* prato_* trava_adm* trava_esc*',l:parte=>(parte?'+120 ':'')+'junta_tampa | tampa_cabecote | borracha_tampa* coxim* | parafuso_tampa parafuso_tampa1 parafuso_tampa2'},
  {de:'cabecote',d:'A',livre:'mola_adm* prato_adm trava_adm* regulagem_adm',l:'oring_val_adm oring_valvula_adm | tampa_val_adm tampa_valvula_adm'},{de:'cabecote',d:DEITADO?'C':'F',todo:DEITADO,livre:'mola_esc* prato_esc trava_esc* regulagem_esc porca_reg_esc',l:'oring_val_esc oring_valvula_esc | tampa_val_esc tampa_valvula_esc'},
  {de:'cilindro',d:'C',mais:[60,0,0],l:'parafuso_lat1 parafuso_lat2'},
  // Comando e corrente, para a esquerda
@@ -62,7 +63,7 @@ const FILAS=[
  {de:'cabecote',d:'V',l:'vela | cachimbo | cabo_vela'},
  {de:'cabecote',d:'S',mais:DEITADO?[-150,60,0]:[0,0,0],l:'junta_escape'},{de:'cabecote',d:'S',mais:DEITADO?[190,110,0]:[-190,-40,0],so:DEITADO?[0,0,0]:[-120,-60,0],l:'sensor_o2 sensor_oxigenio'},{de:'cabecote',d:'D',l:'protetor_o2 | paraf_protetor_o2'},
  {de:'cabecote',d:'E',l:'junta_pair | tubo_pair'},
- {de:DEITADO?'cilindro':'cabecote',d:DEITADO?'E':'T',l:'arruela_eot | sensor_temperatura | protetor_eot | paraf_protetor_eot'},
+ {de:DEITADO?'cilindro':'cabecote',d:DEITADO?'E':'T',so:DEITADO?[0,0,0]:[-60,-190,0],l:'arruela_eot | sensor_temperatura | protetor_eot | paraf_protetor_eot'},
  {de:'cilindro',d:'E',l:'suporte_escudo_esq | borracha_suporte_esq | bucha_suporte_esq | parafuso_suporte_esq'},{de:'cilindro',d:'D',l:'suporte_escudo_dir | borracha_suporte_dir | bucha_suporte_dir | parafuso_suporte_dir'},
  // Alimentação
  {de:'cabecote',d:'I',mais:DEITADO?[-250,150,0]:[230,210,0],l:'oring_isolador oring_coletor | isolador | oring_coletor2 bracadeira | coletor | parafusos_coletor abracadeira'},
@@ -78,11 +79,11 @@ const FILAS=[
  {de:'carburador',d:'E',l:'diafragma_ar | mola_ar | tampa_ar'},{de:'carburador',d:DEITADO?'D':'T',l:'afogador'},{de:'carburador',d:'E',l:'alavanca_afogador | placa_afogador'},{de:'carburador',d:'A',l:'parafuso_afogador'},
  {de:'carburador',d:window.MOTO.pedalKS?'B':'E',l:'oring_mistura | arruela_mistura | mola_mistura | parafuso_mistura'},{de:'carburador',d:window.MOTO.pedalKS?'D':'E',l:'oring_lenta | parafuso_lenta'},
  // Lado direito: ponta do virabrequim, embreagem, balanceiro, bomba e a tampa
- {de:'carcaca_dir',d:'D',l:'+170 motora_bomba pino_motora_bomba | eng_motora | eng_primaria | colar_primaria colar_filtro | $tambor | rotor_filtro | porca_filtro | junta_filtro | tampa_filtro | passagem_oleo | mola_passagem'},
+ {de:'carcaca_dir',d:'D',so:parte=>/embreagem|lubrificacao/.test(parte)&&P.carcaca_centrifuga?[0,150,0]:[0,0,0],l:'+170 motora_bomba pino_motora_bomba | eng_motora | eng_primaria | colar_primaria colar_filtro | $tambor | rotor_filtro | porca_filtro | junta_filtro | tampa_filtro | passagem_oleo | mola_passagem'},
  {de:'carcaca_dir',d:'D',l:'+70 colar_balanceiro | bucha_balanceiro | eng_movida chaveta3 | mola_am* borracha1 borracha2 | arruela_bal_b | mola_encosto | arruela_bal_a | anel_elastico_bal | contrapeso_a | arruela_porca_bal | porca_balanceiro'},
  {de:'carcaca_dir',d:'D',mais:[-20,-120,0],l:'tela_oleo'},{de:'carcaca_dir',d:'D',mais:[0,-90,0],l:'+120 '+(P.corpo_bomba?'pino_bomba engrenagem_bomba | placa_bomba | eixo_bomba | rotor_interno | rotor_externo | corpo_bomba | presilha_bomba':'eixo_bomba | rotor_interno | rotor_externo | bomba_oleo tampa_bomba | engrenagem_bomba')},
  {de:'carcaca_dir',d:'D',l:'+60 placa_rol1 placa_rol2 | colar_primario | guia_campana | campana | arruela_campana | plato | disco1 | separador1 | disco2 | separador2 | disco3 | separador3 | disco4 | separador4 | disco5 | mola_judder | assento_judder | cubo_embreagem | arruela_embreagem | porca_embreagem | mola_emb* | placa_acionador | rol_6003 rol_embreagem | placa_came | acionador_esferas mola_acionador | placa_ajuste | parafuso_ajuste | haste_acionador receptor_embreagem | separador_oleo | paraf_separador'},
- {de:'carcaca_dir',d:'D',mais:[0,-150,0],l:'+60 mola_posicionador | arruela_posicionador | braco_posicionador | parafuso_posicionador | estrela | prato_estrela | parafuso_estrela | pino_seletor | mola_seletor garra_mudanca | eixo_pedal | alavanca_embreagem | mola_freio | freio_embreagem | arruela_freio | presilha_freio'},
+ {de:'carcaca_dir',d:'D',mais:[0,-150,0],so:SO_PEDAL,l:'+60 mola_posicionador | arruela_posicionador | braco_posicionador | parafuso_posicionador | estrela | prato_estrela | parafuso_estrela | pino_seletor | mola_seletor garra_mudanca | eixo_pedal | alavanca_embreagem | mola_freio | freio_embreagem | arruela_freio | presilha_freio'},
  {de:'carcaca_dir haste_acionador receptor_embreagem',d:'D',livre:'mola_passagem tampa_filtro haste_acionador receptor_embreagem porca_balanceiro engrenagem_bomba presilha_bomba eixo_pedal presilha_freio parafuso_ajuste placa_acionador',l:'junta_dir pino_dir* | rol_ponta | tampa_dir | protetor_dir | parafusos_tampa_dir suporte_cabo | retentor_kick | junta_pedal_partida | pedal_partida | borracha_pedal_partida'},
  {de:'junta_pedal_partida',d:'B',l:'arruela_pedal_partida | trava_pedal_partida'},{de:'carcaca_dir',d:'D',l:'placa_kick injetor_oleo'},{de:'tampa_dir',d:'D',l:'anel_ajuste | porca_ajuste'},
  {de:'tampa_dir',d:'A',l:'oring_medidor | medidor_oleo'},{de:'tampa_dir haste_acionador receptor_embreagem placa_acionador',d:'A',l:'mola_retorno_braco | retentor_braco | braco_embreagem'},
@@ -91,11 +92,11 @@ const FILAS=[
  {de:'carcaca_esq',d:'E',livre:'corrente',l:'oring_base | base_estator | retentor_vira | $estatorAntes | rolamento_agulhas | partida_movida | roda_livre | rolete_livre mola_livre roletes_livre molas_livre guias_mola_livre | placa_livre | paraf_livre | rotor | arruela_rotor | porca_rotor'},
  {de:'carcaca_esq',d:'E',l:'partida_intermediaria | eixo_intermediaria | colar_intermediaria'},{de:'carcaca_esq',d:'E',l:'eixo_redutora | partida_redutora | bucha_redutora'},
  {de:'carcaca_esq',d:'E',livre:'porca_rotor colar_intermediaria bucha_redutora',l:'paraf_estator | placa_chicote chicote_alternador sensor_pulso gerador_pulsos | estator | junta_esq pino_esq* | tampa_esq | parafusos_tampa_esq abracadeira_eot oring_32 oring_14 oring_30 | tampao_32 tampao_14 tampao_30'},
- {de:'carcaca_esq',d:'E',mais:[0,DEITADO?-110:110,0],l:'retentor_saida | pinhao_saida | placa_pinhao | guia_pinhao buchas_tampa_pinhao | tampa_pinhao | paraf_tampa_pinhao parafusos_pinhao'},
- {de:'carcaca_esq',d:'E',todo:1,livre:'rotor porca_rotor',l:'pedal'},
- {de:'carcaca_esq',d:'E',mais:[60,-140,0],l:'contato_marcha | interruptor_neutro interruptor_marcha | paraf_neutro placa_interruptor | parafuso_interruptor'},
+ {de:'carcaca_esq',d:'E',mais:[0,DEITADO?-110:110,0],so:parte=>parte==='cambio'?[215,-120,0]:[0,0,0],l:'retentor_saida | pinhao_saida | placa_pinhao | guia_pinhao buchas_tampa_pinhao | tampa_pinhao | paraf_tampa_pinhao parafusos_pinhao'},
+ {de:'carcaca_esq',d:'E',todo:1,so:SO_PEDAL,livre:'rotor porca_rotor',l:'pedal'},
+ {de:'carcaca_esq',d:'E',mais:[60,-140,0],so:[190,-210,0],l:'contato_marcha | interruptor_neutro interruptor_marcha | paraf_neutro placa_interruptor | parafuso_interruptor'},
  {de:'virabrequim',mais:DEITADO?[0,0,130]:[-230,130,0],l:'motor_partida'},{de:'motor_partida',d:'E',l:'oring_partida | pinhao_partida pinhao_arranque'},
- {de:DEITADO?'carcaca_esq':'carcaca_dir',d:DEITADO?'VS':'A',mais:DEITADO?[0,0,0]:[-70,0,0],l:'oring_velocidade | sensor_velocidade | parafuso_velocidade'},
+ {de:DEITADO?'carcaca_esq':'carcaca_dir',d:DEITADO?'VS':'A',mais:DEITADO?[0,0,0]:[-70,0,0],so:DEITADO?[0,0,120]:[0,0,0],l:'oring_velocidade | sensor_velocidade | parafuso_velocidade'},
  {de:'carcaca_dir carcaca_esq',d:'B',l:'arruela_dreno | bujao_dreno'},
  // Balanceiro e câmbio, que moram entre as duas metades: descem para um lugar livre
  {de:'virabrequim',mais:[0,-120,0],l:'balanceiro'},{de:'balanceiro',d:'E',l:'rol_bal1 | contrapeso_b | arruela_bal_esq | porca_bal_esq'},{de:'balanceiro',d:'D',l:'rol_bal0'},
@@ -136,16 +137,17 @@ function medida(u,k){const g=u.med||(u.med={});return g[k]||(g[k]=quadro(k).map(
 const cobre=(a,oa,b,ob,k)=>{const q=quadro(k),x=medida(a,k),y=medida(b,k);for(let i=1;i<9;i++){const e=q[i],sa=oa.dot(e),sb=ob.dot(e);if(x[i][0]+sa>=y[i][1]+sb-1||y[i][0]+sb>=x[i][1]+sa-1)return false}return true};
 const vao=(u,k)=>{const m=medida(u,k)[0];return limita(8+(m[1]-m[0])*.2,9,24)};
 
+const ABRE_CARCACA=100;   // quando só a carcaça aparece, as metades e as tampas ficam longe o bastante para mostrar a face de cada uma
 function arruma(parte){ // devolve, para cada unidade, até onde ela vai
   const uso=parte?U.filter(u=>u.parte===parte):U,por=new Map(),L=new Map();for(const u of uso){const c=chave(u);if(!por.has(c))por.set(c,[]);por.get(c).push(u)}
   const lista=t=>t.split(/\s+/).filter(Boolean).flatMap(x=>x[0]==='$'?lista(JUNTOS[x]):x.endsWith('*')?[...por].filter(([k])=>k.startsWith(x.slice(0,-1))).flatMap(([,l])=>l):por.get(x)||[]).filter(u=>!u.dono);
   const poe=(u,o)=>L.set(u,o);
   for(const f of FILAS){const k=f.d||'C',d=RUMO[k],refs=lista(f.de||'').filter(u=>L.has(u)),base=refs[0]?L.get(refs[0]).off.clone():V(0,0,0);
-    const leva=parte?f.so:f.mais;if(leva)base.addScaledVector(RUMO.E,leva[0]).addScaledVector(C,leva[1]).addScaledVector(N,leva[2]);
+    const leva=parte?typeof f.so==='function'?f.so(parte):f.so:f.mais;if(leva)base.addScaledVector(RUMO.E,leva[0]).addScaledVector(C,leva[1]).addScaledVector(N,leva[2]);
     const livre=lista(f.livre||'').filter(u=>L.has(u)),postas=[...refs,...livre];let s=0;
     // O parafuso que prende a peça de onde a fila sai também ocupa lugar.
-    const passos=(typeof f.l==='function'?f.l():f.l).replace(/\$tambor/,()=>JUNTOS.$tambor).split('|').map(p=>Object.assign(lista(p.replace(/\+\d+/,'')),{mais:+(/\+(\d+)/.exec(p)||[])[1]||0})),ordem=f.x?passos[0].sort((a,b)=>a.c.dot(d)-b.c.dot(d)).map(u=>[u]):passos;
-    for(const p of ordem){const us=p.filter(u=>!L.has(u));if(!us.length)continue;const folga=p.mais||0;   // +70 = pelo menos 70 mm além da peça anterior
+    const passos=(typeof f.l==='function'?f.l(parte):f.l).replace(/\$tambor/,()=>JUNTOS.$tambor).split('|').map(p=>Object.assign(lista(p.replace(/\+\d+/,'')),{mais:+(/\+(\d+)/.exec(p)||[])[1]||0})),ordem=f.x?passos[0].sort((a,b)=>a.c.dot(d)-b.c.dot(d)).map(u=>[u]):passos;
+    for(const p of ordem){const us=p.filter(u=>!L.has(u));if(!us.length)continue;const folga=Math.max(p.mais||0,parte==='carcaca'&&p.some(u=>/^(carcaca_|tampa_)/.test(u.k)&&!u.dono)?ABRE_CARCACA:0);   // +70 = pelo menos 70 mm além da peça anterior
       if(!f.d){us.forEach(u=>poe(u,{off:base.clone(),d:V(0,0,0),de:base}));postas.push(...us);continue}
       for(const u of us){const m=medida(u,k)[0],o=_w.copy(base).addScaledVector(d,s);
         for(const b of postas){const ob=L.get(b).off;if(f.todo&&livre.includes(b)||cobre(u,o,b,ob,k))s=Math.max(s,medida(b,k)[0][1]+ob.dot(d)-m[0]-base.dot(d)+(ENTRA[chave(b)]?.[k]&&!u.parafuso?ENTRA[chave(b)][k]:Math.max(folga,vao(u,k),vao(b,k))))}}
@@ -216,7 +218,7 @@ const bot=(pai,txt,cl,f)=>{const b=cria('button',pai,txt,cl);b.type='button';b.o
 const SETA='<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 function desenha(){painel.textContent='';const u=E.sel;painel.classList.toggle('com-peca',!!u);
   if(u){const v=bot(painel,null,'volta',()=>vaiPara(E.parte,null));v.innerHTML=SETA;v.append(E.parte?nomeParte(E.parte):'Todas as partes');
-    const f=cria('div',painel,null,'ex-ficha');f.setAttribute('aria-live','polite');cria('p',f,nomeParte(u.parte),'nota');cria('h2',f,desm.nome(u));
+    const f=cria('div',painel,null,'ex-ficha');f.setAttribute('aria-live','polite');if(E.parte!==u.parte)cria('p',f,nomeParte(u.parte),'nota');cria('h2',f,desm.nome(u));
     if(u.x&&!u.de){if(u.x.t)cria('p',f,u.x.t);if(u.x.qtd>1)cria('p',f,u.x.qtd+' no motor','nota')}
     if(u.x)bot(f,u.de?'Ver a peça que ele prende':'Ver a peça','seta-vai',()=>app.abrePeca(u.x));return}
   cria('h2',painel,'Vista explodida');cria('p',painel,'Escolha uma parte para ver de perto, ou toque em uma peça.');
