@@ -30,57 +30,45 @@ for(const r of Q.tb_borboleta.ps)for(const o of [r.o,r.face])if(o)o.rotation.x=-
 const ITENS=window.INJ_ITENS,porId={},itemDaPeca={};
 for(const x of ITENS){x.lista=x.ids.split(' ');porId[x.id]=x}
 // A peça tocada abre o item mais específico (o que tem menos peças).
-for(const x of [...ITENS].sort((a,b)=>b.lista.length-a.lista.length))for(const k of x.lista)for(const r of Q[k].ps){itemDaPeca[r.p.id]=x;r.p.n=x.n}
+for(const x of [...ITENS].sort((a,b)=>b.lista.length-a.lista.length))if(!x.motor)for(const k of x.lista)for(const r of Q[k].ps){itemDaPeca[r.p.id]=x;r.p.n=x.n}
 for(const r of Q.tb_sensores.ps){itemDaPeca[r.p.id]=porId.sensores;r.p.n=porId.sensores.n}
 for(const k in window.INJ_OUTRAS)for(const r of Q[k].ps)r.p.n=window.INJ_OUTRAS[k];
 
 /* ---------- O que aparece ---------- */
-const J={modo:'inteiro',item:null,explode:0};
+const J={modo:'inteiro',item:null,explode:0,aba:'pecas'};
+const longe=()=>!!J.item&&!!J.item.motor;   // sensores que ficam longe do corpo do acelerador aparecem no motor inteiro
 const SEN_LADO=new Set('tb_sensores tb_iat tb_map tb_anel_sensores tb_paraf_sensores'.split(' '));
 const aceita=q=>q.d.conj!=='moto'&&!(q.d.so&&J.modo!=='solto')&&!(J.modo==='corte'&&SEN_LADO.has(q.d.id));
-function alvos(){const sel=J.item&&new Set(J.item.lista),cor=J.modo==='corte';
-  for(const id in P){const r=P[id],q=r.inj,ok=!!q&&aceita(q),aceso=ok&&!!sel&&sel.has(q.d.id);r.alvo=ok?1:0;
+function alvos(){const sel=J.item&&new Set(J.item.lista),cor=J.modo==='corte'&&!longe();
+  for(const id in P){const r=P[id],q=r.inj,ok=!!q&&aceita(q),aceso=(ok||longe())&&!!sel&&sel.has(q?q.d.id:id);r.alvo=longe()?(aceso?1:.09):ok?1:0;
     const usa=!!q&&cor&&!!r.cort;if(q){r.o.geometry=usa?r.cort:r.int;if(cor&&q.d.corta&&!r.cort)r.alvo=0}
     if(r.face)r.face.visible=usa&&ok;r.mat.clippingPlanes=[];r.mat.side=usa?T.DoubleSide:T.FrontSide;
     for(const m of [r.mat,q&&r.face&&r.face.material])if(m){m.emissive.set(aceso?'#ff9500':0);m.emissiveIntensity=aceso?.3:0}
     r.mat.needsUpdate=true}
   arruma()}
 // O corpo do acelerador fica reto quando está sozinho na tela, e volta ao lugar nas outras abas.
-function arruma(){const aqui=S.tela==='injecao';gCorpo.rotation.x=aqui?0:INCL;if(aqui)return;J.explode=0;
+function arruma(){const aqui=S.tela==='injecao'&&!longe();gCorpo.rotation.x=aqui?0:INCL;if(aqui)return;J.explode=0;
   for(const k in Q){Q[k].fora.position.set(0,0,0);for(const r of Q[k].ps){r.o.geometry=S.tela==='tempos'&&r.cort?r.cort:r.int;if(r.face)r.face.visible=S.tela==='tempos'&&r.alvo>0}}}
-function passo(dt){const ex=J.modo==='solto'?1:0;J.explode=parado?ex:J.explode+limita(ex-J.explode,-dt*2.2,dt*2.2);poeSolto(suave(J.explode))}
+const alvo=()=>J.modo==='solto'&&!longe()?1:0;
+function passo(dt){const ex=alvo();J.explode=parado?ex:J.explode+limita(ex-J.explode,-dt*2.2,dt*2.2);poeSolto(suave(J.explode))}
 
 /* ---------- Câmera ---------- */
 // De onde se olha. A distância sai do tamanho do conjunto e do espaço livre (enquadraLivre, em app.js).
 const VISTA={inteiro:[.75,.35,.8],solto:[-.5,-.75,.75],corte:[1,-.28,.22]};
 const poeSolto=s=>{for(const k in Q)if(Q[k].d.conj!=='moto')Q[k].fora.position.fromArray(Q[k].d.sai).multiplyScalar(s)},suave=x=>x*x*(3-2*x);
 // Quem enquadra precisa das peças onde elas vão parar, e não no meio do caminho.
-const vista=()=>({de:VISTA[J.modo],pronto(mede){poeSolto(J.modo==='solto'?1:0);mede();poeSolto(suave(J.explode))}});
+const vista=()=>({de:longe()?J.item.motor:VISTA[J.modo],pronto(mede){poeSolto(alvo());mede();poeSolto(suave(J.explode))}});
 
 /* ---------- Nomes ao lado do 3D (nomes.js) ---------- */
-const ancora=(k,i=0)=>{const r=Q[k].ps[i];return{r,o:Q[k].fora,p:r.int.boundingBox.getCenter(new T.Vector3())}};
-const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:'Corpo do acelerador',estado:()=>({modo:J.modo,item:J.item}),ancoras:x=>x.lista.flatMap(k=>Q[k].ps.map((r,i)=>ancora(k,i))),
+const ancora=(k,i=0)=>{const q=Q[k],r=q?q.ps[i]:P[k];r.o.geometry.computeBoundingBox();return{r,o:q?q.fora:r.o,p:(r.int||r.o.geometry).boundingBox.getCenter(new T.Vector3())}};
+const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:'Corpo do acelerador',estado:()=>({modo:longe()?'motor':J.modo,item:J.item,aba:J.aba}),ancoras:x=>x.lista.flatMap(k=>Q[k]?Q[k].ps.map((r,i)=>ancora(k,i)):[ancora(k)]),
   nomes:[['tp','Sensor TP',ancora('tb_sensores',2),'solto'],['injetor','Bico injetor',ancora('bi_corpo'),'inteiro solto corte'],['iacv','IACV',ancora('tb_iacv'),'inteiro solto corte'],
     ['map','Sensor MAP',ancora('tb_map'),'solto'],['iat','Sensor IAT',ancora('tb_iat'),'solto'],['corpo','Corpo do acelerador',ancora('tb_corpo'),'inteiro solto'],['sensores','Sensores MAP, TP e IAT',ancora('tb_sensores'),'inteiro']]});
 
-/* ---------- Painel ---------- */
-const botoes=[...$('i-modos').children];
-for(const b of botoes)b.onclick=()=>{J.modo=b.dataset.m;J.item=null;atualiza(true)};
-const caixaL=$('i-lista');for(const x of ITENS){const li=cria('li',caixaL),b=cria('button',li,x.n);b.type='button';b.onclick=()=>escolhe(J.item===x?null:x);x.li=li;x.b=b}
-NOMES.numera();
-const ficha=cria('div',null,null,'ficha');
-function atualiza(camera){for(const b of botoes)b.setAttribute('aria-pressed',b.dataset.m===J.modo);
-  NOMES.diz(J.item?J.item.n:'');mostraFicha();alvos();app.aplicaOp();if(camera)app.enquadra(true)}
-function mostraFicha(){const x=J.item;for(const i of ITENS)i.b.setAttribute('aria-expanded',i===x);ficha.remove();if(!x)return;ficha.replaceChildren();cria('p',ficha,x.t);
-  if(x.dados){const d=cria('dl',ficha,null,'leituras');for(const [a,b] of x.dados){const l=cria('div',d);cria('dt',l,a);cria('dd',l,b)}}
-  const par=(t,v,c)=>{if(!v)return;const p=cria('p',ficha,null,c||'');cria('b',p,t+' ');p.append(v)};
-  par('Se falhar:',x.falha);par('Cuidado:',x.cuidado,'cuidado');x.li.append(ficha)}
-function escolhe(x){const antes=J.modo;J.item=x;
-  if(x&&J.modo==='corte'&&x.lista.some(k=>SEN_LADO.has(k)))J.modo='inteiro';   // no corte, o lado dos sensores não aparece
-  atualiza(J.modo!==antes);
-  if(x)requestAnimationFrame(()=>{const palco=document.querySelector('.palco'),painel=document.querySelector('.painel'),cel=getComputedStyle(palco).position==='sticky',topo=cel?palco.offsetHeight+8:painel.getBoundingClientRect().top+8;
-    (cel?window:painel).scrollBy({top:x.li.getBoundingClientRect().top-topo,behavior:parado?'auto':'smooth'})})}
+/* ---------- Painel (injecao-painel.js) ---------- */
+const PAINEL=window.criaPainelInjecao(app,{J,nomes:NOMES,alvos,longe,
+  ajeita(x){if(J.modo==='corte'&&x.lista.some(k=>SEN_LADO.has(k)))J.modo='inteiro'}}),escolhe=PAINEL.escolhe;   // no corte, o lado dos sensores não aparece
 
 return{J,Q,alvos,arruma,escolhe,vista,nomes:NOMES.poe,livre:NOMES.livre,mira:NOMES.mira,passo,
-  entra(){atualiza(false)},
-  toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n)NOMES.diz(p.n);else if(J.item)escolhe(null)}}};
+  entra(){PAINEL.atualiza(false)},
+  toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n&&P[p.id].inj)NOMES.diz(p.n);else if(J.item)escolhe(null)}}};
