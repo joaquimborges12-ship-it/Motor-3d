@@ -130,11 +130,13 @@ function vai(r,c){E.r=r;E.c=c||r&&r.compara[0]||null;E.onde=false;monta();app.re
 function monta(){lista.hidden=!!E.r;ficha.hidden=!E.r;ficha.replaceChildren();if(!E.r)return;const r=E.r,s=r.s;
   const v=cria('button',ficha,null,'volta');v.type='button';v.innerHTML='<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Outros serviços';v.onclick=()=>vai(null);
   cria('h2',ficha,s.nome);
-  if(r.compara.length>1){const g=cria('div',ficha,null,'c-pecas');for(const c of r.compara){const b=cria('button',g,c[1]);b.type='button';b.setAttribute('aria-pressed',c===E.c);b.onclick=()=>vai(r,c)}}
+  if(r.compara.length>1){const g=cria('div',ficha,null,'c-pecas vistas');for(const c of r.compara){const b=cria('button',g,c[1]);b.type='button';b.setAttribute('aria-pressed',c===E.c);b.onclick=()=>vai(r,c)}}
   cria('p',ficha,E.c[3],'c-gasta');
   cria('p',ficha,s.explica);
   cria('h3',ficha,'O que você percebe na moto');const u=cria('ul',ficha,null,'c-sinais');for(const x of s.sinais)cria('li',u,x);
-  const vistos=new Set(),junta=l=>l.filter(q=>q.x?!vistos.has(q.x)&&vistos.add(q.x):true),grupo=(tit,l)=>{if(!l.length)return;cria('h3',ficha,tit);const g=cria('div',ficha,null,'c-itens');for(const q of l){const d=cria('div',g);if(q.x)foto(d,q.x.id);cria('span',d,q.x?q.x.n:q.nome)}};
+  const vistos=new Set(),junta=l=>l.filter(q=>q.x?!vistos.has(q.x)&&vistos.add(q.x):true),grupo=(tit,l)=>{if(!l.length)return;cria('h3',ficha,tit);const com=l.filter(q=>q.x),sem=l.filter(q=>!q.x);
+    if(com.length){const g=cria('div',ficha,null,'c-itens');for(const q of com){const d=cria('div',g);foto(d,q.x.id);cria('span',d,q.x.n)}}
+    if(sem.length){const g=cria('ul',ficha,null,'c-tambem');for(const q of sem)cria('li',g,q.nome)}};
   // No câmbio e nos retentores só entra a peça que falhou; por isso mostra a que está na tela.
   const so=['cambio','retentores','virabrequim','corrente','comando','valvulas','partida','eletrica','carburador'].includes(s.id),principais=so?r.compara.map(c=>itemDe[c[0]]).filter(x=>r.troca.includes(x)):r.troca;
   grupo('Entra no serviço',junta([...principais.map(x=>({x})),...r.sempre]));grupo('O mecânico confere',junta(r.confira));
