@@ -289,7 +289,7 @@ export function freioTras(add){
 export function restoTitan2025(solta,fan){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a));
   quadro2025(add);etiquetaAviso(add,capaCentral());
   add('miolo_direcao','preto_fosco',placa(contorno([[850,-100],[920,-114],[1004,-134],[1022,-70],[1022,70],[1004,134],[920,114],[850,100]],8),-30,0,{ch:4}).move(p=>[p[0],822-(p[0]-880)*.5+p[2],-p[1]]),30); // chicote e coluna, que tapam o vão entre o tanque e a mesa
-  bocal(add);escape(add);if(!fan)freioTras(add);farol(add);painel160((id,mat,m,a)=>add(id,mat,m.move(p=>[p[0]+26,p[1]-30,p[2]*.96]),a));piscas(add);traseira(add);add('banco','banco',banco(),60);
+  bocal(add);escape(add);if(!fan)freioTras(add);farol(add);painel160(add,{bolha:bolha(),forma:'largo',centro:[1029,980]});piscas(add);traseira(add);add('banco','banco',banco(),60);
   {const [x,y]=SUPORTE.tampinha;for(const s of [1,-1])add('tampinha_suporte'+s,'fundido_liso',torno([x,y,158*s],[0,0,s],[[16,-6],[15.5,6],[13.5,8],[0,8.6]],40),30)}
   const cx=caixaAr(),b=tampaLateralB(),n=l=>l.map(([a,c])=>U(a,c,160)),rg=decal(cx,n([[1555.5,1041],[1563.5,1046],[1552,1084.5],[1542,1084]]).map(p=>[p[0],p[1],1]),.5),rb=J(...[[[1226,1056],[1262,1083],[1279,1108],[1290,1130],[1279,1133],[1262,1108]],[[1292,1135],[1318,1172],[1299,1183],[1282,1140]]].map(l=>decal(b,l.map(([a,c])=>[...U(a,c,130).slice(0,2),1]))));
   const lados=(id,mat,m,a)=>{add(id+'1',mat,m,a);add(id+'-1',mat,m.espelhada(),a)};

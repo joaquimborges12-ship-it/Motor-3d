@@ -169,7 +169,9 @@ function piscasFan(add,F=FURO){const PD=[F[0]+18,F[1]+4,184];
 }
 /* O farol é o da Titan, 9 mm mais baixo e mais estreito embaixo, como na foto da Fan */
 const noFarol=m=>m.move(p=>[p[0],p[1]-9,p[2]*mix(.8,.96,lim((p[1]-785)/150))]);
-export function restoFan160(solta,{banco:alarga=.42,vidro=noFarol,furo=FURO,sobeBanco=0,painel=q=>painel160(q,{bolha:bolhaFan()})}={}){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a)),baixo=(id,mat,q,a)=>add(id,mat,vidro(q),a);
+/* a bolha da Fan é mais estreita que a da Titan: a moldura do painel segue a beirada dela até 103 mm do meio */
+export const painelFan=(add,forma='quinas')=>painel160(add,{bolha:bolhaFan(),forma,zs:[0,22,44,62,78,92,103]});
+export function restoFan160(solta,{banco:alarga=.42,vidro=noFarol,furo=FURO,sobeBanco=0,painel=painelFan}={}){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a)),baixo=(id,mat,q,a)=>add(id,mat,vidro(q),a);
   farol(baixo);painel(add);piscasFan(add,furo);
   traseira((id,mat,q,a)=>{if(!/^lanterna|^gancho|^miolo_rabeta|^suporte_placa|^luz_placa/.test(id))add(id,mat,q,a)});lanternaFan(add);const cx=caixaArFan();add('caixa_ar','textura_cg2',cx.corpo,24);add('janela_ar','furo',cx.furo);add('janela_ar_parede','preto',cx.parede);
   /* peças escuras que aparecem por trás e por baixo da caixa: corpo do filtro, mangueira e chicote */

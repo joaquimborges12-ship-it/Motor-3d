@@ -4,6 +4,7 @@ import {nova,grava} from './base.mjs';
 import {naFoto} from './fotocg.mjs';
 import {parafuso} from './geo.mjs';
 import {restoCG} from './resto-cg.mjs';
+import {painel160} from './plasticos-titan160.mjs';
 import {plasticosFan160,restoFan160} from './plasticos-fan160.mjs';
 import {bocal,SUPORTE,plasticosTitan2025,restoTitan2025} from './plasticos-titan160-2025.mjs';
 import {frenteStart,quadroStart} from './plasticos-start160.mjs';
@@ -12,8 +13,8 @@ const {pecas,poe,par,solta}=nova(),so=(re,f)=>(id,...r)=>re.test(id)?f(id,...r):
 plasticosTitan2025({poe:so(/^(rabeta_central|paralama_dianteiro|paralama_extensao)$/,poe),par:so(/^(rabeta|tampa_lateral_b)$/,(id,mat,...r)=>par(id,mat==='textura_cg'?'lateral':mat,...r))});
 par('capa_tanque','tanque',capaTanqueStart(),22);poe('capa_central','fosco',capaCentralStart(),40);
 par('aba','lateral',abaStart(),30);par('aba_interna','lateral',abaInternaStart(),30);par('tampa_lateral','lateral',tampaStart25(),28);
-const sai=/^r_(farol|painel|visor_painel|pisca_\w*diant|caixa|rasgo_caixa|bocal|reservatorio)/;
-pecas.push(...restoTitan2025(solta,true).filter(p=>!sai.test(p.id)),...restoFan160(solta).filter(p=>/^r_(farol|painel|visor_painel|pisca_\w*diant)/.test(p.id)),
+const sai=/^r_(farol|painel|\w+_painel|aro_visor|pisca_\w*diant|caixa|rasgo_caixa|bocal|reservatorio)/;
+pecas.push(...restoTitan2025(solta,true).filter(p=>!sai.test(p.id)),...restoFan160(solta,{painel:q=>painel160(q,{bolha:bolhaStart25(),forma:'largo',centro:[1029,980]})}).filter(p=>/^r_(farol|painel|\w+_painel|aro_visor|pisca_\w*diant)/.test(p.id)),
   ...restoCG({poe:solta,suporte:SUPORTE,sem:/^(quadro|cabos|caixa_ar|janela_ar|capa_quadro|escape|ponteira|boca_escape|escape_curva|flange_escape|\w+_protetor|protetor_escape|paraf_paralama-?1)$/,troca:{canela1:'preto','canela-1':'preto',mola1:'mola_preta','mola-1':'mola_preta'}}));
 frenteStart({poe,par,add,bolha:bolhaStart25()});bocal((id,mat,m,a)=>add(id,mat,m.move(([x,y,z])=>[x,y+12.5,z]),a)); // a capa do meio da Start é mais alta no bocal
 quadroStart(add);add('fundo_tanque','preto_fosco',fundoTanque(),30);

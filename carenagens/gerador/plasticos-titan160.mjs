@@ -1,5 +1,6 @@
 // Carenagens e tanque da CG 160 Titan de 2022 a 2024, mais o que fica junto delas (farol, painel, banco, alças, lanterna, piscas).
 // Cada peça é uma gaiola de pontos em mm (casco.mjs), com o lado direito medido nas fotos oficiais; `t` e `m` são pontos marcados na foto T ou M (fotocg.mjs) a uma distância do meio.
+import {painelCG} from './painel-cg.mjs';
 import {casco} from './casco.mjs';
 import {naFoto,cruza,naLinhaF,volta} from './fotocg.mjs';
 import {allen,caixa,chapa,cil,circulo,contorno,curva,grade,lim,Malha,mix,parafuso,placa,sub,soma,suave,torno,tubo,uni} from './geo.mjs';
@@ -251,15 +252,8 @@ export function farol(ad){const add=(id,mat,m,a)=>ad(id,mat,sobe(m),a);
   /* lâmpada pequena, no canto do lado direito e do esquerdo */for(const k of [1,-1])add('farol_lanterna'+k,'cristal',cil([1122,915,76*k],[1140,912,78*k],5,14,3.5));
   /* faixa canelada nos dois lados do vidro */for(const k of [1,-1])add('farol_frisos'+k,'friso_vidro',grade((s,v)=>{const p=naLente(mix(.03,.98,s),k*mix(mix(.95,.86,lim(s*2)),1,v));return [p[0]-.7-.9*Math.sin(Math.PI*v)*Math.abs(((s*70)%1)-.5)*2,p[1],p[2]]},280,4),20);
 }
-/* Painel: corpo preto facetado virado para quem pilota, com o mostrador digital */
-export function painel160(add){
-  const c=[1003,1010,0],n=uni([-.74,.67,0]),b=[n[1],-n[0],0],P=(x,y,z)=>[c[0]+b[0]*y+n[0]*z,c[1]+b[1]*y+n[1]*z,x];
-  const g=linhas({a:[[0,58,-8],[52,54,-10],[88,36,-16],[100,2,-22],[92,-34,-24],[58,-58,-22],[0,-66,-20]].map(p=>P(...p)),b:[[0,46,4],[46,43,4],[76,30,2],[86,2,0],[76,-26,-2],[48,-40,2],[0,-46,4]].map(p=>P(...p)),d:[[0,37,0],[40,36,0],[62,26,0],[68,2,0],[62,-22,0],[40,-27,0],[0,-27,0]].map(p=>P(...p))});
-  const m0=casco({...g,vincos:[[seq('b',0,6),1.5]],nivel:3,espelha:true,aba:22,fio:0,fora:()=>n});
-  for(const s of [1,-1])m0.junta(placa([[-9,-13,1],[9,-13,1],[11,3],[5,14,1],[-5,14,1],[-11,3]],0,5,{passo:6,ch:2}).move(p=>P(p[0]+75*s,p[1]+4,p[2])));
-  add('painel','fosco',m0,40);
-  const q=[[-66,-26],[66,-26],[66,2],[60,26],[40,36],[-40,36],[-60,26],[-66,2]],v=chapa(q,[],0,1);v.uv=v.v.map(p=>[(p[0]+66)/132,(p[1]+26)/62]);add('visor_painel','visor_cg',v.move(p=>P(-p[0],p[1],p[2]-1.2)),40);
-}
+/* Painel: a moldura de painel-cg.mjs, encostada na bolha da moto (opcoes.bolha; sem ela, a da Titan 2022) */
+export const painel160=(add,opcoes={})=>painelCG(add,{bolha:sobe(bolha()),...opcoes});
 export function restoTitan160(solta){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a));
   farol(add);painel160(add);piscas(add);traseira(add);add('banco','banco',banco(),60);for(const s of [1,-1])add('alca'+s,'alca',s>0?alca():alca().espelhada(),44);
   for(const s of [1,-1])add('janela_rabeta'+s,'fosco',s>0?janelaRabeta():janelaRabeta().espelhada(),25);return o}
