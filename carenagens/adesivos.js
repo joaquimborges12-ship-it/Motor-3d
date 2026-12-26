@@ -91,7 +91,24 @@ const NUM22={meio:[1187.7, 652.1],g:0.370};
 const caminho=(x,ls)=>{x.beginPath();for(const l of ls){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}};
 /* no lado esquerdo o nome é virado em torno do meio dele, para continuar legível */
 const vira=(ls,[cu,cv],g,esq)=>{if(!esq)return ls;const c=Math.cos(g),s=Math.sin(g);return ls.map(l=>l.map(([u,v])=>{const a=-((u-cu)*c+(v-cv)*s),b=-(u-cu)*s+(v-cv)*c;return [cu+a*c-b*s,cv+a*s+b*c]}))};
+/* Pop 110i: nome, seta e "ES" de 2025 traçados na foto oficial; as coordenadas são mm da moto ([x, 1100 - y]) */
+const POP=[[[833.5,433],[838.6,436.4],[814.3,452.4],[830.2,453.3],[851.6,441.6],[845.8,437.2],[845.9,436.3],[867.6,439.5],[868.6,440.1],[862.7,446.7],[859.7,447.4],[850.4,447.2],[850.8,447.8],[870.4,450.4],[874.1,450.2],[876.3,448.8],[883.1,442.9],[887.1,442.7],[887.5,443.5],[880.2,450.7],[884.6,453.4],[915.2,460],[919.8,459.8],[923.5,457.3],[933.3,451],[938.4,451.5],[918.2,466.8],[935,468.7],[951.3,457.6],[945.9,452.7],[969.4,455.3],[969.6,456.3],[959.5,463.4],[947.3,463.3],[945.6,464.7],[969.1,467.3],[973.9,467],[978,465.2],[989.7,456.6],[989.7,455.4],[937.1,450.7],[850.3,434.3]],[[893.5,444.3],[916.8,448],[916.8,449],[908.9,455],[906,455.7],[895,453.6],[894.9,452.8],[899.1,449.2]]],POPES=[[[890.9,469.1],[881.3,473.9],[881.2,475.5],[903.2,479.9],[904.8,478.8],[892.6,476.2],[893.1,475.2],[908,477.9],[909.5,476.8],[896.7,473.9],[897.3,473.1],[912.7,475.4],[914.1,474.5]],[[917.2,475.5],[942.7,479.6],[940.5,480.8],[923.9,479],[922.8,479.6],[934.5,481.7],[935,482.9],[929.3,485.2],[927,485.4],[905.2,480.9],[906.1,479.7],[922.1,482.5],[923.7,481.8],[911.6,479],[911.7,477.8]]],SETA25=[[[806.2,455.7],[960.4,476.1],[847.3,540.1],[817.3,545.4],[879.9,500.7],[881.8,497.5],[880.7,495.7],[800.4,463.3]]],RISCO25=[[[797.9,466.8],[869.4,496.6],[868.9,500.9],[802.3,547.1],[788.8,549.8],[851.9,500],[852,497.6],[797,469.8]]];
+/* leva o POP do adesivo para o nome em relevo, perto da ponta de trás */
+const relevo=(l,a,b)=>l.map(p=>p.map(([x,y])=>{const u=(x-814)/176,w=(y-(433+u*22))/(20-u*0);return [a[0]+(b[0]-a[0])*u+w*-16,a[1]+(b[1]-a[1])*u+w*13]}));
+const RELEVO=relevo(POP,[292,533],[424,564]);
 window.ADESIVOS={
+'pop110-2016':{
+ lateral:{mat:'pintura',area:[200,212,1156,696],escala:4,desenha(x,c,esq){
+  const cheio=(ls,cor,g,m)=>{x.fillStyle=cor;caminho(x,vira(ls,m,g,esq));x.fill('evenodd')};
+  /* em relevo, da cor da moto */
+  {const m=[352,556],g=.23,ls=vira(RELEVO,m,g,esq);x.lineJoin='round';for(const [d,cor] of [[1,c.relevo?'rgba(255,255,255,.16)':'rgba(0,0,0,.2)'],[-.7,'rgba(255,255,255,.5)']]){x.save();x.translate(d*.6,d);x.strokeStyle=cor;x.lineWidth=1.3;caminho(x,ls);x.stroke();x.restore()}
+   x.fillStyle=c.pintura;caminho(x,ls);x.fill('evenodd');x.save();x.translate(404,585);x.rotate(.23);if(esq)x.scale(-1,1);x.transform(1,0,-.35,1,0,0);x.font='italic 800 21px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.lineWidth=1;x.strokeStyle=c.relevo?'rgba(255,255,255,.22)':'rgba(0,0,0,.26)';x.strokeText('110i',0,0);x.restore()}
+  if(!c.novo)return;
+  cheio(POP,c.nome25,.12,[902,449]);x.fillStyle=c.seta25;caminho(x,SETA25);x.fill();x.fillStyle=c.risco25;caminho(x,RISCO25);x.fill();cheio(POPES,c.es25,.09,[912,478])}},
+ paralama_dianteiro:{mat:'pintura2',area:[1000,250,1400,750],escala:6,desenha(x,c){
+  for(const l of [1,-1]){x.save();x.translate(1069,500+l*174);x.rotate(l*1.05);x.beginPath();x.roundRect(-38,-7.5,76,15,4);x.fillStyle='#111214';x.fill();x.lineWidth=1;x.strokeStyle='#e9eaec';x.beginPath();x.roundRect(-36.4,-6,72.8,12,3);x.stroke();x.fillStyle='#f4f5f6';x.font='italic 800 10.5px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('Combi Brake',0,.5,68);x.restore()}}},
+ visor:{mat:'visor110',area:[-135,150,135,290],escala:5,desenha(x,c){if(!c.novo)return;const l=(w0,w1,y1,cor)=>{x.fillStyle=cor;x.beginPath();x.moveTo(-w0,140);x.lineTo(w0,140);x.lineTo(w1,y1-3);x.quadraticCurveTo(w1-3,y1,w1-9,y1);x.lineTo(-w1+9,y1);x.quadraticCurveTo(-w1+3,y1,-w1,y1-3);x.closePath();x.fill()};
+  l(70,24,215,c.visorBorda);l(60,20,209,c.visor110);l(55,18,206,c.visorMeio)}}},
 'cg160-titan-2016':{
  tanque:{mat:'tanque',area:[430,130,1010,870],escala:3.4,desenha(x,c){
   if(c.ano==='a')lados(x,()=>FAIXAS_A.forEach((p,i)=>area(x,c.tq[i],p)));
