@@ -57,19 +57,23 @@ export function refletor(p3,o){
 }
 
 /* Para-lama dianteiro: canal no meio, duas cristas que terminam em orelhas soltas atrás, abas largas na frente e a saia estreita de trás */
-const F160=[ // meio, fundo do canal, crista, lateral, borda de baixo
-    [[715,266,0],[711,266,38],[703,246,58],[706,268,68],[707,291,66]],
-    [[731,264,0],[729,263,36],[726,249.3,55],[727,266,75],[727,284,77]],
-    [[750,260.5,0],[750,260,33],[750,252,50],[750,265,79],[750,279,81]],
-    [[775,257.4,0],[775,257.8,28],[775,256,45],[776,268,85],[775,277.7,90]],
-    [[800,261,0],[800,261.6,23],[800,262.4,41],[800,273,91],[800,281,101]],
-    [[830,270.5,0],[830,271,21],[830,272.8,39],[830,281,89],[830,288.5,101]],
-    [[860,284.5,0],[860,285,19],[860,287,35],[860,293,83],[860,299.5,96]],
-    [[887,299.5,0],[887,300,15],[886,302,28],[885,305.5,64],[886,310.5,86]],
-    [[913.5,318.5,0],[912,318.2,11],[909.5,317.8,22],[902,316.5,47]]];
-export const T160=[ // saia de trás: meio, dobra, borda
-    [[703,268,0],[702,269.5,30],[700,288,46]],[[691,274,0],[690.5,276,33],[694,297,49]],[[674,290,0],[674,291.5,38],[680,304.5,55]],[[657,311,0],[657.5,312.5,40],[667,319.5,58]],[[645,335.5,0],[645.5,336.5,40],[654,340.5,57]],[[634,367,0],[635,367.5,37],[641,370,51]]];
-export const paralama160=p3=>paralama(F160.map(l=>l.map(q=>p3(...q))),T160.map(l=>l.map(q=>p3(...q))));
+/* em mm; ajustado até o contorno cobrir as fotos da peça solta de frente, por trás e por baixo (mais de 90%) */
+const F160=[[[1131,825.6,0],[1122,825.4,38],[1098.4,872,63.1],[1110.6,820.7,70.2],[1112.9,773.5,68.2]],
+  [[1167.2,830.9,0],[1162.7,833,36],[1155.9,863.5,59.6],[1158.1,826.2,77.6],[1158.1,781.7,79.6]],
+  [[1210.2,839.7,0],[1210.2,840.8,33],[1210.2,858.5,54.6],[1210.2,829.5,81.6],[1210.2,794,83.6]],
+  [[1266.7,847.8,0],[1266.7,846.9,28],[1266.7,851,45],[1269,823.9,83.1],[1266.7,803.3,88.1]],
+  [[1323.3,840.8,0],[1323.3,839.4,23],[1323.3,837.6,41],[1323.3,813.6,90.2],[1323.3,797,100.2]],
+  [[1391.1,820.7,0],[1391.1,819.5,21],[1391.1,815.5,39],[1391.1,796.9,88.2],[1391.1,781.4,100.2]],
+  [[1459,790.3,0],[1459,789.2,19],[1459,784.7,35],[1459,771.1,74.9],[1459,756.4,87.9]],
+  [[1520.1,757.6,0],[1520.1,756.5,15],[1517.8,751.9,28],[1515.5,744,55.9],[1517.8,732.7,82.2]],
+  [[1580,715.9,0],[1576.6,716.5,11],[1568.9,717.3,22],[1552,719.9,43.2]]]; // meio, fundo do canal, crista, lateral, borda de baixo
+const T160=[[[1103.9,821.3,0],[1101.6,819,47],[1105,773,53]],
+  [[1076.7,807.2,0],[1075.6,806.5,51],[1092,758,54]],
+  [[1032,769.5,0],[1032,768,55.5],[1047,732,61]],
+  [[998.7,721.2,0],[999.8,717.8,38.1],[1021.3,696.7,54.3]],
+  [[978.1,665.3,0],[979.3,663,38.1],[1004,654.4,53.3]],
+  [[948.2,594.6,0],[950.5,593.5,35.1],[969.5,588,46]]]; // saia de trás: meio, dobra, borda
+export const paralama160=()=>paralamaInteiro(F160,T160);
 /* F: fileiras da frente (meio, canal, crista, lateral, borda), da orelha até a ponta; T: saia de trás (meio, dobra, borda). Tudo já em mm */
 export function paralama(F,T){
   const pontos={},faces=[],v1=[],v2=[],v3=[];
@@ -79,5 +83,31 @@ export function paralama(F,T){
   faces.push(['t00','f00','f01','t01']);
   for(let i=0;i<5;i++)for(let j=0;j<2;j++)faces.push(['t'+(i+1)+j,'t'+i+j,'t'+i+(j+1),'t'+(i+1)+(j+1)]);
   for(let i=0;i<5;i++){v1.push('f'+i+2);v2.push('f'+i+1)}for(let i=2;i<8;i++)v3.push('f'+i+3);
-  return casco({pontos,faces,espelha:true,nivel:3,aba:5,fio:.7,fora:()=>[.35,1,0],vincos:[[v1,1.8],[v2,.8],[v3,1.3],[['t01','t11','t21','t31','t41','t51'],1.2]],cantos:{f02:1.5,f04:2,f83:1,f74:1,t52:1.2}});
+  return casco({pontos,faces,espelha:true,nivel:3,aba:5,fio:.7,fora:()=>[.35,1,0],vincos:[[v1,1.8],[v2,.8],[v3,1.3],[['t01','t11','t21','t31','t41','t51'],1.2]],cantos:{f02:2.4,f04:2,f83:1,f74:1,t52:1.2}});
+}
+
+/* Para-lama inteiro: igual ao de cima, mas com a sela fechada. A lateral vai da aba até a saia sem corte, e por cima há o canal do meio e os quatro assentos dos parafusos.
+   Na sela a saia tem quatro pontos por fileira: meio (fundo do canal), beira do canal, dobra e borda. As três primeiras fileiras de T são a sela. */
+export function gaiolaInteira(F,T,{fundo=15}={}){
+  const pontos={},faces=[],v1=[],v2=[],v3=[];
+  F.forEach((l,i)=>l.forEach((q,j)=>pontos['f'+i+j]=q));
+  T.forEach(([m,d,e],i)=>{const c=i<2?fundo:0;pontos['m'+i]=[m[0],m[1]-c,0];pontos['g'+i]=[mix(m[0],d[0],.35),mix(m[1],d[1],.35)-(i<2?0:.5),i<3?11:d[2]*.4];pontos['d'+i]=d;pontos['e'+i]=e});
+  for(let i=0;i<7;i++)for(let j=0;j<4;j++)faces.push(['f'+i+j,'f'+(i+1)+j,'f'+(i+1)+(j+1),'f'+i+(j+1)]);
+  for(let j=0;j<3;j++)faces.push(['f7'+j,'f8'+j,'f8'+(j+1),'f7'+(j+1)]);faces.push(['f73','f83','f74']);
+  faces.push(['m0','f00','g0'],['f00','f01','d0','g0'],['f01','f02','e0','d0'],['f02','f03','f04','e0']);
+  for(let i=0;i<T.length-1;i++)for(const [a,b] of ['mg','gd','de'])faces.push([a+(i+1),a+i,b+i,b+(i+1)]);
+  for(let i=0;i<5;i++){v1.push('f'+i+2);v2.push('f'+i+1)}for(let i=2;i<8;i++)v3.push('f'+i+3);
+  return {pontos,faces,vincos:[[v1,1.8],[v2,.8],[v3,1.3],[['f02','f03','f04'],2.4],[['g0','g1','g2'],1.6],[['m1','m2'],1],[['d2','d3','d4','d5'],1.2]],cantos:{f02:2.4,f04:1.6,f83:1,f74:1,e5:1.2}};
+}
+export function paralamaInteiro(F,T,o){
+  const m=casco({...gaiolaInteira(F,T,o),espelha:true,nivel:3,aba:5,fio:.7,fora:()=>[.35,1,0]});
+  /* assentos dos quatro parafusos: arruela em relevo com o furo no meio, encostada na sela */
+  const furos=new Malha(),perto=(x,z)=>m.base.reduce((a,p)=>Math.hypot(p[0]-x,p[2]-z)<Math.hypot(a[0]-x,a[2]-z)&&p[1]>T[2][0][1]-30?p:a,[1e6,0,0]);
+  for(const x of [mix(T[0][0][0],T[1][0][0],.35),mix(T[1][0][0],T[2][0][0],.6)])for(const s of [1,-1]){
+    const c=perto(x,s*27),a=perto(x+14,s*27),b=perto(x-14,s*27),l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=[(b[1]-a[1])/l,(a[0]-b[0])/l];
+    m.junta(torno([(a[0]+b[0])/2,Math.max(c[1],(a[1]+b[1])/2),c[2]],[n[0],n[1],0],[[14,-6],[13.4,2],[12.4,3],[6,3],[5.4,2.4],[5.2,-7]],32));
+    furos.junta(torno([(a[0]+b[0])/2,Math.max(c[1],(a[1]+b[1])/2),c[2]],[n[0],n[1],0],[[5.3,1],[0,1]],24));
+  }
+  m.furos=furos;
+  return m;
 }
