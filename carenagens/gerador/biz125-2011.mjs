@@ -1,5 +1,6 @@
 // Honda Biz 125, carenagem de 2011 a 2017. Gera ../biz125-2011.js
 import {nova,grava} from './base.mjs';
+import {restoBiz} from './resto-biz.mjs';
 import * as B from './plasticos-biz.mjs';
 const {pecas,poe,par,solta}=nova();
 par('tampa_lateral','lateral',B.lateral(),30);
@@ -23,4 +24,5 @@ poe('alca','preto',B.alca(),50);
 poe('paralama_traseiro','fosco',B.paralamaT(),30);
 poe('placa','placa_moto',B.placaMoto());
 par('capa_quadro','fosco',B.capaQuadro(),30);
+pecas.push(...restoBiz({poe:solta}));
 await grava('biz125-2011',pecas,/^tampa_lateral/,true);

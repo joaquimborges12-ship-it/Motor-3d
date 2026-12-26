@@ -511,7 +511,8 @@ window.MODELOS=[
   {id:'lanterna',grupo:'Traseira',nome:'Lanterna traseira',outros:'luz de freio',malhas:['lanterna_lente','lanterna_lado_d','lanterna_lado_e'],texto:'Lanterna que abraça a traseira, com uma ponta comprida de cada lado.'},
   {id:'paralama_traseiro',grupo:'Traseira',nome:'Para-lama traseiro',outros:'suporte da placa',masc:1,malhas:['paralama_traseiro'],texto:'Peça preta que segura a placa e os piscas de trás.'}],
  cores:[
-  {id:'vermelha',nome:'Vermelha',bola:'#d3121a',pintura:'#cf0f17',pintura2:'#cf0f17',bico:'#cf0f17',rabeta:'#cf0f17',lateral:'#cf0f17',lateralPintada:1,tanque:PRETO,alca:ALCA,banco:ASSENTO,balanca:'preta',letra:'#141416'}],
+  {id:'vermelha',nome:'Vermelha',bola:'#d3121a',pintura:'#cf0f17',pintura2:'#cf0f17',bico:'#cf0f17',rabeta:'#cf0f17',lateral:'#cf0f17',lateralPintada:1,tanque:PRETO,alca:ALCA,banco:ASSENTO,balanca:'preta',versao:'es',letra:'#141416'},
+  {id:'branca',nome:'Branca',bola:'#f1f2f2',pintura:'#eceded',pintura2:'#eceded',bico:'#eceded',rabeta:'#eceded',lateral:'#eceded',lateralPintada:1,tanque:PRETO,alca:ALCA,banco:ASSENTO,balanca:'preta',versao:'ex',letra:'#141416'}],
  codigos:{}},
 {id:'bros160-2025',titulo:'Bros 160, 2025 e 2026',anos:{160:[2025,2026]},
  muda:['Farol novo, com a carenagem pintada numa peça só em volta dele.','Tanque coberto por plástico: duas coberturas pintadas e uma central preta.','Aba do tanque grande, toda preta, com o nome BROS em cima.','Lateral em três peças: dianteira e do meio pretas, traseira pintada.','Rabeta, alças, lanterna, banco e para-lama traseiro novos. Não servem os da 2015 a 2024.'],
