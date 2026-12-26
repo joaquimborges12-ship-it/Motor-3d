@@ -136,7 +136,8 @@ let detalhe=null,naTela='';
 /* Uma linha do orçamento. Tocar no nome acende a peça na moto e abre os detalhes, que ficam recolhidos */
 function linhaDe(i,pai){const r=cria('div',pai,null,'item');
   if(i.avulsa){const n=cria('input',r,null,'nome');n.value=i.peca;n.placeholder='Nome da peça';n.setAttribute('aria-label','Nome da peça');n.oninput=()=>{i.peca=n.value;guarda();pe()}}
-  else{const n=botao(r,'','nome',()=>{detalhe=detalhe===i?null:i;mostra(i);pinta()});n.setAttribute('aria-expanded',detalhe===i);const k=doItem(i);cria('span',n,nome(i));const d=cria('small',n);if(k.par)k.par.forEach((c,x)=>cria('i',d,(x?'Esquerda ':'Direita ')+c.cods));cria('i',d,[k.par?'':k.cods||(k.ano?'Falta o ano':partes(i).some(p=>codigosDe(i.moto,i.id,p.lado).length)?'Não conferido para este ano':'Código não conferido'),avisoDe(i),pedeFreio(i)&&!k.cods&&FREIO[orc.motos[i.moto]?.freio],ADESIVO[i.adesivo],i.nota].filter(Boolean).join(', '))}
+  else{const n=botao(r,'','nome',()=>{detalhe=detalhe===i?null:i;mostra(i);pinta()});n.setAttribute('aria-expanded',detalhe===i);const k=doItem(i);cria('span',n,nome(i));const d=cria('small',n);if(k.par)k.par.forEach((c,x)=>cria('i',d,(x?'Esquerda ':'Direita ')+c.cods));cria('i',d,[k.par?'':k.cods||(k.ano?'Falta o ano':partes(i).some(p=>codigosDe(i.moto,i.id,p.lado).length)?'Não conferido para este ano':'Código não conferido'),ADESIVO[i.adesivo],i.nota].filter(Boolean).join(', '));
+    for(const x of [avisoDe(i),pedeFreio(i)&&!k.cods&&FREIO[orc.motos[i.moto]?.freio]])if(x)cria('i',d,x[0].toUpperCase()+x.slice(1))}
   const p=cria('label',r,null,'preco');cria('span',p,'R$');const v=cria('input',p);v.inputMode='decimal';v.autocomplete='off';v.placeholder='preço';v.value=i.preco;v.setAttribute('aria-label','Preço de cada: '+nome(i));v.oninput=()=>{i.preco=v.value;guarda();pe()};v.onchange=()=>{const n=valor(v.value);if(n!==null){v.value=i.preco=n.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});guarda()}};
   const c=cria('div',r,null,'tipo');if(!i.avulsa&&i.moto)for(const [v,texto] of [['original','Original'],['paralela','Paralela']]){const b=botao(c,texto,'',()=>{detalhe=null;trocaTipo(i,v);pinta();marcas()});b.setAttribute('aria-pressed',i.tipo===v)}
   /* Com uma peça só, o − vira o botão de tirar */
@@ -152,7 +153,7 @@ function pinta(){const s=$('#orcamento'),y=$('aside').scrollTop,antes=document.a
   for(const [id,l] of porMoto(orc)){const g=grupoDe(id),c=cria('div',s,null,'moto'),t=cria('div',c,null,'qual');
     if(g&&id!==carenagens.id)botao(t,g.nome,'abre',()=>vai(id));else cria('h3',t,g?g.nome:id);
     if(g){const m=daMoto(id);escolher(t,'Ano do modelo da '+g.nome,[['','Qual o ano?'],...opcoes(id).map(o=>[o.v,o.texto])],m.ano,x=>{m.ano=x;pintaMoto(id)});escolher(t,'Cor da '+g.nome,[['','Qual a cor?'],...cores(id).map(x=>[x,x]),['outra','Outra cor']],m.outra?'outra':m.cor,x=>{m.outra=x==='outra';m.cor=m.outra?'':x;pintaMoto(id)});
-      if(l.some(pedeFreio))escolher(t,'Freio da frente da '+g.nome,[['','Qual o freio?'],['tambor','Freio a tambor'],['disco','Freio a disco']],m.freio,x=>m.freio=x);
+      if(l.some(pedeFreio)){const f=cria('div',c,null,'freio');cria('span',f,'Freio');escolher(f,'Freio da frente da '+g.nome,[['','Qual o freio?'],['tambor','A tambor'],['disco','A disco']],m.freio,x=>m.freio=x)}
       if(m.outra)campo(c,'Cor','Escreva a cor da moto',m.cor,x=>m.cor=x);
       if(!m.ano)cria('p',c,'É o ano do modelo, no documento da moto.','fraco')}
     for(const i of l)linhaDe(i,c);
