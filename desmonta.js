@@ -138,14 +138,17 @@ function desenha(){
 addEventListener('keydown',e=>{if(document.body.dataset.tela!=='desmontar'||/^(INPUT|TEXTAREA)$/.test(e.target.tagName)||document.querySelector('dialog[open]'))return;
   if((e.key==='Delete'||e.key==='Backspace')&&sel){e.preventDefault();tira([sel])}else if(e.key==='Escape'&&sel)escolhe(null);else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();desfaz()}});
 
-return{painel,toca,malhas,
-  alvos(){prepara();materiais.clear();app.mostra({solidas:new Set(Object.keys(porPeca)),real:true});
-    // Os parafusos usam os mesmos pontos e o mesmo metal da peça de onde saíram.
-    for(const id in cortes){const r=P[id],c=cortes[id],g=r.o.geometry,com=ix=>{const n=new T.BufferGeometry();for(const k in g.attributes)n.setAttribute(k,g.attributes[k]);n.setIndex(ix);n.boundingBox=g.boundingBox;n.boundingSphere=g.boundingSphere;return n};
-      if(!c.geo){c.geo=c.resto&&com(c.resto);c.us.forEach(u=>u.m.geometry=com(u.m.userData.ix))}
-      if(c.geo)r.o.geometry=c.geo;
-      for(const u of c.us){u.m.material=r.o.material;u.m.castShadow=u.m.receiveShadow=true;for(const m of [u.m,u.furo])if(m){m.matrix.copy(r.o.matrix);m.matrixWorldNeedsUpdate=true}}}
-    aplica();desenha()},
+function veste(){prepara();materiais.clear();app.mostra({solidas:new Set(Object.keys(porPeca)),real:true});
+  // Os parafusos usam os mesmos pontos e o mesmo metal da peça de onde saíram.
+  for(const id in cortes){const r=P[id],c=cortes[id],g=r.o.geometry,com=ix=>{const n=new T.BufferGeometry();for(const k in g.attributes)n.setAttribute(k,g.attributes[k]);n.setIndex(ix);n.boundingBox=g.boundingBox;n.boundingSphere=g.boundingSphere;return n};
+    if(!c.geo){c.geo=c.resto&&com(c.resto);c.us.forEach(u=>u.m.geometry=com(u.m.userData.ix))}
+    if(c.geo)r.o.geometry=c.geo;
+    for(const u of c.us){u.m.material=r.o.material;u.m.castShadow=u.m.receiveShadow=true;for(const m of [u.m,u.furo])if(m){m.matrix.copy(r.o.matrix);m.matrixWorldNeedsUpdate=true}}}}
+
+return window.DESMONTA={painel,toca,malhas,
+  // A Vista explodida (explode.js) usa as mesmas unidades: o motor inteiro à vista, com cada parafuso já solto da peça dele.
+  unidades(){veste();return U},nome:nomeInteiro,
+  alvos(){veste();aplica();desenha()},
   vista(){const ids=Object.keys(porPeca).filter(id=>!fora.has(porPeca[id]));if(!ids.length||ids.length>Object.keys(porPeca).length*.8)return app.VISTAS.fechado;return{...app.vistaDe(ids),de:app.VISTAS.fechado.de}},
   passo(){orb.minDistance=30},
   sai(){for(const [o,m] of materiais)o.material=m;materiais.clear();for(const u of U)if(u.m){u.m.visible=false;if(u.furo)u.furo.visible=false}},

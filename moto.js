@@ -106,7 +106,7 @@ const MOTOS={
   // Sem "bico", a queima mostra a névoa contínua do carburador e não corta a gasolina com o acelerador solto. Ponto na lenta: 8 graus, manual da CG 150 Titan, motor de mesma medida.
   versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2006 a 2008, com carburador, partida a pedal',quadro:'2006 a 2008, carburador',pedalKS:true,carburador:true,
     queima:{lenta:8,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
-    fotosMudam:'inicio-func inicio-injecao inicio-tempos inicio-desmontar inicio-dentro',
+    fotosMudam:'inicio-func inicio-injecao inicio-tempos inicio-desmontar inicio-dentro inicio-explodida',
     aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
     textos:{'m-rodape':'Projeto educativo independente, sem ligação com a Honda. Bros 150 KS de 2006 a 2008, com carburador. O motor foi modelado a partir da Bros 150 de 2009 a 2011, de mesma medida. O carburador segue a CG 150 Titan e fotos da peça da Bros. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'},
     resumo:'Explore em 3D o motor da Bros 150 KS de 2006 a 2008, com carburador e partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o carburador por dentro e cada peça com o nome.'}}

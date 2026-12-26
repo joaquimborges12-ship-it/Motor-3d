@@ -25,6 +25,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `passo.js`, `passo.css` | A tela Passo a passo: desmontar e montar em 3D, com ferramentas e apertos |
 | `passos-100.js`, `passos-110.js`, `passos-125.js`, `passos-150.js`, `passos-160.js` | A ordem, os textos e os apertos do passo a passo de cada moto. O formato está explicado em `passos-150.js` |
 | `desmonta.js`, `desmonta.css` | A tela Desmontar: tocar em uma peça ou parafuso, pintar de vermelho e ocultar |
+| `explode.js`, `explode.css` | A tela Vista explodida: o motor aberto, com régua, partes e toque na peça. A ordem das peças fica em FILAS, explicada no começo do arquivo. Peça nova no modelo precisa entrar em uma fila: as que faltam aparecem em `window.__explodeFalta` |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |
