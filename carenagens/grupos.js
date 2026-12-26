@@ -23,8 +23,11 @@ window.GRUPOS_BROS=[
 /* Os cartões com foto, separados por família, na ordem da lista. raiz = caminho até a pasta carenagens; atual = a moto aberta. A moto sem pronta:1 não aparece */
 window.cartoesDeMotos=(caixa,{raiz='',atual})=>{
   const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;pai.append(e);return e},filas={};caixa.replaceChildren();
+  /* No celular a página é comprida: os nomes das famílias levam até cada uma */
+  const pular=raiz&&cria('nav',caixa,null,'pular');pular&&pular.setAttribute('aria-label','Famílias');
   for(const g of GRUPOS_BROS){if(!g.pronta)continue;const [familia]=g.familia?[g.familia]:g.nome.match(/^\S+ \d+/)||[g.nome],versao=g.familia?g.nome:g.nome.slice(familia.length).trim();
-    if(!filas[familia]){const s=cria('section',caixa);cria('h3',s,familia);filas[familia]=cria('div',s,null,'fila')}
+    if(!filas[familia]){const s=cria('section',caixa);const t=cria('h3',s,familia);if(pular){t.tabIndex=-1;const b=cria('button',pular,familia);b.type='button';b.onclick=()=>{s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});t.focus({preventScroll:true})}}
+      filas[familia]=cria('div',s,null,'fila')}
     const a=cria('a',filas[familia]),f=cria('span',a,'','foto'),i=cria('img',f);
     a.href=raiz+'index.html?moto='+g.id;a.dataset.moto=g.id;i.src=raiz+'fotos/'+g.id+'.webp';i.alt='';if(g.id===atual)a.setAttribute('aria-current','true');
     cria('strong',a,g.periodo);if(versao||g.tambem)cria('small',a,[versao,g.tambem].filter(Boolean).join('. '))}};
