@@ -281,7 +281,7 @@ function andaFunc(dt){
 
 /* ---------- Injeção eletrônica: peças novas e aba própria ---------- */
 const cria=(tag,pai,txt,cl)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};
-const INJ=window.criaInjecao({T,motor,P,S,cam,orb,tela,num,limita,mod,cria,abre,ACAB,parado,aplicaOp:()=>aplicaOp(),enquadra:s=>enquadra(s)});
+const INJ=window.criaInjecao({T,motor,P,S,cena,render,cam,orb,tela,num,limita,mod,cria,abre,ACAB,parado,aplicaOp:()=>aplicaOp(),enquadra:s=>enquadra(s)});
 // No motor e na aba Peças, estes nomes viram as peças do corpo do acelerador detalhado.
 const CORPO=Object.keys(INJ.Q).filter(k=>['corpo','bico'].includes(INJ.Q[k].d.conj)),expande=l=>l.flatMap(id=>INJ.Q[id]?INJ.Q[id].ps.map(r=>r.p.id):[id]);
 const NO_MOTOR=new Set(expande([...CORPO,'sensor_o2'])),TAMPA_TAMBOR=new Set(expande(['tb_tampa']));
@@ -360,14 +360,14 @@ function enquadraLivre(suave,de,{alto,baixo,lados,cheio},min){
     m[0]=Math.max(m[0],a+kx*c);m[1]=Math.max(m[1],-a+kx*c);m[2]=Math.max(m[2],b+kl*c);m[3]=Math.max(m[3],-b+kl*c);m[4]=Math.max(m[4],c);m[5]=Math.min(m[5],c)}}
   const meio=(m[4]+m[5])/2,dist=Math.max((m[0]+m[1])/2/kx,(m[2]+m[3])/2/kl)-meio;
   const alvo=x.multiplyScalar((m[0]-m[1])/2).addScaledVector(y,(m[2]-m[3])/2).addScaledVector(f,meio);
-  poeCamera(suave,f.multiplyScalar(dist).add(alvo),alvo,dist,min||dist*.35,2600,(alto-baixo)/2)}
+  const d=f.multiplyScalar(dist).add(alvo);poeCamera(suave,d,alvo,dist,min||dist*.35,2600,(alto-baixo)/2);return[d,alvo]}
 const deOnde=q=>new T.Vector3(q[0],q[2],-q[1]);
 function poeCamera(suave,d,c,dist,min,max,y=0){
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=min;orb.maxDistance=max;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
 function enquadra(suave,de){
   if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:F.real?0:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
-  if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>enquadraLivre(suave,deOnde(v.de),INJ.livre()));return}
+  if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
   const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
   poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600)}

@@ -82,6 +82,6 @@ function escolhe(x){const antes=J.modo,longe=noMotor();J.item=x;
   if(x)requestAnimationFrame(()=>{const palco=document.querySelector('.palco'),painel=document.querySelector('.painel'),cel=getComputedStyle(palco).position==='sticky',topo=cel?palco.offsetHeight+8:painel.getBoundingClientRect().top+8;
     (cel?window:painel).scrollBy({top:x.li.getBoundingClientRect().top-topo,behavior:parado?'auto':'smooth'})})}
 
-return{J,Q:{},alvos,arruma,escolhe,vista,nomes:NOMES.poe,livre:NOMES.livre,passo,
+return{J,Q:{},alvos,arruma,escolhe,vista,nomes:NOMES.poe,livre:NOMES.livre,mira:NOMES.mira,passo,
   entra(){atualiza(false)},
   toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n&&p.id in SAI)NOMES.diz(p.n);else if(J.item)escolhe(null)}}};

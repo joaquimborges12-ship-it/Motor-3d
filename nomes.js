@@ -3,7 +3,7 @@
    Palco estreito: um círculo com o número da peça na lista. */
 window.criaNomes=function(app,opcoes){
 'use strict';
-const {T,S,cam,tela,cria,parado,limita}=app,{itens,nomes,ancoras,estado,escolhe,titulo}=opcoes;
+const {T,P,S,cena,render,cam,tela,cria,parado,limita}=app,{itens,nomes,ancoras,estado,escolhe,titulo}=opcoes;
 const $=id=>document.getElementById(id),SVG='http://www.w3.org/2000/svg';
 const ESTREITO=620,BORDA=20,COLUNA=160,FOLGA=12,TROCA=40,RAIO=12;
 const caixa=cria('div',$('cena').parentElement,null,'nomes3d'),linhas=caixa.appendChild(document.createElementNS(SVG,'svg')),tocado=cria('p',caixa,null,'nome-tocado');
@@ -20,12 +20,31 @@ const estreito=()=>tela.clientWidth<ESTREITO;
 let foi=null,dito='';const v=new T.Vector3();
 // O nome da peça tocada: no palco largo toma o lugar do título; no estreito fica embaixo do 3D, no lugar da dica.
 function diz(t){dito=t;$('aviso').textContent=t&&!estreito()?t:titulo;tocado.textContent=estreito()?t:'';tocado.hidden=!tocado.textContent}
-const daVez=()=>{const e=estado();return L.filter(n=>{const sel=e.item===n.item;n.a=(sel||n.modos.includes(e.modo))&&n.ancoras.find(a=>a.r.alvo>.01);return n.a})};
+const daVez=()=>{const e=estado();return L.filter(n=>{const sel=e.item===n.item;n.a=(sel||n.modos.includes(e.modo))&&(n.mira&&n.mira.r.alvo>.01?n.mira:n.ancoras.find(a=>a.r.alvo>.01));return n.a})};
 const larguraDe=l=>{let w=0;for(const n of l){n.b.hidden=false;w=Math.max(w,n.b.offsetWidth)}return w};
 const alturas=()=>({alto:$('aviso').offsetTop+$('aviso').offsetHeight+(estreito()?8:16),baixo:estreito()?66:76});
 /* Espaço que sobra para o conjunto. app.js usa para afastar a câmera. */
 function livre(){tamanho();return{...alturas(),lados:estreito()?20:BORDA+larguraDe(daVez())+44,cheio:.96}}
 function tamanho(){const e=estreito();if(e===foi)return;foi=e;caixa.classList.toggle('estreito',e);$('i-lista').classList.toggle('numerada',e);for(const n of L){n.novo=true;n.lado=0}diz(dito)}
+
+/* ---------- Para onde cada nome aponta ----------
+   O centro de uma peça pode cair no vazio ou atrás de outra. Por isso a vista de chegada é desenhada uma vez, pequena, com uma cor lisa
+   para cada malha, e cada nome aponta para o ponto da peça dele que se vê e que fica mais longe das bordas. */
+const quadro=new T.WebGLRenderTarget(1,1),olho=cam.clone(),fundo=new T.Color(),raio=new T.Raycaster(),MARGEM=6;olho.layers.set(1);
+function lisa(o,i,de){const m=o.userData.lisa||(o.userData.lisa=new T.MeshBasicMaterial({toneMapped:false,fog:false}));m.color.setRGB((i&15)/15,(i>>4)/15,1);m.clippingPlanes=de.clippingPlanes;m.side=de.side;return m}
+function mira(posicao,alvo){const W=Math.min(700,tela.clientWidth),H=Math.round(W*tela.clientHeight/tela.clientWidth),px=new Uint8Array(W*H*4),malhas=[];if(!W||!H)return;
+  olho.copy(cam,false);olho.layers.set(1);olho.position.copy(posicao);olho.lookAt(alvo);olho.updateMatrixWorld();
+  for(const id in P){const r=P[id];if(r.alvo>.5)for(const o of [r.face,r.o])if(o&&(o===r.o||o.visible)){malhas.push({r,o,mat:o.material,via:o.visible,d:0});o.visible=true;o.layers.enable(1);o.material=lisa(o,malhas.length,o.material)}}
+  const claro=render.getClearAlpha();render.getClearColor(fundo);quadro.setSize(W,H);render.setClearColor(0,1);render.setRenderTarget(quadro);render.render(cena,olho);render.readRenderTargetPixels(quadro,0,0,W,H,px);
+  render.setRenderTarget(null);render.setClearColor(fundo,claro);for(const q of malhas){q.o.material=q.mat;q.o.visible=q.via;q.o.layers.disable(1)}
+  // Distância de cada ponto até a borda da própria malha, em duas passadas.
+  const de=new Int16Array(W*H),d=new Int16Array(W*H);for(let i=0;i<de.length;i++)de[i]=px[i*4+2]?Math.round(px[i*4]/17)+Math.round(px[i*4+1]/17)*16:0;
+  for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++){const i=y*W+x;if(de[i])d[i]=1+Math.min(de[i-1]===de[i]?d[i-1]:0,de[i-W]===de[i]?d[i-W]:0)}
+  for(let y=H-2;y>0;y--)for(let x=W-2;x>0;x--){const i=y*W+x;if(!de[i])continue;d[i]=Math.min(d[i],1+Math.min(de[i+1]===de[i]?d[i+1]:0,de[i+W]===de[i]?d[i+W]:0));const q=malhas[de[i]-1];if(d[i]>q.d){q.d=d[i];q.x=x;q.y=y}}
+  // Primeiro a peça que dá o nome, depois as outras do item. No corte, a parede cortada vem antes do fundo.
+  for(const n of L){let m=null;n.mira=null;for(const a of n.ancoras)for(const q of malhas)if(q.r===a.r&&q.d>(m?m.d<MARGEM?m.d:1e9:0))m=q;if(!m)continue;
+    raio.setFromCamera(new T.Vector2((m.x+.5)/W*2-1,(m.y+.5)/H*2-1),olho);const h=raio.intersectObject(m.o,false).find(h=>(m.mat.clippingPlanes||[]).every(c=>c.distanceToPoint(h.point)>-1e-3));
+    if(h)n.mira={r:m.r,o:m.o,p:m.o.worldToLocal(h.point)}}}
 
 /* ---------- Colunas ---------- */
 // Alturas mais perto das desejadas, na ordem dada, sem encostar: quem encosta forma um bloco, que fica no meio do que cada um queria.
@@ -76,4 +95,4 @@ function poe(dt=1){caixa.hidden=S.tela!=='injecao';if(caixa.hidden)return;tamanh
     const este=n.item===sel;for(const q of [n.b,n.linha,n.ponto]){q.classList.toggle('escolhido',!!sel&&este);q.classList.toggle('apagado',temSel&&!este)}n.b.setAttribute('aria-pressed',!!sel&&este)}}
 // Quem monta a lista "Peças" chama isto depois: cada linha ganha o número dela.
 const numera=()=>itens.forEach((x,i)=>{const s=document.createElement('span');s.className='numero-lista';s.textContent=i+1;x.b.prepend(s)});
-return{poe,livre,diz,numera}};
+return{poe,livre,mira,diz,numera}};
