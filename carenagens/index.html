@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=b3539b22"><link rel="stylesheet" href="carenagens.css?v=c4ff377b"><link rel="stylesheet" href="orcamento.css?v=7456f663"><script>
+<link rel="stylesheet" href="../topo.css?v=e7fd7064"><link rel="stylesheet" href="carenagens.css?v=d290f803"><link rel="stylesheet" href="orcamento.css?v=a8039505"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
@@ -13,12 +13,12 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
 <main><button type="button" class="volta-topo" id="volta-topo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Todas as peças</span></button>
 <div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" aria-hidden="true" hidden><svg><line/><circle r="3"/></svg><span></span></div><p id="espera" role="status">Carregando a moto…</p></div>
-<div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div>
+<div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div><div id="cor-anos" role="group" aria-label="Ano do adesivo" hidden></div>
 <div id="vistas" role="group" aria-label="Lado da moto"><button data-vista="direita">Direita</button><button data-vista="esquerda">Esquerda</button><button data-vista="frente">Frente</button><button data-vista="traseira">Traseira</button></div>
 <div><button id="so" aria-pressed="false">Só as carenagens</button><button id="abrir" aria-pressed="false">Separar as peças</button></div></div></main>
-<aside><button type="button" class="volta" id="volta-pecas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas as peças</button><button type="button" class="seta-vai" id="ver-orcamento" hidden></button><section id="ficha" aria-live="polite"></section><nav id="lista" aria-label="Lista de carenagens"></nav></aside>
-<!-- O orçamento, montado por orcamento.js -->
-<section id="orcamento" aria-labelledby="orc-titulo" hidden><button type="button" class="volta" id="orc-volta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar para a moto</button><h2 id="orc-titulo">Orçamento</h2><div id="orc-lista"></div>
-<div class="pe"><p id="orc-total" aria-live="polite"></p><button type="button" id="orc-limpa">Apagar tudo</button><button type="button" id="orc-mais">Mais peças</button><a id="orc-envia" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></section>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=daa5e203"></script><script src="adesivos.js?v=453224ae"></script><script src="grupos.js?v=97e4b15f"></script><script src="orcamento.js?v=48596322"></script><script src="fluidez.js?v=da43e501"></script><script src="carenagens.js?v=c717fdca"></script>
+<aside><nav class="abas-painel" aria-label="Painel"><button type="button" id="aba-pecas" aria-pressed="true">Peças</button><button type="button" id="aba-orc" aria-pressed="false">Orçamento<b id="conta" hidden></b></button></nav>
+<div id="painel-pecas"><button type="button" class="volta" id="volta-pecas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas as peças</button><section id="ficha" aria-live="polite"></section><div id="tipo"></div><nav id="lista" aria-label="Lista de carenagens"></nav></div>
+<!-- O orçamento, montado por orcamento.js. A moto continua ao lado, com as peças dele acesas -->
+<section id="orcamento" aria-label="Orçamento" hidden></section></aside>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=daa5e203"></script><script src="adesivos.js?v=453224ae"></script><script src="juntos.js?v=b68e4cce"></script><script src="grupos.js?v=97e4b15f"></script><script src="orcamento.js?v=02eb65cb"></script><script src="fluidez.js?v=da43e501"></script><script src="carenagens.js?v=036fc59a"></script>
 </body></html>

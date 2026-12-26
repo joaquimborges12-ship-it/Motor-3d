@@ -55,6 +55,7 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
 @media (prefers-reduced-motion:no-preference){
   button:active{transform:scale(.985)}
 }
+#cor-anos[hidden]{display:none}
 #cores button{width:44px;padding:8px}
 #cores button[aria-pressed=true]{box-shadow:none;background:linear-gradient(var(--destaque),var(--destaque)) 50% 100%/28px 3px no-repeat}
 #lista details{border:0;border-bottom:1px solid var(--linha)}

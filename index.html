@@ -7,7 +7,7 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=b3539b22">
+<link rel="stylesheet" href="topo.css?v=e7fd7064">
 <link rel="stylesheet" href="estilo.css?v=a8ccc065">
 <link rel="stylesheet" href="comandos.css?v=047ca68c">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
@@ -58,6 +58,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 
 <!-- ====== Escolha da moto, na área Carenagens (os cartões saem de carenagens/grupos.js) ====== -->
 <section class="inicio" id="qual-bros" aria-labelledby="bros-titulo" hidden>
+  <a class="seta-vai guardado" id="orc-guardado" hidden></a>
   <h2 id="bros-titulo">Qual é a moto?</h2>
   <div class="familias"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
@@ -217,7 +218,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="carenagens/grupos.js?v=97e4b15f"></script>
-<script src="moto.js?v=3d8e135a"></script>
+<script src="moto.js?v=baa2698f"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{

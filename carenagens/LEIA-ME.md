@@ -17,7 +17,10 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - Fotos e desenhos usados na pesquisa não entram aqui, porque são de terceiros. Os logotipos da Honda também ficaram de fora.
 
 - `grupos.js`: as motos da tela "Qual é a moto?". Para liberar uma moto no site, ponha `pronta:1` nela e a foto de lado em `fotos/<id>.webp`.
-- `orcamento.js` e `orcamento.css`: botão "Colocar no orçamento" e a tela do orçamento, guardado só no aparelho.
+- `orcamento.js` e `orcamento.css`: a aba Orçamento do painel. Vários orçamentos, cada um com cliente, ano e cor da moto e preço de venda, guardados só no aparelho (`motor3d-orcamentos` no localStorage; o primeiro da lista é o aberto). Uma mensagem vai ao distribuidor, com código e lado, e outra ao cliente, com preço e sem código.
+- O código Honda não fica guardado no orçamento: vem sempre de `modelos.js`, pelo ano escolhido. Corrigiu um código lá, os orçamentos guardados mudam juntos.
+- `juntos.js`: as sugestões de "Confira também", por peça. Só hábito de balcão, sem ligação com o catálogo. No mesmo arquivo, `PARALELA_POR_LADO` guarda as exceções à regra do par.
+- Original ou paralela: a original entra por lado; a paralela de dois lados entra como par, numa linha e com um preço só (`lado:'par'`, com os dois lados em `lados`).
 
 ## CG 160
 
