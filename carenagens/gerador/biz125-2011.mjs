@@ -27,6 +27,7 @@ poe('alca','preto',B.alca(),50);
 poe('paralama_traseiro','fosco',B.paralamaT(),30);
 poe('placa','placa_moto',B.placaMoto());
 poe('paraf_interna','preto',B.parafusosInterna(),34);
+pecas.push(solta('r_miolo_farol','preto_fosco',caixa([866,990,0],[44,48,340],10),40));
 pecas.push(solta('r_coluna','preto_fosco',B.coluna(),40));
 par('r_fundo_rabeta','preto_fosco',B.fundoRabeta(),40);poe('farol_borda','preto',B.bordaFarol(),50);par('pisca_borda','preto',B.bordaPisca(),50);
 par('capa_quadro','fosco',B.capaQuadro(),30);
