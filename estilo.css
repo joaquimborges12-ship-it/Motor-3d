@@ -38,6 +38,13 @@ button,input,output{font:inherit;color:inherit}
 .duas strong{display:block;font:700 40px/1.1 var(--titulo)}
 .duas small{display:block;margin-top:6px;font-size:17px;color:var(--tinta2)}
 /* Qual é a moto? */
+.titulo-comparar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px}
+.titulo-comparar a{display:flex;align-items:center;gap:8px;min-height:44px;color:var(--destaque);font-weight:700;text-decoration:none}
+.titulo-comparar .seta-vai::after{margin:0 3px 0 0;border-color:currentColor}
+/* Enquanto escolhe as duas motos, a pergunta e o Cancelar ficam presos no alto */
+#qual-bros.escolhendo{padding-top:0}
+#qual-bros.escolhendo .familias section{scroll-margin-top:92px}
+.escolhendo .titulo-comparar{position:sticky;top:0;z-index:2;flex-wrap:nowrap;align-items:center;min-height:84px;background:var(--papel)}
 @media (min-width:861px){
   #qual-bros .fila{row-gap:28px}
   #qual-bros .foto{height:clamp(200px,19vw,300px);padding:16px}

@@ -1,13 +1,16 @@
 /* Tela Carenagens: a moto em 3D, cada carenagem é uma peça que se toca para ver o nome e o código. */
-(()=>{'use strict';
-const T=window.THREE,$=s=>document.querySelector(s),MODELOS=window.MODELOS,CORPECA=['pintura','pintura2','bico','rabeta','tanque','lateral','alca','banco','escudo'];
+/* A mesma função serve à página da moto e à de comparar (comparar.js), que abre duas motos num 3D só:
+   op.raiz = onde ficam os botões e a ficha dela; op.render = o desenhador das duas; op.luz = o estúdio, feito uma vez só; op.avisa = quem escuta a peça escolhida;
+   op.soContorno = a peça escolhida ganha só o contorno, sem o azul por cima da cor */
+window.abreMoto=op=>{'use strict';op=op||{};
+const raiz=op.raiz||document,sozinha=!op.raiz,T=window.THREE,$=s=>raiz.querySelector(s),MODELOS=window.MODELOS,CORPECA=['pintura','pintura2','bico','rabeta','tanque','lateral','alca','banco','escudo'];
 let mod=MODELOS.find(m=>m.id==='bros160-2015'),CORES=mod.cores;
 const tela=$('#tela'),palco=$('#palco');
-const render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});
-render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;render.toneMappingExposure=1;render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap;render.shadowMap.autoUpdate=false;render.shadowMap.needsUpdate=true;
+const render=op.render||new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});let sombra=true;
+if(!op.render)render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;render.toneMappingExposure=1;render.shadowMap.enabled=true;render.shadowMap.type=T.PCFSoftShadowMap;render.shadowMap.autoUpdate=false;
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,60);
 /* Estúdio fotográfico: teto de luz, painéis compridos dos lados e faixas escuras, que é o que desenha o brilho da pintura */
-cena.environment=(()=>{const c=new T.Scene(),q=(l,a,x,y,z,f,cor='#ffffff')=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
+cena.environment=op.luz||(()=>{const c=new T.Scene(),q=(l,a,x,y,z,f,cor='#ffffff')=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
   c.add(new T.Mesh(new T.SphereGeometry(24,32,16),new T.MeshBasicMaterial({color:new T.Color(.40,.40,.40),side:T.BackSide})));
   q(11,3.4,0,8,0,9);q(13,1.1,0,5.2,8.5,9);q(13,1.1,0,5.2,-8.5,9);q(3,7,10,3,3.5,4.5,'#fff8ee');q(3,7,10,3,-3.5,3,'#f1f6ff');q(3,6,-10,3,3,3.4,'#f1f6ff');q(3,6,-10,3,-3,3.4);
   q(22,1.6,0,1.2,11,.05);q(22,1.6,0,1.2,-11,.05);q(3.4,12,11,1,0,.06);
@@ -269,9 +272,13 @@ const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor
 const VISTAS={direita:[0,.06,1],esquerda:[0,.06,-1],frente:[1,.08,0],traseira:[-1,.14,0],tres:[.72,.3,.8]};
 const est={sel:null,resto:true,abre:0,abreAlvo:0,cor:'',ano:2015,moto:'160',foco:null};let pede=true,anda=null;
 const caixa=ms=>{const b=new T.Box3();ms.forEach(m=>b.expandByObject(m));return b};
-function enquadra(ms,dir,folga=1.05,rapido=false){
-  const b=caixa(ms),c=b.getCenter(new T.Vector3()),d=(dir?new T.Vector3(...dir):cam.position.clone().sub(orb.target)).normalize(),l=new T.Vector3().crossVectors(new T.Vector3(0,1,0),d).normalize(),a=new T.Vector3().crossVectors(d,l),tg=Math.tan(cam.fov*Math.PI/360);let k=0;
+/* De que distância do ponto c, olhando pela direção d, as peças cabem na tela */
+function distancia(ms,c,d){
+  const l=new T.Vector3().crossVectors(new T.Vector3(0,1,0),d).normalize(),a=new T.Vector3().crossVectors(d,l),tg=Math.tan(cam.fov*Math.PI/360);let k=0;
   const p=new T.Vector3();for(const m of ms){m.updateWorldMatrix(true,false);const q=m.geometry.attributes.position;for(let i=0;i<q.count;i+=23){p.fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld).sub(c);k=Math.max(k,Math.abs(p.dot(l))/(tg*cam.aspect)+p.dot(d),Math.abs(p.dot(a))/tg+p.dot(d))}}
+  return k}
+function enquadra(ms,dir,folga=1.05,rapido=false){
+  const c=caixa(ms).getCenter(new T.Vector3()),d=(dir?new T.Vector3(...dir):cam.position.clone().sub(orb.target)).normalize(),k=distancia(ms,c,d);
   const para=c.clone().addScaledVector(d,k*folga);if(rapido||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(para);orb.target.copy(c);anda=null}else anda={t:0,p0:cam.position.clone(),p1:para,c0:orb.target.clone(),c1:c};pede=true}
 /* Carenagem ou peça do resto da moto (guidão, roda, freio...), que mora no grupo `resto` */
 const carenagem=i=>i.ms[0]?.parent!==resto;
@@ -280,7 +287,7 @@ const tudo=()=>est.foco?itens.filter(i=>i.grupo===est.foco&&!i.solto).flatMap(i=
 const SAI={cobertura_tanque:[-.02,.12,.34],cobertura_central:[0,.42,0],tampa_dianteira:[.02,-.16,.26],tampa_meio:[-.02,-.22,.36],bico:[.42,.1,0],moldura:[.3,.2,0],farol:[.58,-.04,0],tras_farol:[.1,.26,0],paralama_dianteiro:[.34,-.16,0],aba:[.08,.05,.34],aba_inferior:[.04,-.05,.2],tampa_lateral:[-.05,-.1,.32],rabeta:[-.2,.3,0],coxim:[-.2,.42,0],alca:[-.12,.12,.3],tampa_lanterna:[-.1,-.16,0],lanterna:[-.42,.02,0],paralama_traseiro:[-.3,-.14,0],tanque:[0,.24,0],banco:[-.05,.3,0]};
 /* A sombra do chão foi calculada com a moto montada; some quando as peças se soltam */
 function sombraChao(){if(chao)chao.visible=!est.foco;if(chao)chao.material.opacity=(est.resto?1:.35)*(1-.45*est.abre)}
-function abre(){sombraChao();for(const i of itens){const s=(mod.sai||{})[i.id]||i.sai||SAI[i.id]||[0,0,0],k=est.foco?+(i.grupo===est.foco)*est.abre:carenagem(i)?est.abre:0;i.ms.forEach(m=>m.position.set(s[0]*k,s[1]*k,s[2]*k*(i.lado==='e'?-1:1)))}render.shadowMap.needsUpdate=true}
+function abre(){sombraChao();for(const i of itens){const s=(mod.sai||{})[i.id]||i.sai||SAI[i.id]||[0,0,0],k=est.foco?+(i.grupo===est.foco)*est.abre:carenagem(i)?est.abre:0;i.ms.forEach(m=>m.position.set(s[0]*k,s[1]*k,s[2]*k*(i.lado==='e'?-1:1)))}sombra=true}
 /* A mesma cor em mais de um ano muda só o adesivo: vira um quadradinho só, com os anos ao lado */
 const anoDa=c=>(/, (20.+)$/.exec(c.nome)||[])[1]||'',semAno=c=>c.nome.replace(/, 20.+$/,''),iguais=c=>CORES.filter(x=>semAno(x)===semAno(c)&&x.bola===c.bola&&x.bola2===c.bola2);
 function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);
@@ -293,15 +300,15 @@ function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(c
   if(malhas.r_visor_painel||malhas.r_visor_painel_a1821)trocaVisor(c.visorClaro??mod.visorClaro);
   /* fosca 1: só as peças pintadas sem adesivo; 2: também o tanque e as peças com adesivo; 3: também as laterais */
   moto.traverse(m=>{const n=m.material,o=n?.userData.base;if(o&&o!==M.banco&&(o!==M.lateral||c.fosca===3)){const b=c.fosca>=2;n.clearcoat=b?.22:1;n.clearcoatRoughness=b?.42:.03;n.roughness=b?.5:.42}});
-  copias.forEach(([o,n])=>{n.color.copy(o.color);n.roughness=o.roughness;n.metalness=o.metalness;n.clearcoat=o.clearcoat;n.clearcoatRoughness=o.clearcoatRoughness});lonas.forEach(f=>f(c));const pr=c.balanca==='preta';M.balanca.color.set(pr?'#17181a':'#b9bcbe');M.balanca.metalness=pr?.2:.9;M.canela_pop.color.set(c.novo?'#17181a':'#b4b8bb');M.canela_pop.metalness=c.novo?.2:.85;for(const m of alvo){const v=/_v(16|25)$/.exec(m.name);if(v)m.layers.set((v[1]==='25')===!!c.novo?0:1);/* peça que mudou no meio do grupo: _a1618 só aparece nas cores de 2016 a 2018 */const w=/_a(\d\d)(\d\d)(?:_[de])?$/.exec(m.name);if(w)m.layers.set(c.ano>=2000+ +w[1]&&c.ano<=2000+ +w[2]?0:1)}if(M.escape_pop){const e=c.escape==='cromado';M.escape_pop.color.set(e?'#e6e9eb':'#17181a');M.escape_pop.metalness=e?1:0;M.escape_pop.roughness=e?.12:.5}M.roda.color.set(c.roda||'#0d0e0f');M.plastico_cor.color.set(c.corProtetor||'#1b1d1f');M.carbono.color.set(c.corCapaTras||'#1f2123');M.visor_biz06.map=M.visor_biz06['mapa_'+(c.painel||'claro')];M.mola_preta.color.set(c.mola||'#141516');M.motor_escuro.color.set(c.motor||'#2b2d2f');M.motor_escuro.metalness=c.motor?.85:.45;const g=iguais(c);document.querySelectorAll('#cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===g[0].id));
+  copias.forEach(([o,n])=>{n.color.copy(o.color);n.roughness=o.roughness;n.metalness=o.metalness;n.clearcoat=o.clearcoat;n.clearcoatRoughness=o.clearcoatRoughness});lonas.forEach(f=>f(c));const pr=c.balanca==='preta';M.balanca.color.set(pr?'#17181a':'#b9bcbe');M.balanca.metalness=pr?.2:.9;M.canela_pop.color.set(c.novo?'#17181a':'#b4b8bb');M.canela_pop.metalness=c.novo?.2:.85;for(const m of alvo){const v=/_v(16|25)$/.exec(m.name);if(v)m.layers.set((v[1]==='25')===!!c.novo?0:1);/* peça que mudou no meio do grupo: _a1618 só aparece nas cores de 2016 a 2018 */const w=/_a(\d\d)(\d\d)(?:_[de])?$/.exec(m.name);if(w)m.layers.set(c.ano>=2000+ +w[1]&&c.ano<=2000+ +w[2]?0:1)}if(M.escape_pop){const e=c.escape==='cromado';M.escape_pop.color.set(e?'#e6e9eb':'#17181a');M.escape_pop.metalness=e?1:0;M.escape_pop.roughness=e?.12:.5}M.roda.color.set(c.roda||'#0d0e0f');M.plastico_cor.color.set(c.corProtetor||'#1b1d1f');M.carbono.color.set(c.corCapaTras||'#1f2123');M.visor_biz06.map=M.visor_biz06['mapa_'+(c.painel||'claro')];M.mola_preta.color.set(c.mola||'#141516');M.motor_escuro.color.set(c.motor||'#2b2d2f');M.motor_escuro.metalness=c.motor?.85:.45;const g=iguais(c);raiz.querySelectorAll('#cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===g[0].id));
   /* versões que mudam peças: _es e _ex seguem o freio da cor (versao); _pa e _pb seguem o protetor de pernas (protetor) */
-  for(const m of alvo){const v=/_(es|ex|pa|pb)$/.exec(m.name),q=v&&(v[1][0]==='p'?c.protetor:c.versao);if(v)m.userData.fora=!!q&&q!==v[1];if(v)m.visible=!m.userData.fora}render.shadowMap.needsUpdate=true;
+  for(const m of alvo){const v=/_(es|ex|pa|pb)$/.exec(m.name),q=v&&(v[1][0]==='p'?c.protetor:c.versao);if(v)m.userData.fora=!!q&&q!==v[1];if(v)m.visible=!m.userData.fora}sombra=true;
   const anos=$('#cor-anos');anos.hidden=!g[1];anos.innerHTML=g[1]?g.map(x=>`<button data-cor="${x.id}" aria-pressed="${x===c}" aria-label="${semAno(x)}, adesivo de ${anoDa(x)}">${anoDa(x)}</button>`).join(''):'';if(est.sel)ficha();pede=true}
 /* Conjunto desmontado: mostra só as peças de um grupo, separadas na ordem em que saem */
 const volta=document.createElement('button');volta.id='volta-moto';volta.type='button';volta.textContent='Voltar para a moto inteira';volta.hidden=true;volta.onclick=()=>{foca(null);enquadra(tudo(),VISTAS.tres)};palco.append(volta);
 function foca(g){if(est.foco===g)return;est.foco=g;const ms=new Set(g?itens.filter(i=>i.grupo===g).flatMap(i=>i.ms):[]);
   if(est.sel&&(est.sel.grupo!==g))escolhe(null);fantasma(null);for(const m of alvo)m.visible=!m.userData.fora&&(!g||ms.has(m));resto.visible=!!g||est.resto;volta.hidden=!g;SOLTA.value=g?.85:0;
-  est.abreAlvo=g?1:0;est.abre=est.abreAlvo;$('#abrir').setAttribute('aria-pressed',false);abre();moto.updateMatrixWorld(true);document.querySelectorAll('#lista .desmonta').forEach(b=>b.setAttribute('aria-pressed',b.dataset.grupo===g));
+  est.abreAlvo=g?1:0;est.abre=est.abreAlvo;$('#abrir').setAttribute('aria-pressed',false);abre();moto.updateMatrixWorld(true);raiz.querySelectorAll('#lista .desmonta').forEach(b=>b.setAttribute('aria-pressed',b.dataset.grupo===g));
   if(g){enquadra(tudo(),itens.find(i=>i.grupo===g).olha||VISTAS.tres,1.08);if(est.sel)ficha()}pede=true}
 /* Peça que fica escondida dentro de outra: o resto da moto vira vidro para ela aparecer */
 const VIDRO=new T.MeshBasicMaterial({color:'#9aa3a8',transparent:true,opacity:.09,depthWrite:false}),virou=[];
@@ -312,7 +319,7 @@ function propria(m){const o=m.material;m.material=copia(o);copias.push([o,m.mate
 /* Quem escolhe uma peça vê a ficha dela, e volta para o mesmo lugar da lista quando fecha a ficha */
 const pequena=matchMedia('(max-width:860px)');let lugar=0;
 const apaga=it=>it.ms.forEach(m=>{m.children.slice().forEach(c=>m.remove(c));m.material.emissive.set(m.material===M.lampada?'#fff6df':'#000000')});
-const acende=it=>it.ms.forEach(m=>{if(m.material.transparent&&it.ms.length>1&&!/lente/.test(m.name))return;if(!m.userData.propria){m.userData.propria=true;if(!m.material.map)propria(m)}m.material.emissive.set('#1273e6');m.material.emissiveIntensity=.16;const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
+const acende=it=>it.ms.forEach(m=>{if(m.material.transparent&&it.ms.length>1&&!/lente/.test(m.name))return;if(!m.userData.propria){m.userData.propria=true;if(!m.material.map)propria(m)}if(!op.soContorno){m.material.emissive.set('#1273e6');m.material.emissiveIntensity=.16}const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
 /* As peças do orçamento ficam contornadas na moto enquanto ele está aberto */
 let marcadas=new Set();
 const contorna=it=>it.ms.forEach(m=>{const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
@@ -320,24 +327,26 @@ function marca(chaves){const novas=new Set(chaves);for(const i of itens)if(i!==e
 function escolhe(it,centra){
   if(it&&est.foco&&it.grupo!==est.foco)foca(null);if(it&&!est.resto&&!carenagem(it))$('#so').click();fantasma(null);
   if(est.sel){apaga(est.sel);if(marcadas.has(est.sel.chave))contorna(est.sel)}est.sel=it||null;if(it){if(marcadas.has(it.chave))apaga(it);acende(it)}if(it?.dentro)fantasma(it);
-  document.querySelectorAll('#lista button').forEach(b=>b.setAttribute('aria-current',!!it&&b.dataset.id===it.chave));if(it){const d=document.querySelector(`#lista button[data-id="${it.chave}"]`)?.closest('details');if(d)d.open=true}
+  raiz.querySelectorAll('#lista button').forEach(b=>b.setAttribute('aria-current',!!it&&b.dataset.id===it.chave));if(it){const d=raiz.querySelector(`#lista button[data-id="${it.chave}"]`)?.closest('details');if(d)d.open=true}
   ficha();if(!it&&lugar){const y=lugar;lugar=0;if(pequena.matches)scrollTo(0,y);else $('aside').scrollTop=y}
   if(it&&!pequena.matches){const l=$('aside');lugar=lugar||l.scrollTop;l.scrollTop=0}
   if(centra&&it){const c=caixa(it.ms).getCenter(new T.Vector3()),d=c.clone().sub(new T.Vector3(0,.75,0));d.y=.25;if(it.lado)d.set(d.x*.4,.22,it.lado==='d'?1:-1);else d.z=.55;if(!it.lado&&Math.abs(d.x)<.3)d.set(.35,.8,.8);
     if(carenagem(it))enquadra(tudo(),d.toArray());else if(!est.foco){const o=it.olha||VISTAS.tres,l=it.lado&&!it.olha?(it.lado==='d'?1:-1)*Math.abs(o[2]):o[2];enquadra(it.perto?it.ms:itens.filter(i=>i.grupo===it.grupo&&!i.solto).flatMap(i=>i.ms),[o[0],o[1],l],it.perto||1.15)}}pede=true}
-function ficha(){const i=est.sel,f=$('#ficha'),e=$('#etiqueta');document.body.classList.toggle('com-peca',!!i);
-  if(!i){f.innerHTML=`<h2>${mod.titulo}</h2><p class="fraco">${mod.pecas.some(p=>p.conjunto)?'Toque em qualquer peça':'Toque numa carenagem'} para ver o nome e o código. Arraste para girar a moto.</p><h3>O que é só desta</h3><ul>${mod.muda.map(t=>`<li>${t}</li>`).join('')}</ul>`;e.hidden=true;avisa(null,[]);return}
+function ficha(){const i=est.sel,f=$('#ficha'),e=$('#etiqueta');if(sozinha)document.body.classList.toggle('com-peca',!!i);
+  if(!i){f.innerHTML=`<h2>${mod.titulo}</h2><a class="seta-vai comparar" href="../index.html?area=carenagens&comparar=${mod.id}">Comparar com outra moto</a><p class="fraco">${mod.pecas.some(p=>p.conjunto)?'Toque em qualquer peça':'Toque numa carenagem'} para ver o nome e o código. Arraste para girar a moto.</p><h3>O que é só desta</h3><ul>${mod.muda.map(t=>`<li>${t}</li>`).join('')}</ul>`;e.hidden=true;avisa(null,[]);return}
   const cod=(mod.codigos[i.id]||[]).filter(c=>!c.lado||c.lado===i.lado);
   /* Os códigos e o botão do orçamento entram em .orcar, por orcamento.js */
   f.innerHTML=`<p class="grupo">${i.grupo}</p><h2>${i.nomeLado}</h2>${i.outros?`<p class="fraco">Outros nomes: ${i.outros}</p>`:''}<p>${i.texto}</p><div class="orcar"></div>${cod.length&&i.cor?'<p class="fraco">O final do código muda com a cor da moto. Confira a cor antes de pedir.</p>':''}`;
   e.querySelector('span').textContent=i.nomeLado;e.hidden=false;lugarNome=null;avisa(i,cod)}
 /* Outras partes do site (o orçamento, por exemplo) escutam este aviso */
-function avisa(peca,codigos){document.dispatchEvent(new CustomEvent('ficha',{detail:{peca,codigos,moto:{id:mod.id,anos:mod.anos,cor:est.cor}}}))}
+function avisa(peca,codigos){const detail={peca,codigos,moto:{id:mod.id,anos:mod.anos,cor:est.cor}};if(sozinha)document.dispatchEvent(new CustomEvent('ficha',{detail}));else op.avisa?.(detail)}
 /* ---------- Toque ---------- */
 const raio=new T.Raycaster();let desce=null;
 tela.addEventListener('pointerdown',e=>desce=[e.clientX,e.clientY]);
-tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e.clientY-desce[1])>7)return;const r=tela.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
-  const h=raio.intersectObjects(alvo.filter(m=>m.visible&&(est.resto||est.foco||m.parent!==resto)),false)[0];escolhe(h?dono.get(h.object):null)});
+tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e.clientY-desce[1])>7)return;const r=tela.getBoundingClientRect();escolhe(acerta((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2))});
+/* A peça que está num ponto do 3D, de -1 a 1 nos dois sentidos */
+function acerta(x,y){raio.setFromCamera(new T.Vector2(x,y),cam);
+  const h=raio.intersectObjects(alvo.filter(m=>m.visible&&(est.resto||est.foco||m.parent!==resto)),false)[0];return h?dono.get(h.object):null}
 orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>anda=null);
 /* ---------- Botões ---------- */
 $('#lista').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.grupo){foca(est.foco===b.dataset.grupo?null:b.dataset.grupo);if(!est.foco)enquadra(tudo(),VISTAS.tres);if(pequena.matches)palco.scrollIntoView({block:'start',behavior:'smooth'})}else if(b?.dataset.id){if(pequena.matches)lugar=scrollY;escolhe(itens.find(i=>i.chave===b.dataset.id),true);if(pequena.matches)palco.scrollIntoView({block:'start'})}};
@@ -348,7 +357,7 @@ $('#cor-anos').onclick=e=>{const id=e.target.dataset.cor;if(id){pinta(id);$('#co
 const pega=id=>window.CARENAGENS?.[id]?Promise.resolve():new Promise((ok,erro)=>{const s=document.createElement('script');s.src=(window.VERSAO_MODELO||(i=>i+'.js'))(id);s.onload=ok;s.onerror=()=>{s.remove();erro()};document.head.append(s)});
 let pedido=0,pedida='';
 /* O nome na barra de cima muda já no toque, antes de a moto carregar (fluidez.js) */
-const nomeia=m=>document.dispatchEvent(new CustomEvent('moto',{detail:m.id}));
+const nomeia=m=>sozinha&&document.dispatchEvent(new CustomEvent('moto',{detail:m.id}));
 async function troca(id){
   const m=MODELOS.find(x=>x.id===id),n=++pedido;pedida=id;[est.moto,[est.ano]]=Object.entries(m.anos)[0];nomeia(m);
   if(m===mod&&alvo.length){$('#espera').hidden=true;ficha();return}
@@ -360,14 +369,14 @@ async function troca(id){
   $('#lista').innerHTML=[...new Set(m.pecas.map(p=>p.grupo))].map(g=>{const c=m.pecas.find(p=>p.grupo===g).conjunto;const n=itens.filter(i=>i.grupo===g).length;return `<details name="grupo"><summary>${c||!inteira||g==='Tanque e banco'?g:'Carenagens, '+g.toLowerCase()}<span>${n} ${n===1?'peça':'peças'}</span></summary>${c?`<button class="desmonta" data-grupo="${g}" aria-pressed="false">${c}</button>`:''}${bts(g)}</details>`}).join('');
   $('#cores').innerHTML=CORES.filter(c=>iguais(c)[0]===c).map(c=>{const n=iguais(c)[1]?semAno(c):c.nome;return `<button data-cor="${c.id}" title="${n}" aria-label="${n}"><i style="background:${c.bola2?`linear-gradient(135deg,${c.bola} 50%,${c.bola2} 50%)`:c.bola}"></i></button>`}).join('');
   const cor0=est.cor;pinta(CORES.some(c=>c.id===cor0)?cor0:CORES[0].id);abre();moto.updateMatrixWorld(true);enquadra(tudo(),primeira?VISTAS.tres:null,1.05,true);primeira=false;
-  escolhe(itens.find(i=>i.chave===peca)||null);render.shadowMap.needsUpdate=true;pede=true}
+  escolhe(itens.find(i=>i.chave===peca)||null);sombra=true;pede=true}
 let primeira=true;
 $('#vistas').onclick=e=>{const b=e.target.closest('button');if(b)enquadra(tudo(),VISTAS[b.dataset.vista])};
-$('#so').onclick=e=>{foca(null);est.resto=!est.resto;resto.visible=est.resto;render.shadowMap.needsUpdate=true;sombraChao();e.currentTarget.setAttribute('aria-pressed',!est.resto);enquadra(tudo())};
+$('#so').onclick=e=>{foca(null);est.resto=!est.resto;resto.visible=est.resto;sombra=true;sombraChao();e.currentTarget.setAttribute('aria-pressed',!est.resto);enquadra(tudo())};
 $('#abrir').onclick=e=>{foca(null);est.abreAlvo=est.abreAlvo?0:1;e.currentTarget.setAttribute('aria-pressed',!!est.abreAlvo);const v=est.abre;est.abre=est.abreAlvo;abre();moto.updateMatrixWorld(true);enquadra(tudo());est.abre=v;abre()};
 /* ---------- Quadro a quadro ---------- */
 function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(a-cam.aspect)>.01&&alvo.length)enquadra(tudo(),null,1.05,true);pede=true}
-new ResizeObserver(tamanho).observe(palco);
+if(sozinha)new ResizeObserver(tamanho).observe(palco);
 const v=new T.Vector3();
 /* O nome da peça escolhida vai para a beirada do 3D, na altura mais perto dela em que não cubra a moto. Só muda de lugar quando a moto passa por baixo */
 let lugarNome=null;const pontosMoto=[];let molde='';
@@ -388,12 +397,20 @@ function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;c
 let ant=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05,(t-ant)/1000);ant=t;
   if(anda){anda.t=Math.min(1,anda.t+dt/.6);const k=anda.t,s=k*k*(3-2*k);orb.target.lerpVectors(anda.c0,anda.c1,s);const r0=anda.p0.clone().sub(anda.c0),r1=anda.p1.clone().sub(anda.c1),r=r0.clone().normalize().lerp(r1.clone().normalize(),s);if(r.length()<.05)r.set(.1,.1,1);r.normalize().multiplyScalar(r0.length()+(r1.length()-r0.length())*s);cam.position.copy(orb.target).add(r);if(k>=1)anda=null;pede=true}
   if(est.abre!==est.abreAlvo){const d=dt/.6;est.abre=est.abreAlvo?Math.min(1,est.abre+d):Math.max(0,est.abre-d);abre();pede=true}
-  orb.update();if(pede&&palco.clientWidth){pede=false;render.render(cena,cam);etiqueta()}}
+  orb.update();if(pede&&palco.clientWidth){pede=false;desenha()}}
+/* A sombra só é refeita quando a moto muda. O desenhador pode ser das duas motos, por isso o aviso é de cada uma */
+function desenha(){render.shadowMap.needsUpdate=sombra;sombra=false;
+  /* Só durante o desenho: assim a cor e a peça escolhida seguem valendo por baixo do cinza */
+  const era=[];if(cinza)for(const m of alvo){const i=dono.get(m);if(i&&(cinza.has(i.id)||i===est.sel)||m.material.transparent)continue;era.push([m,m.material]);m.material=CINZA}
+  render.render(cena,cam);for(const [m,o] of era)m.material=o;etiqueta()}
+/* Deixa em cinza claro tudo o que não está na lista de peças; null volta as cores */
+let cinza=null;const CINZA=P('#dfe2e4',.8);function destaca(ids){cinza=ids&&new Set(ids);pede=true}
 /* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 ou ?moto=biz125-2015 abre a moto que serve nesse ano */
 function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,f,q,a]=e.match(/^(bros|pop|biz)(\d+)-(\d{4})$/)||[],serve=m=>Object.keys(m.anos).some(k=>(f==='bros'?k===q:k.toLowerCase().replace(/ |i$/g,'')===f+q)&&m.anos[k].includes(+a));return (MODELOS.find(m=>m.id===e)||MODELOS.find(serve)||mod).id}
-addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
-tamanho();const pronta=troca(doEndereco());
+if(sozinha)addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
+if(sozinha)tamanho();const pronta=troca(op.moto||doEndereco());
 document.fonts?.ready.then(()=>{if(alvo.length)pinta(est.cor)});
-window.carenagens={est,get id(){return mod.id},get itens(){return itens},get malhas(){return malhas},get resto(){return resto},pronta,troca,escolhe,marca,carenagem,foca,pinta,enquadra,tudo,VISTAS,cam,orb,cena,render,desenha:()=>{orb.update();render.render(cena,cam);etiqueta()},abreTudo(k){est.abre=est.abreAlvo=k;abre();moto.updateMatrixWorld(true)}};
-if(!window.PARADO)requestAnimationFrame(quadro);
-})();
+const eu={est,get id(){return mod.id},get itens(){return itens},get malhas(){return malhas},get resto(){return resto},pronta,troca,escolhe,marca,carenagem,foca,pinta,enquadra,distancia,caixa,acerta,destaca,tudo,VISTAS,cam,orb,cena,render,desenha:()=>{orb.update();desenha()},abreTudo(k){est.abre=est.abreAlvo=k;abre();moto.updateMatrixWorld(true)}};
+if(sozinha&&!window.PARADO)requestAnimationFrame(quadro);
+return eu};
+if(!window.COMPARAR)window.carenagens=abreMoto();

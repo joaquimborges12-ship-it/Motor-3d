@@ -156,11 +156,15 @@ const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
 if(!id){
   // Sem motor no endereço: a entrada com as três áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens e ?area=eletrica).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'))}
-  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/'});
+  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');
+    // ?comparar pergunta a primeira moto, e ?comparar=bros160-2015 pergunta a segunda
+    const comparar=new URLSearchParams(location.search).get('comparar'),primeira=comparar&&GRUPOS_BROS.find(g=>g.id===comparar)?.id;
+    cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/',...comparar!==null&&(primeira?{atual:primeira,travada:primeira,marca:primeira,antes:primeira,endereco:id=>`carenagens/comparar.html?a=${primeira}&b=${id}`}:{endereco:id=>'index.html?area=carenagens&comparar='+id})});
+    if(comparar!==null){$('bros-titulo').textContent=primeira?'E a segunda?':'Qual é a primeira?';$('qual-bros').classList.add('escolhendo');$('ir-comparar').textContent='Cancelar';$('ir-comparar').className='';$('ir-comparar').href='index.html?area=carenagens'}
     // O orçamento que ficou esperando preço volta com um toque
     let todos=[],guardados=[];try{todos=JSON.parse(localStorage.getItem('motor3d-orcamentos'))||[];guardados=todos.filter(o=>o.itens.length)}catch(e){}
     const aberto=guardados[0]===todos[0]&&guardados[0],moto=guardados.flatMap(o=>o.itens).find(i=>i.moto)?.moto;
-    if(moto){const a=$('orc-guardado');a.href='carenagens/index.html?moto='+moto+'#orcamento';a.textContent=guardados.length>1?guardados.length+' orçamentos guardados':'Continuar o orçamento'+(aberto?.cliente?' de '+aberto.cliente:'');a.hidden=false}}
+    if(moto&&comparar===null){const a=$('orc-guardado');a.href='carenagens/index.html?moto='+moto+'#orcamento';a.textContent=guardados.length>1?guardados.length+' orçamentos guardados':'Continuar o orçamento'+(aberto?.cliente?' de '+aberto.cliente:'');a.hidden=false}}
   else if(area==='eletrica'){$('qual-eletrica').hidden=false;$('ir-eletrica').setAttribute('aria-current','page');cartoesDaEletrica($('qual-eletrica').querySelector('.fila'),{raiz:'eletrica/'})}
   else{$('familias-prontas').textContent=familiasProntas()+' por ano, peça por peça, e orçamento';$('entrada').hidden=false}}
 else{

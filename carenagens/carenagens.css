@@ -32,6 +32,7 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radi
 aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);overflow:auto;border:0}
 #ficha{border-bottom:1px solid var(--linha);display:grid;gap:10px;padding:28px 32px 22px}
 #ficha h2{font:600 var(--t-painel)/1.2 var(--titulo)}
+.comparar{display:flex;align-items:center;min-height:48px;margin:2px 0 4px;border:solid var(--linha);border-width:1px 0;color:inherit;font-weight:600;text-decoration:none}
 .fraco{color:var(--tinta2);font-size:14.5px}
 .grupo{color:var(--tinta2);font-size:14px;font-weight:600}
 #lista{display:grid;padding:8px 32px 32px;gap:0}

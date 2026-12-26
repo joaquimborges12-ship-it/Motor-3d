@@ -1,0 +1,81 @@
+/* Comparar duas motos (comparar.html). Cores, letra e barra de cima ficam em ../topo.css */
+@font-face{font-family:"Inter";src:url(../fontes/inter.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Oswald";src:url(../fontes/oswald.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{display:grid;grid-template-rows:auto minmax(0,1fr);margin:0;font:400 16px/1.45 var(--titulo);color:var(--tinta);background:var(--fundo)}
+h2,h3,h4,h5,p{margin:0}
+button{padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+:is(button,a):focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
+.tela{display:grid;grid-template-columns:minmax(0,1fr) 440px;min-height:0}
+/* As duas motos: um 3D só por baixo, e a linha fina no meio */
+.duplo{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-height:0;background:var(--palco)}
+.nomes,.palcos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.nomes>*+*,.lado+.lado{border-left:1px solid #d9dcde}
+.nome{display:grid;grid-template-columns:auto 1fr;gap:0 10px;align-items:center;padding:20px 24px 14px 40px}
+.nome+.nome{padding-left:24px}
+.nome strong{font:700 24px/1.2 var(--titulo);font-stretch:108%}
+.nome small{grid-column:1/-1;font-size:16px;color:var(--tinta2)}
+.nome::after{content:"";grid-row:1;grid-column:2;width:8px;height:8px;margin-top:-5px;border:solid var(--tinta);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.palcos{position:relative;min-height:0}
+#tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.lado{position:relative;display:grid;place-content:center;justify-items:center;padding:12px;text-align:center;font-weight:600;pointer-events:none}
+.lado button{min-height:44px;color:var(--destaque);font-weight:700;pointer-events:auto}
+.barra{display:flex;justify-content:space-between;gap:24px;padding:0 40px;background:var(--papel);border-top:1px solid var(--linha)}
+.barra>div{display:flex;gap:26px}
+.barra button,.modo button{min-height:60px;border-bottom:3px solid transparent;color:var(--tinta2);white-space:nowrap}
+:is(.barra,.modo) [aria-pressed=true]{border-color:var(--destaque);color:var(--tinta);font-weight:600}
+/* O painel: a lista do que mudou, ou uma peça com os códigos das duas */
+aside{overflow:auto;padding:26px 32px 40px;border-left:1px solid var(--linha);background:var(--papel)}
+aside h2{margin-bottom:6px;font:700 var(--t-painel)/1.2 var(--titulo);font-stretch:108%}
+aside h2:focus{outline:0}
+.fraco{color:var(--tinta2)}
+aside h3{display:flex;justify-content:space-between;margin:26px 0 4px;font:600 18px/1.3 var(--titulo)}
+aside h3 span{color:var(--tinta2);font-weight:400}
+aside .modo{display:none}
+.linha{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:10px 0;border-top:1px solid var(--linha)}
+.linha strong{display:block;font-weight:500}
+.linha small{display:block;font-size:15px;line-height:1.4;color:var(--tinta2)}
+.estado{margin:16px 0 4px;color:var(--tinta2)}
+.estado+h2+p+p{margin-top:6px}
+.codigos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 20px;margin-top:22px}
+.codigos h4{padding-bottom:8px;border-bottom:1px solid var(--linha);font:600 15px/1.3 var(--titulo)}
+.codigos h4 small{display:block;font-size:14px;font-weight:400;color:var(--tinta2)}
+.codigos h5{margin:14px 0 2px;font:600 15px/1.3 var(--titulo)}
+.codigos p{margin:8px 0 0;font-variant-numeric:tabular-nums}
+.codigos p small{display:block;font-size:14px;color:var(--tinta2)}
+/* A janela de escolher a moto */
+#troca[open]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#troca h2{font:600 var(--t-painel)/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+#troca .familias{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
+@media (hover:hover){
+  :is(.barra,.modo) button:hover{color:var(--tinta)}
+  .linha:hover strong,.nome:hover strong{color:var(--destaque)}
+}
+@media (max-width:1180px) and (min-width:861px){
+  .tela{grid-template-columns:minmax(0,1fr) 380px}
+  .barra{padding:0 24px;gap:16px}
+  .barra>div{gap:16px}
+  .nome{padding-left:24px}
+}
+@media (max-width:860px){
+  html,body{height:auto}
+  body,.tela{display:block}
+  /* as motos ficam presas no alto enquanto o painel rola */
+  .duplo{position:sticky;top:0;z-index:2;display:block}
+  .nome{padding:10px 12px 6px 16px}
+  .nome+.nome{padding-left:12px}
+  .nome strong{font-size:17px}
+  .nome small{font-size:14px}
+  .palcos{height:210px}
+  .lado{font-size:15px}
+  .barra{padding:0 16px;border-bottom:1px solid var(--linha);font-size:15px}
+  .barra .vistas{flex:1;justify-content:space-between;gap:16px}
+  .barra button{min-height:44px}
+  .barra .modo{display:none}
+  aside{overflow:visible;min-height:calc(100svh - 312px);padding:18px 16px 40px;border:0}   /* com a ficha curta, a barra preta continua escondida */
+  aside .modo{display:flex;gap:22px;margin:4px 0 -6px}
+  aside .modo button{min-height:44px}
+}
+@media (max-height:480px) and (max-width:860px){.duplo{position:static}}
