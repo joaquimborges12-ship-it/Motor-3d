@@ -235,7 +235,8 @@ new ResizeObserver(tamanho).observe(palco);
 const v=new T.Vector3();
 /* O nome da peça escolhida vai para a beirada do 3D, na altura mais perto dela em que não cubra a moto. Só muda de lugar quando a moto passa por baixo */
 let lugarNome=null;const pontosMoto=[];let molde='';
-function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;const w=palco.clientWidth,h=palco.clientHeight,t=e.querySelector('span'),lt=t.offsetWidth,at=t.offsetHeight;
+function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return; // com o orçamento aberto o 3D fica escondido
+  const t=e.querySelector('span'),lt=t.offsetWidth,at=t.offsetHeight;
   const chave=[mod.id,est.foco,est.abre,est.resto].join();
   if(chave!==molde){molde=chave;pontosMoto.length=0;for(const m of tudo()){const q=m.geometry.attributes.position,passo=Math.max(1,q.count/40|0);for(let i=0;i<q.count;i+=passo)pontosMoto.push(new T.Vector3().fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld))}lugarNome=null}
   caixa(est.sel.ms).getCenter(v).project(cam);const px=(v.x+1)/2*w,py=(1-v.y)/2*h,tela=pontosMoto.map(p=>{v.copy(p).project(cam);return [(v.x+1)/2*w,(1-v.y)/2*h]});
@@ -244,12 +245,14 @@ function etiqueta(){const e=$('#etiqueta');if(!est.sel||pequena.matches)return;c
     // Quanto da linha passaria por cima da moto: por cima de outra peça, ela parece apontar para a peça errada
     const cheio=new Set(tela.map(p=>(p[0]>>4)+','+(p[1]>>4))),passa=(x,y)=>{const a=x+lt<px?x+lt:x>px?x:px,b=y+at/2,n=Math.hypot(px-a,py-b)/8|0;let s=0;for(let i=0;i<n;i++)if(cheio.has((a+(px-a)*i/n>>4)+','+(b+(py-b)*i/n>>4)))s+=8;return s};
     for(const x of [28,w-lt-28])for(let y=24;y<h-at-20;y+=22){const c=cobre([x,y])*400+Math.hypot(x+lt/2-px,(y+at/2-py)*1.3)+passa(x,y)*3;if(c<melhor){melhor=c;lugarNome=[x,y,w]}}}
+  if(!lugarNome)return;
   const [x,y]=lugarNome,l=e.querySelector('line'),b=e.querySelector('circle');t.style.transform=`translate(${x}px,${y}px)`;
   for(const [k,n] of Object.entries({x1:x<px?x+lt+4:x-4,y1:y+at/2,x2:px,y2:py}))l.setAttribute(k,n.toFixed(1));b.setAttribute('cx',px.toFixed(1));b.setAttribute('cy',py.toFixed(1))}
-let ant=0;function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;
+// O próximo quadro é pedido logo no começo: um erro no meio não para o 3D. Com o orçamento aberto nada é desenhado, e o pedido espera a volta
+let ant=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05,(t-ant)/1000);ant=t;
   if(anda){anda.t=Math.min(1,anda.t+dt/.6);const k=anda.t,s=k*k*(3-2*k);orb.target.lerpVectors(anda.c0,anda.c1,s);const r0=anda.p0.clone().sub(anda.c0),r1=anda.p1.clone().sub(anda.c1),r=r0.clone().normalize().lerp(r1.clone().normalize(),s);if(r.length()<.05)r.set(.1,.1,1);r.normalize().multiplyScalar(r0.length()+(r1.length()-r0.length())*s);cam.position.copy(orb.target).add(r);if(k>=1)anda=null;pede=true}
   if(est.abre!==est.abreAlvo){const d=dt/.6;est.abre=est.abreAlvo?Math.min(1,est.abre+d):Math.max(0,est.abre-d);abre();pede=true}
-  orb.update();if(pede){pede=false;render.render(cena,cam);etiqueta()}requestAnimationFrame(quadro)}
+  orb.update();if(pede&&palco.clientWidth){pede=false;render.render(cena,cam);etiqueta()}}
 /* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 abre a moto que serve nesse ano */
 function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,q,a]=e.match(/^bros(\d+)-(\d{4})$/)||[];return (MODELOS.find(m=>m.id===e)||MODELOS.find(m=>m.anos[q]?.includes(+a))||mod).id}
 addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
