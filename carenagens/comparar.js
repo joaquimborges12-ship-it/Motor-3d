@@ -4,7 +4,8 @@
 const $=s=>document.querySelector(s),celular=matchMedia('(max-width:860px)'),painel=$('aside');
 const grupo=id=>GRUPOS_BROS.find(g=>g.id===id&&g.pronta),modelo=id=>MODELOS.find(m=>m.id===id);
 const ESTADOS={mudou:'Mudou',adesivo:'Mesma forma, outro código',so:'Só tem em uma',depende:'Depende do ano',serve:'Serve nas duas','nao-conferido':'Falta conferir'};
-let motos=[],pecas=[],aberta=null,soMudou=false,lugar=0,cena=null;
+let motos=[],pecas=[],semPar=false,aberta=null,soMudou=false,lugar=0,cena=null;
+const titulo=k=>semPar&&k==='mudou'?'Outro código':ESTADOS[k];
 const nota=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;pai.append(e);return e};
 const conta=(n,um,varios)=>n+' '+(n===1?um:varios),endereco=(a,b,peca)=>`comparar.html?a=${a}&b=${b}${peca?'&peca='+peca:''}`;
 
@@ -19,18 +20,20 @@ const frases=p=>[p.estado.startsWith('so-')&&soNa(p),p.estado==='serve'&&conferi
 const doEstado=k=>pecas.filter(p=>k==='so'?p.estado.startsWith('so-'):p.estado===k);
 
 /* ---------- Painel ---------- */
-function botoesDeModo(){for(const caixa of document.querySelectorAll('.modo')){caixa.replaceChildren();for(const [t,v] of [['Moto inteira',false],['Só o que mudou',true]]){const b=nota('button',caixa,t);b.type='button';b.setAttribute('aria-pressed',soMudou===v);b.onclick=()=>{soMudou=v;document.querySelectorAll('.modo').forEach(m=>[...m.children].forEach((x,i)=>x.setAttribute('aria-pressed',!!i===v)));pintaModo()}}}}
+function botoesDeModo(){for(const caixa of document.querySelectorAll('.modo')){caixa.replaceChildren();for(const [t,v] of [['Moto inteira',false],[semPar?'Só as diferentes':'Só o que mudou',true]]){const b=nota('button',caixa,t);b.type='button';b.setAttribute('aria-pressed',soMudou===v);b.onclick=()=>{soMudou=v;document.querySelectorAll('.modo').forEach(m=>[...m.children].forEach((x,i)=>x.setAttribute('aria-pressed',!!i===v)));pintaModo()}}}}
 function pintaModo(){cena?.destaca(soMudou?pecas.filter(p=>/^(mudou|adesivo|so-)/.test(p.estado)).map(p=>p.id):null)}
 function lista(){painel.replaceChildren();
   const [mudou,serve,falta,so]=['mudou','serve','nao-conferido','so'].map(k=>doEstado(k).length),servem=conta(serve,'peça serve','peças servem')+' nas duas motos';
-  nota('h2',painel,mudou?conta(mudou,'peça mudou','peças mudaram'):so?conta(so,'peça só tem','peças só têm')+' em uma':falta?serve?servem:'Nada confirmado ainda':'Nenhuma peça mudou').tabIndex=-1;
-  if(serve&&(mudou||so||!falta))nota('p',painel,servem+'.','fraco');else if(falta)nota('p',painel,falta===1?'Falta conferir 1 peça.':`Falta conferir ${falta} peças.`,'fraco');
+  /* Par que o mecânico não conferiu: podem ser motos bem diferentes, e o código sozinho não conta o que mudou */
+  if(semPar){nota('h2',painel,serve?servem:'Nenhuma peça igual confirmada').tabIndex=-1;const t=[mudou&&conta(mudou,'tem outro código.','têm outro código.'),falta&&`Falta conferir ${falta}.`].filter(Boolean).join(' ');if(t)nota('p',painel,t,'fraco')}
+  else{nota('h2',painel,mudou?conta(mudou,'peça mudou','peças mudaram'):so?conta(so,'peça só tem','peças só têm')+' em uma':falta?serve?servem:'Nada confirmado ainda':'Nenhuma peça mudou').tabIndex=-1;
+  if(serve&&(mudou||so||!falta))nota('p',painel,servem+'.','fraco');else if(falta)nota('p',painel,falta===1?'Falta conferir 1 peça.':`Falta conferir ${falta} peças.`,'fraco')}
   const modo=nota('div',painel,'','modo');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que aparece em cor');botoesDeModo();
-  for(const [k,t] of Object.entries(ESTADOS)){const l=doEstado(k);if(!l.length)continue;const h=nota('h3',painel,t);nota('span',h,String(l.length));
+  for(const k of Object.keys(ESTADOS)){const l=doEstado(k);if(!l.length)continue;const h=nota('h3',painel,titulo(k));nota('span',h,String(l.length));
     for(const p of l){const b=nota('button',painel,'','linha seta-vai'),s=nota('span',b);b.type='button';b.dataset.peca=p.id;nota('strong',s,p.nome);const f=frases(p).join(' ');if(f)nota('small',s,f);b.onclick=()=>abre(p.id)}}}
 const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 function ficha(p){painel.replaceChildren();const v=nota('button',painel,'','volta');v.type='button';v.innerHTML=SETA+'Todas as peças';v.onclick=fecha;
-  nota('p',painel,ESTADOS[p.estado]||ESTADOS.so,'estado');nota('h2',painel,p.nome).tabIndex=-1;for(const f of frases(p))nota('p',painel,f);
+  nota('p',painel,titulo(p.estado.startsWith('so-')?'so':p.estado),'estado');nota('h2',painel,p.nome).tabIndex=-1;for(const f of frases(p))nota('p',painel,f);
   /* Os códigos em duas colunas, na ordem das motos, e cada lado da peça na mesma altura */
   const caixa=nota('div',painel,'','codigos'),lados=['','d','e'].filter(l=>[...p.a,...p.b].some(c=>c.lado===l));
   motos.forEach(id=>{const g=grupo(id),h=nota('h4',caixa,g.nome);nota('small',h,g.periodo)});
@@ -65,7 +68,7 @@ function escolheMoto(i){const outra=motos[1-i];$('#troca-titulo').textContent=i?
 /* ---------- Endereço ---------- */
 function doEndereco(){const q=new URLSearchParams(location.search),[a,b]=['a','b'].map(k=>grupo(q.get(k))?.id);
   if(!a||!b||a===b){location.replace('../index.html?area=carenagens&comparar'+(a||b?'='+(a||b):''));return false}
-  if(a!==motos[0]||b!==motos[1]){const eram=motos;motos=[a,b];pecas=comparaPecas(modelo(a),modelo(b));aberta=null;lugar=0;painel.replaceChildren();nomes();lista();rola(0);pintaModo();
+  if(a!==motos[0]||b!==motos[1]){const eram=motos;motos=[a,b];semPar=!DIFERENCAS[a+'|'+b]&&!DIFERENCAS[b+'|'+a];pecas=comparaPecas(modelo(a),modelo(b));aberta=null;lugar=0;painel.replaceChildren();nomes();lista();rola(0);pintaModo();
     if(cena){cena.escolhe(null);motos.forEach((id,i)=>id!==eram[i]&&cena.troca(i,id));cena.cores(cores())}}
   mostra(q.get('peca'));return true}
 addEventListener('popstate',doEndereco);
