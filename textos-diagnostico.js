@@ -114,7 +114,8 @@ window.DIAG=[
   {n:'Corrente e tensor',so:'100 110 125 150 ks 160',ids:'corrente tensor acionador_tensor rolete_tensor braco_tensor haste_tensor mola_tensor embolo_tensor guia guia_corrente rolete_guia',t:'Veja se a corrente de comando está frouxa e se o tensor empurra.',r:'Corrente alongada, tensor travado ou guia gasta.'},
   {n:'Varetas e braços',so:'2008',ids:'haste_adm haste_esc braco_osc_adm braco_osc_esc eixo_osc',t:'Role as varetas em uma mesa plana. Olhe as pontas e a pista dos braços.',r:'Vareta torta, ponta gasta ou braço marcado.'},
   {n:'Balancins e eixos',ids:'balancim_adm balancim_esc eixo_bal_adm eixo_bal_esc rolete_adm',t:'Procure folga e marcas nos balancins.',r:'Balancim ou eixo gasto.'},
-  {n:'Comando e engrenagem',ids:'comando coroa rol_cam0 rol_cam1',t:'Olhe os ressaltos do comando, os rolamentos e os dentes da engrenagem.',r:'Comando, rolamento ou engrenagem gasto.'},
+  {n:'Comando e engrenagem',so:'100 110 125 150 ks 160',ids:'comando coroa rol_cam0 rol_cam1',t:'Olhe os ressaltos do comando, os rolamentos e os dentes da engrenagem.',r:'Comando, rolamento ou engrenagem gasto.'},
+  {n:'Comando e engrenagem',so:'2008',ids:'comando coroa eixo_comando',t:'Olhe o ressalto do comando, o furo dele, o eixo e os dentes das engrenagens. Neste motor o comando gira direto no eixo, sem rolamento.',r:'Ressalto, eixo ou engrenagem gasto.'},
   {n:'Válvulas e molas',ids:'valvula_adm valvula_esc mola_adm1',t:'Veja se alguma válvula prende ou se há mola quebrada.',r:'Válvula presa, mola quebrada ou sede gasta.'},
   {n:'Pistão e pino',ids:'pistao pino anel1 cilindro',t:'Se o som vem do meio do cilindro, meça o pistão, o pino e o cilindro.',r:'Pistão, pino ou cilindro com folga.'}]},
 {id:'barulho-embaixo',g:'Barulho',n:'Barulho na parte de baixo',foto:'virabrequim',t:'Encoste o estetoscópio na carcaça e compare os dois lados.',testes:[

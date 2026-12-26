@@ -151,7 +151,7 @@ const MOTOS={
   fotos:'fotos2008/',
   vistas:{tempos:{c:[0,8,110],r:212},motor:{c:[0,-12,74],r:255},cambio:{c:[-10,55,0],r:175}},
   inteiras:'comando braco_osc_adm braco_osc_esc eixo_osc haste_adm haste_esc balancim_adm balancim_esc regulagem_adm regulagem_esc porca_reg_adm porca_reg_esc',
-  casca:'medidor_oleo oring_medidor parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq parafusos_tampa_cabecote parafusos_cilindro parafuso_cabecote arruela_parafuso_cabecote tubo_ar oring_tubo_ar tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo suporte_retentor parafusos_suporte_retentor pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq parafusos_tampa_cabecote parafusos_cilindro parafuso_cabecote arruela_parafuso_cabecote tubo_ar oring_tubo_ar parafusos_tubo_ar pino_guia_ar oring_pino_ar tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo suporte_retentor parafusos_suporte_retentor pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
   fica:'rolamento_biela mola_empuxo pino_empuxo placa_empuxo',
   cambio:'mola_seletor pino_seletor mola_posicionador parafuso_posicionador mola_retorno_braco retentor_braco retentor_saida',
   aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
