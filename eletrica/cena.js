@@ -22,7 +22,7 @@ const material=n=>{const [cor,roughness,metalness]=MAT[n]||MAT.plastico;return n
 const vidro=(forca,cor='#5f6a72')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',
   fragmentShader:'uniform float f;uniform vec3 c;varying vec3 n,v;void main(){float k=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,f*(.05+.6*k*k*k));\n#include <colorspace_fragment>\n}'});
-const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55});
+let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55});
 const CONTORNO=new T.ShaderMaterial({side:T.BackSide,uniforms:{c:{value:new T.Color('#1273e6')},px:{value:.001}},vertexShader:'uniform float px;void main(){vec4 p=modelViewMatrix*vec4(position,1.);p.xyz+=normalize(normalMatrix*normal)*px*2.5*-p.z;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
 
 /* ---------- Leitura do modelo: um bloco comprimido, cada valor guardado como diferença para o anterior (gravado por carenagens/gerador/base.mjs) ---------- */
@@ -45,20 +45,21 @@ function tubo(linha,raio,lados=8){const n=linha.length,pos=[],nor=[],uv=[],idx=[
   for(let i=0;i<n-1;i++)for(let j=0;j<lados;j++){const a=i*(lados+1)+j,b=a+lados+1;idx.push(a,a+1,b,b,a+1,b+1)}
   const g=new T.BufferGeometry();for(const [k,l,q] of [['position',pos,3],['normal',nor,3],['uv',uv,2]])g.setAttribute(k,new T.BufferAttribute(new Float32Array(l),q));g.setIndex(idx);g.comprimento=anda;return g}
 /* O fio nunca fica mais fino que `min` pontos na tela, para se ver a moto inteira e ainda enxergar o caminho */
-const VERT='uniform float px,raio,min_,sobra;varying vec3 n;varying vec2 q;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);q=uv;p.xyz+=n*(max(0.,min_*px*-p.z-raio)+sobra*px*-p.z);gl_Position=projectionMatrix*p;}';
-const FRAG=`uniform vec3 base,friso,luz;uniform float temFriso,tempo,sentido,modo,parada,escala;varying vec3 n;varying vec2 q;
+const VERT='uniform float px,raio,min_,sobra;varying vec3 n,v;varying vec2 q;varying float r;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);q=uv;r=max(raio,min_*px*-p.z);p.xyz+=n*(r-raio+sobra*px*-p.z);v=-p.xyz;gl_Position=projectionMatrix*p;}';
+const FRAG=`uniform vec3 base,friso,luz;uniform float temFriso,tempo,sentido,modo,parada,passo,palido;varying float r;varying vec3 n,v;varying vec2 q;
 void main(){float l=.62+.38*dot(normalize(n),normalize(vec3(.2,.8,.6)));vec3 c=base;
   if(temFriso>.5&&abs(fract(q.y*2.)-.5)<.12)c=friso;c=c*l+vec3(.10)*pow(max(0.,dot(normalize(n),normalize(vec3(.1,.7,.7)))),24.);
-  /* Corrente: pontos andando no sentido real. Alternada: vão e voltam. Sinal: traços curtos. Parado (menos movimento): a ponta clara mostra o sentido */
-  if(modo>.5){float passo=.07*escala,vai=modo>1.5&&modo<2.5?sin(tempo*2.2)*passo*.3:tempo*.12*sentido,x=fract((q.x-vai)/passo)-.5;if(sentido<0.)x=-x;
-    float b=parada>.5&&modo<1.5?step(-.3,x)*step(x,.3)*step(abs(fract(q.y*2.)-.5),.5*(.3-x)/.6):1.-smoothstep(modo>2.5?.05:.08,modo>2.5?.065:.1,abs(x));
-    c=mix(c,luz,b);}
+  /* Corrente: bolinhas redondas, menores que o fio e bem separadas, para o fio liso continuar liso. Alternada: vão e voltam. Sinal: menores. Com menos movimento, param como setas */
+  if(modo>.5){float vai=modo>1.5&&modo<2.5?sin(tempo*2.2)*.3:tempo*2.*sentido,s=(fract(q.x/passo-vai)-.5)*passo/r,fr=dot(normalize(n),normalize(v)),lado=sqrt(max(0.,1.-fr*fr)),t=modo>2.5?.4:.58,d;
+    if(parada>.5&&modo<1.5){s*=sentido;d=max(lado*1.25+s*.55-.5,-s-.9);}else d=length(vec2(s,lado))-t;
+    c=mix(c,luz,1.-smoothstep(-.06,.06,d));}
+  c=mix(c,vec3(.80,.82,.84),palido);
   gl_FragColor=vec4(c,1.);
   #include <colorspace_fragment>
 }`;
 const BRANCO=new T.Color('#ffffff'),TINTA=new T.Color('#17181a'),AZUL=new T.Color('#1273e6'),CLARAS=new Set(['branco','amarelo','azul_claro','verde_claro','rosa','laranja','cinza']),parada={value:menosMovimento.matches?1:0};
 function materialFio(cores,raio){const cor=c=>new T.Color(CORES[c]||'#888');
-  return new T.ShaderMaterial({uniforms:{px,tempo,escala:{value:1},raio:{value:raio},min_:{value:1.1},sobra:{value:0},base:{value:cor(cores[0])},friso:{value:cor(cores[1]||cores[0])},temFriso:{value:cores[1]?1:0},luz:{value:CLARAS.has(cores[0])?TINTA:BRANCO},parada,sentido:{value:1},modo:{value:0}},vertexShader:VERT,fragmentShader:FRAG})}
+  return new T.ShaderMaterial({uniforms:{px,tempo,passo:{value:.05},palido:{value:0},raio:{value:raio},min_:{value:1.1},sobra:{value:0},base:{value:cor(cores[0])},friso:{value:cor(cores[1]||cores[0])},temFriso:{value:cores[1]?1:0},luz:{value:CLARAS.has(cores[0])?TINTA:BRANCO},parada,sentido:{value:1},modo:{value:0}},vertexShader:VERT,fragmentShader:FRAG})}
 /* Contorno do fio aceso: branco nos escuros, cinza escuro e fino nos claros. É ele que separa o fio preto e o branco do fundo */
 const beirada=(raio,cores)=>new T.ShaderMaterial({side:T.BackSide,uniforms:{px,raio:{value:raio},min_:{value:2.8},sobra:{value:1.3},c:{value:TINTA}},vertexShader:VERT,fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
 const FIO_APAGADO=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{px,raio:{value:.001},min_:{value:.6},sobra:{value:0}},vertexShader:VERT,fragmentShader:'void main(){gl_FragColor=vec4(.55,.6,.64,.5);\n#include <colorspace_fragment>\n}'});
@@ -81,14 +82,15 @@ function monta(modelo,traco,listaFios){
   toque=[...pecas.values()].flatMap(p=>p.ms);moto.updateMatrixWorld(true)}
 
 /* ---------- O que aparece aceso ---------- */
-/* aceso = null (tudo na cor de verdade) ou {pecas:Set, fios:Map(id → {sentido,sinal,alternada,parado})}. escolhido = peça ou fio com contorno azul */
+/* foco = os fios que continuam fortes quando uma peça ou um fio foi tocado; os outros do circuito clareiam.
+   aceso = null (tudo na cor de verdade) ou {pecas:Set, fios:Map(id → {sentido,sinal,alternada,parado})}. escolhido = peça ou fio com contorno azul */
 let anima=false;
-function pinta(aceso,escolhido){anima=false;const marcados=new Set([].concat(escolhido||[]));
+function pinta(aceso,escolhido,foco){anima=false;const marcados=new Set([].concat(escolhido||[]));
   for(const p of pecas.values()){const on=!aceso||aceso.pecas.has(p.nome)||marcados.has(p.nome);p.acesa=on;for(const m of p.ms){m.material=on?m.userData.material:APAGADA;m.renderOrder=on?0:4;m.children.slice().forEach(c=>m.remove(c));if(marcados.has(p.nome)){const c=new T.Mesh(m.geometry,CONTORNO);c.raycast=()=>{};m.add(c)}}}
   for(const f of fios.values()){const a=aceso?.fios.get(f.id),eu=marcados.has(f.id),u=f.m.userData.material.uniforms;
-    f.estado=a||eu?'aceso':aceso?'apagado':'solto';f.m.material=f.estado==='apagado'?FIO_APAGADO:f.m.userData.material;f.m.renderOrder=f.estado==='apagado'?4:0;f.b.visible=f.estado==='aceso';
-    const w=f.b.material.uniforms;w.c.value=eu?AZUL:f.clara?TINTA:BRANCO;w.sobra.value=eu?2:f.clara?.8:1.8;u.min_.value=w.min_.value=eu?3.2:f.estado==='aceso'?2.5:1.1;
-    u.modo.value=a&&!a.parado?a.sinal?3:a.alternada?2:1:0;u.sentido.value=a?.sentido||1;if(u.modo.value)anima=true}
+    const fraco=a&&foco&&!foco.has(f.id);u.palido.value=fraco?.72:0;f.estado=a||eu?'aceso':aceso?'apagado':'solto';f.m.material=f.estado==='apagado'?FIO_APAGADO:f.m.userData.material;f.m.renderOrder=f.estado==='apagado'?4:0;f.b.visible=f.estado==='aceso'&&!fraco;
+    const w=f.b.material.uniforms;w.c.value=eu?AZUL:f.clara?TINTA:BRANCO;w.sobra.value=eu?2:f.clara?.8:1.8;u.min_.value=w.min_.value=eu?3.2:fraco?1.4:f.estado==='aceso'?2.5:1.1;
+    u.modo.value=a&&!a.parado&&!fraco?a.sinal?3:a.alternada?2:1:0;u.sentido.value=a?.sentido||1;if(u.modo.value)anima=true}
   pede=true}
 
 const mostraFundo=v=>{for(const m of moto.children)if(m.material===FUNDO)m.visible=v;pede=true};
@@ -127,8 +129,10 @@ orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>an
 /* ---------- Quadro a quadro ---------- */
 let aoDesenhar=()=>{};
 function desenha(){const d=2*Math.tan(cam.fov*Math.PI/360)/Math.max(1,palco.clientHeight);px.value=d;CONTORNO.uniforms.px.value=d;
-  /* visto de longe o risco da corrente é maior, para dar para ver andando */
-  const esc=Math.max(.35,Math.min(2.2,cam.position.distanceTo(orb.target)/2.2));for(const f of fios.values())f.m.userData.material.uniforms.escala.value=esc;
+  /* a distância entre as bolinhas acompanha a grossura do fio na tela */
+  const longe=cam.position.distanceTo(orb.target);for(const f of fios.values()){const u=f.m.userData.material.uniforms;u.passo.value=Math.max(u.raio.value,u.min_.value*d*longe)*9}
+  /* de perto, o fundo e as peças apagadas ficam mais fracos, para não cobrir o que interessa */
+  const k=Math.min(1,Math.max(.33,.33+(longe-1.1)*.5));FUNDO.uniforms.f.value=forcaFundo*k;APAGADA.opacity=.55*(.4+.6*k);
   render.render(cena,cam);aoDesenhar()}
 function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pede=true;if(Math.abs(a-cam.aspect)>.01)aoMudarTamanho()}
 let aoMudarTamanho=()=>{};new ResizeObserver(tamanho).observe(palco);tamanho();
@@ -138,5 +142,8 @@ let ant=0;function quadro(t){const dt=Math.min(.05,(t-ant)/1000);ant=t;
   if(anima&&!menosMovimento.matches){tempo.value+=dt;pede=true}
   orb.update();if(pede){pede=false;desenha()}requestAnimationFrame(quadro)}
 if(!window.PARADO)requestAnimationFrame(quadro);
+/* De que lado se vê o conector de frente: do componente para ele */
+const centro=n=>{const p=pecas.get(n);if(!p)return null;const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));return b.getCenter(new V())};
+const frenteDe=(con,comp)=>{const a=centro(con),b=centro(comp);if(!a||!b||a.distanceTo(b)<.004)return null;const d=a.sub(b).normalize();return [d.x,Math.max(d.y,0)+.25,d.z]};
 const meio=n=>{const p=pecas.get(n);if(!p)return pinos.get(n);const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));const c=b.getCenter(new V());c.y=b.max.y;return c};
-return {CORES,FUNDO,monta,pinta,mostraFundo,enquadra,naTela,meio,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};
+return {CORES,monta,set forcaFundo(v){forcaFundo=v},pinta,mostraFundo,enquadra,naTela,meio,frenteDe,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};

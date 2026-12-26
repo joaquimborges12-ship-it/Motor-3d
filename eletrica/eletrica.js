@@ -77,7 +77,7 @@ function telaCircuito(c,aba,item){const testes=testesDe(c),L=caminho(c),emTeste=
   else{const it=item&&itemDe(c,item);corpo=`<ol class="caminho">${L.map((x,i)=>{const id=x.peca||x.fio,eu=x===it,o=x.peca?peca.get(id)||con.get(id):fio.get(id);
       return x.peca?`<li class="peca${eu?' este':''}"><button type="button" data-item="${id}" aria-expanded="${eu}"><i>${x.n}</i><strong>${esc(semParenteses(o.nome))}</strong>${x.nota?`<small>${esc(x.nota)}</small>`:''}</button>${eu?`<div class="mais">${detalhePeca(o)}</div>`:''}</li>`
         :`<li class="fio${eu?' este':''}" ${tinta(o)}><button type="button" data-item="${id}" aria-expanded="${eu}"><strong>${corDoFio(o)}</strong>${x.nota?`<small>${esc(x.nota)}</small>`:''}</button>${eu?`<div class="mais">${detalheFio({...o,de:x.sai,para:x.ate})}</div>`:''}</li>`}).join('')}</ol>`;
-    cena.pinta(luz,it?.ids||item||null);const vistos=new Set();nomes.poe(L.filter(x=>x.peca&&!vistos.has(x.peca)&&vistos.add(x.peca)).map(x=>({id:x.peca,nome:semParenteses((peca.get(x.peca)||con.get(x.peca)).nome).replace(/, \d+ vias?$/,'')})))}
+    const foco=it&&new Set(it.ids||D.fios.filter(f=>dono(f.de)===it.peca||dono(f.para)===it.peca).map(f=>f.id));cena.pinta(luz,it?.ids||item||null,foco);const vistos=new Set();nomes.poe(L.filter(x=>x.peca&&!vistos.has(x.peca)&&vistos.add(x.peca)).map(x=>({id:x.peca,nome:semParenteses((peca.get(x.peca)||con.get(x.peca)).nome).replace(/, \d+ vias?$/,'')})))}
   painel.innerHTML=`${volta('Todos os circuitos')}${aviso()}<h2>${esc(c.nome)}</h2><p>${esc(c.resumo)}</p>${testes.length?`<div class="vistas" role="group" aria-label="O que ver do circuito"><button type="button" data-aba="" aria-pressed="${!emTeste}">Caminho</button><button type="button" data-aba="testes" aria-pressed="${!!emTeste}">Testes</button></div>`:''}${corpo}`}
 function telaConector(id,n){const mod=id==='modulo',k=mod?{...con.get(D.modulo.conector||D.modulo.pinos[0].conector),...D.modulo,nome:'Módulo'}:con.get(id),info=new Map((k.pinos||[]).map(p=>[+p.n,p])),vias=k.vias||Math.max(...info.keys());
   if(D.modulo&&id===D.modulo.conector)for(const p of D.modulo.pinos)info.set(+p.n,p);
@@ -100,17 +100,17 @@ const alvoDe=()=>decodeURIComponent(location.hash.slice(1)).split('/');
 function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=versaoVista===a+(b==='testes'?'/t':'');teste=null;
   let alvo=null,dir=null;const foco=document.activeElement?.closest?.('#painel [data-item],#painel [data-teste],#painel [data-pino],#painel [data-aba]'),chave=foco&&Object.entries(foco.dataset)[0];
   if(circ){telaCircuito(circ,b,b==='testes'?c:b);const x=aceso(circ),t=teste;alvo=t?{pontas:[t.vermelha,t.preta],nomes:[]}:b&&fio.has(b)?{ids:itemDe(circ,b)?.ids||[b]}:b&&(peca.has(b)||con.has(b))?{nomes:[b]}:{nomes:[...x.pecas],ids:[...x.fios.keys()]}}
-  else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);alvo=f?{ids:[f.id]}:{nomes:[a==='modulo'?D.modulo.componente:a]}}
+  else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:[K.id]}}
   else if(a==='ver'&&b){const ids=b.split(',');telaVer(ids);alvo=ids.length===1&&!fio.has(ids[0])?{nomes:ids}:ids.length===1?{ids}:null;if(ids.length>1)alvo=undefined}
   else telaLista();
-  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;
+  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.04:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
   if(chave)painel.querySelector(`[data-${chave[0]}="${chave[1]}"]`)?.focus({preventScroll:true});
   if(!versaoVista&&(b||c))requestAnimationFrame(()=>(painel.querySelector('.este,[data-teste][aria-expanded=true]'))?.scrollIntoView({block:pequena.matches?'start':'center'}));
   if(!mesma){painel.scrollTop=0;if(pequena.matches&&versaoVista)scrollTo(0,0)}
   versaoVista=a+(b==='testes'?'/t':'')}
 /* No computador sobra espaço dos lados para os nomes */
 const folga=a=>!a?1.06:a.nomes?.length>1&&!pequena.matches?1.5:1.25;
-let ultimo=null,fundos=0;
+let ultimo=null,ultimoLado=null,fundos=0;
 /* Trocar de item na mesma camada não cria mais um passo para a volta do navegador */
 function vai(h,troca){if('#'+h===location.hash)return;if(troca)history.replaceState(history.state,'','#'+h);else{history.pushState({n:++fundos},'','#'+h)}mostra()}
 addEventListener('popstate',()=>{fundos=history.state?.n||0;if(cena)mostra()});
@@ -140,7 +140,7 @@ const pronta=(async()=>{
   peca=mapa(D.componentes);con=mapa(D.conectores);fio=mapa(D.fios);emenda=mapa(D.emendas);circuitos=D.circuitos.filter(c=>c.passos?.length&&!c.escondido);
   cena=criaCena({tela:$('#tela'),palco,aoTocar:tocou});cena.monta(window.CARENAGENS[moto.id+'-eletrica'],traco,D.fios);
   nomes=criaNomesEletrica({caixa:$('#nomes'),palco,cena,aoTocar:id=>tocou({peca:id})});
-  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo)});
-  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo)})})();
+  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.04:.08});
+  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.04:.08})})();
 window.eletrica={get cena(){return cena},pronta,vai};
 })();
