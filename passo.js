@@ -137,7 +137,7 @@ function antesDepois(pai){const l=A.se.precisa;if(!l)return;const m=A.modo;cria(
 function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.className='passo';
   const v=bot(painel,null,'volta',servicos);v.innerHTML=SETA;v.append('Todos os serviços');
   cria('h2',painel,se.nome);
-  if(!se.linha){const l=cria('div',painel,null,'vistas duas');for(const m of modos(se)){const b=bot(l,NOME_MODO[m],'',()=>entra(se,m,0));b.setAttribute('aria-pressed',m===A.modo)}}
+  if(!se.linha){const l=cria('div',painel,null,'vistas');for(const m of modos(se)){const b=bot(l,NOME_MODO[m],'',()=>entra(se,m,0));b.setAttribute('aria-pressed',m===A.modo)}}
   const barra=cria('div',painel,null,'p-barra'),dentro=cria('i',barra);dentro.style.width=Math.min(100,A.n/total*100)+'%';
   const corpo=cria('div',painel,null,'p-corpo');
   if(!p&&A.n===0){cria('h3',corpo,'Antes de começar','p-tit');cria('p',corpo,A.modo==='montar'&&se.antesMontar||se.antes);

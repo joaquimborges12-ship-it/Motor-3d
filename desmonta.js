@@ -114,7 +114,7 @@ const bot=(pai,txt,cl,f)=>{const b=cria('button',pai,txt,cl);b.type='button';b.o
 const painel=cria('div',null,null,'desmonta');
 cria('h2',painel,'Desmontar o motor');
 cria('p',painel,'Toque em uma peça ou em um parafuso. A peça fica vermelha e você pode ocultar.');
-const modo=cria('div',painel,null,'vistas duas');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que o toque faz');
+const modo=cria('div',painel,null,'vistas');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que o toque faz');
 const mEsc=bot(modo,'Tocar e escolher','',()=>{direto=false;desenha()}),mDir=bot(modo,'Tocar e ocultar','',()=>{direto=true;sel=null;pinta();desenha()});
 const ficha=cria('div',painel,null,'dz-ficha');ficha.setAttribute('aria-live','polite');
 const listaT=cria('h3',painel,''),lista=cria('ul',painel,null,'dz-lista');
