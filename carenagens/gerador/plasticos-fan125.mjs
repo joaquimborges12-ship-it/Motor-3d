@@ -69,7 +69,7 @@ export const RB={u0:[-339,880,0],u1:[-271,882,0],u2:[-217,872,0],u3:[-169,859,0]
   g0:[-265,790,75],g1:[-217,785,86],g2:[-178,765,94],g3:[-141,744,100],g4:[-104,726,104],g5:[-46,702,105],g6:[14,677,105],g7:[73,662,107],g8:[135,656,105],g9:[185,656,101],
   l0:[-238,756,70],l1:[-200,739,80],l2:[-168,720,89],l3:[-132,697,89],l4:[-93,674,84],l5:[-38,650,82],l6:[16,625,82],l7:[71,616,81],l8:[130,621,80],l9:[179,643,87]};
 /* rasgo de ponta redonda, visto de lado, de c até d */
-const recorte=(m,c,d,r)=>{const e=[d[0]-c[0],d[1]-c[1]],l2=e[0]**2+e[1]**2,perto=p=>{const t=lim(((p[0]-c[0])*e[0]+(p[1]-c[1])*e[1])/l2,0,1);return [c[0]+t*e[0],c[1]+t*e[1]]},dist=p=>{const q=perto(p);return Math.hypot(p[0]-q[0],p[1]-q[1])},ok=p=>p[2]>62&&dist(p)<r;
+export const recorte=(m,c,d,r)=>{const e=[d[0]-c[0],d[1]-c[1]],l2=e[0]**2+e[1]**2,perto=p=>{const t=lim(((p[0]-c[0])*e[0]+(p[1]-c[1])*e[1])/l2,0,1);return [c[0]+t*e[0],c[1]+t*e[1]]},dist=p=>{const q=perto(p);return Math.hypot(p[0]-q[0],p[1]-q[1])},ok=p=>p[2]>62&&dist(p)<r;
   m.t=m.t.filter(t=>!t.every(i=>ok(m.v[i])));
   for(const i of new Set(m.t.flat())){const p=m.v[i];if(ok(p)){const q=perto(p),k=r/(dist(p)||1);m.v[i]=[q[0]+(p[0]-q[0])*k,q[1]+(p[1]-q[1])*k,p[2]]}}};
 export function rabeta125(){
