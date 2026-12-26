@@ -42,10 +42,13 @@ export function eletricafan2008(){
   {const q=[546,606,-68],Zb=[0,0,-1];add('c_terra_chassi','preto',J(placa([[536,597],[555,597],[555,634],[536,634]],-67,-63,{ch:.6})),36);add('c_terra_chassi__parafuso','zinco',parafuso([546,606,-69.4],Zb,4,4));
     add('c_terra_chassi__terminais','metal',J(torno(q,Zb,[[3,0],[6,0],[6,1.3],[3,1.3],[3,0]],20),cil([541,605,-68.8],[532,603.5,-69.5],1.8,8)),36);pn('terra_chassi.t1',[533,603.7,-69.5],'CB',[[526,602,-72],[490,600,-84],[467,612,-91]])}
   /* ================= Motor e freio de trás ================= */
-  /* os fios do alternador e do gerador de pulsos saem por cima da tampa esquerda, atrás do cilindro */
-  ch.no('AL',[616,526,-66]);ch.liga('con_motor.c','AL',[[484,540,-104],[540,534,-100],[590,530,-80]]);ch.liga('con_pulso.c','AL',[[500,540,-104],[546,536,-100],[592,534,-80]]);
-  pn('alternador.carga',[622,518,-58],'AL');pn('alternador.luzes',[626,518,-54],'AL');pn('alternador.terra',[628,518,-59],'AL');pn('sensor_pulso.sinal',[682,417,-100],'AL',[[666,428,-90],[652,437,-79],[643,484,-69],[634,512,-66]]);
-  ch.no('NE',[566,328,-95]);ch.liga('con_motor.c','NE',[[478,510,-106],[492,440,-104],[520,366,-98]]);pn('interruptor_neutro.sinal',[593,314,-61],'NE',[[584,318,-74]]);
+  /* p. 25-15: os fios do alternador e do gerador de pulsos saem atrás da tampa do alternador, passam por baixo da tampa do pinhão
+     e sobem até o protetor de borracha; o do ponto morto sobe reto na junta das duas tampas e segue junto com eles */
+  ch.no('AL',[596,392,-74]);ch.no('AS',[511,478,-86]);ch.liga('AS','AL',[[540,444,-76],[556,422,-74],[582,409,-74]]);
+  ch.liga('con_motor.c','AS',[[482,530,-103],[492,504,-98]]);ch.liga('con_pulso.c','AS',[[494,530,-103],[498,504,-98]]);
+  pn('alternador.carga',[600,369,-79],'AL');pn('alternador.luzes',[602,370,-83],'AL');pn('alternador.terra',[599,366,-83],'AL');
+  pn('sensor_pulso.sinal',[682,417,-100],'AL',[[660,419,-100],[636,407,-100],[618,388,-94],[604,378,-80]]);
+  ch.no('NE',[594,352,-74]);ch.liga('AL','NE');pn('interruptor_neutro.sinal',[593,314,-61],'NE',[[594,324,-70]]);
   ch.no('FT',[510,462,106]);ch.liga('con_freio_tras.c','FT',[[470,538,-98],[516,524,-96],[530,512,-52],[530,508,0],[518,504,60],[514,488,92]]);freioTras([506,448,108],[530,268,108]);pn('interruptor_freio_tras.entrada',[504.6,448,108],'FT');pn('interruptor_freio_tras.saida',[507.6,448,108],'FT');
   /* ================= Rabeta ================= */
   {const R=regulador('regulador_retificador',[-20,792,-72],[0,.1,-1],Yc);add('c_regulador_retificador__suporte','preto',J(caixa([-20,796,-56],[20,30,8],1.5)),36);con('con_regulador',R([-4,-44,0]),Yc,{cima:Zc,L:20,h:R([-4,-68,0])});ch.liga('con_regulador.h','A7',[]);}
@@ -81,7 +84,9 @@ export function eletricafan2008(){
   /* setas */
   for(const s of LD){const l=s>0?'dir':'esq',k=s>0?'d':'e';for(const q of ['diant','tras']){pega(`r_pisca_lente_${q}_${k}`,`seta_${q}_${l}`,'ambar');pega(`r_pisca_corpo_${q}_${k}`,`seta_${q}_${l}__corpo`,'preto_fosco');pega(`r_pisca_haste_${q}_${k}`,`seta_${q}_${l}__haste`,'preto_fosco');pega(`r_pisca_lampada_${q}_${k}`,`seta_${q}_${l}__lampada`,'vidro')}
     ch.no('SD'+l,[1072,858,76*s]);ch.liga('con_setas_diant.c','SD'+l,s>0?[[1074,840,-44],[1070,836,0],[1072,842,50]]:[]);for(const [n,v] of [['mais',2.4],['terra',-2.4]])pn(`seta_diant_${l}.${n}`,[1068,857+v,150*s],'SD'+l,[[1067,857+v,100*s]])}
+  /* capa dos fios do estator até a saída atrás da tampa (a do 3D do motor ainda sobe atrás do cilindro) */
+  add('c_alternador__saida','borracha',tubo([[634,372,-112],[620,373,-110],[609,371,-95],[601,369,-82]],4.2,{seg:8,passo:3}),45);
   /* ================= Peças do motor de vareta ================= */
-  const mot=motor({estator:['c_alternador','cobre'],cabo_estator:['c_alternador__saida','borracha'],placa_chicote:['c_alternador__presilha','zinco'],sensor_pulso:['c_sensor_pulso','preto'],vela:['c_vela','leitoso'],cachimbo:['c_vela__cachimbo','borracha'],interruptor_neutro:['c_interruptor_neutro','preto']});
+  const mot=motor({estator:['c_alternador','cobre'],sensor_pulso:['c_sensor_pulso','preto'],vela:['c_vela','leitoso'],cachimbo:['c_vela__cachimbo','borracha'],interruptor_neutro:['c_interruptor_neutro','preto']});
   return fecha(mot,f=>f.id==='f_cabo_vela'?3.5:1.1);
 }
