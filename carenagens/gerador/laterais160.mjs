@@ -1,4 +1,4 @@
-// Laterais da Bros 160 de 2015 a 2021 peça por peça: pedaleiras, pedais, cavalete e escapamento.
+// Laterais da Bros 160 de 2015 a 2021 peça por peça: pedaleiras, pedais e cavalete.
 // Divisão das peças: desenhos do catálogo. Formas e lugares: foto lateral de estúdio (lado direito) e fotos de rua (lado esquerdo). O que o motor e os protetores escondem é estimado.
 import {tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,suave,curva,soma,sub,uni,cruz,norma} from './geo.mjs';
 import {G} from './resto.mjs';
@@ -71,48 +71,22 @@ export function laterais160(){
     add('eixo_cambio','inox',J(cil([...e,-60],[...e,-111],6.8,28),torno([...e,-111],[0,0,-1],[[6.8,0],[6,.8],[0,.8]],24)))}
 
   /* ================= Cavalete lateral, aberto ================= */
-  {const a=G(847,1013,-106),c=G(874,1167,-186),d=uni(sub(c,a)),ex=uni(cruz(d,[1,0,0])),fr=cruz(ex,d),L=norma(sub(c,a)),R=(m)=>m.move(p=>soma(soma(soma(a,d,p[1]),fr,p[0]),ex,p[2])),ez=ex[2]<0?1:-1;
+  {const a=G(847,1013,-106),c=[a[0]+58,11,-236],d=uni(sub(c,a)),ex=uni(cruz(d,[1,0,0])),fr=cruz(ex,d),L=norma(sub(c,a)),R=(m)=>m.move(p=>soma(soma(soma(a,d,p[1]),fr,p[0]),ex,p[2])),ez=ex[2]<0?1:-1;
     const pt=(t,f=0,e=0)=>soma(soma(soma(a,d,t),fr,f),ex,e);
-    const m=J(...LD.map(q=>R(placa(contorno([[-13,0],[-9,-10],[0,-13.5],[9,-10],[13,0],[12,28],[8,46],[-8,46],[-12,28]],4),q*8-2.5,q*8+2.5,{ch:.8}))),tubo([pt(34),pt(L-6)],10.5,{lados:24}),cil(pt(40),pt(52),11.8,20));
-    m.junta(cil(pt(L*.42),pt(L*.42,0,-20*ez*-1),4.5,14));
+    const m=J(...LD.map(q=>R(placa(contorno([[-13,0],[-9,-10],[0,-13.5],[9,-10],[13,0],[12,28],[8,46],[-8,46],[-12,28]],4),q*8-2.5,q*8+2.5,{ch:.8}))),tubo([pt(34),pt(90),pt(L-60),pt(L+3)],q=>mix(13,9.6,q),{lados:28}),cil(pt(38),pt(50),14,24));
+    m.junta(cil(pt(L*.4),pt(L*.4,0,19*ez),4.2,14)).junta(cil(pt(L*.4,0,19*ez),pt(L*.4,0,21*ez),7,16));
     /* sapata deitada no chão e a orelha da borracha */
-    const sap=contorno([[-26,-17],[0,-21],[26,-17],[34,0],[26,17],[0,20],[-26,15],[-33,0]],4);m.junta(placa(sap,-3.5,3.5,{ch:1.4}).move(p=>[c[0]+p[0],c[1]-4+p[2]+p[1]*.08,c[2]-6+p[1]]));
-    m.junta(R(placa(contorno([[-34,L-46,1],[-8,L-50,1],[-8,L-14,1],[-30,L-16,1]],4),-2,2,{ch:.6})));
+    const sap=contorno([[-22,-17],[0,-20],[24,-17],[33,-2],[26,14],[4,18],[-20,15],[-27,0]],3);m.junta(placa(sap,-3.5,3.5,{ch:1.4}).move(p=>[c[0]+p[0],c[1]-6+p[2]+(p[0]>22?(p[0]-22)*.55:0),c[2]-3+p[1]]));
+    m.junta(R(placa(contorno([[-25,L-46,1],[-6,L-54,1],[-6,L-14,1],[-23,L-16,1]],4),-2,2,{ch:.6})));
     add('cavalete','preto',m,36);
-    add('borracha_cavalete','borracha',R(placa(contorno([[-35,L-48],[-18,L-50],[-15,L-22],[-24,L-2],[-44,L+3],[-46,L-8],[-36,L-20]],4),3,15,{ch:2})),36);
-    add('paraf_borracha_cavalete','zinco',J(parafuso(pt(L-36,-25,ez>0?15:15),ex,5,6),cil(pt(L-36,-25,-6),pt(L-36,-25,15),3,12)));
+    add('borracha_cavalete','borracha',R(placa(contorno([[-27,L-48],[-12,L-50],[-11,L-20],[-18,L-7],[-33,L-3],[-36,L-11],[-28,L-22]],4),3,15,{ch:2})),36);
+    add('paraf_borracha_cavalete','zinco',J(parafuso(pt(L-34,-19,ez>0?15:15),ex,5,6),cil(pt(L-34,-19,-6),pt(L-34,-19,15),3,12)));
     add('paraf_cavalete','zinco',J(cil(pt(0,0,-14),pt(0,0,14),6,24),parafuso(pt(0,0,10.5),ex,8,8),torno(pt(0,0,-10.5),[-ex[0],-ex[1],-ex[2]],[[13,0],[13,1.5],[9.5,2.5]],26),torno(pt(0,0,-10.5),[-ex[0],-ex[1],-ex[2]],[[9.5,1],[9.5,9],[8.5,10],[0,10]],6)),36);
-    const g=G(862,1001,-112);add('mola_cavalete','mola_aco',mola([g[0],g[1],g[2]-6],pt(L*.42,0,20*ez-2*ez),7.6,1.7,17,.16),60);
+    const g=G(858,999,-112);add('mola_cavalete','mola_aco',mola([g[0],g[1],g[2]-6],pt(L*.4,0,18*ez),7.6,1.7,17,.16),60);
     /* orelha soldada no quadro */
     add('olhal_cavalete','preto_brilho',J(R(placa(contorno([[-12,-34],[-13,0],[-8,10],[0,13],[8,10],[13,0],[14,-34]],4),-5,5,{ch:1})),cil([g[0],g[1],-92],[g[0],g[1],-120],4,14),torno([g[0],g[1],-119],[0,0,-1],[[4,0],[6.5,1],[6.5,3],[0,3]],16)))}
 
-  /* ================= Escapamento ================= */
-  const e0=G(300,623,150),e1=G(664,817,138),ed=uni(sub(e1,e0)),en=uni([-ed[1],ed[0],0]),eb0=cruz(ed,en),eb=eb0[2]<0?eb0.map(x=>-x):eb0,EE=(t,g,r,k=.8)=>soma(soma(soma(e0,ed,t),en,r*Math.sin(g)),eb,r*k*Math.cos(g)),rm=curva([[0,52],[30,55],[200,55],[300,50],[380,40],[430,30],[470,20]]);
-  /* corpo: costuras de solda, tubo de entrada e os suportes */
-  {const cord=(t,w)=>grade((s,q)=>{const g=q*TAU;return EE(t+w*Math.cos(s*Math.PI),g,rm(t)+1.8*Math.sin(s*Math.PI)+.02*Math.sin(g*60))},6,72),m=J(cord(292,3),cord(6,3),cord(446,3));
-    m.junta(tubo([soma(e0,ed,440),...em([[686,829,130],[700,834,128],[712,836.5,126.5]])],19.5,{lados:28}));
-    m.junta(placa(plano([[684,812],[700,816],[712,836],[711,856],[699,861],[688,853],[686,832]],121),113,116.5,{ch:1}));
-    m.junta(J(...LD.map(q=>placa([[-26,46,1],[26,46,1],[13,84],[-13,84]],q*9-1.5,q*9+1.5,{ch:.5}).move(p=>soma(soma(soma(e0,ed,150+p[0]),en,p[1]),Zd,-52+p[2])))));
-    {const [t,g]=[395,-.15];m.junta(torno(EE(t,g,rm(t)-2),uni(sub(EE(t,g,60),EE(t,g,50))),[[10,0],[10,6],[8,8],[0,8]],24))}
-    add('escape_solda','preto',m,40);
-    const c=soma(soma(soma(e0,ed,150),en,70),Zd,-52);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-9,9,1.6,32),anel(c,Zd,6,9.5,-13,13,1,32)));
-    add('paraf_escape','zinco',J(anel(c,Zd,4.4,6,-13.5,13.5,.4,24),parafuso([c[0],c[1],c[2]+13.5],Zd,5.5,6),cil([c[0],c[1],c[2]-22],[c[0],c[1],c[2]+14],4,14)),36)}
-  /* tubo de escape, com o alargamento embaixo do protetor, os apoios dele e o flange do cabeçote */
-  {const cam=em([[705,835,127.5],[740,838,120],[820,832,112],[900,820,112],[1000,822,122],[1080,830,124],[1118,838,112],[1142,826,84],[1146,806,52],[1134,792,22],[1112,786,6],[1096,785,0]]),m=J(tubo(cam,s=>17+7*suave(.27,.37,s)*(1-suave(.56,.66,s)),{lados:30,passo:9}));
-    const f=G(1096,785,0),fl=contorno([[-34,0],[-28,-9],[-16,-17],[0,-21],[16,-17],[28,-9],[34,0],[28,9],[16,17],[0,21],[-16,17],[-28,9]],3);
-    const fx=f[0];m.junta(chapa(fl,[circulo(0,0,17,36),circulo(-26,0,4,14),circulo(26,0,4,14)],-3.5,3.5).move(p=>[fx+6+p[2],f[1]+p[1],p[0]]));
-    for(const [u,v,z] of [[905,808,118],[1053,826,126]]){const a=G(u,v,z);m.junta(cil([a[0],a[1],z-10],[a[0],a[1],z+(u>1000?14:20)],8,20))}
-    add('escape_curva','preto',m,48);
-    add('junta_escape','metal',J(torno([fx-1,f[1],0],[1,0,0],Array.from({length:17},(_,i)=>[19+2.6*Math.cos(i/16*TAU),2.6*Math.sin(i/16*TAU)]),40)));
-    add('porcas_escape','zinco',J(...LD.map(q=>J(cil([fx-14,f[1],26*q],[fx+20,f[1],26*q],3.8,14),torno([fx+9.5,f[1],26*q],[1,0,0],[[8,0],[8,1.5],[6.2,2]],20),torno([fx+9.5,f[1],26*q],[1,0,0],[[6.4,1],[6.4,8],[5.4,9.4],[0,9.4]],6)))),36);
-    const a=G(690,830.5,129.5),b=G(712,836.5,126.5),d=uni(sub(b,a)),c=soma(a,d,16);
-    add('vedante_escape','grafite',anel(c,d,17.2,19.3,-11,11,.4,36));
-    const lado=uni(cruz(d,Zd));add('abracadeira','preto',J(anel(c,d,19.6,22,-9,9,.6,44),...LD.map(q=>placa([[20,-8,1],[35,-8,1],[35,8,1],[20,8,1]],q*5-1.3,q*5+1.3,{ch:.4}).move(p=>soma(soma(soma(c,lado,p[0]),d,p[1]),cruz(d,lado),p[2])))),36);add('paraf_abracadeira','zinco',J(parafuso(soma(soma(c,lado,28),cruz(d,lado),6.5),cruz(d,lado),5,5),cil(soma(soma(c,lado,28),cruz(d,lado),-14),soma(soma(c,lado,28),cruz(d,lado),8),3,12)),36)}
-  /* protetor de dentro: calha por baixo da frente do silencioso */
-  {const g0=-2.75,g1=-.35,P=(s,t,k)=>{const x=mix(262,440,s),b=Math.min(1,Math.min(s,1-s)*9),g=mix(g0,g1,t),e=.12*(1-b);return EE(x,mix(g0+e,g1-e,t),rm(x)+7+k)},m=J(grade((s,t)=>P(s,t,2),26,30),grade((s,t)=>P(s,t,0),26,30));
-    for(const t of [0,1])m.junta(grade((s,k)=>P(s,t,k*2),26,1));for(const s of [0,1])m.junta(grade((t,k)=>P(s,t,k*2),30,1));add('protetor_frente','preto',m,40);
-    add('paraf_protetor_frente','zinco',J(...[[285,-.6],[415,-.6]].map(([t,g])=>allen(EE(t,g,rm(t)+9),uni(sub(EE(t,g,60),EE(t,g,50))),5))))}
   return out;
 }
 /* O que sai do conjunto comum (rolante e motor) porque está aqui, peça por peça */
-export const TROCA_LAT=/^r_(pedaleira(_garupa)?-?1|pedal_freio|mola_freio|cavalete|escape_curva|motor_pedal)$/;
+export const TROCA_LAT=/^r_(pedaleira(_garupa)?-?1|pedal_freio|mola_freio|cavalete|motor_pedal)$/;
