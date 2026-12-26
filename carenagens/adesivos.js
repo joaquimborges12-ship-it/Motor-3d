@@ -28,6 +28,11 @@ const TITAN=[[0,[[0,1],[2,1],[2,.75],[1.27,.75],[1.27,0],[.7,0],[.7,.75],[0,.75]
 function nomeTitan(x,u,v,ang,alt,larg,cor,esq,deita=.86,fora,borda=0){x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(larg,0);x.scale(-1,1)}const k=larg/8.8;x.beginPath();
   for(const [d,...f] of TITAN)for(const l of f){l.forEach(([a,h],i)=>x[i?'lineTo':'moveTo']((a+d)*k+h*alt*deita,-h*alt));x.closePath()}
   if(fora){x.strokeStyle=fora;x.lineWidth=borda*2;x.lineJoin='miter';x.miterLimit=3;x.stroke()}x.fillStyle=cor;x.fill('evenodd');x.restore()}
+/* O nome da Fan no mesmo estilo, e o desenho das duas de 2025: as letras deitam para trás da moto nos dois lados */
+const FAN=[[0,[[0,0],[0,1],[2.3,1],[2.3,.74],[.66,.74],[.66,.61],[1.95,.61],[1.95,.36],[.66,.36],[.66,0]]],[2.0,[[0,0],[1,1],[2.35,1],[2.35,0],[1.72,0],[1.72,.25],[1.02,.25],[.76,0]],[[1.25,.48],[1.72,.48],[1.72,.75],[1.5,.75]]],[4.6,[[0,0],[0,1],[.76,1],[1.7,.4],[1.7,1],[2.35,1],[2.35,0],[1.6,0],[.64,.62],[.64,0]]]];
+function nome25(x,T,total,u,v,ang,alt,larg,cor,esq,deita){x.save();x.translate(u,v);x.rotate(ang);const d0=esq?deita:-deita;if(esq){x.translate(larg,0);x.scale(-1,1)}const k=larg/total;x.fillStyle=cor;x.beginPath();
+  for(const [d,...f] of T)for(const l of f){l.forEach(([a,h],i)=>x[i?'lineTo':'moveTo']((a+d)*k+h*alt*d0,-h*alt));x.closePath()}x.fill('evenodd');x.restore()}
+const cg160=(x,u,v,ang,alt,larg,cor,esq)=>{x.save();x.translate(u,v);x.rotate(ang);if(esq){x.translate(larg,0);x.scale(-1,1)}letreiro(x,'CG',0,0,0,alt,larg*.4,cor,false,.36,.1,.82);letreiro(x,'160',larg*.48,0,0,alt,larg*.52,cor,false,.36,.1,.8);x.restore()};
 /* Selo do freio combinado: letra pequena e deitada; nas motos claras vem dentro de uma tarja preta */
 function seloFreio(x,u,v,ang,cor,fundo,esq){x.save();x.translate(u,v);x.rotate(ang);area(x,fundo,[[-5,-3],[3,-9.5],[75,-9.5],[80,-6],[72,2.6],[0,2.6]]);if(esq){x.translate(75,0);x.scale(-1,1)}x.fillStyle=cor;x.font='italic 900 9.2px Arial,Helvetica,sans-serif';x.textBaseline='alphabetic';const t='Combi Brake',l=x.measureText(t).width;x.translate(5,-.6);x.scale(64/l,1);x.fillText(t,0,0);x.restore()}
 /* Titan 160 de 2016 a 2021. Cada cor tem o desenho do seu ano (c.ano): a = 2016 e 2017, b = 2018, c = 2019 e 2020, d = 25 anos e Titan S */
@@ -135,6 +140,29 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
   tr(S.H,c.contorno,2.4);area(x,c.contorno,S.H);tr(S.H,'#0b0c0d',1);area(x,'#0b0c0d',S.C);area(x,'#0b0c0d',S.G);for(const k of ['u','s','z'])area(x,c.contorno,S[k]);area(x,'#0b0c0d',S.sf);area(x,'#0b0c0d',S.zf);x.restore()}},
  paralama_dianteiro:{mat:'pintura2',area:[1180,120,1340,880],escala:6,desenha(x,c){if(!c.selo)return;
   lados(x,esq=>seloFreio(x,1229,649,.215,c.selo,c.seloFundo,esq))}}},
+'cg160-titan-2025':{
+ /* pontos marcados nas fotos da laranja e da edição especial e levados para a chapa */
+ tampa_lateral:{mat:'lateral',area:[230,395,570,590],escala:7,desenha(x,c,esq){const t=c.tampa;
+  if(t.fan){nome25(x,FAN,6.95,316,452,.272,16,190,t.letra,esq,.75);cg160(x,esq?384:380,esq?492:490,.272,7.4,82,t.cg,esq);return}
+  area(x,t.fundo,[[273,426],[525,496],[468,510],[341,475],[301,454]]);area(x,t.faixa,[[301,454],[345,464],[470,498.5],[482,484],[525,496],[468,510],[341,475]]);
+  nome25(x,TITAN,8.8,319,459,.268,14.5,196,t.letra,esq,.8);cg160(x,esq?400:398,esq?489:488.5,.272,6.2,74,t.cg,esq)}},
+ aba:{mat:'pintura',area:[680,185,1125,460],escala:4,desenha(x,c){const a=c.aba;if(!a)return;
+  if(a.sombra)area(x,grad(x,[800,390],[960,300],a.sombra,c.pintura),[[680,340],[815,318],[888,392],[1108,446],[1090,400],[930,330],[826,316]]);
+  area(x,a.rabo,[[722,346],[806,326],[822,329],[871,383],[735,351]]);
+  area(x,a.faixa,[[826,317],[882,342],[890,349],[905,371],[914,380],[1098,441],[1106,445],[1060,436],[882,390]]);
+  area(x,typeof a.ponta==='string'?a.ponta:a.ponta&&grad(x,[900,360],[1060,420],...a.ponta),[[890,347],[1000,392],[1106,438],[1106,445],[1098,441],[914,380],[905,371]]);
+  if(a.bronze){area(x,a.bronze,[[840,183],[995,266],[1008,292],[988,300],[1080,414],[1096,432],[1068,424],[944,268],[890,238]]);fio(x,'#141416',7,[[874,244],[934,274],[1052,414]]);fio(x,a.friso,3.6,[[872,247],[930,276],[1048,415]]);area(x,a.bronze,[[708,366],[840,389],[868,395],[846,396]]);fio(x,a.friso,3.4,[[716,356],[834,382]])}}},
+ capa_tanque:{mat:'tanque',area:[350,520,960,940],escala:3.2,desenha(x,c,esq){const t=c.capa;if(!t)return;
+  if(t.topo)area(x,t.topo,[[738,641],[772,648],[868,700],[862,712],[806,680]]);
+  if(t.bronze){area(x,'#1b1a1a',[[360,866],[468,863],[560,822],[678,768],[716,770],[716,778],[678,780],[562,834],[470,876],[360,880]]);area(x,t.bronze,[[360,879],[470,877],[562,835],[680,781],[716,779],[690,796],[620,830],[556,862],[540,880],[531,909],[500,909],[448,900],[364,890]]);fio(x,t.friso,4.2,[[362,871],[468,869],[560,829],[678,774],[716,775]]);
+   /* a tira de cima: preta, branca e bronze, fina atrás e larga na frente */
+   area(x,'#1b1a1a',[[548,584],[650,578],[764,606],[826,634],[868,676],[862,694],[817,667],[760,630],[652,601]]);
+   area(x,t.bronze,[[552,588],[652,603],[760,632],[817,669],[862,700],[852,722],[806,690],[748,656],[650,622]]);fio(x,t.friso,5,[[552,588],[652,602],[760,632],[817,669],[862,700]]);
+   letreiro(x,'50',778,712,.35,15,34,'rgba(20,8,8,.42)',esq,.26,.1,.8)}}},
+ paralama_dianteiro:{mat:'pintura2',area:[1130,120,1520,880],escala:3,desenha(x,c){const p=c.para;if(!p)return;
+  lados(x,esq=>{x.save();x.translate(1211,668);x.scale(1,1.46);letreiro(x,'ABS',0,0,1.045,10,46,p.abs,esq,.27,.35,.76);x.restore()});
+  if(p.bronze){const T=(cor,a,b)=>area(x,cor,[[1190,500-a],[1392,500-b],[1398,500-b*.6],[1398,500+b*.6],[1392,500+b],[1190,500+a]]);T(p.friso,34,14);T('#1b1a1a',28,10.5);T(p.bronze,23.5,7.6);
+   area(x,p.friso,[[1226,484],[1236,476],[1266,476],[1276,484],[1276,516],[1266,524],[1236,524],[1226,516]]);area(x,'#a00f18',[[1228,485],[1237,478],[1265,478],[1274,485],[1274,515],[1265,522],[1237,522],[1228,515]]);x.save();x.translate(1246,500);x.rotate(-Math.PI/2);letreiro(x,'50',-14,7,0,13,28,'#c9c4bd',false,.24,.1,.8);x.restore()}}}},
 'cg160-titan-2022':{
  tampa_lateral:{mat:'lateral',area:[225,355,822,645],escala:5,desenha(x,c,esq){const p=l=>l.map(([a,b])=>[a,1100-b]);
   area(x,c.faixa1,p([[483,667],[640,735],[652,737],[822,702],[822,682],[652,717],[640,715],[514,667]]));risco(x,c.faixa2,4.6,p([[512,661],[528,667.5],[641,711],[652,712.5],[822,678]]));
@@ -197,5 +225,6 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
  tampa_lateral:{mat:'lateral',area:[180,250,434,372],escala:7,desenha(x,c,esq){if(!c.tampa)return;const b=[[346,340.5],[384,350]],t=[[346,332.5],[384,342]],d=(l,a,e)=>l.map(p=>[p[0]+a,p[1]+e]);
    for(const [a,e] of [[1.2,1.1],[-1,-1],[1.1,-.8],[-.9,1]])faixaLetras(x,N150,4.02,d(b,a,e),d(t,a,e),c.contorno,esq);faixaLetras(x,N150,4.02,b,t,c.tampa,esq)}}}
 };
+window.ADESIVOS['cg160-fan-2025']=window.ADESIVOS['cg160-titan-2025'];
 window.TRACO={letreiro,comContorno,area,risco};
 })();
