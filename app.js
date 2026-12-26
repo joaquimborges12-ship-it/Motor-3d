@@ -10,6 +10,7 @@
    cliente.js      = a tela Mostrar ao cliente, peça boa ao lado da gasta, com cliente.css
    trocas.js       = os serviços: o que se troca junto e os textos de Mostrar ao cliente
    desmonta.js     = a tela Desmontar: tocar em uma peça ou parafuso e ocultar, com desmonta.css
+   explode.js      = a tela Vista explodida: as peças se afastam no ar e voltam, com explode.css
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
    fotos/          = fotos das peças, tiradas deste 3D
@@ -319,6 +320,7 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
      semMotor()  = verdadeiro quando a tela não usa o 3D
      alvos()     = diz o que aparece, chamando app.mostra
      vista()     = de onde olhar: {de,c,r} ou app.vistaDe([peças])
+     enquadra()  = no lugar de vista(), quando a tela calcula a própria câmera: {d,c,dist,min,max,y}
      mesmaCena() = verdadeiro quando a câmera deve ficar onde a pessoa deixou
      toca(peca,item,e) = toque no 3D, passo(dt) e sai()
      malhas()    = outras formas que também podem ser tocadas, além das peças
@@ -391,6 +393,7 @@ function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b
 function enquadra(suave,de){
   if(S.tela==='func'){const c=$('por-cima');if(comFogo){enquadraFogo(suave,de,c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
+  if(EX[S.tela]&&EX[S.tela].enquadra){const v=EX[S.tela].enquadra();if(v)poeCamera(suave,v.d,v.c,v.dist,v.min,v.max,v.y);return}   // a tela faz a própria conta
   // alto e baixo = quanto o texto por cima do 3D toma em cima e embaixo, em px
   const tl=EX[S.tela],ex=tl&&tl.vista(),{alto=0,baixo=0}=(S.tela==='tempos'?{baixo:Math.max($('recentrar').offsetHeight,$('dica').offsetHeight)+20}:tl&&tl.livre&&tl.livre())||{},so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,ty=Math.tan(cam.fov*GR/2),fv=Math.atan(ty*(1-(alto+baixo)/tela.clientHeight)),fh=Math.atan(ty*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
@@ -608,7 +611,7 @@ $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
   const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,tamanho,poeMotor,poeCambio,abrePeca,
-    vai,refaz(){if(S.tela===x.id)abreTela(x.id)},alvos});
+    vai,refaz(){if(S.tela===x.id)abreTela(x.id)},guarda(){endereco();ultima=location.hash.split('/').slice(0,2).join('/')},alvos});
   ENDERECO[x.id]='#'+x.id;ex.painel.hidden=true;document.querySelector('.painel').append(ex.painel);new MutationObserver(poeVolta).observe(ex.painel,{childList:true,subtree:true})}
 function vai(t){if(EX[t]){if(EX[t].abre)EX[t].abre('');abreTela(t);return}
   if(t==='pecas'){$('p-busca').value='';filtra();L.item=null;mostraConjunto(null)}abreTela(t)}

@@ -1,0 +1,26 @@
+/* Tela "Vista explodida" (explode.js) */
+.ex-barra{position:absolute;z-index:3;left:24px;right:24px;bottom:12px;display:flex;align-items:center;gap:18px}
+.ex-barra span{flex:none;font-size:15px;font-weight:600;color:var(--tinta)}
+.ex-barra input{flex:1;min-width:0;height:44px;touch-action:none;appearance:none;-webkit-appearance:none;background:linear-gradient(#a3a9ae,#a3a9ae) center/100% 2px no-repeat}
+.ex-barra input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border:0;border-radius:50%;background:var(--destaque)}
+.ex-barra input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--destaque)}
+body:not([data-tela=explodida]) .ex-barra{display:none}
+[data-tela=explodida] .recentrar{bottom:64px}
+[data-tela=explodida] .dica{bottom:68px}
+[data-tela=explodida] .peca{display:none}
+.ex-partes{list-style:none;margin:0;padding:0}
+.ex-partes li{border-top:1px solid var(--linha)}
+.ex-partes li:last-child{border-bottom:1px solid var(--linha)}
+.ex-partes button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:0;border:0;border-left:3px solid transparent;background:none;text-align:left}
+.ex-partes small{flex:none;font-size:14.5px;font-weight:400;color:var(--tinta2)}
+.ex-partes button[aria-pressed=true]{padding-left:12px;border-left-color:var(--destaque);font-weight:600}
+.ex-ficha{display:grid;gap:8px;justify-items:start}
+.ex-ficha>*{margin:0}
+.ex-ficha .seta-vai{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
+@media (max-width:860px){
+  .ex-barra{left:16px;right:16px;bottom:2px;gap:14px}
+  .ex-barra span{font-size:14px}
+  [data-tela=explodida] .recentrar{bottom:48px}
+  [data-tela=explodida] .dica{bottom:52px}
+  [data-tela=explodida] .palco{height:54svh}
+}

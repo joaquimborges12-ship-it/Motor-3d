@@ -54,8 +54,8 @@ button,input,output{font:inherit;color:inherit}
 }
 .inicio .nota{max-width:none}
 /* Todas as funções em cartões: página inicial e janela do celular */
-.funcoes{display:grid;flex:none;min-height:0;max-height:none;grid-template-columns:repeat(14,minmax(0,1fr));grid-auto-rows:auto;gap:28px 4px}
-.funcoes button{display:flex;min-width:0;text-align:left;position:relative;overflow:hidden;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;background:none;grid-column:span 2}
+.funcoes{display:grid;flex:none;min-height:0;max-height:none;grid-template-columns:repeat(42,minmax(0,1fr));grid-auto-rows:auto;gap:28px 4px}
+.funcoes button{display:flex;min-width:0;text-align:left;position:relative;overflow:hidden;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0;background:none;grid-column:span 6}
 .funcoes img{flex:none;object-fit:contain;width:100%;height:118px;padding:14px;background:var(--palco)}
 .funcoes strong{display:block;font:600 16px/1.25 var(--titulo)}
 .funcoes small{display:block;line-height:1.35;color:var(--tinta2);margin-top:3px;font-size:14.5px}
@@ -286,10 +286,10 @@ h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0
 #entrada .duas small{font-size:16px}
 #entrada .duas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
 #inicio .busca{width:min(400px,100%);height:50px}
-.funcoes button:nth-child(-n+2){grid-column:span 7}
-.funcoes button:nth-child(-n+2) img{height:clamp(220px,calc(100vh - 570px),330px);padding:18px}
+.funcoes button:nth-child(-n+3){grid-column:span 14}
+.funcoes button:nth-child(-n+3) img{height:clamp(220px,calc(100vh - 570px),330px);padding:18px}
 .funcoes button>span{padding:13px 12px 0 0}
-.funcoes button:nth-child(-n+2) strong{font-size:24px;font-stretch:106%}
+.funcoes button:nth-child(-n+3) strong{font-size:24px;font-stretch:106%}
 .lado [aria-current=page]{background:var(--palco);color:var(--tinta);clip-path:none;border-left-color:var(--destaque)}
 .lado [aria-current=page] strong{color:var(--tinta);font-weight:600}
 .lado [aria-current=page] img{padding:0;background:none}
@@ -320,10 +320,10 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   :root{--lado:104px}
   .lado button{padding:6px 7px 6px 4px;min-height:66px}
   .lado strong{font-size:12.5px;line-height:1.2;white-space:normal}
-  .funcoes{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .funcoes button{grid-column:span 1}
-  .funcoes button:nth-child(-n+2){grid-column:span 2}
-  .funcoes button:nth-child(-n+2) img{height:220px}
+  .funcoes{grid-template-columns:repeat(12,minmax(0,1fr))}
+  .funcoes button{grid-column:span 3}
+  .funcoes button:nth-child(-n+3){grid-column:span 4}
+  .funcoes button:nth-child(-n+3) img{height:220px}
 }
 @media (max-width:860px){
   /* Celular e tablet em pé: motor em cima, controles embaixo e barra de funções no pé da tela */
@@ -381,10 +381,11 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
   #entrada .duas a:nth-child(2) img{left:50%;width:calc(50% - 8px)}
   .funcoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4px;grid-auto-rows:auto}
-  .funcoes button,.funcoes button:nth-child(-n+2){grid-column:span 1}
+  .funcoes button,.funcoes button:nth-child(-n+3){grid-column:span 1}
   .funcoes button:nth-child(-n+2) img{flex:none;height:168px;padding:10px}
   .funcoes button>span{padding:9px 8px 0 0}
   .funcoes button:nth-child(-n+2) strong{font-size:17px}
+  .funcoes button:nth-child(3) strong{font-size:16px;font-stretch:100%}
   .funcoes button:nth-child(n+3){grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;margin-top:-14px;border-bottom:1px solid var(--linha)}
   .funcoes button:nth-child(3){margin-top:0}
   .funcoes button:nth-child(n+3) img{flex:none;width:64px;height:60px;padding:8px;background:none}
