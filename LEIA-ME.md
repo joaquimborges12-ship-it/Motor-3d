@@ -12,7 +12,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `moto.js` | A escolha entre as cinco motos e os números de cada uma (dentes, molas, câmera) |
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
-| `comandos.js`, `comandos.css` | Os comandos de moto da tela Motor funcionando: painel digital, chave, partida, pedal, embreagem e acelerador |
+| `comandos.js`, `comandos.css` | A barra da tela Ligar o motor: ligar e desligar, marcha, acelerador, velocidade e os dados da marcha |
 | `treino.js`, `treino.css` | A tela Treinamento: achar a peça no motor e as trilhas do vendedor e do mecânico. O progresso fica guardado só no aparelho |
 | `treino-conteudo.js` | As etapas e as perguntas do treinamento, com os valores dos manuais de cada moto |
 | `treino-achar.js` | Quais peças dá para achar e tocar no 3D (arquivo gerado) |

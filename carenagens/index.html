@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=3e319c2b"><link rel="stylesheet" href="carenagens.css?v=be81d2dc"><link rel="stylesheet" href="orcamento.css?v=f76d4b3e"><script>
+<link rel="stylesheet" href="../topo.css?v=32cb488c"><link rel="stylesheet" href="carenagens.css?v=d88fadc2"><link rel="stylesheet" href="orcamento.css?v=71bb9a08"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
@@ -8,10 +8,10 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><img src="../fotos/logo-radical.webp" width="320" height="178" alt=""></a>
   <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a></nav>
-  <h1 id="nome-moto"></h1><a class="trocar" href="../index.html?area=carenagens">Trocar moto</a>
+  <h1 id="nome-moto"></h1><a class="trocar" href="../index.html?area=carenagens" aria-haspopup="dialog">Trocar moto</a>
 </header>
-<main><div class="barra escolha"><div id="motos" role="group" aria-label="Qual moto"></div><div id="anos" role="group" aria-label="Ano da moto"></div></div>
-<button type="button" class="volta-topo" id="volta-topo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Todas as peças</span></button>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo">Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
+<main><button type="button" class="volta-topo" id="volta-topo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Todas as peças</span></button>
 <div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" hidden></div><p id="espera" role="status">Carregando a moto…</p></div>
 <div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div>
 <div id="vistas" role="group" aria-label="Lado da moto"><button data-vista="direita">Direita</button><button data-vista="esquerda">Esquerda</button><button data-vista="frente">Frente</button><button data-vista="traseira">Traseira</button></div>
@@ -20,5 +20,5 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <!-- O orçamento, montado por orcamento.js -->
 <section id="orcamento" aria-labelledby="orc-titulo" hidden><h2 id="orc-titulo">Orçamento</h2><div id="orc-lista"></div>
 <div class="pe"><p id="orc-total" aria-live="polite"></p><button type="button" id="orc-limpa">Apagar tudo</button><button type="button" id="orc-mais">Mais peças</button><a id="orc-envia" target="_blank" rel="noopener">Enviar no WhatsApp</a></div></section>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=fac4430d"></script><script src="adesivos.js?v=5e48605a"></script><script src="grupos.js?v=eaf09ffd"></script><script src="orcamento.js?v=7d9eff36"></script><script src="fluidez.js?v=25e40133"></script><script src="carenagens.js?v=465111b9"></script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=fac4430d"></script><script src="adesivos.js?v=5e48605a"></script><script src="grupos.js?v=a198a77c"></script><script src="orcamento.js?v=6aaf1198"></script><script src="fluidez.js?v=da43e501"></script><script src="carenagens.js?v=93132f29"></script>
 </body></html>

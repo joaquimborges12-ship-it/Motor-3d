@@ -133,15 +133,11 @@ function cartoes(caixa,tela){caixa.replaceChildren();for(const k in MOTOS){const
   caixa.append(a)}}
 
 const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
-// Os cartões das carenagens, por moto e ano. A que ainda não tem 3D aparece sem link.
-function gruposBros(caixa){for(const g of window.GRUPOS_BROS){const a=document.createElement(g.pronta?'a':'div'),f=document.createElement('span'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('b'),s=document.createElement('small');
-  f.className='foto';if(g.pronta){a.href='carenagens/index.html?moto='+g.id;const i=document.createElement('img');i.src='carenagens/fotos/'+g.id+'.webp';i.alt='';f.append(i)}else f.textContent='3D em preparo';
-  n.textContent=g.nome;d.textContent=g.periodo;s.textContent=g.tambem||'';t.append(n,d,s);a.append(f,t);caixa.append(a)}}
 
 if(!id){
   // Sem motor no endereço: a entrada com as duas áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'),'')}
-  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');gruposBros($('qual-bros').querySelector('.grupos'))}
+  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/',todas:true})}
   else $('entrada').hidden=false}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
