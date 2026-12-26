@@ -110,10 +110,13 @@ export function lateralFarolFan(){
 export function bolhaFan(){
   const g=linhas({c:[[1065,1063,0],[1095,1045,0],[1124,1022,0],[1146,994,0],[1170,959,0],[1196,928,0]],a:[[1064,1061,38],[1091,1031,36],[1117,1006,34],[1136,982,30],[1158,956,26],[1187,929,20]],b:[[1067,1049,58],[1092,1029,55],[1114,1007,51],[1130,987,45],[1149,968,38],[1170,934,40]],
     d:[[1058,1028,94],[1082,1015,90],[1098,1004,86],[1114,985,81],[1131,966,76],[1147,945,78]],e:[[1036,1008,104],[1068,998,102],[1096,987,99],[1108,974,102],[1116,963,104],[1121,952,105]]});
-  const m=casco({...g,vincos:[[seq('b',0,4),2.4],[seq('d',0,4),2.2],[seq('a',0,4),1.4]],cantos:{c5:3,e0:9,e5:9,d0:2,b0:3},nivel:5,espelha:true,meio:.8,aba:5,fora:()=>[1,1,0]});
-  /* escudo do meio: sobe um degrau e termina em ponta; dentro dele, o rebaixo em V */
-  const L=curva([[958,0],[962,2],[972,13],[985,23],[1010,31],[1040,38],[1066,46]]),W=curva([[984,0],[991,17],[996,25],[1008,29]]),n=uni([.66,.75,0]);
-  return m.move(p=>{if(p[0]<1060||p[1]<958)return p;const z=Math.abs(p[2]),s=lim((L(p[1])-z)/2.6),f=p[1]<984||p[1]>1008?0:lim((W(p[1])-z)/2.4)*lim((1008-p[1])/2);return soma(p,n,2.6*s*s*(3-2*s)-4.2*f*lim((p[1]-986)/18,.25))});
+  const m=casco({...g,vincos:[[seq('d',0,4),1.6]],cantos:{c0:1,c5:3,e0:9,e5:9,d0:2,b0:3},nivel:5,espelha:true,meio:1,aba:5,fora:()=>[1,1,0]});
+  /* desenho da chapa, em fração da largura (w) e da altura (v: 0 na borda de cima, 1 na de baixo): escudo largo que afina embaixo, degrau dos lados e o rebaixo em V no meio */
+  const alto=curva([[0,1063],[38,1061],[58,1049],[94,1028],[104,1008]]),pe=curva([[0,928],[20,929],[40,934],[78,945],[105,952]]),n=uni([.66,.75,0]),ra=t=>{t=lim(t);return t*t*(3-2*t)};
+  const E=curva([[0,.52],[.2,.55],[.34,.55],[.47,.5],[.6,.41],[.68,.33],[.74,.22],[.765,.1],[.775,0]]),B=curva([[0,2.5],[.25,4],[.5,10],[.68,8],[.8,5]]),D=curva([[.5,.64],[.7,.5],[.86,.38],[1,.3]]),S=curva([[.4,.34],[.5,.29],[.62,.275],[.75,.25],[.85,.23]]);
+  return m.move(p=>{const z=Math.abs(p[2]),w=z/106,v=lim((alto(Math.min(z,104))-p[1])/(alto(Math.min(z,104))-pe(Math.min(z,105))));
+    const e=v>.775?0:ra(((E(v)-w)*106+B(v)*.5)/B(v))*ra((.79-v)/.035),l=ra(((w<.5?.66:D(w))-v)/.075)*.5,c=.435-.1*w,f=ra((v-c)/.06)*ra((S(Math.max(.4,v))-w)*106/3.2)*ra((.79-v)/.04);
+    return soma(p,n,Math.max(5.2*e,5.2*l)-f*mix(4.6,3.4,lim((v-.5)/.25)))});
 }
 /* Plástico preto de dentro: fecha o recorte de trás da lateral pintada e desce até o queixo, por baixo da lente */
 export function fundoFarol(){
