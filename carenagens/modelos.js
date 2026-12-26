@@ -417,7 +417,7 @@ window.MODELOS=[
   {id:'capa_tanque',grupo:'Tanque',nome:'Capa do tanque',outros:'carenagem do tanque, cobertura',cor:1,par:1,malhas:['capa_tanque'],texto:'Plástico pintado que cobre o tanque de aço de 14 litros, uma peça de cada lado.'},
   {id:'capa_central',grupo:'Tanque',nome:'Capa central do tanque',outros:'cobertura do bocal',masc:0,malhas:['capa_central'],texto:'Peça preta do meio, do bocal até o banco. Une as duas capas pintadas.'}],
  cores:[
-  {id:'azul-2025',nome:'Azul, 2025',bola:'#1430b8',bola2:'#111214',pintura:'#0a1c84',pintura2:PRETO,bico:'#0a1c84',rabeta:'#08166a',lateral:'#2c2e31',tanque:'#0a1c84',alca:'#202224',motor:'#a7abaf',banco:ASSENTO,letra:'#d61a1c',tampa:{fan:1,letra:'#d61a1c',cg:'#e9eaeb'}},
+  {id:'azul-2025',nome:'Azul, 2025',metal:.45,bola:'#17246e',bola2:'#111214',pintura:'#0b1236',pintura2:PRETO,bico:'#0b1236',rabeta:'#0a1030',lateral:'#2c2e31',tanque:'#0b1236',alca:'#202224',motor:'#a7abaf',banco:ASSENTO,letra:'#d61a1c',tampa:{fan:1,letra:'#d61a1c',cg:'#e9eaeb'}},
   {id:'prata-2026',nome:'Prata, 2026',metal:.5,bola:'#a3a4a2',bola2:'#111214',pintura:'#8e8f8d',pintura2:PRETO,bico:'#8e8f8d',rabeta:'#7b7c7b',lateral:'#2c2e31',tanque:'#8e8f8d',alca:'#202224',motor:'#a7abaf',banco:ASSENTO,letra:'#d61a1c',tampa:{fan:1,letra:'#d61a1c',cg:'#e9eaeb'}}],
  codigos:{
   lateral_farol:lados('61302','61303',[['2025','K2G-920']]),bolha:um(['2025','61301-K2G-920']),aranha:um(['2025','61311-K2G-920']),paralama_dianteiro:um(['2025','61100-K2G-900']),
