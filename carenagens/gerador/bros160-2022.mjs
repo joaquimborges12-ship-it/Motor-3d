@@ -46,9 +46,9 @@ poe('tras_farol','fosco',tr);
 /* ---------- Para-lama dianteiro ---------- */
 poe('paralama_dianteiro','pintura2',paralama22(T160.map(l=>l.map(q=>p3(...q)))),42);
 
-/* Na foto de 3/4 da 2022 o banco, a rabeta e o silencioso ficam mais altos do que na foto da 2015: 38 mm no meio do banco e 56 na ponta da rabeta */
+/* Na foto de 3/4 da 2022 o banco, a rabeta e o silencioso ficam mais altos do que na foto da 2015: 18 mm no meio do banco e 21 na ponta da rabeta, na altura medida pelo conferente */
 pecas.push(solta('r_parede_banco','preto',paredeBanco22()));
-const sobe=x=>38+18*lim((200-x)/550),Ya=(u,v)=>Y(u,v)+sobe(X(u)),pa=(u,v,z)=>[X(u),Ya(u,v),z];
+const sobe=x=>18+3*lim((200-x)/550),Ya=(u,v)=>Y(u,v)+sobe(X(u)),pa=(u,v,z)=>[X(u),Ya(u,v),z];
 traseira160({X,Y:Ya,E,p3:pa,poe,par,braco:bracoRabeta22(),lentePlana:true});
-pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,apoioGarupa:false,escora:false,piscas:[['f',G(1262,403,200).slice(0,2),132,1],['t',[X(137),Ya(137,219)],104,-1]]}).filter(p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id)),...[...laterais160(),...escape160(p3).map(([id,mat,m,a])=>[id,mat,m.move(p=>[p[0],p[1]+33*suave(500,250,p[0]),p[2]]),a])].map(a=>solta(...a)));
+pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,apoioGarupa:false,escora:false,piscas:[['f',G(1262,403,200).slice(0,2),132,1],['t',[X(137),Ya(137,219)],104,-1]]}).filter(p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id)),...[...laterais160(),...escape160(p3).map(([id,mat,m,a])=>[id,mat,m.move(p=>[p[0],p[1]+12*suave(500,250,p[0]),p[2]]),a])].map(a=>solta(...a)));
 await grava('bros160-2022',pecas,/^aba|^tampa_lateral|^bico|^tanque$/,true);
