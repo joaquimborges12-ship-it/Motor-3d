@@ -482,7 +482,7 @@ window.MODELOS=[
  cores:[
   {id:'vermelha',nome:'Vermelha e preta',bola:'#c8101b',bola2:'#141416',pintura:'#c30b17',pintura2:'#c30b17',bico:'#c30b17',rabeta:'#a4a7aa',lateral:'#c30b17',lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#141416',friso:'#d8dadc',faixa:'#141416',fundo:'#eceeef',tinta:'#141416'},
   {id:'verde',nome:'Verde e preta',bola:'#a9c81a',bola2:'#141416',pintura:'#8caf10',pintura2:'#8caf10',bico:'#8caf10',rabeta:'#a4a7aa',lateral:'#8caf10',lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#23242c',friso:'#f0f1f2',faixa:'#23242c',fundo:'#eceeef',tinta:'#23242c'},
-  {id:'preta',nome:'Preta',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,rabeta:'#a4a7aa',lateral:PRETO,lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#b9b7b2',friso:'#c8101b',faixa:'#e2e3e4',fundo:'#c8101b',tinta:'#2a0508'}],
+  {id:'preta',nome:'Preta',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,rabeta:'#a4a7aa',lateral:PRETO,lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#b9b7b2',friso:'#c8101b',faixa:'#e2e3e4',fundo:'#c8101b',tinta:'#160406',cauda:'#e2e3e4',aro:'#c8101b'}],
  codigos:{
   paralama_dianteiro:um(['2013','61100-KRE-E30']),aba:lados('19100','19200',[['2013','KRE-E30']]),tampa_lateral:lados('83510','83610',[['2013','KRE-E30']]),
   rabeta:um(['2013','80200-KRE-B00']),coxim:lados('81301','81302',[['2013','KRE-B00']]),alca:lados('50315','50325',[['2013','KRE-D30']]),lanterna:um(['2013','33700-KRE-E31']),paralama_traseiro:um(['2013','84701-KRE-E30']),banco:um(['2013','77200-KRE-B00'])}},
