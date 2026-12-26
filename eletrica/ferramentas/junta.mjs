@@ -7,4 +7,4 @@ const curto=p=>p.map(v=>Math.round(v*10)/10),cada=(o,f)=>Object.fromEntries(Obje
 const traco={fios:cada(t.fios,f=>({raio:f.raio,pontos:f.pontos.map(curto)})),emendas:cada(t.emendas,curto),pinos:cada(t.pinos,curto),capas:(t.capas||[]).map(c=>({raio:c.raio,pontos:c.pontos.map(curto)}))};
 writeFileSync(new URL('dados.js',pasta),`(window.ELETRICA=window.ELETRICA||{})[${JSON.stringify(id)}]=${JSON.stringify({dados,traco})};\n`);
 const h=n=>createHash('sha256').update(le(n)).digest('hex').slice(0,8),lista=new URL('../motos.js',import.meta.url);
-writeFileSync(lista,readFileSync(lista,'utf8').replace(new RegExp(`(\\{id:'${id}',nome:'[^']*')[^}]*\\}`),`$1,v:'${h('modelo.js')}',vd:'${h('dados.js')}'}`));
+writeFileSync(lista,readFileSync(lista,'utf8').replace(new RegExp(`(\\{id:'${id}',nome:'[^']*'(?:,anos:'[^']*')?)[^}]*\\}`),`$1,v:'${h('modelo.js')}',vd:'${h('dados.js')}'}`));

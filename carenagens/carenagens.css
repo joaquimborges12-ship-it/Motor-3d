@@ -21,12 +21,12 @@ main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radi
 }
 /* Janela "Trocar moto": o título fica parado e as fotos rolam */
 #troca[open]{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
-#troca h2{font:600 26px/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+#troca h2{font:600 var(--t-painel)/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #troca .familias{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
 #cores i{display:block;width:100%;height:28px;border:1px solid #0003}
 aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);overflow:auto;border:0}
 #ficha{border-bottom:1px solid var(--linha);display:grid;gap:10px;padding:28px 32px 22px}
-#ficha h2{font:600 26px/1.2 var(--titulo)}
+#ficha h2{font:600 var(--t-painel)/1.2 var(--titulo)}
 .fraco{color:var(--tinta2);font-size:14.5px}
 .grupo{color:var(--destaque);font-size:14px;font-weight:600}
 #lista{display:grid;padding:8px 32px 32px;gap:0}
@@ -36,9 +36,8 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
 #ficha h3{font:600 16px/1.3 var(--titulo)}
 #ficha ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
 #lista details[open]{padding-bottom:8px}
-#lista summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;min-height:54px;padding:8px 0;font:600 16px/1.3 var(--titulo)}
-#lista summary::-webkit-details-marker{display:none}
-#lista summary::before{content:"";flex:none;width:8px;height:8px;border:solid var(--tinta2);border-width:0 2px 2px 0;order:3;transform:rotate(45deg);margin:-4px 4px 0 2px}
+#lista summary{gap:10px;min-height:54px;padding:8px 0;font:600 16px/1.3 var(--titulo)}
+#lista summary::after{margin-left:2px}
 #lista summary span{margin-left:auto;white-space:nowrap;font:400 14px/1.3 var(--titulo);color:var(--tinta2)}
 #lista summary:focus-visible{outline:3px solid var(--tinta);outline-offset:-3px}
 #lista details button{display:block;width:100%;margin:0;padding:8px 14px;border:0}
@@ -51,8 +50,8 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   button:active{transform:scale(.985)}
 }
 #cores button{width:44px;padding:8px}
+#cores button[aria-pressed=true]{box-shadow:none;background:linear-gradient(var(--destaque),var(--destaque)) 50% 100%/28px 3px no-repeat}
 #lista details{border:0;border-bottom:1px solid var(--linha)}
-#lista details[open] summary::before{transform:rotate(225deg);margin-top:4px}
 #lista details button:hover{background:var(--suave)}
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important}
@@ -62,9 +61,10 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   main{height:auto;overflow-anchor:none}
   #palco{min-height:320px;flex:none;height:54svh}
   .barra>div{width:100%}
-  .barra button{flex:1}
+  .barra>div{gap:4px clamp(14px,5.5vw,24px)}
+  .barra button{padding:0}
   #cores{flex-wrap:wrap}
-  #cores button{flex:none}
+  #cores{gap:0;margin-left:-8px}
   aside{overflow:visible}
   #ficha .volta{display:none}
   #volta-topo:not([hidden])+#palco{scroll-margin-top:44px}

@@ -12,7 +12,7 @@ button,input,output{font:inherit;color:inherit}
 #troca .motores a{display:flex;flex-direction:column}
 #troca .motores a[aria-current] img{box-shadow:inset 0 -3px var(--destaque)}
 #troca .motores img{width:100%;height:190px;padding:18px;background:var(--palco);object-fit:contain}
-#troca a>span{padding:12px 4px 0}
+#troca a>span{padding:12px 12px 0 0}
 #troca strong{display:block;font:600 19px/1.2 var(--titulo)}
 #troca small{display:block;margin-top:4px;font-size:14px;color:var(--tinta2)}
 .inicio-topo{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap}
@@ -31,7 +31,12 @@ button,input,output{font:inherit;color:inherit}
 .duas img{width:100%;height:clamp(200px,calc(100vh - 440px),460px);object-fit:contain}
 .duas strong{display:block;font:700 40px/1.1 var(--titulo)}
 .duas small{display:block;margin-top:6px;font-size:17px;color:var(--tinta2)}
-/* Qual é a Bros? */
+/* Qual é a moto? */
+@media (min-width:861px){
+  #qual-bros .fila{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 4px}
+  #qual-bros .foto{height:clamp(200px,19vw,300px);padding:16px}
+  #qual-bros .familias{gap:40px}
+}
 .inicio .nota{max-width:none}
 /* Todas as funções em cartões: página inicial e janela do celular */
 .funcoes{display:grid;flex:none;min-height:0;max-height:none;grid-template-columns:repeat(14,minmax(0,1fr));grid-auto-rows:auto;gap:28px 4px}
@@ -50,8 +55,8 @@ button,input,output{font:inherit;color:inherit}
 .cartoes{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:28px 4px}
 .cartoes button{display:flex;flex-direction:column;padding:0;border:0;background:none;text-align:left}
 .cartoes img{min-height:0;width:100%;object-fit:contain;flex:none;height:190px;margin:0;padding:22px;background:var(--palco)}
-.cartoes strong{padding:12px 4px 0;font:600 17px/1.25 var(--titulo)}
-.cartoes small{color:var(--tinta2);padding:2px 4px 0;font-size:14.5px}
+.cartoes strong{padding:12px 12px 0 0;font:600 17px/1.25 var(--titulo)}
+.cartoes small{color:var(--tinta2);padding:2px 12px 0 0;font-size:14.5px}
 main{flex:1;min-height:0;display:grid;gap:0;padding:0;grid-template-columns:minmax(0,1fr) 420px}
 body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 .partes main{display:block!important;padding:0;overflow-y:auto;background:#fff}
@@ -61,7 +66,7 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 #cena{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 #cena:active{cursor:grabbing}
 .carregando{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--tinta2)}
-.aviso-fase{position:absolute;left:24px;top:20px;font:600 clamp(24px,2.8vw,38px)/1.15 var(--titulo);pointer-events:none}
+.aviso-fase{position:absolute;left:24px;top:20px;font:600 var(--t-sobre)/1.15 var(--titulo);pointer-events:none}
 .aviso-fase::before{content:"";display:block;width:44px;height:6px;margin-bottom:10px;background:var(--fase)}
 .peca{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 170px);padding:8px 14px;background:var(--tinta);color:#fff;font-weight:600;border:0;text-align:left}
 .peca u{margin-left:12px;font-weight:400;white-space:nowrap}
@@ -71,7 +76,7 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 .painel{overflow-y:auto;background:var(--papel);border:0;padding:28px 32px}
 .partes .painel{overflow:visible;border:0;background:none;padding:36px 40px}
 .painel>div{display:grid;gap:16px}
-h2{font:600 26px/1.15 var(--titulo)}
+h2{font:600 var(--t-painel)/1.15 var(--titulo)}
 h3{font:700 17px/1.2 var(--titulo);margin-bottom:-8px}
 .texto{max-width:60ch;min-height:6em}
 .nota{font-size:14px;color:var(--tinta2)}
@@ -110,7 +115,7 @@ input[type=range]{display:block;width:100%;height:28px;margin:0;accent-color:var
 .grafico text{font-size:11px;fill:var(--tinta2)}
 .balao{position:absolute;top:0;padding:6px 10px;background:var(--papel);border:1px solid var(--linha);font-size:13px;line-height:1.4;pointer-events:none;white-space:nowrap}
 .balao b{font-variant-numeric:tabular-nums}
-summary{cursor:pointer;font-size:14px;padding:6px 0}
+summary{min-height:44px;font-size:15px;padding:6px 0}
 .rola{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--linha)}
@@ -130,7 +135,7 @@ th{font-weight:600;color:var(--tinta2)}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
 #p-conjunto{display:grid;gap:14px}
 .volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
-#p-conj-nome{font-size:31px;margin-bottom:6px}
+#p-conj-nome{margin-bottom:6px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 4px}
 #p-achadas{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .grade button{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;line-height:1.2;text-align:left;height:auto;padding:0;border:0;background:none}
@@ -141,7 +146,7 @@ th{font-weight:600;color:var(--tinta2)}
 [data-tela=pecas].partes .palco{display:none}
 [data-tela=pecas] #cena{position:static;flex:1 1 0;height:0;min-height:0}
 [data-tela=pecas] .peca-ficha{display:block;min-height:142px;padding:28px 32px 0}
-.peca-ficha h2{margin-bottom:6px;font-size:32px}
+.peca-ficha h2{margin-bottom:6px}
 .peca-ficha p{max-width:56ch}
 [data-tela=pecas] .peca-modo{display:flex;padding:8px 32px 24px}
 [data-tela=pecas] .dica{bottom:78px}
@@ -225,7 +230,7 @@ th{font-weight:600;color:var(--tinta2)}
 /* Etiquetas do Passo a passo */
 .rotulos button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border:1px solid var(--linha);background:#ffffffe6;font-size:13px;white-space:nowrap;pointer-events:auto}
 .rotulos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
-body[data-tela=injecao] .aviso-fase{font-size:clamp(20px,2.4vw,30px);max-width:calc(100% - 48px)}
+body[data-tela=injecao] .aviso-fase{max-width:calc(100% - 48px)}
 body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 /* ====== Movimento ====== */
 /* Aviso enquanto o motor é baixado; só aparece se passar de 0,2 s */
@@ -252,7 +257,7 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 }
 h2,.inicio h2,.cabeca h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
 h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0;font-stretch:106%;font-weight:600}
-.inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:36px;line-height:1.1}
+.inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:var(--t-pagina);line-height:1.1}
 #entrada .duas{grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:4px;min-height:440px;max-height:720px}
 #entrada .duas a{position:relative;justify-content:flex-end;gap:0;padding:0;border:0;background:var(--palco);overflow:hidden}
 #entrada .duas img{position:absolute;inset:36px 4% 124px;width:92%;height:calc(100% - 160px)}
@@ -263,11 +268,11 @@ h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0
 #entrada .duas a:nth-child(2) img{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
 #entrada .duas img,.escolhas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
 .escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(6,minmax(0,1fr));--alto:clamp(300px,calc(100vh - 420px),500px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
-.escolhas a>span{padding:20px 18px 0;border-top:2px solid transparent}
+.escolhas a>span{padding:20px 14px 0 0;border-top:2px solid transparent}
 #inicio .busca{width:min(400px,100%);height:50px}
 .funcoes button:nth-child(-n+2){grid-column:span 7}
 .funcoes button:nth-child(-n+2) img{height:clamp(220px,calc(100vh - 570px),330px);padding:18px}
-.funcoes button>span{padding:13px 4px 0}
+.funcoes button>span{padding:13px 12px 0 0}
 .funcoes button:nth-child(-n+2) strong{font-size:24px;font-stretch:106%}
 .lado [aria-current=page]{background:var(--palco);color:var(--tinta);clip-path:none;border-left-color:var(--destaque)}
 .lado [aria-current=page] strong{color:var(--tinta);font-weight:600}
@@ -318,7 +323,6 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .funcoes button:nth-child(-n+2) small{display:none}
   #menu{width:calc(100vw - 20px);max-width:none;max-height:calc(100svh - 20px);padding:14px;border:0}
   #menu .troca-topo{margin-bottom:12px}
-  #menu .troca-topo h2{font-size:23px}
   .escolhas small{line-height:1.3;margin-top:3px;font-size:14px}
   .palco{position:sticky;top:0;z-index:2;height:46svh;min-height:260px}
   .painel,.partes .painel{overflow:visible;padding:22px 16px 32px}
@@ -343,9 +347,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   [data-tela=pecas] .dica{display:none}
   .grade,#p-achadas{grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:10px}
   .grade button{font-size:12.5px}
-  #p-conj-nome{font-size:25px}
   .painel .volta{display:none}
-  .inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:26px}
   /* uma linha para cada área: o nome à esquerda e a foto à direita */
   #entrada .duas{flex:none;grid-template-columns:1fr;min-height:0;max-height:none;grid-auto-rows:clamp(150px,calc((100svh - 250px)/3),188px);gap:4px}
   #entrada .duas a{flex-direction:row;align-items:center;justify-content:flex-start;padding:0}
@@ -360,7 +362,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .funcoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4px;grid-auto-rows:auto}
   .funcoes button,.funcoes button:nth-child(-n+2){grid-column:span 1}
   .funcoes button:nth-child(-n+2) img{flex:none;height:168px;padding:10px}
-  .funcoes button>span{padding:9px 2px 0}
+  .funcoes button>span{padding:9px 8px 0 0}
   .funcoes button:nth-child(-n+2) strong{font-size:17px}
   .funcoes button:nth-child(n+3){grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;margin-top:-14px;border-bottom:1px solid var(--linha)}
   .funcoes button:nth-child(3){margin-top:0}
