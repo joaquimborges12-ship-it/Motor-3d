@@ -18,6 +18,8 @@ anel_ponta:{"c":[["90602-KRM-840","17 mm",["Bros 150"]]],"s":[150]},
 arruela_ponta:{"c":[["90458-KVS-900","17 mm",["Bros 150","Bros 160"]]],"s":[150,160]},
 tampa_cabecote:{"c":[["12311-KRM-840","",["Bros 150"]]],"a":[["Parafusos da tampa do cabeçote (2)","10 N.m (1,0 kgf.m)"]],"s":[150]},
 junta_tampa:{"c":[["12391-KRM-840","",["Bros 150"]]],"s":[150]},
+parafuso_tampa_lateral:{"c":[["90040-GHR-640","6 x 12 mm",["Bros 150","Pop 100"]]],"s":[150]},
+arruela_tampa_lateral:{"c":[["90463-KRM-840","6,2 x 12 x 1,2 mm",["Pop 100","Pop 110i","Biz 125","Bros 150","Bros 160"]]],"o":["Troque a arruela sempre que tirar o parafuso."],"s":[150]},
 coxim1:{"c":[["90543-MV9-670","substitui 90543-KRM-840",["Pop 110i","Bros 150"]]],"s":[110,150]},
 cabecote:{"c":[["12200-KRE-B00","",["Bros 150"]]],"m":[["Empenamento","","0,05 mm"],["Largura da sede da válvula","0,9 a 1,1 mm","1,5 mm"]],"a":[["Porcas do suporte do comando (4)","32 N.m (3,3 kgf.m)"]],"o":["Passe óleo de motor na rosca e no assento."],"s":[150]},
 junta_cabecote:{"c":[["12251-KRM-872","",["Bros 150"]]],"s":[150]},
@@ -182,6 +184,7 @@ tb_sensores:{"c":[["16060-KVS-901","",["Bros 150","Bros 160 de 2015"]]],"a":[["P
 tb_iacv:{"c":[["16430-GFM-902","",["Bros 150","Bros 160 de 2015"]]],"a":[["Parafusos torx da IACV (2)","2,1 N.m (0,2 kgf.m)"]],"s":[150,160]},
 tb_suporte_cabo:{"c":[["16169-KWF-941","",["Bros 150"]]],"a":[["Parafusos do suporte do cabo (2)","3,4 N.m (0,3 kgf.m)"]],"s":[150]},
 tb_tampa:{"c":[["16305-KVS-600","",["Bros 150"]]],"s":[150]},
+oring_isolador:{"c":[["91304-KRM-840","33,5 x 3,0 mm",["Bros 150"]]],"s":[150]},
 isolador:{"c":[["16210-KVS-900","",["Bros 150"]]],"a":[["Parafusos do isolador (2)","12 N.m (1,2 kgf.m)"]],"s":[150]},
 bracadeira:{"c":[["16219-KRM-870","",["Bros 150"]]],"s":[150]}
 }};

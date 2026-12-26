@@ -6,7 +6,7 @@ geral:[["Motor", "124,7 cm³, um cilindro, refrigerado a ar, comando no cabeçot
 padrao:[["Parafuso e porca sextavados", [["5 mm", "5,2 N.m"], ["6 mm", "10 N.m"], ["8 mm", "22 N.m"], ["10 mm", "34 N.m"], ["12 mm", "54 N.m"]]], ["Parafuso Phillips", [["5 mm", "4,2 N.m"], ["6 mm", "9,0 N.m"]]], ["Parafuso e porca com flange", [["6 mm de cabeça pequena", "10 N.m"], ["6 mm (as outras)", "12 N.m"], ["8 mm", "27 N.m"], ["10 mm", "39 N.m"]]]],
 avisoCodigo:'Código tirado de lojas, não do catálogo da Honda. Confira pelo chassi antes de comprar.',
 pecas:{
-coxim1:{"c":[["90543-KRM-840","código do boletim da Honda BT 001-10, página 23-19 do manual",["CG 125 Fan 2009"]]],"a":[["Parafusos da tampa do cabeçote (2)","10 N.m (1,0 kgf.m)"]],"o":["Se a tampa vaza óleo, troque sempre os dois. Os melhorados têm uma marca branca."]},
+coxim1:{"c":[["90543-KRM-840","código do boletim da Honda BT 001-10, página 23-19 do manual. O catálogo dos EUA dá o 90543-MV9-670 como substituto: confirme com o distribuidor",["CG 125 Fan 2009"]]],"a":[["Parafusos da tampa do cabeçote (2)","10 N.m (1,0 kgf.m)"]],"o":["Se a tampa vaza óleo, troque sempre os dois. Os melhorados têm uma marca branca."]},
 medidor_oleo:{"o": ["Óleo na troca: 1,0 litro. Com o motor desmontado: 1,2 litro."]},
 tampa_cabecote:{"a": [["Parafusos da tampa do cabeçote (2)", "10 N.m (1,0 kgf.m)"]]},
 cabecote:{"m": [["Empenamento", "", "0,05 mm"], ["Largura da sede da válvula", "0,9 a 1,1 mm", "1,5 mm"]], "a": [["Porcas do suporte do comando (4)", "32 N.m (3,3 kgf.m)"]], "o": ["Passe óleo de motor na rosca e no assento."], "c": [["12200-KWG-600", "", ["CG 125 Fan 2009"]]]},
