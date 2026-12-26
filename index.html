@@ -115,13 +115,17 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
     <!-- Só na tela Ligar o motor: o que mostrar, velocidade da imagem, som e os dados da marcha -->
     <div class="por-cima so-func" id="por-cima">
       <div class="juntos" id="vistas" role="group" aria-label="O que mostrar">
-        <button type="button" data-v="fechado">Fechado</button><button type="button" data-v="dentro" aria-label="Por dentro"><span class="longo">Por dentro</span><span class="curto">Dentro</span></button><button type="button" data-v="cambio" aria-label="Só o câmbio"><span class="longo">Só o câmbio</span><span class="curto">Câmbio</span></button>
+        <button type="button" data-v="fechado">Fechado</button><button type="button" data-v="dentro" aria-label="Por dentro"><span class="longo">Por dentro</span><span class="curto">Dentro</span></button><button type="button" data-v="queima">Queima</button><button type="button" data-v="cambio" aria-label="Só o câmbio"><span class="longo">Só o câmbio</span><span class="curto">Câmbio</span></button>
       </div>
       <div class="juntos" role="group" aria-label="Velocidade da imagem">
         <button type="button" id="f-devagar" aria-label="Câmera lenta"><span class="longo">Câmera lenta</span><span class="curto">Lenta</span></button><button type="button" id="f-real" aria-label="Tempo real"><span class="longo">Tempo real</span><span class="curto">Real</span></button>
       </div>
       <button type="button" class="chip" id="f-som" aria-pressed="true" aria-label="Som"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="ondas" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Som</span></button>
     </div>
+    <!-- Só na vista Queima: o momento e a linha do ciclo, com a injeção (amarelo) e a faísca (azul) -->
+    <div class="ciclo so-func" id="ciclo" hidden><strong id="c-nome"></strong><span id="c-texto"></span>
+      <div class="c-linha" aria-hidden="true"><i>Admissão</i><i>Compressão</i><i>Queima</i><i>Escape</i><b id="c-bico"></b><b id="c-vela"></b><b id="c-agora"></b></div></div>
+    <p class="so-func c-nota" id="c-nota" hidden>Cores ilustrativas</p>
     <label class="so-func" id="bloco-lento"><output id="f-lento-v" for="f-lento"></output><input type="range" id="f-lento" min="50" max="400" step="10" value="200" aria-label="Quanto mais devagar"></label>
     <div class="dados-marcha so-func" id="f-dados" hidden>
       <p id="f-marcha"></p>
@@ -222,7 +226,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=e9c31538"><\/script><script src="textos-pecas-125.js?v=f5c95c16"><\/script><script src="textos-injecao-125.js?v=39a474bb"><\/script><script src="ficha-125.js?v=55afd31a"><\/script><script src="passos-125.js?v=f7e6017e"><\/script>',
   150:'<script src="motor-modelo.js?v=54e44f89"><\/script><script src="textos-pecas.js?v=5eb84bdb"><\/script><script src="textos-injecao.js?v=96023398"><\/script><script src="ficha-150.js?v=f38e8eb3"><\/script><script src="passos-150.js?v=ecf61fb5"><\/script>',
   160:'<script src="motor-modelo-160.js?v=015b3230"><\/script><script src="textos-pecas-160.js?v=53cc8711"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="ficha-160.js?v=2656e3af"><\/script><script src="passos-160.js?v=17218b6b"><\/script>'
-}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=98d11082"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=6cecb610"><\/script><script src="trocas.js?v=1c791085"><\/script><script src="cliente.js?v=1eaf2e74"><\/script><script src="passo.js?v=c5bb07dc"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="app.js?v=2b501e4f"><\/script><script src="comandos.js?v=fffa90c9"><\/script>');
+}[MOTO.id]+(MOTO.id<150?'<script src="alimentacao.js?v=37c74c7e"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=ccce4be2"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=8d9b5a98"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=98d11082"><\/script><script src="textos-diagnostico.js?v=0947d3f0"><\/script><script src="diagnostico.js?v=6cecb610"><\/script><script src="trocas.js?v=1c791085"><\/script><script src="cliente.js?v=1eaf2e74"><\/script><script src="passo.js?v=c5bb07dc"><\/script><script src="ficha.js?v=9401c6e2"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="queima.js"><\/script><script src="app.js?v=2b501e4f"><\/script><script src="comandos.js?v=fffa90c9"><\/script>');
 </script>
 </body>
 </html>

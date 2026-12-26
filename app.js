@@ -170,6 +170,15 @@ function poeGas(g){
   gas.material.color.copy(_c);gas.material.opacity=.5+.35*limita(le('PR',a)/30,0,1);
   faisca.visible=gas.visible&&a>345&&a<366}
 
+const QUEIMA=window.criaQueima&&criaQueima({T,motor,MOTO,DIM,TAB,le,limita,mod,alturaPino,ct,st,cam,tela,borboleta:c=>abreBorboleta(c)}),naQueima=()=>S.tela==='func'&&F.vista==='queima';
+// A borboleta (nas Pop 100, o pistonete com a agulha) acompanha o acelerador.
+let bPecas=null,bAberta=0;const _r=new T.Matrix4();
+function abreBorboleta(c){if(c===bAberta&&bPecas)return;bAberta=c;
+  if(!bPecas){const l=P.pistonete?[P.pistonete,P.agulha_carb]:P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,cx=new T.Box3();
+    bPecas=l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{o.updateMatrix&&o.matrixAutoUpdate&&o.updateMatrix();o.matrixAutoUpdate=false;return{o,m:o.matrix.clone()}});
+    for(const r of l){r.o.geometry.computeBoundingBox();cx.union(r.o.geometry.boundingBox.clone().applyMatrix4(r.o.matrix))}bPecas.c=cx.getCenter(new T.Vector3())}
+  const k=bPecas.c;for(const {o,m} of bPecas){if(P.pistonete)_r.makeTranslation(0,0,16*c);else{_r.makeTranslation(k.x,k.y,k.z).multiply(new T.Matrix4().makeRotationX((MOTO.queima.giraB||-1)*72*c*GR)).multiply(new T.Matrix4().makeTranslation(-k.x,-k.y,-k.z))}
+    o.matrix.multiplyMatrices(_r,m);o.matrixWorldNeedsUpdate=true}}
 /* ---------- Movimento de tudo que depende do virabrequim ---------- */
 const z0=alturaPino(0), K1=MOTO.primaria[0]/MOTO.primaria[1];
 function poeMotor(g){
@@ -326,7 +335,7 @@ function alvos(rapido){
   for(const id in P){REAL.veste(P[id],false);P[id].frente=false}
   if(EX[S.tela]){if(EX[S.tela].alvos)EX[S.tela].alvos();if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   if(S.tela==='injecao'){INJ.alvos();gas.visible=false;if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
-  const t=S.tela==='tempos',pc=S.tela==='pecas',v=F.vista;
+  const t=S.tela==='tempos'||naQueima(),pc=S.tela==='pecas',v=F.vista;
   for(const id in P){const r=P[id];
     r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):r.inj?(!NO_MOTOR.has(id)||v==='cambio'&&!t?0:TAMPA_TAMBOR.has(id)&&(t||v!=='fechado')?.0:1):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
     if(rapido)r.op=r.alvo;
@@ -334,14 +343,14 @@ function alvos(rapido){
     if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
-  gas.visible=t;INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
+  gas.visible=S.tela==='tempos';INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
 function aplicaOp(dt){for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==(tr||!!r.frente)){r.mat.transparent=tr||!!r.frente;r.mat.needsUpdate=true}r.mat.depthWrite=!tr;
-  r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!(S.tela==='tempos'&&r.fora)}}
+  r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!((S.tela==='tempos'||naQueima())&&r.fora);if(QUEIMA)QUEIMA.grupo.visible=naQueima()}}
 
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
-const VISTAS={tempos:{de:[1,-.1,.08],...MOTO.vistas.tempos},fechado:{de:[.8,-1,.45],...MOTO.vistas.motor},dentro:{de:[.8,-1,.45],...MOTO.vistas.motor},cambio:{de:[.75,1,.6],...MOTO.vistas.cambio}};
+const VISTAS={tempos:{de:[1,-.1,.08],...MOTO.vistas.tempos},fechado:{de:[.8,-1,.45],...MOTO.vistas.motor},dentro:{de:[.8,-1,.45],...MOTO.vistas.motor},cambio:{de:[.75,1,.6],...MOTO.vistas.cambio},queima:{de:[1,-.1,.08],...(MOTO.queima&&MOTO.queima.vista)}};
 let viagem=null,raioPeca=100,girou=false;try{girou=localStorage.getItem('motor3d-girou')==='1'}catch(e){}
 function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ids)if(P[id])b.expandByObject(P[id].o);
@@ -364,8 +373,12 @@ function poeCamera(suave,d,c,dist,min,max,y=0){
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=min;orb.maxDistance=max;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
 function enquadra(suave,de){
-  if(S.tela==='func'){enquadraFunc(suave,de);return}
+  if(S.tela==='func'&&F.vista!=='queima'){enquadraFunc(suave,de);return}
   const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
+  if(naQueima()){   // o cilindro fica no espaço livre, abaixo da linha do ciclo
+    const l=tela.clientWidth,h=tela.clientHeight,q=$('ciclo'),alto=(l<700?q.offsetTop+q.offsetHeight:$('por-cima').offsetTop+$('por-cima').offsetHeight)+6,baixo=l<700?58:20,livre=(h-alto-baixo)/h,
+      c=new T.Vector3(v.c[0],v.c[2],-v.c[1]),dist=v.r*(h<340?.68:1)/Math.sin(Math.min(Math.atan(Math.tan(fv)*livre),fh*1.05)),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
+    poeCamera(suave,d,c,dist,90,2600,(alto-baixo)/2);return}
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
   poeCamera(suave,d,c,dist,so||S.tela==='injecao'?v.r*.6:120,so?dist*3:2600)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
@@ -435,15 +448,20 @@ function mostraFunc(){
   $('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';$('bloco-lento').hidden=F.real;
   $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
+  const q=naQueima();$('ciclo').hidden=$('c-nota').hidden=!q;document.body.toggleAttribute('data-queima',q);
   if(window.COMANDOS)COMANDOS.mostra()}
 function daPartida(){F.ligado=true;if(QUATRO&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
 // O controle da câmera lenta ocupa o pé do 3D: o motor sobe um pouco, visto do mesmo lado.
 const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel();enquadra(true,cam.position.clone().sub(orb.target))};
-$('f-real').onclick=()=>filme(true);$('f-devagar').onclick=()=>filme(false);
+$('f-real').onclick=()=>filme(true);$('f-devagar').onclick=()=>filme(!F.real&&getComputedStyle($('f-real')).display==='none');
 // Ao trocar a velocidade do filme, câmbio e motor mudam juntos.
 function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.vcarc*=k;F.w=n;mostraFunc()}
-$('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista];F.vista=b.dataset.v;mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c&&(F.vista==='cambio'||a===VISTAS.cambio))enquadra(true)};
+$('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista],antes=F.vista;F.vista=b.dataset.v;
+  // A queima só se vê devagar: entra em câmera lenta e, na saída, volta ao que estava.
+  if(F.vista==='queima'&&antes!=='queima'){voltaReal=[F.real,F.lento];F.real=false;F.lento=$('f-lento').value=120;ajustaVel()}
+  else if(antes==='queima'&&F.vista!=='queima'&&voltaReal){[F.real,F.lento]=voltaReal;$('f-lento').value=F.lento;ajustaVel()}
+  mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c&&1)enquadra(true)};
 
 /* ---------- Tela 4: peças, com fotos ----------
    Primeiro a parte do motor, depois as peças dela. As fotos ficam na pasta fotos, com o nome da peça no 3D. */
@@ -530,6 +548,17 @@ const borrao=(()=>{
       q.material=mostra;mostra.uniforms.t.value=guarda.texture;quadro()}}})();
 const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,carc:F.carc,arranque:F.arranque,emb:F.emb,pos:F.pos,pedal:F.pedal,engk:F.engk});
 
+/* ---------- Vista Queima: nome do momento e linha do ciclo ---------- */
+let voltaReal=null;
+function poeCiclo(corrido){const g=mod(F.giro,720),k=QUEIMA.marcos(),pc=x=>x/7.2+'%',t=$('c-nome'),x=$('c-texto');
+  const [n,l]=F.ritmo<.02?['Motor parado','Ligue para ver a queima.']:corrido?['Tempo real',num(F.rot*F.ritmo/120)+' queimas por segundo.']
+    :k.corta&&(g>k.faisca&&g<k.esc[0])?['Sem queima','Acelerador solto: o bico não solta gasolina.']
+    :g>=k.faisca&&g<k.faisca+8?['Faísca','A vela acende a mistura.']:g>=k.faisca&&g<k.esc[0]?['Queima','A chama cresce e empurra o pistão.']
+    :g>=k.esc[0]&&g<k.esc[0]+45?['Escape','A válvula abre e os gases saem com força.']:g>=k.esc[0]&&g<712?['Escape','O pistão sobe e empurra o resto.']
+    :g>=712||g<k.adm[1]-20?['Admissão','O pistão desce e puxa ar com gasolina.']:['Compressão','O pistão sobe e aperta a mistura.'];
+  if(t.textContent!==n)t.textContent=n;if(x.textContent!==l)x.textContent=l;
+  $('c-vela').style.left=pc(k.faisca);$('c-vela').hidden=k.corta;$('c-agora').style.left=pc(g);$('c-agora').hidden=corrido;
+  const b=$('c-bico');b.hidden=k.corta;const a=k.injeta||[0,205],i=limita(a[0],0,720);b.style.left=pc(i);b.style.width=pc(Math.min(720,a[1])-i)}
 /* ---------- Troca de tela ---------- */
 const TELAS=['tempos','func','injecao','pecas'], ENDERECO={inicio:'#inicio',tempos:'#quatro-tempos',func:'#funcionando',injecao:'#injecao',pecas:'#pecas'};
 const DICA=$('dica').textContent;
@@ -609,7 +638,7 @@ function passo(dt,semDesenho){let de=null;
   else if(S.tela==='pecas')poeMotor(0);
   else if(EX[S.tela]){if(EX[S.tela].passo)EX[S.tela].passo(dt);aplicaOp(dt)}
   else if(S.tela==='injecao'){INJ.passo(dt);faisca.visible=false;aplicaOp(dt)}
-  else{if(window.COMANDOS)COMANDOS.anda(dt);de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);faisca.visible=false;aplicaOp(dt)}
+  else{if(window.COMANDOS)COMANDOS.anda(dt);de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);if(naQueima())QUEIMA.poe(F.giro,F.rot*F.ritmo,F.w>1500,F.carga=(F.carga||0)+((+$('f-acel').value/100)-(F.carga||0))*(dt>0?1-Math.exp(-dt/.12):0)<.004?0:(F.carga||0)+((+$('f-acel').value/100)-(F.carga||0))*(1-Math.exp(-dt/.12)));faisca.visible=false;aplicaOp(dt);if(naQueima())poeCiclo(F.w>1500)}
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.y0!==viagem.y1)poeDesvio(viagem.y0+(viagem.y1-viagem.y0)*s);if(viagem.t===1)viagem=null}
