@@ -82,7 +82,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 125 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem centrífuga, quatro marchas e partida elétrica ou a pedal, a injeção eletrônica e cada peça com o nome.'
 },
 150:{
-  nome:'Bros 150', dados:'149,2 cc, 5 marchas, injeção eletrônica',
+  nome:'Bros 150', dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida elétrica',
   marchas:{1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]},   // dentes: eixo primário, eixo secundário
   primaria:[20,67], pinhao:17, coroa:49, raioRoda:.315,
   molaValvula:28.4,              // altura da mola montada, em mm
@@ -96,10 +96,10 @@ const MOTOS={
   casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
-  resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.',
+  resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.',
   // A versão KS tem endereço próprio (?moto=150&versao=ks) e muda só a partida. As peças e os textos dela ficam em versoes-150.js.
-  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 5 marchas, partida a pedal',pedalKS:true,fotoMotor:'ks-inicio-func',
-    resumo:'Explore em 3D o motor da Bros 150 KS, com partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas e cada peça com o nome.'}}
+  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida a pedal',pedalKS:true,fotoMotor:'ks-inicio-func',
+    resumo:'Explore em 3D o motor da Bros 150 KS, com partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.'}}
 },
 160:{
   nome:'Bros 160', dados:'162,7 cc, 5 marchas, injeção eletrônica',
