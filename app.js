@@ -475,7 +475,7 @@ function momento(g,k,corrido){
   if(g<k.faisca)return['Compressão','O pistão sobe e aperta a mistura.'];
   if(g<k.faisca+8)return['Faísca','A vela acende a mistura.'];
   if(g<k.esc[0])return['Queima',g<360?'A chama cresce e o pistão termina de subir.':'Os gases quentes empurram o pistão.'];
-  return['Escape',g<k.esc[0]+45?'A válvula abre e os gases saem com força.':'O pistão sobe e empurra o resto.']}
+  return['Escape',g<Math.max(540,k.esc[0]+45)?'A válvula abre e os gases saem com força.':'O pistão sobe e empurra o resto.']}
 function poeCiclo(corrido){const g=mod(F.giro,720),k=QUEIMA.marcos(),[nome,texto]=momento(g,k,corrido),pc=x=>limita(x/7.2,0,100)+'%',poe=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
   poe('c-nome',nome);poe('c-texto',texto);
   $('c-agora').hidden=corrido;$('c-agora').style.left=pc(g);$('c-vela').hidden=k.corta;$('c-vela').style.left=pc(k.faisca);
