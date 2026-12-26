@@ -1,7 +1,7 @@
 // Plásticos da Biz 125 de 2025 e 2026 (bico 64310-K1H, painéis 64361 e 64371, laterais 64410 e 64420), em gaiolas de poucos pontos.
 // Tudo em mm: x para a frente a partir do eixo traseiro, y para cima, z para a direita. Medido cruzando as quatro fotos oficiais de fotobiz.mjs; o que gira com o guidão está na posição reta.
 import {casco as liso} from './casco.mjs';
-import {Malha,tubo,torno,cil,caixa,curva,grade,mix,suave,placa,contorno,parafuso} from './geo.mjs';
+import {Malha,sub,cruz,uni,chapa,tubo,torno,cil,caixa,curva,grade,mix,suave,placa,contorno,parafuso} from './geo.mjs';
 import {banco,calha,tronco} from './base.mjs';
 export const uvMm=([x,y])=>[x,1100-y];
 const L=s=>s.split(',').map(f=>f.trim().split(' ')),K=(s,f)=>[s.split(' '),f];
@@ -49,10 +49,10 @@ export const painel=()=>peca(`i0 865,902,176;i1 905,843,192;i2 935,808,199;i3 95
  [K('p1 p2 p3 p4 p5 p6 p7',.8)],{i0:2.5,s0:2.5,s1:2.5,s3:1.5,s5:3,b0:3,b13:3,i12:3,f1:2},{aba:7,fora:()=>[.4,.1,1]});
 
 /* ---------- Para-lama da frente pintado (gira com o guidão) ---------- */
-export const paralamaD=()=>peca(`c0 1078,657,0;c1 1149,672,0;c2 1187,676,0;c3 1261,666,0;c4 1331,631,0;c5 1394,597,0;c6 1434,565,0;r0 1056,627,85;r1 1135,652,80;r2 1190,655,74;r3 1262,642,66;r4 1332,608,52;r5 1394,580,32;
-  b0 1066,565,104;b1 1104,542,116;w 1085,600,108;d1 1150,578,108;d2 1195,591,94;d3 1265,592,80;d4 1335,579,62;d5 1400,569,34`,
+export const paralamaD=()=>peca(`c0 1078,657,0;c1 1149,672,0;c2 1187,676,0;c3 1261,666,0;c4 1335,640,0;c5 1400,607,0;c6 1438,567,0;r0 1056,627,85;r1 1135,652,80;r2 1190,655,74;r3 1262,642,66;r4 1334,612,55;r5 1398,583,38;
+  b0 1066,565,104;b1 1104,542,116;w 1085,600,108;d1 1150,578,108;d2 1195,591,94;d3 1265,592,80;d4 1335,579,62;d5 1408,569,37`,
  'c0 c1 r1 r0,c1 c2 r2 r1,c2 c3 r3 r2,c3 c4 r4 r3,c4 c5 r5 r4,c5 c6 r5,r0 b0 w,b0 b1 w,r0 w r1,r1 w b1 d1,r1 d1 d2 r2,r2 d2 d3 r3,r3 d3 d4 r4,r4 d4 d5 r5,r5 d5 c6',
- [K('r0 r1 r2 r3 r4 r5',1.4)],{c6:2,b1:2,b0:1.5,r0:1.5},{...FR,aba:4,fora:()=>[.3,1,.3]});
+ [K('r0 r1 r2 r3 r4 r5',2.4),K('r0 w b1',2)],{c6:2,b1:2,b0:1.5,r0:1.5},{...FR,aba:4,fora:()=>[.3,1,.3]});
 
 /* ---------- Capa do farol pintada (gira com o guidão) ---------- */
 const FAROL='l0 993,1037,0;l1 966,1040,48;tip 927,1047,92;n1 985,1002,76;n2 990,984,80;n3 986,972,81;x1 995,943,71;x2 1000,931,60;y1 1013,929,32;y0 1021,928,0';
@@ -63,14 +63,36 @@ export const capaFarol=()=>peca(`a0 869,1100,0;a1 866,1096,60;a2 858,1081,115;a3
 export const lenteFarol=(k=0)=>peca(FAROL+';p0 1013,1013,0;p1 1000,1010,45;q0 1028,972,0;q1 1015,972,50;r0 1029,945,0;r1 1015,942,48',
  'l0 l1 p1 p0,l1 tip n1 p1,p0 p1 q1 q0,p1 n1 n2 q1,q1 n2 n3,q1 n3 x1 r1,q0 q1 r1 r0,r0 r1 y1 y0,r1 x1 x2 y1',[],{tip:2.5,n1:1.5,n3:1.5,x2:2,l0:1},{...FR,aba:7}).move(p=>[p[0]-1-k,p[1],p[2]]);
 
-/* ---------- Capa de trás do guidão, com o painel e a coluna que desce até o escudo ---------- */
-const VISOR='p0 852,1086,0;p1 850,1085,66;p2 836,1070,92;p3 815,1052,92;p4 806,1042,72;p5 804,1041,0';
-export const capaTras=()=>peca(`S0 866,1097,0;S1 863,1093,60;S2 855,1078,115;S3 843,1060,165;S4 827,1054,210;${VISOR};q0 782,1000,0;q1 783,1002,60;q2 792,1018,108;q3 795,985,112;e1 808,1030,212;e2 800,990,205;e3 836,945,204;g0 850,930,150;g1 872,906,96;
-  r0 776,972,0;r1 780,968,66;r2 812,960,88;v0 835,830,0;v1 838,830,62;v2 882,836,80`,
- 'S0 S1 p1 p0,S1 S2 p2 p1,S2 S3 p3 p2,S3 q2 p3,S3 S4 e1 q2,p3 q2 q1 p4,p4 q1 q0 p5,q2 e1 e2 q3,q1 q2 q3 r1,q0 q1 r1 r0,e2 e3 g0 q3,q3 g0 r2,r1 q3 r2,r0 r1 v1 v0,r1 r2 v2 v1,r2 g0 g1 v2',
- [K('r1 v1',1.5),K('q1 r1',.8)],{S4:2,p1:1.5,p2:1.5,p3:1.5,p4:1.5,e1:1,e2:1,v1:2,v2:2,e3:2},{espelha:true,aba:6,fora:()=>[-1,.3,.2]});
-export const vidroPainel=(k=-3)=>{const m=peca(VISOR+';z0 829,1064,0;z1 828,1063,66','p0 p1 z1 z0,p1 p2 z1,p2 p3 z1,p3 p4 z1,p4 p5 z0 z1',[],{p1:1.5,p2:1.5,p3:1.5,p4:1.5},{espelha:true,aba:3,fora:()=>[-.7,.8,0]}).move(p=>[p[0]-k*.68,p[1]+k*.73,p[2]]);
-  m.uv=m.v.map(p=>[.5+p[2]/186,(p[1]-1041)/46]);return m};
+/* ---------- Capa de trás do guidão: moldura do painel em seis lados, face lisa no meio com a etiqueta, flancos fundos e as duas pontas em volta das manoplas ----------
+   Medida na foto de três quartos de trás (câmera r): vidro deitado a 29 graus, etiqueta quase em pé, coluna caindo para a frente */
+export const capaTras=()=>peca(`S0 870,1099,0;S1 867,1095,60;S2 859,1080,115;S3 846,1062,165;S4 828,1055,210;c0 856,1088,0;c1 853,1085,54;c2 846,1077,88;cT 830,1064,108;cU 808,1048,90;cV 789,1033,66;
+  p0 849,1073,0;p1 849,1073,62;p2 839,1067.5,80;p3 812,1052.5,80;p4 802,1047,66;p5 802,1047,0;k0 763,1022,0;k1 763,1022,36;f0 750,991,0;f1 750,991,34;t0 769,939,0;t1 769,939,34;v0 830,842,0;v1 829,842,34;v2 880,860,68;s2 868,885,62;
+  n1 813,1038,122;n2 798,985,94;n3 826,935,88;w1 814,1046,152;w2 777,1003,158;w3 784,955,152;e1 794,1033,207;e2 778,1003,206;e3 796,949,205;e4 836,945,204;g0 850,930,150;g1 872,906,96`,
+ 'S0 S1 c1 c0,S1 S2 c2 c1,S2 n1 cT c2,S2 S3 w1 n1,S3 S4 e1 w1,c0 c1 p1 p0,c1 c2 p2 p1,c2 cT cU p3 p2,cU cV p4 p3,cV k1 p4,p4 k1 k0 p5,cV f1 k1,k0 k1 f1 f0,cT n1 n2 cU,cU n2 cV,cV n2 f1,f1 n2 t1,n2 n3 t1,f0 f1 t1 t0,t0 t1 v1 v0,t1 s2 v2 v1,t1 n3 s2,n3 g1 s2,n1 w1 w2 n2,n2 w2 w3 n3,w1 e1 e2 w2,w2 e2 e3 w3,n3 w3 g0 g1,w3 e3 e4 g0',
+ [K('c0 c1 c2 cT',1),K('cT cU cV f1',2.4),K('f1 t1 v1',2.4),K('k0 k1',.8)],{S4:2,p1:1.5,p2:1.5,p3:1.5,p4:1.5,cT:1,e1:.6,e3:1.2,v1:2,v2:2,e4:2},{espelha:true,aba:6,fora:()=>[-1,.3,.2]});
+/* Plano do vidro: a é a largura (positivo para a direita de quem pilota), b sobe pelo vidro, c sai dele */
+const VB=[.875,.484],noVidro=([a,b,c=0])=>[825.5+VB[0]*b-VB[1]*c,1060+VB[1]*b+VB[0]*c,a];
+const OCT=[[-62,27],[62,27],[80,15],[80,-18],[72,-25],[60,-27],[-60,-27],[-72,-25],[-80,-18],[-80,15]];
+export const vidroPainel=()=>{const m=chapa(OCT.map(([a,b])=>[a*1.02,b*1.04]),[],0,1);m.uv=m.v.map(p=>[(p[0]+82)/164,(p[1]+28.5)/57]);return m.move(([a,b,c])=>noVidro([a,b,c-4]))};
+export function aroPainel(){const m=new Malha();OCT.forEach((p,i)=>{const q=OCT[(i+1)%OCT.length];m.junta(tubo([noVidro([p[0]*.985,p[1]*.97,-1.6]),noVidro([q[0]*.985,q[1]*.97,-1.6])],1.1,{lados:8}))});return m}
+/* Dois toques do lado esquerdo do vidro, com a borda clara */
+export const botoesPainel=()=>{const m=new Malha();for(const l of [[[-7,.6],[7,.6],[7,6],[3.5,11],[-4.5,11],[-7,8]],[[-7,-.6],[-7,-8],[-4.5,-11],[3.5,-11],[7,-6],[7,-.6]]])m.junta(placa(contorno(l,2),0,3,{ch:1,passo:6}));return m.move(([a,b,c])=>noVidro([a-68,b-6,c-3.4]))};
+/* Acha a capa por trás, num ponto (y,z), e devolve como colar uma peça nela: a para a direita, b para cima, c para fora */
+export function cola(m,y,z,giro=0){let b=null;for(const t of m.t){const [A,B,C]=t.map(i=>m.v[i]),d=(B[1]-A[1])*(C[2]-A[2])-(B[2]-A[2])*(C[1]-A[1]);if(Math.abs(d)<1e-6)continue;
+    const u=((y-A[1])*(C[2]-A[2])-(z-A[2])*(C[1]-A[1]))/d,v=((B[1]-A[1])*(z-A[2])-(B[2]-A[2])*(y-A[1]))/d;if(u<-.001||v<-.001||u+v>1.001)continue;const x=A[0]+u*(B[0]-A[0])+v*(C[0]-A[0]);if(!b||x<b.x)b={x,n:uni(cruz(sub(B,A),sub(C,A)))}}
+  let n=b.n;if(n[0]>0)n=n.map(x=>-x);let U=uni(sub([0,0,1],n.map(x=>x*n[2])));const V=cruz(n,U),k=Math.cos(giro),s=Math.sin(giro);return ([a,q,c])=>{const A=a*k-q*s,B=a*s+q*k;return [b.x+U[0]*A+V[0]*B+n[0]*c,y+U[1]*A+V[1]*B+n[1]*c,z+U[2]*A+V[2]*B+n[2]*c]}}
+export function etiquetaFreio(m){const c=contorno([[-29,-14],[29,-14],[31,-12],[31,12],[29,14],[-29,14],[-31,12],[-31,-12]],1),e=chapa(c,[],0,.6);e.uv=e.v.map(p=>[(p[0]+31)/62,(p[1]+14)/28]);return e.move(cola(m,1007,0)).move(([x,y,z])=>[x-.7,y,z])}
+/* Plaquinha lisa entre o vidro e a etiqueta */
+export const seloPainel=m=>placa(contorno([[-10,-8],[10,-8],[11,-7],[11,7],[10,8],[-10,8],[-11,7],[-11,-7]],1),-1,2,{ch:.8}).move(cola(m,1035,0));
+/* Rebaixo com moldura de quinas e o botão dentro */
+const moldura=(m,l,y,z,g=0)=>{const T=cola(m,y,z,g),r=new Malha();for(const [k,h0,h1] of [[1.28,-3,1.1]])r.junta(placa(contorno(l.map(p=>[p[0]*k,p[1]*k]),2),h0,h1,{ch:1.4,passo:6}).move(T));return r},tecla=(m,l,y,z,h=3.4,g=0)=>placa(contorno(l,2),0,h,{ch:1.4,passo:6}).move(cola(m,y,z,g));
+const FAROL_T=[[-8,-12],[8,-12],[10,-9],[10,10],[7,12],[-8,12],[-10,9],[-10,-10]],BUZINA=[[-13,-7],[-2,-11],[9,-9],[13,-3],[13,7],[8,11],[-6,9],[-13,4]],SETA=[[-14,-7],[14,-7],[14,7],[-14,7]],PARTIDA=[[-13,-8],[13,-8],[14,-6],[14,8],[-13,8]];
+export function moldurasGuidao(m){return moldura(m,FAROL_T,1031,-176,-.2).junta(moldura(m,BUZINA,1005,-178)).junta(moldura(m,SETA,972,-176)).junta(moldura(m,PARTIDA,985,172))}
+export function teclasGuidao(m){return tecla(m,FAROL_T,1031,-176,3,-.2).junta(tecla(m,BUZINA,1005,-178,3.6)).junta(tecla(m,SETA,972,-176,2)).junta(tecla(m,[[-5,-4],[5,-4],[5,4],[-5,4]],972,-174,9)).junta(tecla(m,PARTIDA,985,172,4))}
+/* Quatro furos ovais dos parafusos da capa, os respiros de cima e os dois parafusos de baixo da coluna */
+export function furosCapa(m){const r=new Malha(),o=(a,b,q=1)=>Array.from({length:18},(_,i)=>{const t=i/18*2*Math.PI;return [a*Math.cos(t),b*Math.sin(t)*(Math.sin(t)<0?q:1)]});
+  for(const s of [1,-1]){r.junta(placa(o(17,5.5,.5),-.6,.5,{ch:.4}).move(cola(m,1046,s*133,s*.32)));r.junta(placa(o(5.5,10),-.6,.5,{ch:.4}).move(cola(m,953,s*140,-s*.4)));r.junta(placa(o(7,9),-.6,.5,{ch:.4}).move(cola(m,868,s*24)));r.junta(placa(o(7,7),-.6,.5,{ch:.4}).move(cola(m,889,s*55)))}return r}
+export function parafusosCapa(m){const r=new Malha();for(const s of [1,-1])for(const [y,z] of [[867,24],[889,55]]){const T=cola(m,y,s*z),o=T([0,0,0]),d=sub(T([0,0,1]),o);r.junta(torno(o,d,[[4.6,.3],[4.6,1.4],[3.6,2.2],[1.8,2.2],[1.6,1],[0,1]],20))}return r}
 
 /* Fundo espelhado com gomos: cada pedaço reflete para um lado, como o refletor de verdade */
 export const refletorFarol=()=>{const m=lenteFarol(24).move(([x,y,z])=>[x-7+7*Math.abs(Math.sin(z/11))-(y<965?5*Math.abs(Math.sin(y/3)):3*Math.sin(y/14)),y,z*.97]);
@@ -91,10 +113,10 @@ export const protetor=()=>peca(`h0 940,892,0;h1 940,891,62;c0 842,826,0;c1 846,7
 export const portaObjetos=()=>peca(`a0 846,772,-60;a1 806,768,-66;a2 790,772,-88;a3 806,782,-124;a4 862,792,-160;a5 926,800,-184;b0 838,690,-62;b1 812,690,-66;b2 800,692,-88;b3 814,698,-120;b4 862,706,-146;b5 916,708,-160`,
  'a0 a1 b1 b0,a1 a2 b2 b1,a2 a3 b3 b2,a3 a4 b4 b3,a4 a5 b5 b4',[K('a1 a2',.4)],{a0:3,a5:3,b0:3,b5:3},{aba:6,fora:()=>[-1,0,-.4]}).junta(peca('b0 838,691,-62;b1 812,691,-66;b2 800,693,-88;b3 814,699,-120;b4 862,707,-146;b5 916,709,-160;b6 916,709,-62','b0 b1 b2 b6,b2 b3 b4 b6,b4 b5 b6',[],{b0:3,b5:3,b6:9},{aba:3,fora:()=>[0,-1,0]}));
 /* Miolo da chave, gancho de sacola e tampinha da tomada, colados na curva do protetor */
-export function miudezas(prot){const m=new Malha(),toca=(y,z)=>{let a=0,b=0;for(const p of prot.v){const d=(p[1]-y)**2+(p[2]-z)**2;if(d>900)continue;const w=1/(d*d+9);a+=w*p[0];b+=w}return a/b};
-  m.junta(torno([893,812,104],[-1,.25,.1],[[0,2],[7,2],[8,5],[15,5],[19,3],[20,-4],[20,-10]],40));m.junta(caixa([884,814,104],[8,18,4],1.4));
+export function miudezas(prot,gancho){const m=new Malha(),toca=(y,z)=>{let a=0,b=0;for(const p of prot.v){const d=(p[1]-y)**2+(p[2]-z)**2;if(d>900)continue;const w=1/(d*d+9);a+=w*p[0];b+=w}return a/b};
+  if(!gancho)m.junta(torno([893,812,104],[-1,.25,.1],[[0,2],[7,2],[8,5],[15,5],[19,3],[20,-4],[20,-10]],40));if(!gancho)m.junta(caixa([884,814,104],[8,18,4],1.4));
   const chapinha=(l,y0,z0)=>m.junta(placa(contorno(l,3),0,3,{ch:1,passo:6}).move(([a,b,c])=>[toca(y0+b,z0+a)-c-.6,y0+b,z0+a]));
-  chapinha([[-9,-34],[9,-34],[11,-26],[11,30],[7,36],[-7,36],[-11,30],[-11,-26]],750,34);chapinha([[-13,-24],[13,-24],[15,-20],[15,20],[13,24],[-13,24],[-15,20],[-15,-20]],746,140);return m}
+  if(gancho)chapinha([[-9,-34],[9,-34],[11,-26],[11,30],[7,36],[-7,36],[-11,30],[-11,-26]],750,34);else chapinha([[-13,-24],[13,-24],[15,-20],[15,20],[13,24],[-13,24],[-15,20],[-15,-20]],746,140);return m}
 /* Grelhas do assoalho: quatro rasgos inclinados de cada lado, presos na chapa */
 export function grelhas(m){const r=new Malha(),toca=([y,z])=>{let b=null;for(const p of m.v){const d=(p[1]-y)**2+(p[2]-z)**2;if(!b||d<b[0])b=[d,p[0]]}return b[1]};
   for(const s of [1,-1])for(let i=0;i<4;i++)r.junta(placa([[-16,-3,1],[14,-3],[18,3,1],[-12,3]],-1.5,1.5,{ch:.8}).move(([a,b,c])=>{const t=i*13,y=640-t*1.05+b*.7-a*.25,z=s*(106-t*.35+a*.62);return [toca([y,z])-c-1.2,y+c*.6,z]}));return r}
