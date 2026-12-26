@@ -478,7 +478,7 @@ window.MODELOS=[
   tampa_lateral:lados('83520','83620',[['2022','K2G-B00']]),rabeta:lados('77215','77225',[['2022','KWG-A00']]),rabeta_central:um(['2022','77220-KVS-F10'])}},
 {id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},
  muda:['a'],
- pecas:lista(['carenagem',{grupo:'Frente',nome:'Carenagem',cor:1,malhas:['carenagem'],texto:''}],'paralama_dianteiro',['visor',{grupo:'Frente',nome:'Visor',malhas:['visor'],texto:''}],['rabeta',{cor:0}],'paralama_traseiro'),
+ pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',cor:1,par:1,malhas:['lateral'],texto:''}],'paralama_dianteiro',['visor',{grupo:'Frente',nome:'Visor',malhas:['visor'],texto:''}],['rabeta',{cor:0,par:1,malhas:['rabeta']}],['rabeta_central',{grupo:'Traseira',nome:'Tampa central da rabeta',malhas:['rabeta_central'],texto:''}],'paralama_traseiro'),
  cores:[{id:'branca',nome:'Branca',bola:'#eee',pintura:'#eeeeec',pintura2:'#eeeeec',banco:'#c21a16'}],
  codigos:{}},
 {id:'bros160-2022',titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
