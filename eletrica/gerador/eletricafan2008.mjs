@@ -1,7 +1,7 @@
 // Parte elétrica da CG 125 Fan 2008: componentes (c_), conectores (x_) e o caminho de cada fio (fios.json).
 // Lugares: figuras do suplemento da Honda KGAZ-002, p. 25-11 a 25-16, e do KGAZ-001, p. 24-14. Medidas a olho por essas figuras. Quem liga em quem vem do dados.json do eletricista.
 import {readFileSync} from 'fs';
-import {tubo,cil,torno,placa,caixa,soma,uni,Malha} from '../../carenagens/gerador/geo.mjs';
+import {tubo,cil,torno,placa,caixa,soma,uni,parafuso,Malha} from '../../carenagens/gerador/geo.mjs';
 import {J,LD,abreMotor} from './comum.mjs';
 import {ARQ} from './fundofan2008.mjs';
 import {abreMoto,leve} from './pronta.mjs';
@@ -11,7 +11,7 @@ const dados=JSON.parse(readFileSync(new URL('../fan2008/dados.json',import.meta.
 const soltas=m=>{const pai=m.v.map((_,i)=>i),r=i=>{while(pai[i]!==i)i=pai[i]=pai[pai[i]];return i};for(const [a,b,c] of m.t){pai[r(a)]=r(b);pai[r(b)]=r(c)}const g=new Map();for(const t of m.t){const k=r(t[0]);if(!g.has(k))g.set(k,{o:new Malha(),mp:new Map()});const {o,mp}=g.get(k);o.t.push(t.map(i=>{if(!mp.has(i))mp.set(i,o.ponto(m.v[i]));return mp.get(i)}))}
   const alto=o=>o.v.reduce((s,p)=>s+p[1],0)/o.v.length;return [...g.values()].map(x=>x.o).sort((a,b)=>alto(b)-alto(a))};
 export function eletricafan2008(){
-  const {add,ch,con,pn,sem,emenda,tronco,fusivel,bateria,terra,rele,regulador,bobina,buzina,freioTras,fecha}=abreKit(dados,['f_pulso_a','f_luzes_punho_b','f_luzes_painel_b','f_luzes_lanterna_b','f_freio_tras_a']);
+  const {add,ch,con,pn,sem,emenda,tronco,fusivel,bateria,rele,regulador,bobina,buzina,freioTras,fecha}=abreKit(dados,['f_pulso_a','f_luzes_punho_b','f_luzes_painel_b','f_luzes_lanterna_b','f_freio_tras_a']);
   const moto=abreMoto(ARQ),acha=de=>{const p=moto.find(p=>p.id===de);if(!p)throw new Error('sem peça '+de);return p.m},pega=(de,id,mat,erro=.3,a=36)=>add('c_'+id,mat,leve(acha(de),erro),a);
   const nos=N=>{for(const k in N)ch.no(k,N[k])};
   /* ================= Tronco: da carcaça do farol, pelo lado esquerdo do quadro, até a rabeta ================= */
@@ -38,7 +38,9 @@ export function eletricafan2008(){
     con('con_bobina',[588,648,-62],[-1,-.1,-.1],{cima:Yc,L:22,h:[612,654,-48],c:[570,646,-68]});ch.liga('con_bobina.h','F7',[[626,660,-44]]);pn('bobina.comando',f([-30,0,8]),'con_bobina.c',[f([-38,8,6]),f([-24,20,4]),f([20,20,4])]);
     ch.no('BT',[474,644,-86]);tronco('BT','F9');pn('bobina.terra',f([-30,0,-8]),'BT',[f([-39,2,-7])]);
     ch.no('V0',f([66,2,2]));ch.no('V1',[727,590,82]);ch.liga('V0','V1',[[598,652,-76],[612,694,-52],[617,738,-34],[622,758,-12],[628,758,12],[634,738,34],[660,686,58],[704,634,78]]);pn('bobina.alta',f([44,0,0]),'V0');pn('vela.terminal',[727,551,68],'V1',[[733,574,80]])}
-  {const f=terra('terra_chassi',[512,586,-76],[0,0,-1],Yc,1,[Math.PI/2],placa([[496,572],[528,572],[528,600],[496,600]],-75,-66,{ch:2}));pn('terra_chassi.t1',f(0),'CB',[f(0,8),[476,592,-84],[466,610,-88]])}
+  /* terra do chassi: um olhal pequeno no parafuso da ponta do suporte da bobina */
+  {const q=[546,606,-68],Zb=[0,0,-1];add('c_terra_chassi','preto',J(placa([[536,597],[555,597],[555,634],[536,634]],-67,-63,{ch:.6})),36);add('c_terra_chassi__parafuso','zinco',parafuso([546,606,-69.4],Zb,4,4));
+    add('c_terra_chassi__terminais','metal',J(torno(q,Zb,[[3,0],[6,0],[6,1.3],[3,1.3],[3,0]],20),cil([541,605,-68.8],[532,603.5,-69.5],1.8,8)),36);pn('terra_chassi.t1',[533,603.7,-69.5],'CB',[[526,602,-72],[490,600,-84],[467,612,-91]])}
   /* ================= Motor e freio de trás ================= */
   const VM=[-63,-52,0],m=p=>soma(p,VM);
   ch.no('AL',m([646,512,-104]));ch.liga('con_motor.c','AL',[[488,520,-104],[530,482,-105]]);ch.liga('con_pulso.c','AL',[[500,522,-104],[540,484,-107]]);
