@@ -20,5 +20,5 @@ pecas.push(...restoCG({poe:solta,sem:/^(quadro|cabos|capa_quadro|cachimbo_vela|c
   ...restoFan160(solta,{banco:.12,vidro:m=>m,furo:FURO,sobeBanco:7,painel:q=>painel160(q,{bolha:bolha16(),forma:'duas'})}).filter(p=>!/caixa_ar|janela_ar/.test(p.id)).flatMap(piscas));
 const add=(id,...r)=>pecas.push(solta('r_'+id,...r));add('aviso_tanque','placa',tq.aviso.papel,30);add('aviso_linhas','preto',tq.aviso.linhas,30);poe('bolha','fosco',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);par('lateral_farol','bico',lateralFarol16(),38);freiosTambor(add);quadroStart(add);const cx=caixaStart();add('caixa_ar','preto',cx.corpo,8);add('letras_caixa','furo',cx.letras);
 /* fundo preto entre o banco, o tanque e a tampa lateral */
-for(const s of [1,-1])add('fundo_tampa'+s,'preto_fosco',placa([[250,664],[330,664],[440,640],[480,652],[470,700],[440,735],[400,742],[330,742],[262,744]],s*108-2,s*108+2,{ch:1}),30);
+for(const s of [1,-1])add('fundo_tampa'+s,'preto_fosco',placa([[250,664],[330,664],[440,640],[480,652],[470,700],[440,735],[400,742],[330,742],[262,746],[205,752],[205,706],[238,690]],s*108-2,s*108+2,{ch:1}),30);
 await grava('cg160-start-2016',pecas,/^tampa_lateral_[de]$|^paralama_dianteiro$/,true);
