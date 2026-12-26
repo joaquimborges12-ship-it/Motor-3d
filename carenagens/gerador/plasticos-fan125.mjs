@@ -57,7 +57,7 @@ export function baixoTampa(dir){
   const P=dir?{a:[320,506,97],b:[504,508,97],c:[445,391,66],d:[366,391,66]}:{a:[320,506,97],b:[512,512,97],c:[478,446,99],d:[344,446,99]};
   const [a,b,c,d]=[P.a,P.b,P.c,P.d],m=(p,q,t)=>p.map((v,i)=>mix(v,q[i],t)),g=(s,t,h=0)=>{const q=m(m(a,b,s),m(d,c,s),t);return [q[0],q[1],q[2]+h]},x={};
   const R=[];for(const t of [0,.06,.5,.94,1])R.push([0,.07,.35,.65,.93,1].map(s=>g(s,t,(t===0||t===1||s===0||s===1)?-1.5:1.5)));
-  const chapa=casco({...linhas(Object.fromEntries('abcde'.split('').map((k,i)=>[k,R[i]]))),nivel:3,aba:14,fora:lado,uv:uvLado});
+  const chapa=casco({...linhas(Object.fromEntries('abcde'.split('').map((k,i)=>[k,R[i]]))),cantos:{a0:9,a5:9,e0:2,e5:2},nivel:3,aba:14,fora:lado,uv:uvLado});
   const f=dir?[385,407]:[361,474],z=naChapa(chapa,f);
   return {chapa,furo:dir?torno([...f,z],[0,0,1],[[11,-1],[11,2],[8.5,2.4],[8,.6]],32):null,miolo:dir?torno([...f,z],[0,0,1],[[8,.7],[0,.71]],24):null,trava:dir?null:J(torno([...f,z],[0,0,1],[[19,-1],[19,2],[16.5,3],[15,1.5],[15,4],[13,6],[0,6]],40)),fenda:dir?null:caixa([f[0],f[1],z+6.2],[2.6,11,.6],.1)};
 }
@@ -80,6 +80,7 @@ export function paralama125(){
     [63,323, 64.6,318,38, 67.5,309,53],[72,326, 72,316,45, 72,299,57],[80,329, 80,314,46.5, 80,285,58],[90,330, 90,312,47, 90,274,58.5],[100,330, 100,311,47, 100,270,58.5],[109,329, 109,311,47, 109,263,58],
     [118,328, 118,313,46, 117,250,57],[128,328, 128,316,44, 127,251,56],[139,328, 139,318,42, 138,257,55],[151,326, 151,318,40, 151,265,53],[164,323, 164,317,38, 164,275,50],[174,322, 174,316,35, 174,285,46],[181,324, 180.5,319,30, 179,297,38]];
   const L={c:T.map(t=>pol(t[0],t[1],0)),i:T.map(t=>pol(mix(t[0],t[2],.5),mix(t[1],t[3],.22),t[4]*.55)),v:T.map(t=>pol(t[2],t[3],t[4])),m:T.map(t=>pol(mix(t[2],t[5],.5),mix(t[3],t[6],.5),mix(t[4],t[7],.72))),e:T.map(t=>pol(t[5],t[6],t[7]))};
-  const corpo=casco({...linhas(L),vincos:[[seq('v',0,5),2.2],[seq('v',5,8),1],[seq('v',8,12),.4]],cantos:{e0:1.2,e12:1},nivel:4,espelha:true,aba:3.4,fio:.5,fora:p=>[p[0]-EIXO_D[0],p[1]-EIXO_D[1],p[2]*.8],uv:uvLado});
-  return corpo;
+  const corpo=casco({...linhas(L),vincos:[[seq('v',0,5),2.2],[seq('v',5,8),1],[seq('v',8,12),.4]],cantos:{e0:.5,e12:.4},nivel:4,espelha:true,aba:3.4,fio:.5,fora:p=>[p[0]-EIXO_D[0],p[1]-EIXO_D[1],p[2]*.8],uv:uvLado});
+  /* orelhas de dentro, que chegam até os dois parafusos de cada bengala */
+  return J(corpo,...[1,-1].flatMap(s=>[placa(contorno([[1176,548],[1252,566],[1250,510],[1243,454],[1230,447],[1217,452],[1199,508]],6),s>0?51:-55,s>0?55:-51,{passo:9,ch:1}),...[[1213,518],[1229,462]].map(([x,y])=>cil([x,y,53*s],[x,y,80*s],11,20))]));
 }

@@ -615,7 +615,7 @@ window.MODELOS=[
   {id:'rabeta',grupo:'Traseira',nome:'Rabeta',outros:'carenagem traseira, rabeta lateral',cor:1,par:1,malhas:['rabeta'],texto:'Duas metades que se juntam atrás do banco e abraçam a lanterna. Cada lado tem a sua peça.'},
   {id:'tanque',grupo:'Tanque',nome:'Tanque de combustível',outros:'',masc:1,cor:1,malhas:['tanque','aro_tanque','tampa_tanque'],texto:'Tanque de aço de 13,5 litros, sem aba, com tampa cromada redonda.'}],
  cores:[
-  {id:'cinza',nome:'Cinza metálica',bola:'#55585a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#3b3e40',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',metalTanque:.55,escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#5c6062',contorno:'#c9ccce',numero:'#c9ccce',cg:'#5c6062'}},
+  {id:'cinza',nome:'Cinza metálica',bola:'#55585a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#444342',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',metalTanque:.55,escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#5c6062',contorno:'#c9ccce',numero:'#c9ccce',cg:'#5c6062'}},
   {id:'preta',nome:'Preta',bola:'#141416',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#b9bfc2',contorno:'#eceeef',numero:'#d5d9db',cg:'#5c6062'}}],
  codigos:{paralama_dianteiro:um(['2008','61100-KGA-K00ZA'])}},
 {id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},deLoja:1,
