@@ -31,5 +31,5 @@ farol150({poe,F:G,...VIDRO13});
 {const [t,pf]=tras13(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
 poe('paralama_dianteiro','pintura2',paralama13(G),42);
 poe('r_miolo_banco','preto_fosco',miolo150());
-pecas.push(...resto150({X,Y,p3,solta,protetor:'plastico_preto',piscaLosango:true,piscas:[['f',[1040,1008],112,1],['t',[-248,936],66,-1]]}));
-await grava('bros150-2013',pecas,/^aba|^tampa_lateral|^bico/,true);
+pecas.push(...resto150({X,Y,p3,solta,painel:{centro:[1001,1089],graus:50,fundo:-46},beira:[[527.5,124.2,0],[520.5,120.6,54],[511.3,116.8,111],[512.6,121,118],[521.5,141,139]].map(p=>G(...p)),protetor:'plastico_preto',piscaLosango:true,piscas:[['f',[1040,1008],112,1],['t',[-248,936],66,-1]]}));
+await grava('bros150-2013',pecas,/^aba|^tampa_lateral|^bico|^r_mostrador/,true);
