@@ -28,5 +28,5 @@ poe('paralama_dianteiro','pintura2',paralama09(G),42);
 /* parede escura no fundo da boca da aba: de frente não se vê o outro lado da moto */
 {const l=[[476,214],[492,210],[500,228],[470,253],[452,264],[449,252]].map(([u,v])=>G(u,v,120).slice(0,2)),m=new Malha();for(const [a,b] of [[76,122],[-122,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
 poe('r_miolo_banco','preto_fosco',miolo150());
-pecas.push(...resto150({X,Y,p3,solta,piscas:[['f',G(533,124,190).slice(0,2),112,1],['t',G(82,170,130).slice(0,2),66,-1]]}));
-await grava('bros150-2009',pecas,/^aba|^tampa_lateral|^bico/,true);
+pecas.push(...resto150({X,Y,p3,solta,painel:{centro:[1014,1092]},beira:[[544.5,102.5,0],[537,99.6,44],[517,96.2,106],[513.6,95.8,113],[525,117,136]].map(p=>G(...p)),piscas:[['f',G(533,124,190).slice(0,2),112,1],['t',G(82,170,130).slice(0,2),66,-1]]}));
+await grava('bros150-2009',pecas,/^aba|^tampa_lateral|^bico|^r_mostrador/,true);
