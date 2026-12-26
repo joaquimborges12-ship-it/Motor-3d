@@ -16,7 +16,7 @@
 .p-nc{color:var(--tinta2);font-size:15px}
 .p-pecas>*+*{border-top:1px solid var(--linha)!important}
 .passo .p-pecas button{display:block;width:100%;min-height:46px;padding:9px 0;border:0;background:none;font-size:15px;font-weight:600;line-height:1.3;text-align:left}
-.passo :is(.p-nav button,.p-largo){min-height:48px;padding:8px 4px;border:0;background:none;font-weight:600}
+.passo :is(.p-nav button,.p-largo){min-height:48px;padding:8px 0;border:0;background:none;font-weight:600}
 .passo .p-nav{position:sticky;bottom:-28px;z-index:1;display:flex;gap:20px;margin:0 -32px;padding:12px 32px 24px;background:var(--papel);border-top:1px solid var(--linha)}
 .passo .p-nav .principal,.passo .p-largo{flex:1;background:var(--destaque);color:#fff}
 .passo .p-nav button:disabled{opacity:.4;cursor:default}

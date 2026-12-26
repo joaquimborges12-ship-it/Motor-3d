@@ -75,9 +75,9 @@ function trilha(){const x=TRILHAS[E.trilha],prox=x.etapas.find(e=>nota(E.trilha,
   volta('Treinamento','');cria('h2',painel,x.nome);cria('p',painel,'Em cada etapa você estuda as peças e depois responde ao quiz. Com 80% de acerto a etapa fica completa.','t-sub');
   const l=cria('ol',painel,null,'t-etapas');
   x.etapas.forEach((e,i)=>{const n=nota(E.trilha,e.id),ok=n>=PASSA,li=cria('li',l,null,ok?'feita':e===prox?'proxima':''),b=botao(li,null,'',()=>vaiPara(E.trilha+'/'+e.id));
-    cria('b',b,ok?'✓':String(i+1));const s=cria('span',b);cria('strong',s,e.n);cria('small',s,e.t);cria('em',b,n?Math.round(n*100)+'%':e===prox?(i?'Continuar aqui':'Começar aqui'):'')});
+    cria('b',b,ok?'✓':String(i+1));const s=cria('span',b);cria('strong',s,e.n);cria('small',s,e.t);const rot=n?Math.round(n*100)+'%':e===prox?(i?'Continuar aqui':'Começar aqui'):'';if(rot)cria('em',b,rot)});
   const n=nota(E.trilha,'prova'),li=cria('li',l,null,'prova'+(n>=PASSA?' feita':fim?' proxima':'')),b=botao(li,null,'',()=>vaiPara(E.trilha+'/prova'));
-  cria('b',b,n>=PASSA?'✓':'★');const s=cria('span',b);cria('strong',s,'Prova final');cria('small',s,'15 perguntas misturando todas as etapas.');cria('em',b,n?Math.round(n*100)+'%':'')}
+  cria('b',b,n>=PASSA?'✓':'★');const s=cria('span',b);cria('strong',s,'Prova final');cria('small',s,'15 perguntas misturando todas as etapas.');if(n)cria('em',b,Math.round(n*100)+'%')}
 
 /* ---------- Estudar: uma peça de cada vez, acesa no motor ---------- */
 function estuda(){const e=E.etapa,l=pecasDe(e);volta(TRILHAS[E.trilha].nome,E.trilha);
@@ -165,6 +165,7 @@ function desenha(){painel.replaceChildren();({capa,trilha,estuda,quiz})[E.onde](
   const a=E.onde==='quiz'&&atual(),pede=!!a&&a.tipo==='achar';faixa.hidden=!pede;faixa.replaceChildren();if(pede){cria('small',faixa,Z().resp?Z().resp.certo?'Você achou':'Era esta':'Ache no motor');cria('strong',faixa,a.x.n)}}
 window.__treino={E,atual,ACHA,TRILHAS,pecasDe};
 return{painel,abre,sub,semMotor,alvos,vista,toca,
+  livre:()=>faixa.hidden?null:{alto:faixa.offsetTop+faixa.offsetHeight,baixo:44},   // o nome pedido fica acima do motor
   mesmaCena(){const c=cenaDe(),igual=c===cenaAntes;cenaAntes=c;return igual},
   sai(){faixa.hidden=true;E.quiz=null;cenaAntes=''}}}});
 })();

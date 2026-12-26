@@ -81,23 +81,28 @@ h3{font:700 17px/1.2 var(--titulo);margin-bottom:-8px}
 .texto{max-width:60ch;min-height:6em}
 .nota{font-size:14px;color:var(--tinta2)}
 button{cursor:pointer}
-.painel :is(.fases,.linha-controle)>button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
+.painel .linha-controle>button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
 @media (hover:hover){
-  .painel :is(.fases,.linha-controle)>button:hover{border-color:var(--tinta2)}
+  .painel .linha-controle>button:hover{border-color:var(--tinta2)}
+  .painel .fases>button:hover{color:var(--tinta)}
   :is(.abas,.vistas,.peca-modo)>button:hover,.recentrar:hover{color:var(--tinta)}
 }
 :focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 #cena:focus-visible{outline-offset:-3px}
 .painel .linha-controle .principal{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;min-width:112px}
 .painel .linha-controle>button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
-.fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.painel .fases>button{display:grid;justify-items:start;padding:8px 9px;font-size:13px;text-align:left;border-top:4px solid var(--c)}
-.fases b{font-size:18px;line-height:1.2}
+/* Os quatro tempos: só o nome, com o traço na cor de cada um */
+.fases{display:flex;justify-content:space-between;gap:8px}
+.painel .fases>button{position:relative;min-height:56px;padding:0 0 10px;border:0;background:none;font-size:14.5px;font-weight:500;line-height:1.35;text-align:left;color:var(--tinta2)}
+.fases b{display:block;font-size:14px}
+.fases button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--c);transform:scaleX(0);transition:transform .18s ease-out}
 .fases button[data-fase="0"]{--c:#2a78d6}
 .fases button[data-fase="1"]{--c:#7a5bd0}
 .fases button[data-fase="2"]{--c:#d9631e}
 .fases button[data-fase="3"]{--c:#6a737c}
-.painel .fases>button[aria-pressed=true]{color:#fff;background:var(--c);border-color:var(--c)}
+.painel .fases>button[aria-pressed=true]{color:var(--tinta);font-weight:600}
+.fases>button[aria-pressed=true] b{color:var(--c)}
+.fases>button[aria-pressed=true]::after{transform:none}
 .linha-controle{display:flex;gap:16px;align-items:end}
 .cresce{flex:1}
 label{display:block;font-size:15px}
@@ -135,7 +140,7 @@ th{font-weight:600;color:var(--tinta2)}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
 #p-conjunto{display:grid;gap:14px}
 .volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
-#p-conj-nome{margin-bottom:6px}
+#p-conj-nome{margin-bottom:16px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 4px}
 #p-achadas{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
 .grade button{display:flex;flex-direction:column;font-weight:600;font-size:13.5px;line-height:1.2;text-align:left;height:auto;padding:0;border:0;background:none}
@@ -149,7 +154,7 @@ th{font-weight:600;color:var(--tinta2)}
 .peca-ficha h2{margin-bottom:6px}
 .peca-ficha p{max-width:56ch}
 [data-tela=pecas] .peca-modo{display:flex;padding:8px 32px 24px}
-[data-tela=pecas] .dica{bottom:78px}
+[data-tela=pecas] .dica{left:32px;bottom:78px}
 [data-tela=pecas] .recentrar{right:20px;bottom:24px}
 /* Localização e edição da peça */
 .p-local{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
@@ -329,6 +334,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .painel,.partes .painel{overflow:visible;padding:22px 16px 32px}
   .partes main{overflow:visible}
   .aviso-fase{left:16px;top:14px}
+  [data-tela=tempos] .aviso-fase{display:none}   /* o mesmo nome já é o título do painel */
   .peca{left:16px;bottom:14px;padding:6px 12px;font-size:15px}
   .dica{left:16px;bottom:16px;max-width:55%}
   .recentrar{right:4px;bottom:12px}
@@ -394,12 +400,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
     #menu[open]{transform:translateY(24px)}
   }
 }
-@media (max-width:480px){
-  .fases{gap:4px}
-  .painel .fases>button{padding:8px 5px;font-size:11.5px;font-weight:500}
-}
 @media (max-width:380px){
   .funcoes button:nth-child(-n+2) strong{font-size:15.5px;font-stretch:100%}
-  .fases{grid-template-columns:1fr 1fr}
-  .painel .fases>button{padding:8px 10px;font-size:14px}
+  .painel .fases>button{font-size:14px}
 }
