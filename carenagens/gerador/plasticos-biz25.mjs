@@ -1,5 +1,6 @@
 // Plásticos da Biz 125 de 2025 e 2026 (bico 64310-K1H, painéis 64361 e 64371, laterais 64410 e 64420), em gaiolas de poucos pontos.
 // Tudo em mm: x para a frente a partir do eixo traseiro, y para cima, z para a direita. Medido cruzando as quatro fotos oficiais de fotobiz.mjs; o que gira com o guidão está na posição reta.
+import {paralamaLiso,paralamaTraseiro} from './paralamas-biz.mjs';
 import {casco as liso} from './casco.mjs';
 import {Malha,sub,cruz,uni,chapa,tubo,torno,cil,caixa,curva,grade,mix,suave,placa,contorno,parafuso} from './geo.mjs';
 import {banco,calha,tronco} from './base.mjs';
@@ -49,10 +50,12 @@ export const painel=()=>peca(`i0 865,902,176;i1 905,843,192;i2 935,808,199;i3 95
  [K('p1 p2 p3 p4 p5 p6 p7',.8)],{i0:2.5,s0:2.5,s1:2.5,s3:1.5,s5:3,b0:3,b13:3,i12:3,f1:2},{aba:7,fora:()=>[.4,.1,1]});
 
 /* ---------- Para-lama da frente pintado (gira com o guidão) ---------- */
-export const paralamaD=()=>peca(`c0 1078,657,0;c1 1149,672,0;c2 1187,676,0;c3 1261,666,0;c4 1335,640,0;c5 1400,607,0;c6 1438,567,0;r0 1056,627,85;r1 1135,652,80;r2 1190,655,74;r3 1262,642,66;r4 1334,612,55;r5 1398,583,38;
-  b0 1066,565,104;b1 1104,542,116;w 1085,600,108;d1 1150,578,108;d2 1195,591,94;d3 1265,592,80;d4 1335,579,62;d5 1408,569,37`,
- 'c0 c1 r1 r0,c1 c2 r2 r1,c2 c3 r3 r2,c3 c4 r4 r3,c4 c5 r5 r4,c5 c6 r5,r0 b0 w,b0 b1 w,r0 w r1,r1 w b1 d1,r1 d1 d2 r2,r2 d2 d3 r3,r3 d3 d4 r4,r4 d4 d5 r5,r5 d5 c6',
- [K('r0 r1 r2 r3 r4 r5',2.4),K('r0 w b1',2)],{c6:2,b1:2,b0:1.5,r0:1.5},{...FR,aba:4,fora:()=>[.3,1,.3]});
+export const paralamaD=()=>paralamaLiso({
+  meio:'1044,642,0;1074,654,0;1113,666,0;1140,671.5,0~;1177,676,0;1218,673,0;1264,662,0;1301,650,0;1338,633,0;1376,611,0;1410,587,0;1430,571,0;1438,563.5,0',
+  vinco:'1066,640,62;1090,650,52;1120,661,46;1140,666,43~;1200,669,39;1248,661,38;1290,649,36;1330,634,33;1375,609,27;1410,584,20;1436,565,9',
+  aresta:'1072,632,84;1098,641,76;1122,646,69;1143,648,63!;1175,645.5,63;1212,640,62.5;1250,634,62;1287,626,61;1322,614,59;1358,599,55;1388,583,49;1410,572,41;1425,566.5,30;1433.5,564.5,16',
+  beira:'1104,545,118;1138,558.5,103;1165,570,91;1190,580.5,80!;1219,588,77;1250,588.5,74;1286,585,71;1322,582,68;1358,577,63;1388,572,55;1408,568.5,46;1422,566,34;1431,564,20',
+  tras:'1036,638,0;1036,617,64;1032,592,76;1005,563,57'});
 
 /* ---------- Capa do farol pintada (gira com o guidão) ---------- */
 const FAROL='l0 993,1037,0;l1 966,1040,48;tip 927,1047,92;n1 985,1002,76;n2 990,984,80;n3 986,972,81;x1 995,943,71;x2 1000,931,60;y1 1013,929,32;y0 1021,928,0';
@@ -161,15 +164,27 @@ export const piscaTras=()=>peca(ASA+';m -177,703,110','p0 p1 m,p1 p2 m,p2 p3 m,p
 /* Refletor do pisca com a mesma volta da lente, mais fundo, e a lâmpada laranja atrás das aletas */
 export const refletorTras=()=>{const m=piscaTras().move(([x,y,z])=>{return [x+12+1.6*Math.sin(y/1.45),y,z-6]});m.uv=m.v.map(([,y,z])=>[(z-56)/106,(y-662)/70]);return m};
 /* Caixa preta que segura os piscas: sai do contorno do vidro e corre por baixo da lateral pintada até sumir */
-export const carcaca=()=>peca(`p0 -190,738,78;p1 -146,726,160;p2 -156,689,140;p3 -168,662,94;p4 -200,713,66;e0 -178,745,61;e1 -108,700,101;f -40,655,129;f2 -70,650,118;b1 -140,648,94;c0 -211,713,0;c1 -208,713,34;d0 -186,690,0;d1 -184,690,40;g0 -152,646,0;g1 -150,646,50;u1 -134,606,72;u2 -68,612,90;u3 -38,624,108`,
+export const carcaca=()=>peca(`p0 -190,738,78;p1 -146,726,160;p2 -156,689,140;p3 -168,662,94;p4 -200,713,66;e0 -178,745,61;e1 -108,700,101;f -40,655,129;f2 -70,650,118;b1 -140,648,94;c0 -211,713,0;c1 -208,713,34;d0 -186,690,0;d1 -184,690,40;g0 -152,646,0;g1 -150,646,50;u1 -134,643,74;u2 -68,645,92;u3 -38,647,108`,
  'p0 p1 e1 e0,p1 f e1,p1 p2 f,p2 p3 b1 f2,p2 f2 f,c0 c1 d1 d0,c1 p4 d1,d0 d1 g1 g0,d1 p4 p3,d1 p3 b1 g1,b1 f2 u2 u1,f2 f u3 u2,g1 b1 u1',[K('p1 f',1.6),K('p0 p1 p2 p3 p4 c1 c0',2),K('p3 b1',1),K('b1 f2 f',1.4),K('d0 d1',1)],{f:3,p1:2.5,p3:2,e0:3,p0:2.5,g1:1},{espelha:true,aba:5,fora:()=>[-.6,-.1,1]});
 export const contornoPisca=()=>{const m=new Malha(),l=pts(ASA),n=Object.values(l);for(let i=0;i<n.length;i++){const a=n[i],b=n[(i+1)%n.length];m.junta(tubo([[a[0]+2,a[1],a[2]],[b[0]+2,b[1],b[2]]],2.6,{lados:10}))}return m};
 export const olhoGato=()=>caixa([0,0,0],[5,26,66],2).move(([x,y,z])=>[-174+x-y*.77,668+y*.85,z]);
 
 /* ---------- Para-lama traseiro comprido, com a dobra no meio e o suporte da placa ---------- */
-export const paralamaT=()=>peca(`f0 -160,642,0;f1 -156,642,60;f2 -141,637,95;f3 -41,645,118;f4 26,598,142;f5 -30,597,122;f6 -92,590,92;f7 -138,548,84;g0 -212,588,0;g1 -203,588,46;h0 -300,455,0;h1 -291,455,44;h2 -240,455,72;t0 -374,358,0;t1 -366,362,40;t2 -338,366,58`,
- 'f0 f1 g1 g0,f1 f2 f7 g1,f2 f3 f6 f7,f3 f4 f5 f6,g0 g1 h1 h0,g1 f7 h2 h1,h0 h1 t1 t0,h1 h2 t2 t1',[K('f1 g1 h1 t1',4),K('f2 f7 h2 t2',3)],{t1:1.5,t2:2,f4:3,f3:2},{espelha:true,aba:5,fora:()=>[-1,.3,.4]});
-export const suportePlaca=()=>{const m=new Malha();for(const s of [1,-1])m.junta(placa([[-196,650],[-200,628],[-232,590],[-240,596],[-222,650]],s*52-14,s*52+14,{ch:2,passo:12}));return m};
-export const placaMoto=()=>tronco([-226,640,0],[-318,512,0],98,98,1.2,1.2);
+/* chapinha virada para trás: contorno em z,y; x segue a inclinação do suporte */
+const chapinha=(pts,x0,esp,o)=>placa(pts,0,esp,o).move(p=>[x0-p[2]-.02*(p[1]-610),p[1],p[0]]);
+export const paralamaT=()=>{const m=paralamaTraseiro({
+    costas:'-44,666,0;-112,669,0;-166,664,0;-194,632,0;-218,583,0;-245,532,0;-279,474,0;-317,417,0;-344,383,0;-358,356,0',
+    quina:'44,650,98;-20,643,90;-74,639,82;-116,620,76;-163,572,65;-190,538,59;-215,508,54;-262,448,44;-303,392,33;-332,366,27;-349,354,15',
+    beira:'46,610,118;-10,604,114;-54,596,107;-90,587,98;-122,570,87;-155,535,74;-186,500,66;-223,456,56;-258,414,47;-290,381,38;-318,362,31;-343,353.5,17'});
+  /* os dois suportes da placa, com a dobra que volta para o para-lama, e o ganchinho no fim do rebaixo */
+  for(const s of [1,-1]){const q=l=>l.map(([z,y])=>[z*s,y]);
+    m.junta(chapinha(q([[44,650],[88,650],[86,632],[72,618],[66,596],[52,594],[44,612]]),-188,3,{ch:.6,passo:1e4}));
+    m.junta(placa([[-188,650],[-135,650],[-160,600],[-182,592],[-190,594],[-189,616]],s*45.5-1.5,s*45.5+1.5,{ch:.6,passo:1e4}))}
+  m.junta(placa([[-246,506],[-258,500],[-272,479],[-266,474],[-256,488]],-5,5,{ch:2}));
+  return m};
+/* furos dos suportes */
+export const suportePlaca=()=>{const m=new Malha();for(const s of [1,-1])m.junta(chapinha([...Array(16)].map((_,i)=>[s*60+4.5*Math.cos(i/16*(2*Math.PI)),636+4.5*Math.sin(i/16*(2*Math.PI))]),-190.4,1.2,{ch:.2}));return m};
+export const placaMoto=()=>tronco([-198,654,0],[-269,499,0],99,99,1.2,1.2);
+export const parafusosPlaca=()=>{const m=new Malha();for(const s of [1,-1])m.junta(chapinha([...Array(20)].map((_,i)=>[s*60+7*Math.cos(i/20*(2*Math.PI)),638+7*Math.sin(i/20*(2*Math.PI))]),-204,3.4,{ch:1.6}));return m};
 export const paralamaDentro=()=>calha((u,v,z)=>[1261-Math.cos(u)*v,279+Math.sin(u)*v,z],[-.2,1.1],()=>312,()=>86,()=>-34,40);
 export const parafusosFrente=()=>{const m=new Malha();for(const s of [1,-1])m.junta(torno([820,276,147*s],[0,0,s],[[0,3],[4,3],[4,1],[9,2],[11,0],[11,-6]],24));return m};
