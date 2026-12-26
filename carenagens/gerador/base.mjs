@@ -12,7 +12,7 @@ export const vinco=(linha,amp,larg)=>(u,v)=>{const [d,s]=distancia([u,v],linha,f
 /* Meia peça vista de frente, com z positivo ou negativo, vira a peça inteira. */
 export const esp=l=>[...l,...[...l].reverse().filter(p=>Math.abs(p[0])>.01).map(p=>[-p[0],...p.slice(1)])];
 export async function grava(nome,pecas,comAdesivo=/^aba|^tampa_lateral|^bico/,fina=false){
-const fora=/lente|espelho([-1]|_[de]$)/,V=['es','ex'].filter(v=>pecas.some(p=>p.id.endsWith('_'+v)));let ao,chao;
+const fora=/lente|visor_painel|espelho([-1]|_[de]$)/,V=['es','ex'].filter(v=>pecas.some(p=>p.id.endsWith('_'+v)));let ao,chao;
 if(V.length<2)({ao,chao}=await ocluir(pecas,fora));
 else{ /* duas versões na mesma moto: cada uma recebe só a sombra das suas peças; nas peças comuns vale o lado mais claro */
   ao=pecas.map(()=>null);for(const v of V){const sai=V.filter(w=>w!==v),quais=pecas.map((p,i)=>i).filter(i=>!sai.some(w=>pecas[i].id.endsWith('_'+w))),r=await ocluir(quais.map(i=>pecas[i]),fora);chao||=r.chao;quais.forEach((i,k)=>{const a=ao[i];ao[i]=a?a.map((x,j)=>Math.max(x,r.ao[k][j])):r.ao[k]})}}

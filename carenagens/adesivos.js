@@ -118,6 +118,8 @@ const cheio=(x,cor,ls,fn=p=>p)=>{if(!cor)return;x.fillStyle=cor;x.beginPath();fo
 /* No lado esquerdo cada nome vira em volta do próprio meio, ao longo da linha dele, e continua legível */
 const viraBiz=(ls,esq,linhas,u=[.938,.346])=>{if(!esq)return p=>p;const t=ls.flat(),s=t.map(p=>p[0]*u[0]+p[1]*u[1]),m=(Math.min(...s)+Math.max(...s));if(linhas){/* faixa que afina: guarda a altura contada entre a linha de cima e a de baixo */const y=([a,b],x)=>a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]),X=t.map(p=>p[0]),M=Math.min(...X)+Math.max(...X),[c,e]=linhas;return ([x,v])=>{const k=(v-y(c,x))/(y(e,x)-y(c,x)),n=M-x;return [n,y(c,n)+k*(y(e,n)-y(c,n))]}}
   return p=>{const d=m-2*(p[0]*u[0]+p[1]*u[1]);return [p[0]+d*u[0],p[1]+d*u[1]]}};
+/* O letreiro da ES é mais comprido: estica um terço ao longo da linha dele */
+const alargaES=(()=>{let m;return l=>{if(!m){const t=BIZ.bizES.flat(),X=t.map(p=>p[0]),Y=t.map(p=>p[1]);m=[(Math.min(...X)+Math.max(...X))/2,(Math.min(...Y)+Math.max(...Y))/2]}return l.map(g=>g.map(([x,y])=>{const d=((x-m[0])*.938+(y-m[1])*.346)*.33;return [x+d*.938,y+d*.346]}))}})();
 function nomeBiz(x,c,L,N,esq,g){const a=viraBiz(L,esq),b=viraBiz(N,esq);borda(x,c.sombra,g*3,L,a);borda(x,c.contorno,g*1.5,L,a);cheio(x,c.letra,L,a);borda(x,c.miolo||c.contorno,g*.7,L,a);borda(x,c.borda125||c.contorno,g*1.3,N,b);cheio(x,c.letra125||c.letra,N,b)}
 window.ADESIVOS={
 'cg160-titan-2016':{
@@ -252,7 +254,7 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
    for(const [a,e] of [[1.2,1.1],[-1,-1],[1.1,-.8],[-.9,1]])faixaLetras(x,N150,4.02,d(b,a,e),d(t,a,e),c.contorno,esq);faixaLetras(x,N150,4.02,b,t,c.tampa,esq)}}}
 };
 window.ADESIVOS['biz125-2011']={tampa_lateral:{mat:'lateral',area:[-240,340,500,660],escala:4,desenha(x,c,esq){
-  if(c.adesivo==='es')nomeBiz(x,c,BIZ.bizES,BIZ.nES,esq,1.3);
+  if(c.adesivo==='es')nomeBiz(x,c,alargaES(BIZ.bizES),alargaES(BIZ.nES),esq,1.4);
   if(c.adesivo==='13'){area(x,c.gancho,BIZ.gancho);area(x,c.friso,BIZ.frisoB);area(x,c.gancho,BIZ.antes);area(x,c.lingua,BIZ.lingua);const [b,z]=BIZ.biz13,a=viraBiz(BIZ.biz13,esq,[[b[1],z[3]],[b[0],z[5]]]);borda(x,c.contorno,1.6,BIZ.biz13,a);cheio(x,c.letra,BIZ.biz13,a);cheio(x,c.vao,BIZ.vao13,a);const n=viraBiz(c.ex?[...BIZ.n13,...BIZ.ex13]:BIZ.n13,esq);cheio(x,c.letra125,BIZ.n13,n);if(c.ex)cheio(x,c.ex,BIZ.ex13,n)}
   if(c.adesivo==='16'){area(x,c.claro,BIZ.claro);area(x,c.faixa,BIZ.faixa);area(x,c.asa,BIZ.asa);area(x,c.baixo,BIZ.baixo);area(x,c.rabo,BIZ.rabo);nomeBiz(x,c,BIZ.biz16,BIZ.n16,esq,1.7)}}},
  escudo:{mat:'pintura',area:[800,180,1240,960],escala:3,desenha(x,c){if(!c.escudo1)return;
