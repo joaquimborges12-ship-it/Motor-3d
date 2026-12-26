@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=28e89475"><link rel="stylesheet" href="carenagens.css?v=91556c04"><link rel="stylesheet" href="orcamento.css?v=48c7c465"><script>
+<link rel="stylesheet" href="../topo.css?v=03b57b83"><link rel="stylesheet" href="carenagens.css?v=91556c04"><link rel="stylesheet" href="orcamento.css?v=48c7c465"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
@@ -10,7 +10,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a><a href="../eletrica/index.html">Elétrica</a></nav>
   <h1 id="nome-moto"></h1><a class="trocar" href="../index.html?area=carenagens" aria-haspopup="dialog">Trocar moto</a>
 </header>
-<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo">Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
 <main><button type="button" class="volta-topo" id="volta-topo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Todas as peças</span></button>
 <div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" hidden></div><p id="espera" role="status">Carregando a moto…</p></div>
 <div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div>
