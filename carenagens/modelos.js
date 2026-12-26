@@ -493,7 +493,7 @@ window.MODELOS=[
   {id:'vermelha-2025',nome:'Vermelha, 2025',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,visor110:'#0d0e0f',novo:1,nome25:'#17181a',seta25:'#f3f3f3',risco25:'#121315',es25:'#17181a',visorBorda:'#f1f1ef',visorMeio:'#cf0c18'},
   {id:'preta-2025',nome:'Preta, 2025',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1,novo:1,nome25:'#4b4e52',seta25:'#4b4e52',risco25:'#2b2d30',es25:'#e0401c',visorBorda:'#b9bbbf',visorMeio:'#5a5d61'}],
  codigos:{
-  lateral:lados('61405','61406',[['2016 a 2024','K62-B00ZA'],['2025','K62-BC0ZB']]),visor:um(['2016 a 2024','61300-K62-BA0ZA']),rabeta:lados('80110','80120',[['2016 a 2025','K62-B00']]),rabeta_central:um(['2016 a 2025','80115-K62-B00'])}},
+  lateral:lados('61405','61406',[['2016 a 2024','K62-B00'],['2025','K62-BC0']]),visor:um(['2016 a 2024','61300-K62-BA0ZA']),rabeta:lados('80110','80120',[['2016 a 2025','K62-B00']]),rabeta_central:um(['2016 a 2025','80115-K62-B00'])}},
 {id:'bros160-2022',titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
  muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral lisa, sem a janela da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba e tampa lateral com códigos novos, por causa do adesivo.','Rabeta, alças, lanterna e para-lama traseiro são os mesmos da 2015 a 2021.'],
  sai:{bico:[.16,.1,.3],aba:[.1,.03,.4]},

@@ -19,10 +19,11 @@ window.JUNTOS={
 window.JUNTOS_DA_FAMILIA={
  pop:{
   lateral:['visor','rabeta','paralama_dianteiro'],
-  visor:['farol','lateral','paralama_dianteiro'],
+  visor:['lateral','paralama_dianteiro'],
   paralama_dianteiro:['visor'],
-  rabeta:['lanterna','paralama_traseiro','lateral'],
-  paralama_traseiro:['lanterna','rabeta']},
+  rabeta:['rabeta_central','paralama_traseiro','lateral'],
+  rabeta_central:['rabeta','paralama_traseiro'],
+  paralama_traseiro:['rabeta']},
  biz:{
   bico:['capa_farol','paralama_dianteiro','lateral_frente','protetor'],
   capa_farol:['farol','capa_painel','bico'],
