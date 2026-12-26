@@ -6,9 +6,11 @@ window.GRUPOS_BROS=[
  {id:'cg160-fan-2025',nome:'CG 160 Fan',periodo:'2025 e 2026',pronta:1},
  {id:'cg160-titan-2022',nome:'CG 160 Titan',periodo:'2022 a 2024',pronta:1},
  {id:'cg160-titan-2016',nome:'CG 160 Titan',periodo:'2016 a 2021',pronta:1},
+ {id:'cg160-fan-2016',nome:'CG 160 Fan',periodo:'2016 a 2021',pronta:1},
  {id:'cg160-fan-2022',nome:'CG 160 Fan',periodo:'2022 a 2024',pronta:1},
  {id:'cg160-start-2025',nome:'CG 160 Start',periodo:'2025 e 2026',pronta:1},
  {id:'cg160-start-2022',nome:'CG 160 Start',periodo:'2022 a 2024',pronta:1},
+ {id:'cg160-start-2016',nome:'CG 160 Start',periodo:'2016 a 2021',pronta:1},
  {id:'bros160-2025',nome:'Bros 160',periodo:'2025 e 2026',pronta:1},
  {id:'bros160-2022',nome:'Bros 160',periodo:'2022 a 2024',pronta:1},
  {id:'bros160-2015',nome:'Bros 160',periodo:'2015 a 2021',pronta:1},
@@ -21,7 +23,7 @@ window.GRUPOS_BROS=[
  {id:'biz125-2025',nome:'Biz 125',periodo:'2025 e 2026',pronta:1},
  {id:'biz125-2018',nome:'Biz 125',periodo:'2018 a 2024',tambem:'Serve também na Biz 110i de 2018 em diante'},
  {id:'biz125-2011',nome:'Biz 125',periodo:'2011 a 2017',tambem:'Serve também na Biz 100 de 2013 a 2015 e na Biz 110i de 2016 e 2017',pronta:1},
- {id:'biz125-2006',nome:'Biz 125',periodo:'2006 a 2010'}
+ {id:'biz125-2006',nome:'Biz 125',periodo:'2006 a 2010',pronta:1}
 ];
 /* Os cartões com foto, separados por família, na ordem da lista. raiz = caminho até a pasta carenagens; atual = a moto aberta. A moto sem pronta:1 não aparece */
 window.cartoesDeMotos=(caixa,{raiz='',atual})=>{
