@@ -59,6 +59,7 @@ F.engrenagem_kick.m=[['Diâmetro interno','20,500 a 20,521 mm','20,58 mm']];
 F.bucha_kick.m=[['Diâmetro externo','20,459 a 20,480 mm','20,43 mm'],['Diâmetro interno','17,000 a 17,018 mm','17,04 mm']];F.bucha_kick.o=['Passe óleo com molibdênio na bucha.'];
 F.eixo_secundario.m=[...F.eixo_secundario.m,['Diâmetro na engrenagem intermediária de partida','16,966 a 16,984 mm','16,94 mm']];
 F.parafuso_pedal_partida.a=[['Parafuso do pedal de partida','26 N.m (2,7 kgf.m)']];
+F.pinhao_kick.o=['O catálogo da KS lista estes dois códigos, sem dizer a diferença. Compare com a peça antiga antes de vender.'];
 F.junta_pedal_partida.o=['Passe graxa na articulação.'];
 
 /* ---------- Passo a passo ---------- */
@@ -73,7 +74,7 @@ const c=S('corrente').passos;c.find(p=>p.t==='Tire a engrenagem da partida').for
 const rot=c.find(p=>p.t==='Tire o rotor do alternador');muda(rot,{x:'Segure o rotor com o fixador e solte a porca e a arruela. Rosqueie o extrator e puxe o rotor. Guarde a chaveta meia-lua.'},{x:'Limpe todo o óleo do cone do virabrequim. Ponha a chaveta, alinhe o rasgo do rotor e aperte a porca com óleo na rosca.'});
 const cam=S('cambio');cam.precisa=['partida_pedal','pistao','corrente'];cam.antes=cam.antes.replace('dos três serviços abaixo','dos serviços abaixo');
 muda(cam.passos.find(p=>p.t.startsWith('Tire o motor de partida')),{t:'Tire o pino de encosto',x:'Solte o bujão do pino de encosto do virabrequim e tire a placa, a mola e o pino.',s:'E>pressao_rolamento | E>placa_empuxo | E>mola_empuxo | E>pino_empuxo',v:'E carcaca_esq'},{t:'Ponha o pino de encosto',x:'Ponha o pino, a mola, a placa e o bujão com trava química.'});
-S('retentores').linha.splice(2,0,{t:'Eixo do pedal de partida',x:'Fica na tampa direita, em volta do eixo do pedal de partida. Tire o pedal e a tampa direita, troque o retentor e passe graxa no lábio.',sem:'parafuso_pedal_partida pedal_partida borracha_pedal_partida junta_pedal_partida arruela_pedal_partida trava_pedal_partida',tira:'retentor_kick',d:'D',v:'D retentor_kick tampa_dir',z:.85,a:32,f:['Graxa','Junta nova da tampa direita'],c:'Ao fechar a tampa, cuidado para as estrias do eixo não cortarem o lábio.',p:'10-6 e 10-8'});
+S('retentores').linha.splice(2,0,{t:'Eixo do pedal de partida',x:'Fica na tampa direita, em volta do eixo do pedal de partida. Tire o pedal e a tampa direita, troque o retentor e passe graxa no lábio.',sem:'parafuso_pedal_partida pedal_partida borracha_pedal_partida junta_pedal_partida arruela_pedal_partida trava_pedal_partida',tira:'retentor_kick',d:'D',v:'D retentor_kick tampa_dir',z:.85,a:32,f:['Graxa','Junta nova da tampa direita'],c:'Ao fechar a tampa, cuidado para as estrias do eixo não cortarem o lábio.',p:'10-7 e 10-8'});
 D.servicos[D.servicos.indexOf(S('partida'))]={id:'partida_pedal',nome:'Partida a pedal',foto:'catraca_kick',
  antes:'Serve para pedal que pisa em falso, que estala ou que não volta. Dá para fazer com o motor na moto. Catraca e engrenagem motora saem só com a tampa direita fora. Para chegar na engrenagem intermediária é preciso tirar a embreagem também.',
  antesMontar:'Limpe as peças e confira os dentes da catraca, da engrenagem motora e da intermediária.',
