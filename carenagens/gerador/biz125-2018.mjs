@@ -1,30 +1,31 @@
 // Honda Biz 125, carenagem de 2018 a 2024. Gera ../biz125-2018.js
 import {nova,grava} from './base.mjs';
 import {restoBiz} from './resto-biz.mjs';
-import {restoBiz25,FORA} from './resto-biz25.mjs';
+import {restoBiz25,rodaSeis,FORA} from './resto-biz25.mjs';
 import * as B from './plasticos-biz25.mjs';
 import * as N from './plasticos-biz18.mjs';
 const {pecas,poe,par,solta}=nova();
+const prot=N.protetor();
 par('tampa_lateral','lateral',N.lateral(),36);
 poe('bico','bico',N.bico(),36);
 par('painel_frente','pintura',N.painel(),34);
-par('pisca_lente','vidro',N.pisca(),50);
-par('pisca_fundo','cromo',N.fundoPisca(),18);
+par('pisca_lente','vidro',N.atrasDo(N.pisca(),prot,2),50);
+par('pisca_fundo','cromo',N.atrasDo(N.fundoPisca(),prot,5),18);
 par('pisca_bulbo','ambar',N.bulboPisca(),40);
-par('pisca_friso','preto_brilho',N.frisoPisca(),40);
+par('pisca_friso','preto_brilho',N.atrasDo(N.frisoPisca(),prot,3),40);
 poe('capa_farol','bico',N.capaFarol(),36);
 poe('farol_lente','vidro',N.lenteFarol(),50);
 poe('farol_refletor','cromo',N.refletorFarol(),20);
-poe('farol_costas','preto',N.lenteFarol(37).move(([x,y,z])=>[x,y,z*.98]),30);
+poe('farol_costas','preto',N.costasFarol(),30);
 poe('farol_moldura','preto_brilho',N.moldura(),40);
 const capa=N.capaTras();poe('capa_tras','escudo',capa,30);
-poe('visor','visor_biz18',N.vidroPainel(),50);poe('aro_visor','inox',N.aroPainel(),40);poe('botoes_painel','preto_brilho',N.botoesPainel(),40);
+poe('relevo_v','escudo',N.relevoV(capa),30);poe('visor','visor_biz18',N.vidroPainel(),50);poe('aro_visor','inox',N.aroPainel(),40);poe('botoes_painel','preto_brilho',N.botoesPainel(),40);
 poe('janelas_painel','fumaca',N.janelasPainel(),40);poe('aro_janelas','inox',N.aroJanelas(),40);poe('seta_painel_e','verde_seta',N.setaPainel(-1));poe('seta_painel_d','cinza_seta',N.setaPainel(1));poe('ponta_esquerda','escudo',N.pontaEsquerda(),30);poe('reservatorio','preto',N.reservatorio(),34);poe('freio_dentro','preto',N.freioDentro(),34);poe('paraf_freio','zinco',N.parafFreio(),20);
 const esp=N.espelho();for(const [n,m,a] of [['haste','preto_brilho',40],['casca','preto',50],['vidro','espelho',40]])par('espelho_'+n,m,esp[n],a);
-poe('selo_painel','preto_brilho',N.seloPainel(capa),30);poe('ressaltos','escudo',N.ressaltos(capa),40);
+poe('selo_painel','preto_brilho',N.seloPainel(capa),30);
 poe('molduras_guidao','preto',B.moldurasGuidao(capa),30);poe('teclas_guidao','preto_brilho',B.teclasGuidao(capa),30);
 poe('furos_capa','furo',B.furosCapa(capa),30);poe('parafusos_capa','preto_brilho',B.parafusosCapa(capa),30);
-const prot=N.protetor();poe('protetor','escudo',prot,34);poe('chave','preto_brilho',N.chave(),30);poe('furo_gancho','furo',N.furoGancho(prot),30);poe('gancho','escudo',N.gancho(prot),30);
+poe('protetor','escudo',prot,34);poe('chave','preto_brilho',N.chave(),30);poe('furo_gancho','furo',N.furoGancho(prot),30);poe('gancho','escudo',N.gancho(prot),30);
 poe('interna','escudo',N.interna(),40);
 par('lateral_dentro','escudo',N.lateralDentro(),34);poe('furos_dentro','furo',N.furosDentro(),30);poe('paraf_dentro','preto_brilho',N.parafDentro(),30);
 poe('r_miolo','preto_fosco',N.miolo());poe('forro_frente','fosco',N.forroFrente(),40);
@@ -35,12 +36,12 @@ poe('banco','banco',N.banco(),40);
 poe('tampa_rabeta','escudo',B.tampaRabeta(),40);
 poe('alca','alca',B.alca(),40);
 poe('lanterna_lente','vidro',B.lenteTras(),40);
-poe('lanterna_fundo','visor_lanterna',B.lanterna(),24);
+poe('lanterna_fundo','visor_lanterna18',N.lanterna(),24);
 par('pisca_tras_lente','vidro',B.piscaTras(),40);
 par('pisca_tras_fundo','visor_pisca',B.refletorTras(),24);
 par('pisca_tras_aro','preto_brilho',B.contornoPisca(),40);
 poe('carcaca_lanterna','preto_brilho',B.carcaca(),34);
-poe('olho_gato','lente_vermelha',B.olhoGato().move(([x,y,z])=>[x,y,z*1.9]),30);
+poe('olho_gato','lente_vermelha',B.olhoGato().move(([x,y,z])=>[x-(y-668)*.35,668+(y-668)*1.5,z*1.12]),30);
 const pld=N.paralamaD();poe('paralama_dianteiro','pintura2',pld,40);poe('selo_combi_pa','visor_combi',N.seloCombi(pld),40);
 poe('paralama_dentro','fosco',B.paralamaDentro(),40);
 poe('paralama_traseiro','fosco',B.paralamaT(),40);
@@ -50,7 +51,11 @@ const esc=N.capaEscape();poe('rasgo_escape','furo',N.rasgoEscape(esc),40);
 const troca={canela1:'canela','canela-1':'canela'};
 Object.assign(troca,{'pedaleira_garupa1':'preto','pedaleira_garupa-1':'preto',cubo_tras:'preto',espelho_freio:'grafite',pedal_freio:'preto'});
 for(const l of ['d','e']){troca['faixa_pneu_diant_'+l]='faixa_biz25_diant';troca['faixa_pneu_tras_'+l]='faixa_biz25_tras'}
-pecas.push(...restoBiz({poe:solta,sem:new RegExp(FORA.source+'|^(miolo|haste|espelho_capa|espelho)-?1$|^miolo$|^cabos$'),troca}).filter(p=>!/pedal_partida|eixo_kick/.test(p.id)).map(p=>p.id==='r_motor_pedal'?{...p,mat:'fundido_liso'}:p),...restoBiz25({poe:solta,ei:N.ESCAPE18,capa:[esc,'inox'],parafusos:N.PARAF_ESC}).filter(p=>!/(manete|comandos)-1$|^r_comandos1$|comandos1$/.test(p.id)).map(p=>/suporte_manete/.test(p.id)?{...p,mat:'preto'}:p));
+pecas.push(...restoBiz({poe:solta,sem:new RegExp(FORA.source+'|^(miolo|haste|espelho_capa|espelho)-?1$|^miolo$|^cabos$'),troca}).filter(p=>!/pedal_partida|eixo_kick/.test(p.id)).map(p=>p.id==='r_motor_pedal'?{...p,mat:'fundido_liso'}:p),...restoBiz25({poe:solta,ei:N.ESCAPE18,capa:[esc,'inox'],parafusos:N.PARAF_ESC}).filter(p=>!/(manete|comandos)-1$|^r_comandos1$|comandos1$|^r_valvula_/.test(p.id)).map(p=>/suporte_manete/.test(p.id)?{...p,mat:'preto'}:p));
 /* a mesa de baixo do garfo é mais estreita, para caber dentro do para-lama */
 for(const p of pecas)if(/mesa_baixo/.test(p.id)){const q=p.m||p.malha;if(q)q.v=q.v.map(([x,y,z])=>[x,y-10,z*.84])}
+/* Duas rodas: a de seis raios retos (2018 e 2019, final _es) e a de raios em Y (2020 em diante, final _ex). O resto existe em todos os anos e fica sem final */
+for(let i=pecas.length-1;i>=0;i--)if(/_es$/.test(pecas[i].id))pecas.splice(i,1);
+for(const p of pecas)if(/_ex$/.test(p.id)&&!/^r_roda_/.test(p.id))p.id=p.id.slice(0,-3);
+pecas.push(solta('r_roda_diant_es','roda',rodaSeis('d'),36),solta('r_roda_tras_es','roda',rodaSeis('t'),36));
 await grava('biz125-2018',pecas,/^tampa_lateral/,true);

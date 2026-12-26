@@ -4,13 +4,17 @@ import {curva,tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,a
 import {EIXO_T,EIXO_D} from './resto-biz.mjs';
 const Zd=[0,0,1],TAU=2*Math.PI,LD=[1,-1],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m};
 export const FORA=/^(comando|botao|botoes|manopla|guidao|manete|reservatorio_freio|roda_|capa_corrente|cubo_diant_ex|pisca_|paralama_interno|escape$|ponteira|boca_escape|escape_curva|protetor_escape|paraf_protetor|descanso_central|cavalete|paraf_cavalete|mola_cavalete)/;
-function roda(c,e,l,giro){
+function roda(c,e,l,giro,seis){
   const pf=[[e+2,-l+3],[e+4,-l+1.5],[e+4,-l-.6],[e+1,-l-1.2],[e-5,-l+1],[e-9,-l+4],[e-12,-l+8],[e-15,-l+12],[e-17,-6],[e-18,0],[e-17,6],[e-15,l-12],[e-12,l-8],[e-9,l-4],[e-5,l-1],[e+1,l+1.2],[e+4,l+.6],[e+4,l-1.5],[e+2,l-3]],m=J(torno(c,Zd,pf,144)),R=e-14;
   /* contorno de um raio, medido na foto da roda da frente: [raio, ângulo]; perto do aro ele abre em dois */
   const RAIO=[[34,72],[60,39],[81,27],[104,30,0],[130,38.5],[176,47.5],[196,52],[212,57.5,1],[212,50.5,1],[190,48],[172,43.5],[150,38],[137,35,1],[156,37.2],[183,39],[205,42],[212,45,1],[212,31,1],[180,29.5],[156,27.6],[128,22],[108,16],[84,3],[67,-11],[54,-29],[32,-40]],kr=v=>v<100?v:100+(v-100)*(R-100)/(204-100);
-  for(let i=0;i<5;i++)m.junta(placa(RAIO.map(([r,a,q])=>{const g=(a+giro+72*i)*Math.PI/180,p=[c[0]+kr(r)*Math.cos(g),c[1]+kr(r)*Math.sin(g)];return q?[...p,1]:p}),-10,10,{passo:9,ch:4}));
+  if(seis){ /* seis raios retos e cheios, um pouco mais finos no meio, com uma nervura no centro */
+    const fio=[[30,-15],[44,-12.5],[70,-10.5],[R*.6,-9.5],[R*.85,-10],[R-6,-13],[R+3,-19]],vira=(p,g)=>{const a=g*Math.PI/180;return [c[0]+p[0]*Math.cos(a)-p[1]*Math.sin(a),c[1]+p[0]*Math.sin(a)+p[1]*Math.cos(a)]};
+    for(let i=0;i<6;i++){const g=giro+60*i,d=[...fio,...fio.map(([r,w])=>[r,-w]).reverse()];m.junta(placa(d.map(p=>vira(p,g)),-10,10,{passo:9,ch:4.5}));m.junta(placa([[34,-4],[R,-3.4],[R,3.4],[34,4]].map(p=>vira(p,g)),-13,13,{passo:12,ch:3}))}}
+  else for(let i=0;i<5;i++)m.junta(placa(RAIO.map(([r,a,q])=>{const g=(a+giro+72*i)*Math.PI/180,p=[c[0]+kr(r)*Math.cos(g),c[1]+kr(r)*Math.sin(g)];return q?[...p,1]:p}),-10,10,{passo:9,ch:4}));
   return m.junta(torno(c,Zd,[[16,-34],[36,-33],[42,-24],[44,-10],[44,10],[42,24],[36,33],[30,35],[26,30],[16,30]],64));
 }
+export const rodaSeis=q=>q==='d'?roda(EIXO_D,218,25,0,1):roda(EIXO_T,180,29,8,1);
 const valvula=(c,e)=>J(cil([c[0]-e*.94+10,c[1]+e*.3,0],[c[0]-e*.94+44,c[1]+e*.3-10,0],4.2,12,3.6));
 /* Escapamento medido na foto do lado direito: o corpo sobe para trás e afina até a curva da frente. capa: a chapa de proteção de cada ano */
 export const ESCAPE25=[[-128,297,190,43],[-112,295,190,46],[-50,286,190,47.5],[40,271,189,47],[160,254,187,42],[272,238,184,36],[360,226,180,29],[440,217,174,21],[510,207,167,15],[575,195,158,13]];
