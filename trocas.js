@@ -135,7 +135,7 @@ window.SERVICOS=[
  sinais:['Marcha lenta irregular','Moto engasgando','Cheiro de gasolina ou carburador pingando'],
  compara:[['agulha_carb','Agulha','sulco','A agulha gasta deixa passar gasolina demais.']],
  sempre:[['junta_cuba','Incha com a gasolina e não veda de novo.'],['junta_carburador',JUNTA]],
- confira:[['boia','Troque se houver gasolina dentro dela.'],['diafragma_ar','Furado ou duro, faz estourar no escapamento.'],['oring_coletor','Entrada de ar por aqui estraga a regulagem.'],['pistonete','Veja se corre livre e sem riscos.']],
+ confira:[['boia','Troque se houver gasolina dentro dela.'],['diafragma_ar','Furado ou duro, faz estourar no escapamento.'],['oring_coletor','Entrada de ar por aqui estraga a regulagem.'],['oring_isolador','Entrada de ar por aqui estraga a regulagem.'],['bracadeira','Frouxa, deixa entrar ar falso.'],['pistonete','Veja se corre livre e sem riscos.']],
  fora:[['Filtro de ar','confira','Filtro sujo engana a regulagem.'],['Filtro da torneira de combustível','confira','A sujeira do tanque volta a entupir o giclê.']]},
 {id:'bico',nome:'Bico injetor',foto:'injetor',troca:['injetor','anel_injetor','anel_injetor2','bi_corpo'],compara:[],
  sempre:[['anel_injetor','Entra novo sempre que o bico sai.'],['anel_injetor2','Entra novo sempre que o bico sai.']],
