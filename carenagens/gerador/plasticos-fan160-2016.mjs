@@ -46,7 +46,7 @@ export function bolha16(){
 }
 
 /* Queixo e a tira preta entre a lateral pintada e o vidro */
-function fundoFarol16(){
+export function fundoFarol16(){
   const q=queixo();q.v=q.v.map(p=>[p[0],p[1]+11,p[2]]);
   for(const s of [1,-1]){const z=p=>[p[0],p[1],p[2]*s];q.junta(casco({...linhas({o:[[1112,944,114],[1131,918,109],[1150,892,102],[1170,850,88],[1180,817,81],[1188,784,72]].map(z),i:[[1137,952,112],[1161,920,110],[1180,890,103],[1195,850,94],[1201,816,86],[1207,782,74]].map(z)}),cantos:{o0:9,o5:9,i0:9,i5:9},nivel:3,aba:8,fora}))}
   return q;

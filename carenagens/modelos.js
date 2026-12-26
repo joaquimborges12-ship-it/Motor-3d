@@ -584,6 +584,28 @@ window.MODELOS=[
  codigos:{
   lateral_farol:lados('61302','61303',[['2022','K2G-B00']]),bolha:um(['2022','61300-K2G-B20']),aranha:um(['2022','61310-K2G-B00']),paralama_dianteiro:um(['2022','61000-KVS-N00']),
   tampa_lateral:lados('83520','83620',[['2022','K2G-B00']]),rabeta:lados('77215','77225',[['2022','KWG-A00']]),rabeta_central:um(['2022','77220-KVS-F10'])}},
+{id:'cg160-start-2016',titulo:'CG 160 Start, 2016 a 2021',anos:{'CG 160 Start':faixa(2016,2021)},
+ muda:['Tanque próprio, menor que o da Fan e da Titan, sem aba nenhuma.','Na vermelha, tanque e rabeta levam a cor da moto. Na cinza e na preta, a rabeta é preta.','Bolha e laterais do farol têm a mesma forma das peças da Fan de 2016 a 2021, em preto.','Rodas raiadas com freio a tambor na frente e atrás.','O adesivo da tampa lateral troca de cor em 2019.'],
+ sai:{lateral_farol:[.1,.06,.26],bolha:[.24,.2,0],aranha:[.02,.34,0],tampa_lateral:[-.02,-.05,.34],rabeta:[-.14,.06,.28],rabeta_central:[-.2,.26,0]},
+ pecas:[
+  {id:'lateral_farol',grupo:'Frente',nome:'Lateral do farol',outros:'carenagem do farol, máscara',cor:1,par:1,malhas:['lateral_farol'],texto:'Peça preta ao lado do farol, com o furo redondo do pisca. A forma é a mesma da Fan de 2016 a 2021, sempre em preto.'},
+  {id:'bolha',grupo:'Frente',nome:'Bolha do farol',outros:'visor, para-brisa',malhas:['bolha'],texto:'Peça preta em cima do farol, sem pintura. É a mesma da Fan de 2016 a 2021.'},
+  {id:'aranha',grupo:'Frente',nome:'Aranha do painel',outros:'suporte do farol, carenagem de trás do farol',malhas:['aranha'],texto:'Suporte preto atrás do farol. Segura o farol, a bolha e o painel.'},
+  {id:'paralama_dianteiro',grupo:'Frente',nome:'Para-lama dianteiro',outros:'bico de pato',masc:1,cor:1,malhas:['paralama_dianteiro'],texto:'Peça única preta, com uma lâmina de cada lado na frente da bengala.'},
+  {id:'tampa_lateral',grupo:'Meio',nome:'Tampa lateral',outros:'lateral, carenagem lateral',cor:1,par:1,malhas:['tampa_lateral','tampa_tras','tampa_sulco','paraf_lateral'],texto:'Peça preta, do amortecedor até embaixo do tanque, com o nome START CG 160. Cada lado tem o seu código.'},
+  {id:'rabeta',grupo:'Traseira',nome:'Rabeta',outros:'carenagem traseira, rabeta lateral',cor:1,par:1,malhas:['rabeta'],texto:'Peça ao lado do banco, uma de cada lado, da lanterna até o amortecedor. Vermelha na moto vermelha e preta nas outras.'},
+  {id:'rabeta_central',grupo:'Traseira',nome:'Rabeta central',outros:'tampa em cima da lanterna',malhas:['rabeta_central'],texto:'Peça preta atrás do banco, em cima da lanterna. Une as duas rabetas.'},
+  {id:'tanque',grupo:'Tanque',nome:'Tanque de combustível',outros:'',masc:1,cor:1,malhas:['tanque','aro_tanque','tampa_tanque'],texto:'Tanque de aço de 14,6 litros, sem aba. Leva a cor da moto.'}],
+ cores:[
+  {id:'vermelha-2016',nome:'Vermelha, 2016',ano:2016,bola:'#d8101a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#c9060f',lateral:'#07080a',lateralPintada:1,tanque:'#c9060f',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',tampa:{nome:'#f2f2f4',borda:'#d8141d',numero:'#d8141d',linha:'#d8141d',aro:'#d8141d'}},
+  {id:'preta-2016',nome:'Preta, 2016',ano:2016,bola:'#141416',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',tampa:{nome:'#f2f2f4',borda:'#d8141d',numero:'#d8141d',linha:'#d8141d',aro:'#d8141d'}},
+  {id:'vermelha-2018',nome:'Vermelha, 2018',ano:2018,bola:'#d8101a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#c9060f',lateral:'#07080a',lateralPintada:1,tanque:'#c9060f',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',tampa:{nome:'#f2f2f4',borda:'#d8141d',numero:'#d8141d',linha:'#d8141d',aro:'#d8141d'}},
+  {id:'vermelha-2019',nome:'Vermelha, 2019 e 2020',ano:2019,bola:'#e0101a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#d4060f',lateral:'#07080a',lateralPintada:1,tanque:'#d4060f',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',tampa:{nome:'#d8141d',numero:'#cfd1d3',linha:'#dcdee0',aro:'#d8141d'}},
+  {id:'preta-2019',nome:'Preta, 2019 a 2021',ano:2020,bola:'#141416',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',tampa:{nome:'#d8141d',numero:'#cfd1d3',linha:'#dcdee0',aro:'#d8141d'}},
+  {id:'cinza',nome:'Cinza, 2020 e 2021',ano:2020,bola:'#a9abad',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#8b8d8f',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',metalTanque:.5,tampa:{nome:'#d8141d',numero:'#cfd1d3',linha:'#dcdee0',aro:'#d8141d'}}],
+ codigos:{
+  lateral_farol:lados('61302','61303',[['2020','KWG-A00']]),bolha:um(['2020','61300-KVS-K00']),aranha:um(['2020','61310-KVS-F10']),paralama_dianteiro:um(['2020','61000-KVS-N00']),
+  tampa_lateral:lados('83520','83620',[['2020','KVS-R00']]),rabeta:lados('77215','77225',[['2020','KWG-A00']]),rabeta_central:um(['2020','77220-KVS-F10']),tanque:um(['2019','17530-KVS-N00'])}},
 {id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},deLoja:1,
  muda:['As carenagens têm a mesma forma nos dez anos. O que muda é o adesivo.','Lateral comprida, uma peça só de cada lado: vai do farol até embaixo do banco.','O nome Pop 110i é em relevo no plástico, perto da ponta de trás.','2025: adesivo novo com o nome POP ES, visor com adesivo, garfo e escapamento pretos. As laterais têm código novo.','A Pop 2026 e a 2027 não entram aqui.'],
  sai:{lateral:[0,0,.36],rabeta:[-.14,-.02,.26],rabeta_central:[-.26,.14,0],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
