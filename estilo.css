@@ -8,10 +8,12 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 button,input,output{font:inherit;color:inherit}
 .icone{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .motores a{color:inherit;text-decoration:none}
-#troca .motores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1fr);gap:24px 4px}
+#troca .motores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 4px}
 #troca .motores a{display:flex;flex-direction:column}
 #troca .motores a[aria-current] img{box-shadow:inset 0 -3px var(--destaque)}
-#troca .motores img{width:100%;height:190px;padding:18px;background:var(--palco);object-fit:contain}
+/* --l, a largura de cada foto, vem de moto.js: todos os motores com quase a mesma área, centralizados e com a base na mesma linha */
+.motores img{--lado-livre:calc((100% - var(--l)*var(--cheio))/2);object-position:bottom}
+#troca .motores img{--cheio:calc(100% - 28px);width:100%;height:190px;padding:14px var(--lado-livre) 16px;background:var(--palco);object-fit:contain}
 #troca a>span{padding:12px 12px 0 0}
 #troca strong{display:block;font:600 19px/1.2 var(--titulo)}
 #troca small{display:block;margin-top:4px;font-size:14px;color:var(--tinta2)}
@@ -271,7 +273,8 @@ h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0
 #entrada .duas strong{font:600 34px/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #entrada .duas small{font-size:16px}
 #entrada .duas img,.escolhas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
-.escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.66fr) minmax(0,1fr);--alto:clamp(230px,calc(20vw + 56px),460px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
+.escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(6,minmax(0,1fr));--alto:calc((100vw - 80px)/6 + 56px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
+.escolhas.motores img{--cheio:calc(100% - 16px);padding:36px var(--lado-livre) 32px}
 .escolhas a>span{padding:20px 14px 0 0;border-top:2px solid transparent}
 #inicio .busca{width:min(400px,100%);height:50px}
 .funcoes button:nth-child(-n+2){grid-column:span 7}
@@ -317,7 +320,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .duas strong{font-size:27px}
   .duas small{margin-top:2px;font-size:14.5px}
   #troca .motores{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4px}
-  #troca .motores img{height:124px;padding:12px}
+  #troca .motores img{--cheio:104px;height:124px;padding:10px var(--lado-livre) 12px}
   #troca strong{font-size:17px}
   #troca small{font-size:13px;line-height:1.3}
   .lado{display:none}
@@ -362,7 +365,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
   #entrada .duas a:nth-child(2) img{left:50%;width:calc(50% - 8px)}
   .escolhas.motores{display:block;background:none}
-  .escolhas img{width:112px;height:100px;padding:10px;background:var(--palco);object-position:center}
+  .escolhas.motores img{--cheio:92px;width:112px;height:100px;padding:5px var(--lado-livre);background:var(--palco);object-position:center}
   .escolhas a>span{padding:0;border:0}
   .escolhas strong{font-size:19px}
   .funcoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4px;grid-auto-rows:auto}
