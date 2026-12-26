@@ -162,12 +162,15 @@ const SAI={cobertura_tanque:[-.02,.12,.34],cobertura_central:[0,.42,0],tampa_dia
 /* A sombra do chão foi calculada com a moto montada; some quando as peças se soltam */
 function sombraChao(){if(chao)chao.visible=!est.foco;if(chao)chao.material.opacity=(est.resto?1:.35)*(1-.45*est.abre)}
 function abre(){sombraChao();for(const i of itens){const s=(mod.sai||{})[i.id]||i.sai||SAI[i.id]||[0,0,0],k=est.foco?+(i.grupo===est.foco)*est.abre:carenagem(i)?est.abre:0;i.ms.forEach(m=>m.position.set(s[0]*k,s[1]*k,s[2]*k*(i.lado==='e'?-1:1)))}render.shadowMap.needsUpdate=true}
+/* A mesma cor em mais de um ano muda só o adesivo: vira um quadradinho só, com os anos ao lado */
+const anoDa=c=>(/, (20.+)$/.exec(c.nome)||[])[1]||'',semAno=c=>c.nome.replace(/, 20.+$/,''),iguais=c=>CORES.filter(x=>semAno(x)===semAno(c)&&x.bola===c.bola&&x.bola2===c.bola2);
 function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);
   /* tampa lateral: plástico fosco ou pintada, conforme a cor */
   for(const n of ['tampa_lateral_d','tampa_lateral_e']){const m=malhas[n]?.material;if(!m)continue;m.clearcoat=c.lateralPintada?1:.25;m.clearcoatRoughness=c.lateralPintada?.05:.4;m.roughness=c.lateralPintada?.34:.5;m.specularIntensity=c.lateralPintada?.25:1}
   for(const k of ['pintura','pintura2','bico','rabeta','tanque'])M[k].metalness=(k==='tanque'&&c.metalTanque)||c.metal||0;
   for(const k of ['pintura','pintura2','bico','rabeta']){const m=M[k];m.clearcoat=c.fosca?.22:1;m.clearcoatRoughness=c.fosca?.42:.03;m.roughness=c.fosca?.5:.42}
-  copias.forEach(([o,n])=>{n.color.copy(o.color);n.roughness=o.roughness;n.metalness=o.metalness;n.clearcoat=o.clearcoat;n.clearcoatRoughness=o.clearcoatRoughness});lonas.forEach(f=>f(c));const pr=c.balanca==='preta';M.balanca.color.set(pr?'#17181a':'#b9bcbe');M.balanca.metalness=pr?.2:.9;M.roda.color.set(c.roda||'#0d0e0f');M.motor_escuro.color.set(c.motor||'#2b2d2f');M.motor_escuro.metalness=c.motor?.85:.45;document.querySelectorAll('#cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===c.id));if(est.sel)ficha();pede=true}
+  copias.forEach(([o,n])=>{n.color.copy(o.color);n.roughness=o.roughness;n.metalness=o.metalness;n.clearcoat=o.clearcoat;n.clearcoatRoughness=o.clearcoatRoughness});lonas.forEach(f=>f(c));const pr=c.balanca==='preta';M.balanca.color.set(pr?'#17181a':'#b9bcbe');M.balanca.metalness=pr?.2:.9;M.roda.color.set(c.roda||'#0d0e0f');M.motor_escuro.color.set(c.motor||'#2b2d2f');M.motor_escuro.metalness=c.motor?.85:.45;const g=iguais(c);document.querySelectorAll('#cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===g[0].id));
+  const anos=$('#cor-anos');anos.hidden=!g[1];anos.innerHTML=g[1]?g.map(x=>`<button data-cor="${x.id}" aria-pressed="${x===c}" aria-label="${semAno(x)}, adesivo de ${anoDa(x)}">${anoDa(x)}</button>`).join(''):'';if(est.sel)ficha();pede=true}
 /* Conjunto desmontado: mostra só as peças de um grupo, separadas na ordem em que saem */
 const volta=document.createElement('button');volta.id='volta-moto';volta.type='button';volta.textContent='Voltar para a moto inteira';volta.hidden=true;volta.onclick=()=>{foca(null);enquadra(tudo(),VISTAS.tres)};palco.append(volta);
 function foca(g){if(est.foco===g)return;est.foco=g;const ms=new Set(g?itens.filter(i=>i.grupo===g).flatMap(i=>i.ms):[]);
@@ -207,7 +210,9 @@ tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e
 orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>anda=null);
 /* ---------- Botões ---------- */
 $('#lista').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.grupo){foca(est.foco===b.dataset.grupo?null:b.dataset.grupo);if(!est.foco)enquadra(tudo(),VISTAS.tres);if(pequena.matches)palco.scrollIntoView({block:'start',behavior:'smooth'})}else if(b){if(pequena.matches)lugar=scrollY;escolhe(itens.find(i=>i.chave===b.dataset.id),true);if(pequena.matches)palco.scrollIntoView({block:'start'})}};
-$('#cores').onclick=e=>{const b=e.target.closest('button');if(b)pinta(b.dataset.cor)};
+// Ao trocar de cor, fica no mesmo ano quando a cor nova também tem esse ano
+$('#cores').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ano=anoDa(CORES.find(c=>c.id===est.cor)),g=iguais(CORES.find(c=>c.id===b.dataset.cor));pinta((g.find(c=>anoDa(c)===ano)||g[0]).id)};
+$('#cor-anos').onclick=e=>{const id=e.target.dataset.cor;if(id){pinta(id);$('#cor-anos [aria-pressed=true]').focus()}};
 /* ---------- Troca de moto ---------- */
 const pega=id=>window.CARENAGENS?.[id]?Promise.resolve():new Promise((ok,erro)=>{const s=document.createElement('script');s.src=(window.VERSAO_MODELO||(i=>i+'.js'))(id);s.onload=ok;s.onerror=()=>{s.remove();erro()};document.head.append(s)});
 let pedido=0,pedida='';
@@ -222,7 +227,7 @@ async function troca(id){
   /* Cada grupo abre e fecha, e os conjuntos têm o botão de ver desmontado */
   const inteira=m.pecas.some(p=>p.conjunto),bts=g=>itens.filter(i=>i.grupo===g).map(i=>`<button data-id="${i.chave}">${i.nomeLado}</button>`).join('');
   $('#lista').innerHTML=[...new Set(m.pecas.map(p=>p.grupo))].map(g=>{const c=m.pecas.find(p=>p.grupo===g).conjunto;const n=itens.filter(i=>i.grupo===g).length;return `<details name="grupo"><summary>${c||!inteira||g==='Tanque e banco'?g:'Carenagens, '+g.toLowerCase()}<span>${n} ${n===1?'peça':'peças'}</span></summary>${c?`<button class="desmonta" data-grupo="${g}" aria-pressed="false">${c}</button>`:''}${bts(g)}</details>`}).join('');
-  $('#cores').innerHTML=CORES.map(c=>`<button data-cor="${c.id}" title="${c.nome}" aria-label="${c.nome}"><i style="background:${c.bola2?`linear-gradient(135deg,${c.bola} 50%,${c.bola2} 50%)`:c.bola}"></i></button>`).join('');
+  $('#cores').innerHTML=CORES.filter(c=>iguais(c)[0]===c).map(c=>{const n=iguais(c)[1]?semAno(c):c.nome;return `<button data-cor="${c.id}" title="${n}" aria-label="${n}"><i style="background:${c.bola2?`linear-gradient(135deg,${c.bola} 50%,${c.bola2} 50%)`:c.bola}"></i></button>`}).join('');
   const cor0=est.cor;pinta(CORES.some(c=>c.id===cor0)?cor0:CORES[0].id);abre();moto.updateMatrixWorld(true);enquadra(tudo(),primeira?VISTAS.tres:null,1.05,true);primeira=false;
   escolhe(itens.find(i=>i.chave===peca)||null);render.shadowMap.needsUpdate=true;pede=true}
 let primeira=true;
