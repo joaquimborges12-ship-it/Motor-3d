@@ -21,7 +21,8 @@ window.JUNTOS_DA_FAMILIA={
   lateral:['visor','rabeta','paralama_dianteiro'],
   visor:['farol','lateral','paralama_dianteiro'],
   paralama_dianteiro:['visor'],
-  rabeta:['lanterna','paralama_traseiro','lateral'],
+  rabeta:['lanterna','rabeta_central','paralama_traseiro','lateral'],
+  rabeta_central:['rabeta','lanterna'],
   paralama_traseiro:['lanterna','rabeta']},
  biz:{
   bico:['capa_farol','paralama_dianteiro','lateral_frente','protetor'],
