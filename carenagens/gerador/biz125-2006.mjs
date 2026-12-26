@@ -22,5 +22,9 @@ poe('r_lanterna_lente','lente_lanterna',B.lanterna(),40);poe('r_lanterna_fundo',
 par('r_lanterna_pisca','vidro',B.piscaT(),50);par('r_lanterna_pisca_fundo','refletor_pisca',B.fundoPiscaT(),16);par('r_lanterna_pisca_lampada','ambar',B.lampadaT(),30);par('r_lanterna_pisca_borda','preto',B.bordaPiscaT(),50);
 poe('paralama_traseiro','fosco',B.paralamaT(),30);poe('suporte_lanterna','fosco',B.suporteLanterna(),40);poe('r_refletor','vermelho_escuro',B.refletorT(),30);poe('r_placa','placa_moto',B.placaMoto());
 pecas.push(solta('r_miolo_farol','preto_fosco',caixa([880,1000,0],[40,40,330],10),40),solta('r_miolo','preto_fosco',B.miolo(),40),solta('r_coluna','preto_fosco',B.coluna(),40),solta('r_fundo_rabeta','preto_fosco',B.fundoRabeta(),40),solta('r_fecho_frente','preto_fosco',B.fechoFrente(),40));
-pecas.push(...restoBiz({poe:solta,sem:/^(pisca_|moldura_tecla|botao|botoes|manete|miolo$)/}));
+pecas.push(solta('r_fundo_janela','preto_fosco',B.fundoJanela(),40),solta('r_tubos_quadro','preto_brilho',B.tubosQuadro(),40));
+const resto=restoBiz({poe:solta,sem:/^(pisca_|moldura_tecla|botao|botoes|manete|miolo$)/});
+/* reservatório do freio a disco: a tampa aparece no recorte da capa */
+for(const p of resto)if(/^r_reservatorio/.test(p.id)){p.mat='fosco';for(let i=0;i<p.pos.length;i+=3){p.pos[i]+=9;p.pos[i+1]+=17;p.pos[i+2]-=8}}
+pecas.push(...resto);
 await grava('biz125-2006',pecas,/^(tampa_lateral|escudo$)/,true);
