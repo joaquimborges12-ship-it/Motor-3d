@@ -15,7 +15,7 @@
 const id=window.MOTO.id,biz=id==='125',carb=id==='100',bros=id==='150'||id==='160'||id==='2009',vareta=id==='2008';
 const OLEO=['Óleo do motor','sempre','Ele é escoado para abrir este lado do motor.'];
 const JUNTA='Junta usada não veda de novo.';
-// O que entra novo toda vez que a tampa do cabeçote da Fan 2009 sai
+// O que entra novo toda vez que a tampa do cabeçote da Bros 150 ou da Fan 2009 sai
 const TAMPA=[['oring_duto_oleo','Entra novo e com óleo sempre que o duto sai.'],['junta_espacador_par','Entra nova sempre que o espaçador sai da tampa.'],['arruela_tampa_lateral','Entra nova se o parafuso lateral da tampa sair.']];
 window.SERVICOS=[
 {id:'oleo',nome:'Troca de óleo',foto:'tela_oleo',alvo:['tela_oleo','bujao_dreno','medidor_oleo'],troca:[],

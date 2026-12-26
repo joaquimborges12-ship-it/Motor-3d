@@ -35,7 +35,6 @@ vela:{"c":[["31916-KRM-841","CPR8EA-9",["Bros 150","Bros 160"]]],"m":[["Folga en
 sensor_o2:{"c":[["36532-KRE-B01","",["Bros 150"]]],"a":[["Sensor, 2009","25 N.m (2,5 kgf.m)"],["Sensor, 2011","15 N.m (1,5 kgf.m)"]],"s":[150]},
 comando:{"c":[["14100-KRE-B00","",["Bros 150"]]],"m":[["Altura do ressalto de admissão, 2009","32,867 a 32,947 mm","32,83 mm"],["Altura do ressalto de escape, 2009","32,754 a 32,834 mm","32,72 mm"],["Altura do ressalto de admissão, 2011","32,787 a 33,027 mm","32,83 mm"],["Altura do ressalto de escape, 2011","32,674 a 32,914 mm","32,72 mm"]],"s":[150]},
 suporte_comando:{"c":[["12210-KRM-840","",["Bros 150"]]],"a":[["Porcas do suporte do comando (4)","32 N.m (3,3 kgf.m)"]],"o":["Passe óleo de motor na rosca e no assento."],"s":[150]},
-oring_suporte:{"c":[["91304-KRM-840","33,5 x 3,0 mm",["Bros 150","Bros 160"]]],"s":[150,160]},
 placa_limitadora:{"c":[["12212-KRM-840","",["Bros 150"]]],"s":[150]},
 balancim_adm:{"c":[["14430-KRM-840","",["Bros 150"]]],"m":[["Diâmetro interno","10,000 a 10,015 mm","10,10 mm"],["Folga entre balancim e eixo","0,013 a 0,043 mm","0,10 mm"]],"s":[150]},
 balancim_esc:{"c":[["14430-KRM-840","",["Bros 150"]]],"m":[["Diâmetro interno","10,000 a 10,015 mm","10,10 mm"],["Folga entre balancim e eixo","0,013 a 0,043 mm","0,10 mm"]],"s":[150]},
