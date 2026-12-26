@@ -168,7 +168,7 @@ function piscasFan(add){
 /* O farol é o da Titan, 9 mm mais baixo e mais estreito embaixo, como na foto da Fan */
 const noFarol=m=>m.move(p=>[p[0],p[1]-9,p[2]*mix(.8,.96,lim((p[1]-785)/150))]);
 export function restoFan160(solta,{banco:alarga=.42}={}){const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a)),baixo=(id,mat,q,a)=>add(id,mat,noFarol(q),a);
-  farol(baixo);painel160(add);piscasFan(add);
+  farol(baixo);painel160(add,{bolha:bolhaFan()});piscasFan(add);
   traseira((id,mat,q,a)=>{if(!/^lanterna|^gancho|^miolo_rabeta|^suporte_placa|^luz_placa/.test(id))add(id,mat,q,a)});lanternaFan(add);const cx=caixaArFan();add('caixa_ar','textura_cg2',cx.corpo,24);add('janela_ar','furo',cx.furo);add('janela_ar_parede','preto',cx.parede);
   /* peças escuras que aparecem por trás e por baixo da caixa: corpo do filtro, mangueira e chicote */
   /* cachimbo encaixado na vela, com o cabo subindo para dentro do quadro */

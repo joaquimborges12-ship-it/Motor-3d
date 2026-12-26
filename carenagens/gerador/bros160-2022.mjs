@@ -7,6 +7,7 @@ import {T160} from './frente-plastico160.mjs';
 import {G,capa22,ladoTanque22,frenteTanque22,bracoRabeta22,paredeBanco22,paredeAba22,aba22,abaInferior22,bico22,lente22,moldura22,paralama22,refletor22,tampaLateral22} from './plasticos160-2022.mjs';
 import {escape160,TROCA_ESC} from './escape160.mjs';
 import {laterais160,TROCA_LAT} from './laterais160.mjs';
+import {painelKre} from './painel160.mjs';
 import {bocal160} from './bocal160.mjs';
 import {traseira160} from './traseira160.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z]; // foto da 2015, das peças que não mudaram
@@ -43,6 +44,10 @@ tr.junta(grade((s,t)=>{const v=mix(384,535,s),u=curva([[384,1194],[430,1202],[47
 poe('tras_farol','fosco',tr);
 {const pf=new Malha();for(const s of [1,-1]){const c=G(1308,541,96);pf.junta(allen([c[0],c[1],(c[2]-1)*s],[0,0,s],5))}poe('paraf_tras_farol','preto',pf)}
 
+/* Tampa preta do bloco do farol, da chapa atrás do painel até a beirada de cima do vidro: de cima não se vê o refletor */
+{const c=[[1350,452,0],[1343,446.5,39],[1332,439.5,72],[1317.5,430,97]].map(p=>G(...p)),f=i=>curva(c.map(p=>[p[2],p[i]])),fx=f(0),fy=f(1);
+ pecas.push(solta('r_tampa_farol','preto_fosco',grade((s,t)=>{const a=mix(-1,1,t),z=a*mix(88,99,s),q=Math.min(97,Math.abs(z)),x1=fx(q)-3,y1=fy(q)+5,x0=1090,y0=1088;return [mix(x0,x1,s),mix(y0,y1,s)+Math.sin(s*Math.PI)*-6,z]},14,30),40))}
+
 /* ---------- Para-lama dianteiro ---------- */
 poe('paralama_dianteiro','pintura2',paralama22(T160.map(l=>l.map(q=>p3(...q)))),42);
 
@@ -50,5 +55,5 @@ poe('paralama_dianteiro','pintura2',paralama22(T160.map(l=>l.map(q=>p3(...q)))),
 pecas.push(solta('r_parede_banco','preto',paredeBanco22()));
 const sobe=x=>18+3*lim((200-x)/550),Ya=(u,v)=>Y(u,v)+sobe(X(u)),pa=(u,v,z)=>[X(u),Ya(u,v),z];
 traseira160({X,Y:Ya,E,p3:pa,poe,par,braco:bracoRabeta22(),lentePlana:true});
-pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,apoioGarupa:false,escora:false,piscas:[['f',G(1262,403,200).slice(0,2),132,1],['t',[X(137),Ya(137,219)],104,-1]]}).filter(p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id)),...[...laterais160(),...escape160(p3).map(([id,mat,m,a])=>[id,mat,m.move(p=>[p[0],p[1]+12*suave(500,250,p[0]),p[2]]),a])].map(a=>solta(...a)));
+pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,apoioGarupa:false,escora:false,mangueiras:'cima',guidaoMat:'fundido_liso',mesaMat:'fundido_liso',piscas:[['f',G(1262,403,200).slice(0,2),132,1],['t',[X(137),Ya(137,219)],104,-1]]}).filter(p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id)&&!/^r_(painel|visor_painel)$/.test(p.id)),...[...painelKre({centro:[1008,1090],inclina:-.82,aba:'reta',fundo:74}),...laterais160(),...escape160(p3).map(([id,mat,m,a])=>[id,mat,m.move(p=>[p[0],p[1]+12*suave(500,250,p[0]),p[2]]),a])].map(a=>solta(...a)));
 await grava('bros160-2022',pecas,/^aba|^tampa_lateral|^bico|^tanque$/,true);

@@ -1,5 +1,6 @@
 // Frente da Bros 160 de 2015 a 2021 peça por peça: guidão e comandos, suspensão, roda e freio.
 // Divisão das peças: desenhos do catálogo. Formas e medidas de fora: fotos de estúdio e de detalhe. O que fica dentro do cubo e da bengala é estimado.
+import {painelKre} from './painel160.mjs';
 import {tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,suave,curva,soma,sub,uni,cruz} from './geo.mjs';
 import {G} from './resto.mjs';
 const TAU=2*Math.PI,LD=[1,-1],Zd=[0,0,1];
@@ -140,10 +141,7 @@ export function frente160(){
 
   /* ================= Painel e chave ================= */
   {const X0=[1010,1118],pq=-.80,pl=(x,y,z)=>[X0[0]+x*Math.cos(pq)-y*Math.sin(pq),X0[1]+x*Math.sin(pq)+y*Math.cos(pq),z],de=m=>m.move(p=>pl(-p[2],p[1],p[0]));
-    const cp=contorno(esp([[0,49],[34,46],[62,37],[82,20,1],[84,2],[72,-24,1],[46,-42,1],[0,-43]]),5),tl=contorno(esp([[0,33],[34,31],[60,25],[70,16,1],[70,2],[62,-14,1],[34,-14],[0,-14]]),5);
-    add('painel','preto',J(de(placa(cp.map(p=>[p[0]*.97,p[1]*.97]),-34,0,{ch:7})),de(chapa(cp,[tl],-2,9)),de(grade((u,v)=>{const w=mix(-1,1,v),x=w*80,y=curva([[0,49],[.45,46],[.8,37],[1,22]])(Math.abs(w));return [x,y-2+u*3,8+u*16*(1-w*w*.8)]},4,40)),de(caixa([-34,-27,9.5],[42,9,2.5],1))),40);
-    add('painel_botoes','botao',J(de(caixa([-44,-27,11],[17,6,3],1)),de(caixa([-24,-27,11],[17,6,3],1))));add('painel_selo','aco_escuro',de(caixa([14,-27,9.5],[17,17,2],.8)));
-    const v=chapa(tl.map(p=>[p[0]*1.02,p[1]*1.02]),[],0,1);v.uv=v.v.map(p=>[(p[0]+74)/148,(p[1]+18)/54]);add('visor_painel','visor_160',de(v.move(p=>[p[0],p[1],p[2]+1.5])),40);
+    for(const p of painelKre({centro:[X0[0]-10,X0[1]-16],inclina:pq,fundo:52}))add(...p);
     add('suporte_painel','preto',J(...LD.map(q=>tubo([pl(26,10,52*q),[1032,1060,50*q],[1030,1012,40*q]],5,{lados:12}))));
     const kt=F(-34,32);add('chave_corpo','preto',J(torno(F(-34,32),cima,[[22,-60],[24,-58],[24,-30],[21.8,-28],[21.8,5],[20,8],[9,8],[8,5],[0,5]],40),caixa([0,0,0],[36,30,40],4).move(p=>F(6+p[1],36+p[0],p[2]))));
     add('chave_miolo','zinco',torno(kt,cima,[[8,4],[8,8],[7,9],[0,9]],28));
