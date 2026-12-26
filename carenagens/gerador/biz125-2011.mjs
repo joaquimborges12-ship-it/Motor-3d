@@ -1,0 +1,28 @@
+// Honda Biz 125, carenagem de 2011 a 2017. Gera ../biz125-2011.js
+import {nova,grava} from './base.mjs';
+import {restoBiz} from './resto-biz.mjs';
+import * as B from './plasticos-biz.mjs';
+const {pecas,poe,par,solta}=nova();
+par('tampa_lateral','lateral',B.lateral(),30);
+poe('escudo','pintura',B.escudo(),30);
+par('pisca_lente','vidro',B.pisca(),50);
+par('pisca_fundo','cromo',B.pisca(16,-6),24);
+poe('protetor','fosco',B.protetor(),30);
+poe('interna','fosco',B.interna(),30);
+poe('capa_farol','bico',B.capaFarol(),30);
+poe('farol_lente','vidro',B.lenteFarol(),50);
+poe('farol_refletor','cromo',B.lenteFarol(28),24);
+poe('capa_tras','fosco',B.capaTras(),30);
+poe('visor','visor_ponteiro',B.vidroPainel(),50);
+poe('paralama_dianteiro','pintura2',B.paralamaD(),30);
+poe('paralama_dentro','fosco',B.paralamaDentro(),40);
+poe('banco','banco',B.bancoBiz(),40);
+poe('lanterna_lente','lente_lanterna',B.lanterna(),40);
+par('lanterna_lado','lente_vermelha',B.lanternaLado(),40);
+poe('tampa_rabeta','fosco',B.tampaRabeta(),40);
+poe('alca','preto',B.alca(),50);
+poe('paralama_traseiro','fosco',B.paralamaT(),30);
+poe('placa','placa_moto',B.placaMoto());
+par('capa_quadro','fosco',B.capaQuadro(),30);
+pecas.push(...restoBiz({poe:solta}));
+await grava('biz125-2011',pecas,/^tampa_lateral/,true);
