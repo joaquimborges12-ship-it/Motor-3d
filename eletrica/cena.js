@@ -16,7 +16,7 @@ const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor
 /* ---------- Cores dos fios e materiais ---------- */
 const CORES={preto:'#1c1d1f',branco:'#f7f7f4',vermelho:'#d8201a',verde:'#12803c',azul:'#1c49b8',azul_claro:'#57b4ea',verde_claro:'#7fd13b',amarelo:'#f6cf1b',laranja:'#f07d1a',marrom:'#7a4a24',rosa:'#ee7fae',cinza:'#8b9095',violeta:'#7b3fa8'};
 /* [cor, aspereza, metal]; os nomes são os mesmos de carenagens.js */
-const MAT={plastico:['#26282b',.48,0],preto:['#1d1f21',.44,0],preto_fosco:['#222426',.6,0],borracha:['#1a1b1c',.75,0],metal:['#c3c6c9',.25,1],inox:['#cfd3d6',.24,1],zinco:['#c9c6b8',.3,1],fundido:['#b9bbbc',.48,.9],aco_escuro:['#6d6a66',.42,.9],cromado:['#e6e9eb',.08,1],polido:['#dcdfe1',.2,1],bateria:['#3b3e42',.5,0],vermelho:['#c4201c',.45,0],verde:['#1b7d45',.45,0],azul:['#2456b8',.45,0],branco:['#eceeee',.45,0],cinza:['#84898d',.5,0],amarelo:['#e8bd1c',.45,0],marrom:['#6b4326',.55,0],cobre:['#b8632f',.35,.9],fusivel:['#3f7fc4',.3,0],fusivel2:['#c8362c',.3,0],lente_ambar:['#f07a14',.2,0],lente_vermelha:['#b8101a',.2,0],visor:['#e9ebec',.3,0],lampada:['#fbf7e6',.2,0],vidro:['#dfe7ea',.1,0],cristal:['#eef3f5',.1,0]};
+const MAT={plastico:['#26282b',.48,0],preto:['#1d1f21',.44,0],preto_fosco:['#222426',.6,0],borracha:['#1a1b1c',.75,0],metal:['#c3c6c9',.25,1],inox:['#cfd3d6',.24,1],zinco:['#c9c6b8',.3,1],fundido:['#b9bbbc',.48,.9],aco_escuro:['#6d6a66',.42,.9],cromado:['#e6e9eb',.08,1],polido:['#dcdfe1',.2,1],bateria:['#3b3e42',.5,0],vermelho:['#c4201c',.45,0],verde:['#1b7d45',.45,0],azul:['#2456b8',.45,0],branco:['#eceeee',.45,0],natural:['#e4dfcf',.5,0],cinza:['#84898d',.5,0],amarelo:['#e8bd1c',.45,0],marrom:['#6b4326',.55,0],cobre:['#b8632f',.35,.9],fusivel:['#3f7fc4',.3,0],fusivel2:['#c8362c',.3,0],lente_ambar:['#f07a14',.2,0],lente_vermelha:['#b8101a',.2,0],visor:['#e9ebec',.3,0],lampada:['#fbf7e6',.2,0],vidro:['#dfe7ea',.1,0],cristal:['#eef3f5',.1,0]};
 const material=n=>{const [cor,roughness,metalness]=MAT[n]||MAT.plastico;return new T.MeshPhysicalMaterial({color:cor,roughness,metalness,side:T.DoubleSide,envMapIntensity:1.1})};
 /* Vidro: quase nada de frente e mais forte na beirada, para a moto se ler pelo contorno */
 const vidro=(forca,cor='#5f6a72',meio='.05',beira='.6')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
@@ -79,8 +79,8 @@ function monta(modelo,traco,listaFios){
     if(d.id[0]==='f'){m.renderOrder=5;continue}
     const nome=d.id.slice(2).split('__')[0];if(!pecas.has(nome))pecas.set(nome,{nome,tipo,ms:[],acesa:true});m.userData={nome,material:m.material};pecas.get(nome).ms.push(m)}
   bruto=null;
-  for(const f of listaFios){const t=traco.fios?.[f.id];if(!t)continue;const raio=(t.raio||1)/1000,linha=linhaLisa(t.pontos.map(mm)),g=tubo(linha,raio),m=new T.Mesh(g,materialFio(f.cores,raio)),b=new T.Mesh(g,beirada(raio)),clara=CLARAS.has(f.cores[0]);
-    b.visible=false;m.userData={fio:f.id,material:m.material};moto.add(m,b);fios.set(f.id,{id:f.id,m,b,linha,clara,estado:'solto'})}
+  for(const f of listaFios){const t=traco.fios?.[f.id];if(!t)continue;const raio=Math.max(t.raio||1,f.grosso?3:0)/1000,grosso=f.grosso?1.7:1,linha=linhaLisa(t.pontos.map(mm)),g=tubo(linha,raio),m=new T.Mesh(g,materialFio(f.cores,raio)),b=new T.Mesh(g,beirada(raio)),clara=CLARAS.has(f.cores[0]);
+    b.visible=false;m.userData={fio:f.id,material:m.material};moto.add(m,b);fios.set(f.id,{id:f.id,m,b,linha,clara,grosso,estado:'solto'})}
   for(const c of traco.capas||[]){const m=new T.Mesh(tubo(linhaLisa(c.pontos.map(mm)),(c.raio||5)/1000,12),FUNDO);m.renderOrder=5;moto.add(m)}
   for(const [k,p] of [...Object.entries(traco.pinos||{}),...Object.entries(traco.emendas||{})])pinos.set(k,mm(p));
   toque=[...pecas.values()].flatMap(p=>p.ms);moto.updateMatrixWorld(true)}
@@ -93,7 +93,7 @@ function pinta(aceso,escolhido,foco){anima=false;const marcados=new Set([].conca
   for(const p of pecas.values()){const on=!aceso||aceso.pecas.has(p.nome)||marcados.has(p.nome);p.acesa=on;for(const m of p.ms){m.material=on?m.userData.material:APAGADA;m.renderOrder=on?0:4;m.children.slice().forEach(c=>m.remove(c));if(marcados.has(p.nome)){const c=new T.Mesh(m.geometry,CONTORNO);c.raycast=()=>{};m.add(c)}}}
   for(const f of fios.values()){const a=aceso?.fios.get(f.id),eu=marcados.has(f.id),u=f.m.userData.material.uniforms;
     const fraco=a&&foco&&!foco.has(f.id);u.palido.value=fraco?.72:0;f.estado=a||eu?'aceso':aceso?'apagado':'solto';f.m.material=f.estado==='apagado'?FIO_APAGADO:f.m.userData.material;f.m.renderOrder=f.estado==='apagado'?4:0;f.b.visible=f.estado==='aceso'&&!fraco;
-    const w=f.b.material.uniforms;w.c.value=f.clara?GRAFITE:BRANCO;w.sobra.value=f.clara?.8:eu?2:1.8;u.min_.value=w.min_.value=eu?3.2:fraco?1.4:f.estado==='aceso'?2.5:1.1;
+    const w=f.b.material.uniforms;w.c.value=f.clara?GRAFITE:BRANCO;w.sobra.value=f.clara?.8:eu?2:1.8;u.min_.value=w.min_.value=(eu?3.2:fraco?1.4:f.estado==='aceso'?2.5:1.1)*f.grosso;
     u.modo.value=a&&!a.parado&&!fraco?a.sinal?3:a.alternada?2:1:0;u.sentido.value=a?.sentido||1;if(u.modo.value)anima=true}
   pede=true}
 

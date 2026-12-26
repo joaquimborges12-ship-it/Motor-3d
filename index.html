@@ -7,15 +7,15 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=c4384f80">
-<link rel="stylesheet" href="estilo.css?v=fd219bab">
+<link rel="stylesheet" href="topo.css?v=28e89475">
+<link rel="stylesheet" href="estilo.css?v=1b6b835f">
 <link rel="stylesheet" href="comandos.css?v=047ca68c">
-<link rel="stylesheet" href="treino.css?v=34dc0bfd">
-<link rel="stylesheet" href="diagnostico.css?v=891b89d7">
-<link rel="stylesheet" href="cliente.css?v=daa5117b">
-<link rel="stylesheet" href="passo.css?v=159526b1">
+<link rel="stylesheet" href="treino.css?v=173043be">
+<link rel="stylesheet" href="diagnostico.css?v=942711f3">
+<link rel="stylesheet" href="cliente.css?v=09cbc99e">
+<link rel="stylesheet" href="passo.css?v=35f25942">
 <link rel="stylesheet" href="ficha.css?v=407cc301">
-<link rel="stylesheet" href="desmonta.css?v=ed0528fb">
+<link rel="stylesheet" href="desmonta.css?v=201c7d8c">
 <script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
@@ -226,7 +226,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=941dfbe8"><\/script><script src="textos-pecas-125.js?v=ea68abd7"><\/script><script src="textos-injecao-125.js?v=1788be93"><\/script><script src="ficha-125.js?v=b5ddc87f"><\/script><script src="passos-125.js?v=bc7f835d"><\/script>',
   150:'<script src="motor-modelo.js?v=25198e42"><\/script><script src="textos-pecas.js?v=9287d6ca"><\/script>'+(MOTO.carburador?'<script src="textos-injecao-ks.js?v=9006ec3f"><\/script>':'<script src="textos-injecao.js?v=5fc7457c"><\/script>')+'<script src="ficha-150.js?v=0da6baba"><\/script><script src="passos-150.js?v=a4b5375d"><\/script><script src="versoes-150.js?v=7c24a55b"><\/script>',
   160:'<script src="motor-modelo-160.js?v=b16a5232"><\/script><script src="textos-pecas-160.js?v=037504fd"><\/script><script src="textos-injecao-160.js?v=f3ce9903"><\/script><script src="ficha-160.js?v=2a1f4928"><\/script><script src="passos-160.js?v=ecca93ab"><\/script>'
-}[MOTO.id]+'<script src="nomes.js?v=0ae86b05"><\/script><script src="injecao-painel.js?v=9757b5b2"><\/script>'+(MOTO.id<150||MOTO.carburador?'<script src="alimentacao.js?v=c6bd7ffb"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=d8986297"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=0cf0698e"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=b7aec580"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=51b741bc"><\/script><script src="textos-diagnostico.js?v=aaf03004"><\/script><script src="diagnostico.js?v=829f642a"><\/script><script src="trocas.js?v=167aaa26"><\/script><script src="cliente.js?v=a22b175e"><\/script><script src="passo.js?v=5ebf17d0"><\/script><script src="ficha.js?v=a3b5b5f9"><\/script><script src="desmonta.js?v=6fad3392"><\/script><script src="queima.js?v=9b489e69"><\/script><script src="app.js?v=6f78bbb2"><\/script><script src="comandos.js?v=b63c4ef4"><\/script>');
+}[MOTO.id]+'<script src="nomes.js?v=0ae86b05"><\/script><script src="injecao-painel.js?v=9757b5b2"><\/script>'+(MOTO.id<150||MOTO.carburador?'<script src="alimentacao.js?v=c6bd7ffb"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=d8986297"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=0cf0698e"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=b7aec580"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=acb2f6ac"><\/script><script src="textos-diagnostico.js?v=aaf03004"><\/script><script src="diagnostico.js?v=829f642a"><\/script><script src="trocas.js?v=167aaa26"><\/script><script src="cliente.js?v=a22b175e"><\/script><script src="passo.js?v=5ebf17d0"><\/script><script src="ficha.js?v=a3b5b5f9"><\/script><script src="desmonta.js?v=6fad3392"><\/script><script src="queima.js?v=9b489e69"><\/script><script src="app.js?v=6f78bbb2"><\/script><script src="comandos.js?v=b63c4ef4"><\/script>');
 </script>
 </body>
 </html>

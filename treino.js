@@ -61,12 +61,12 @@ function capa(){
   cria('h2',painel,'Treinamento');cria('p',painel,'Tudo aqui usa o motor da '+MOTO.nome+'. Para treinar com outra moto, toque no nome da moto, no alto da página.','t-sub');
   const g=cria('div',painel,null,'t-capa');
   const c=cria('section',g);foto(c,'inicio-func');cria('h3',c,'Ache a peça no motor');cria('p',c,'O site diz o nome e você toca na peça, no motor em 3D. São 10 peças por rodada.');
+  const r=['facil','dificil'].map(k=>nota('ache',k)&&(k==='facil'?'Fácil: ':'Difícil: ')+Math.round(nota('ache',k)*10)+' de 10').filter(Boolean);cria('small',c,r.length?'Seu recorde. '+r.join('. '):'Difícil sorteia entre '+todas.length+' peças.');
   const d=cria('div',c,null,'t-botoes');
   for(const [k,n] of [['facil','Fácil'],['dificil','Difícil']]){botao(d,n,k==='facil'?'principal':'',()=>vaiPara('ache/'+k))}
-  const r=['facil','dificil'].map(k=>nota('ache',k)&&(k==='facil'?'Fácil: ':'Difícil: ')+Math.round(nota('ache',k)*10)+' de 10').filter(Boolean);cria('small',c,r.length?'Seu recorde. '+r.join('. '):'Difícil sorteia entre '+todas.length+' peças.');
   for(const [t,f] of [['vendedor','conjunto-0'],['mecanico','conjunto-2']]){const x=TRILHAS[t],s=cria('section',g),n=feitas(t),tot=x.etapas.length;
     foto(s,f);cria('h3',s,x.nome);cria('p',s,x.texto);
-    const b=cria('div',s,null,'t-botoes');botao(b,n?n===tot?'Rever as etapas':'Continuar':'Começar','principal',()=>vaiPara(t));barra(s,n/tot,n+' de '+tot+' etapas completas')}
+    barra(s,n/tot,n+' de '+tot+' etapas completas');const b=cria('div',s,null,'t-botoes');botao(b,n?n===tot?'Rever as etapas':'Continuar':'Começar','principal',()=>vaiPara(t))}
   const p=cria('p',painel,semGuardar?'Este navegador não deixou guardar o progresso. Saia da navegação privada para guardar.':'O progresso fica guardado só neste aparelho, separado para cada moto.','nota');
   if(Object.keys(objeto(le()[MOTO.id])).length){const z=botao(p,'Zerar o progresso desta moto','t-zera',()=>{if(z.dataset.certeza){const t=le();delete t[MOTO.id];grava(t);app.refaz()}else{z.dataset.certeza=1;z.textContent='Tocar de novo para zerar'}})}}
 
