@@ -121,11 +121,12 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
 
   /* ---------- Piscas: corpo preto em gota, lente clara, lâmpada âmbar ---------- */
   for(const s of LD)for(const [n,q,z,d] of piscas){
-    const c=[...q,(z+66)*s],gt=contorno(serie==='150'?[[-32,-15],[0,-18],[30,-16],[34,0],[30,16],[0,18],[-32,15],[-35,0]]:[[-34,-3],[-20,-17],[6,-22],[30,-17],[42,0],[32,15],[8,20],[-18,15]],2.2),N=gt.length,em1=(q,x)=>[c[0]+d*x,c[1]+q[1],c[2]+q[0]*s];
-    add('pisca_haste_'+n+s,'preto',J(tubo([[c[0]-d*22,c[1],(z-30)*s],[c[0]-d*16,c[1],(z+6)*s],[c[0]-d*12,c[1],(z+36)*s]],q=>mix(13,9,q),{lados:20}),
-      grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.62;return em1([q[0]*k+(1-k)*-6,q[1]*k],-34*Math.sin(a*Math.PI/2)-2)},14,N),grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=mix(1,.9,a);return em1([q[0]*k,q[1]*k],-2+(a>.5?-1:1.5))},3,N)),50);
-    add('pisca_fundo_'+n+s,'cromo',grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.92*(1-a*.96);return em1([q[0]*k,q[1]*k],-1-17*Math.sin(a*Math.PI/2))},8,N),50);
-    add('pisca_lente_'+n+s,lentePisca,grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.75;return em1([q[0]*k*.99,q[1]*k*.99],26*Math.sin(a*Math.PI/2)**1.1)},14,N),50);
+    const novo=serie==='160',c=[...q,(z+66)*s],gt=novo?contorno([[-34,3,1],[-27,11],[-8,18.5,1],[10,17],[38,-1,1],[22,-13],[8,-19,1],[-17,-18],[-31,-9,1]],2):contorno([[-32,-15],[0,-18],[30,-16],[34,0],[30,16],[0,18],[-32,15],[-35,0]],2.2),N=gt.length,em1=(q,x)=>[c[0]+d*x,c[1]+q[1],c[2]+q[0]*s];
+    add('pisca_haste_'+n+s,'preto',J(tubo([[c[0]-d*22,c[1],(z-30)*s],[c[0]-d*16,c[1],(z+6)*s],[c[0]-d*12,c[1],(z+36)*s]],q=>novo?mix(13,10,q)-1.6*(q>.72&&Math.round(q*60)%3===0):mix(13,9,q),{lados:20,passo:novo?3:14}),
+      grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.62;return em1([q[0]*k+(1-k)*-6,q[1]*k],-34*Math.sin(a*Math.PI/2)-2)},14,N),grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=mix(1,.9,a);return em1([q[0]*k,q[1]*k],-2+(a>.5?-1:1.5))},3,N)),novo?38:50);
+    /* espelho do fundo, com nervuras em pé na serie 160, e lente: na 160 em losango facetado, com a face da frente chata */
+    add('pisca_fundo_'+n+s,'cromo',novo?grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.94*(1-a),x=q[0]*k,y=q[1]*k;return em1([x,y],-1-15*Math.sin(a*Math.PI/2)+1.5*Math.min(1,a*4)*Math.abs(((x+60)/4.4)%1*2-1))},34,N):grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.92*(1-a*.96);return em1([q[0]*k,q[1]*k],-1-17*Math.sin(a*Math.PI/2))},8,N),novo?12:50);
+    add('pisca_lente_'+n+s,lentePisca,novo?grade((a,b)=>{const q=gt[Math.round(b*N)%N],[k,x]=[[.99,0],[.985,6],[.95,11],[.7,20],[.62,21.5],[.3,22.5],[0,22.8]][Math.round(a*6)];return em1([q[0]*k,q[1]*k],x)},6,N):grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.75;return em1([q[0]*k*.99,q[1]*k*.99],26*Math.sin(a*Math.PI/2)**1.1)},14,N),novo?24:50);
     add('pisca_lampada_'+n+s,'ambar',torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[6,-6],[6,0],[9.5,6],[9.5,13],[6,19],[0,21]],20))}
 
   /* ---------- Quadro ---------- */

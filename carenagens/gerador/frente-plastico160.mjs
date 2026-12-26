@@ -1,44 +1,48 @@
 // Carenagem do farol da Bros 160 de 2015 a 2021, moldura preta e farol. Medidas: foto lateral oficial (u,v em px) e fotos das peças soltas vistas de frente (z em mm).
 import {casco} from './casco.mjs';
-import {Malha,torno,cil,mix,curva,grade} from './geo.mjs';
+import {vidro,espelho,capa} from './farol.mjs';
+import {Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
+/* As larguras saem da foto de frente do farol completo (câmera achada pelos pontos do meio): na frente a peça é larga em cima, faz cintura e abre de novo na aba de trás (H, H2) */
 export function bico160(p3){
-  const v={U0:[719,161,0],U1:[713,157.5,45],U2:[704,152,88],U3:[695.5,147,98],U4:[684.5,141,105],U5:[675,136,106],T:[671.5,139.5,127],
-    M0:[731.5,172.5,0],M1:[723,169,46],M2:[713,164.2,90],L0:[742,188,0],L1:[730,182.5,45],L2:[719.5,177.4,88],
-    K4:[684,149.5,129],K3:[700,161,121],K2:[716,176,114],B4:[669.5,148,131],B3:[674,160,135],S:[684,162,136],O1:[680,173,139.5],O2:[695,179.5,141],O3:[709,187,139],O4:[718,198,130],O5:[727,214,114],O6:[732.5,231,97],
-    E4:[725,187,101],E5:[733,200,93],E6:[740,215,85],E7:[743.5,232,76],E8:[743,243,72],C3:[713,182.5,129],C4:[722.5,193,116],C5:[730.5,206,101],C6:[736.8,221,90],C7:[739.5,237,81],
-    R2:[686,188,132],R3:[697,207,122],R4:[710,219,109],N:[717,228,111],H:[699,232,103],H2:[704,240.5,97],G1:[718,244.5,92],T0:[736,249,76]};
+  const v={U0:[719,161,0],U1:[713,157.5,45],U2:[704,152,84],U3:[695.5,147,96],U4:[684.5,141,105],U5:[675,136,111],T:[671.5,139,138],
+    M0:[731.5,172.5,0],M1:[723,169,46],M2:[713,164.2,88],L0:[742,188,0],L1:[730,182.5,45],L2:[719.5,177.4,86],
+    K4:[684,149.5,128],K3:[700,161,118],K2:[716,176,111],B4:[669.5,148,147],B3:[674,160,153],S:[684,162,149],O1:[680,173,156],O2:[695,179.5,150],O3:[709,187,137.5],O4:[718,198,123],O5:[727,214,104],O6:[732.5,231,88],
+    E4:[725,187,103],E5:[733,200,89.5],E6:[740,215,76],E7:[743.5,232,71.5],E8:[743,243,70.5],C3:[713,182.5,117],C4:[722.5,193,108],C5:[730.5,206,95],C6:[736.8,221,81],C7:[739.5,237,75.5],
+    R2:[686,188,150],R3:[697,207,128],R4:[710,219,106],N:[717,227,95],H:[699,232,120],H2:[704,240.5,117],G1:[718,244.5,94],T0:[736,249,74]};
   const pontos=Object.fromEntries(Object.entries(v).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
-  return casco({pontos,espelha:true,meio:1.6,nivel:4,aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
+  return casco({pontos,espelha:true,meio:.7,nivel:4,aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
     faces:['U0 U1 M1 M0','M0 M1 L1 L0','U1 U2 M2 M1','M1 M2 L2 L1','M2 K3 K2 L2','U2 U3 K3 M2','U3 U4 K4 K3','U4 U5 T K4','T B4 S K4','B4 B3 S','B3 O1 O2 S','K4 S O2 K3','K3 O2 O3 K2','O1 R2 O2','O2 R2 R3 O3','O3 R3 R4 O4','O4 R4 N O5','R4 H H2 N','N H2 G1 O6','O5 N O6','O6 G1 T0 C7','K2 C3 E4','K2 O3 C3','C3 O3 O4 C4','C3 C4 E4','C4 O4 O5 C5','C5 O5 O6 C6','C6 O6 C7','E4 C4 C5 E5','E5 C5 C6 E6','E6 C6 C7 E7','E7 C7 T0 E8'].map(s=>s.split(' ')),
-    vincos:[[['T','K4','K3','K2'],2.4],[['O1','O2','O3'],3],[['O3','O4'],2],[['O4','O5'],1.2],[['K2','C3','C4','C5','C6','C7'],1.8]],
-    cantos:{U0:2,U2:1,U5:3,T:1.5,L0:3,K2:1.6,O1:2.5,H:2,R4:1.2,H2:1,T0:1,E8:1}});
+    vincos:[[['T','K4','K3','K2'],2.4],[['O1','O2','O3'],2.6],[['O3','O4'],1.6],[['O4','O5','O6'],1],[['K2','C3','C4','C5','C6','C7'],1.8],[['R4','N','G1'],1]],
+    cantos:{U0:2,U2:1,U5:3,T:2,L0:3,K2:1.6,O1:2.5,H:2.6,R4:1.6,H2:2,T0:1.4,E8:1}});
 }
-const L=s=>s.split(',').map(f=>f.trim().split(' '));
-/* Para-brisa preto: placa do meio e duas abas, com a base escondida embaixo do bico */
+const L=s=>s.split(',').map(f=>f.trim().split(' ')),pts=(p3,o)=>Object.fromEntries(Object.entries(o).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
+/* Para-brisa preto: placa do meio quase plana, chanfro em volta e duas faces dos lados; a base fica escondida embaixo do bico */
 export function tela160(p3){
-  const v={A0:[687,120.8,0],A1:[684,121.8,50],A2:[680.5,126,79],A3:[677.5,133,98],M0:[704.5,137.5,0],M1:[698.5,139,60],M2:[688.5,140.5,91],B0:[717.5,163.5,0],B1:[711.5,160,46],B2:[703,154.5,86],B3:[694.5,149.5,96],B4:[684,143.5,103],B5:[675,138.5,104.5]};
-  return casco({pontos:Object.fromEntries(Object.entries(v).map(([k,[a,b,z]])=>[k,p3(a,b,z)])),espelha:true,meio:.7,nivel:4,aba:5,fora:()=>[1,.4,0],
-    faces:L('A0 A1 M1 M0,M0 M1 B1 B0,A1 A2 M2 M1,M1 M2 B3 B2,M1 B2 B1,A2 A3 B4 M2,A3 B5 B4,M2 B4 B3'),vincos:[[['A1','M1','B2'],2.6],[['A2','M2','B4'],1]],cantos:{A3:1.6,B5:2,B0:2,A1:1.4,A0:1}});
+  const v={a0:[683,119.2,0],a1:[679.3,129.5,96],a2:[675.5,136.5,109],a3:[702,155.5,83],a4:[719,164,0],d0:[687.5,121.8,0],d1:[683.5,130.5,90],m0:[701.5,135.5,0],m1:[694.5,140.5,84],d3:[706,151.5,77],d4:[716.5,158.5,0]};
+  return casco({pontos:pts(p3,v),espelha:true,meio:.5,nivel:4,aba:5,fora:()=>[1,.4,0],faces:L('a0 a1 d1 d0,d0 d1 m1 m0,m0 m1 d3 d4,d3 a3 a4 d4,a1 a2 m1 d1,a2 a3 d3 m1'),
+    vincos:[[['d0','d1'],2],[['d1','m1','d3'],2.6],[['d3','d4'],2]],cantos:{a0:2.6,a1:3,a2:3,a3:2,a4:2,d1:2,d3:2,d0:1,d4:1.5}});
 }
-/* Lente, com o mesmo contorno da janela do bico descontado o friso preto */
-const lente={t0:[741.2,190.5,0],t1:[730.5,186.3,42],t2:[721.5,181.8,80],t3:[718,180.5,104],e5:[733,202,87],e6:[740,216.5,79],e7:[744.3,233,71],e8:[745.5,244,62],b0:[750.5,248,0],b1:[749,247,34]};
-export function lente160(p3){
-  const v={...lente,m0:[752.3,212,0],m1:[748,210.5,46],m2:[736.5,206,76],l0:[755.4,230,0],l1:[752.8,229.5,40],l2:[746.3,228,64]};
-  return casco({pontos:Object.fromEntries(Object.entries(v).map(([k,[a,b,z]])=>[k,p3(a,b,z)])),espelha:true,nivel:3,aba:2,fio:.4,fora:()=>[1,0,0],
-    faces:L('t0 t1 m1 m0,t1 t2 m2 m1,t2 t3 e5 m2,m0 m1 l1 l0,m1 m2 l2 l1,m2 e5 e6 l2,l0 l1 b1 b0,l1 l2 e8 b1,l2 e6 e7 e8'),cantos:{t0:2,t3:2.5,e8:1.2},meio:0});
-}
-/* Friso preto em volta da lente e queixo embaixo dela */
+/* Lente, com o mesmo contorno da janela do bico descontado o friso preto: lados com cintura e base em V */
+const vidro160=p3=>vidro(Object.fromEntries(Object.entries({
+  c:[[741.2,190.5,0],[747.5,202,0],[752.3,214,0],[755.2,229,0],[753.8,241,0],[750.5,250,0]],
+  a:[[733.6,187.3,31],[742,199.6,30],[750,211.8,27],[754,227,23],[752.8,239.4,21],[749.9,248,20]],
+  b:[[724.2,183.4,66],[733.8,195.6,60],[744,207.6,54],[749.8,223,46],[749.8,236.6,41],[748.4,245.6,40]],
+  e:[[718,180.5,102],[726,191,91],[733,202,81],[740,216.5,69],[744.3,233,61.5],[745.5,243.5,59.5]]}).map(([k,l])=>[k,l.map(q=>p3(...q))])));
+export const lente160=p3=>vidro160(p3).lente();
+/* Friso preto em volta da lente, com a mesma largura, e queixo em V com o parafuso no meio e as estrias dos lados */
 export function friso160(p3){
-  const fora={a0:[740.5,187.2,0],a1:[729,182.6,45],a2:[718.5,177.6,88],a3:[712.6,177,112],a4:[721,188,99.5],a5:[729,201,91.5],a6:[736,216,83.5],a7:[739.5,232.5,74.5],a8:[740,244,70]};
-  const dentro={c0:[740,191.2,0],c1:[729.3,187,42],c2:[720,182.6,79],c3:[716.8,181.8,101],c4:[724.5,189.5,95],c5:[731.8,202.5,86],c6:[738.6,217,78],c7:[743,233,70],c8:[744.5,245,61.5]};
-  const q={d0:[750.3,248.6,0],d1:[748.8,247.8,34],f0:[750.4,252.5,0],f1:[748.3,251,36],f2:[743,248,66],g0:[741,264,0],g1:[738,259.5,36],g2:[733,252,66]};
-  const pts=o=>Object.fromEntries(Object.entries(o).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
-  const anel=casco({pontos:pts({...fora,...dentro}),espelha:true,nivel:3,aba:4,fio:.5,fora:()=>[1,.2,0],faces:L('a0 a1 c1 c0,a1 a2 c2 c1,a2 a3 c3 c2,a3 a4 c4 c3,a4 a5 c5 c4,a5 a6 c6 c5,a6 a7 c7 c6,a7 a8 c8 c7'),cantos:{a0:2,c0:2,a3:2.5,c3:2.5}});
-  const queixo=casco({pontos:pts({...q,a8:fora.a8,c8:dentro.c8}),espelha:true,meio:1,nivel:3,aba:3,fio:.5,fora:()=>[1,-.2,0],faces:L('d0 d1 f1 f0,d1 c8 f2 f1,c8 a8 f2,f0 f1 g1 g0,f1 f2 g2 g1'),vincos:[[['f0','f1','f2'],1.5]],cantos:{a8:1,g2:1}});
+  const fora={a0:[738.6,188.4,0],a1:[728.4,183,45],a2:[718.5,177.6,86],a3:[712.6,177,111],a4:[721,188,105],a5:[729,201,91.5],a6:[736,216,78],a7:[739.5,232.5,74],a8:[740,244,73]};
+  const dentro={c0:[741.5,191.3,0],c1:[730.8,187,42],c2:[722,183,76],c3:[718,182,100.5],c4:[726,192,89.5],c5:[733.2,203,79.5],c6:[740.2,217.2,67.5],c7:[744.4,233.3,60],c8:[745.6,243.2,58.5]};
+  const q={d0:[751,249,0],d1:[749.6,246,34],f0:[751.4,253,0],f1:[749.4,250,34],f2:[743,246.6,66],g0:[742,264.5,0],g1:[739,259.8,32],g2:[733,252,66]};
+  const anel=casco({pontos:pts(p3,{...fora,...dentro}),espelha:true,nivel:3,aba:4,fio:.5,fora:()=>[1,.2,0],faces:L('a0 a1 c1 c0,a1 a2 c2 c1,a2 a3 c3 c2,a3 a4 c4 c3,a4 a5 c5 c4,a5 a6 c6 c5,a6 a7 c7 c6,a7 a8 c8 c7'),cantos:{a0:2,c0:2,a3:2.5,c3:2.5}});
+  const queixo=casco({pontos:pts(p3,{...q,a8:fora.a8,c8:dentro.c8}),espelha:true,meio:2.4,nivel:3,aba:3,fio:.5,fora:()=>[1,-.2,0],faces:L('d0 d1 f1 f0,d1 c8 f2 f1,c8 a8 f2,f0 f1 g1 g0,f1 f2 g2 g1'),vincos:[[['f0','f1','f2'],2]],cantos:{a8:1,g2:1,g0:1.5,f0:2}});
+  const c=p3(747.6,258,0);queixo.junta(torno(c,[.88,-.47,0],[[7.4,-3],[7.4,.4],[6.2,1],[5,.4],[4.8,-3],[0,-3]],28));
+  for(const s of [1,-1])for(let i=0;i<4;i++){const z=26+i*8.5,P=t=>{const q=p3(mix(mix(749.6,744.2,(z-20)/46),mix(740.4,734.8,(z-20)/46),t),mix(mix(251.4,247.6,(z-20)/46),mix(259.8,252.6,(z-20)/46),t),(z-5*t)*s);return [q[0]+2.6,q[1]-.6,q[2]]};queixo.junta(tubo([P(.2),P(.5),P(.84)],1.5,{lados:6,passo:9}))}
   return [anel,queixo];
 }
 /* Refletor: bacia espelhada em gomos verticais, como o farol de verdade, com a capa redonda na frente da lâmpada */
-export const refletor160=p3=>refletor(p3,{lu:[[0,718],[.33,733],[.6,740],[.82,744.3],[1,745.5]],lz:[[0,104],[.33,87],[.6,79],[.82,71],[1,62]],meio:[740,750],topo:[190.5,180.5],pe:[248,244],fundo:713,lampada:[716,212]});
+export const refletor160=p3=>{const c=p3(716,213,0);return espelho(vidro160(p3).na,{y:c[1],raio:[66,72],uv:p=>[(p[2]+110)/220,(p[1]-855)/190]})};
+export const capa160=p3=>{const c=p3(739,209,0);return capa(c[0],c[1],20)};
 /* lu, lz: posição e meia largura da beirada, de cima (0) a baixo (1); meio: idem no centro; topo e pe: altura no centro e na beirada */
 export function refletor(p3,o){
   const m=new Malha(),lu=curva(o.lu),lz=curva(o.lz),c=p3(...o.lampada,0),rec=o.rec??3;
