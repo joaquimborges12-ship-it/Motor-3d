@@ -32,3 +32,12 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - O tanque e o para-lama dela têm os adesivos num desenho aberto: a altura 500 é o meio de cima, e cresce para o lado direito.
 - Mexeu em `resto-cg.mjs`? Gere de novo todas as CG 160 e confira cada uma.
 - Estimado: o que fica atrás do motor do lado esquerdo, as larguras da rabeta e do topo do tanque, e o tom das cores.
+
+## Pop e Biz: o que muda no orçamento
+- As motos já estão em `grupos.js` sem `pronta:1`, por isso não aparecem. Para liberar uma: o modelo em `modelos.js`, o arquivo `<id>.js`, a foto `fotos/<id>.webp` e `pronta:1` na linha dela. O texto da entrada muda sozinho.
+- `anos`: use o nome inteiro, como `'Pop 110i'`, `'Pop 100'`, `'Biz 125'`.
+- `deLoja:1` no modelo: a ficha avisa que o código foi visto em loja, e não no catálogo Honda.
+- `freio:{capa_farol:[anos]}` no modelo: nesses anos o orçamento pergunta o freio da frente. Nos códigos: `{anos:'2011 a 2017',freio:'tambor',codigo:'...'}` e outro com `freio:'disco'`.
+- `avisos:{protetor:[{anos:'2009 e 2010',texto:'modelo com rasgo fino, sem janela triangular'}]}` no modelo: vai na linha da peça e na mensagem ao distribuidor.
+- Código só entra nos anos em que foi visto. Nos outros o orçamento escreve "Não conferido para este ano".
+- Nomes das peças para as sugestões (`JUNTOS_DA_FAMILIA`, em `juntos.js`). Pop: lateral, visor, farol, paralama_dianteiro, rabeta, lanterna, paralama_traseiro. Biz: bico, capa_farol, farol, capa_painel, paralama_dianteiro, protetor, lateral_frente, tampa_central, tampa_lateral, lanterna, paralama_traseiro.
