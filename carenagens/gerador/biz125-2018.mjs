@@ -12,7 +12,7 @@ par('pisca_lente','vidro',N.pisca(),50);
 par('pisca_fundo','cromo',N.fundoPisca(),18);
 par('pisca_bulbo','ambar',N.bulboPisca(),40);
 par('pisca_friso','preto_brilho',N.frisoPisca(),40);
-poe('capa_farol','pintura',N.capaFarol(),36);
+poe('capa_farol','bico',N.capaFarol(),36);
 poe('farol_lente','vidro',N.lenteFarol(),50);
 poe('farol_refletor','cromo',B.refletorFarol(N.lenteFarol),20);
 poe('farol_costas','preto',N.lenteFarol(37).move(([x,y,z])=>[x,y,z*.98]),30);
