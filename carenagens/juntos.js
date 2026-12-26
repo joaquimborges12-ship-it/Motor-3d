@@ -15,6 +15,26 @@ window.JUNTOS={
  paralama_traseiro:['lanterna'],
  cobertura_tanque:['cobertura_central','aba']
 };
+/* A Pop e a Biz têm outras peças, e a mesma palavra é outra peça nelas: a lista é só delas, pelo começo do id da moto */
+window.JUNTOS_DA_FAMILIA={
+ pop:{
+  lateral:['visor','rabeta','paralama_dianteiro'],
+  visor:['farol','lateral','paralama_dianteiro'],
+  paralama_dianteiro:['visor'],
+  rabeta:['lanterna','paralama_traseiro','lateral'],
+  paralama_traseiro:['lanterna','rabeta']},
+ biz:{
+  bico:['capa_farol','paralama_dianteiro','lateral_frente','protetor'],
+  capa_farol:['farol','capa_painel','bico'],
+  capa_painel:['capa_farol'],
+  paralama_dianteiro:['bico'],
+  protetor:['bico','lateral_frente','tampa_central'],
+  lateral_frente:['bico','protetor'],
+  tampa_central:['protetor','tampa_lateral'],
+  tampa_lateral:['lanterna','paralama_traseiro','lateral_frente'],
+  paralama_traseiro:['lanterna','tampa_lateral']}
+};
+window.juntosDe=(moto,peca)=>(JUNTOS_DA_FAMILIA[moto.match(/^[a-z]*/)[0]]||JUNTOS)[peca]||[];
 /* Regra do Joaquim (25/12/2026): a carenagem paralela de dois lados só vem em par, e a original é vendida por lado.
    Se alguma paralela for vendida solta, ponha aqui o nome dela, como em 'alca' */
 window.PARALELA_POR_LADO=[];
