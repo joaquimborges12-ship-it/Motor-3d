@@ -8,7 +8,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
 <link rel="stylesheet" href="topo.css?v=03b57b83">
-<link rel="stylesheet" href="estilo.css?v=dcbbf05d">
+<link rel="stylesheet" href="estilo.css?v=542bd672">
 <link rel="stylesheet" href="comandos.css?v=047ca68c">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
 <link rel="stylesheet" href="diagnostico.css?v=1a5dcb65">
@@ -66,7 +66,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <!-- ====== Escolha do motor (os cartões saem de moto.js) ====== -->
 <section class="inicio" id="escolha" aria-labelledby="escolha-titulo" hidden>
   <h2 id="escolha-titulo">Qual motor você quer ver?</h2>
-  <div class="escolhas motores"></div>
+  <div class="motores quadros"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 <dialog id="troca" aria-labelledby="troca-titulo">
@@ -217,7 +217,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="carenagens/grupos.js?v=97e4b15f"></script>
-<script src="moto.js?v=fe039507"></script>
+<script src="moto.js?v=3d8e135a"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
