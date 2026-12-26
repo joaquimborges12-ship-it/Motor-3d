@@ -10,11 +10,11 @@ const CARB=window.MOTO.id==='100', BIZ=window.MOTO.id==='125';
 const SAI=CARB?{
   oring_coletor:[0,-46,-26],isolador:[0,-40,-14],oring_coletor2:[0,-34,-3],coletor:[0,-26,10],parafusos_coletor:[0,-26,62],
   junta_carburador:[0,2,10],parafusos_carb:[0,-52,30],carburador:[0,34,10],afogador:[0,78,10],
-  junta_cuba:[0,34,-12],valvula_boia:[0,34,-20],gicleur_lenta:[0,34,-24],gicleur_principal:[0,34,-30],boia:[0,34,-42],cuba:[0,34,-62],
+  junta_cuba:[0,34,-12],valvula_boia:[0,34,-20],gicleur_lenta:[0,34,-24],gicleur_agulha:[0,34,-17],pulverizador:[0,34,-24],gicleur_principal:[0,34,-32],parafuso_dreno_cuba:[36,34,-62],oring_dreno_cuba:[22,34,-62],boia:[0,34,-42],cuba:[0,34,-62],
   parafusos_ar:[88,34,10],tampa_ar:[74,34,10],mola_ar:[62,34,10],diafragma_ar:[50,34,10],
-  parafuso_lenta:[34,34,10],agulha_carb:[0,34,48],pistonete:[0,34,62],mola_carb:[0,34,80],tampa_carb:[0,34,100]
+  parafuso_lenta:[34,34,10],parafuso_mistura:[52,34,10],mola_mistura:[38,34,10],arruela_mistura:[30,34,10],oring_mistura:[22,34,10],agulha_carb:[0,34,48],pistonete:[0,34,62],mola_carb:[0,34,80],tampa_carb:[0,34,100]
 }:BIZ?{
-  oring_coletor:[0,-14,-42],parafusos_coletor:[0,-34,16],coletor:[0,-8,-18],abracadeira:[0,2,4],corpo_acelerador:[0,14,28],
+  oring_coletor:[0,-14,-42],parafusos_coletor:[0,-34,16],coletor:[0,-8,-18],abracadeira:[0,2,4],corpo_acelerador:[0,14,28],parafuso_ar_lenta:[-62,14,28],mola_ar_lenta:[-46,14,28],oring_ar_lenta:[-28,14,28],
   borboleta:[36,14,28],mola_borboleta:[62,14,28],suporte_cabo_acel:[40,0,58],parafuso_sup_cabo:[40,-6,80],
   unidade_sensores:[-40,14,28],parafusos_unidade:[-66,14,28],
   anel_injetor:[0,30,36],injetor:[0,46,44],anel_injetor2:[0,60,51],junta_injetor:[0,74,58],parafusos_injetor:[0,92,68]
@@ -58,9 +58,10 @@ const ancora=k=>{const o=P[k].o;o.geometry.computeBoundingBox();return{r:P[k],o,
 const TITULO=CARB?'Carburador':'Corpo do acelerador';
 const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:TITULO,estado:()=>({modo:noMotor()?'motor':J.modo,item:J.item}),ancoras:x=>x.lista.map(ancora),
   nomes:CARB?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
-    ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('afogador'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
+    ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['parafusos','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],
+    ['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('afogador'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
   :BIZ?[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['unidade','Unidade de sensores',ancora('unidade_sensores'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'inteiro solto corte'],
-    ['conexao','Conexão da gasolina',ancora('junta_injetor'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
+    ['conexao','Conexão da gasolina',ancora('junta_injetor'),'inteiro solto'],['lenta','Parafuso da marcha lenta',ancora('parafuso_ar_lenta'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
   :[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['tp','Sensor TP',ancora('sensor_tp'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'solto corte'],
     ['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],['conexao','Conexão da gasolina',ancora('junta_injetor'),'solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]});
 

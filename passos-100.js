@@ -3,7 +3,7 @@ window.PASSOS={
 fonte:'Ordem, medidas e apertos do manual de serviço da Pop 100. O que o manual não diz está marcado em cada passo. Este guia ajuda a estudar e a lembrar a ordem. Na dúvida, siga o manual da Honda.',
 conjuntos:{
   cabecote:'cabecote valvula_adm valvula_esc mola_adm* mola_esc* prato_adm prato_esc trava_adm* trava_esc* assento_adm assento_esc guia_val_* oring_guia_* retentor_adm retentor_esc junta_escape vela tampa_lateral_dir junta_lateral_dir parafusos_lat_dir balancim_adm balancim_esc eixo_bal_adm eixo_bal_esc regulagem_adm regulagem_esc porca_reg_adm porca_reg_esc',
-  carb:'carburador parafusos_carb cuba junta_cuba boia valvula_boia pistonete agulha_carb mola_carb tampa_carb gicleur_principal gicleur_lenta parafuso_lenta afogador diafragma_ar mola_ar tampa_ar parafusos_ar',
+  carb:'carburador parafusos_carb cuba junta_cuba boia valvula_boia pistonete agulha_carb mola_carb tampa_carb gicleur_principal pulverizador gicleur_agulha gicleur_lenta parafuso_lenta parafuso_mistura mola_mistura arruela_mistura oring_mistura parafuso_dreno_cuba oring_dreno_cuba afogador diafragma_ar mola_ar tampa_ar parafusos_ar',
   coletor:'coletor parafusos_coletor junta_carburador isolador oring_coletor oring_coletor2',
   tampaDir:'tampa_dir parafusos_tampa_dir braco_embreagem mola_retorno_braco retentor_braco retentor_kick',
   primario:'eixo_primario motora2 motora3 motora4 arruela_m2a arruela_m2b arruela_m4a arruela_m4b aneltrava_m2 aneltrava_m4',

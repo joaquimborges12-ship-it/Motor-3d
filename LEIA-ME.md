@@ -10,6 +10,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `topo.css` | Cores, letra e a barra de cima, das duas áreas |
 | `estilo.css` | O visual da área Motor; cada tela tem também o seu (`passo.css`, `treino.css`...) |
 | `moto.js` | A escolha entre as cinco motos e os números de cada uma (dentes, molas, câmera) |
+| `versoes-150.js` | As duas versões da Bros 150: ES e ESD, com partida elétrica, e KS, só com pedal (peças, códigos, apertos e passos que mudam) |
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `comandos.js`, `comandos.css` | A barra da tela Ligar o motor: ligar e desligar, marcha, acelerador, velocidade e os dados da marcha |

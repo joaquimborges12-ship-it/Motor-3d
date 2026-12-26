@@ -213,7 +213,9 @@ function poeCambio(s){
   for(const m of [1,2,3])gira('giro_movida'+m,-s.prim*MARCHAS[m][0]/MARCHAS[m][1]);
   for(const m of [4,5])gira('giro_motora'+m,-s.saida*MARCHAS[m][1]/MARCHAS[m][0]);
   gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
-  gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part);
+  if(MOTO.pedalKS){ // Bros 150 KS: o pedal gira a campana direto, pela engrenagem intermediária
+    gira('kick_eixo',s.part);desliza('kick_engate',-3*s.engk);desliza('kick_mola',-1.5*s.engk);gira('kick_pinhao',anguloKick(s));gira('kick_inter',-anguloKick(s)*24/29)}
+  else{gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part)}
   gira('pedal_gira',s.pedal||0)}
 
 /* ---------- Estado ---------- */
@@ -233,14 +235,18 @@ const giraTudo=()=>!!QUATRO&&!!QUATRO.rotativo&&Math.abs(F.vsai)*(F.real?1:F.len
 const posDe=m=>QUATRO?(!m&&F.volta?5:m):m===1?0:m===0?1:m;
 const marchaEm=p=>QUATRO?p%5:p===0?1:p===1?0:p;
 
+// Pinhão do pedal de partida: nas Pop e na Biz ele anda com o eixo primário. Na Bros 150 KS, com a campana.
+// NO_PE: quanto o pinhão gira por volta do motor, de quantos em quantos graus a catraca encaixa e quanto o pedal desce livre.
+const NO_PE=MOTO.pedalKS?{volta:K1,passo:18,livre:22,solta:18}:QUATRO&&{volta:K1*QUATRO.kick,passo:40,livre:8,solta:0};
+function anguloKick(s){return MOTO.pedalKS?-(s.giro||0)*K1:s.prim*QUATRO.kick}
 const LIGACAO=.4;  // nos primeiros instantes quem gira o motor é o motor de partida
-// Partida no pedal, nas Pop e na Biz. O pedal desce livre até a catraca encontrar o encaixe do pinhão, empurra o motor e volta com a mola.
+// Partida no pedal, nas Pop, na Biz e na Bros 150 KS. O pedal desce livre até a catraca encontrar o encaixe do pinhão, empurra o motor e volta com a mola.
 // Devolve quantos graus por segundo o pé faz o virabrequim girar.
 function pedalPartida(dt){const k=F.pe;
   if(k==='volta'){F.part*=Math.exp(-dt/.18);F.engk=Math.max(0,F.engk-dt/.1);if(F.part>-.2){F.part=0;F.pe=null}return 0}
-  if(k.livre){F.part=Math.max(k.livre,F.part-dt*200);F.engk=Math.min(1,F.part/k.livre);if(F.part>k.livre)return 0;k.livre=0;k.fim=F.part-60;return 0}
-  k.v=Math.min(150,k.v+dt*600);F.part-=k.v*dt;if(F.part<k.fim)F.pe='volta';return k.v/(K1*QUATRO.kick)}
-const pisa=()=>{F.pe={livre:-mod(-F.prim*QUATRO.kick-8,40)-8,v:0};F.arr=0};
+  if(k.livre){F.part=Math.max(k.livre,F.part-dt*200);F.engk=limita((F.part+NO_PE.solta)/(k.livre+NO_PE.solta),0,1);if(F.part>k.livre)return 0;k.livre=0;k.fim=F.part-60;return 0}
+  k.v=Math.min(150,k.v+dt*600);F.part-=k.v*dt;if(F.part<k.fim)F.pe='volta';return k.v/NO_PE.volta}
+const pisa=()=>{F.pe={livre:-mod(-anguloKick(F)-NO_PE.livre,NO_PE.passo)-NO_PE.livre,v:0};F.arr=0};
 
 // Embreagem centrífuga da Biz: devolve o giro da carcaça dela. Os contrapesos abrem aos poucos com a rotação.
 // Na partida a pedal, a embreagem de um sentido trava e a carcaça gira junto com o virabrequim.
@@ -254,7 +260,7 @@ function andaFunc(dt){
   const p=F.passo,trocando=p&&p.t!=='solta';
   // O motor leva um instante para mudar de rotação. Em marcha alta ele demora mais, como na moto.
   F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7][F.marcha])));
-  const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando){if(!QUATRO)F.part+=w*dt;else if(!pe)F.arranque+=w*dt}
+  const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando){if(!NO_PE)F.part+=w*dt;else if(!pe)F.arranque+=w*dt}
   const eixo=AUTO?centrifuga(w,pe,dt):w;   // giro que chega ao câmbio
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
   // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
@@ -439,7 +445,7 @@ function mostraFunc(){
   $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
   if(window.COMANDOS)COMANDOS.mostra()}
-function daPartida(){F.ligado=true;if(QUATRO&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
+function daPartida(){F.ligado=true;if(NO_PE&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
 // O controle da câmera lenta ocupa o pé do 3D: o motor sobe um pouco, visto do mesmo lado.
 const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel();enquadra(true,cam.position.clone().sub(orb.target))};
@@ -451,7 +457,7 @@ $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
 /* ---------- Tela 4: peças, com fotos ----------
    Primeiro a parte do motor, depois as peças dela. As fotos ficam na pasta fotos, com o nome da peça no 3D. */
 const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src=MOTO.fotos+nome+'.webp';return i};
+const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src=MOTO.fotos+(MOTO.nomeFoto?MOTO.nomeFoto(nome):nome)+'.webp';return i};
 function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,x.id);cria('span',b,x.n);b.onclick=clique;return b}
 
 window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0],'outras')});
@@ -526,7 +532,7 @@ const borrao=(()=>{
       const mexeu=cam.position.distanceToSquared(_v.setFromMatrixPosition(vista))>.01;vista.copy(cam.matrixWorld);
       const K=ativo?n:12,e=ativo?Math.exp(-dt/(mexeu?.015:.07)):0,c=(1-e)/K;ativo=true;
       for(let k=1;k<=K;k++){const s=(k-Math.random())/K,m=x=>de[x]+(ate[x]-de[x])*s;
-        poeMotor(m('giro'));poeCambio({prim:m('prim'),saida:m('saida'),part:m('part'),carc:m('carc'),arranque:m('arranque'),engk:ate.engk,emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
+        poeMotor(m('giro'));poeCambio({giro:m('giro'),prim:m('prim'),saida:m('saida'),part:m('part'),carc:m('carc'),arranque:m('arranque'),engk:ate.engk,emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
         render.render(cena,cam);render.copyFramebufferToTexture(foto);
         q.material=soma;soma.uniforms.t.value=foto;soma.blendAlpha=c/(e+k*c);
         render.setRenderTarget(guarda);render.autoClear=false;quadro();render.setRenderTarget(null);render.autoClear=true}
