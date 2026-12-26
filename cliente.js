@@ -123,7 +123,7 @@ cria('h2',lista,'O que vamos mostrar?');cria('p',lista,'Escolha o serviço. A te
 const cartoes=cria('div',lista,null,'cartoes');
 for(const r of TODOS){const b=cria('button',cartoes);b.type='button';foto(b,itemDe[r.s.foto]?itemDe[r.s.foto].id:r.compara[0][0]);cria('strong',b,r.s.nome);b.onclick=()=>vai(r)}
 const palco=document.querySelector('.palco'),faixa=cria('div',palco,null,'c-faixa');cria('strong',faixa,'Boa');cria('strong',faixa,'Gasta');
-const modo=cria('div',palco,null,'c-modo');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que mostrar');
+const modo=cria('div',palco,null,'c-modo abas');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que mostrar');
 const bComp=cria('button',modo,'Boa e gasta'),bOnde=cria('button',modo,'Onde fica');for(const b of [bComp,bOnde])b.type='button';
 bComp.onclick=()=>{E.onde=false;app.refaz()};bOnde.onclick=()=>{E.onde=true;app.refaz()};
 function vai(r,c){E.r=r;E.c=c||r&&r.compara[0]||null;E.onde=false;monta();app.refaz()}

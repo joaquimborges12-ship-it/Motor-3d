@@ -1,0 +1,108 @@
+/* Tela Elétrica. Cores, letra e barra de cima ficam em ../topo.css */
+*{box-sizing:border-box;border-radius:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 440px;background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--titulo);font-variant-numeric:tabular-nums}
+.topo{grid-column:1/-1}
+.moto-aberta{margin-left:auto;font:600 16px/1 var(--titulo)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+a{color:inherit}
+.fraco{font-size:14px;color:var(--tinta2)}
+/* ---------- 3D ---------- */
+#palco{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(90% 75% at 50% 42%,#fff,#eceef0)}
+#tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#tela:focus-visible{outline-offset:-3px}
+#espera{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:600}
+.abas,.vistas{display:flex;gap:26px}
+.abas{position:absolute;z-index:3;left:12px;top:18px;padding:0 12px}
+:is(.abas,.vistas)>button{position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
+:is(.abas,.vistas)>button[aria-pressed=true]{color:var(--tinta);font-weight:600}
+:is(.abas,.vistas)>button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
+:is(.abas,.vistas)>button[aria-pressed=true]::after{transform:none}
+.recentrar{position:absolute;z-index:3;right:12px;bottom:20px;min-height:44px;padding:0 12px;border:0;font-size:15px;font-weight:600}
+/* fundo da cor do palco: não aparece, mas deixa ler quando a moto passa por trás */
+.abas,.recentrar{background:#f3f5f6d9;box-shadow:0 0 8px 3px #f3f5f6d9}
+#nomes,#nomes svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#nomes{z-index:2;overflow:hidden}
+#nomes line{stroke:var(--tinta2);stroke-width:1.2}
+#nomes button{position:absolute;left:0;top:0;padding:2px 4px;border:0;background:#f6f7f8d9;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:auto}
+#nomes i{display:none}
+#nomes.estreito button{display:grid;place-items:center;width:24px;height:24px;padding:0;border-radius:50%;background:var(--tinta);color:#fff;box-shadow:0 0 0 2px #fff}
+#nomes.estreito span{display:none}
+#nomes.estreito i{display:block;font:600 13px/1 var(--titulo)}
+.ponta{position:absolute;z-index:3;left:0;top:0;width:28px;height:84px;transform-origin:14px 84px;pointer-events:none;filter:drop-shadow(0 2px 3px #0004)}
+/* ---------- Painel ---------- */
+#painel{display:grid;gap:16px;align-content:start;padding:28px 32px 40px;overflow-y:auto;background:var(--papel)}
+#painel h2{font:600 28px/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+#painel h3{font:600 17px/1.3 var(--titulo)}
+.exemplo{padding:8px 12px;background:var(--tinta);color:#fff;font-size:14px}
+.volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
+.volta svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lista a{display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;min-height:56px;padding:12px 0;border-top:1px solid var(--linha);text-decoration:none}
+.lista strong{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.lista small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--tinta2)}
+.lista svg{width:26px;height:26px;fill:none;stroke:var(--tinta);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.seta{width:8px;height:8px;margin-right:4px;border:solid var(--tinta2);border-width:2px 2px 0 0;transform:rotate(45deg)}
+/* Amostra da cor do fio: a listra no meio */
+.amostra{display:block;width:28px;height:10px;background:linear-gradient(var(--a) 0 33%,var(--b) 33% 67%,var(--a) 67%);box-shadow:0 0 0 1px #0003}
+.cor{display:flex;align-items:center;gap:12px}
+/* O caminho: bolinha é peça, traço é o fio na cor de verdade */
+.caminho{display:grid}
+.caminho li{position:relative}
+.caminho button{display:block;width:100%;min-height:44px;padding:7px 10px 7px 40px;border:0;background:none;text-align:left}
+.caminho strong{display:block;line-height:1.35}
+.caminho small{display:block;font-size:14px;line-height:1.4;color:var(--tinta2)}
+.caminho .peca strong{font-size:17px;font-weight:600}
+.caminho .fio strong{font-size:15px;font-weight:500;color:var(--tinta2)}
+.caminho .fio button{display:grid;align-content:center;min-height:56px}
+.caminho .peca i{position:absolute;left:6px;top:8px;display:grid;place-items:center;width:22px;height:22px;border:2px solid var(--tinta);border-radius:50%;background:#fff;font:600 12px/1 var(--titulo)}
+.caminho .fio::before{content:"";position:absolute;left:14px;top:3px;bottom:3px;width:6px;background:linear-gradient(90deg,var(--a) 0 33%,var(--b) 33% 67%,var(--a) 67%);box-shadow:0 0 0 1px #0003}
+.caminho .este{background:var(--suave)}
+.caminho .este strong{color:var(--tinta);font-weight:700}
+.caminho .mais{display:grid;gap:10px;padding:2px 12px 14px 40px;font-size:15px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;font-size:15px}
+dt{color:var(--tinta2)}
+#painel dd a,.mais p a{font-weight:600;text-underline-offset:3px}
+/* Testes */
+.teste{border-top:1px solid var(--linha)}
+#painel .teste button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:56px;padding:12px 0;border:0;background:none;font-weight:600;text-align:left}
+.teste i{position:relative;flex:none;width:14px;height:14px;margin-right:2px;background:linear-gradient(var(--tinta2),var(--tinta2)) 50%/14px 2px no-repeat,linear-gradient(var(--tinta2),var(--tinta2)) 50%/2px 14px no-repeat}
+.teste [aria-expanded=true] i{background:linear-gradient(var(--tinta2),var(--tinta2)) 50%/14px 2px no-repeat}
+.teste>div{display:grid;gap:12px;padding:0 0 20px}
+.valor{font:600 34px/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.02em}
+.cuidado{padding:10px 14px;border-left:4px solid var(--tinta);background:var(--suave);font-weight:600}
+.onde{display:grid;gap:8px}
+.onde li{position:relative;padding-left:26px}
+.onde li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--tinta)}
+.onde .vermelha::before{background:#d8201a}
+.antes{display:grid;gap:4px;padding-left:20px;list-style:disc}
+/* Conector: um quadrado por pino, com a cor do fio embaixo */
+.pinos{display:grid;gap:5px;justify-content:start}
+.pinos div{display:grid;grid-template-columns:repeat(var(--n),minmax(30px,44px));gap:5px}
+.pinos button{height:40px;padding:0 0 6px;border:0;background:linear-gradient(#0004,#0004) 0 calc(100% - 7px)/100% 1px no-repeat,linear-gradient(var(--a) 0 33%,var(--b) 33% 67%,var(--a) 67%) bottom/100% 7px no-repeat var(--palco);font:600 13px/1 var(--titulo);box-shadow:inset 0 0 0 1px #0000000f}
+.pinos button[aria-pressed=true]{background-color:var(--tinta);color:#fff}
+.pinos button:disabled{color:#a3a8ad;background:var(--palco);cursor:default}
+.pino{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--linha)}
+@media (hover:hover){
+  .lista a:hover strong{color:var(--destaque)}
+  .caminho li:not(.este):hover{background:#f7f8f9}
+  :is(.abas,.vistas)>button:hover,.caminho button:hover strong{color:var(--tinta)}
+  .recentrar:hover{color:var(--destaque)}
+  .pinos button:not(:disabled,[aria-pressed=true]):hover{background-color:var(--linha)}
+}
+@media (max-width:1100px){body{grid-template-columns:minmax(0,1fr) 380px}}
+@media (max-width:860px){
+  body{display:block;height:auto}
+  #palco{position:sticky;top:0;z-index:5;height:330px}
+  #painel{overflow:visible;padding:20px 16px 40px}
+  .abas{left:4px;top:4px}
+  .recentrar{right:4px;bottom:6px}
+  .ponta{width:22px;height:66px;margin:18px 0 0 3px;transform-origin:11px 66px}
+  .pinos div{grid-template-columns:repeat(var(--n),minmax(0,44px));gap:3px}
+  .caminho li,.teste button{scroll-margin-top:340px}
+}
+@media (max-width:860px) and (max-height:560px){#palco{position:relative}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
