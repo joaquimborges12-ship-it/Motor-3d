@@ -4,20 +4,17 @@ import {tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,M
 import {EIXO_T,EIXO_D} from './resto-biz.mjs';
 const Zd=[0,0,1],TAU=2*Math.PI,LD=[1,-1],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m};
 export const FORA=/^(comando|botao|botoes|manopla|guidao|manete|reservatorio_freio|roda_|capa_corrente|cubo_diant_ex|pisca_|paralama_interno)/;
-function roda(c,e,l,giro,sent){
+function roda(c,e,l,giro){
   const pf=[[e+2,-l+3],[e+4,-l+1.5],[e+4,-l-.6],[e+1,-l-1.2],[e-5,-l+1],[e-9,-l+4],[e-12,-l+8],[e-15,-l+12],[e-17,-6],[e-18,0],[e-17,6],[e-15,l-12],[e-12,l-8],[e-9,l-4],[e-5,l-1],[e+1,l+1.2],[e+4,l+.6],[e+4,l-1.5],[e+2,l-3]],m=J(torno(c,Zd,pf,144)),R=e-14;
-  for(let i=0;i<5;i++)for(const b of [1,-1]){
-    const a0=(giro+72*i)*Math.PI/180,n=16,A=[],B=[];
-    for(let k=0;k<=n;k++){const t=k/n,r=mix(30,R+3,t),ab=a0+b*(9.5/Math.max(r,44)*(1-suave(.25,.95,t))+suave(.2,1,t)*.158)+sent*.1*Math.sin(t*Math.PI),w=mix(mix(13,7.6,suave(0,.5,t)),13,suave(.84,1,t));
-      const p=[c[0]+r*Math.cos(ab),c[1]+r*Math.sin(ab)],q=[-Math.sin(ab),Math.cos(ab)];A.push([p[0]+q[0]*w,p[1]+q[1]*w]);B.unshift([p[0]-q[0]*w,p[1]-q[1]*w])}
-    const L=[...A,...B];L[0].push(1);L[n].push(1);L[n+1].push(1);L.at(-1).push(1);m.junta(placa(L,-11,11,{passo:8,ch:4}));
-  }
+  /* contorno de um raio, medido na foto da roda da frente: [raio, ângulo]; perto do aro ele abre em dois */
+  const RAIO=[[34,72],[60,39],[81,27],[104,30,0],[130,38.5],[176,47.5],[196,52],[212,57.5,1],[212,50.5,1],[190,48],[172,43.5],[150,38],[137,35,1],[156,37.2],[183,39],[205,42],[212,45,1],[212,31,1],[180,29.5],[156,27.6],[128,22],[108,16],[84,3],[67,-11],[54,-29],[32,-40]],kr=v=>v<100?v:100+(v-100)*(R-100)/(204-100);
+  for(let i=0;i<5;i++)m.junta(placa(RAIO.map(([r,a,q])=>{const g=(a+giro+72*i)*Math.PI/180,p=[c[0]+kr(r)*Math.cos(g),c[1]+kr(r)*Math.sin(g)];return q?[...p,1]:p}),-10,10,{passo:9,ch:4}));
   return m.junta(torno(c,Zd,[[16,-34],[36,-33],[42,-24],[44,-10],[44,10],[42,24],[36,33],[30,35],[26,30],[16,30]],64));
 }
 const valvula=(c,e)=>J(cil([c[0]-e*.94+10,c[1]+e*.3,0],[c[0]-e*.94+44,c[1]+e*.3-10,0],4.2,12,3.6));
 export function restoBiz25({poe,troca={}}){
   const out=[],add=(id,mat,m,a)=>out.push(poe('r_'+id,troca[id]||mat,m,a)),cd=EIXO_D,ct=EIXO_T;
-  add('roda_diant_ex','roda',roda(cd,218,25,49,1),36);add('roda_tras_ex','roda',roda(ct,180,29,20,1),36);
+  add('roda_diant_ex','roda',roda(cd,218,25,0),36);add('roda_tras_ex','roda',roda(ct,180,29,7),36);
   add('valvula_d_ex','borracha',valvula(cd,218));add('valvula_t_ex','borracha',valvula(ct,180));
   /* corrente à mostra, com a guarda por cima */
   const cz=-62,rc=34*12.7/TAU,rp=14*12.7/TAU,cy=ct[1],pn=[503,261],cor=[];for(let i=0;i<68;i++){const g=(i+.5)/68*TAU;cor.push([(rc+(i%2?4.5:-4))*Math.cos(g),cy+(rc+(i%2?4.5:-4))*Math.sin(g)])}
@@ -32,8 +29,8 @@ export function restoBiz25({poe,troca={}}){
   for(const s of LD){
     const b=[829,1016,179*s],a=[772,1003,342*s],d=uni(sub(a,b)),N=norma(sub(a,b)),x=uni(cruz(d,[0,1,0])),y=cruz(d,x),at=(t,r,g)=>soma(soma(soma(b,d,t),x,r*Math.cos(g)),y,r*Math.sin(g)),t0=26,L=N-t0-12;
     add('manopla'+s,'borracha',J(grade((u,v)=>{const t=u*L,g=v*TAU;let r=15.6;if(t<5)r=17.4;else if(t>L-4)r=17;else{const w=((t+(Math.sin(g*2)>0?1:-1)*Math.abs(Math.sin(g))*7)/17)%1;r+=1.5*suave(.08,.2,Math.abs(w-.5))}return at(t0+t,r,g)},110,56),torno(soma(b,d,t0+L-1),d,[[15,0],[18.6,1],[19.4,4],[19,11],[15,15],[6,16.5],[0,16]],36)),40);
-    add('punho'+s,'preto',J(torno(soma(b,d,4),d,[[0,0],[25,0],[26,3],[26,8],[22,10],[22,14],[24,16],[24,20],[18,24],[14,24]],40),cil(soma(b,d,-130),soma(b,d,8),11,20)),40);
-    add('comandos'+s,'preto',J(caixa([876,1000,186*s],[50,56,26],7),caixa([896,972,184*s],[34,36,24],6),tubo([[850,980,196*s],[846,950,196*s],[862,926,176*s],[890,900,130*s],[905,870,90*s]],5,{lados:12}),tubo([[868,985,200*s],[862,948,198*s],[880,922,172*s],[900,896,124*s],[912,866,84*s]],4.4,{lados:12})),36);
+    add('punho'+s,'preto',J(torno(soma(b,d,4),d,[[0,8],[19,8],[21,10],[21,20],[18,24],[14,24]],40),cil(soma(b,d,-4),soma(b,d,12),11,20)),40);
+    add('comandos'+s,'preto',J(caixa([888,1000,186*s],[34,52,26],7),caixa([896,972,184*s],[34,36,24],6),tubo([[878,970,196*s],[874,946,192*s],[886,926,172*s],[904,902,130*s],[915,872,90*s]],5,{lados:12}),tubo([[892,975,198*s],[886,946,194*s],[896,922,168*s],[912,898,124*s],[922,868,84*s]],4.4,{lados:12})),36);
     add('suporte_manete'+s,'fundido_liso',J(placa(contorno([[880,1006],[912,1000],[914,984],[896,976],[878,988]],4),s>0?192:-206,s>0?206:-192,{ch:2}),parafuso([898,1000,200*s],[0,1,0],6,5)),34);
     add('manete'+s,'preto_brilho',J(tubo([[898,990,204*s],[904,986,240*s],[896,981,290*s],[880,977,325*s],[873,974,338*s]],q=>mix(8,5.6,Math.min(1,q*1.4)),{lados:16,passo:5}),torno([875,975,332*s],[-.35,-.1,s*.9],[[4,0],[8,3],[10,8],[9.4,13],[5,17],[0,18]],24)),44);
     add('interruptor'+s,'preto_brilho',J(...(s>0?[caixa([800,978,178],[10,26,22],3)]:[caixa([806,1016,-176],[9,18,26],3),caixa([799,992,-178],[9,24,30],4),caixa([802,964,-176],[14,16,28],3)])),36);

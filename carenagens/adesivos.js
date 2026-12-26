@@ -96,7 +96,13 @@ const NUM22={meio:[1187.7, 652.1],g:0.370};
 const caminho=(x,ls)=>{x.beginPath();for(const l of ls){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}};
 /* no lado esquerdo o nome é virado em torno do meio dele, para continuar legível */
 const vira=(ls,[cu,cv],g,esq)=>{if(!esq)return ls;const c=Math.cos(g),s=Math.sin(g);return ls.map(l=>l.map(([u,v])=>{const a=-((u-cu)*c+(v-cv)*s),b=-(u-cu)*s+(v-cv)*c;return [cu+a*c-b*s,cv+a*s+b*c]}))};
+/* O nome da Biz de 2025 em diante, contornado na foto lateral. No lado esquerdo ele sobe no mesmo sentido da peça e continua legível */
+const BIZ25=[[[-14.8,377.6],[-10.7,378.8],[8.0,385.0],[24.3,390.8],[38.1,395.1],[42.9,397.0],[39.7,398.7],[32.4,399.2],[21.0,398.7],[28.4,400.7],[34.9,403.4],[36.5,405.3],[33.2,406.7],[24.3,408.2],[13.8,408.5],[2.4,407.6],[-8.2,405.6],[-20.4,402.1],[-31.8,397.9],[-38.3,394.4],[-28.6,394.1],[-16.4,394.4],[-4.2,395.9],[7.2,397.8],[8.0,397.1],[2.3,394.0],[-9.1,391.5],[-24.5,391.5],[-35.1,390.3],[-40.0,388.7],[-28.6,386.2],[-13.2,382.6],[-11.9,381.4],[-12.8,379.2]],[[-1.7,390.6],[7.2,387.9],[15.3,390.4],[21.0,393.1],[19.4,394.2],[12.1,394.3],[4.0,392.8]],[[-19.6,397.2],[-10.7,396.6],[-0.1,398.2],[8.1,399.7],[10.5,400.5],[8.1,401.5],[-0.1,402.3],[-7.4,401.5],[-15.5,399.2]],[[36.5,404.9],[44.6,406.8],[49.5,409.1],[51.1,410.7],[57.6,411.5],[62.4,413.4],[58.4,414.5],[50.3,415.6],[43.0,416.6],[47.9,418.5],[56.8,420.5],[73.0,422.1],[86.7,424.0],[86.7,423.0],[78.6,419.9],[64.9,415.7],[70.5,415.7],[81.1,419.2],[93.2,423.1],[105.3,426.9],[108.5,428.4],[106.9,429.6],[97.2,429.9],[81.9,429.0],[89.2,431.7],[101.3,435.5],[112.6,440.5],[99.7,437.0],[83.5,432.0],[64.9,426.6],[56.8,424.3],[52.8,421.6],[51.1,420.5],[40.6,418.1],[30.0,415.4],[25.2,413.1],[28.4,412.0],[38.1,410.9],[43.8,409.1],[43.0,408.0],[36.5,405.6]],[[50.3,404.6],[60.8,407.4],[72.1,410.8],[52.7,409.9],[51.5,407.7]]];
 window.ADESIVOS={
+'biz125-2025':{
+ tampa_lateral:{mat:'lateral',area:[-52, 366, 125, 456],escala:9,desenha(x,c,esq){x.save();if(esq)x.transform(-1,-0.6157,0,1,72.6,22.35);
+  const [b,f1,f2,iz,pingo]=BIZ25;x.fillStyle=c.letra;x.beginPath();for(const l of [b,f1,f2]){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}x.fill('evenodd');area(x,c.letra,iz);area(x,c.pingo||c.letra,pingo);
+  x.transform(1,0.3079,-.3,1,13.8,417.5);x.fillStyle=c.pingo||c.letra;x.font='italic 900 10px Arial,sans-serif';x.textBaseline='alphabetic';const t='125 '+c.versao.toUpperCase(),w=91.6/x.measureText(t).width;x.scale(w,.62);x.fillText(t,0,0);x.strokeStyle=x.fillStyle;x.lineWidth=.55;x.strokeText(t,0,0);x.restore()}}},
 'cg160-titan-2016':{
  tanque:{mat:'tanque',area:[430,130,1010,870],escala:3.4,desenha(x,c){
   if(c.ano==='a')lados(x,()=>FAIXAS_A.forEach((p,i)=>area(x,c.tq[i],p)));
