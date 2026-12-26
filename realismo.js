@@ -34,19 +34,19 @@ const M={
 const REGRAS=[
   // Peças que só existem na Biz 125
   ...(window.MOTO.id==='125'?[
-  [/^(borrachas_|borracha_|coletor$|chicote|anel_ajuste)/,'borracha'],[/^retentor_secundaria/,'mola'],[/^(unidade_sensores|sensor_velocidade|guia_corrente|interruptor)/,'plastico'],[/^(protetor_dir|tampa_pinhao|tampa_valvula|tampa_lateral|suporte_cabo|motor_partida|acionador_tensor)/,'fundido'],
+  [/^injetor_oleo/,'aco'],[/^(borrachas_|borracha_|coletor$|chicote|anel_ajuste)/,'borracha'],[/^retentor_secundaria/,'mola'],[/^(unidade_sensores|sensor_velocidade|guia_corrente|interruptor)/,'plastico'],[/^(protetor_dir|tampa_pinhao|tampa_valvula|tampa_lateral|suporte_cabo|motor_partida|acionador_tensor)/,'fundido'],
   [/^(suporte_escudo|protetor_eot|guia_pinhao|placa_|placas_|abracadeira|assento_friccao|garra_|separador|arruela_|prato_)/,'chapa'],[/^(contrapesos|alavanca_embreagem|freio_embreagem|pedal_partida)/,'forjado'],[/^(carcaca_centrifuga|engrenagem_secundaria|roda_livre)/,'engrenagem'],
   [/^(roletes_|acionador_esferas)/,'polido'],[/^(molas?_|presilhas?_)/,'mola'],[/^guias_mola/,'chapa'],[/^(porca_cab|parafusos?_|paraf_)/,'zincado'],[/^(embolo_|prisioneiro|buchas_|bucha_)/,'aco'],[/^embreagem_interna/,'engrenagem'],[/^tampa_filtro/,'chapa']]:[]),
   // Peças das Pop e da Biz
   ...(window.MOTO.id==='100'?[[/^(cilindro$|tubo_pair)/,'preto']]:[]),
   ...(window.MOTO.cambio4?[
-  [/^(tampao_(haste|borracha)|diafragma_ar)/,'borracha'],[/^tampa_ar/,'fundido'],[/^(protetor_|batente_|separador_oleo)/,'chapa'],[/^abracadeira_eot/,'escuro'],[/^paraf_/,'zincado'],
+  [/^contato_neutro/,'latao'],[/^(tampao_(haste|borracha)|diafragma_ar)/,'borracha'],[/^tampa_ar/,'fundido'],[/^(protetor_|batente_|separador_oleo)/,'chapa'],[/^abracadeira_eot/,'escuro'],[/^paraf_/,'zincado'],
   [/^(rolete_(guia|tensor)$|oring_|anel_injetor)/,'borracha'],[/^(tampa_(carb|pinhao|acelerador)|medidor_oleo|sensor_tp|gerador_pulsos|injetor|junta_injetor|isolador$)/,'plastico'],[/^(boia|retentor_mola_kick)/,'nylon'],
   [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura)|afogador|borboleta)/,'latao'],
   [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
   // Peças que só existem na Bros 160
-  [/^tampa_pinhao/,window.MOTO.id==='150'?'fundido':'plastico'],[/^suporte_cabo/,'chapa'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
+  [/^medidor_oleo/,'plastico'],[/^tampa_pinhao/,window.MOTO.id==='150'?'fundido':'plastico'],[/^suporte_cabo/,'chapa'],[/^(tampa_lateral|tampao)/,'fundido'],[/^paraf_tampa/,'zincado'],[/^contrapeso/,'forjado'],[/^sensor_velocidade/,'plastico'],[/^contato_marcha/,'latao'],[/^(trava_eixo|parafuso_(tampa|lat))/,'zincado'],
   [/^(carcaca|cabecote|cilindro|suporte_comando|bomba_oleo|acionador)/,'fundido'],[/^(tampa_(cab|dir|esq)|motor_partida)/,'fundido'],
   [/^(pistao|tampa_filtro|cubo_emb|plato|placa_acion)/,'usinado'],[/^rotor_filtro/,'usinado'],[/^campana/,'fundido'],
   [/^(rol_)/,'aco'],[/^(biela|garfo)/,'forjado'],[/^balancim/,'forjado'],[/^(balanceiro|comando|tambor|virabrequim)/,'escuro'],
