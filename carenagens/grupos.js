@@ -2,7 +2,7 @@
    A família é o começo do nome ("CG 160") e a versão é o resto ("Titan"): moto nova entra sozinha na família dela. */
 window.GRUPOS_BROS=[
  {id:'cg160-titan-2022',nome:'CG 160 Titan',periodo:'2022 a 2024',pronta:1},
- {id:'cg160-titan-2016',nome:'CG 160 Titan',periodo:'2016 a 2021'},
+ {id:'cg160-titan-2016',nome:'CG 160 Titan',periodo:'2016 a 2021',pronta:1},
  {id:'bros160-2025',nome:'Bros 160',periodo:'2025 e 2026',pronta:1},
  {id:'bros160-2022',nome:'Bros 160',periodo:'2022 a 2024',pronta:1},
  {id:'bros160-2015',nome:'Bros 160',periodo:'2015 a 2021',pronta:1},
