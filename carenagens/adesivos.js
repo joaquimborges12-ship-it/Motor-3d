@@ -133,6 +133,9 @@ window.ADESIVOS={
   x.fillRect(38.5,-29.5,5,8);x.fillStyle='#6e3526';x.fillRect(39.4,-28.6,3.2,2.6);x.strokeRect(44.2,-27,1.8,4.5);
   x.strokeRect(28,-6.8,7,5);x.strokeRect(29.8,-8.4,3.4,1.6);x.beginPath();x.moveTo(26.2,-4.3);x.lineTo(28,-4.3);x.stroke();
   x.beginPath();x.arc(61.5,-27.6,2.8,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(55.5,-29.8+i*1.5);x.lineTo(59.8,-29.8+i*1.5);x.stroke()}}},
+ /* capa do banco: escamas miúdas, umas mais claras que as outras, como na foto. u ao longo do banco, v em volta dele */
+ r_banco:{mat:'banco',area:[-300,0,625,420],escala:3,desenha(x){let n=7;const r=()=>(n=(n*16807)%2147483647)/2147483647;
+  for(let j=0,v=0;v<420;j++,v+=5.2)for(let u=-300+(j%2)*3.6;u<625;u+=7.2){const k=r();x.fillStyle=k<.34?'rgba(150,153,156,.17)':k<.7?'rgba(110,113,116,.09)':'rgba(0,0,0,.28)';x.beginPath();x.moveTo(u-3,v);x.lineTo(u-1.6,v-2);x.lineTo(u+1.6,v-2);x.lineTo(u+3,v);x.lineTo(u+1.6,v+2);x.lineTo(u-1.6,v+2);x.fill()}}},
  /* lente da lanterna: z de lado a lado e a altura de cima para baixo, em mm */
  r_lanterna_lente:{mat:'acrilico',area:[-92,0,92,120],escala:6,desenha(x){const g=x.createLinearGradient(0,0,0,120);g.addColorStop(0,'#8f0f10');g.addColorStop(.16,'#c81a16');g.addColorStop(.6,'#d8261c');g.addColorStop(.7,'#a01211');g.addColorStop(1,'#7c0c0e');x.fillStyle=g;x.fillRect(-92,0,184,120);
   const r=x.createRadialGradient(0,66,3,0,66,44);r.addColorStop(0,'rgba(255,120,80,.75)');r.addColorStop(.4,'rgba(240,60,40,.4)');r.addColorStop(1,'rgba(240,60,40,0)');x.fillStyle=r;x.fillRect(-60,16,120,66);

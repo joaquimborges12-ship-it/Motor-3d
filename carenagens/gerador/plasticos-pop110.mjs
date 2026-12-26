@@ -182,5 +182,5 @@ export function paralamaTras(poe){
   poe('r_placa_base','preto',placa([[0,-80,1],[0,80,1],[60,72],[120,60,1],[120,-60,1],[60,-72]],-10,10,{passo:20,ch:3}).move(q=>P(q[0],q[1],q[2]*s)),34);
   poe('r_placa_encaixe','preto',placa([[-46,-58,1],[-46,58,1],[-18,58,1],[-4,24,1],[8,0,1],[-4,-24,1],[-18,-58,1]],2,8,{passo:20,ch:1.6}).move(q=>P(q[0],q[1],q[2]*s)),30);
   const r=S(30,727,0),rp=(k,z,h)=>[r[0]+e[0]*k+n[0]*h*s,r[1]+e[1]*k+n[1]*h*s,z],cx=(w,c,h0,h1)=>placa([[-c,-w,1],[-c,w,1],[c,w,1],[c,-w,1]],h0,h1,{passo:30,ch:1.5}).move(q=>rp(q[0],q[1],q[2]));
-  poe('r_refletor_base','preto',cx(50,17,-6,9),34);poe('r_refletor_degrau','preto',cx(56,22,-10,3),34);poe('r_refletor','vermelho',cx(46,13,8,12),34);
+  poe('r_refletor_base','preto',cx(43,17,-6,9),34);poe('r_refletor_degrau','preto',cx(48,22,-10,3),34);poe('r_refletor','vermelho',cx(39.5,13,8,12),34);
 }

@@ -1,5 +1,6 @@
 // O que não é carenagem nas Pop: rodas raiadas, freios a tambor, garfo, guidão, quadro, motor, escapamento, banco. Nada daqui se toca na tela.
 // Quadro, tanque, bandeja da bateria e filtro de ar vêm do desenho da área Elétrica (fundo110.mjs), que já foi medido e aprovado. O resto foi medido em foto-pop110.mjs.
+import {topoMotor} from './motor-pop.mjs';
 import Delaunator from 'delaunator';
 import {tubo,cil,torno,placa,caixa,grade,painel,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,suave,curva,soma,sub,uni,cruz,dentro} from './geo.mjs';
 import {fundo110} from '../../eletrica/gerador/fundo110.mjs';
@@ -48,13 +49,13 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
 
   /* ---------- Rodas e freios a tambor ---------- */
   pneu(add,'diant',D,276,32,220,46);pneu(add,'tras',T,259,43,181,34);
-  {const rF=81;roda(add,'diant',D,20,219,rF,[-26,30],-1.52);
-   add('cubo_diant','aluminio_cubo',torno(D,Zd,[[16,58],[21,58],[24,54],[26,45],[34,41],[58,39],[72,37],[86,35],[90,33],[91,30],[89.5,27],[85,25],[81,20],[80,6],[80,-8],[83,-17],[89,-21],[91,-24],[90.5,-28],[86,-30],[76,-30]],90),34);
-   add('furos_cubo_diant','furo',furos(D,rF,34.9,1));
-   const ne=new Malha();for(let i=0;i<8;i++){const g=i/8*TAU;ne.junta(cil([D[0]+26*Math.cos(g),D[1]+26*Math.sin(g),-58],[D[0]+66*Math.cos(g),D[1]+66*Math.sin(g),-45],3.4,8))}
-   add('espelho_diant','aluminio_cubo',J(torno(D,[0,0,-1],[[14,68],[23,68],[26,60],[34,54],[54,50],[70,44],[77,37],[78,30]],72),ne,torno([D[0]+34,D[1]+44,-44],[0,0,-1],[[13,0],[13,20],[10,22],[0,22]],24)),34);
+  {const rF=69;roda(add,'diant',D,20,219,rF,[-26,30],-1.52);
+   add('cubo_diant','aluminio_cubo',torno(D,Zd,[[14,58],[19,58],[21,54],[22,45],[27,43],[30,41],[58,40],[60,36.5],[62,35.5],[74,35],[77,33.5],[77.6,31],[77,28],[73,26],[67,23],[66,8],[69,6],[69,2],[66,0],[66,-10],[69,-17],[75,-20],[77.6,-23],[77,-28],[74,-30],[64,-30.5],[63,-29]],96),34);
+   add('furos_cubo_diant','furo',J(furos(D,rF,35.4,1),furos(D,rF,-30.8,-1)));
+   const ne=new Malha();for(let i=0;i<8;i++){const g=i/8*TAU;ne.junta(cil([D[0]+26*Math.cos(g),D[1]+26*Math.sin(g),-58],[D[0]+54*Math.cos(g),D[1]+54*Math.sin(g),-45],3.4,8))}
+   add('espelho_diant','aluminio_cubo',J(torno(D,[0,0,-1],[[14,68],[22,68],[24,60],[31,53],[46,49],[56,44],[62,37],[62.5,28]],72),ne,torno([D[0]+30,D[1]+38,-44],[0,0,-1],[[13,0],[13,20],[10,22],[0,22]],24)),34);
    /* braço com furos, sai do prato e desce na frente do eixo. Foto da esquerda */
-   const a=[D[0]+34,D[1]+44],b=[D[0]+62,D[1]-74],d=uni([b[0]-a[0],b[1]-a[1],0]),n=[-d[1],d[0]],q=(k,w)=>[a[0]+d[0]*k+n[0]*w,a[1]+d[1]*k+n[1]*w];
+   const a=[D[0]+30,D[1]+38],b=[D[0]+62,D[1]-74],d=uni([b[0]-a[0],b[1]-a[1],0]),n=[-d[1],d[0]],q=(k,w)=>[a[0]+d[0]*k+n[0]*w,a[1]+d[1]*k+n[1]*w];
    add('braco_freio_diant','zinco',J(cil([...a,-60],[...a,-80],10,20),parafuso([...a,-79],[0,0,-1],6,6),chapa(contorno([q(-13,-9),q(-13,9),q(8,11),q(60,9),q(78,13),q(124,10),q(126,-8),q(80,-12),q(60,-8),q(8,-11)],3),[34,52,92].map(k=>circulo(...q(k,0),3.2,12)),-79,-75),...(combi?[88,118]:[118]).map(k=>J(cil([...q(k,0),-88],[...q(k,0),-66],5.5,14),tubo([[...q(k-1,-16),-84],[...q(k,30),-84],[...q(k-2,86),-82]],2.4,{lados:8}),cil([...q(k-1,-18),-84],[...q(k-1,-4),-84],5,6)))),34);
    const l=[[1196,250],[1180,220]];add('guia_cabo','zinco',J(placa([[1206,262,1],[1168,240],[1158,196,1],[1170,192,1],[1184,226],[1214,246,1]],-84,-79,{ch:1}),...(combi?[[1180,226],[1168,204]]:[[1168,204]]).map(([x,y])=>cil([x+16,y+2,-84],[x-16,y-3,-84],6,12))),34);
    const cab=(o,z)=>tubo([[o[0]+14,o[1]+2,-84],[o[0]-30,o[1]-4,-84],[1090,248+(o[1]-204)*.6,-83],[1032,320,-80+z],[1010,430,-76+z],[1012,560,-72+z],[1010,680,-60+z],...(medida.caboFim||[[985,800,-60+z*2],[948,880,-86+z],[905,935,-150]])],4.6,{lados:10,passo:10});
@@ -141,7 +142,8 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
     add('corrente','aco_escuro',co,30)}
 
   /* ---------- Motor ---------- */
-  const pecasMotor=motor(...G.motor).filter(p=>!/pedal$|pedal_partida/.test(p.id)&&(p.id='r_'+p.id.replace(/^r_/,''),true));
+  const pecasMotor=motor(...G.motor).filter(p=>!/pedal$|pedal_partida/.test(p.id)&&(p.id='r_'+p.id.replace(/^r_/,''),true)).filter(p=>!(novo&&/^r_motor_(vela|cilindro|cabecote|tampa_cabecote|porca_cab|parafuso_lat|parafuso_limitador|isolador)/.test(p.id)));
+  if(novo)topoMotor(G.motor).forEach(([id,...p])=>out.push(poe('r_'+id,...p)));
 
   /* ---------- Escapamento com o protetor de dois rasgos ---------- */
   const v16=novo?'_v16':'';
