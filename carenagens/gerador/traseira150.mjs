@@ -1,6 +1,6 @@
 // Banco, laterais, rabeta, alças, lanterna e para-lama traseiro: os mesmos na 150 de 2009 a 2014 e na 125 de 2013 a 2015.
 // Contornos medidos em cima da foto lateral oficial da 2009 (800 x 534 px).
-import {allen,curva,campo,painel,grade,tubo,torno,caixa,Malha,mix,suave} from './geo.mjs';
+import {allen,placa,curva,campo,painel,grade,tubo,torno,caixa,Malha,mix,suave} from './geo.mjs';
 import {oficina,tampaFrente09,tampaTras09} from './plasticos150.mjs';
 import {banco,calha,tronco} from './base.mjs';
 export const G09=(u,v,z=0)=>{const k=2.837*(1-Math.abs(z)/3250);return [678+(u-399)*k,568+(300-v)*k,z]};
@@ -28,7 +28,10 @@ export function traseira150({poe,par}){
   poe('lanterna_lente','lente_vermelha',new Malha().junta(grade(lz(0),24,36)));
   {const f=new Malha().junta(grade(lz(16),14,18));for(let i=0;i<5;i++){const s=.12+i*.17;f.junta(tubo([lz(5)(s,.1),lz(4)(s,.3),lz(4)(s,.5),lz(4)(s,.7),lz(5)(s,.9)],2.2,{lados:6}))}poe('lanterna_fundo','fundo_vermelho',f)}
   const pt=new Malha(),cx=lado([[74,161,1],[98,163],[110,176],[108,190],[97,195,1],[92,183]],(u,v)=>mix(56,74,(u-74)/36),{h:3});pt.junta(cx).junta(cx,true);
-  pt.junta(calha(G,[92,238],curva([[92,193],[108,192],[140,206],[190,240],[238,284]]),curva([[92,40],[110,70],[160,84],[238,62]]),curva([[92,4],[140,12],[238,10]])));
+  pt.junta(calha(G,[92,238],curva([[92,193],[108,192],[140,206],[190,240],[238,284]]),curva([[92,40],[110,70],[160,84],[238,62]]),curva([[92,4],[140,12],[205,10],[238,0]])));
   pt.junta(tronco(G(108,196),G(86,206),60,46,22,14)).junta(tronco(G(90,202),G(73,222),48,46,14,9)).junta(tronco(G(75,219),G(34,274),62,40,8,4));poe('paralama_traseiro','fosco',pt);
   poe('luz_placa','preto',caixa(G(72,214),[46,24,76],5));poe('refletor','lente_vermelha',caixa(G(62,228),[7,24,84],3));poe('placa','placa',tronco(G(63,226),G(32,268),98,98,1.2,1.2));
 }
+/* Miolo escuro que fecha as frestas entre banco, tanque, tampas e protetor do escape, como o filtro de ar e o para-lama de dentro da moto */
+export const miolo150=()=>{const c=(l,a,b)=>placa(l.map(([u,v])=>G09(u,v,b).slice(0,2)),a,b,{ch:3});
+  return new Malha().junta(c([[215,212],[262,224],[300,233],[352,235],[390,241],[396,249],[372,251],[330,252],[270,247],[232,232]],-88,88)).junta(c([[160,200],[215,212],[262,240],[282,288],[258,296],[236,276],[208,250],[176,222]],-82,60))};
