@@ -24,16 +24,18 @@ window.JUNTOS_DA_FAMILIA={
   rabeta:['lanterna','rabeta_central','paralama_traseiro','lateral'],
   rabeta_central:['rabeta','lanterna'],
   paralama_traseiro:['lanterna','rabeta']},
+ /* A frente da Biz é uma peça só até 2017 (escudo) e de 2018 em diante são o bico e o painel da frente */
  biz:{
-  bico:['capa_farol','paralama_dianteiro','lateral_frente','protetor'],
-  capa_farol:['farol','capa_painel','bico'],
-  capa_painel:['capa_farol'],
-  paralama_dianteiro:['bico'],
-  protetor:['bico','lateral_frente','tampa_central'],
-  lateral_frente:['bico','protetor'],
-  tampa_central:['protetor','tampa_lateral'],
-  tampa_lateral:['lanterna','paralama_traseiro','lateral_frente'],
-  paralama_traseiro:['lanterna','tampa_lateral']}
+  bico:['capa_farol','paralama_dianteiro','painel_frente'],
+  escudo:['capa_farol','paralama_dianteiro','protetor'],
+  capa_farol:['capa_tras','bico','escudo'],
+  capa_tras:['capa_farol'],
+  paralama_dianteiro:['bico','escudo'],
+  protetor:['bico','escudo','painel_frente','interna'],
+  painel_frente:['bico','protetor'],
+  interna:['protetor','tampa_lateral'],
+  tampa_lateral:['paralama_traseiro','painel_frente'],
+  paralama_traseiro:['tampa_lateral']}
 };
 window.juntosDe=(moto,peca)=>(JUNTOS_DA_FAMILIA[moto.match(/^[a-z]*/)[0]]||JUNTOS)[peca]||[];
 /* Regra do Joaquim (25/12/2026): a carenagem paralela de dois lados só vem em par, e a original é vendida por lado.

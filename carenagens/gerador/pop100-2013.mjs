@@ -10,4 +10,4 @@ par('lateral','pintura',lateral(),11);poe('visor','fume',visor(),40);painel100((
 paralamaTras(poe);lanterna(poe);setas(poe);
 const r=pop100();r.troca.banco=['banco',banco(),44];r.troca.cabos=['borracha',cabosGuidao100(),70];r.medida.topoMiolo=[[700,560],[840,680],[1000,730]];r.medida.caboFim=[[965,720,-50],[930,745,-40]];
 pecas.push(...restoPop({poe,...r}));
-await grava('pop100-2013',pecas,/^lateral|^paralama_d|^visor|^r_banco|^r_mostrador$/);
+await grava('pop100-2013',pecas,/^lateral|^paralama_d|^visor|^r_banco|^r_mostrador$|^r_painel_etiqueta$/);
