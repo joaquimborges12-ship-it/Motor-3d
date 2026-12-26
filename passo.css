@@ -23,7 +23,7 @@
 .p-todos ol{margin:6px 0 0;padding-left:26px}
 .p-todos li button{min-height:40px;padding:6px 4px;border:0;background:none;text-align:left}
 .p-todos li button[aria-current]{color:var(--destaque);font-weight:700}
-.passo-titulo{position:absolute;left:24px;top:20px;max-width:calc(100% - 48px);display:flex;align-items:center;gap:12px;font:600 clamp(19px,2vw,28px)/1.15 var(--titulo);pointer-events:none;padding:6px 18px 6px 6px;border:1px solid var(--linha);background:var(--papel)}
+.passo-titulo{position:absolute;left:24px;top:20px;max-width:calc(100% - 48px);display:flex;align-items:center;gap:12px;font:600 var(--t-sobre)/1.15 var(--titulo);pointer-events:none;padding:6px 18px 6px 6px;border:1px solid var(--linha);background:var(--papel)}
 .passo-titulo:not(:has(b)){padding-left:18px;min-height:54px}
 .passo-titulo b{flex:none;display:grid;place-items:center;min-width:42px;height:42px;padding:0 8px;background:var(--destaque);color:#fff}
 .passo-rot span{position:absolute;left:0;top:0;padding:3px 10px;background:var(--tinta);color:#fff;font:600 16px/1.25 var(--titulo);white-space:nowrap}
@@ -32,7 +32,7 @@ body[data-tela=passo] .dica{display:none}
 @media (max-width:860px){
   .passo .p-nav{margin:0 -16px;padding:10px 16px;bottom:calc(60px + env(safe-area-inset-bottom))}
   .p-corpo .p-tit{font-size:22px}
-  .passo-titulo{left:14px;top:12px;gap:9px;font-size:18px}
+  .passo-titulo{left:14px;top:12px;gap:9px}
   .passo-titulo b{min-width:34px;height:34px}
   .passo-rot span{font-size:14px}
   .passo .cartoes button{height:auto}

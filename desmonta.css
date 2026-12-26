@@ -19,8 +19,8 @@ body:not([data-tela=desmontar]) :is(.dz-cima,.dz-barra){display:none}
   .dz-cima{left:12px;top:12px}
   .dz-cima button{padding:8px 15px;font-size:15px}
   .dz-barra{left:12px;bottom:12px;max-width:calc(100% - 24px)}
-  [data-tela=desmontar] .recentrar{bottom:auto;top:12px}
-  [data-tela=desmontar] .dica{max-width:calc(100% - 32px)}
+  /* com uma peça escolhida, a barra preta ocupa o pé do 3D: o botão sobe */
+  [data-tela=desmontar] .dz-escolhida .recentrar{bottom:76px}
   .dz-ficha{padding:14px}
   .desmonta>h2{display:none}
   /* o nome da tela já está logo acima do 3D */
