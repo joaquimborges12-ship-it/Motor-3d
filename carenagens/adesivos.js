@@ -114,6 +114,31 @@ window.ADESIVOS={
   x.lineJoin='round';x.lineWidth=3.2;x.strokeStyle=c.nomeBanco;caminho(x,vira(POP100(-60,330,128,30,g),m,g,esq));x.stroke();
   x.save();x.translate(esq?-62:84,esq?352:383);x.rotate(g);if(esq)x.scale(-1,1);x.fillStyle=c.nomeBanco;x.font='italic 900 17px Inter,Arial';x.textAlign='center';x.fillText('100',0,0);x.restore()}}},
 'pop110-2016':{
+ /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
+ r_mostrador:{mat:'preto_brilho',area:[-80,-44,80,42],escala:7,desenha(x){
+  const cx=-19,cy=11,G=Math.PI/180,p=(r,g)=>[cx+r*Math.cos(g*G),cy-r*Math.sin(g*G)],arco=(r,a,b,w)=>{x.lineWidth=w;x.beginPath();x.arc(cx,cy,r,-a*G,-b*G,true===(a>b)?false:true);x.stroke()},ang=v=>184-v*1.76;
+  x.fillStyle='#08090a';x.fillRect(-80,-44,160,86);
+  const luz=(l,cor)=>{x.fillStyle=cor;x.beginPath();l.forEach(([a,b],i)=>i?x.lineTo(a,-b):x.moveTo(a,-b));x.closePath();x.fill()};
+  luz([[-67,13],[-58,27],[-51,26],[-55,11]],'#0f7a5a');luz([[4,31],[31,32],[29,20],[17,14]],'#0f7a5a');luz([[34,32],[52,33],[49,18],[32,19]],'#6e3526');luz([[56,33],[70,34],[62,22],[52,20]],'#8d9396');luz([[22,12],[44,14],[36,-6],[25,-3]],'#6e3526');
+  x.strokeStyle=x.fillStyle='#f1f2f2';x.lineCap='butt';
+  for(let i=0;i<5;i++)arco(39,ang(i*20)-1.2,ang(i*20+20)+1.2,1.5);arco(36.6,ang(0),ang(100),.4);
+  for(let v=0;v<=100;v+=10){x.lineWidth=v%20?.6:1.3;x.beginPath();x.moveTo(...p(v%20?33:31,ang(v)));x.lineTo(...p(39.6,ang(v)));x.stroke()}
+  x.lineWidth=4;x.beginPath();x.moveTo(...p(37.5,186));x.lineTo(...p(37.5,200));x.stroke();arco(22,200,-24,.55);
+  x.textAlign='center';x.textBaseline='middle';x.font='italic 800 8.2px Inter,Arial';
+  [[0,28,204],[20,28.5,153],[40,28.5,118],[60,28.5,80],[80,28.5,43],[100,28,10]].forEach(([v,r,g])=>x.fillText(v,...p(r,g)));
+  x.font='italic 600 4px Inter,Arial';[[1,150],[2,102],[3,60],[4,18]].forEach(([v,g])=>x.fillText(v,...p(18.6,g)));x.font='italic 700 6px Inter,Arial';x.fillText('km/h',-19,27.5);
+  x.fillStyle='#000';x.fillRect(-35,-6,32,7.4);x.font='600 6.4px "Courier New",monospace';for(let i=0;i<6;i++){x.fillStyle=i===5?'#e9e9e4':'#141516';x.fillRect(-34.6+i*5.25,-5.6,4.9,6.6);x.fillStyle=i===5?'#111':'#eee';x.fillText('0',-32.1+i*5.25,-2.1)}
+  x.strokeStyle=x.fillStyle='#eef0f0';x.lineWidth=.6;x.font='italic 700 7px Inter,Arial';x.fillText('N',-58.5,-19);
+  for(const s of [1,-1]){x.beginPath();x.moveTo(18.5+s*1.5,-25.4);x.lineTo(18.5+s*4.5,-25.4);x.lineTo(18.5+s*4.5,-27.2);x.lineTo(18.5+s*8,-24);x.lineTo(18.5+s*4.5,-20.8);x.lineTo(18.5+s*4.5,-22.6);x.lineTo(18.5+s*1.5,-22.6);x.closePath();x.stroke()}
+  x.fillRect(38.5,-29.5,5,8);x.fillStyle='#6e3526';x.fillRect(39.4,-28.6,3.2,2.6);x.strokeRect(44.2,-27,1.8,4.5);
+  x.strokeRect(28,-6.8,7,5);x.strokeRect(29.8,-8.4,3.4,1.6);x.beginPath();x.moveTo(26.2,-4.3);x.lineTo(28,-4.3);x.stroke();
+  x.beginPath();x.arc(61.5,-27.6,2.8,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(55.5,-29.8+i*1.5);x.lineTo(59.8,-29.8+i*1.5);x.stroke()}}},
+ /* lente da lanterna: z de lado a lado e a altura de cima para baixo, em mm */
+ r_lanterna_lente:{mat:'acrilico',area:[-92,0,92,120],escala:6,desenha(x){const g=x.createLinearGradient(0,0,0,120);g.addColorStop(0,'#8f0f10');g.addColorStop(.16,'#c81a16');g.addColorStop(.6,'#d8261c');g.addColorStop(.7,'#a01211');g.addColorStop(1,'#7c0c0e');x.fillStyle=g;x.fillRect(-92,0,184,120);
+  const r=x.createRadialGradient(0,66,3,0,66,44);r.addColorStop(0,'rgba(255,120,80,.75)');r.addColorStop(.4,'rgba(240,60,40,.4)');r.addColorStop(1,'rgba(240,60,40,0)');x.fillStyle=r;x.fillRect(-60,16,120,66);
+  x.lineWidth=.45;x.strokeStyle='rgba(70,0,4,.42)';for(let i=-88;i<=88;i+=5.5){x.beginPath();x.moveTo(i,12);x.lineTo(i*.93,81);x.stroke()}x.strokeStyle='rgba(255,140,120,.22)';for(let i=-86;i<=88;i+=5.5){x.beginPath();x.moveTo(i,12);x.lineTo(i*.93,81);x.stroke()}
+  x.lineWidth=1.1;x.strokeStyle='rgba(60,0,4,.6)';x.strokeRect(-61,12,122,69);x.fillStyle='rgba(40,0,2,.8)';for(const i of [-52,52]){x.beginPath();x.arc(i,108,2.4,0,7);x.fill()}}},
+ r_painel_texto:{mat:'textura_cg',area:[50,-34,100,-20],escala:10,desenha(x){x.fillStyle='#26282a';x.fillRect(50,-34,50,14);x.font='italic 800 9.5px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#0b0c0d';x.fillText('PGM-FI',75,-27);x.lineWidth=.35;x.strokeStyle='#3c3f41';x.strokeText('PGM-FI',74.7,-27.3)}},
  lateral:{mat:'pintura',area:[200,212,1156,696],escala:4,desenha(x,c,esq){
   const cheio=(ls,cor,g,m)=>{x.fillStyle=cor;caminho(x,vira(ls,m,g,esq));x.fill('evenodd')};
   /* em relevo, da cor da moto */
