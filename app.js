@@ -627,9 +627,13 @@ tela.addEventListener('keydown',e=>{if(S.tela==='func'&&tela.dataset.mouse)retur
 function poeCarga(dt){const alvo=$('f-acel').value/100;F.carga+=(alvo-F.carga)*(1-Math.exp(-dt/.12));if(Math.abs(alvo-F.carga)<(alvo?.004:.04))F.carga=alvo;abreBorboleta(F.carga);
   if(mostraFogo()!==comFogo){comFogo=!comFogo;alvos();enquadra(true,cam.position.clone().sub(orb.target))}
   const luz=comFogo?QUEIMA.poeDentro(F.giro,{rpm:F.rot*F.ritmo,carga:F.carga,corrido:F.w>1400,ligado:F.ligado,tempo:tempoFogo+=dt}):0;
-  if(luz||luzAntes)for(const id of ILUMINA){const m=P[id].mat;m.emissive.set('#ff6a10');m.emissiveIntensity=luz*(id==='pistao'?.16:.7)}luzAntes=luz}
+  ilumina(luz)}
+// A chama clareia as peças em volta dela. A peça tocada fica com a cor de selecionada.
+function ilumina(luz){if(luz||luzAntes)for(const id of ILUMINA){if(marcada&&marcada.id===id)continue;const m=P[id].mat;m.emissive.set(luz?'#ff6a10':0);m.emissiveIntensity=luz*(BRILHO[id]||.7)}luzAntes=luz}
+const BRILHO={pistao:.16,vela:.15};
 let tempoFogo=0,luzAntes=0,comFogo=false;const ILUMINA=['pistao','anel1','anel2','valvula_adm','valvula_esc','vela'].filter(id=>P[id]);
 function passo(dt,semDesenho){let de=null;
+  if(S.tela!=='func')luzAntes=0;   // ao trocar de tela, alvos() já devolve a cor das peças
   if(S.tela==='inicio'||document.body.classList.contains('partes')){poeSom();return}
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);abreBorboleta(.5);QUEIMA.poe(Q.giro,{rpm:4000,carga:.5})}
   else if(S.tela==='pecas')poeMotor(0);
