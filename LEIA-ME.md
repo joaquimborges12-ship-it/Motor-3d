@@ -13,7 +13,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `versoes-150.js` | As duas versões da Bros 150: ES e ESD de 2009 a 2011, com injeção e partida elétrica, e KS de 2006 a 2008, com carburador e partida a pedal (peças, códigos, apertos e passos que mudam) |
 | `textos-injecao-ks.js` | Os textos da tela Ver o carburador da Bros 150 KS |
 | `app.js` | Movimento do motor e controles |
-| `queima.js` | A queima dentro do motor (ar, gasolina, faísca, chama e gases), em Ligar o motor e em Ver os 4 tempos. Os números de cada moto ficam em `moto.js`, no bloco `queima` |
+| `queima.js` | A queima dentro do motor (ar, gasolina, faísca, chama e gases): com volume, no motor transparente de Ligar o motor, e no corte de Ver os 4 tempos. Os números de cada moto ficam em `moto.js`, no bloco `queima` |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `comandos.js`, `comandos.css` | A barra da tela Ligar o motor: ligar e desligar, marcha, acelerador, velocidade e os dados da marcha |
 | `treino.js`, `treino.css` | A tela Treinamento: achar a peça no motor e as trilhas do vendedor e do mecânico. O progresso fica guardado só no aparelho |
