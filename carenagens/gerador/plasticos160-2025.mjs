@@ -137,17 +137,17 @@ export function rabeta25(){
 /* ---------- Para-lama dianteiro: duas cristas que sobem num degrau logo à frente do farol, vale no meio, ombro largo e ponta cortada em dois lados retos; atrás das bengalas desce a cauda ----------
    Peça única de plástico colorido: por baixo e por trás é da mesma cor (dentroPintado, em modelos.js). Beiradas medidas em quatro fotos ao mesmo tempo. */
 export function paralama25(){
-  const v=pts(`c0 1092,931,0;r0 1084,928,72;m0 1101,897,86;e0 1136,819,100;c1 1134,917,0;r1 1132,914,66;m1 1140,884,82;e1 1178,825,84;c2 1190,881,0;r2 1200,890,62;m2 1210,862,74;e2 1228,830,75;c3 1232,869,0;r3 1244,899,49;m3 1270,851,69;e3 1284,827,63;
-      c4 1300,848,0;r4 1325,872,46;m4 1335,841,77;e4 1345,816,84;c5 1375,833,0;r5 1370,855,42;m5 1384,827,78;e5 1379,807,98;c6 1450,812,0;r6 1450,823,34;m6 1458,799,57;e6 1464,783,76;c7 1530,779,0;r7 1530,785,20;m7 1540,772,33;e7 1552,754,45;
-      c8 1582,753,0;r8 1580,755,8;m8 1571,756,19;e8 1576,749,24;c9 1599,743.5,0;
-      g0 1090,929,42;g1 1134,913,40;g2 1194,880,38;g3 1238,869,31;g4 1310,847,27;g5 1376,834,22;g6 1450,814,16;g7 1530,780,9`),f=[],K2=(s,w)=>[s.split(' '),w];
+  const v=pts(`c0 1092,931,0;r0 1084,928,72;m0 1101,897,86;e0 1136,819,100;c1 1134,917,0;r1 1132,914,66;m1 1140,884,82;e1 1178,825,84;c2 1190,864,0;r2 1200,889,64;m2 1210,862,74;e2 1228,830,75;c3 1250,858,0;r3 1251,897,46;m3 1272,843,56;e3 1284,827,63;
+      c4 1325,845,0;r4 1330,867,44;m4 1335,824,54;e4 1345,816,85;c5 1380,837,0;r5 1380,848,43;m5 1384,819.5,55;e5 1379,807,98;c6 1430,827,0;r6 1435,826,43;m6 1446,808,54;e6 1464,784,82;c7 1515,789,0;r7 1510,789,43;m7 1520,775,49;e7 1552,755,48;
+      c8 1575,756,0;r8 1562,762,30;m8 1557,757,40;e8 1576,749.5,24;c9 1599,743.5,0;
+      g0 1090,929,42;g1 1134,912,40;g2 1194,865,40;g3 1251,860,29;g4 1325,847,34;g5 1380,838,36;g6 1430,827,32;g7 1514,789,26`),f=[],K2=(s,w)=>[s.split(' '),w];
   for(let i=0;i<8;i++)for(const [a,b] of ['cg','gr','rm','me'])if(i<7||a!='c'&&a!='g')f.push([a+i,a+(i+1),b+(i+1),b+i]);
   f.push(['c7','c8','g7'],['g7','c8','r8','r7'],['c8','c9','r8'],['r8','c9','e8','m8']);
   /* cauda: meio, quina do painel do centro, beirada. A lateral desce da aba, contorna a sanfona por dentro e vira a beirada da cauda */
   Object.assign(v,pts(`t00 1074,895,0;t01 1071,888,34;t10 1062,840,0;t11 1064,836,42;t12 1132,807,82;t20 1044,792,0;t21 1046,791,46;t22 1090,782,55;t30 1027,748,0;t31 1028,747,30;t32 1038,747,80;t40 1010,703,0;t41 1011,702,18;t42 1006,705,67;t50 986,655,0;t51 986,655,26;t52 979,660,57;t60 957,597,0;t61 957,597,36;t62 959,613,46`));
   f.push(['t00','t01','r0','g0','c0'],['t01','t11','m0','r0'],['t11','t12','e0','m0'],['t00','t10','t11','t01']);
   for(let i=1;i<6;i++)for(let j=0;j<2;j++)f.push(['t'+(i+1)+j,'t'+i+j,'t'+i+(j+1),'t'+(i+1)+(j+1)]);
-  return casco({pontos:v,faces:f,espelha:true,nivel:4,aba:5,fio:.7,uv:uvMm,fora:()=>[.35,1,0],vincos:[K2('r0 r1 r2 r3 r4 r5 r6 r7 r8',2.2),K2('m4 m5 m6 m7 m8',1.5),K2('m0 m1 m2',.9),K2('g2 g3 g4 g5',.9),K2('r0 m0 e0',2.4),K2('t31 t41 t51 t61',1.6)],cantos:{r0:1.5,e0:2,r3:1.6,e5:2,e7:3,c9:1.2,t61:2,t62:2}});
+  return casco({pontos:v,faces:f,espelha:true,nivel:4,aba:5,fio:.7,uv:uvMm,fora:()=>[.35,1,0],vincos:[K2('r0 r1 r2',2.8),K2('r2 r3 r4 r5',4),K2('r5 r6',2.6),K2('r6 r7',1.4),K2('m3 m4 m5 m6',3),K2('m6 m7',.8),K2('m0 m1 m2',.9),K2('g2 g3 g4 g5',2),K2('r0 m0 e0',2.4),K2('t31 t41 t51 t61',1.6)],cantos:{r0:1.5,e0:2,r3:3.5,e5:2,e7:3,c9:1,t61:2,t62:2}});
 }
 /* ---------- Banco: garupa mais alta com a quina em diagonal, encaixe do piloto e a frente que sobe no tanque ---------- */
 export function banco25(){
