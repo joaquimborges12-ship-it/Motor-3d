@@ -380,7 +380,7 @@ function poeCamera(suave,d,c,dist,min,max,y=0){
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
 // Motor ligado: chega perto do cilindro, no espaço livre entre os botões.
 function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ['cilindro','cabecote'])b.expandByObject(P[id].o);
-  const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*1.05,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
+  const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*.8,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
   poeCamera(suave,(de||deOnde(VISTAS.dentro.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 function enquadra(suave,de){
   if(S.tela==='func'){const c=$('por-cima');if(comFogo){enquadraFogo(suave,de,c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
