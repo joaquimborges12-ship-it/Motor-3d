@@ -50,10 +50,12 @@ export function abaInternaFan(){
   /* duas aletas do vão */
   for(const [i,l] of [[1,1.5],[3,1.7]]){const A=q=>[0,1].map(k=>curva(E.map((p,j)=>[j,p[k]]))(q)),B=q=>[0,1].map(k=>curva(G.map((p,j)=>[j,p[k]]))(q));
     a.junta(grade((s,t)=>{const q=i+l*s,e=A(q),g=B(q),p=[mix(e[0],g[0],mix(0,.62*Math.sin(Math.PI*Math.min(1,s*.9+.1)),t)),mix(e[1],g[1],mix(0,.62*Math.sin(Math.PI*Math.min(1,s*.9+.1)),t))];return [...p,naChapa(base,p)+mix(9,1.5,t)]},16,4))}
-  /* respiro da frente: parede preta atrás da borda da aba, com duas travessas */
-  const o=[[1018,786,196],[1032,742,200],[1050,710,195],[1066,685,186],[1084,670,168]],n=[[994,784,112],[1010,742,112],[1028,709,112],[1045,685,112],[1062,669,112]],R=curva(o.map((p,j)=>[j,j])),at=(l,q)=>[0,1,2].map(k=>curva(l.map((p,j)=>[j,p[k]]))(q));
-  a.junta(grade((s,t)=>{const p=at(o,R(4*s)),q=at(n,4*s);return [0,1,2].map(k=>mix(p[k],q[k],t))},20,4));
-  for(const q of [1.1,2.2])a.junta(grade((s,t)=>{const p=at(o,q+.2*s),r=at(n,q+.2*s),w=[0,1,2].map(k=>mix(p[k],r[k],t));return [w[0]+4*Math.sin(Math.PI*s),w[1],w[2]]},4,3));
+  /* frente da aba: chapa preta acompanhando a borda, com um rebaixo e duas travessas finas; por dentro, a parede que fecha a aba até o tanque */
+  const o=[[1018,786,196],[1032,742,200],[1050,710,195],[1066,685,186],[1080,670,170]],n=[[990,772,112],[1003,742,112],[1015,709,114],[1030,685,124],[1062,667,150]],f=[[850,756,130],[858,728,130],[868,700,130],[885,675,132],[930,655,144]],R=curva(o.map((p,j)=>[j,j])),at=(l,q)=>[0,1,2].map(k=>curva(l.map((p,j)=>[j,p[k]]))(q)),ra=(v,a,b)=>{const t=Math.max(0,Math.min(1,(v-a)/(b-a)));return t*t*(3-2*t)};
+  a.junta(grade((s,t)=>{const q=R(4*s),p=at(o,q),r=at(n,q),w=[0,1,2].map(k=>mix(p[k],r[k],t)),d=ra(s,.1,.14)*ra(s,.86,.8)*ra(t,.14,.22)*ra(t,.8,.72),b=Math.max(...[.36,.58].map(c=>1-ra(Math.abs(s-c),.008,.022)));return [w[0]-8*d*(1-.75*b),w[1]-2*d,w[2]]},90,32));
+  a.junta(grade((s,t)=>{const q=4*s,p=at(n,q),r=at(f,q);return [0,1,2].map(k=>mix(p[k],r[k],t))},16,8));
+  /* fecha a fresta entre a asa preta e a ponta da tampa lateral */
+  a.junta(grade((s,t)=>[mix(mix(728,800,s),mix(790,850,s),t),mix(706,640,t),130],6,6));
   return a;
 }
 
