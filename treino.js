@@ -84,7 +84,7 @@ function estuda(){const e=E.etapa,l=pecasDe(e);volta(TRILHAS[E.trilha].nome,E.tr
   if(e.tabela){cria('h2',painel,e.n);cria('p',painel,e.t,'t-sub');const r=cria('div',painel,null,'rola t-tabela'),t=cria('table',r,null,'t-motos');
     window.TREINO_MOTOS.forEach((lin,i)=>{const tr=cria('tr',t);lin.forEach((c,j)=>{const cel=cria(i&&j?'td':'th',tr,c);if(window.TREINO_MOTOS[0][j]===MOTO.nome)cel.className='esta'})});
     // No celular a tabela vira um cartão por moto.
-    const cs=cria('div',painel,null,'t-cartoes');window.TREINO_MOTOS[0].forEach((moto,j)=>{if(!j)return;const s=cria('section',cs,null,moto===MOTO.nome?'esta':'');cria('h3',s,moto);for(const lin of window.TREINO_MOTOS.slice(1)){const p=cria('p',s);cria('span',p,lin[0]);p.append(lin[j])}})}
+    const cs=cria('div',painel,null,'t-cartoes');window.TREINO_MOTOS[0].forEach((moto,j)=>{if(!j)return;const s=cria('section',cs,null,moto===MOTO.nome.replace(/ KS$/,'')?'esta':'');cria('h3',s,moto);for(const lin of window.TREINO_MOTOS.slice(1)){const p=cria('p',s);cria('span',p,lin[0]);p.append(lin[j])}})}
   else{const x=l[E.i];const topo=cria('div',painel,null,'t-topo');cria('span',topo,e.n);cria('span',topo,'Peça '+(E.i+1)+' de '+l.length);const c=cria('div',painel,null,'t-peca');foto(c,x.id);const s=cria('div',c);cria('h3',s,x.n);cria('p',s,x.t);
     const n=cria('div',painel,null,'t-botoes'),a=botao(n,'Anterior','',()=>{E.i--;app.refaz()}),p=botao(n,'Próxima',E.i<l.length-1?'principal':'',()=>{E.i++;app.refaz()});a.disabled=!E.i;p.disabled=E.i===l.length-1}
   const f=cria('div',painel,null,'t-botoes');botao(f,'Ir para o quiz',e.tabela||E.i===l.length-1?'principal':'',()=>vaiPara(E.trilha+'/'+e.id+'/quiz'));
