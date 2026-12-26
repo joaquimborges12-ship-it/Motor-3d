@@ -40,5 +40,5 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - `freio:{capa_farol:[anos]}` no modelo: nesses anos o orçamento pergunta o freio da frente. Nos códigos: `{anos:'2011 a 2017',freio:'tambor',codigo:'...'}` e outro com `freio:'disco'`.
 - `avisos:{protetor:[{anos:'2009 e 2010',texto:'modelo com rasgo fino, sem janela triangular'}]}` no modelo: vai na linha da peça e na mensagem ao distribuidor.
 - Código só entra nos anos em que foi visto. Nos outros o orçamento escreve "Não conferido para este ano".
-- Nomes das peças para as sugestões (`JUNTOS_DA_FAMILIA`, em `juntos.js`). Pop: lateral, visor, farol, paralama_dianteiro, rabeta, lanterna, paralama_traseiro. Biz: bico, capa_farol, farol, capa_painel, paralama_dianteiro, protetor, lateral_frente, tampa_central, tampa_lateral, lanterna, paralama_traseiro.
+- Nomes das peças para as sugestões (`JUNTOS_DA_FAMILIA`, em `juntos.js`). Pop: lateral, visor, farol, paralama_dianteiro, rabeta, lanterna, paralama_traseiro. Biz: bico, escudo, capa_farol, capa_tras, painel_frente, paralama_dianteiro, protetor, interna, tampa_lateral, paralama_traseiro.
 - Peça pintada vai sem o final da cor no código: `61405-K62-B00`, e não `61405-K62-B00ZA`. O orçamento já pede o final ao distribuidor.
