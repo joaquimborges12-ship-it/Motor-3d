@@ -20,3 +20,4 @@ A Pop 110i só tem partida a pedal. Manual e fotos de terceiros não entram nest
 - `kit.mjs`: conectores, relés, módulo e o traçado dos fios, para qualquer moto. Por moto: `fundo<N>.mjs`, `eletrica<N>.mjs` e o arquivo de montar (`bros150.mjs`, `bros160.mjs`, `bros150carb.mjs`).
 - A `bros150carb` (2003 a 2005) usa a silhueta do motor da 150 da área Motor com carburador: o motor de verdade dela é outro e não temos o 3D (estimado).
 - Se a moto mudar em Carenagens, rode de novo o arquivo de montar. A Bros 160 foi montada com o `bros160-2025.js` do commit 8ba64df (ramo claude/project-thread-wrfgyp).
+- A `fan2008` (CG 125 Fan de 2006 a 2008) lê `carenagens/cg125-fan-2008.js`, que ainda não está na main: foi montada com a do commit 8b18b93 (ramo claude/project-thread-30t2yn). O motor é a silhueta da Bros 150 (estimado) até sair o de vareta; as pontas dos fios no motor estão em `VM` e `m()` no `eletricafan2008.mjs`.
