@@ -9,7 +9,7 @@ function espalha(l,de,ate){l.sort((a,b)=>a.p.y-b.p.y);let y=de;for(const n of l)
   let fim=ate;for(const n of [...l].reverse()){if(n.vy+n.h>fim)n.vy=fim-n.h;fim=n.vy-FOLGA}}
 function atualiza(){const W=palco.clientWidth,H=palco.clientHeight,celular=W<620;caixa.classList.toggle('estreito',celular);if(!L.length)return;const vivos=[];
   for(const n of L){const m=cena.meio(n.id);if(m)cena.naTela(m,n.p);const ok=!!m&&n.p.z<1&&n.p.x>0&&n.p.x<W&&n.p.y>0&&n.p.y<H;n.b.hidden=!ok;n.l.style.display=ok?'':'none';if(ok)vivos.push(n)}
-  if(celular){const postos=[];for(const n of vivos){let x=n.p.x,y=n.p.y-16;for(let k=0;k<12&&postos.some(q=>Math.hypot(q[0]-x,q[1]-y)<25);k++){const a=k*2.4;x=n.p.x+Math.cos(a)*(20+k*3);y=n.p.y-16+Math.sin(a)*(20+k*3)}x=Math.max(14,Math.min(W-14,x));y=Math.max(56,Math.min(H-14,y));postos.push([x,y]);
+  if(celular){const postos=[];for(const n of vivos){let x,y,k=0;do{const r=k?16+k*1.6:0,g=k*2.4;x=Math.max(14,Math.min(W-14,n.p.x+Math.cos(g)*r));y=Math.max(68,Math.min(H-14,n.p.y-16+Math.sin(g)*r))}while(postos.some(q=>Math.hypot(q[0]-x,q[1]-y)<29)&&++k<90);postos.push([x,y]);
       n.b.style.transform=`translate(${x-12}px,${y-12}px)`;linha(n.l,x,y,n.p.x,n.p.y)}return}
   for(const n of vivos){n.h=n.b.offsetHeight;n.w=n.b.offsetWidth;const c=n.p.x-W/2;n.lado=c<0?-1:1}
   /* lado cheio demais: os mais perto do meio passam para o outro */
