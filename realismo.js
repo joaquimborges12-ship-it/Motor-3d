@@ -45,6 +45,9 @@ const REGRAS=[
   [/^(carburador|cuba|corpo_acelerador|coletor|base_estator)/,'fundido'],[/^(pistonete|tampa_val_|arruela_haste)/,'usinado'],[/^(gicleur|agulha_carb|valvula_boia|parafuso_(lenta|mistura|ar_lenta)|pulverizador|afogador|borboleta)/,'latao'],
   [/^(tampa_bomba|suporte_cabo|garra_mudanca)/,'chapa'],[/^(parafusos?_|porca_cab|sensor_(oxigenio|temperatura))/,'zincado'],[/^catraca/,'engrenagem'],[/^(receptor|haste_tensor)/,'aco'],[/^engrenagem_bomba/,'engrenagem'],[/^junta_cuba/,'borracha']]:[]),
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
+  // Carburador da Bros 150 KS
+  ...(window.MOTO.versao==='ks'?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
+    [/^(junta_cuba|anel_tampa|diafragma_ar|oring_)/,'borracha'],[/^alavanca_afogador/,'plastico'],[/^(afogador|placa_afogador)/,'chapa']]:[]),
   // Partida a pedal da Bros 150 KS
   ...(window.MOTO.pedalKS?[[/^retentor_mola_kick/,'nylon'],[/^(junta_pedal_partida|pedal_partida)/,'forjado'],[/^parafusos?_/,'zincado'],[/^(catraca|engrenagem_kick)/,'engrenagem']]:[]),
   // Peças que só existem na Bros 160

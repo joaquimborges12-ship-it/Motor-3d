@@ -161,18 +161,39 @@ th{font-weight:600;color:var(--tinta2)}
 .p-copias{margin-top:28px;max-width:560px}
 .p-copias .nota{margin-bottom:10px}
 /* Injeção eletrônica */
-.lista h3{margin:18px 0 6px}
+#i-abas{border-bottom:1px solid var(--linha)}
+#i-abas>button::after{bottom:-1px}
 .lista ul{list-style:none;margin:0;padding:0}
-.lista li{border-top:1px solid var(--linha)}
-.lista li>button{display:block;width:100%;min-height:48px;padding:10px 0;border:0;background:none;font-weight:600;text-align:left}
-.lista li>button:hover{color:var(--destaque)}
-.lista li>button[aria-expanded=true]{color:var(--destaque)}
+.lista li+li{border-top:1px solid var(--linha)}
+.lista li>button{display:grid;gap:2px;width:100%;min-height:48px;padding:10px 0;border:0;background:none;text-align:left}
+.lista strong{font-size:15px;font-weight:600;line-height:1.3}
+.lista li>button span{color:var(--tinta2);font-size:13px;line-height:1.35}
+.lista li>button:hover strong,.lista [aria-expanded=true] strong{color:var(--destaque)}
 .ficha{display:grid;gap:10px;padding:0 0 16px}
-#painel-injecao .texto{min-height:0}
-#painel-injecao h3{margin-top:6px}
-#painel-injecao .leituras{margin-top:-4px}
-.ficha .leituras dd{white-space:normal;text-align:right}
-.ficha .leituras dt{flex:none;max-width:55%}
+.ficha>p{line-height:1.45}
+.ficha a{color:var(--destaque);font-weight:600;white-space:nowrap}
+#painel-injecao small{color:var(--tinta2);font-size:12px;font-weight:400}
+/* Nome, valor e página do manual, cada um na sua coluna */
+#painel-injecao .leituras div{display:grid;grid-template-columns:minmax(0,1fr) fit-content(50%) 60px;gap:10px;align-items:baseline}
+#painel-injecao .leituras dt{font-size:14px;line-height:1.35}
+#painel-injecao .leituras dd{display:contents;font-size:15px;white-space:normal;text-align:right}
+.ficha p[tabindex]{outline:0}
+.testar{justify-self:start;min-height:42px;padding:0 16px;border:1px solid var(--tinta);background:none;font-size:14px;font-weight:600}
+/* O caminho da gasolina: os números ficam em cima de uma linha fina */
+.trilha{list-style:none;margin:8px 0 18px;padding:0}
+.trilha li{position:relative}
+.trilha li:not(:last-child)::before{content:"";position:absolute;left:12px;top:35px;bottom:-10px;border-left:1px solid var(--linha)}
+.trilha li>*{position:relative;display:grid;grid-template-columns:24px 1fr;gap:2px 14px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 0;border:0;background:none;text-align:left}
+.trilha i{grid-row:1/span 3;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--tinta2);border-radius:50%;background:var(--papel);font:700 12px/1 var(--titulo)}
+.trilha strong{font-size:15px;font-weight:600;line-height:24px}
+.trilha span{grid-column:2;color:var(--tinta2);font-size:13px;line-height:1.35}
+.trilha small{grid-column:2}
+.trilha button:hover strong,.trilha [aria-pressed=true] strong{color:var(--destaque)}
+.trilha [aria-pressed=true] i{border-color:var(--destaque);background:var(--destaque);color:#fff}
+#i-caminho details{border-top:1px solid var(--linha)}
+#i-caminho summary{padding:12px 0;font-size:15px;font-weight:600}
+#i-caminho details>div{padding-bottom:14px}
+#i-caminho details p{margin:0 0 10px;font-size:14px;line-height:1.45}
 .cuidado{padding:10px 12px;background:#fff4dc}
 .rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 /* Nomes em volta do 3D, na injeção e no carburador (nomes.js): colunas com linha fina, ou números quando o palco é estreito */
@@ -197,8 +218,10 @@ th{font-weight:600;color:var(--tinta2)}
 .nomes3d.estreito button.escolhido{z-index:1;border-color:var(--destaque);background:var(--destaque);color:#fff}
 .nomes3d.estreito .nome-tocado:not([hidden]){display:block;position:absolute;left:16px;bottom:16px;max-width:calc(100% - 150px);font-weight:600;line-height:1.25}
 .palco:has(.estreito .nome-tocado:not([hidden])) .dica{display:none}
-.numerada .numero-lista{display:inline-block;min-width:28px;color:var(--tinta2);font-variant-numeric:tabular-nums}
-.numerada [aria-expanded=true] .numero-lista{color:inherit}
+.lista.lista .numerada li>button{grid-template-columns:28px 1fr}
+.lista .numerada li>button>:not(.numero-lista){grid-column:2}
+.lista .numerada .numero-lista{display:block;grid-row:1/span 2;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.lista .numerada [aria-expanded=true] .numero-lista{color:var(--destaque)}
 /* Etiquetas do Passo a passo */
 .rotulos button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border:1px solid var(--linha);background:#ffffffe6;font-size:13px;white-space:nowrap;pointer-events:auto}
 .rotulos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
