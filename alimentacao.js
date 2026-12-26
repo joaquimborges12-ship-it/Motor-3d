@@ -1,13 +1,24 @@
-/* Aba do carburador (Pop 100) e da injeção eletrônica (Pop 110i e Biz 125).
+/* Aba do carburador (Pop 100 e Bros 150 KS) e da injeção eletrônica (Pop 110i e Biz 125).
    Usa as peças do próprio motor, que estão em motor-modelo-100.js, motor-modelo-110.js e motor-modelo-125.js.
-   Os textos ficam em textos-injecao-100.js, textos-injecao-110.js e textos-injecao-125.js. Nas Bros quem cuida dessa aba é o injecao.js. */
+   Os textos ficam em textos-injecao-100.js, textos-injecao-ks.js, textos-injecao-110.js e textos-injecao-125.js. Nas Bros com injeção quem cuida dessa aba é o injecao.js. */
 window.criaInjecao=function(app){
 'use strict';
 const {T,motor,P,S,cam,tela,limita,cria,parado}=app,$=id=>document.getElementById(id);
-const CARB=!!window.MOTO.carburador, BIZ=window.MOTO.id==='125';
+const CARB=!!window.MOTO.carburador, KS=window.MOTO.versao==='ks', BIZ=window.MOTO.id==='125';
 
 /* ---------- Para onde cada peça vai quando o conjunto é desmontado, em mm: [esquerda, para trás, para cima] ---------- */
-const SAI=CARB?{
+// Na KS o carburador é inclinado: as contas são no quadro dele, [esquerda, do motor para o filtro de ar, para cima].
+const INC=17.25*Math.PI/180,inclina=l=>Object.fromEntries(Object.entries(l).map(([k,[x,b,c]])=>[k,[x,b*Math.cos(INC)-c*Math.sin(INC),b*Math.sin(INC)+c*Math.cos(INC)]]));
+const SAI=KS?inclina({
+  oring_isolador:[0,-30,0],isolador:[0,-14,0],bracadeira:[0,2,0],carburador:[0,34,0],afogador:[0,80,0],
+  junta_cuba:[0,34,-12],valvula_boia:[0,34,-20],gicleur_lenta:[0,22,-24],gicleur_agulha:[0,34,-17],pulverizador:[0,34,-24],gicleur_principal:[0,34,-32],
+  boia:[0,34,-42],pino_boia:[0,50,-42],cuba:[0,34,-62],parafusos_cuba:[0,34,-80],parafuso_dreno_cuba:[36,34,-62],oring_dreno_cuba:[22,34,-62],
+  parafuso_mistura:[0,22,-40],mola_mistura:[0,22,-30],arruela_mistura:[0,22,-24],oring_mistura:[0,22,-18],
+  parafuso_lenta:[24,108,-34],oring_lenta:[40,108,-34],
+  diafragma_ar:[26,34,-6],mola_ar:[40,34,-6],tampa_ar:[54,34,-6],parafusos_ar:[72,34,-6],
+  alavanca_afogador:[44,34,40],placa_afogador:[58,34,40],parafuso_afogador:[80,34,40],
+  pistonete:[0,34,66],arruela_agulha:[0,68,66],agulha_carb:[0,68,76],retentor_agulha:[0,68,86],mola_carb:[0,34,92],anel_tampa:[0,34,102],tampa_carb:[0,34,110]
+}):CARB?{
   oring_coletor:[0,-46,-26],isolador:[0,-40,-14],oring_coletor2:[0,-34,-3],coletor:[0,-26,10],parafusos_coletor:[0,-26,62],
   junta_carburador:[0,2,10],parafusos_carb:[0,-52,30],carburador:[0,34,10],afogador:[0,78,10],
   junta_cuba:[0,34,-12],valvula_boia:[0,34,-20],gicleur_lenta:[0,34,-24],gicleur_agulha:[0,34,-17],pulverizador:[0,34,-24],gicleur_principal:[0,34,-32],parafuso_dreno_cuba:[36,34,-62],oring_dreno_cuba:[22,34,-62],boia:[0,34,-42],cuba:[0,34,-62],
@@ -57,7 +68,10 @@ const vista=()=>({de:noMotor()?J.item.motor:VISTA[J.modo],pronto(mede){separa(al
 const ancora=k=>{const o=P[k].o;o.geometry.computeBoundingBox();return{r:P[k],o,p:o.geometry.boundingBox.getCenter(new T.Vector3())}};
 const TITULO=CARB?'Carburador':'Corpo do acelerador';
 const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:TITULO,estado:()=>({modo:noMotor()?'motor':J.modo,item:J.item,aba:J.aba}),ancoras:x=>x.lista.map(ancora),
-  nomes:CARB?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
+  nomes:KS?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
+    ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'solto'],['aceleracao','Parafuso de aceleração',ancora('parafuso_lenta'),'solto'],
+    ['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('alavanca_afogador'),'inteiro solto'],['corte','Válvula de corte de ar',ancora('tampa_ar'),'inteiro'],['coletor','Isolador',ancora('isolador'),'inteiro solto corte']]
+  :CARB?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
     ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],
     ['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('afogador'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
   :BIZ?[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['unidade','Unidade de sensores',ancora('unidade_sensores'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'inteiro solto corte'],

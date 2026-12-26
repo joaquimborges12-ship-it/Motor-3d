@@ -1,10 +1,10 @@
 // Escapamento da Bros 160: silencioso, ponteira, tubo, protetores e fixação. Formas medidas em cima da foto lateral oficial (u, v em px); larguras pela foto de trás e pela peça solta.
 import {tubo,cil,torno,placa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,curva,soma,sub,uni,cruz,norma,dot} from './geo.mjs';
 import {casco} from './casco.mjs';
-const TAU=2*Math.PI,LD=[1,-1],Zd=[0,0,1],J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m};
-const anel=(o,d,ri,re,a,b,ch=.6,n=40)=>torno(o,d,[[ri,a+ch],[ri+ch,a],[re-ch,a],[re,a+ch],[re,b-ch],[re-ch,b],[ri+ch,b],[ri,b-ch],[ri,a+ch]],n);
+const TAU=2*Math.PI,LD=[1,-1],Zd=[0,0,1];export const J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m};
+export const anel=(o,d,ri,re,a,b,ch=.6,n=40)=>torno(o,d,[[ri,a+ch],[ri+ch,a],[re-ch,a],[re,a+ch],[re,b-ch],[re-ch,b],[ri+ch,b],[ri,b-ch],[ri,a+ch]],n);
 /* Tubo de grossura variável: cada ponto é [x, y, z, raio] */
-function varre(pts,{lados=48,passo=7}={}){
+export function varre(pts,{lados=48,passo=7}={}){
   const c=[],n=pts.length;for(let i=0;i<n-1;i++){const p0=pts[i-1]||pts[i],p1=pts[i],p2=pts[i+1],p3=pts[i+2]||p2,k=Math.max(2,Math.ceil(norma(sub(p2,p1))/passo));
     for(let j=0;j<k;j++){const t=j/k,t2=t*t,t3=t2*t;c.push([0,1,2,3].map(e=>.5*(2*p1[e]+(p2[e]-p0[e])*t+(2*p0[e]-5*p1[e]+4*p2[e]-p3[e])*t2+(3*p1[e]-p0[e]-3*p2[e]+p3[e])*t3)))}}
   c.push(pts[n-1]);let a=[0,0,1];const q=c.map((p,i)=>{const d=uni(sub(c[Math.min(i+1,c.length-1)].slice(0,3),c[Math.max(i-1,0)].slice(0,3)));a=uni(soma(a,d,-dot(a,d)));return [p,a,cruz(d,a)]});

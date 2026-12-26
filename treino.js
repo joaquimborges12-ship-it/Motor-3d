@@ -89,7 +89,7 @@ function estuda(){const e=E.etapa,l=pecasDe(e);volta(TRILHAS[E.trilha].nome,E.tr
     const n=cria('div',painel,null,'t-botoes'),a=botao(n,'Anterior','',()=>{E.i--;app.refaz()}),p=botao(n,'Próxima',E.i<l.length-1?'principal':'',()=>{E.i++;app.refaz()});a.disabled=!E.i;p.disabled=E.i===l.length-1}
   const f=cria('div',painel,null,'t-botoes');botao(f,'Ir para o quiz',e.tabela||E.i===l.length-1?'principal':'',()=>vaiPara(E.trilha+'/'+e.id+'/quiz'));
   // Os links para outras telas só aparecem quando a tela existe no site.
-  for(const [n,h] of e.veja||[]){const t=h.split('/')[0],doSite=['quatro-tempos','funcionando','injecao','pecas'].includes(t);if(!doSite&&!(window.TELAS_EXTRA||[]).some(x=>x.id===t))continue;if(h==='diagnostico/luz-injecao'&&MOTO.id==='100')continue;
+  for(const [n,h] of e.veja||[]){const t=h.split('/')[0],doSite=['quatro-tempos','funcionando','injecao','pecas'].includes(t);if(!doSite&&!(window.TELAS_EXTRA||[]).some(x=>x.id===t))continue;if(h==='diagnostico/luz-injecao'&&MOTO.carburador)continue;
     const a=cria('a',painel,n,'t-link');a.href='#'+h}}
 
 /* ---------- Quiz ---------- */
