@@ -7,12 +7,12 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=32cb488c">
-<link rel="stylesheet" href="estilo.css?v=af2f4c62">
-<link rel="stylesheet" href="comandos.css?v=26188ca0">
+<link rel="stylesheet" href="topo.css?v=bb4b019d">
+<link rel="stylesheet" href="estilo.css?v=685d972d">
+<link rel="stylesheet" href="comandos.css?v=4205d21d">
 <link rel="stylesheet" href="treino.css?v=34dc0bfd">
 <link rel="stylesheet" href="diagnostico.css?v=891b89d7">
-<link rel="stylesheet" href="cliente.css?v=a6dc5347">
+<link rel="stylesheet" href="cliente.css?v=daa5117b">
 <link rel="stylesheet" href="passo.css?v=159526b1">
 <link rel="stylesheet" href="ficha.css?v=407cc301">
 <link rel="stylesheet" href="desmonta.css?v=ed0528fb">
@@ -24,7 +24,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <body data-tela="escolha">
 
 <header class="topo">
-  <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><img src="fotos/logo-radical.webp" width="320" height="178" alt=""></a>
+  <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="fotos/logo-celular.svg"><img src="fotos/logo.svg" width="733" height="144" alt=""></picture></a>
   <!-- As duas áreas do site -->
   <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a></nav>
   <h1 id="nome-motor">Motos em 3D</h1>
@@ -114,19 +114,20 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
     <button class="recentrar" id="recentrar" type="button" aria-label="Recentrar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Recentrar</span></button>
     <!-- Só na tela Ligar o motor: o que mostrar, velocidade da imagem, som e os dados da marcha -->
     <div class="por-cima so-func" id="por-cima">
-      <div class="juntos" id="vistas" role="group" aria-label="O que mostrar">
+      <div class="abas" id="vistas" role="group" aria-label="O que mostrar">
         <button type="button" data-v="fechado">Fechado</button><button type="button" data-v="dentro" aria-label="Por dentro"><span class="longo">Por dentro</span><span class="curto">Dentro</span></button><button type="button" data-v="queima">Queima</button><button type="button" data-v="cambio" aria-label="Só o câmbio"><span class="longo">Só o câmbio</span><span class="curto">Câmbio</span></button>
       </div>
-      <div class="juntos" role="group" aria-label="Velocidade da imagem">
-        <button type="button" id="f-devagar" aria-label="Câmera lenta"><span class="longo">Câmera lenta</span><span class="curto">Lenta</span></button><button type="button" id="f-real" aria-label="Tempo real"><span class="longo">Tempo real</span><span class="curto">Real</span></button>
-      </div>
-      <button type="button" class="chip" id="f-som" aria-pressed="true" aria-label="Som"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="ondas" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Som</span></button>
+      <button type="button" class="so-icone" id="f-som" title="Som" aria-pressed="true" aria-label="Som"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="ondas" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     </div>
     <!-- Só na vista Queima: o momento e a linha do ciclo, com a gasolina (amarelo) e a faísca (azul) -->
     <div class="ciclo so-func" id="ciclo" hidden><strong id="c-nome"></strong><span id="c-texto"></span>
       <div class="c-linha" aria-hidden="true"><i>Admissão</i><i>Compressão</i><i>Queima</i><i>Escape</i><b id="c-bico"></b><b id="c-vela"></b><b id="c-agora"></b></div></div>
     <p class="c-nota so-func" id="c-nota" hidden>Cores ilustrativas</p>
-    <label class="so-func" id="bloco-lento"><output id="f-lento-v" for="f-lento"></output><input type="range" id="f-lento" min="50" max="400" step="10" value="200" aria-label="Quanto mais devagar"></label>
+    <!-- A câmera lenta e, quando ligada, o quanto -->
+    <div class="so-func" id="bloco-lento">
+      <button type="button" id="f-devagar" aria-pressed="false"><span>Câmera lenta</span><i class="chave" aria-hidden="true"></i></button>
+      <label id="lento-quanto"><input type="range" id="f-lento" min="50" max="400" step="10" value="200" aria-label="Quanto mais devagar"><output id="f-lento-v" for="f-lento"></output></label>
+    </div>
     <div class="dados-marcha so-func" id="f-dados" hidden>
       <p id="f-marcha"></p>
       <dl class="leituras">
@@ -136,7 +137,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
       </dl>
       <p class="nota" id="m-nota-vel">Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 49 dentes e o raio da roda estimado em 315 mm.</p>
     </div>
-    <button type="button" class="chip so-func" id="f-abre-dados" aria-expanded="false" aria-controls="f-dados" aria-label="Dados da marcha"><span class="longo">Dados da marcha</span><span class="curto">Dados</span></button>
+    <button type="button" class="so-func" id="f-abre-dados" aria-expanded="false" aria-controls="f-dados" aria-label="Dados da marcha"><span class="longo">Dados da marcha</span><span class="curto">Dados</span></button>
     <div class="peca-modo" id="p-modo" role="group" aria-label="Como mostrar a peça"><button type="button" id="p-so">Só a peça</button><button type="button" id="p-motor">No motor</button></div>
   </section>
 
@@ -226,7 +227,7 @@ if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'
   125:'<script src="motor-modelo-125.js?v=941dfbe8"><\/script><script src="textos-pecas-125.js?v=ea68abd7"><\/script><script src="textos-injecao-125.js?v=395bb926"><\/script><script src="ficha-125.js?v=b5ddc87f"><\/script><script src="passos-125.js?v=bc7f835d"><\/script>',
   150:'<script src="motor-modelo.js?v=43ec0355"><\/script><script src="textos-pecas.js?v=9287d6ca"><\/script><script src="textos-injecao.js?v=8cce991b"><\/script><script src="ficha-150.js?v=0da6baba"><\/script><script src="passos-150.js?v=a4b5375d"><\/script><script src="versoes-150.js?v=9122e1b2"><\/script>',
   160:'<script src="motor-modelo-160.js?v=b16a5232"><\/script><script src="textos-pecas-160.js?v=037504fd"><\/script><script src="textos-injecao-160.js?v=6711eaae"><\/script><script src="ficha-160.js?v=2a1f4928"><\/script><script src="passos-160.js?v=ecca93ab"><\/script>'
-}[MOTO.id]+'<script src="nomes.js?v=26076fb0"><\/script>'+(MOTO.id<150?'<script src="alimentacao.js?v=6abc7f04"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=f8b00da1"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=f9f93068"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=f6be23cc"><\/script><script src="textos-diagnostico.js?v=d1abc626"><\/script><script src="diagnostico.js?v=2d742b57"><\/script><script src="trocas.js?v=6f9a1b40"><\/script><script src="cliente.js?v=1eaf2e74"><\/script><script src="passo.js?v=484b1ac3"><\/script><script src="ficha.js?v=a360ef86"><\/script><script src="desmonta.js?v=f19faff5"><\/script><script src="queima.js?v=29cd45a0"><\/script><script src="app.js?v=4de739ec"><\/script><script src="comandos.js?v=b63c4ef4"><\/script>');
+}[MOTO.id]+'<script src="nomes.js?v=26076fb0"><\/script>'+(MOTO.id<150?'<script src="alimentacao.js?v=6abc7f04"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=f8b00da1"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=f9f93068"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=6455f8fe"><\/script><script src="treino-achar.js?v=82fcbe90"><\/script><script src="treino.js?v=f6be23cc"><\/script><script src="textos-diagnostico.js?v=d1abc626"><\/script><script src="diagnostico.js?v=2d742b57"><\/script><script src="trocas.js?v=6f9a1b40"><\/script><script src="cliente.js?v=a22b175e"><\/script><script src="passo.js?v=5d76363d"><\/script><script src="ficha.js?v=a360ef86"><\/script><script src="desmonta.js?v=31a56edc"><\/script><script src="queima.js?v=29cd45a0"><\/script><script src="app.js?v=fda3d491"><\/script><script src="comandos.js?v=b63c4ef4"><\/script>');
 </script>
 </body>
 </html>
