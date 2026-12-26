@@ -1,5 +1,6 @@
 // O que não é carenagem nas Pop: rodas raiadas, freios a tambor, garfo, guidão, quadro, motor, escapamento, banco. Nada daqui se toca na tela.
 // Quadro, tanque, bandeja da bateria e filtro de ar vêm do desenho da área Elétrica (fundo110.mjs), que já foi medido e aprovado. O resto foi medido em foto-pop110.mjs.
+import {alturaPop} from './paralama-pop.mjs';
 import {topoMotor} from './motor-pop.mjs';
 import Delaunator from 'delaunator';
 import {tubo,cil,torno,placa,caixa,grade,painel,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,suave,curva,soma,sub,uni,cruz,dentro} from './geo.mjs';
@@ -77,14 +78,16 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
   /* ---------- Garfo, mesa e coluna ---------- */
   const gx=y=>1226-(y-278)*.4986,g=(y,z,o=0)=>[gx(y)+o,y,z],eg=uni([-.4986,1,0]);
   for(const s of LD){const n=s>0?'_d':'_e',z=78*s;
-    add('bengala'+n,'inox',tubo(aneis(g(470,z),g(655,z)),13,{lados:32,passo:99}),40);
+    add('bengala'+n,'inox',tubo(aneis(g(470,z),g(662,z)),13,{lados:32,passo:99}),40);
     /* canela: larga embaixo do guarda-pó, afina e volta a abrir na orelha do eixo */
     add('canela'+n,'canela_pop',J(tubo(aneis(g(206,z,-10),g(478,z,-3)),q=>curva([[0,17],[.06,20.5],[.3,20],[.55,19.5],[.8,21],[.94,23.5],[1,23]])(q),{lados:32,passo:99}),torno(g(206,z,-10),[.4463,-.8949,0],[[17,-1],[16,3],[8,3],[7,-2],[0,-2]],28),
       tubo([g(330,z,2),g(300,z,8),[1232,276,z]],q=>mix(16,21,q),{lados:24,passo:6}),torno([1234,278,z-20*s],[0,0,s],[[0,0],[22,0],[23,3],[23,36],[21,39],[0,39]],36)),40);
     add('guarda_po'+n,'borracha',torno(g(462,z,-3),eg,[[24.4,-4],[25.6,0],[25.6,20],[24.5,26],[22.6,30],[22.6,42],[20,46],[15,48],[13,48]],36),36);
     add('paraf_eixo'+n,'zinco',J(parafuso([1234,278,z+19*s],[0,0,s],9,10)),34);
     if(s<0)add('trava_canela','canela_pop',J(placa(contorno([[1150,408],[1166,414],[1160,436],[1144,430]],3),z-34,z-14,{ch:2})),34)}
-  add('mesa','preto',J(...[600,632].map(y=>J(cil(g(y,-94),g(y,94),16,20))),...LD.map(s=>cil(g(592,78*s),g(642,78*s),21,28)),cil(g(596,0),g(640,0),27,28)),40);
+  /* a mesa fica por cima do para-lama: por baixo só aparece a luva preta de cada bengala e as cabeças dos parafusos */
+  add('mesa','preto',J(cil(g(694,-62),g(694,62),16,20),...LD.map(s=>cil(g(622,78*s),g(666,78*s),21,28)),cil(g(690,0),g(724,0),27,28)),40);
+  add('paraf_paralama','zinco',J(...LD.flatMap(s=>[parafuso([1108,alturaPop(novo?'p110':'p100',1108,28)-3,28*s],[0,-1,0],7,5),parafuso(g(616,78*s,21),[.9,-.3,0],7,6)])),34);
   copia('f_coluna');add('eixo_diant','zinco',cil([1234,278,-100],[1234,278,100],7,14));
 
   /* ---------- Guidão, manoplas, comandos, manetes e espelhos ---------- */
@@ -114,10 +117,12 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
   add('miolo','preto_fosco',J(placa([...(medida.topoMiolo||[[700,560],[930,820],[1010,840]]),[1060,700],[930,560],[800,470],[660,490]],-46,46,{ch:12}),placa([[300,600],[640,570],[660,470],[560,440],[420,470],[300,520]],-52,52,{ch:12}),...(novo?[placa([[430,470],[650,480],[668,430],[640,386],[560,350],[486,350],[440,400]],-46,46,{ch:10})]:[])),36);
   if(novo)add('fiacao','borracha',J(tubo([[600,470,58],[592,420,66],[606,376,62],[616,350,50],[618,322,40]],3.2,{lados:8,passo:8}),tubo([[560,470,62],[530,420,72],[520,370,86],[536,336,98]],3.6,{lados:8,passo:8}),tubo([[690,450,54],[682,416,60],[694,390,46],[716,386,20]],3,{lados:8,passo:8})),60);
   /* capa de dentro da frente: une a lateral à coluna, com a buzina redonda e a trava da chave */
-  for(const s of LD){const l=[[1040,628],[1010,560],[972,470],[944,430],[886,440],[872,480],[892,520],[930,560],[980,600],[1024,634]];
-    add('capa_interna'+(s>0?'_d':'_e'),'pintura2',placa(l,s>0?50:-56,s>0?56:-50,{passo:14,ch:3}),36);
-    add('chapa_buzina'+(s>0?'_d':'_e'),'preto',placa([[948,536,1],[886,524],[872,490],[888,452],[942,436,1],[962,470],[964,520,1]],s>0?52:-60,s>0?60:-52,{passo:10,ch:2}),36);
-    const o=[917,487,61*s];add('buzina'+(s>0?'_d':'_e'),'preto_brilho',torno(o,[.12,0,.99*s],[[33,0],[34,8],[32,13],[27,14],[25,10],[17,10],[15,14],[7,15],[6,18],[0,18]],44),30)}
+  /* na 110 fica atrás das costas do para-lama, sem encostar */
+  const [bx,by,bz]=novo?[-26,16,-9]:[0,0,0];
+  for(const s of LD){const l=novo?[[1016,636],[976,598],[946,558],[914,496],[902,468],[862,474],[850,494],[864,520],[902,562],[958,606],[1004,642]]:[[1040,628],[1010,560],[972,470],[944,430],[886,440],[872,480],[892,520],[930,560],[980,600],[1024,634]];
+    add('capa_interna'+(s>0?'_d':'_e'),'pintura2',placa(l,s>0?50+bz:-56-bz,s>0?56+bz:-50-bz,{passo:14,ch:3}),36);
+    add('chapa_buzina'+(s>0?'_d':'_e'),'preto',placa([[948,536,1],[886,524],[872,490],[888,452],[942,436,1],[962,470],[964,520,1]].map(([x,y,...q])=>[x+bx,y+by,...q]),s>0?52+bz:-60-bz,s>0?60+bz:-52-bz,{passo:10,ch:2}),36);
+    const o=[917+bx,487+by,(61+bz)*s];add('buzina'+(s>0?'_d':'_e'),'preto_brilho',torno(o,[.12,0,.99*s],[[33,0],[34,8],[32,13],[27,14],[25,10],[17,10],[15,14],[7,15],[6,18],[0,18]],44),30)}
   {const o=[985,575,78];add('trava','preto',J(torno(soma(o,[0,0,-24]),Zd,[[15,0],[15,22],[13,24],[11,24]],28),caixa([985,592,64],[34,24,20],5)),36);add('miolo_trava','zinco',J(torno(o,Zd,[[11,0],[10,1.5],[0,1.5]],28)));add('fenda_trava','furo',caixa([985,575,79.6],[3,11,.6],.1))}
 
   /* ---------- Balança, amortecedores, corrente ---------- */

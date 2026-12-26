@@ -251,8 +251,10 @@ window.ADESIVOS={
    x.fillStyle=c.pintura;caminho(x,ls);x.fill('evenodd');x.save();x.translate(404,585);x.rotate(.23);if(esq)x.scale(-1,1);x.transform(1,0,-.35,1,0,0);x.font='italic 800 21px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.lineWidth=1;x.strokeStyle=c.relevo?'rgba(255,255,255,.22)':'rgba(0,0,0,.26)';x.strokeText('110i',0,0);x.restore()}
   if(!c.novo)return;
   cheio(POP,c.nome25,.12,[902,449]);x.fillStyle=c.seta25;caminho(x,SETA25);x.fill();x.fillStyle=c.risco25;caminho(x,RISCO25);x.fill();cheio(POPES,c.es25,.09,[912,478])}},
- paralama_dianteiro:{mat:'pintura2',area:[1000,250,1400,750],escala:6,desenha(x,c){
-  for(const l of [1,-1]){x.save();x.translate(1069,500+l*174);x.rotate(l*1.05);x.font='italic 900 12.5px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=2.6;x.strokeStyle='#f4f5f6';x.strokeText('Combi Brake',0,.5,72);x.fillStyle='#111214';x.fillText('Combi Brake',0,.5,72);x.restore()}}},
+ /* só do lado direito e só até 2024: tarja preta de pontas redondas com letra branca, perto da borda de trás da aba */
+ paralama_dianteiro:{mat:'pintura2',area:[980,380,1400,600],escala:6,desenha(x,c){if(c.novo)return;
+  x.save();x.translate(1051,507);x.rotate(.957);x.scale(.82,.86);x.fillStyle='#eceef0';x.beginPath();x.roundRect(-45,-7.6,90,15.2,5);x.fill();x.fillStyle='#000';x.beginPath();x.roundRect(-44,-6.6,88,13.2,4.2);x.fill();
+  x.transform(1,0,0,1.12,0,0);x.font='italic 900 13px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#f4f5f6';x.fillText('Combi Brake',0,.6,80);x.restore()}},
  visor:{mat:'visor110',area:[-135,150,135,290],escala:5,desenha(x,c){if(!c.novo)return;const l=(w0,w1,y1,cor)=>{x.fillStyle=cor;x.beginPath();x.moveTo(-w0,140);x.lineTo(w0,140);x.lineTo(w1,y1-3);x.quadraticCurveTo(w1-3,y1,w1-9,y1);x.lineTo(-w1+9,y1);x.quadraticCurveTo(-w1+3,y1,-w1,y1-3);x.closePath();x.fill()};
   l(70,24,215,c.visorBorda);l(60,20,209,c.visor110);l(55,18,206,c.visorMeio);x.fillStyle=c.visor110;x.fillRect(-140,120,280,45)}}},
 'cg160-titan-2016':{
