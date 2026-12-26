@@ -145,9 +145,15 @@ export function vedaFarol(){
 /* ---------- O que não se toca ---------- */
 export function alcaFan(){return J(tubo([[-30,776,112],[-33,788,134],[-38,808,164],[-46,828,182],[-60,840,188],[-84,846,185],[-118,854,168],[-150,860,147],[-172,861,130],[-184,853,116]],9.5,{lados:18,passo:5}),tubo([[-100,848,176],[-100,834,190]],3.2,{lados:10}),torno([-100,834,190],uni([-4,-16,6]),[[0,-1],[6,-1],[6,3],[0,4]],16))}
 export function lanternaFan(add){
-  const xc=curva([[776,-240],[800,-262],[826,-286],[876,-319]]),w=curva([[776,26],[796,46],[814,61],[840,57],[876,43]]),d=curva([[776,8],[814,40],[876,24]]);
-  const P=(s,v,k,x0)=>{const a=mix(-1,1,v),y=mix(876,776,s);return [xc(y)+d(y)*Math.abs(a)**2.2+x0,y+(a*a)*0,a*w(y)*k]};
-  add('lanterna_fundo','fundo_vermelho',grade((s,v)=>{const p=P(s,v,.95,13);return [p[0]+2.6*Math.abs(Math.sin(p[1]*.32))+2*Math.abs(Math.sin(p[2]*.3)),p[1],p[2]]},60,60),20);add('lanterna_lente','lente_lanterna',J(grade((s,v)=>P(s,v,1,0),28,32),...[0,1].map(v=>grade((s,k)=>{const p=P(s,v,1,0);return [p[0]+k*16,p[1],p[2]*(1-.04*k)]},28,1))),50);
+  const xc=curva([[776,-240],[800,-262],[826,-286],[876,-319]]),w=curva([[776,15],[784,29],[800,44],[822,54],[842,51],[862,42],[876,34]]),d=curva([[776,8],[814,40],[876,24]]);
+  const P=(s,v,k,x0)=>{const a=mix(-1,1,v),y=mix(875,776,s);return [xc(y)+d(y)*Math.abs(a)**2.2+x0,y,a*w(y)*k]};
+  /* refletor em favos, como na foto de perto: cada favo é uma cuia rasa com a quina marcada */
+  const favo=(y,z)=>{const r=8.6,q=z/(r*1.5),l=y/(r*1.732)-q/2;let m=1e9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){const a=Math.round(q)+i,b=Math.round(l)+j;m=Math.min(m,Math.hypot(z-a*r*1.5,y-(b+a/2)*r*1.732))}return m/r};
+  add('lanterna_fundo','fundo_vermelho',grade((s,v)=>{const p=P(s,v,.95,13);return [p[0]-4.2*favo(p[1],p[2])**2,p[1],p[2]]},110,110),16);add('lanterna_lente','lente_lanterna',J(grade((s,v)=>P(s,v,1,0),28,32),...[0,1].map(v=>grade((s,k)=>{const p=P(s,v,1,0);return [p[0]+k*16,p[1],p[2]*(1-.04*k)]},28,1))),50);
+  /* aro preto em volta da lente toda, um pouco saliente */
+  {const n=24,V=[];for(let i=0;i<=n;i++)V.push(P(i/n,1,1,0));for(let i=1;i<16;i++)V.push(P(1,1-i/16,1,0));for(let i=0;i<=n;i++)V.push(P(1-i/n,0,1,0));for(let i=1;i<16;i++)V.push(P(0,i/16,1,0));
+    const N=V.length,PF=[[-.6,5],[-.2,-1.6],[2.2,-3],[7.5,-1.5],[9,3],[9,20]],q=V.map((_,i)=>{let y=0,z=0;for(let k=-3;k<4;k++){y+=V[(i+k+N)%N][1];z+=V[(i+k+N)%N][2]}return [y/7,z/7]}),nr=q.map((_,i)=>{const a=q[(i+N-1)%N],b=q[(i+1)%N],e=[-(b[1]-a[1]),b[0]-a[0]],h=Math.hypot(...e)||1;return [e[0]/h,e[1]/h]});
+    const aro=grade((s,t)=>{const i=Math.round(s*N)%N,k=Math.round(t*5),c=PF[k],o=V[i],sg=nr[i][0]*(o[1]-826)+nr[i][1]*o[2]<0?-1:1;return [o[0]+c[1],o[1]+nr[i][0]*sg*c[0],o[2]+nr[i][1]*sg*c[0]]},N,5);aro.t=aro.t.map(([a,b,c])=>[a,c,b]);add('aro_lanterna','preto_fosco',aro,40)}
   /* moldura preta e o corpo que segura a lanterna */
   add('corpo_lanterna','preto_fosco',casco({...linhas({a:[[-296,878,48],[-226,814,66],[-240,772,30]],b:[[-262,872,72],[-196,808,84],[-206,760,52]],c:[[-228,862,84],[-156,782,108],[-150,748,70]],d:[[-190,858,96],[-100,740,110],[-90,734,76]]}),vincos:[[['a0','a1','a2'],2],[['a1','b1','c1','d1'],1.2]],cantos:{a0:9,a1:2,a2:3},nivel:3,espelha:false,aba:8,fora}).junta(casco({...linhas({a:[[-296,878,-48],[-226,814,-66],[-240,772,-30]],b:[[-262,872,-72],[-196,808,-84],[-206,760,-52]],c:[[-228,862,-84],[-156,782,-108],[-150,748,-70]],d:[[-190,858,-96],[-100,740,-110],[-90,734,-76]]}),vincos:[[['a0','a1','a2'],2],[['a1','b1','c1','d1'],1.2]],cantos:{a0:9,a1:2,a2:3},nivel:3,aba:8,fora})),30);
   /* braço, caixa com o refletor e a tábua do para-lama que segura a placa */
