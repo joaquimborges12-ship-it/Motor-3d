@@ -55,7 +55,8 @@ aside .modo{display:none}
 }
 @media (max-width:1180px) and (min-width:861px){
   .tela{grid-template-columns:minmax(0,1fr) 380px}
-  .barra{padding:0 24px;gap:16px}
+  .barra{flex-wrap:wrap;padding:0 24px;gap:0 16px}
+  .barra button{min-height:48px}
   .barra>div{gap:16px}
   .nome{padding-left:24px}
 }
