@@ -13,7 +13,8 @@ export function risca(q,nomes,canto={},vezes=3){
   return l.map(x=>x[0]);
 }
 /* Linhas dos dois lados da moto. O nome f_linha_ diz à tela para desenhar mais forte que o vidro. */
-export const riscos=(listas,r=1.3)=>J(...listas.flatMap(l=>LD.map(s=>tubo(l.map(p=>[p[0],p[1],p[2]*s]),r,{lados:5,passo:400}))));
+const poda=(p,tol=.35)=>{const fica=new Set([0,p.length-1]),vai=(a,b)=>{let m=0,k=-1;const ab=sub(p[b],p[a]),L=dot(ab,ab)||1;for(let i=a+1;i<b;i++){const t=Math.max(0,Math.min(1,dot(sub(p[i],p[a]),ab)/L)),q=Math.hypot(...sub(p[i],soma(p[a],ab,t)));if(q>m){m=q;k=i}}if(m>tol){fica.add(k);vai(a,k);vai(k,b)}};vai(0,p.length-1);return [...fica].sort((a,b)=>a-b).map(i=>p[i])};
+export const riscos=(listas,r=1.3)=>J(...listas.map(l=>poda(l)).flatMap(l=>LD.map(s=>tubo(l.map(p=>[p[0],p[1],p[2]*s]),r,{lados:5,passo:400}))));
 /* naFoto(k,u,v,z): ponto da foto k que está à distância z do meio da moto. noGuidao: o mesmo para o que vira com o guidão, já com o guidão reto. */
 export function abreFotos(FOTOS,EIXO){
   const raio=(k,u,v)=>{const F=FOTOS[k],a=[(u-F.c[0])/F.f,(v-F.c[1])/F.f,1];return [F.p,[0,1,2].map(j=>F.R[0][j]*a[0]+F.R[1][j]*a[1]+F.R[2][j]*a[2])]};

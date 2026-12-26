@@ -35,8 +35,6 @@ export function fundo125(){
     placa([[470,400],[500,330],[470,250],[420,240],[398,290],[420,370]],s>0?52:-58,s>0?58:-52,{passo:20,ch:2}),
     placa([[60,596],[100,600],[92,540],[80,532],[66,540]],s>0?92:-97,s>0?97:-92,{ch:1}));
   q.push(cil([423,283,-90],[423,283,90],14,18),cil([80,560,-108],[80,560,108],10,14),cil([300,540,-78],[300,540,78],9,12),tubo([[930,628,0],[960,600,0],[985,575,0]],9,{lados:10}));
-  /* suporte da frente: segura bateria, regulador, relé e buzina */
-  for(const s of LD)q.push(tubo([[952,680,24*s],[985,700,60*s],[1006,716,72*s],[1000,760,72*s]],5,{lados:8}));
   add('quadro','preto_brilho',J(q),40);
   /* ---------- Balança, amortecedores, corrente ---------- */
   add('balanca','preto',J(...LD.map(s=>tubo([[423,283,64*s],[330,276,74*s],[180,262,78*s],[-34,YT,78*s]],14,{lados:12,passo:40})),cil([350,276,-72],[350,276,72],13,14),cil([0,YT,-106],[0,YT,106],8,14)),40);
@@ -60,7 +58,7 @@ export function fundo125(){
    add('tanque','preto_brilho',J(grade((s,t)=>{const x=mix(-92,186,s),a=t*TAU,c=Math.cos(a),n=Math.sin(a);return [x,mix(bx(x),top(x),.5+.5*p(n)),w(x)*p(c)]},30,28,{tampa:true}),cil([-28,692,0],[-30,722,0],32,28)),46);
    const T=curva([[236,664],[340,648],[450,620],[560,590]]),B=curva([[236,566],[300,545],[400,532],[500,536],[560,560]]),v=x=>mix(74,86,Math.min(1,(x-236)/90))*(x>500?1-(x-500)/60*.3:1);
    add('porta_objetos','preto_fosco',grade((s,t)=>{const x=mix(238,558,s),a=mix(0,Math.PI,t),c=Math.cos(a),n=Math.sin(a);return [x,mix(T(x),B(x),Math.abs(n)**.4),v(x)*p(c)]},26,26,{tampa:true}),40);
-   add('filtro_ar','preto_fosco',J(caixa([905,505,0],[92,118,120],14),tubo([M(190,140,0),[858,452,0],[872,470,0]],20,{lados:16})),40)}
+   add('filtro_ar','preto_fosco',J(caixa([918,464,0],[80,98,116],14),tubo([M(190,140,0),[866,446,0],[882,456,0]],20,{lados:16})),40)}
   /* Bandeja da bateria */
   add('caixa_bateria','preto_fosco',J(caixa([1062,651,0],[84,4,124],1),caixa([1022,676,0],[4,54,124],1),...LD.map(s=>caixa([1062,672,62*s],[84,44,3],1))),40);
   /* ---------- Motor ---------- */
