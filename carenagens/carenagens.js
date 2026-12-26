@@ -119,6 +119,13 @@ M.visor_lanterna=P('#ffffff',.5,{specularIntensity:.3});M.visor_lanterna.map=pin
   const g=x.createRadialGradient(w/2,h*.62,20,w/2,h*.62,w*.34);g.addColorStop(0,'#d2171d');g.addColorStop(1,'rgba(122,8,13,0)');x.fillStyle=g;x.fillRect(0,h*.36,w,h*.64);
   for(let i=0;i<420;i++){const u=sorte()*w,e=Math.abs(u-w/2)/(w/2),v=h*(1-sorte()*(.12+.3*e*e));x.fillStyle=['#e8353a','#f3787b','#6f060a','#b01218'][i%4];x.beginPath();x.moveTo(u,v);x.lineTo(u+16,v+5);x.lineTo(u+7,v+16);x.fill()}
   for(const s of [0,1]){const k=x.createLinearGradient(s?w:0,0,s?w-90:90,0);k.addColorStop(0,'#dfe3e5');k.addColorStop(.5,'rgba(205,170,170,.75)');k.addColorStop(1,'rgba(160,20,26,0)');x.fillStyle=k;x.fillRect(s?w-90:0,0,90,h)}});
+/* Lanterna da Biz 2018: faixas vermelhas em degraus, mais viva embaixo, com a borda transparente dos dois lados */
+M.visor_lanterna18=P('#ffffff',.3,{specularIntensity:.5});M.visor_lanterna18.map=pintaTela(1024,640,(x,w,h)=>{x.fillStyle='#d3dadd';x.fillRect(0,0,w,h);for(let i=0;i<90;i++){x.fillStyle=i%2?'rgba(255,255,255,.55)':'rgba(120,132,138,.35)';x.fillRect(0,i*h/90,w,3)}
+  x.beginPath();x.moveTo(w*.2,0);x.lineTo(w*.8,0);x.lineTo(w*.875,h*.57);x.lineTo(w*.83,h);x.lineTo(w*.17,h);x.lineTo(w*.125,h*.57);x.closePath();x.save();x.clip();
+  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#a31418');g.addColorStop(.45,'#c5161b');g.addColorStop(.7,'#e9201f');g.addColorStop(1,'#ff3a2c');x.fillStyle=g;x.fillRect(0,0,w,h);
+  for(let k=0;k<6;k++){const y=h*(.02+k*.115);x.fillStyle='rgba(90,4,8,.42)';x.fillRect(0,y,w,h*.03);x.fillStyle='rgba(255,140,130,.38)';x.fillRect(0,y+h*.03,w,h*.012)}
+  let n=5;const s=()=>(n=(n*73+41)%997)/997;for(let i=0;i<520;i++){const u=s()*w,v=h*(.72+.28*s());x.fillStyle=['#fb4a3c','#fd5546','#e8221e','#f63a30'][i%4];x.beginPath();x.moveTo(u,v);x.lineTo(u+15,v+4);x.lineTo(u+6,v+13);x.fill()}
+  x.restore();x.strokeStyle='#8e1216';x.lineWidth=5;x.stroke()});
 M.visor_pisca=P('#ffffff',.14,{metalness:.35,clearcoat:.6});M.visor_pisca.map=pintaTela(768,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#aeb6ba');g.addColorStop(.3,'#eef2f4');g.addColorStop(.65,'#cfd6da');g.addColorStop(1,'#f7fafb');x.fillStyle=g;x.fillRect(0,0,w,h);
   const a=x.createRadialGradient(w*.52,h*.5,8,w*.52,h*.5,120);a.addColorStop(0,'#d9781c');a.addColorStop(.55,'rgba(205,120,40,.75)');a.addColorStop(1,'rgba(220,160,90,0)');x.fillStyle=a;x.fillRect(w*.3,h*.2,w*.45,h*.6);
   for(let i=0;i<8;i++){const y=h*(.04+i*.125);x.fillStyle='#6f7b81';x.fillRect(0,y,w,7);x.fillStyle='#ffffff';x.fillRect(0,y+7,w,16)}
