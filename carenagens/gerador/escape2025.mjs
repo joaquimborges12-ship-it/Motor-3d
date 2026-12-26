@@ -24,25 +24,25 @@ export function escape2025(p3){
       e0 -116,830,122;e1 -116,830,134;e2 -118,820,144;e3 -121,780,144;e4 -119,757,133;e5 -119,757,122;e6 -121,775,112;e7 -119,819,112`),f=[];
     for(let k=0;k<8;k++)for(const [a,b] of ['ed','da','ab','bc'])f.push([a+k,a+(k+1)%8,b+(k+1)%8,b+k]);
     const volta=q=>Array.from({length:9},(_,k)=>q+k%8);
-    add('ponteira','plastico_preto',casco({pontos:v,faces:f,vincos:[[volta('a'),2],[volta('b'),2],[volta('d'),2.4],...['1','2','3','4'].map(k=>[['a'+k,'b'+k,'c'+k],1.5])],cantos:{a1:1,a2:1.4,b2:1.6,b3:1.4,b1:1.2,c2:1.6},nivel:4,aba:5,fio:.6,fora:p=>sub(p,[-70,795,155])}),30);
+    add('ponteira','plastico_preto',casco({pontos:v,faces:f,vincos:[[volta('a'),2.6],[volta('b'),3],[volta('d'),2.4],...['1','2','3','4'].map(k=>[['a'+k,'b'+k,'c'+k],2.4])],cantos:{a1:1,a2:1.4,b2:1.6,b3:1.4,b1:1.2,c2:1.6},nivel:4,aba:5,fio:.6,fora:p=>sub(p,[-70,795,155])}),30);
     const c=[-141,822,128];add('boca_escape','preto',anel(c,e,10.4,12.6,-2,50,.7,40),36);add('fundo_boca','furo',torno([-112,800,128],e,[[34,6],[0,6]],24));
     const pf=(c,d)=>allen(c,uni(d),5.2);add('paraf_ponteira','zinco',J(pf([-86,851,158],[-.1,.95,.35]),pf([-138,755,150],[-.8,-.3,.6])));
     const li=(r,...l)=>tubo(l,r,{lados:8});add('rasgo_ponteira','furo',J(li(1.6,[-121,828,176],[-107,822,187],[-93,816,194]),li(2.6,[-93,816,194],[-106,793,201],[-119,771,202]),li(1.6,[-142,801,163],[-130,785,186],[-119,771,202])));
   }
   /* ---------- Protetor: colunas ao longo do silencioso; a parte de trás é uma placa e a da frente fica mais alta, com o degrau no meio ---------- */
   const C=[ /* cada coluna: beirada de cima, dobra, meio, beirada de baixo */
-    [[-6,832,98],[-62,815,160],[-82,776,170],[-103,734,161]],[[38,816,94],[10,765,176],[-12,722,180],[-40,693,166]],[[66,802,92],[80,714,186],[60,668,188],[18,656,170]],[[90,789,92],[152,662,192],[139,619,190],[75,621,175]]],
-    F=[[[84,790,88],[144,667,185],[130,624,184],[70,626,168]],[[112,773,92],[170,651,190],[152,604,188],[90,602,171]],[[206,704,104],[210,630,192],[180,586,192],[146,562,175]],[[272,622,124],[254,592,186],[232,566,184],[204,545,168]],[[284,578,152],[279,567,158],[266,551,158],[248,539,150]]];
+    [[-6,832,98],[-62,815,160],[-82,776,170],[-103,734,161]],[[38,816,94],[10,765,176],[-12,722,180],[-40,693,166]],[[66,802,92],[80,714,186],[60,668,188],[18,656,170]],[[80,791,92],[145,679,192],[121,635,190],[70,633,175]]],
+    F=[[[78,791,87],[144,681,186],[120,637,185],[68,635,169]],[[98,784,93],[158,667,196],[136,626,196],[79,618,178]],[[103,780,91],[163,661,191],[142,619,191],[83,612,174]],[[112,773,92],[170,651,190],[152,604,188],[90,602,171]],[[206,704,104],[210,630,192],[180,586,192],[146,562,175]],[[272,622,124],[254,592,186],[232,566,184],[204,545,168]],[[284,578,152],[279,567,158],[266,551,158],[248,539,150]]];
   const chapa=(cols,vi,cantos)=>{const v={},f=[];cols.forEach((l,i)=>l.forEach((q,j)=>v['p'+i+j]=q));for(let i=0;i<cols.length-1;i++)for(let j=0;j<3;j++)f.push(['p'+i+j,'p'+(i+1)+j,'p'+(i+1)+(j+1),'p'+i+(j+1)]);
     return casco({pontos:v,faces:f,vincos:[[cols.map((_,i)=>'p'+i+1),2.4],...vi],cantos,nivel:4,aba:9,fio:.8,fora:()=>[.1,.2,1]})};
-  add('protetor_escape','plastico_preto',J(chapa(C,[],{p00:2.5,p01:2.5,p02:1.4,p03:2.5,p31:3,p32:2.6,p33:2.4,p30:2}),chapa(F,[[['p10','p11','p12','p13'],2]],{p01:2.6,p02:2.2,p03:2.5,p00:2,p11:2,p12:1.6,p40:1.5,p43:1.5})),30);
+  add('protetor_escape','plastico_preto',J(chapa(C,[],{p00:2.5,p01:2.5,p02:1.4,p03:2.5,p31:3,p32:2.6,p33:2.4,p30:2}),chapa(F,[[['p10','p11','p12','p13'],3],[['p20','p21','p22','p23'],2]],{p01:3,p02:3,p03:2.5,p00:2,p11:2.6,p12:2.6,p21:1.5,p22:1.5,p60:1.5,p63:1.5})),30);
   /* três rasgos em V na dobra, o comprido perto do degrau e o curto junto do parafuso */
   const na=(cols,i,j,k=1.2)=>{const a=Math.min(cols.length-2,Math.floor(i)),b=Math.min(2,Math.floor(j)),q=(x,y)=>cols[x][y],s=i-a,t=j-b,p=[0,1,2].map(c=>mix(mix(q(a,b)[c],q(a+1,b)[c],s),mix(q(a,b+1)[c],q(a+1,b+1)[c],s),t));const du=sub(q(a+1,b),q(a,b)),dv=sub(q(a,b+1),q(a,b)),nn=uni(cruz(du,dv));return soma(p,nn[2]<0?nn.map(x=>-x):nn,k)};
   const fita=(cols,l,w,k)=>grade((s,t)=>{const x=s*(l.length-1),a=Math.min(l.length-2,Math.floor(x+1e-9)),u=x-a,i=mix(l[a][0],l[a+1][0],u)+(t-.5)*w*Math.min(1,.15+4*s*(1-s)*2),j=mix(l[a][1],l[a+1][1],u);return na(cols,i,j,k)},(l.length-1)*10,4);
   /* os três rasgos: um braço deitado em cima da dobra e outro que desce pelo lado, com cantos vivos */
   const noLado=(x,y)=>{let i=1,j=1;for(let k=0;k<14;k++){const p=na(C,lim(i,0,2.99),lim(j,0,2.99),0),a=na(C,lim(i+.05,0,2.99),j,0),b=na(C,i,lim(j+.05,0,2.99),0),A=(a[0]-p[0])/.05,B=(b[0]-p[0])/.05,D=(a[1]-p[1])/.05,E=(b[1]-p[1])/.05,q=A*E-B*D||1,ex=x-p[0],ey=y-p[1];i=lim(i+(ex*E-ey*B)/q,0,2.9);j=lim(j+(ey*A-ex*D)/q,0,2.9)}return na(C,i,j,3)};
   const ra=new Malha();for(let k=0;k<3;k++)ra.junta(painel({borda:[[-53,801,1],[-13,802,1],[0,792,1],[-31,791],[-49,768,1],[-64,778,1]].map(([x,y,q])=>[x+20*k,-y+14*k,q]),P:(u,v)=>noLado(u,-v),h:4,dobra:.6,mm:1,aba:3}));
-  ra.junta(fita(F,[[1.02,.32],[1.02,.62],[1.03,.9]],.055,2)).junta(fita(F,[[1.62,1.12],[1.85,1.5],[1.98,1.9]],.13,2));add('rasgos_protetor','furo',ra);
+  ra.junta(fita(F,[[.5,.35],[.5,.62],[.5,.88]],.42,.8)).junta(fita(F,[[3.62,1.12],[3.85,1.5],[3.98,1.9]],.13,2)).junta(fita(C,[[.05,.06],[.05,1],[.05,2],[.05,2.95]],.08,1.5));add('rasgos_protetor','furo',ra);
   {const w=[231,586,188];add('paraf_protetor','zinco',J(allen(w,Zd,7)));add('poco_protetor','furo',anel([w[0],w[1],w[2]-1],Zd,8.6,13.6,-3,1,.6,36))}
   /* protetor de dentro, rente ao corpo, do lado do pneu */
   add('protetor_frente','preto',J(...[1.8,0].map(k=>grade((s,t)=>EE(mix(240,320,s),mix(-3.3,-2,t),R+4.5+k),20,26))),40);

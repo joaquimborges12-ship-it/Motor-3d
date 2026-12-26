@@ -3,7 +3,7 @@
 import {allen,curva,grade,placa,caixa,painel,campo,Malha,mix,suave} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {nova,grava,tanque,calha,tronco} from './base.mjs';
-import {G25 as G,aba25,banco25,bico25,centro25,cobertura25,costas25,led25,lente25,moldura25,paraBrisa25,paralama25,parede25,paredeBanco25,pretoFarol25,rabeta25,refletor25,tampaDianteira25,tampaMeio25,tampaTras25} from './plasticos160-2025.mjs';
+import {G25 as G,avessoParalama25,aba25,banco25,bico25,centro25,cobertura25,costas25,led25,lente25,moldura25,paraBrisa25,paralama25,parede25,paredeBanco25,pretoFarol25,rabeta25,refletor25,tampaDianteira25,tampaMeio25,tampaTras25} from './plasticos160-2025.mjs';
 import {rolante} from './resto.mjs';
 import {escape2025} from './escape2025.mjs';
 import {TROCA_ESC} from './escape160.mjs';
@@ -28,12 +28,13 @@ par('aba','pintura',aba25(),26);
 pecas.push(solta('r_parede_aba','preto',parede25()));
 par('tampa_dianteira','fosco',tampaDianteira25(),30);
 par('tampa_meio','fosco',tampaMeio25(),30);
+{const c=new Malha();for(const s of [1,-1])c.junta(placa([[296,735],[340,738],[500,702],[530,650],[500,600],[395,628],[340,668]].map(p=>[...p,1]),Math.min(134*s,138*s),Math.max(134*s,138*s),{ch:0}));pecas.push(solta('r_fundo_tampa','preto_fosco',c))}
 par('tampa_lateral','lateral',tampaTras25(),28);
 
 /* ---------- Farol e a carenagem dele ---------- */
 poe('bico','bico',bico25(),30);
 poe('moldura','fosco',moldura25(),30);
-poe('para_brisa','preto_brilho',paraBrisa25(),34);
+poe('para_brisa','fume',paraBrisa25(),34);
 poe('farol_lente','vidro',lente25(),60);
 poe('farol_refletor','cromo',refletor25(),14);
 poe('farol_preto','preto',pretoFarol25(),30);
@@ -43,6 +44,7 @@ poe('tras_farol','fosco',costas25(),30);
 
 /* ---------- Para-lama dianteiro ---------- */
 poe('paralama_dianteiro','pintura2',paralama25(),30);
+pecas.push(solta('r_avesso_paralama','preto_fosco',avessoParalama25()));
 
 /* ---------- Banco ---------- */
 poe('banco','banco',banco25(),40);
@@ -54,7 +56,7 @@ poe('rabeta','rabeta',rabeta25(),30);
 {const zA=curva([[-262,92],[-200,122],[-100,155],[0,175],[90,186],[153,184],[200,174]]),yA=curva([[-262,973],[-190,957],[-110,946],[-5,918],[50,900],[110,858],[200,824]]);
  const a=painel({borda:[[-263,979,1],[-255,989],[-240,987],[-187,968],[-111,957],[-60,949],[-5,937],[48,926,1],[78,908],[115,867],[153,829],[178,820],[200,822,1],[187,829],[150,838],[115,850],[62,862],[51,868],[36,891,1],[-6,899],[-77,906],[-89,932,1],[-142,943],[-187,949],[-244,965]].map(([x,y,q])=>[x,-y,q]),
   P:(u,v)=>{const d=(-v-yA(u))/17,z=zA(u)-d*d*4,k=(1-z/3250)/(1-115/3250);return [678+(u-678)*k,647+(-v-647)*k,z]},h:8,dobra:5,mm:1,aba:42});
- for(const [x,y,z] of [[-215,968,92],[-105,946,118]])a.junta(caixa([x,y,z],[46,12,44],2.5));
+ for(const [x,y,z] of [[-215,962,76],[-105,940,98]])a.junta(caixa([x,y,z],[40,10,40],2.5));
  par('alca','alca',a)}
 
 /* ---------- Lanterna larga e baixa, em trapézio, fechada numa moldura preta que a separa da rabeta ---------- */
