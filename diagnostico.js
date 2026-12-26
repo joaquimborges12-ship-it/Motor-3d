@@ -3,7 +3,7 @@
 (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'diagnostico',cria(app){
 'use strict';
 const {T,P,MOTO,ITENS,CASCA,cria,foto}=app,NUM={...window.DIAG_NUM[MOTO.id],admissao:MOTO.id==='100'?'carburador':'corpo do acelerador'};
-const serve=x=>!x.so||x.so.split(' ').includes(MOTO.id),texto=t=>t.replace(/\{(\w+)\}/g,(_,k)=>NUM[k]||'').trim();
+const serve=x=>(!x.so||x.so.split(' ').includes(MOTO.id))&&!(MOTO.pedalKS&&/^partida-/.test(x.id||'')),texto=t=>t.replace(/\{(\w+)\}/g,(_,k)=>NUM[k]||'').trim();
 // Troca os nomes de peça dos textos pelos itens da aba Peças desta moto. Os que ela não tem são pulados.
 const itens=ids=>[...new Set((ids||'').split(' ').map(id=>ITENS.find(x=>x.ids.split(' ').includes(id)||(x.outras||'').split(' ').includes(id))).filter(Boolean))];
 const prepara=l=>l.filter(serve).map(x=>{const pecas=itens(x.ids);return{...x,t:texto(x.t),r:texto(x.r),pecas,acende:new Set(pecas.flatMap(i=>i.todas).filter(id=>P[id]))}});
