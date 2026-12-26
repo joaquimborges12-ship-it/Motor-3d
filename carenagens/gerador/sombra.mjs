@@ -19,16 +19,16 @@ function conta({pos,idx,fila,pontos}){
       else{const k=i-N,a=k%CH.w,b=Math.floor(k/CH.w);fila[i+1]=255-luz(CH.x0+(CH.x1-CH.x0)*(a+.5)/CH.w,0,CH.z0+(CH.z1-CH.z0)*(b+.5)/CH.h,0,1,0,((a*7+b*13)%17)*.37,L,1500,false)}}}
 }
 if(!isMainThread){conta(workerData);parentPort.postMessage(1)}
-export async function ocluir(pecas,fora){
+export async function ocluir(pecas,fora,so=null){
   if(!RAIOS)return {ao:pecas.map(p=>new Array(p.pos.length/3).fill(215)),chao:{...CH,d:new Array(CH.w*CH.h).fill(0)}};
   const part=(T,n)=>new T(new SharedArrayBuffer(n*4));let np=0,ni=0;for(const p of pecas)if(!fora.test(p.id)){np+=p.pos.length;ni+=p.idx.length}
   const pos=part(Float32Array,np),idx=part(Uint32Array,ni);let a=0,b=0;
   for(const p of pecas){if(fora.test(p.id))continue;const v=a/3;for(const x of p.pos)pos[a++]=x;for(const i of p.idx)idx[b++]=v+i}
   /* pontos iguais entram uma vez só na conta */
-  const lista=[],onde=pecas.map(p=>{const c=new Map(),r=[];for(let i=0;i<p.pos.length;i+=3){const q=p.nor.slice(i,i+3),k=[p.pos[i]*4,p.pos[i+1]*4,p.pos[i+2]*4,q[0]*8,q[1]*8,q[2]*8].map(Math.round).join();if(!c.has(k)){c.set(k,lista.length/6);lista.push(p.pos[i],p.pos[i+1],p.pos[i+2],...q)}r.push(c.get(k))}return r});
+  const lista=[],onde=pecas.map(p=>{const c=new Map(),r=[];if(so&&!so.test(p.id))return null;for(let i=0;i<p.pos.length;i+=3){const q=p.nor.slice(i,i+3),k=[p.pos[i]*4,p.pos[i+1]*4,p.pos[i+2]*4,q[0]*8,q[1]*8,q[2]*8].map(Math.round).join();if(!c.has(k)){c.set(k,lista.length/6);lista.push(p.pos[i],p.pos[i+1],p.pos[i+2],...q)}r.push(c.get(k))}return r});
   const pontos=part(Float32Array,lista.length);pontos.set(lista);const N=lista.length/6,fila=part(Int32Array,N+CH.w*CH.h+1);
   await Promise.all(Array.from({length:availableParallelism()},()=>new Promise((ok,erro)=>new Worker(new URL(import.meta.url),{workerData:{pos,idx,pontos,fila}}).on('message',ok).on('error',erro))));
-  const ao=pecas.map((p,j)=>{const n=p.pos.length/3,r=onde[j].map(k=>fila[k+1]);
+  const ao=pecas.map((p,j)=>{if(!onde[j])return null;const n=p.pos.length/3,r=onde[j].map(k=>fila[k+1]);
     /* alisa entre vizinhos da mesma face, para tirar o granulado */
     for(let volta=0;volta<2;volta++){const s=new Float32Array(n),c=new Float32Array(n);for(let i=0;i<p.idx.length;i+=3){const t=[p.idx[i],p.idx[i+1],p.idx[i+2]],m=(r[t[0]]+r[t[1]]+r[t[2]])/3;for(const v of t){s[v]+=m;c[v]++}}for(let i=0;i<n;i++)if(c[i])r[i]=Math.round(r[i]*.4+s[i]/c[i]*.6)}
     return r});
