@@ -26,7 +26,7 @@ let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({colo
 /* Contornos e vincos da moto: linhas finas; as do lado de lá ficam mais claras, para não embaralhar */
 const linhaMoto=forca=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{f:FUNDO.uniforms.f,c:{value:new T.Color('#46515a')}},
   vertexShader:'varying float a;void main(){a=mix(.3,1.,smoothstep(-.09,.03,position.z*normalize(cameraPosition).z+.02));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader:'uniform float f;uniform vec3 c;varying float a;void main(){gl_FragColor=vec4(c,min(1.,f*a*'+forca+'));\n#include <colorspace_fragment>\n}'}),TRACO=linhaMoto('1.35'),VINCO=linhaMoto('.62');
+  fragmentShader:'uniform float f;uniform vec3 c;varying float a;void main(){gl_FragColor=vec4(c,min(1.,f*a*'+forca+'));\n#include <colorspace_fragment>\n}'}),TRACO=linhaMoto('1.0'),VINCO=linhaMoto('.4');
 const CONTORNO=new T.ShaderMaterial({side:T.BackSide,uniforms:{c:{value:new T.Color('#1273e6')},px:{value:.001}},vertexShader:'uniform float px;void main(){vec4 p=modelViewMatrix*vec4(position,1.);p.xyz+=normalize(normalMatrix*normal)*px*2.5*-p.z;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
 
 /* ---------- Leitura do modelo: um bloco comprimido, cada valor guardado como diferença para o anterior (gravado por carenagens/gerador/base.mjs) ---------- */
