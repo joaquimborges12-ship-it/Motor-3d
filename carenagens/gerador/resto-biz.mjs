@@ -109,7 +109,7 @@ export function restoBiz({poe,versoes=['es','ex'],escape='es',troca={},sem=null}
   }
   add('manete','preto_brilho',J(tubo([[888,990,214],[902,985,250],[900,978,300],[888,973,350],[880,970,378],[878,969,392]],q=>q>.97?7:mix(7.5,5.4,Math.min(1,q*1.5)),{lados:14,passo:5}),torno([878,969,390],[-.1,0,1],[[5,0],[8,3],[8,8],[5,11],[0,12]],16),caixa([872,988,206],[30,24,24],5),caixa([850,990,196],[52,38,50],8)),44);
   ver('ex',ad=>ad('reservatorio_freio','preto',J(caixa([0,-4,0],[44,26,60],5),caixa([0,11,0],[47,6,63],2),parafuso([0,14,22],[0,1,0],3.4,3),parafuso([0,14,-22],[0,1,0],3.4,3)).move(p=>{const c=Math.cos(.44),s=Math.sin(.44);return [897+p[0]*c+p[1]*s,1003-p[0]*s+p[1]*c,170+p[2]]})));
-  add('cabos','borracha',J(tubo([[890,985,210],[884,962,196],[880,930,160],[884,896,112],[896,850,70]],4,{lados:8}),tubo([[890,985,-210],[884,962,-196],[880,930,-160],[884,896,-112],[896,850,-70]],4,{lados:8})),70);
+  add('cabos','borracha',J(tubo([[890,985,210],[874,962,182],[868,930,142],[876,896,100],[896,850,70]],4,{lados:8}),tubo([[890,985,-210],[874,962,-182],[868,930,-142],[876,896,-100],[896,850,-70]],4,{lados:8})),70);
 
   /* ---------- Motor da Biz de verdade, deitado ---------- */
   out.push(...motor(...VIRA,'motor-modelo-125.js',MOTOR).map(p=>/tampa_dir$/.test(p.id)?{...p,mat:'aluminio_claro'}:/tampa_(esq|filtro)$|tampa_lateral|tampa_valvula|tampao/.test(p.id)?{...p,mat:'fundido_liso'}:/pedal_partida/.test(p.id)?{...p,mat:'inox'}:/cachimbo|cabo_vela|unidade/.test(p.id)?{...p,mat:'borracha'}:/r_motor_parafusos/.test(p.id)?{...p,mat:/protetor/.test(p.id)?'grafite':'zinco'}:/protetor_dir/.test(p.id)?{...p,mat:'aluminio_claro'}:p));
