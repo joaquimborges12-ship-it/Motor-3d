@@ -22,13 +22,14 @@ export function tanqueStart(){
     u:[[409,674,86],[440,661,112],[480,662,108],[520,682,98],[590,725,96],[626,734,96],[650,720,96],[726,697,92],[797,687,90],[846,684,84],[892,705,76],[928,730,70],[955,757,60]]};
   /* rebaixo embaixo do vinco: a chapa entra antes de voltar para a borda */
   L.n=L.k.map(([x,y,z],i)=>{const [a,b,c]=L.l[i],r=[2,4,6,7,8,9,10,11,11,9,6,2,0][i];return [mix(x,a,.45),mix(y,b,.45)+r*.35,mix(z,c,.5)-r]});
-  /* lábio da costura: a chapa vira para fora embaixo e na boca da frente */
-  const {u,l,...cima}=L,R={...cima,l,v:L.l.map(([x,y,z])=>[x,y-1.5,z+4.5]),w:L.l.map(([x,y,z])=>[x,y-6.5,z+4.5]),u:u.map(([x,y,z])=>[x,y-6,z])};
-  for(const k in R){const [x,y,z]=R[k][12],o=k==='c'?[0,4.5]:k==='p'?[2,4]:[3.5,0];R[k].push([x+1.5,y+o[1],z?z+o[0]:0],[x+6.5,y+o[1],z?z+o[0]:0])}
-  /* no canto da frente as duas abas se encontram: os pontos seguem a mesma normal, sem orelha */
-  {const [x,y,z]=R.l[12],q=(d,t)=>[x+.67*d+.74*t,y-.74*d+.67*t,z+4.5];R.l[13]=q(1.5,1.6);R.l[14]=q(6,5);R.v[12]=q(1.5,-1.6);R.v[13]=q(1.8,.2);R.v[14]=q(6.2,2.6);R.w[12]=q(6.4,-4);R.w[13]=q(6.3,-1.4);R.w[14]=q(6.2,.8);const [a,b,c]=R.u[12];R.u[12]=[a+1,b+1,c];R.u[13]=[a+2.5,b+2,c+1];R.u[14]=[a+4,b+3.4,c+2]}
-  const g=linhas(R);
-  const corpo=casco({...g,vincos:[[seq('k',0,12),2.8],[seq('l',0,12),2.6],[seq('v',0,13),2.6],[seq('w',0,14),2.6],[Object.keys(R).slice(0,-2).map(k=>k+'13'),2.6],[seq('s',4,12),2],[seq('p',5,9),1.6],[['c12','p12','h12','e12','s12','m12','k12','n12','l12'],2.6]],cantos:{l9:2,v9:2,w9:2},nivel:3,espelha:true,aba:5,fio:0,fora:p=>[p[0]-690,p[1]-800,p[2]]});
+  for(let i=5;i<11;i++)L.m[i][2]-=[3,5,5,4,3,1][i-5];
+  const {u,l,...R}=L;R.l=l;const g=linhas(R),corpo=casco({...g,vincos:[[seq('k',0,10),2.8],[seq('s',4,12),3],[seq('p',5,9),1.6]],cantos:{l9:1.2},nivel:3,espelha:true,aba:5,fio:0,fora:p=>[p[0]-690,p[1]-800,p[2]]});
+  /* lábio da costura: uma tira só, que corre embaixo, dobra no canto e sobe pela boca da frente */
+  const nomes=Object.keys(g.pontos),beira=[...seq('l',0,12),...['k','m','s','e','h','p','c'].map(k=>k+'12')].map(k=>corpo.base[nomes.indexOf(k)]),n=beira.length-1;
+  const cv=[0,1,2].map(c=>curva([...beira.map((p,i)=>[i/n,p[c]]),[1+1/n,beira[n-1][c]*(c===2?-1:1)]])),em=t=>cv.map(f=>f(t));
+  const PF=[[-4,-1.5],[-1,.4],[1.5,3.4],[6,3.4],[6.5,2],[6.5,-1.5],[5,-3],[-3,-3]];
+  const tira=grade((s,t)=>{const p=em(t),a=em(Math.max(0,t-.004)),b=em(Math.min(1,t+.004)),d=uni([b[0]-a[0],b[1]-a[1],0]),nr=[d[1],-d[0]],k=s*(PF.length-1),i=Math.min(PF.length-2,Math.floor(k+1e-9)),f=k-i,v=lim(t/.05),A=mix(PF[i][0],PF[i+1][0],f)*mix(.2,1,v),l=mix(PF[i][1],PF[i+1][1],f)*lim(p[2]/40)*v;return [p[0]+nr[0]*A,p[1]+nr[1]*A,Math.max(0,p[2]+l)]},14,150);tira.t=tira.t.map(([a,b,c])=>[a,c,b]);
+  corpo.junta(tira);corpo.junta(tira.espelhada());
   /* etiqueta branca de aviso atrás do bocal, do lado esquerdo, sem texto de marca */
   const deitado=new Malha();deitado.v=corpo.v.map(([x,y,z])=>[x,z,y]);deitado.t=corpo.t;const eti=(a,b,c,d,h)=>grade((s,t)=>{const x=mix(a,b,s),z=mix(c,d,t);return [x,naChapa(deitado,[x,z])+h,z]},4,8);
   const aviso={papel:eti(700,722,-66,-22,.5),linhas:J(...[704,709,714].map((x,i)=>eti(x,x+1.8,-62,i===2?-40:-26,.9)))};
@@ -37,7 +38,7 @@ export function tanqueStart(){
 
 /* ---------- Tampa lateral: face que sobe em ponta sob o tanque, linha em diagonal, painel de trás com dois rasgos ---------- */
 export function tampaStart(){
-  const T={t0:[236,691,130],t1:[310,683,138],t2:[386,667,148],t3:[446,658,152],t4:[483,671,141],t5:[523,691,135],t6:[590,721,142],i1:[322,664,145],i2:[385,647,154],i3:[440,631,161],i4:[488,616,168],
+  const T={t0:[236,691,130],t1:[310,683,138],t2:[386,666,144],t3:[446,655,144],t4:[485,667,132],t5:[525,688,126],t6:[590,721,142],i1:[322,664,145],i2:[385,647,154],i3:[440,631,161],i4:[488,616,168],
     G0:[483,414,167],G1:[491,469,174],G2:[496,496,176],G3:[505,537,176],G4:[514,572,176],G5:[525,598,173],G6:[547,618,168],G7:[584,652,160],G8:[649,716,143],R6:[593,731,146],R7:[640,733,147],O8:[664,721,143],tm:[634,722,144],
     k0:[249,648,140],n0:[296,612,149],k1:[342,580,156],k2:[406,540,167],k3:[462,500,173],K0:[249,646,135],N0:[295,609,144],K1:[341,576,151],J2:[358,540,156],J3:[374,501,159],J4:[398,443,162],q:[478,545,174],j2:[360,541,161],j3:[376,502,164],j4:[400,444,167],r2:[415,505,169],r3:[428,470,171],r4:[458,462,173],e2:[440,430,168],f1:[462,421,168],
     m0:[251,611,135],m1:[267,583,138],mm:[290,555,142],m2:[314,528,145],m3:[345,490,152],m4:[392,445,161]};
