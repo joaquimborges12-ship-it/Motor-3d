@@ -63,7 +63,7 @@ const MOTOS={
   sobe:0,
   fotos:'fotos125/',
   vistas:{tempos:{c:[0,-102,22],r:182},motor:{c:[0,-40,34],r:250},cambio:{c:[-20,55,-5],r:190}},
-  cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
+  cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},rotativo:true,deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
     livres:{1:'movida',2:'motora',3:'motora',4:'movida'},
     kick:14/22,engata:-2.1},
   // Embreagem centrífuga: a rotação em que os contrapesos começam a encostar e a rotação em que já não patinam. As duas são estimadas.
@@ -82,7 +82,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 125 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem centrífuga, quatro marchas e partida elétrica ou a pedal, a injeção eletrônica e cada peça com o nome.'
 },
 150:{
-  nome:'Bros 150', dados:'149,2 cc, 5 marchas, injeção eletrônica',
+  nome:'Bros 150', dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida elétrica',
   marchas:{1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]},   // dentes: eixo primário, eixo secundário
   primaria:[20,67], pinhao:17, coroa:49, raioRoda:.315,
   molaValvula:28.4,              // altura da mola montada, em mm
@@ -93,10 +93,13 @@ const MOTOS={
   fotos:'fotos/',
   vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
   // Peças de fora e do câmbio que ficam depois da lista antiga do modelo.
-  casca:'parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
-  resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome.'
+  resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.',
+  // A versão KS tem endereço próprio (?moto=150&versao=ks) e muda só a partida. As peças e os textos dela ficam em versoes-150.js.
+  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida a pedal',pedalKS:true,fotoMotor:'ks-inicio-func',
+    resumo:'Explore em 3D o motor da Bros 150 KS, com partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.'}}
 },
 160:{
   nome:'Bros 160', dados:'162,7 cc, 5 marchas, injeção eletrônica',
@@ -109,7 +112,7 @@ const MOTOS={
   fotos:'fotos160/',
   vistas:{tempos:{c:[0,-6,106],r:200},motor:{c:[0,-12,71],r:252},cambio:{c:[-10,48,8],r:165}},
   // Peças que só existem na 160: as de fora, as que ficam com o virabrequim e as do câmbio.
-  casca:'parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao tampa_lateral oring_lateral parafuso_tampa parafuso_tampa_lat suporte_cabo pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao tampa_lateral oring_lateral parafuso_tampa parafuso_tampa_lat suporte_cabo pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
   fica:'contrapeso_a contrapeso_b arruela_bal_esq porca_bal_esq',
   cambio:'guia_pinhao mola_seletor pino_seletor receptor_embreagem arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador interruptor_marcha contato_marcha porca_embreagem',
   textos:{   // troca os textos do index.html, que são os da 150
@@ -123,13 +126,14 @@ const MOTOS={
 // Cada motor tem o próprio endereço (?moto=160). Sem motor no endereço, abre a escolha.
 // Endereços antigos, só com a tela (#pecas), continuam abrindo a Bros 150.
 const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.search)||[])[1];
-const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null, M=id&&MOTOS[id];
-window.MOTO=Object.assign({id},M);
+const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null,
+  versoes=id&&MOTOS[id].versoes||{},versao=Object.keys(versoes).find(v=>new RegExp('[?&]versao='+v+'(&|$)').test(location.search))||'',M=id&&{...MOTOS[id],...versoes[versao]},endereco=(k,v)=>'?moto='+k+(v?'&versao='+v:'');
+window.MOTO=Object.assign({id,versao},M);
 
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
-function cartoes(caixa,tela){caixa.replaceChildren();for(const k in MOTOS){const x=MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
-  a.href='?moto='+k+tela;i.src=x.fotos+'inicio-func.webp';i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
-  if(k===id){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
+function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v,x] of Object.keys(MOTOS).flatMap(k=>[[k,'',MOTOS[k]],...Object.entries(MOTOS[k].versoes||{}).map(([v,y])=>[k,v,{...MOTOS[k],...y}])])){const a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
+  a.href=endereco(k,v)+tela;i.src=x.fotos+(x.fotoMotor||'inicio-func')+'.webp';i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
+  if(k===id&&v===versao){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
 
 const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
@@ -143,12 +147,12 @@ else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
   document.body.dataset.tela='inicio';$('inicio').hidden=/^#(?!inicio)/.test(location.hash);
   document.title='Motor '+M.nome+' em 3D';document.querySelector('meta[name=description]').content=M.resumo;
-  $('nome-motor').textContent=M.nome;$('ir-inicio').setAttribute('aria-current','page');$('ir-inicio').href='index.html?moto='+id;$('trocar').textContent=M.nome;$('trocar').setAttribute('aria-label','Trocar motor, agora '+M.nome);
-  for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+i.dataset.foto+'.webp';
+  $('nome-motor').textContent=M.nome;$('ir-inicio').setAttribute('aria-current','page');$('ir-inicio').href='index.html'+endereco(id,versao);$('trocar').textContent=M.nome;$('trocar').setAttribute('aria-label','Trocar motor, agora '+M.nome);
+  for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+(i.dataset.foto==='inicio-func'&&M.fotoMotor||i.dataset.foto)+'.webp';
   for(const k in M.textos)$(k).textContent=M.textos[k];
   if(M.aba){const b=document.querySelector('#funcoes [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}
   /* Enquanto o motor é baixado: nas telas de dentro, a foto e o aviso; nas nove funções, o toque fica guardado e abre a tela quando der */
-  const aviso=$('abrindo'),funcoes=$('funcoes');let falhou='',pronto=false;aviso.querySelector('img').src=M.fotos+'inicio-func.webp';
+  const aviso=$('abrindo'),funcoes=$('funcoes');let falhou='',pronto=false;aviso.querySelector('img').src=M.fotos+(M.fotoMotor||'inicio-func')+'.webp';
   aviso.querySelector('p').textContent='Abrindo o motor da '+M.nome;aviso.querySelector('button').onclick=()=>location.reload();
   aviso.hidden=!$('inicio').hidden;
   const mostraFalha=()=>{$('inicio').hidden=true;aviso.hidden=false;aviso.classList.add('falhou');aviso.querySelector('p').textContent=falhou;aviso.querySelector('button').hidden=false};

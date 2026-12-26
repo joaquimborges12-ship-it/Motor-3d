@@ -10,6 +10,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `topo.css` | Cores, letra e a barra de cima, das duas áreas |
 | `estilo.css` | O visual da área Motor; cada tela tem também o seu (`passo.css`, `treino.css`...) |
 | `moto.js` | A escolha entre as cinco motos e os números de cada uma (dentes, molas, câmera) |
+| `versoes-150.js` | As duas versões da Bros 150: ES e ESD, com partida elétrica, e KS, só com pedal (peças, códigos, apertos e passos que mudam) |
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
 | `comandos.js`, `comandos.css` | A barra da tela Ligar o motor: ligar e desligar, marcha, acelerador, velocidade e os dados da marcha |
@@ -31,6 +32,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `edicoes.js` | Guarda no aparelho os nomes e as localizações mudados no site |
 | `motor-modelo.js` | As peças do motor em 3D |
 | `injecao.js` | A aba Injeção eletrônica: corpo do acelerador, sensores e bico |
+| `nomes.js` | Os nomes das peças em volta do 3D, na injeção e no carburador: colunas com linha fina, ou números no celular |
 | `textos-injecao.js` | Nomes, medidas e explicações da injeção |
 | `injecao-modelo.js` | O corpo do acelerador, os sensores e o bico em 3D |
 | `fotos/` | Fotos das peças, tiradas deste próprio 3D |

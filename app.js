@@ -82,6 +82,12 @@ for(const n in grupos){const g=new T.Group();g.matrixAutoUpdate=false;G[n]=g;eix
 for(const n in grupos)G[grupos[n].pai].add(G[n]);
 function gira(n,graus){const g=G[n],o=origV[n];g.matrix.makeRotationAxis(eixoV[n],graus*GR);_v.copy(o).applyMatrix4(g.matrix);g.matrix.setPosition(o.x-_v.x,o.y-_v.y,o.z-_v.z);g.matrixWorldNeedsUpdate=true}
 function desliza(n,mm){const e=eixoV[n];G[n].matrix.makeTranslation(e.x*mm,e.y*mm,e.z*mm);G[n].matrixWorldNeedsUpdate=true}
+// Mola de torção: a ponta em x0 fica presa, a ponta em x1 gira junto com o grupo n, e as voltas do meio acompanham aos poucos.
+function torce(id,n,graus,x0,x1){const r=P[id];if(!r||(r.torcida||0)===graus)return;r.torcida=graus;
+  const {position:p,normal:q}=r.o.geometry.attributes,a=r.solta||(r.solta={p:p.array.slice(),q:q.array.slice()}),{y,z}=origV[n];
+  for(let i=0;i<p.count;i++){const k=i*3,t=graus*GR*Math.min(1,Math.max(0,(a.p[k]-x0)/(x1-x0))),c=Math.cos(t),s=Math.sin(t),u=a.p[k+1]-y,v=a.p[k+2]-z;
+    p.array[k+1]=y+u*c-v*s;p.array[k+2]=z+u*s+v*c;q.array[k+1]=a.q[k+1]*c-a.q[k+2]*s;q.array[k+2]=a.q[k+1]*s+a.q[k+2]*c}
+  p.needsUpdate=q.needsUpdate=true}
 function aperta(n,s){ // comprime a mola ao longo do próprio eixo, com a base parada
   const e=eixoV[n],o=origV[n],k=s-1,m=G[n].matrix,a=[e.x,e.y,e.z],r=[];
   for(let i=0;i<3;i++){for(let j=0;j<3;j++)r.push((i===j?1:0)+k*a[i]*a[j]);r.push(-k*a[i]*(e.x*o.x+e.y*o.y+e.z*o.z))}
@@ -195,7 +201,7 @@ function poeCambio4(s){
   if(AUTO){desliza('empurra_came',1.6*s.emb);const c=s.carc||0,a=s.arranque||0;gira('giro_carcaca',c);gira('giro_campana',-c*K1);
     gira('arranque',a);gira('arranque_int',MOTO.partida[0]*a);gira('arranque_motor',MOTO.partida[1]*a)}
   else{desliza('empurra_haste',1.6*s.emb);gira('gira_braco',18*s.emb)}
-  const i=Math.min(3,Math.floor(s.pos)),f=s.pos-i,v=k=>QUATRO.garfos[k][i]+(QUATRO.garfos[k][i+1]-QUATRO.garfos[k][i])*f;
+  const i=Math.min(4,Math.floor(s.pos)),f=s.pos-i,v=k=>{const g=QUATRO.garfos[k];return g[i]+((g[i+1]??g[0])-g[i])*f};   // depois da 4ª, o tambor rotativo da Biz completa a volta e cai no neutro
   for(const k in QUATRO.garfos)desliza(k,v(k));for(const k in QUATRO.deslizam)desliza(k,v(QUATRO.deslizam[k]));
   for(const m in QUATRO.livres)if(QUATRO.livres[m]==='movida')gira('giro_movida'+m,-s.prim/rel(m));else gira('giro_motora'+m,-s.saida*rel(m));
   gira('tambor_gira',72*s.pos);gira('detente',11*Math.abs(Math.sin(s.pos*Math.PI)));
@@ -213,7 +219,9 @@ function poeCambio(s){
   for(const m of [1,2,3])gira('giro_movida'+m,-s.prim*MARCHAS[m][0]/MARCHAS[m][1]);
   for(const m of [4,5])gira('giro_motora'+m,-s.saida*MARCHAS[m][1]/MARCHAS[m][0]);
   gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
-  gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part);
+  if(MOTO.pedalKS){ // Bros 150 KS: o pedal gira a campana direto, pela engrenagem intermediária
+    gira('kick_eixo',s.part);torce('mola_kick','kick_eixo',s.part||0,-73.1,-80.6);desliza('kick_engate',-3*s.engk);desliza('kick_mola',-1.5*s.engk);gira('kick_pinhao',anguloKick(s));gira('kick_inter',-anguloKick(s)*24/29)}
+  else{gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part)}
   gira('pedal_gira',s.pedal||0)}
 
 /* ---------- Estado ---------- */
@@ -227,18 +235,24 @@ const F=S.func, L=S.pecas;
 
 function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;
   // Rotação em que o motor encontra a marcha nova sem dar tranco: cai ao subir marcha e sobe ao reduzir.
-  F.sinc=F.engatada&&m?limita(F.rot*rel(m)/rel(F.engatada),1400,9000):F.passo&&F.sinc&&m?F.sinc:0;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
-const posDe=m=>QUATRO?m:m===1?0:m===0?1:m;
-const marchaEm=p=>QUATRO?p:p===0?1:p===1?0:p;
+  F.sinc=F.engatada&&m?limita(F.rot*rel(m)/rel(F.engatada),1400,9000):F.passo&&F.sinc&&m?F.sinc:0;F.volta=!m&&F.pos>3.5&&giraTudo();F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
+// Câmbio rotativo da Biz: com a moto parada (menos de 1 km/h), depois da 4ª vem o neutro. Andando, o tambor trava na 4ª.
+const giraTudo=()=>!!QUATRO&&!!QUATRO.rotativo&&Math.abs(F.vsai)*(F.real?1:F.lento)<150;
+const posDe=m=>QUATRO?(!m&&F.volta?5:m):m===1?0:m===0?1:m;
+const marchaEm=p=>QUATRO?p%5:p===0?1:p===1?0:p;
 
+// Pinhão do pedal de partida: nas Pop e na Biz ele anda com o eixo primário. Na Bros 150 KS, com a campana.
+// NO_PE: quanto o pinhão gira por volta do motor, de quantos em quantos graus a catraca encaixa e quanto o pedal desce livre.
+const NO_PE=MOTO.pedalKS?{volta:K1,passo:18,livre:22,solta:18}:QUATRO&&{volta:K1*QUATRO.kick,passo:40,livre:8,solta:0};
+function anguloKick(s){return MOTO.pedalKS?-(s.giro||0)*K1:s.prim*QUATRO.kick}
 const LIGACAO=.4;  // nos primeiros instantes quem gira o motor é o motor de partida
-// Partida no pedal, nas Pop e na Biz. O pedal desce livre até a catraca encontrar o encaixe do pinhão, empurra o motor e volta com a mola.
+// Partida no pedal, nas Pop, na Biz e na Bros 150 KS. O pedal desce livre até a catraca encontrar o encaixe do pinhão, empurra o motor e volta com a mola.
 // Devolve quantos graus por segundo o pé faz o virabrequim girar.
 function pedalPartida(dt){const k=F.pe;
   if(k==='volta'){F.part*=Math.exp(-dt/.18);F.engk=Math.max(0,F.engk-dt/.1);if(F.part>-.2){F.part=0;F.pe=null}return 0}
-  if(k.livre){F.part=Math.max(k.livre,F.part-dt*200);F.engk=Math.min(1,F.part/k.livre);if(F.part>k.livre)return 0;k.livre=0;k.fim=F.part-60;return 0}
-  k.v=Math.min(150,k.v+dt*600);F.part-=k.v*dt;if(F.part<k.fim)F.pe='volta';return k.v/(K1*QUATRO.kick)}
-const pisa=()=>{F.pe={livre:-mod(-F.prim*QUATRO.kick-8,40)-8,v:0};F.arr=0};
+  if(k.livre){F.part=Math.max(k.livre,F.part-dt*200);F.engk=limita((F.part+NO_PE.solta)/(k.livre+NO_PE.solta),0,1);if(F.part>k.livre)return 0;k.livre=0;k.fim=F.part-60;return 0}
+  k.v=Math.min(150,k.v+dt*600);F.part-=k.v*dt;if(F.part<k.fim)F.pe='volta';return k.v/NO_PE.volta}
+const pisa=()=>{F.pe={livre:-mod(-anguloKick(F)-NO_PE.livre,NO_PE.passo)-NO_PE.livre,v:0};F.arr=0};
 
 // Embreagem centrífuga da Biz: devolve o giro da carcaça dela. Os contrapesos abrem aos poucos com a rotação.
 // Na partida a pedal, a embreagem de um sentido trava e a carcaça gira junto com o virabrequim.
@@ -252,7 +266,7 @@ function andaFunc(dt){
   const p=F.passo,trocando=p&&p.t!=='solta';
   // O motor leva um instante para mudar de rotação. Em marcha alta ele demora mais, como na moto.
   F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7][F.marcha])));
-  const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando){if(!QUATRO)F.part+=w*dt;else if(!pe)F.arranque+=w*dt}
+  const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando){if(!NO_PE)F.part+=w*dt;else if(!pe)F.arranque+=w*dt}
   const eixo=AUTO?centrifuga(w,pe,dt):w;   // giro que chega ao câmbio
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
   // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
@@ -260,7 +274,7 @@ function andaFunc(dt){
   if(p){
     if(p.t==='aperta'){puxa=1;if(F.emb>.98){p.t='gira';F.engatada=0;p.de=F.pos;p.para=F.pos;p.x=1}}
     else if(p.t==='gira'){puxa=1;
-      if(p.x>=1){F.pos=p.para;const alvo=posDe(F.marcha);
+      if(p.x>=1){F.pos=p.para;if(QUATRO&&F.pos===5){F.pos=0;F.volta=false}const alvo=posDe(F.marcha);
         if(F.pos===alvo){F.engatada=F.marcha;if(F.marcha)F.vprim=-rel(F.marcha)*F.vsai;p.t='solta'}
         else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.r=m&&rel(m);p.livre=F.prim;
           if(m){const passo=QUATRO?(QUATRO.livres[m]==='movida'?90*p.r:90):m<=3?120*p.r:120,fim=.2;p.c=Math.round((F.prim+F.vprim*fim+p.r*(F.saida+F.vsai*fim))/passo)*passo}}}
@@ -279,7 +293,7 @@ function andaFunc(dt){
 
 /* ---------- Injeção eletrônica: peças novas e aba própria ---------- */
 const cria=(tag,pai,txt,cl)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};
-const INJ=window.criaInjecao({T,motor,P,S,cam,orb,tela,num,limita,mod,cria,abre,ACAB,parado,aplicaOp:()=>aplicaOp(),enquadra:s=>enquadra(s)});
+const INJ=window.criaInjecao({T,motor,P,S,cena,render,cam,orb,tela,num,limita,mod,cria,abre,ACAB,parado,aplicaOp:()=>aplicaOp(),enquadra:s=>enquadra(s)});
 // No motor e na aba Peças, estes nomes viram as peças do corpo do acelerador detalhado.
 const CORPO=Object.keys(INJ.Q).filter(k=>['corpo','bico'].includes(INJ.Q[k].d.conj)),expande=l=>l.flatMap(id=>INJ.Q[id]?INJ.Q[id].ps.map(r=>r.p.id):[id]);
 const NO_MOTOR=new Set(expande([...CORPO,'sensor_o2'])),TAMPA_TAMBOR=new Set(expande(['tb_tampa']));
@@ -346,28 +360,29 @@ let viagem=null,raioPeca=100,girou=false;try{girou=localStorage.getItem('motor3d
 function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ids)if(P[id])b.expandByObject(P[id].o);
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
-/* Ligar o motor: o motor inteiro cabe no espaço livre entre os botões de cima e a barra, com o centro no meio desse espaço.
-   Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. */
+/* Ligar o motor e injeção: o que está à vista cabe no espaço livre do palco, com o centro no meio desse espaço.
+   Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. livre = quanto fica ocupado em cada borda, em px. */
 let desvio=0;const poeDesvio=y=>{desvio=y;if(y)cam.setViewOffset(tela.clientWidth,tela.clientHeight,0,-y,tela.clientWidth,tela.clientHeight);else cam.clearViewOffset()};
-const pontosDe=r=>r.pontos||(r.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(r.o.geometry.attributes.position));
-function enquadraFunc(suave,de){
-  const l=tela.clientWidth,h=tela.clientHeight,alto=$('por-cima').offsetTop+$('por-cima').offsetHeight,baixo=!F.real?$('bloco-lento').offsetHeight+16:0,livre=h-alto-baixo,cheio=l<700?.84:.93;
-  const ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*cheio,kl=ky*livre/h*cheio,q=VISTAS[F.vista].de,f=(de||new T.Vector3(q[0],q[2],-q[1])).normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
+const pontosDe=g=>g.userData.pontos||(g.userData.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(g.attributes.position));
+function enquadraLivre(suave,de,{alto,baixo,lados,cheio},min){
+  const l=tela.clientWidth,h=tela.clientHeight,ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*(l-lados*2)/l*cheio,kl=ky*(h-alto-baixo)/h*cheio,f=de.normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
   // A distância certa sai direto das contas: para cada lado, o ponto que chegaria primeiro à borda.
   const m=[-1e9,-1e9,-1e9,-1e9,-1e9,1e9],p=new T.Vector3();motor.updateMatrixWorld(true);
-  for(const id in P){const r=P[id];if(r.alvo<.01||!r.o.geometry)continue;for(const v of pontosDe(r)){p.copy(v).applyMatrix4(r.o.matrixWorld);const a=p.dot(x),b=p.dot(y),c=p.dot(f);
+  for(const id in P){const r=P[id];if(r.alvo<.01||!r.o.geometry)continue;for(const v of pontosDe(r.o.geometry)){p.copy(v).applyMatrix4(r.o.matrixWorld);const a=p.dot(x),b=p.dot(y),c=p.dot(f);
     m[0]=Math.max(m[0],a+kx*c);m[1]=Math.max(m[1],-a+kx*c);m[2]=Math.max(m[2],b+kl*c);m[3]=Math.max(m[3],-b+kl*c);m[4]=Math.max(m[4],c);m[5]=Math.min(m[5],c)}}
   const meio=(m[4]+m[5])/2,dist=Math.max((m[0]+m[1])/2/kx,(m[2]+m[3])/2/kl)-meio;
   const alvo=x.multiplyScalar((m[0]-m[1])/2).addScaledVector(y,(m[2]-m[3])/2).addScaledVector(f,meio);
-  poeCamera(suave,f.multiplyScalar(dist).add(alvo),alvo,dist,120,2600,(alto-baixo)/2)}
+  const d=f.multiplyScalar(dist).add(alvo);poeCamera(suave,d,alvo,dist,min||dist*.35,2600,(alto-baixo)/2);return[d,alvo]}
+const deOnde=q=>new T.Vector3(q[0],q[2],-q[1]);
 function poeCamera(suave,d,c,dist,min,max,y=0){
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=min;orb.maxDistance=max;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
 function enquadra(suave,de){
-  if(S.tela==='func'){enquadraFunc(suave,de);return}
-  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
+  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:F.real?0:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
+  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  poeCamera(suave,d,c,dist,so||S.tela==='injecao'?v.r*.6:120,so?dist*3:2600)}
+  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}
@@ -436,7 +451,7 @@ function mostraFunc(){
   $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
   if(window.COMANDOS)COMANDOS.mostra()}
-function daPartida(){F.ligado=true;if(QUATRO&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
+function daPartida(){F.ligado=true;if(NO_PE&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
 // O controle da câmera lenta ocupa o pé do 3D: o motor sobe um pouco, visto do mesmo lado.
 const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel();enquadra(true,cam.position.clone().sub(orb.target))};
@@ -448,7 +463,7 @@ $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=
 /* ---------- Tela 4: peças, com fotos ----------
    Primeiro a parte do motor, depois as peças dela. As fotos ficam na pasta fotos, com o nome da peça no 3D. */
 const limpo=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src=MOTO.fotos+nome+'.webp';return i};
+const foto=(pai,nome)=>{const i=cria('img',pai);i.loading='lazy';i.alt='';i.src=MOTO.fotos+(MOTO.nomeFoto?MOTO.nomeFoto(nome):nome)+'.webp';return i};
 function cartao(pai,x,clique){const b=cria('button',pai);b.type='button';foto(b,x.id);cria('span',b,x.n);b.onclick=clique;return b}
 
 window.PECAS.forEach((c,i)=>{const b=cria('button',$('p-conjuntos'));b.type='button';foto(b,'conjunto-'+i);cria('strong',b,c.conjunto);cria('small',b,c.itens.length+' peças');b.onclick=()=>abrePeca(c.itens[0],'outras')});
@@ -523,7 +538,7 @@ const borrao=(()=>{
       const mexeu=cam.position.distanceToSquared(_v.setFromMatrixPosition(vista))>.01;vista.copy(cam.matrixWorld);
       const K=ativo?n:12,e=ativo?Math.exp(-dt/(mexeu?.015:.07)):0,c=(1-e)/K;ativo=true;
       for(let k=1;k<=K;k++){const s=(k-Math.random())/K,m=x=>de[x]+(ate[x]-de[x])*s;
-        poeMotor(m('giro'));poeCambio({prim:m('prim'),saida:m('saida'),part:m('part'),carc:m('carc'),arranque:m('arranque'),engk:ate.engk,emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
+        poeMotor(m('giro'));poeCambio({giro:m('giro'),prim:m('prim'),saida:m('saida'),part:m('part'),carc:m('carc'),arranque:m('arranque'),engk:ate.engk,emb:ate.emb,pos:ate.pos,pedal:ate.pedal});
         render.render(cena,cam);render.copyFramebufferToTexture(foto);
         q.material=soma;soma.uniforms.t.value=foto;soma.blendAlpha=c/(e+k*c);
         render.setRenderTarget(guarda);render.autoClear=false;quadro();render.setRenderTarget(null);render.autoClear=true}
@@ -575,8 +590,9 @@ function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(a
   $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;$('dica').hidden=girou;marca(null);
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:QUATRO?0:1,part:0,engk:0});if(t==='pecas'||ex)poeMotor(0)}
   if(t==='pecas')escolhe(L.item);else alvos(true);
+  if(t==='injecao')INJ.entra();
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
-  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else{if(t==='injecao')INJ.entra();faisca.visible=false}}
+  if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc();else faisca.visible=false}
 $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
@@ -613,7 +629,7 @@ function passo(dt,semDesenho){let de=null;
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
   if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.y0!==viagem.y1)poeDesvio(viagem.y0+(viagem.y1-viagem.y0)*s);if(viagem.t===1)viagem=null}
-  orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]&&!(EX[S.tela].fatias>1)?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
+  orb.update(dt);if(S.tela==='injecao')INJ.nomes(dt);if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]&&!(EX[S.tela].fatias>1)?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
   if(semDesenho)return;if(EX[S.tela]&&EX[S.tela].fatias>1){if(borrao)borrao.para();EX[S.tela].desenha()}else if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
@@ -621,6 +637,6 @@ botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 MOTO.pronto();if(MOTO.toque==='pecas'&&($('i-busca').value||document.activeElement===$('i-busca')))MOTO.procura();else if(MOTO.toque)vai(MOTO.toque);   // o cartão tocado antes da hora
-window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,daPartida,ligaSom,ITENS,escolhe,modoPeca,borrao};
+window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,giraTudo,daPartida,ligaSom,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();
