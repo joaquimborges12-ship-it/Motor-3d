@@ -22,10 +22,11 @@ par('aba','pintura',aba03(oficina(foraDoTanque,uv)).junta(allen(foraDoTanque(531
 /* avesso preto e fosco, e uma parede escura no fundo da boca da aba */
 {const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-4.8]},uv);par('forro_aba','preto_fosco',aba03((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
 {const l=[[597,276],[626,266],[640,284],[622,318],[606,330],[592,318]].map(([u,v])=>G(u,v,110).slice(0,2)),m=new Malha();for(const [a,b] of [[76,112],[-112,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
-poe('bico','bico',bico03(P),42);
+/* a abertura de baixo é uma só, com uma lâmina fina de pé no meio */
+{const c=G(704.6,241.4,0),b=G(694.6,250,0),l=[[c[0]-10,c[1]+4],[b[0]-10,b[1]+4],[b[0]-1.5,b[1]+.8],[c[0]-1,c[1]]];poe('bico','bico',bico03(P).junta(placa(l,-1.6,1.6,{ch:.4})),42)}
 farol150({poe,F:G,...VIDRO03});
 /* parafuso que prende a carenagem, embaixo do farol */
-{const p=G(706.2,241.2,0);poe('r_paraf_bico','zinco',allen([p[0]-1,p[1],0],[.82,-.57,0],5.5))}
+{const p=G(706.2,241.2,0);poe('r_paraf_bico','zinco',allen([p[0]+1.2,p[1]-.8,0],[.82,-.57,0],5.5))}
 {const [t,pf]=tras03(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
 poe('paralama_dianteiro','pintura2',paralama03(G),42);
 /* ---------- Banco ---------- */
