@@ -109,6 +109,16 @@ const RELEVO=relevo(POP,[292,533],[424,564]);
 const TRACO100=[[[[833.6,447.4],[891.2,445.3],[919.7,447],[941.3,434.8],[962.8,426.7],[994.2,436.8],[976.5,440.8],[948.3,440.4],[930.2,453.3],[891,452.3]]],[[[883.8,453],[930.1,455.8],[951.7,443.3],[980,443.6],[1004.8,432.8],[1025.9,431.7],[983.4,446.4],[954.7,462.8],[933.4,465.3]]]];
 const traco100=i=>TRACO100[i].map(l=>l.map(([x,y])=>[846+(x-833.6)*.8,446+(y-447)*.9]));
 const POP100=(u,v,w,h,g)=>POP.map(l=>l.map(([x,y])=>{const a=(x-814)/176,b=(y-(433+a*18))/22,X=a*w-b*h*.35,Y=b*h;return [u+X*Math.cos(g)-Y*Math.sin(g),v+X*Math.sin(g)+Y*Math.cos(g)]}));
+/* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na peça solta e posta no lugar pela foto de estúdio. Pontos em px da foto da peça */
+const ASA=[[[1418,428],[1480,300],[1515,215],[1600,222],[1630,232],[1641,250],[1636,330],[1578,352],[1560,375],[1556,358],[1470,398]],[[1503,250],[1562,252],[1552,266],[1608,268],[1596,300],[1484,302],[1488,290],[1580,286],[1586,280],[1536,278],[1546,264],[1498,264]]];
+const naLateral=([a,b])=>{const d=a-1418,e=b-428,X=752+.947*d-.348*e,Y=620-.287*d-.525*e;return [X>900?900+(X-900)*.5:X,1100-Y]};
+const asa100=(x,c,esq)=>{x.fillStyle=c.asa;caminho(x,ASA.map(l=>l.map(naLateral)));x.fill('evenodd');
+ nomeBanco(x,822,436,.17,c.asaFundo,c.asaNome,.8,esq,[15,9]);x.fillStyle=c.asaNome;x.strokeStyle=c.asaFundo;x.lineJoin='round';
+ x.save();x.translate(esq?824:921,esq?473:485);x.rotate(.17);if(esq)x.scale(-1,1);x.font='italic 900 9px Inter,Arial';x.textAlign='center';x.lineWidth=2.4;x.strokeText('100',0,0);x.fillText('100',0,0);x.restore()};
+/* POP em contorno no banco: letras de cantos redondos, traço largo claro com o miolo preto por cima */
+const nomeBanco=(x,u,v,g,cor,miolo='#141516',e=1,esq=0,larg=[11,7.4])=>{x.save();x.translate(u,v);x.rotate(g);if(esq)x.transform(-1,0,0,1,130*e,0);x.scale(e,e);x.transform(1,0,-.38,1,14,0);x.lineJoin=x.lineCap='round';
+ const letras=()=>{x.beginPath();x.moveTo(4,32);x.lineTo(4,6);x.roundRect(4,5,28,14,5);x.roundRect(46,5,28,18,6);x.moveTo(88,32);x.lineTo(88,6);x.roundRect(88,5,28,14,5);x.stroke()};
+ x.strokeStyle=cor;x.lineWidth=larg[0];letras();if(larg[1]){x.strokeStyle=miolo;x.lineWidth=larg[1];letras()};x.restore()};
 window.ADESIVOS={
 'biz125-2025':{
  tampa_lateral:{mat:'lateral',area:[-52, 366, 125, 456],escala:9,desenha(x,c,esq){x.save();if(esq)x.transform(-1,-0.6157,0,1,72.6,22.35);
@@ -117,10 +127,12 @@ window.ADESIVOS={
 'pop100-2013':{
  lateral:{mat:'pintura',area:[560,180,1160,620],escala:4,desenha(x,c,esq){if(!c.traco1)return;
   x.fillStyle=c.traco1;caminho(x,traco100(0));x.fill();x.fillStyle=c.traco2;caminho(x,traco100(1));x.fill();
-  x.fillStyle=c.nome100;caminho(x,vira(POP100(882,406,100,16,.2),[931,424],.2,esq));x.fill('evenodd')}},
- r_banco:{mat:'banco',area:[-140,250,200,440],escala:4,desenha(x,c,esq){if(!c.nomeBanco)return;const m=[15,358],g=.21;
-  x.lineJoin='round';x.lineWidth=3.2;x.strokeStyle=c.nomeBanco;caminho(x,vira(POP100(-60,330,128,30,g),m,g,esq));x.stroke();
-  x.save();x.translate(esq?-62:84,esq?352:383);x.rotate(g);if(esq)x.scale(-1,1);x.fillStyle=c.nomeBanco;x.font='italic 900 17px Inter,Arial';x.textAlign='center';x.fillText('100',0,0);x.restore()}},
+  nomeBanco(x,882,394,.2,c.nome100,0,.68,esq,[8.5,0])}},
+ /* nome no banco: o lado direito à esquerda da textura e o esquerdo à direita (ver uvBanco) */
+ r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;x.lineJoin='round';x.strokeStyle=x.fillStyle=c.nomeBanco;x.font='italic 900 15px Inter,Arial';x.textAlign='center';
+  for(const [u,v,g,a,b] of [[-60,330,.21,74,379],[323,356,-.21,461,349]]){nomeBanco(x,u,v,g,c.nomeBanco);x.save();x.translate(a,b);x.rotate(g);x.fillText('100',0,0);x.restore()}}},
+ r_painel_etiqueta:{mat:'leitoso',area:[0,0,58,14],escala:14,desenha(x){x.fillStyle='#efe6d2';x.fillRect(0,0,58,14);x.strokeStyle='#b5362c';x.lineWidth=.35;x.strokeRect(.8,.8,56.4,12.4);x.fillStyle='#a92f26';x.textAlign='center';x.textBaseline='middle';x.font='600 3.3px Inter,Arial';
+  ['Para sua segurança, pilote','sempre equipado com capacete.','Leia o manual do proprietário.'].forEach((t,i)=>x.fillText(t,29,3.6+i*3.5))}},
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
  r_mostrador:{mat:'preto_brilho',area:[-56,-42,56,42],escala:9,desenha(x){
   const cx=1.6,cy=13,G=Math.PI/180,p=(r,g)=>[cx+r*Math.cos(g*G),cy-r*Math.sin(g*G)],arco=(r,a,b,w)=>{x.lineWidth=w;x.beginPath();x.arc(cx,cy,r,-a*G,-b*G,false);x.stroke()},ang=v=>187-v*1.69;
@@ -133,6 +145,9 @@ window.ADESIVOS={
   x.fillStyle='#dfe5e2';x.font='700 9px Inter,Arial';x.fillText('N',-41,-25);x.strokeStyle='#cfd8d4';x.lineWidth=.7;
   for(const s of [1,-1]){x.beginPath();x.moveTo(40+s*1.3,-26.6);x.lineTo(40+s*4,-26.6);x.lineTo(40+s*4,-28.6);x.lineTo(40+s*7.4,-25);x.lineTo(40+s*4,-21.4);x.lineTo(40+s*4,-23.4);x.lineTo(40+s*1.3,-23.4);x.closePath();x.stroke()}
   x.strokeStyle='#9fb0d8';x.beginPath();x.arc(41,17,3.2,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(33.6,14.4+i*1.75);x.lineTo(39,14.4+i*1.75);x.stroke()}}}},
+'pop100-2007':{
+ lateral:{mat:'pintura',area:[720,370,1020,520],escala:8,desenha(x,c,esq){if(!c.asa)return;asa100(x,c,esq)}}
+},
 'pop110-2016':{
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
  r_mostrador:{mat:'preto_brilho',area:[-80,-44,80,42],escala:7,desenha(x){
@@ -306,6 +321,7 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
  tampa_lateral:{mat:'lateral',area:[180,250,434,372],escala:7,desenha(x,c,esq){if(!c.tampa)return;const b=[[346,340.5],[384,350]],t=[[346,332.5],[384,342]],d=(l,a,e)=>l.map(p=>[p[0]+a,p[1]+e]);
    for(const [a,e] of [[1.2,1.1],[-1,-1],[1.1,-.8],[-.9,1]])faixaLetras(x,N150,4.02,d(b,a,e),d(t,a,e),c.contorno,esq);faixaLetras(x,N150,4.02,b,t,c.tampa,esq)}}}
 };
+window.ADESIVOS['pop100-2007']={...window.ADESIVOS['pop100-2013'],...window.ADESIVOS['pop100-2007']};
 window.ADESIVOS['cg160-fan-2025']=window.ADESIVOS['cg160-titan-2025'];
 window.TRACO={letreiro,comContorno,area,risco};
 })();

@@ -15,16 +15,16 @@ export function lateral(){
    g0 1013,865,122; g1 1058,839,126; g2 1093,814,121; g3 1117,784,112; g4 1129,752,93; T 973,831,124; y2 1023,795,129; y3 1055,776,120; y4 1084,755,107; y5 1110,736,90;
    m0 926,799,127; m1 970,787,143; m2 1002,768,145; m3 1032,752,135; m4 1064,738,119; m5 1098,726,97;
    q1 756,684,86; q2 795,711,88; q3 825,738,92; q4 857,762,101; q5 892,782,113;
-   p1 857,802,50; p2 827,780,48; p3 800,751,48; p4 775,719,48; p5 749,689,48; p6 721,658,49; p7 691,646,45; p8 641,648,42;
+   p1 857,802,50; p2 827,780,48; p3 800,751,48; p4 775,719,48; p5 749,689,48; p6 721,658,49; p7 691,646,45; p8 641,640,46;
    n1 857,803,.6; n2 828,782,.6; n3 798,748,.6; n4 774,717,.6; n5 748,687,.6; n6 721,655,.6; n7 693,644,.6; n8 641,644,.6;
-   a1 838,693,104; a2 881,715,106; a3 926,739,109; a4 942,784,125; b0 829,676,122; b1 865,700,122; b2 901,723,123; b3 938,742,133; b4 960,780,139;
-   r0 838,640,143; r1 884,620,135; r2 912,606,122; f0 885,664,141; f1 932,688,142; f2 985,722,143; h 1027,706,132;
-   c1 812,512,112; c2 868,574,116; c3 942,637,119; c4 1012,676,114; c5 1080,706,91;
+   a1 838,691,112; a2 879,714,114; a3 920,741,117; a4 938,785,126; b0 803,668,134; b1 865,701,141; b2 902,723,142; b3 933,743,143; b4 953,785,143;
+   r0 836,648,139; r1 880,626,135; r2 912,608,125; f0 885,664,142; f1 932,688,143; f2 985,722,144; h 1027,706,134;
+   c1 812,512,111; c2 868,574,116; c3 942,637,115; c4 1012,676,111; c5 1080,706,91;
    l0 785,433,103; l1 827,483,101; l2 870,534,102; l3 912,584,104; l4 958,622,105; l5 1017,656,94; l6 1077,688,78;
-   v1 752,649,102; v2 747,562,108; v0 739,476,106; w1 799,649,135; w2 775,562,125; w3 750,474,115; B 772,428,72; N 727,464,66; N1 649,475,46; N2 598,456,60; N3 557,440,80;
-   s2 696,624,86; s1 615,620,97; s0 537,572,126; j1 690,560,99; j2 622,562,111; k7 674,483,107; k6 632,499,124; k5 588,515,137; k4 532,533,150;
-   K0 205,609,146; K1 277,592,154; K2 388,568,155; K3 470,549,153; P 172,623,131; e1 222,612,138; e2 300,597,141; e3 390,581,139; e4 455,568,126; i0 512,582,108; i1 580,630,84;
-   Q 203,579,122; u0 222,586,136; u1 262,567,132; u2 365,520,121; u3 465,475,110; u4 523,452,109; u5 600,474,101; d1 255,554,115; d2 359,505,103; d3 461,456,91; d4 519,431,92`);
+   v1 757,648,108; v2 749,562,110; v0 740,476,107; w1 790,656,132; w2 771,562,123; w3 752,474,111; B 772,428,72; N 727,464,66; N1 649,475,46; N2 598,456,60; N3 557,440,80;
+   s2 700,634,98; s1 622,612,110; s0 548,583,124; j1 690,560,109; j2 618,560,120; k7 682,492,108; k6 632,505,122; k5 588,518,134; k4 530,535,147;
+   K0 205,609,146; K1 277,592,154; K2 388,568,155; K3 470,549,153; P 172,623,131; e1 222,612,138; e2 300,597,141; e3 390,581,139; e4 455,568,126; i0 512,582,108; i1 580,628,88;
+   Q 203,579,122; u0 222,586,136; u1 262,567,132; u2 365,517,120; u3 465,470,109; u4 523,449,107; u5 600,474,101; d1 255,554,115; d2 359,505,103; d3 461,456,91; d4 519,431,92`);
   const f=faces(`F0 F1 g1 g0,F1 F2 g2 g1,F2 F3 g3 g2,F3 F4 g3,F4 F5 g4 g3,F5 F6 g4,F6 X g4,g0 g1 y2 T,T y2 m2 m1,T m1 m0,g1 g2 y3 y2,y2 y3 m3 m2,g2 g3 y4 y3,y3 y4 m4 m3,g3 g4 y5 y4,y4 y5 m5 m4,g4 X y5,y5 X m5,
    p1 p2 q5 m0,p2 p3 q4 q5,p3 p4 q3 q4,p4 p5 q2 q3,p5 p6 q1 q2,p6 p7 v1 q1,p7 s2 v1,p7 p8 s2,p8 i1 s1 s2,n1 n2 p2 p1,n2 n3 p3 p2,n3 n4 p4 p3,n4 n5 p5 p4,n5 n6 p6 p5,n6 n7 p7 p6,n7 n8 p8 p7,
    q1 q2 a1,q2 q3 a2 a1,q3 q4 a2,q4 q5 a3 a2,q5 m0 a4 a3,q1 a1 b0,a1 a2 b1 b0,a2 a3 b2 b1,a3 b3 b2,a3 a4 b4 b3,m0 m1 b4 a4,v1 q1 b0 w1,
@@ -32,10 +32,10 @@ export function lateral(){
    w3 c1 l1 l0,c1 c2 l2 l1,c2 l3 l2,c2 c3 l4 l3,c3 c4 l5 l4,c4 c5 l6 l5,c5 X l6,v1 w1 w2 v2,v2 w2 w3 v0,v0 w3 l0 B,v0 B N,v0 N k7,
    v1 s2 j1 v2,s2 s1 j2 j1,s1 s0 k5 j2,s0 k4 k5,j2 k5 k6,j1 j2 k6 k7,v2 j1 k7 v0,i0 i1 s1 s0,e4 i0 s0,e4 s0 k4 K3,e3 e4 K3 K2,e2 e3 K2 K1,e1 e2 K1 K0,P e1 K0,
    P K0 u0 Q,K0 K1 u1 u0,K1 K2 u2 u1,K2 K3 u3 u2,K3 k4 u4 u3,k4 k5 u5 u4,k5 k6 k7 u5,Q u0 u1 d1,d1 u1 u2 d2,d2 u2 u3 d3,d3 u3 u4 d4,d4 u4 N3,N3 u4 u5 N2,N2 u5 N1,u5 k7 N N1`);
-  const cantos={};for(const k of ['F0','X','l0','B','P','Q','n1','p1'])cantos[k]=9;for(const k of ['n8','p8','i1','i0'])cantos[k]=2;Object.assign(cantos,{m0:1,a3:2,b3:1.5,w3:1.4,v0:1.4,d4:.6,N:.6});
-  const lado=casco({pontos:p,faces:f,nivel:4,aba:4,fio:.8,fora:()=>[.05,.15,1],uv:uvLado,cantos,vincos:[[['g0','g1','g2','g3','g4'],3.5],[['T','y2','y3','y4','y5'],1.5],[['m0','m1','m2','m3','m4','m5','X'],3.4],[['m0','q5','q4','q3','q2','q1','v1','v2','v0'],3.5],[['p1','p2','p3','p4','p5','p6','p7'],.8],
-    [['b4','b3','b2','b1','b0','w1','w2','w3'],3.5],[['q1','a1','a2','a3','a4','m0'],3.2],[['r0','r1','r2'],2],[['w3','c1','c2','c3','c4','c5'],2],
-    [['s2','s1','s0'],2.6],[['k7','k6','k5'],2.8],[['k5','k4'],2.4],[['k4','K3','K2','K1','K0','P'],3.3],[['Q','u0'],1.6],[['u0','u1','u2','u3','u4','u5','k7'],2.6]]});
+  const cantos={};for(const k of ['F0','X','l0','B','P','Q','n1','p1'])cantos[k]=9;for(const k of ['n8','p8','i1','i0'])cantos[k]=2;Object.assign(cantos,{m0:1,a3:2,b3:1.5,w3:1.4,v0:2.4,d4:.6,N:2.4});
+  const lado=casco({pontos:p,faces:f,nivel:4,aba:4,fio:.8,fora:()=>[.05,.15,1],uv:uvLado,cantos,vincos:[[['g0','g1','g2','g3','g4'],3.4],[['T','y2','y3','y4','y5'],3.2],[['m0','m1','m2','m3','m4','m5','X'],3.6],[['m0','q5','q4','q3','q2','q1','v1','v2','v0'],3.6],[['p1','p2','p3','p4','p5','p6','p7'],.8],
+    [['b4','b3','b2','b1','b0','w1','w2','w3'],3.6],[['q1','a1','a2','a3','a4','m0'],3.4],[['b0','r0','r1','r2'],3.4],[['w3','c1','c2','c3','c4','c5'],2.4],
+    [['v1','s2','s1','s0'],2.8],[['k7','k6','k5','k4','K3','K2','K1','K0','P'],3.6],[['Q','u0','u1','u2','u3','u4','u5','k7'],2.8]]});
   return lado;
 }
 /* ---------- Visor preto em cima do farol: reto em cima, largo no ombro e afinando para baixo (61300) ---------- */
@@ -85,11 +85,13 @@ export function setas(poe){
 /* ---------- Lanterna: vermelha no meio e âmbar dos lados, em gota, logo embaixo do banco ---------- */
 export function lanterna(poe){
   const g=(d,r)=>{const q=pts(`c0 -253,766,0; c1 -256,738,0; c2 -233,690,0; c3 -190,650,0; k0 -238,765,56; k1 -243,736,66; k2 -220,690,72; k3 -178,651,62;`);
-    const e=pts(`e0 -210,762,95; e1 -166,735,113; e2 -128,707,117; e3 -103,662,107; b0 -222,740,86; b1 -196,704,99; b2 -150,662,92`);const mv=o=>Object.fromEntries(Object.entries(o).map(([k,p])=>[k,[p[0]+d,p[1]+(k[1]==='3'?r:0),Math.max(0,p[2]-(p[2]?r*.8:0))]]));return [mv(q),mv({k0:q.k0,k1:q.k1,k2:q.k2,k3:q.k3,...e})]};
+    const e=pts(`e0 -210,762,95; e1 -166,735,113; e2 -128,707,117; e3 -103,662,107; b0 -222,740,86; b1 -196,704,99; b2 -150,662,92`);const mv=o=>Object.fromEntries(Object.entries(o).map(([k,p])=>[k,[p[0]+(k[0]==='e'?-d*.6:d),p[1]+(k[1]==='3'?r:0),Math.max(0,p[2]-(p[2]?r*.8:0))]]));return [mv(q),mv({k0:q.k0,k1:q.k1,k2:q.k2,k3:q.k3,...e})]};
   const F1=faces('c0 c1 k1 k0,c1 c2 k2 k1,c2 c3 k3 k2'),F2=faces('k0 k1 b0 e0,k1 k2 b1 b0,k2 k3 b2 b1,e0 b0 e1,b0 b1 e2 e1,b1 b2 e3 e2,k3 e3 b2');
   const [a,b]=g(0,0),[a2,b2]=g(8,5),me=(p,x)=>casco({pontos:p,faces:F1,espelha:true,nivel:4,aba:x,fio:0,fora:()=>[-1,-.3,0],cantos:{k0:9,k3:9},vincos:[]}),la=(p,x)=>{const m=casco({pontos:p,faces:F2,nivel:4,aba:x,fio:0,fora:()=>[-.6,-.2,1],cantos:{k0:9,k3:9,e0:2,e3:2},vincos:[]});return J(m,m.espelhada())};
   poe('r_lanterna_fundo','fundo_vermelho',me(a2,0),34);poe('r_lanterna_fundo_lado','ambar',la(b2,0),34);poe('r_lanterna_lente','lente_vermelha',me(a,3),34);poe('r_lanterna_lente_lado','lente_ambar',la(b,3),34);
-  const L=[[1,-.6],[-1,-.6]];poe('r_lanterna_risco','preto_fosco',J(...[1,-1].map(s=>tubo(['k0','k1','k2','k3'].map(k=>[a[k][0]-1,a[k][1],a[k][2]*s]),1.3,{lados:6,passo:4}))),34);
+  /* risco fino na divisa das duas cores, por cima da mesma curva que a superfície alisada faz */
+  const K=['k0','k1','k2','k3'].map(k=>a[k]),C=[K[0].map((v,i)=>2*v-K[1][i]),...K,K[3].map((v,i)=>2*v-K[2][i])],risco=Array.from({length:37},(_,n)=>{const u=Math.min(2.9999,n/12),i=Math.floor(u),t=u-i,w=[(1-t)**3,3*t**3-6*t*t+4,-3*t**3+3*t*t+3*t+1,t**3].map(v=>v/6);return [0,1,2].map(e=>w.reduce((q,v,j)=>q+v*C[i+j][e],0))});
+  poe('r_lanterna_risco','preto_fosco',J(...[1,-1].map(s=>tubo(risco.map(p=>[p[0]+.4,p[1],p[2]*s]),1.1,{lados:6,passo:4}))),34);
 }
 /* ---------- Para-lama de trás: numa peça só, o corpo preto embaixo do banco e a aba larga da placa ---------- */
 export function paralamaTras(poe){
@@ -107,6 +109,8 @@ export function paralamaTras(poe){
   poe('r_placa_parafusos','zinco',J(...[-62,62].map(z=>torno(P(16,z,15.6),[n[0]*s,n[1]*s,0],[[6,0],[6,2],[4,4],[0,4]],18))),34);
   poe('r_placa_base','preto',placa([[6,-70,1],[6,70,1],[90,60,1],[90,-60,1]],-2,13,{passo:20,ch:3}).move(q=>P(q[0],q[1],q[2])),34);
 }
+/* o adesivo do banco tem um desenho para cada lado: o esquerdo fica à direita do direito, espelhado para o nome ler certo; fora da área do nome a textura é lisa */
+const uvBanco=([x,y,z])=>{const u=Math.max(-140,Math.min(200,x));return [z<0?400-u:u,x<-120||x>170?255:1100-y]};
 /* ---------- Banco comprido, com o bico entre as laterais ---------- */
 export function banco(){
   const x=[658,612,560,505,430,340,240,140,30,-70,-160,-215,-250],top=curva([[-256,762],[-245,786],[-212,808],[-160,821],[-106,824],[9,816],[119,807],[180,801],[260,794],[320,784],[436,765],[529,755],[569,730],[620,703],[660,672]].map(q=>q)),
@@ -114,5 +118,5 @@ export function banco(){
   const p={},f=[];x.forEach((X,i)=>{const T=top(X),B=baixo(X),w=lar(X),H=T-B,k=Math.min(1,H/90);p['a'+i]=[X,T,0];p['b'+i]=[X,T-3*k,w*.5];p['c'+i]=[X,T-14*k,w*.8];p['d'+i]=[X,mix(B,T,.55),w*.99];p['e'+i]=[X,B+8*k,w];p['g'+i]=[X,B-4,w*.93];
     if(i)for(const [m,n] of ['ab','bc','cd','de','eg'])f.push([m+(i-1),m+i,n+i,n+(i-1)])});
   p.z1=[-254,757,0];p.z2=[663,664,0];
-  return casco({pontos:p,faces:[...f,['a12','b12','z1'],['b12','c12','z1'],['c12','d12','z1'],['d12','e12','z1'],['e12','g12','z1'],['a0','z2','b0'],['b0','z2','c0'],['c0','z2','d0'],['d0','z2','e0'],['e0','z2','g0']],espelha:true,nivel:3,aba:3,fio:0,fora:q=>[0,1,q[2]*.02],uv:uvLado,cantos:{g12:1},vincos:[[Array.from({length:7},(_,i)=>'c'+(i+1)),.9],[Array.from({length:12},(_,i)=>'e'+i),1.2]]});
+  return casco({pontos:p,faces:[...f,['a12','b12','z1'],['b12','c12','z1'],['c12','d12','z1'],['d12','e12','z1'],['e12','g12','z1'],['a0','z2','b0'],['b0','z2','c0'],['c0','z2','d0'],['d0','z2','e0'],['e0','z2','g0']],espelha:true,nivel:3,aba:3,fio:0,fora:q=>[0,1,q[2]*.02],uv:uvBanco,cantos:{g12:1},vincos:[[Array.from({length:7},(_,i)=>'c'+(i+1)),.9],[Array.from({length:12},(_,i)=>'e'+i),1.2]]});
 }
