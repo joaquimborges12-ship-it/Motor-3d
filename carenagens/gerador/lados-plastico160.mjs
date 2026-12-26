@@ -1,6 +1,6 @@
 // Plásticos dos lados da Bros 160 2015 a 2021: aba do tanque, aba inferior, tampa lateral e rabeta.
 // Pontos em px da foto lateral oficial (u, v) e largura z em mm; as quinas vêm das fotos da peça solta.
-import {Malha,campo,curva,painel,mix,suave} from './geo.mjs';
+import {Malha,campo,curva,painel,mix,suave,grade} from './geo.mjs';
 import {casco} from './casco.mjs';
 const L=s=>s.split(',').map(f=>f.trim().split(' '));
 const peca=(p3,v,o)=>casco({pontos:Object.fromEntries(Object.entries(v).map(([k,q])=>[k,p3(...q)])),nivel:3,fora:()=>[0,.1,1],uv:o.uv,...o});
@@ -26,12 +26,15 @@ export function abaInferior160(p3){
     L0:[708.5,284.5,204],L1:[678,299,192],L2:[652,321,175],L3:[634,337,160],L4:[608,362,137],
     A0:[600,281.4,133],A1:[560,285.4,127],A2:[518,291,122],H0:[588,308,135],H1:[560,307.5,130],H2:[526,311.5,127],H4:[590,327,134],H5:[583,352,131],
     D3:[488,318,124],D2:[530,319,112],D1:[557,316.5,112],Dm:[574,326,114],D4:[580.5,343,117],D5:[578,363,120]};
-  const m=peca(p3,v,{aba:3,nivel:4,faces:L('C0 K0 K1 C1,C1 K1 K2 C2,C2 K2 K3 C3,C3 K3 K4 C4,C4 K4 C5,K0 L0 L1 K1,K1 L1 L2 K2,K2 L2 L3 K3,K3 L3 L4 K4,K4 L4 C5,A2 A1 H1 H2,A1 A0 H0 H1,A2 H2 D3,A0 C2 H0,C2 C3 H4 H0,C3 C4 H5 H4,C4 C5 H5,H2 H1 D1 D2,D3 H2 D2,H1 H0 Dm D1,H0 H4 D4 Dm,H4 H5 D5 D4,H5 C5 D5'),
+  const m=peca(p3,v,{aba:3,nivel:4,faces:L('C0 K0 K1 C1,C1 K1 K2 C2,C2 K2 K3 C3,C3 K3 K4 C4,C4 K4 C5,K0 L0 L1 K1,K1 L1 L2 K2,K2 L2 L3 K3,K3 L3 L4 K4,K4 L4 C5,A2 A1 H1 H2,A1 A0 H0 H1,A2 H2 D3,A0 C2 H0,A0 C1 C2,C2 C3 H4 H0,C3 C4 H5 H4,C4 C5 H5,H2 H1 D1 D2,D3 H2 D2,H1 H0 Dm D1,H0 H4 D4 Dm,H4 H5 D5 D4,H5 C5 D5'),
     vincos:[[['C1','C2','C3','C4','C5'],2.6],[['K0','K1','K2','K3','K4','C5'],1.7],[['D3','H2','H1','H0'],1.6],[['H0','H4','H5','C5'],.8]],cantos:{C0:2,C1:3,K0:2,L0:1.5,L4:2,C5:3,A0:3,A2:3,D3:3}});
   /* tela com as saídas de ar do radiador, por dentro da aba pintada */
   const z=(u,w)=>189+.145*(u-639)+1.104*(w-269),fr=(a,b)=>[[a,b,1],[a+13,b+7.5,1],[a+16,b+12,1],[a+3,b+4.5,1]];
   m.junta(painel({borda:[[637,268.8,1],[711,274.6,1],[704,262],[690,251],[668,234.5],[645,220],[624,210],[606,204,1],[610,220],[613,236],[619,250],[628,261]],P:(u,w)=>p3(u,w,z(u,w)),h:4,dobra:1,aba:4,
     furos:[fr(615,216),fr(617,226),fr(620,236),[[633,226.5,1],[647,234.5,1],[650,239,1],[636,231,1]],[[635.5,236.5,1],[649,244.3,1],[652,249,1],[638.5,241,1]],[[638.5,246.5,1],[651,253.5,1],[654,258,1],[641.5,251,1]]]}));
+  /* parede preta atrás da tela, até o quadro: de frente não se vê o outro lado da moto entre a aba e a bengala */
+  const fora=[[609,213,117],[610,217,127],[611,222,136],[613,236,151],[620,249,166],[630,260,181],[638,268,193],[642,274,193]];
+  m.junta(grade((s,t)=>{const i=s*7,k=Math.min(6,Math.floor(i)),f=i-k,q=[0,1,2].map(e=>fora[k][e]*(1-f)+fora[k+1][e]*f);return p3(q[0]+2,q[1],q[2]+(62-q[2])*t-1.5)},28,6));
   return m;
 }
 
@@ -41,10 +44,10 @@ export function tampaLateral160(p3,uv){
     b1:[256,284.5,104],b2:[283,312,113],b3:[318,341.5,122],b4:[348,370,130],b5:[366,387.3,134],
     v1:[389,336,126],v2:[400,358,132],v3:[411,381,136.5],r1:[401,327,129.5],r2:[411,351,136.5],r3:[419,376,140],
     g1:[400,397,138],g2:[420,402.5,139],g3:[435,403,138],
-    w1:[419.5,330.5,131],w2:[445,324.7,129],w3:[470,320.8,127],w4:[453,335.5,131],w5:[443,354,135],w6:[435.5,379,138],w7:[428,370,139],w8:[422,351,136],
+    w1:[418.8,329.5,131],w2:[434,325.4,130],w3:[451,323.4,129],w4:[445.4,338,132],w5:[440,354,135],w6:[433.2,378,138],w7:[427.5,368,139],w8:[422,349,136],
     f1:[488.5,317.5,126],f2:[467,336,129],f3:[453,362,134],f4:[446,384,137],f5:[440.5,399,138]};
   return peca(p3,v,{uv,nivel:4,aba:4,faces:L('a0 a1 c1,a0 c1 b1,a1 a2 c2 c1,c1 c2 b2 b1,a2 a3 c3 c2,c2 c3 b3 b2,a3 a4 c4 c3,c3 c4 b4 b3,a4 a5 v1 c4,c4 v1 v2 c5,c4 c5 b5 b4,c5 v2 v3,c5 v3 g1 b5,a5 a6 r1 v1,v1 r1 r2 v2,v2 r2 r3 v3,v3 r3 g2 g1,a6 w1 r1,r1 w1 w8 r2,r2 w8 w7 r3,r3 w7 w6 g2,w6 g3 g2,a6 a7 w2 w1,a7 a8 f1 w3,a7 w3 w2,w3 f1 f2 w4,w4 f2 f3 w5,w5 f3 f4 w6,w6 f4 f5 g3'),
-    vincos:[[['v1','v2','v3'],1.7],[['c1','c2','c3','c4'],.9],[['r1','r2','r3'],.7]],cantos:{a0:3,a8:3,f1:2.5,b5:2,w1:2,w3:2.5,w6:2.5,g3:1,f5:1}});
+    vincos:[[['v1','v2','v3'],1.7],[['c1','c2','c3','c4'],.9],[['r1','r2','r3'],.7]],cantos:{a0:3,a8:3,f1:2.5,b5:2,w1:1.2,w3:3,w6:3,g3:1,f5:1}});
 }
 
 /* Rabeta: tampo em bico com a borda caída, braços pintados embaixo das alças e os quatro coxins */
