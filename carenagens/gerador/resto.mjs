@@ -12,7 +12,7 @@ const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',mangueiras='baixo',guidaoMat='preto_brilho',mesaMat='mesa',tamPisca=1,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',mangueiras='baixo',guidaoMat='preto_brilho',mesaMat='mesa',tamPisca=1,chaveFrente=0,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -77,7 +77,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
   const mesa=(t,e,l,cor)=>{const lo=[[-150,0],[-128,20],[-95,25],[-62,19],[-32,24],[0,40],[32,24],[62,19],[95,25],[128,20],[150,0]].map(p=>[p[0]*(l/150)*.86,p[1]]);const b=[...lo,...lo.slice(1,-1).reverse().map(p=>[p[0],p[1]>30?-46:-p[1]-(Math.abs(p[0])<60?14:0)])];
     return placa(b,-e/2,e/2,{passo:9,ch:2.5}).move(p=>{const q=F(t+p[2],p[1]);return [q[0],q[1],p[0]]})};
   add('mesa_cima',mesaMat,J(mesa(-22,24,146)),36);add('mesa_baixo','preto',J(mesa(120,30,146),cil(F(-20,38),F(135,38),25,28)),36);
-  { const pm=new Malha(),n=[-fd[0],-fd[1],0];pm.junta(parafuso(F(-36,38),n,14,9));for(const s of LD){pm.junta(parafuso(F(-22,-14,s*124),[0,0,s],6,6)).junta(parafuso(F(120,-14,s*124),[0,0,s],6,6))}add('paraf_mesa','zinco',pm)}
+  { const pm=new Malha(),n=[-fd[0],-fd[1],0];pm.junta(chaveFrente?torno(F(-34,-22),n,[[16,0],[16,3],[14,4],[14,12],[12,14],[6,14],[5,11],[0,11]],6):parafuso(F(-36,38),n,14,9));for(const s of LD){pm.junta(parafuso(F(-22,-14,s*124),[0,0,s],6,6)).junta(parafuso(F(120,-14,s*124),[0,0,s],6,6))}add('paraf_mesa','zinco',pm)}
   /* pinça da frente, suporte e mangueiras */
   const pin=plano([[1348,965],[1362,955],[1385,953],[1398,962],[1400,985],[1392,1010],[1372,1018],[1356,1012],[1352,990]],-60);
   add('pinca','fundido',J(placa(pin,-84,-56,{ch:6}),placa(pin.map(p=>[p[0]+2,p[1]]),-50,-34,{ch:4}),torno(G(1374,985,-84),[0,0,-1],[[24,-2],[24,6],[21,9],[0,9]],32),placa(plano([[1358,925],[1372,918],[1392,915],[1410,935],[1405,960],[1380,962],[1362,950]],-62),-68,-60,{ch:1.5})));
@@ -119,7 +119,11 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
   const cp=contorno([[-80,-26],[-66,-44],[0,-50],[66,-44],[80,-26],[78,8],[54,34],[0,46],[-54,34],[-78,8]],7),cp2=contorno([[-60,-16],[-50,-24],[0,-27],[50,-24],[60,-16],[56,10],[38,24],[0,31],[-38,24],[-56,10]],7);
   add('painel','preto',J(placa(cp,-34,0,{ch:6}).move(p=>pl(-p[2],p[1],p[0])),chapa(cp.map(p=>[p[0]*.93,p[1]*.93]),[cp2],-1,7).move(p=>pl(p[2]*-1,p[1],p[0]))),40);
   { const v=chapa(cp2.map(p=>[p[0]*1.03,p[1]*1.03]),[],0,1);v.uv=v.v.map(p=>[(p[0]+64)/128,(p[1]+30)/64]);add('visor_painel',serie==='150'?'visor_ponteiro':'visor',v.move(p=>pl(-1.6-p[2],p[1],p[0])),40)}
-  add('chave','zinco',J(torno(F(-34,-6),[-fd[0],-fd[1],0],[[17,0],[17,8],[14,10],[4,10],[4,7],[0,7]],28)));
+  /* nas 160 de 2022 em diante a chave fica na frente do guidão, encostada no painel, e a porca da coluna atrás */
+  if(chaveFrente){const o=chaveFrente,c=[-fd[0],-fd[1],0];
+    add('chave_corpo','preto',torno(F(-34,o),c,[[22,-6],[22,8],[20,11],[10,11],[9,8],[0,8]],40),40);add('chave_miolo','zinco',torno(F(-34,o),c,[[9,7],[9,11],[8,12],[0,12]],28),40);
+    add('chave','preto_brilho',placa([[-4,11,1],[4,11,1],[4,20,1],[9,23],[10,36],[5,41],[-5,41],[-10,36],[-9,23],[-4,20,1]],-1.5,1.5,{ch:.5}).move(p=>{const u=F(-34-p[1],o+p[0]);return [u[0],u[1],p[2]]}),40)}
+  else add('chave','zinco',J(torno(F(-34,-6),[-fd[0],-fd[1],0],[[17,0],[17,8],[14,10],[4,10],[4,7],[0,7]],28)));
 
   /* ---------- Piscas: corpo preto em gota, lente clara, lâmpada âmbar ---------- */
   for(const s of LD)for(const [n,q,z,d] of piscas){

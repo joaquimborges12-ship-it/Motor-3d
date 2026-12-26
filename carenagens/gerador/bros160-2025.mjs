@@ -81,5 +81,5 @@ poe('refletor','lente_vermelha',tronco([-287,798,0],[-280,758,0],33,33,3.4,3.4))
 poe('placa','placa_moto',tronco([-307,746,0],[-379,620,0],98,98,1.2,1.2));
 
 const fora=p=>!/^r_(painel|visor_painel)$/.test(p.id)&&!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id);
-pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,canela:'preto_brilho',espelho:'angular',apoioGarupa:false,escora:false,guidaoMat:'fundido_liso',tamPisca:1.32,piscas:[['f',[1089,1084],156,1],['t',[-189,928],144,-1]]}).filter(fora),...[...painelK1s({centro:[1030,1106],inclina:-.82}),...laterais160(),...escape2025(p3)].map(a=>solta(...a)));
+pecas.push(...rolante({X,Y,p3,poe:solta,chaveFrente:20,sanfona:true,canela:'preto_brilho',espelho:'angular',apoioGarupa:false,escora:false,guidaoMat:'fundido_liso',tamPisca:1.32,piscas:[['f',[1089,1084],156,1],['t',[-189,928],144,-1]]}).filter(fora),...[...painelK1s({centro:[1030,1106],inclina:-.82}),...laterais160(),...escape2025(p3)].map(a=>solta(...a)));
 await grava('bros160-2025',pecas,/^aba|^tampa_lateral|^cobertura_tanque|^paralama_dianteiro/,true);
