@@ -156,7 +156,7 @@ function enquadra(ms,dir,folga=1.05,rapido=false){
   const para=c.clone().addScaledVector(d,k*folga);if(rapido||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(para);orb.target.copy(c);anda=null}else anda={t:0,p0:cam.position.clone(),p1:para,c0:orb.target.clone(),c1:c};pede=true}
 /* Carenagem ou peça do resto da moto (guidão, roda, freio...), que mora no grupo `resto` */
 const carenagem=i=>i.ms[0]?.parent!==resto;
-const tudo=()=>est.foco?itens.filter(i=>i.grupo===est.foco&&!i.solto).flatMap(i=>i.ms):est.resto?[...alvo]:itens.filter(carenagem).flatMap(i=>i.ms);
+const tudo=()=>est.foco?itens.filter(i=>i.grupo===est.foco&&!i.solto).flatMap(i=>i.ms):est.resto?alvo.filter(m=>!m.userData.fora):itens.filter(carenagem).flatMap(i=>i.ms);
 /* Abrir: cada peça sai para o seu lado */
 const SAI={cobertura_tanque:[-.02,.12,.34],cobertura_central:[0,.42,0],tampa_dianteira:[.02,-.16,.26],tampa_meio:[-.02,-.22,.36],bico:[.42,.1,0],moldura:[.3,.2,0],farol:[.58,-.04,0],tras_farol:[.1,.26,0],paralama_dianteiro:[.34,-.16,0],aba:[.08,.05,.34],aba_inferior:[.04,-.05,.2],tampa_lateral:[-.05,-.1,.32],rabeta:[-.2,.3,0],coxim:[-.2,.42,0],alca:[-.12,.12,.3],tampa_lanterna:[-.1,-.16,0],lanterna:[-.42,.02,0],paralama_traseiro:[-.3,-.14,0],tanque:[0,.24,0],banco:[-.05,.3,0]};
 /* A sombra do chão foi calculada com a moto montada; some quando as peças se soltam */
