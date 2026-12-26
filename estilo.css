@@ -65,8 +65,9 @@ body[data-tela=pecas] main{grid-template-columns:minmax(0,1fr) min(42vw,600px)}
 .aviso-fase::before{content:"";display:block;width:44px;height:6px;margin-bottom:10px;background:var(--fase)}
 .peca{position:absolute;left:24px;bottom:20px;max-width:calc(100% - 170px);padding:8px 14px;background:var(--tinta);color:#fff;font-weight:600;border:0;text-align:left}
 .peca u{margin-left:12px;font-weight:400;white-space:nowrap}
-.dica{position:absolute;left:24px;bottom:24px;max-width:calc(100% - 170px);color:var(--tinta2);pointer-events:none;padding:2px 8px;margin-left:-8px;background:#ffffffd9;font-size:14px}
-.recentrar{position:absolute;right:20px;bottom:20px}
+.dica{position:absolute;left:24px;bottom:24px;max-width:calc(100% - 170px);color:var(--tinta2);pointer-events:none;padding:2px 8px;margin-left:-8px;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9;font-size:14px}
+.recentrar{position:absolute;right:12px;bottom:20px;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:0;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9;font-size:15px;font-weight:600}
+.recentrar .icone{width:20px;height:20px}
 .painel{overflow-y:auto;background:var(--papel);border:0;padding:28px 32px}
 .partes .painel{overflow:visible;border:0;background:none;padding:36px 40px}
 .painel>div{display:grid;gap:16px}
@@ -75,14 +76,15 @@ h3{font:700 17px/1.2 var(--titulo);margin-bottom:-8px}
 .texto{max-width:60ch;min-height:6em}
 .nota{font-size:14px;color:var(--tinta2)}
 button{cursor:pointer}
-.painel :is(.fases,.linha-controle,.vistas)>button,.recentrar,.peca-modo button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
+.painel :is(.fases,.linha-controle)>button{min-height:44px;padding:8px 16px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
 @media (hover:hover){
-  .painel button:hover,.recentrar:hover,.peca-modo button:hover{border-color:var(--tinta2)}
+  .painel :is(.fases,.linha-controle)>button:hover{border-color:var(--tinta2)}
+  :is(.abas,.vistas,.peca-modo)>button:hover,.recentrar:hover{color:var(--tinta)}
 }
 :focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 #cena:focus-visible{outline-offset:-3px}
 .painel .linha-controle .principal{background:var(--destaque);border-color:var(--destaque);color:#fff;font-weight:600;min-width:112px}
-.painel :is(.linha-controle,.vistas)>button[aria-pressed=true],.peca-modo button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.painel .linha-controle>button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .fases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .painel .fases>button{display:grid;justify-items:start;padding:8px 9px;font-size:13px;text-align:left;border-top:4px solid var(--c)}
 .fases b{font-size:18px;line-height:1.2}
@@ -113,8 +115,13 @@ summary{cursor:pointer;font-size:14px;padding:6px 0}
 table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
 th,td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--linha)}
 th{font-weight:600;color:var(--tinta2)}
-.vistas{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.painel .vistas>button{padding:8px 4px;font-size:14px}
+/* Escolher como ver: só o nome, com o traço vermelho no escolhido. O mesmo no 3D e no painel */
+.abas,.vistas,.peca-modo{display:flex;gap:26px}
+.abas{padding:0 12px}
+:is(.abas,.vistas,.peca-modo)>button{position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
+:is(.abas,.vistas,.peca-modo)>button[aria-pressed=true]{color:var(--tinta);font-weight:600}
+:is(.abas,.vistas,.peca-modo)>button::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
+:is(.abas,.vistas,.peca-modo)>button[aria-pressed=true]::after{transform:none}
 /* Peças com foto */
 .cabeca{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:22px}
 .busca{display:flex;align-items:center;gap:10px;width:340px;max-width:100%;height:50px;padding:0 18px;color:var(--tinta2);background:var(--palco)}
@@ -122,10 +129,6 @@ th{font-weight:600;color:var(--tinta2)}
 .busca input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;color:var(--tinta);font-size:17px}
 #p-conta:not(:empty){margin-bottom:14px;font-size:16px}
 #p-conjunto{display:grid;gap:14px}
-/* abas: linha embaixo e traço vermelho na aberta */
-#p-abas{display:flex;gap:0;margin-bottom:4px;border-bottom:1px solid var(--linha)}
-#p-abas button{flex:1;margin-bottom:-1px;padding:8px 6px;border:0;border-bottom:3px solid transparent;background:none;color:var(--tinta2);font-size:15px;font-weight:700}
-#p-abas button[aria-pressed=true]{border-bottom-color:var(--destaque);background:none;color:var(--tinta)}
 .volta{display:flex;align-items:center;gap:4px;justify-self:start;min-height:44px;margin:-6px 0 -10px -8px;padding:0 10px 0 0;border:0;background:none;color:var(--destaque);font-weight:700}
 #p-conj-nome{font-size:31px;margin-bottom:6px}
 .grade{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 4px}
@@ -140,9 +143,9 @@ th{font-weight:600;color:var(--tinta2)}
 [data-tela=pecas] .peca-ficha{display:block;min-height:142px;padding:28px 32px 0}
 .peca-ficha h2{margin-bottom:6px;font-size:32px}
 .peca-ficha p{max-width:56ch}
-[data-tela=pecas] .peca-modo{display:flex;gap:8px;padding:8px 32px 24px}
+[data-tela=pecas] .peca-modo{display:flex;padding:8px 32px 24px}
 [data-tela=pecas] .dica{bottom:78px}
-[data-tela=pecas] .recentrar{right:32px;bottom:24px}
+[data-tela=pecas] .recentrar{right:20px;bottom:24px}
 /* Localização e edição da peça */
 .p-local{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;margin-top:8px}
 .p-local span{color:var(--tinta2);font-size:15px}
@@ -158,19 +161,39 @@ th{font-weight:600;color:var(--tinta2)}
 .p-copias{margin-top:28px;max-width:560px}
 .p-copias .nota{margin-bottom:10px}
 /* Injeção eletrônica */
-.vistas.duas{grid-template-columns:1fr 1fr}
-.lista h3{margin:18px 0 6px}
+#i-abas{border-bottom:1px solid var(--linha)}
+#i-abas>button::after{bottom:-1px}
 .lista ul{list-style:none;margin:0;padding:0}
-.lista li{border-top:1px solid var(--linha)}
-.lista li>button{display:block;width:100%;min-height:48px;padding:10px 0;border:0;background:none;font-weight:600;text-align:left}
-.lista li>button:hover{color:var(--destaque)}
-.lista li>button[aria-expanded=true]{color:var(--destaque)}
+.lista li+li{border-top:1px solid var(--linha)}
+.lista li>button{display:grid;gap:2px;width:100%;min-height:48px;padding:10px 0;border:0;background:none;text-align:left}
+.lista strong{font-size:15px;font-weight:600;line-height:1.3}
+.lista li>button span{color:var(--tinta2);font-size:13px;line-height:1.35}
+.lista li>button:hover strong,.lista [aria-expanded=true] strong{color:var(--destaque)}
 .ficha{display:grid;gap:10px;padding:0 0 16px}
-#painel-injecao .texto{min-height:0}
-#painel-injecao h3{margin-top:6px}
-#painel-injecao .leituras{margin-top:-4px}
-.ficha .leituras dd{white-space:normal;text-align:right}
-.ficha .leituras dt{flex:none;max-width:55%}
+.ficha>p{line-height:1.45}
+.ficha a{color:var(--destaque);font-weight:600;white-space:nowrap}
+#painel-injecao small{color:var(--tinta2);font-size:12px;font-weight:400}
+/* Nome, valor e página do manual, cada um na sua coluna */
+#painel-injecao .leituras div{display:grid;grid-template-columns:minmax(0,1fr) fit-content(50%) 60px;gap:10px;align-items:baseline}
+#painel-injecao .leituras dt{font-size:14px;line-height:1.35}
+#painel-injecao .leituras dd{display:contents;font-size:15px;white-space:normal;text-align:right}
+.ficha p[tabindex]{outline:0}
+.testar{justify-self:start;min-height:42px;padding:0 16px;border:1px solid var(--tinta);background:none;font-size:14px;font-weight:600}
+/* O caminho da gasolina: os números ficam em cima de uma linha fina */
+.trilha{list-style:none;margin:8px 0 18px;padding:0}
+.trilha li{position:relative}
+.trilha li:not(:last-child)::before{content:"";position:absolute;left:12px;top:35px;bottom:-10px;border-left:1px solid var(--linha)}
+.trilha li>*{position:relative;display:grid;grid-template-columns:24px 1fr;gap:2px 14px;width:100%;min-height:48px;box-sizing:border-box;padding:10px 0;border:0;background:none;text-align:left}
+.trilha i{grid-row:1/span 3;display:grid;place-items:center;width:24px;height:24px;border:1px solid var(--tinta2);border-radius:50%;background:var(--papel);font:700 12px/1 var(--titulo)}
+.trilha strong{font-size:15px;font-weight:600;line-height:24px}
+.trilha span{grid-column:2;color:var(--tinta2);font-size:13px;line-height:1.35}
+.trilha small{grid-column:2}
+.trilha button:hover strong,.trilha [aria-pressed=true] strong{color:var(--destaque)}
+.trilha [aria-pressed=true] i{border-color:var(--destaque);background:var(--destaque);color:#fff}
+#i-caminho details{border-top:1px solid var(--linha)}
+#i-caminho summary{padding:12px 0;font-size:15px;font-weight:600}
+#i-caminho details>div{padding-bottom:14px}
+#i-caminho details p{margin:0 0 10px;font-size:14px;line-height:1.45}
 .cuidado{padding:10px 12px;background:#fff4dc}
 .rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 /* Nomes em volta do 3D, na injeção e no carburador (nomes.js): colunas com linha fina, ou números quando o palco é estreito */
@@ -195,8 +218,10 @@ th{font-weight:600;color:var(--tinta2)}
 .nomes3d.estreito button.escolhido{z-index:1;border-color:var(--destaque);background:var(--destaque);color:#fff}
 .nomes3d.estreito .nome-tocado:not([hidden]){display:block;position:absolute;left:16px;bottom:16px;max-width:calc(100% - 150px);font-weight:600;line-height:1.25}
 .palco:has(.estreito .nome-tocado:not([hidden])) .dica{display:none}
-.numerada .numero-lista{display:inline-block;min-width:28px;color:var(--tinta2);font-variant-numeric:tabular-nums}
-.numerada [aria-expanded=true] .numero-lista{color:inherit}
+.lista.lista .numerada li>button{grid-template-columns:28px 1fr}
+.lista .numerada li>button>:not(.numero-lista){grid-column:2}
+.lista .numerada .numero-lista{display:block;grid-row:1/span 2;font-size:15px;line-height:1.3;font-variant-numeric:tabular-nums}
+.lista .numerada [aria-expanded=true] .numero-lista{color:var(--destaque)}
 /* Etiquetas do Passo a passo */
 .rotulos button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border:1px solid var(--linha);background:#ffffffe6;font-size:13px;white-space:nowrap;pointer-events:auto}
 .rotulos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
@@ -228,15 +253,14 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 h2,.inicio h2,.cabeca h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
 h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0;font-stretch:106%;font-weight:600}
 .inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:36px;line-height:1.1}
-#entrada .duas{flex:1;gap:4px;min-height:440px;max-height:720px}
+#entrada .duas{grid-template-columns:repeat(3,minmax(0,1fr));flex:1;gap:4px;min-height:440px;max-height:720px}
 #entrada .duas a{position:relative;justify-content:flex-end;gap:0;padding:0;border:0;background:var(--palco);overflow:hidden}
-#entrada .duas img{position:absolute;inset:36px 10% 124px;width:80%;height:calc(100% - 160px)}
+#entrada .duas img{position:absolute;inset:36px 4% 124px;width:92%;height:calc(100% - 160px)}
 #entrada .duas a>span{padding:0 32px 28px}
 #entrada .duas strong{font:600 34px/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #entrada .duas small{font-size:16px}
 /* a sombra do chão se desfaz antes da borda da foto */
-#entrada .duas a+a img{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
-#entrada .duas a+a img{width:auto;left:50%;right:auto;aspect-ratio:936/884;transform:translateX(-50%)}
+#entrada .duas a:nth-child(2) img{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
 #entrada .duas img,.escolhas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
 .escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(6,minmax(0,1fr));--alto:clamp(300px,calc(100vh - 420px),500px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
 .escolhas a>span{padding:20px 18px 0;border-top:2px solid transparent}
@@ -249,9 +273,6 @@ h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0
 .lado [aria-current=page] strong{color:var(--tinta);font-weight:600}
 .lado [aria-current=page] img{padding:0;background:none}
 .lado:not([hidden])~#conteudo{margin-left:var(--lado)}
-.painel .vistas:not(#p-abas)>button{border-color:transparent;background:var(--suave)}
-.recentrar,.peca-modo button{border-color:transparent}
-.painel .vistas:not(#p-abas)>button[aria-pressed=true]{background:var(--tinta);color:#fff}
 .grade button[aria-pressed=true] img{box-shadow:inset 0 -3px var(--destaque)}
 button,a,input{transition:background-color .12s,border-color .12s,color .12s,transform .08s}
 :is(.funcoes,.cartoes,.escolhas,#entrada>.duas,.grade)>:active{transform:scale(.985)}
@@ -305,7 +326,9 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .aviso-fase{left:16px;top:14px}
   .peca{left:16px;bottom:14px;padding:6px 12px;font-size:15px}
   .dica{left:16px;bottom:16px;max-width:55%}
-  .recentrar{right:12px;bottom:12px}
+  .recentrar{right:4px;bottom:12px}
+  .abas,.vistas,.peca-modo{gap:clamp(14px,5vw,24px)}
+  :is(.abas,.vistas,.peca-modo)>button{font-size:15px}
   .texto{min-height:0}
   .rotulos button{height:24px;padding:0 7px;font-size:12px}
   .cabeca{margin-bottom:16px}
@@ -323,11 +346,13 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   #p-conj-nome{font-size:25px}
   .painel .volta{display:none}
   .inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:26px}
-  #entrada .duas{display:grid;min-height:0;max-height:none;grid-auto-rows:calc((100svh - 190px)/2);gap:4px}
-  #entrada .duas a{padding:0}
-  #entrada .duas img{inset:16px 10% 84px;height:calc(100% - 100px)}
-  #entrada .duas a>span{padding:0 18px 16px}
-  #entrada .duas strong{font-size:24px}
+  /* uma linha para cada área: o nome à esquerda e a foto à direita */
+  #entrada .duas{flex:none;grid-template-columns:1fr;min-height:0;max-height:none;grid-auto-rows:clamp(150px,calc((100svh - 250px)/3),188px);gap:4px}
+  #entrada .duas a{flex-direction:row;align-items:center;justify-content:flex-start;padding:0}
+  #entrada .duas a>span{flex:0 0 46%;padding:0 0 0 18px}
+  #entrada .duas strong{font-size:clamp(21px,6.2vw,25px)}
+  #entrada .duas small{font-size:14px}
+  #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
   .escolhas.motores{display:block;background:none}
   .escolhas img{width:112px;height:100px;padding:10px;background:var(--palco);object-position:center}
   .escolhas a>span{padding:0;border:0}
@@ -357,7 +382,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .cartoes img{height:128px;padding:14px}
   .grade img{height:96px}
   [data-tela=pecas] .peca-modo{padding:8px 16px 14px}
-  [data-tela=pecas] .recentrar{bottom:14px;right:16px}
+  [data-tela=pecas] .recentrar{bottom:14px;right:4px}
 }
 @media (prefers-reduced-motion:no-preference) and (max-width:860px){
   #menu{transform:translateY(24px)}

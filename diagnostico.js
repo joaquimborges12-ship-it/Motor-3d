@@ -2,10 +2,10 @@
    Os textos ficam em textos-diagnostico.js. Entra no site pelo encaixe "Telas a mais" do app.js. */
 (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'diagnostico',cria(app){
 'use strict';
-const {T,P,MOTO,ITENS,CASCA,cria,foto}=app,NUM={...window.DIAG_NUM[MOTO.id],admissao:MOTO.id==='100'?'carburador':'corpo do acelerador'};
-const serve=x=>(!x.so||x.so.split(' ').includes(MOTO.id))&&!(MOTO.pedalKS&&/^partida-/.test(x.id||'')),texto=t=>t.replace(/\{(\w+)\}/g,(_,k)=>NUM[k]||'').trim();
+const {T,P,MOTO,ITENS,CASCA,cria,foto}=app,EU=MOTO.versao==='ks'?'ks':MOTO.id,NUM={...window.DIAG_NUM[MOTO.id],admissao:MOTO.carburador?'carburador':'corpo do acelerador'};
+const serve=x=>(!x.so||x.so.split(' ').includes(EU)),texto=t=>t.replace(/\{(\w+)\}/g,(_,k)=>NUM[k]||'').trim();
 // Troca os nomes de peça dos textos pelos itens da aba Peças desta moto. Os que ela não tem são pulados.
-const itens=ids=>[...new Set((ids||'').split(' ').map(id=>ITENS.find(x=>x.ids.split(' ').includes(id)||(x.outras||'').split(' ').includes(id))).filter(Boolean))];
+const itens=ids=>[...new Set((ids||'').split(' ').filter(Boolean).map(id=>ITENS.find(x=>x.ids.split(' ').includes(id)||(x.outras||'').split(' ').includes(id))).filter(Boolean))];
 const prepara=l=>l.filter(serve).map(x=>{const pecas=itens(x.ids);return{...x,t:texto(x.t),r:texto(x.r),pecas,acende:new Set(pecas.flatMap(i=>i.todas).filter(id=>P[id]))}});
 const LISTA=window.DIAG.filter(serve).map(x=>({...x,testes:prepara(x.testes)}));
 const CODIGOS=window.DIAG_CODIGOS.filter(serve).map(x=>({...x,nota:window.DIAG_NOTAS[MOTO.id+'/'+x.num],acende:new Set(itens(x.ids).flatMap(i=>i.todas).filter(id=>P[id])),testes:prepara(x.testes.map((y,i,l)=>({ids:i===l.length-1?'':x.ids,...y})))}));
@@ -22,7 +22,7 @@ function fotoDe(x){const f=x.foto.split(' ');return f.length>1?(f.find(id=>P[id]
 function lista(){cria('h2',painel,'O que a moto está fazendo?');
   let g=null,caixa;for(const x of LISTA){if(x.g!==g){g=x.g;cria('h3',painel,g);caixa=cria('div',painel,null,'d-sintomas')}
     const b=botao(caixa,'',()=>vaiPara(x));foto(b,fotoDe(x));cria('span',b,x.n)}
-  cria('p',painel,'A ordem dos testes segue o manual de serviço da '+MOTO.nome+'. O que veio só da prática de oficina está marcado.','nota')}
+  cria('p',painel,'A ordem dos testes segue '+(EU==='ks'?'os manuais de serviço da Honda, adaptada para esta moto com carburador':'o manual de serviço da '+MOTO.nome)+'. O que veio só da prática de oficina está marcado.','nota')}
 
 /* ---------- Códigos da luz da injeção ---------- */
 function codigos(){volta('Todos os sintomas',()=>vaiPara(null));cria('h2',painel,atual.n);

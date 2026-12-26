@@ -161,16 +161,20 @@ P.corrente.o.frustumCulled=false;
 const ct=DIM.TILT?Math.cos(DIM.TILT*GR):.9659258,st=DIM.TILT?Math.sin(DIM.TILT*GR):.2588190;   // inclinação do cilindro
 const QUEIMA=window.criaQueima({T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st});
 const naQueima=()=>S.tela==='func'&&F.vista==='queima',cortado=()=>S.tela==='tempos'||naQueima();   // telas com o motor aberto ao meio
-// A borboleta acompanha o acelerador, de 0 a 1. Na Pop 100 quem abre é o pistonete, que sobe com a agulha.
-const abreBorboleta=(()=>{let partes=null,meio,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4();
+// A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete: ele sobe com a agulha e aperta a mola contra a tampa. O da Bros 150 KS é inclinado.
+const abreBorboleta=(()=>{let partes=null,mola,meio,topo,alto,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4(),SOBE=MOTO.pedalKS?19:9,INC=MOTO.pedalKS?17.25*GR:0,eixo=[0,-Math.sin(INC),Math.cos(INC)];
+  const solta=l=>l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}}),anda=l=>{for(const {o,m} of l){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}};
   // As formas só são procuradas quando a borboleta mexe pela primeira vez, já com tudo montado no lugar.
-  const acha=()=>{const l=P.pistonete?[P.pistonete,P.agulha_carb]:P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();
-    partes=l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}});
+  const acha=()=>{
+    if(P.pistonete){partes=solta(['pistonete','agulha_carb','arruela_agulha','retentor_agulha'].map(id=>P[id]).filter(Boolean));mola=solta([P.mola_carb]);
+      const v=new T.Vector3(),a=mola[0].o.geometry.attributes.position;let base=1e9;topo=-1e9;for(let i=0;i<a.count;i++){v.fromBufferAttribute(a,i).applyMatrix4(mola[0].m);const h=v.y*eixo[1]+v.z*eixo[2];base=Math.min(base,h);topo=Math.max(topo,h)}alto=topo-base;return}
+    const l=P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();partes=solta(l);
     for(const r of l){r.o.geometry.computeBoundingBox();b.union(r.o.geometry.boundingBox.clone().applyMatrix4(r.o.matrix))}
     meio=b.getCenter(new T.Vector3());volta.makeTranslation(-meio.x,-meio.y,-meio.z)};
   return c=>{if(c===aberta)return;if(!partes)acha();aberta=c;
-    if(P.pistonete)gira.makeTranslation(0,0,16*c);else gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);
-    for(const {o,m} of partes){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}}})();
+    if(!P.pistonete){gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);anda(partes);return}
+    const [,y,z]=eixo,s=SOBE*c,k=-s/alto;gira.makeTranslation(0,y*s,z*s);anda(partes);
+    gira.set(1,0,0,0, 0,1+k*y*y,k*y*z,-k*y*topo, 0,k*y*z,1+k*z*z,-k*z*topo, 0,0,0,1);anda(mola)}})();
 
 /* ---------- Movimento de tudo que depende do virabrequim ---------- */
 const z0=alturaPino(0), K1=MOTO.primaria[0]/MOTO.primaria[1];
@@ -379,7 +383,7 @@ function enquadraQueima(suave,de){const v=VISTAS.queima,l=tela.clientWidth,h=tel
   poeCamera(suave,(de||deOnde(v.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 function enquadra(suave,de){
   if(naQueima()){enquadraQueima(suave,de);return}
-  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:F.real?0:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
   const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
@@ -448,18 +452,15 @@ const gPres=grafico($('g-pres'),[{nome:'Pressão',t:'PR',cor:'#d9631e'}],50,[0,2
 /* ---------- Tela 2: controles ---------- */
 // A barra (ligar, marcha, acelerador e velocidade) é de comandos.js. Aqui fica o que está em cima do 3D.
 function mostraFunc(){
-  $('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';$('bloco-lento').hidden=F.real;
-  $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
+  $('f-lento-v').textContent=num(F.lento)+' vezes';$('f-lento').setAttribute('aria-valuetext',num(F.lento)+' vezes mais devagar');$('lento-quanto').hidden=F.real;
+  $('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
   $('ciclo').hidden=$('c-nota').hidden=!naQueima();document.body.toggleAttribute('data-queima',naQueima());
   if(window.COMANDOS)COMANDOS.mostra()}
 function daPartida(){F.ligado=true;if(NO_PE&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
-// O controle da câmera lenta ocupa o pé do 3D: o motor sobe um pouco, visto do mesmo lado.
-const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel();enquadra(true,cam.position.clone().sub(orb.target))};
-$('f-real').onclick=()=>filme(true);
-// No celular não cabe o botão do tempo real: o da câmera lenta liga e desliga.
-$('f-devagar').onclick=()=>filme(!F.real&&!$('f-real').offsetWidth);
+const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel()};
+$('f-devagar').onclick=()=>filme(!F.real);
 // Ao trocar a velocidade do filme, câmbio e motor mudam juntos.
 function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.vcarc*=k;F.w=n;mostraFunc()}
 // A queima só se vê devagar: entra em câmera lenta e, na saída, inclusive para outra tela, tudo volta à velocidade de antes.
@@ -630,7 +631,7 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
   L.aba='tecnica';L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
 
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
-const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+i.dataset.mini+'.webp';c.append(n);return n}));
+const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+(MOTO.nomeFoto?MOTO.nomeFoto(i.dataset.mini):i.dataset.mini)+'.webp';c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
 $('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);
