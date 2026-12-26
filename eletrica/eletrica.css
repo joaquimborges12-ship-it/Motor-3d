@@ -30,7 +30,16 @@ a{color:inherit}
 #nomes line{stroke:var(--tinta2);stroke-width:1.2}
 #nomes button{position:absolute;left:0;top:0;padding:2px 4px;border:0;background:#f6f7f8d9;font-size:15px;font-weight:600;white-space:nowrap;pointer-events:auto}
 #nomes i{display:none}
+/* Um passo da lista destacado: o nome dele fica forte e os outros clareiam */
+#nomes button{transition:color .2s,background-color .2s,box-shadow .2s}
+#nomes line{transition:stroke .2s,stroke-width .2s,stroke-opacity .2s}
+#nomes .fraco{color:#6b7178}
+#nomes line.fraco{stroke-opacity:.3}
+#nomes .forte{z-index:1}
+#nomes line.forte{stroke:var(--tinta);stroke-width:2}
 #nomes.estreito button{display:grid;place-items:center;width:24px;height:24px;padding:0;border-radius:50%;background:var(--tinta);color:#fff;box-shadow:0 0 0 2px #fff}
+#nomes.estreito .fraco{background:#6b7178;color:#fff}
+#nomes.estreito .forte{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--tinta)}
 #nomes.estreito span{display:none}
 #nomes.estreito i{display:block;font:600 13px/1 var(--titulo)}
 .ponta{position:absolute;z-index:3;left:0;top:0;width:28px;height:84px;transform-origin:14px 84px;pointer-events:none;filter:drop-shadow(0 2px 3px #0004)}
@@ -103,7 +112,7 @@ dt{color:var(--tinta2)}
   .pinos div{grid-template-columns:repeat(var(--n),minmax(0,44px));gap:3px}
   .caminho li,.teste button{scroll-margin-top:340px}
 }
-/* Com duas motos, a janela Trocar moto fica na largura dos dois cartões */
-@media (min-width:861px){#troca:not(:has(.fila>:nth-child(3))){width:min(804px,calc(100vw - 32px))}#troca .fila:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Com duas ou quatro motos, a janela Trocar moto fecha em duas colunas, na largura delas */
+@media (min-width:861px){#troca:is(:not(:has(.fila>:nth-child(3))),:has(.fila>:nth-child(4):last-child)){width:min(804px,calc(100vw - 32px))}#troca .fila:is(:not(:has(>:nth-child(3))),:has(>:nth-child(4):last-child)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:860px) and (max-height:560px){#palco{position:relative}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
