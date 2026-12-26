@@ -123,7 +123,7 @@ export function bolhaFan(){
   const alto=curva([[0,1063],[38,1061],[58,1049],[94,1028],[104,1008]]),pe=curva([[0,928],[20,929],[40,934],[78,945],[105,952]]),n=uni([.66,.75,0]),ra=t=>{t=lim(t);return t*t*(3-2*t)};
   const E=curva([[0,.52],[.2,.55],[.34,.55],[.47,.5],[.6,.41],[.68,.33],[.74,.22],[.765,.1],[.775,0]]),B=curva([[0,2.5],[.25,4],[.5,10],[.68,8],[.8,5]]),D=curva([[.5,.64],[.7,.5],[.86,.38],[1,.3]]),S=curva([[.4,.34],[.5,.29],[.62,.275],[.75,.25],[.85,.23]]);
   return m.move(p=>{const z=Math.abs(p[2]),w=z/106,v=lim((alto(Math.min(z,104))-p[1])/(alto(Math.min(z,104))-pe(Math.min(z,105))));
-    const e=v>.79?0:ra(((E(v)-w)*106+B(v)*.5)/B(v))*ra((.8-v)/.055),l=ra(((w<.5?.66:D(w))-v)/.075)*.5,c=.435-.1*w,f=ra((v-c)/.06)*ra((S(Math.max(.4,v))-w)*106/5.5)*ra((.8-v)/.06);
+    const g=Math.hypot(1,(E(Math.min(.775,v+.004))-E(Math.max(0,Math.min(.767,v-.004))))/.008*106/125),e=ra((((v>.775?-(v-.775)*g*1.18:E(v))-w)*106/g+B(v)*.5)/B(v)),l=ra(((w<.5?.66:D(w))-v)/.075)*.5,c=.435-.1*w,f=ra((v-c)/.06)*ra((S(Math.max(.4,v))-w)*106/5.5)*ra((.8-v)/.06);
     return soma(p,n,Math.max(5.2*e,5.2*l)-f*mix(4.6,3.4,lim((v-.5)/.25)))});
 }
 /* Plástico preto de dentro: fecha o recorte de trás da lateral pintada e desce até o queixo, por baixo da lente */
