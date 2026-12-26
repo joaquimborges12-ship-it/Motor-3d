@@ -84,8 +84,8 @@ function telaConector(id,n){const mod=id==='modulo',k=mod?{...con.get(D.modulo.c
   /* linhas: os números na posição que o manual mostra. Sem isso, em ordem, em até três fileiras */
   const porLinha=Math.ceil(vias/(vias>20?3:vias>3?2:1)),linhas=k.linhas||Array.from({length:Math.ceil(vias/porLinha)},(_,l)=>Array.from({length:Math.min(porLinha,vias-l*porLinha)},(_,i)=>l*porLinha+i+1)),p=info.get(+n),f=p&&fio.get(p.fio),vazios=linhas.flat().filter(q=>q&&!info.get(q)?.fio),nota=con.get(k.id)?.nota;
   painel.innerHTML=`${volta('Voltar')}${aviso()}<h2>${esc(k.nome)}</h2><p>${k.vista?esc(maiuscula(semParenteses(k.vista)))+'. ':''}Toque em um pino para ver o fio na moto.</p><div class="pinos" style="--n:${Math.max(...linhas.map(l=>l.length))}">${linhas.map(l=>`<div>${l.map(q=>{if(!q)return '<span></span>';const w=fio.get(info.get(q)?.fio);return w?`<button type="button" data-pino="${q}" aria-pressed="${q===+n}" aria-label="Pino ${q}, ${corDoFio(w).toLowerCase()}" ${tinta(w)}>${q}</button>`:`<button type="button" disabled aria-label="Pino ${q}, sem fio">${q}</button>`}).join('')}</div>`).join('')}</div>${f?`<section class="pino"><h3>Pino ${n}${p.nome?`: ${esc(p.nome)}`:''}</h3><p class="cor">${amostra(f)}<strong>${corDoFio(f)}</strong></p>${p.texto?`<p>${esc(p.texto)}</p>`:''}${detalheFio(p.texto?{...f,funcao:''}:f)}</section>`:`${k.onde?`<dl><dt>Onde fica</dt><dd>${esc(k.onde)}</dd></dl>`:''}`}${nota?`<p class="fraco">${esc(nota)}.</p>`:''}${vazios.length&&vazios.length<vias?`<p class="fraco">Sem fio: ${vazios.length>1?'pinos':'pino'} ${vazios.join(', ').replace(/, (\d+)$/,' e $1')}.</p>`:''}`;
-  const dono=mod?D.modulo.componente:k.id,nesse=[...info.values()].map(p=>p.fio).filter(Boolean);
-  cena.pinta({pecas:new Set([dono,k.id,k.componente]),fios:new Map((f?[f.id]:nesse).map(i=>[i,{parado:true}]))},f?.id||dono);nomes.poe([])}
+  const dono=mod?D.modulo.componente:k.id;
+  cena.pinta({pecas:new Set([dono,k.id,k.componente]),/* sem pino escolhido, os fios ficam apagados: vistos de frente, eles tampam o conector */fios:new Map(f?[[f.id,{parado:true}]]:[])},f?.id||dono);nomes.poe([])}
 function telaVer(ids){const l=ids.map(i=>fio.get(i)||peca.get(i)).filter(Boolean),o=l[0],um=l.length===1;if(!o)return telaLista();const usa=circuitos.filter(c=>itemDe(c,o.id));
   painel.innerHTML=volta('Voltar')+aviso()+(um?`<h2>${esc(o.cores?'Fio '+corDoFio(o).toLowerCase():o.nome)}</h2>${o.cores?`<p class="cor">${amostra(o)}${o.sigla?`<span class="fraco">No manual: ${esc(o.sigla)}</span>`:''}</p>${detalheFio(o)}`:detalhePeca(o)}${usa.length?`<h3>${usa.length>1?'Circuitos':'Circuito'}</h3><ul class="lista">${usa.map(c=>linhaDe(c.id+'/'+o.id,desenho(c.id),c.nome,'')).join('')}</ul>`:''}`
     :`<h2>Fios neste ponto</h2><p>Escolha pela cor.</p><ul class="lista">${l.map(f=>linhaDe('ver/'+f.id,amostra(f),corDoFio(f),ponta(f.de)+' até '+ponta(f.para))).join('')}</ul>`);
@@ -103,7 +103,7 @@ function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=
   else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:[K.id]}}
   else if(a==='ver'&&b){const ids=b.split(',');telaVer(ids);alvo=ids.length===1&&!fio.has(ids[0])?{nomes:ids}:ids.length===1?{ids}:null;if(ids.length>1)alvo=undefined}
   else telaLista();
-  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.04:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
+  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.06:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
   if(chave)painel.querySelector(`[data-${chave[0]}="${chave[1]}"]`)?.focus({preventScroll:true});
   if(!versaoVista&&(b||c))requestAnimationFrame(()=>(painel.querySelector('.este,[data-teste][aria-expanded=true]'))?.scrollIntoView({block:pequena.matches?'start':'center'}));
   if(!mesma){painel.scrollTop=0;if(pequena.matches&&versaoVista)scrollTo(0,0)}
@@ -140,7 +140,7 @@ const pronta=(async()=>{
   peca=mapa(D.componentes);con=mapa(D.conectores);fio=mapa(D.fios);emenda=mapa(D.emendas);circuitos=D.circuitos.filter(c=>c.passos?.length&&!c.escondido);
   cena=criaCena({tela:$('#tela'),palco,aoTocar:tocou});cena.monta(window.CARENAGENS[moto.id+'-eletrica'],traco,D.fios);
   nomes=criaNomesEletrica({caixa:$('#nomes'),palco,cena,aoTocar:id=>tocou({peca:id})});
-  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.04:.08});
-  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.04:.08})})();
+  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.06:.08});
+  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.06:.08})})();
 window.eletrica={get cena(){return cena},pronta,vai};
 })();
