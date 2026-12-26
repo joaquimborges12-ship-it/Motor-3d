@@ -2,7 +2,8 @@
 // Contornos medidos em cima da foto lateral de estúdio da 2003 (1000 x 667 px).
 import {allen,curva,campo,painel,grade,placa,tubo,torno,caixa,Malha,mix,suave} from './geo.mjs';
 import {nova,grava,tanque,banco,calha,tronco} from './base.mjs';
-import {aba03,bico03,oficina,paralama03,tampaFrente03,tampaTras03,tras03,VIDRO03,volta} from './plasticos150.mjs';
+import {aba03,bico03,oficina,tampaFrente03,tampaTras03,tras03,VIDRO03,volta} from './plasticos150.mjs';
+import {paralama150} from './paralama-bros150.mjs';
 import {resto150} from './resto150.mjs';
 import {farol150} from './farol150.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z];
@@ -28,7 +29,7 @@ farol150({poe,F:G,...VIDRO03});
 /* parafuso que prende a carenagem, embaixo do farol */
 {const p=G(706.2,241.2,0);poe('r_paraf_bico','zinco',allen([p[0]+1.2,p[1]-.8,0],[.82,-.57,0],5.5))}
 {const [t,pf]=tras03(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
-poe('paralama_dianteiro','pintura2',paralama03(G),42);
+poe('paralama_dianteiro','pintura2',paralama150(2003),36);
 /* ---------- Banco ---------- */
 poe('banco','banco',banco({de:178,ate:478,topo:curva([[178,236],[182,229.5],[190,226.5],[210,228],[250,234],[290,240],[303,243.5],[320,254],[345,263],[370,267.5],[400,268],[425,266],[445,258],[460,248.5],[471,241.5],[478,242]]),
   baixo:curva([[178,239],[186,247],[200,256],[220,264],[240,275],[256,284],[280,292],[320,306],[350,319],[380,333],[400,334],[425,330],[447,323],[460,292],[470,266],[478,247]]),larg:curva([[178,56],[190,76],[215,92],[300,112],[380,104],[420,88],[450,76],[478,58]]),P:G}),60);
