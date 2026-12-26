@@ -573,7 +573,7 @@ window.MODELOS=[
   {id:'painel_frente',grupo:'Frente',nome:'Painel da frente',outros:'carenagem frontal lateral, escudo lateral, aba da frente',masc:1,cor:1,par:1,malhas:['painel_frente'],texto:'Peça pintada do lado, em volta do pisca, que desce até embaixo. Direita e esquerda têm códigos diferentes.'}
  ],
  cores:[
-  {id:'azul-ex',nome:'Azul (EX)',bola:'#1f3f86',metal:.45,pintura:'#1a3670',pintura2:'#1a3670',bico:'#1a3670',rabeta:'#1a3670',lateral:'#1a3670',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,escudo:'#1f2022',balanca:'preta',versao:'ex',letra:'#b08d4a'},
+  {id:'azul-ex',nome:'Azul (EX)',bola:'#1f3f86',metal:.5,pintura:'#142750',pintura2:'#142750',bico:'#142750',rabeta:'#142750',lateral:'#142750',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,escudo:'#1f2022',balanca:'preta',versao:'ex',letra:'#b08d4a'},
   {id:'vermelha-ex',nome:'Vermelha (EX)',bola:'#c01018',metal:.25,pintura:'#b30d14',pintura2:'#b30d14',bico:'#b30d14',rabeta:'#b30d14',lateral:'#b30d14',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,escudo:'#1f2022',balanca:'preta',versao:'ex',letra:'#c9a35a'},
   {id:'branca-ex',nome:'Branca (EX)',bola:'#f1f2f2',bola2:'#a47d44',pintura:'#ecedee',pintura2:'#ecedee',bico:'#ecedee',rabeta:'#ecedee',lateral:'#ecedee',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:'#94703a',escudo:'#94703a',balanca:'preta',versao:'ex',letra:'#6d1a1d'},
   {id:'vermelha-es',nome:'Vermelha (ES)',bola:'#cf1a1c',pintura:'#c4151a',pintura2:'#c4151a',bico:'#c4151a',rabeta:'#c4151a',lateral:'#c4151a',lateralPintada:1,tanque:PRETO,alca:'#2a2b2d',banco:ASSENTO,escudo:'#1f2022',balanca:'preta',versao:'es',letra:'#e9eaeb'},
