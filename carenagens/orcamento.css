@@ -22,7 +22,7 @@ button,.pe a{border-radius:0}
 .orcando main,.orcando aside{display:none}
 .orcando .trocar{visibility:hidden}
 #orcamento{grid-column:1/-1;overflow:auto;padding:44px 40px}
-#orcamento h2{font:600 36px/1.15 var(--titulo);margin-bottom:22px}
+#orcamento h2{font:600 var(--t-pagina)/1.15 var(--titulo);margin-bottom:22px}
 #orc-lista{border:solid var(--linha);border-width:1px 0}
 .item{display:grid;grid-template-columns:minmax(0,1fr) 220px auto 150px 70px;gap:20px;align-items:center;padding:16px 0}
 .item+.item{border-top:1px solid var(--linha)}
@@ -53,7 +53,7 @@ button,.pe a{border-radius:0}
   .com-peca #palco{height:40svh;min-height:240px}
   .com-peca .barra{display:none}
   aside{display:flex}
-  #orcamento h2{margin-bottom:14px;font-size:26px}
+  #orcamento h2{margin-bottom:14px}
   .item{grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:16px 0}
   .item .cod{font-size:15px;grid-column:1/-1}
   .item .preco{width:136px;justify-self:end}

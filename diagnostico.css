@@ -1,5 +1,5 @@
 /* Tela Diagnóstico (diagnostico.js) */
-.partes #painel-diagnostico>h2{font-size:38px}
+.partes #painel-diagnostico>h2{font-size:var(--t-pagina)}
 #painel-diagnostico>h3{margin:10px 0 -4px;font-size:21px}
 #painel-diagnostico :is(h2,.d-teste):focus{outline:0}
 .d-sintomas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px}
@@ -31,7 +31,6 @@
   .d-sintomas button:hover{border-color:var(--destaque)}
 }
 @media (max-width:860px){
-  .partes #painel-diagnostico>h2{font-size:28px}
   .d-sintomas{grid-template-columns:minmax(0,1fr)}
   .d-sintomas button{min-height:76px;padding:8px 14px;font-size:16.5px}
   .d-sintomas img{width:56px;height:56px}
