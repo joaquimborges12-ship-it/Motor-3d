@@ -173,6 +173,31 @@ th{font-weight:600;color:var(--tinta2)}
 .ficha .leituras dt{flex:none;max-width:55%}
 .cuidado{padding:10px 12px;background:#fff4dc}
 .rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+/* Nomes em volta do 3D, na injeção e no carburador (nomes.js): colunas com linha fina, ou números quando o palco é estreito */
+.nomes3d{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.nomes3d svg{position:absolute;inset:0;width:100%;height:100%}
+.nomes3d :is(line,circle){stroke:var(--tinta);opacity:.45}
+.nomes3d circle{fill:var(--tinta);stroke:none}
+.nomes3d button{position:absolute;left:0;top:0;max-width:160px;min-height:36px;padding:8px 0;border:0;background:none;font:600 14px/1.2 var(--titulo);text-align:left;pointer-events:auto;transition:opacity .15s}
+.nomes3d [hidden]{display:none}
+.nomes3d button.apagado{opacity:.45}
+.nomes3d :is(line,circle).apagado{opacity:.2}
+.nomes3d button.escolhido{color:var(--destaque)}
+.nomes3d :is(line,circle).escolhido{stroke:var(--destaque);opacity:1}
+.nomes3d circle.escolhido{fill:var(--destaque)}
+.numero,.nome-tocado,.numero-lista{display:none}
+.nomes3d.estreito .texto-nome{display:none}
+.nomes3d.estreito button{display:grid;place-items:center;width:24px;height:24px;min-height:0;padding:0;border:1px solid var(--tinta);border-radius:50%;background:var(--papel)}
+.nomes3d.estreito button[hidden]{display:none}
+.nomes3d.estreito button::after{content:"";position:absolute;inset:-9px}
+.nomes3d.estreito .numero{display:block;font:700 12px/1 var(--titulo)}
+.nomes3d.estreito button.apagado{opacity:1;color:var(--tinta2);border-color:var(--tinta2)}
+.nomes3d.estreito button.escolhido{z-index:1;border-color:var(--destaque);background:var(--destaque);color:#fff}
+.nomes3d.estreito .nome-tocado:not([hidden]){display:block;position:absolute;left:16px;bottom:16px;max-width:calc(100% - 150px);font-weight:600;line-height:1.25}
+.palco:has(.estreito .nome-tocado:not([hidden])) .dica{display:none}
+.numerada .numero-lista{display:inline-block;min-width:28px;color:var(--tinta2);font-variant-numeric:tabular-nums}
+.numerada [aria-expanded=true] .numero-lista{color:inherit}
+/* Etiquetas do Passo a passo */
 .rotulos button{position:absolute;left:0;top:0;height:26px;padding:0 9px;border:1px solid var(--linha);background:#ffffffe6;font-size:13px;white-space:nowrap;pointer-events:auto}
 .rotulos button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 body[data-tela=injecao] .aviso-fase{font-size:clamp(20px,2.4vw,30px);max-width:calc(100% - 48px)}
@@ -194,7 +219,7 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 }
 @media (prefers-reduced-motion:no-preference){
   .escolhas a,.motores a,.duas a{transition:transform .08s}
-  :is(.funcoes,.cartoes,.grade,.painel,.palco) button:not(.rotulos button):active,:is(.escolhas,.motores,.duas) a:active{transform:scale(.985)}
+  :is(.funcoes,.cartoes,.grade,.painel,.palco) button:not(.rotulos button,.nomes3d button):active,:is(.escolhas,.motores,.duas) a:active{transform:scale(.985)}
 }
 @media (prefers-reduced-motion:reduce){
   #abrindo,.corre::after,.funcoes .esperando::after{animation:none}

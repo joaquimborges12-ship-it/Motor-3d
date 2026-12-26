@@ -44,38 +44,35 @@ const base={};for(const id in SAI)base[id]=[...P[id].p.m.slice(12,15)];
 function separa(k){for(const id in SAI){const m=P[id].o.matrix.elements;for(let i=0;i<3;i++)m[12+i]=base[id][i]+SAI[id][i]*k;P[id].o.matrixWorldNeedsUpdate=true}}
 // Fora desta aba, tudo volta para o lugar.
 function arruma(){if(S.tela==='injecao')return;if(J.explode){J.explode=0;separa(0)}}
-function passo(dt){const ex=J.modo==='solto'&&!noMotor()?1:0;if(J.explode===ex)return;J.explode=parado?ex:J.explode+limita(ex-J.explode,-dt*2.2,dt*2.2);separa(J.explode*J.explode*(3-2*J.explode))}
+const alvo=()=>J.modo==='solto'&&!noMotor()?1:0,suave=x=>x*x*(3-2*x);
+function passo(dt){const ex=alvo();if(J.explode===ex)return;J.explode=parado?ex:J.explode+limita(ex-J.explode,-dt*2.2,dt*2.2);separa(suave(J.explode))}
 
 /* ---------- Câmera ---------- */
-const VISTA=BIZ?{inteiro:{de:[.45,1,.4],r:78,c:[4,-112,148]},solto:{de:[1,1,.12],r:138,c:[0,-86,160]},corte:{de:[1,.06,.08],r:64,c:[0,-118,136]}}:CARB?{inteiro:{de:[.8,.75,.45],r:97,c:[0,-98,140]},solto:{de:[1,.42,.25],r:158,c:[0,-68,146]},corte:{de:[1,.06,.08],r:74,c:[0,-98,140]}}
-  :{inteiro:{de:[.8,-.55,.5],r:98,c:[0,-138,145]},solto:{de:[.85,-.62,.4],r:138,c:[-6,-118,152]},corte:{de:[1,.06,.08],r:76,c:[0,-138,142]}};
-const vista=()=>noMotor()?{de:J.item.motor,r:215,c:window.MOTO.vistas.motor.c}:VISTA[J.modo];
+// De onde se olha. A distância sai do tamanho do conjunto e do espaço livre (enquadraLivre, em app.js).
+const VISTA=BIZ?{inteiro:[.45,1,.4],solto:[1,1,.12],corte:[1,.06,.08]}:CARB?{inteiro:[.8,.75,.45],solto:[1,.42,.25],corte:[1,.06,.08]}:{inteiro:[.8,-.55,.5],solto:[.85,-.62,.4],corte:[1,.06,.08]};
+// Quem enquadra precisa das peças onde elas vão parar, e não no meio do caminho.
+const vista=()=>({de:noMotor()?J.item.motor:VISTA[J.modo],pronto(mede){separa(alvo());mede();separa(suave(J.explode))}});
 
-/* ---------- Nomes sobre o 3D ---------- */
-const caixaN=cria('div',$('cena').parentElement,null,'rotulos'),_v=new T.Vector3();
-// Quando falta espaço, os primeiros da lista têm preferência.
-const NOMES=(CARB?[['cuba','Cuba','cuba','inteiro solto corte'],['pistonete','Pistão de aceleração','pistonete','solto corte'],['boia','Boia','boia','solto corte'],['agulha','Agulha','agulha_carb','solto'],
-    ['principal','Giclê principal','gicleur_principal','solto corte'],['pulverizador','Pulverizador','pulverizador','solto corte'],['parafusos','Parafuso de mistura','parafuso_mistura','inteiro solto'],['lenta','Giclê de marcha lenta','gicleur_lenta','solto'],['carburador','Carburador','carburador','inteiro solto'],['afogador','Afogador','afogador','inteiro solto'],['coletor','Coletor','coletor','inteiro solto corte']]
-  :BIZ?[['injetor','Bico injetor','injetor','inteiro solto corte'],['unidade','Unidade de sensores','unidade_sensores','inteiro solto'],['corpo','Corpo do acelerador','corpo_acelerador','inteiro solto corte'],['borboleta','Borboleta','borboleta','inteiro solto corte'],
-    ['conexao','Conexão da gasolina','junta_injetor','inteiro solto'],['lenta','Parafuso da marcha lenta','parafuso_ar_lenta','inteiro solto'],['coletor','Coletor','coletor','inteiro solto corte']]
-  :[['injetor','Bico injetor','injetor','inteiro solto corte'],['tp','Sensor TP','sensor_tp','inteiro solto'],['corpo','Corpo do acelerador','corpo_acelerador','inteiro solto corte'],['borboleta','Borboleta','borboleta','solto corte'],
-    ['mistura','Parafuso de mistura','parafuso_mistura','inteiro solto'],['conexao','Conexão da gasolina','junta_injetor','solto'],['coletor','Coletor','coletor','inteiro solto corte']])
-  .map(([id,texto,k,modos])=>{const b=cria('button',caixaN,texto);b.type='button';b.tabIndex=-1;b.onclick=()=>escolhe(porId[id]);const o=P[k].o;o.geometry.computeBoundingBox();
-    return{b,id,modos:modos.split(' '),o,p:o.geometry.boundingBox.getCenter(new T.Vector3())}});
-function nomes(){caixaN.hidden=S.tela!=='injecao'||noMotor();if(caixaN.hidden)return;const L=tela.clientWidth,H=tela.clientHeight,us=[],x=J.item;
-  for(const n of [...NOMES].sort((a,b)=>(x&&b.id===x.id)-(x&&a.id===x.id))){let ok=n.modos.includes(J.modo);
-    if(ok){n.o.localToWorld(_v.copy(n.p));_v.project(cam);const w=n.w||(n.b.hidden=false,n.w=n.b.offsetWidth),X=(_v.x+1)/2*L,Y=(1-_v.y)/2*H,a=[limita(X+10,6,L-w-6),Y-13,w,26];
-      ok=X>0&&X<L&&Y>64&&Y<H-60&&_v.z<1;
-      if(ok){let t=0;while(t<3&&us.some(u=>a[0]<u[0]+u[2]+4&&a[0]+a[2]+4>u[0]&&a[1]<u[1]+u[3]+3&&a[1]+a[3]+3>u[1])){t++;a[1]=Y-13+[0,30,-30,58][t]}ok=t<3;if(ok){us.push(a);n.b.style.transform=`translate(${a[0].toFixed(1)}px,${a[1].toFixed(1)}px)`}}}
-    n.b.hidden=!ok;n.b.setAttribute('aria-pressed',!!x&&x.id===n.id)}}
+/* ---------- Nomes ao lado do 3D (nomes.js) ---------- */
+const ancora=k=>{const o=P[k].o;o.geometry.computeBoundingBox();return{r:P[k],o,p:o.geometry.boundingBox.getCenter(new T.Vector3())}};
+const TITULO=CARB?'Carburador':'Corpo do acelerador';
+const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:TITULO,estado:()=>({modo:noMotor()?'motor':J.modo,item:J.item}),ancoras:x=>x.lista.map(ancora),
+  nomes:CARB?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
+    ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['parafusos','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],
+    ['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('afogador'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
+  :BIZ?[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['unidade','Unidade de sensores',ancora('unidade_sensores'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'inteiro solto corte'],
+    ['conexao','Conexão da gasolina',ancora('junta_injetor'),'inteiro solto'],['lenta','Parafuso da marcha lenta',ancora('parafuso_ar_lenta'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
+  :[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['tp','Sensor TP',ancora('sensor_tp'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'solto corte'],
+    ['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],['conexao','Conexão da gasolina',ancora('junta_injetor'),'solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]});
 
 /* ---------- Painel ---------- */
-const TITULO=CARB?'Carburador':'Corpo do acelerador',botoes=[...$('i-modos').children];
+const botoes=[...$('i-modos').children];
 for(const b of botoes)b.onclick=()=>{J.modo=b.dataset.m;J.item=null;atualiza(true)};
 const caixaL=$('i-lista');for(const x of ITENS){const li=cria('li',caixaL),b=cria('button',li,x.n);b.type='button';b.onclick=()=>escolhe(J.item===x?null:x);x.li=li;x.b=b}
+NOMES.numera();
 const ficha=cria('div',null,null,'ficha');
 function atualiza(camera){for(const b of botoes)b.setAttribute('aria-pressed',b.dataset.m===J.modo);
-  $('aviso').textContent=J.item?J.item.n:TITULO;mostraFicha();alvos();app.aplicaOp();if(camera)app.enquadra(true)}
+  NOMES.diz(J.item?J.item.n:'');mostraFicha();alvos();app.aplicaOp();if(camera)app.enquadra(true)}
 function mostraFicha(){const x=J.item;for(const i of ITENS)i.b.setAttribute('aria-expanded',i===x);ficha.remove();if(!x)return;ficha.replaceChildren();cria('p',ficha,x.t);
   if(x.dados){const d=cria('dl',ficha,null,'leituras');for(const [a,b] of x.dados){const l=cria('div',d);cria('dt',l,a);cria('dd',l,b)}}
   const par=(t,v,c)=>{if(!v)return;const p=cria('p',ficha,null,c||'');cria('b',p,t+' ');p.append(v)};
@@ -86,6 +83,6 @@ function escolhe(x){const antes=J.modo,longe=noMotor();J.item=x;
   if(x)requestAnimationFrame(()=>{const palco=document.querySelector('.palco'),painel=document.querySelector('.painel'),cel=getComputedStyle(palco).position==='sticky',topo=cel?palco.offsetHeight+8:painel.getBoundingClientRect().top+8;
     (cel?window:painel).scrollBy({top:x.li.getBoundingClientRect().top-topo,behavior:parado?'auto':'smooth'})})}
 
-return{J,Q:{},alvos,arruma,escolhe,vista,nomes,passo,
+return{J,Q:{},alvos,arruma,escolhe,vista,nomes:NOMES.poe,livre:NOMES.livre,mira:NOMES.mira,passo,
   entra(){atualiza(false)},
-  toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n&&p.id in SAI)$('aviso').textContent=p.n;else if(J.item)escolhe(null)}}};
+  toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n&&p.id in SAI)NOMES.diz(p.n);else if(J.item)escolhe(null)}}};
