@@ -150,6 +150,8 @@ const RELEVO=relevo(POP,[292,533],[424,564]);
 const TRACO100=[[[[833.6,447.4],[891.2,445.3],[919.7,447],[941.3,434.8],[962.8,426.7],[994.2,436.8],[976.5,440.8],[948.3,440.4],[930.2,453.3],[891,452.3]]],[[[883.8,453],[930.1,455.8],[951.7,443.3],[980,443.6],[1004.8,432.8],[1025.9,431.7],[983.4,446.4],[954.7,462.8],[933.4,465.3]]]];
 const traco100=i=>TRACO100[i].map(l=>l.map(([x,y])=>[846+(x-833.6)*.8,446+(y-447)*.9]));
 const POP100=(u,v,w,h,g)=>POP.map(l=>l.map(([x,y])=>{const a=(x-814)/176,b=(y-(433+a*18))/22,X=a*w-b*h*.35,Y=b*h;return [u+X*Math.cos(g)-Y*Math.sin(g),v+X*Math.sin(g)+Y*Math.cos(g)]}));
+/* Nome da Biz de 2018 a 2024, traçado na foto oficial de trás: B com os dois furos, i, z e os dois riscos */
+const BIZ18=[[[[-16,427.6],[15.2,430.3],[21.6,428.1],[37.6,421.8],[94.8,438.2],[98.9,440.5],[95.7,443],[88.4,444.2],[79.5,443.4],[77.1,443.1],[85.2,446],[84.4,448.1],[77.9,449.3],[69.1,449.2],[23.2,439.1],[-7.2,430.1]],[[44.8,431],[50.5,430.2],[79.5,438.2],[74.7,439.7],[69.8,439.4],[47.3,433]],[[33.6,436.8],[37.7,435.7],[68.2,442.9],[63.4,444.4],[58.6,444.2]],[[83.6,451.6],[97.3,445.1],[102.1,444.6],[116.7,448.8],[110.3,450],[98.2,456.2],[93.3,457],[87.7,456.1],[74.7,452.5]],[[113.5,451.7],[121.6,450.8],[168.8,462.7],[171.2,464.4],[167.2,466.5],[157.4,467.4],[131.4,465.6],[160.7,473],[187.7,484.3],[168.9,480.5],[123.3,467.8],[103.9,461.6],[100.6,459.6],[104.6,456.7],[111.9,456.2],[137.1,459.5],[141.9,459.4]]],[[[102.9,442.2],[111.8,442],[167.1,458.9],[186.7,464],[173.7,465.7],[170.4,462.3],[136.2,453.3]],[[-16,430.3],[31.3,440.3],[109.6,466.4],[112,467.7],[108,470.6],[15.3,443.4],[5.6,439.5]]]];
 /* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na peça solta e posta no lugar pela foto de estúdio. Pontos em px da foto da peça */
 const PX_ASA=[.4017,-.0131,.0658,.3442,727,328]; /* px da foto da peça direita (canto do recorte no zero) para o plano da lateral */
 const ASA=[[[350,250],[410,275],[465,325],[497,372],[508,412],[502,448],[476,484],[398,541],[250,536],[300,506],[400,500],[430,455],[454,428],[452,418],[405,364],[411,380],[295,292]],
@@ -182,6 +184,11 @@ const mostrador2009={mat:'preto',area:[-86,-50,80,42],escala:9,desenha(x){
  x.fillStyle='#f1f2f2';x.font='700 4px Inter,Arial';x.fillText('F',15,-35.6);x.fillStyle='#d8362a';x.fillText('E',27.4,-9);
  luzes150.seta(x,42,-25,'#56705f');luzes150.alto(x,42,-13,'#5a6fb0');luzes150.neutro(x,62,-13,'#5e8a6c')}};
 window.ADESIVOS={
+'biz125-2018':{
+ tampa_lateral:{mat:'lateral',area:[-34,390,208,512],escala:8,desenha(x,c,esq){x.save();if(esq)x.transform(-1,-.667,0,1,176,58.7);
+  const p=()=>{x.beginPath();for(const l of BIZ18[0]){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}};if(c.fora){x.strokeStyle=c.fora;x.lineWidth=5;x.lineJoin='round';for(const l of [BIZ18[0][0],BIZ18[0][3],BIZ18[0][4]]){x.beginPath();l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath();x.stroke()}}
+  for(const l of BIZ18[1])area(x,c.risco||c.letra,l);x.fillStyle=c.letra;p();x.fill('evenodd');
+  x.transform(1,.333,-.55,.9,111,474.5);x.font='italic 900 10px Arial,sans-serif';const w=70/x.measureText('125').width;x.scale(w,1);x.fillText('125',0,0);x.strokeStyle=x.fillStyle;x.lineWidth=.5;x.strokeText('125',0,0);x.restore()}}},
 'biz125-2025':{
  tampa_lateral:{mat:'lateral',area:[-52, 366, 125, 456],escala:9,desenha(x,c,esq){x.save();if(esq)x.transform(-1,-0.6157,0,1,72.6,22.35);
   const [b,f1,f2,iz,pingo]=BIZ25;x.fillStyle=c.letra;x.beginPath();for(const l of [b,f1,f2]){l.forEach((q,i)=>x[i?'lineTo':'moveTo'](...q));x.closePath()}x.fill('evenodd');area(x,c.letra,iz);area(x,c.pingo||c.letra,pingo);
