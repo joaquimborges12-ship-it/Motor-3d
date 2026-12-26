@@ -8,7 +8,7 @@ h1,h2,h3,p,dl,dd,figure{margin:0}
 button,input,output{font:inherit;color:inherit}
 .icone{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .motores a{color:inherit;text-decoration:none}
-#troca .motores{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 4px}
+#troca .motores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.5fr) minmax(0,1fr);gap:24px 4px}
 #troca .motores a{display:flex;flex-direction:column}
 #troca .motores a[aria-current] img{box-shadow:inset 0 -3px var(--destaque)}
 #troca .motores img{width:100%;height:190px;padding:18px;background:var(--palco);object-fit:contain}
@@ -21,7 +21,7 @@ button,input,output{font:inherit;color:inherit}
 .inicio{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto;padding:44px 40px 28px;gap:28px}
 .escolhas{flex:1;min-height:440px;max-height:760px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
 .escolhas>*{display:flex;flex-direction:column;text-align:left;gap:0;padding:0;border:0;background:none}
-.escolhas img{min-height:0;width:100%;object-fit:contain;flex:none;height:var(--alto);padding:48px 12px 40px;object-position:bottom}
+.escolhas img{min-height:0;width:100%;object-fit:contain;flex:none;height:var(--alto);padding:36px 14px 32px 0;object-position:bottom}
 .escolhas strong{display:block;font:600 22px/1.2 var(--titulo);font-stretch:108%}
 .escolhas small{display:block;margin-top:6px;color:var(--tinta2);font-size:15px;min-height:0}
 /* Entrada do site: Motor ou Carenagens */
@@ -270,10 +270,8 @@ h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0
 #entrada .duas a>span{padding:0 32px 28px}
 #entrada .duas strong{font:600 34px/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #entrada .duas small{font-size:16px}
-/* a sombra do chão se desfaz antes da borda da foto */
-#entrada .duas a:nth-child(2) img{-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,transparent,#000 10%,#000 98%,transparent),linear-gradient(#000 96%,transparent);mask-composite:intersect}
 #entrada .duas img,.escolhas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
-.escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(6,minmax(0,1fr));--alto:clamp(300px,calc(100vh - 420px),500px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
+.escolhas.motores{flex:none;height:auto;min-height:0;max-height:none;gap:0;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.66fr) minmax(0,1fr);--alto:clamp(230px,calc(20vw + 56px),460px);background:linear-gradient(var(--palco) var(--alto),transparent 0)}
 .escolhas a>span{padding:20px 14px 0 0;border-top:2px solid transparent}
 #inicio .busca{width:min(400px,100%);height:50px}
 .funcoes button:nth-child(-n+2){grid-column:span 7}
@@ -362,6 +360,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   #entrada .duas strong{font-size:clamp(21px,6.2vw,25px)}
   #entrada .duas small{font-size:14px}
   #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
+  #entrada .duas a:nth-child(2) img{left:50%;width:calc(50% - 8px)}
   .escolhas.motores{display:block;background:none}
   .escolhas img{width:112px;height:100px;padding:10px;background:var(--palco);object-position:center}
   .escolhas a>span{padding:0;border:0}

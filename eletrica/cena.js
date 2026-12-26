@@ -66,7 +66,7 @@ function materialFio(cores,raio){const cor=c=>new T.Color(CORES[c]||'#888');
   return new T.ShaderMaterial({uniforms:{px,tempo,passo:{value:.05},palido:{value:0},raio:{value:raio},min_:{value:1.1},sobra:{value:0},base:{value:cor(cores[0])},friso:{value:cor(cores[1]||cores[0])},temFriso:{value:cores[1]?1:0},luz:{value:CLARAS.has(cores[0])?TINTA:BRANCO},parada,sentido:{value:1},modo:{value:0}},vertexShader:VERT,fragmentShader:FRAG})}
 /* Contorno do fio aceso: branco nos escuros, grafite e fino nos claros. É ele que separa o fio preto e o branco do fundo */
 const beirada=(raio,cores)=>new T.ShaderMaterial({side:T.BackSide,uniforms:{px,raio:{value:raio},min_:{value:2.8},sobra:{value:1.3},c:{value:GRAFITE}},vertexShader:VERT,fragmentShader:'uniform vec3 c;void main(){gl_FragColor=vec4(c,1.);\n#include <colorspace_fragment>\n}'});
-const FIO_APAGADO=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{px,raio:{value:.001},min_:{value:.6},sobra:{value:0}},vertexShader:VERT,fragmentShader:'void main(){gl_FragColor=vec4(.55,.6,.64,.5);\n#include <colorspace_fragment>\n}'});
+const FIO_APAGADO=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{px,forca:{value:.5},raio:{value:.001},min_:{value:.6},sobra:{value:0}},vertexShader:VERT,fragmentShader:'uniform float forca;void main(){gl_FragColor=vec4(.55,.6,.64,forca);\n#include <colorspace_fragment>\n}'});
 
 /* ---------- Montagem ---------- */
 function monta(modelo,traco,listaFios){
@@ -131,12 +131,13 @@ tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e
 orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>anda=null);
 
 /* ---------- Quadro a quadro ---------- */
-let aoDesenhar=()=>{};
+/* quaseSo: com um conector aberto, a moto em volta quase some */
+let aoDesenhar=()=>{},quaseSo=false;
 function desenha(){const d=2*Math.tan(cam.fov*Math.PI/360)/Math.max(1,palco.clientHeight);px.value=d;CONTORNO.uniforms.px.value=d;
   /* a distância entre as bolinhas acompanha a grossura do fio na tela */
   const longe=cam.position.distanceTo(orb.target);for(const f of fios.values()){const u=f.m.userData.material.uniforms;u.passo.value=Math.max(u.raio.value,u.min_.value*d*longe)*9}
   /* de perto, o fundo e as peças apagadas ficam mais fracos, para não cobrir o que interessa */
-  const k=Math.min(1,Math.max(.33,.33+(longe-1.1)*.5));FUNDO.uniforms.f.value=forcaFundo*k;APAGADA.opacity=.55*(.4+.6*k);
+  const k=Math.min(1,Math.max(.33,.33+(longe-1.1)*.5));FUNDO.uniforms.f.value=forcaFundo*(quaseSo?.06:k);FIO_APAGADO.uniforms.forca.value=quaseSo?.12:.5;APAGADA.opacity=quaseSo?.05:.55*(.4+.6*k);
   render.render(cena,cam);aoDesenhar()}
 function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();pede=true;if(Math.abs(a-cam.aspect)>.01)aoMudarTamanho()}
 let aoMudarTamanho=()=>{};new ResizeObserver(tamanho).observe(palco);tamanho();
@@ -150,4 +151,4 @@ if(!window.PARADO)requestAnimationFrame(quadro);
 const centro=n=>{const p=pecas.get(n);if(!p)return null;const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));return b.getCenter(new V())};
 const frenteDe=(con,comp)=>{const a=centro(con),b=centro(comp);if(!a||!b||a.distanceTo(b)<.004)return null;const d=a.sub(b).normalize();return [d.x,Math.max(d.y,0)+.25,d.z]};
 const meio=n=>{const p=pecas.get(n);if(!p)return pinos.get(n);const b=new T.Box3();p.ms.forEach(m=>b.expandByObject(m));const c=b.getCenter(new V());c.y=b.max.y;return c};
-return {CORES,monta,set forcaFundo(v){forcaFundo=v},pinta,mostraFundo,enquadra,naTela,meio,frenteDe,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};
+return {CORES,monta,set quaseSo(v){quaseSo=v;pede=true},set forcaFundo(v){forcaFundo=v},pinta,mostraFundo,enquadra,naTela,meio,frenteDe,pinos,pecas,fios,oQueTem,desenha,cam,orb,render,avanca:s=>{tempo.value+=s},set aoDesenhar(f){aoDesenhar=f},set aoMudarTamanho(f){aoMudarTamanho=f}}};

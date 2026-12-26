@@ -41,7 +41,11 @@ button,.pe a{border-radius:0}
 .preco:focus-within{outline:3px solid var(--tinta);outline-offset:1px}
 .preco input:focus{outline:0}
 .tira{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
-.vazio{padding:28px 0;color:var(--tinta2)}
+/* sem nenhuma peça: uma linha só, e o botão logo abaixo do texto */
+.vazio{padding:14px 0;color:var(--tinta2)}
+#orc-lista:has(.vazio){border-bottom:0}
+#orc-lista:has(.vazio)+.pe{margin-top:4px}
+#orc-lista:has(.vazio)+.pe p{display:none}
 .pe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
 .pe p{margin-right:auto;font:600 24px/1.2 var(--titulo)}
 .pe button{min-height:48px;padding:0 20px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
@@ -63,6 +67,7 @@ button,.pe a{border-radius:0}
   .pe p{width:100%;order:-2}
   .pe button,.pe a{flex:1;padding:0 8px}
   .pe a{flex-basis:100%;order:-1}
+  #orc-lista:has(.vazio)+.pe button{flex:none;padding:0 20px}
   #ver-orcamento{margin:14px 16px 0}
   #orcamento{padding:24px 16px}
 }
