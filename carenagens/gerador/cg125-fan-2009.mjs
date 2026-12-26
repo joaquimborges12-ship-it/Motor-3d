@@ -11,4 +11,4 @@ for(const e of [0,1]){const n=e?'_e':'_d',t=tampa09(e),b=abaTampa09(e),v=m=>e?m.
 par('rabeta','rabeta',rabeta09(),40);poe('rabeta_central','rabeta',centroRabeta09(),40);poe('paralama_dianteiro','pintura2',paralama09(),40);
 pecas.push(...resto09({poe:solta}));
 for(const p of pecas)for(let i=1;i<p.pos.length;i+=3)p.pos[i]+=SOBE;
-await grava('cg125-fan-2009',pecas,/^tampa_lateral_[de]$|^r_mostrador_[de]$/,true);
+await grava('cg125-fan-2009',pecas,/^tampa_lateral_[de]$|^r_mostrador_[de]$|^r_lanterna_fundo$/,true);
