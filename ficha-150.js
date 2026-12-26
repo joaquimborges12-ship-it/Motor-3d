@@ -5,6 +5,7 @@ window.FICHA={fonte:"Medidas e apertos do manual de serviço da Bros 150, de 200
 geral:[["Folga das válvulas","Admissão 0,08 mm e escape 0,12 mm (± 0,02), com o motor frio"],["Vela","CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm. Para uso prolongado em alta velocidade: CPR9EA-9"],["Óleo do motor","1,0 litro na troca e 1,2 litro com o motor desmontado. SAE 20W-50, API SF"],["Marcha lenta","1.400 ± 100 rpm"],["Compressão","1.402 kPa (14,3 kgf/cm²) a 1.000 rpm"],["Pressão da gasolina","294 kPa (2009) ou 299,8 ± 9,2 kPa (2011), em marcha lenta"],["Ponto de ignição","8° antes do PMS em marcha lenta"],["Folga da alavanca da embreagem","10 a 20 mm"]],
 padrao:[["Parafuso e porca sextavados",[["5 mm","5,2 N.m"],["6 mm","10 N.m"],["8 mm","22 N.m"],["10 mm","34 N.m"],["12 mm","54 N.m"]]],["Parafuso Phillips",[["5 mm","4,2 N.m"],["6 mm","9,0 N.m"]]],["Parafuso e porca com flange",[["6 mm de cabeça pequena","10 N.m"],["6 mm (as outras)","12 N.m"],["8 mm","27 N.m"],["10 mm","39 N.m"]]]],
 pecas:{
+parafusos_carcaca:{"c":[["90032-GHR-760","6 x 40 mm",["Bros 150"]],["90032-GHR-770","6 x 45 mm",["Bros 150"]],["90032-GHR-820","6 x 70 mm",["Bros 150"]]],"s":[150]},
 medidor_oleo:{"c":[["15651-KPT-A00","",["Bros 150"]]],"o":["Óleo na troca: 1,0 litro. Com o motor desmontado: 1,2 litro."],"s":[150]},
 oring_medidor:{"c":[["91307-KRM-840","18 x 3 mm",["Bros 150","Bros 160"]]],"s":[150,160]},
 arruela_campana:{"c":[["90401-KRM-B10","17 mm",["Bros 150","Bros 160"]]],"s":[150,160]},

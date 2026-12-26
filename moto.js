@@ -10,6 +10,7 @@
 'use strict';
 const MOTOS={
 100:{
+  queima:{lenta:9,vela:[-14,-145,25],voo:55,cabeca:12,tubo:9,nevoa:[[-83,132],[-100,137],[-129,137],[-145,128],[-150,110],[-154,81],[-155,61],[-148,48],[-141,39]],entra:[[-72,138],[-100,137],[-129,137],[-145,128],[-150,110],[-154,81],[-155,61],[-148,48],[-141,39]],sai:[[-152,8],[-162,6],[-166,-8],[-169,-25],[-172,-42]],vista:{c:[0,-130,72],r:104}},
   nome:'Pop 100', dados:'97,1 cc, 4 marchas, carburador',
   marchas:{1:[12,34],2:[17,29],3:[21,26],4:[24,23]},
   primaria:[17,69], pinhao:14, coroa:35, raioRoda:.25,
@@ -33,6 +34,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 100 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem, quatro marchas e pedal de partida, o carburador por dentro e cada peça com o nome.'
 },
 110:{
+  queima:{lenta:5,vela:[-14,-152,27],voo:28,cabeca:12,tubo:9,bico:[[-151,127],[-156,110],[-161,88],[-163,65],[-156,49]],entra:[[-90,135],[-136,135],[-152,130],[-160,112],[-163,84],[-163,61],[-156,48],[-150,39]],sai:[[-159,10],[-169,9],[-175,-2],[-179,-25],[-182,-42]],vista:{c:[0,-136,72],r:104}},
   nome:'Pop 110i', dados:'109,1 cc, 4 marchas, injeção eletrônica',
   marchas:{1:[13,34],2:[18,28],3:[22,25],4:[24,22]},
   primaria:[17,69], pinhao:14, coroa:34, raioRoda:.25,
@@ -55,6 +57,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 110 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem, quatro marchas e pedal de partida, a injeção eletrônica e cada peça com o nome.'
 },
 125:{
+  queima:{lenta:10,vela:[-15,-148,26],voo:30,cabeca:12,tubo:10,bico:[[-135,134],[-143,124],[-151,106],[-156,85],[-158,64],[-151,50]],entra:[[-148,172],[-150,129],[-152,103],[-157,83],[-158,63],[-151,49],[-144,40]],sai:[[-155,11],[-165,14],[-170,3],[-173,-23],[-176,-42]],vista:{c:[0,-134,88],r:106}},
   nome:'Biz 125', dados:'124,9 cc, 4 marchas, injeção eletrônica',
   marchas:{1:[14,35],2:[20,31],3:[20,23],4:[26,24]},
   primaria:[20,67], pinhao:14, coroa:34, raioRoda:.258,
@@ -82,6 +85,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 125 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem centrífuga, quatro marchas e partida elétrica ou a pedal, a injeção eletrônica e cada peça com o nome.'
 },
 150:{
+  queima:{lenta:8,vela:[-18,-36,135],voo:30,cabeca:14,tubo:11,bico:[[51,186],[47,176],[32,168],[11,162],[-8,157],[-20,149]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
   nome:'Bros 150', dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida elétrica',
   marchas:{1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]},   // dentes: eixo primário, eixo secundário
   primaria:[20,67], pinhao:17, coroa:49, raioRoda:.315,
@@ -102,6 +106,7 @@ const MOTOS={
     resumo:'Explore em 3D o motor da Bros 150 KS, com partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.'}}
 },
 160:{
+  queima:{lenta:7.9,vela:[-18,-41,152],voo:30,cabeca:14,tubo:11,bico:[[47,202],[43,191],[28,183],[9,177],[-12,172],[-22,164]],entra:[[92,201],[74,195],[30,183],[9,177],[-10,174],[-24,166],[-29,156]],sai:[[-62,152],[-72,154],[-88,150],[-107,143],[-128,136]],vista:{c:[0,-12,156],r:92}},
   nome:'Bros 160', dados:'162,7 cc, 5 marchas, injeção eletrônica',
   marchas:{1:[14,39],2:[16,30],3:[19,27],4:[22,25],5:[28,26]},
   primaria:[22,69], pinhao:16, coroa:48, raioRoda:.315,
