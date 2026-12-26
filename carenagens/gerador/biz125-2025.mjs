@@ -36,13 +36,15 @@ par('pisca_tras_fundo','visor_pisca',B.refletorTras(),24);
 par('pisca_tras_aro','preto_brilho',B.contornoPisca(),40);
 poe('carcaca_lanterna','preto_brilho',B.carcaca(),34);
 poe('olho_gato','lente_vermelha',B.olhoGato(),30);
-poe('paralama_dianteiro','pintura2',B.paralamaD(),40);
+poe('paralama_dianteiro','pintura2',B.paralamaD(),8);
 poe('paralama_dentro','fosco',B.paralamaDentro(),40);
-poe('paralama_traseiro','fosco',B.paralamaT(),40);
+poe('paralama_traseiro','fosco',B.paralamaT(),16);
 poe('suporte_placa','preto',B.suportePlaca(),30);
-poe('placa','placa_moto',B.placaMoto());
+/* sem placa, como nas fotos: ficam à vista os suportes do para-lama */
 const troca={canela1:'preto_brilho','canela-1':'preto_brilho'};
 Object.assign(troca,{'pedaleira_garupa1':'preto','pedaleira_garupa-1':'preto',cubo_tras:'preto',espelho_freio:'grafite',pedal_freio:'preto'});
 for(const l of ['d','e']){troca['faixa_pneu_diant_'+l]='faixa_biz25_diant';troca['faixa_pneu_tras_'+l]='faixa_biz25_tras'}
 pecas.push(...restoBiz({poe:solta,sem:FORA,troca}).filter(p=>!/pedal_partida|eixo_kick/.test(p.id)).map(p=>p.id==='r_motor_pedal'?{...p,mat:'fundido_liso'}:p),...restoBiz25({poe:solta,capa:[B.capaEscape(),'fosco'],parafusos:B.PARAF_ESC}));
+/* mesa de baixo e alto das bengalas: por dentro do canto do para-lama, que na moto real encobre os dois */
+for(const p of pecas)if(/mesa_baixo|bengala_cima/.test(p.id))p.pos=p.pos.map((v,i,l)=>{if(i%3!==2)return v;const y=l[i-1],m=y<555?200:y<585?200-(y-555)*4.8:56;return Math.sign(v)*Math.min(Math.abs(v),m)});
 await grava('biz125-2025',pecas,/^tampa_lateral/,true);

@@ -42,18 +42,19 @@ par('pisca_tras_fundo','visor_pisca',B.refletorTras(),24);
 par('pisca_tras_aro','preto_brilho',B.contornoPisca(),40);
 poe('carcaca_lanterna','preto_brilho',B.carcaca(),34);
 poe('olho_gato','lente_vermelha',B.olhoGato().move(([x,y,z])=>[x-(y-668)*.35,668+(y-668)*1.5,z*1.12]),30);
-const pld=N.paralamaD();poe('paralama_dianteiro','pintura2',pld,40);poe('selo_combi_pa','visor_combi',N.seloCombi(pld),40);
+const pld=N.paralamaD();poe('paralama_dianteiro','pintura2',pld,8);poe('selo_combi_pa','visor_combi',N.seloCombi(pld.fora),40);
 poe('paralama_dentro','fosco',B.paralamaDentro(),40);
-poe('paralama_traseiro','fosco',B.paralamaT(),40);
+poe('paralama_traseiro','fosco',B.paralamaT(),16);
 poe('suporte_placa','preto',B.suportePlaca(),30);
-poe('placa','placa_moto',B.placaMoto());
+poe('placa','placa_moto',B.placaMoto());poe('placa_parafusos','cromado',B.parafusosPlaca(),30);
 const esc=N.capaEscape();poe('rasgo_escape','furo',N.rasgoEscape(esc),40);
 const troca={canela1:'canela','canela-1':'canela'};
 Object.assign(troca,{'pedaleira_garupa1':'preto','pedaleira_garupa-1':'preto',cubo_tras:'preto',espelho_freio:'grafite',pedal_freio:'preto'});
 for(const l of ['d','e']){troca['faixa_pneu_diant_'+l]='faixa_biz25_diant';troca['faixa_pneu_tras_'+l]='faixa_biz25_tras'}
 pecas.push(...restoBiz({poe:solta,sem:new RegExp(FORA.source+'|^(miolo|haste|espelho_capa|espelho)-?1$|^miolo$|^cabos$'),troca}).filter(p=>!/pedal_partida|eixo_kick/.test(p.id)).map(p=>p.id==='r_motor_pedal'?{...p,mat:'fundido_liso'}:p),...restoBiz25({poe:solta,ei:N.ESCAPE18,capa:[esc,'inox'],parafusos:N.PARAF_ESC}).filter(p=>!/(manete|comandos)-1$|^r_comandos1$|comandos1$|^r_valvula_/.test(p.id)).map(p=>/suporte_manete/.test(p.id)?{...p,mat:'preto'}:p));
 /* a mesa de baixo do garfo é mais estreita, para caber dentro do para-lama */
-for(const p of pecas)if(/mesa_baixo/.test(p.id)){const q=p.m||p.malha;if(q)q.v=q.v.map(([x,y,z])=>[x,y-10,z*.84])}
+/* mesa de baixo e alto das bengalas: por dentro do canto do para-lama, que na moto real encobre os dois */
+for(const p of pecas)if(/mesa_baixo|bengala_cima/.test(p.id))p.pos=p.pos.map((v,i,l)=>{if(i%3!==2)return v;const y=l[i-1],m=y<555?200:y<585?200-(y-555)*4.8:56;return Math.sign(v)*Math.min(Math.abs(v),m)});
 /* Duas rodas: a de seis raios retos (2018 e 2019, final _es) e a de raios em Y (2020 em diante, final _ex). O resto existe em todos os anos e fica sem final */
 for(let i=pecas.length-1;i>=0;i--)if(/_es$/.test(pecas[i].id))pecas.splice(i,1);
 for(const p of pecas)if(/_ex$/.test(p.id)&&!/^r_roda_/.test(p.id))p.id=p.id.slice(0,-3);

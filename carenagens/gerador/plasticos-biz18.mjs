@@ -3,6 +3,7 @@
 // A traseira (lanterna, piscas, alça, tampa e para-lama) é a mesma peça de 2025 e vem de lá.
 import {Malha,sub,uni,chapa,tubo,torno,caixa,mix,placa,contorno,soma,curva,grade,norma,suave} from './geo.mjs';
 import {banco as assento} from './base.mjs';
+import {paralamaLiso} from './paralamas-biz.mjs';
 import {peca,cola,lenteTras} from './plasticos-biz25.mjs';
 const K=(s,f)=>[s.split(' '),f],FR={espelha:true,fora:()=>[1,.2,.25]};
 const pts=s=>s.trim().split(/\s*;\s*/).filter(Boolean).map(x=>x.split(/[\s,]+/).slice(1).map(Number));
@@ -163,7 +164,7 @@ export {soma,sub};
 
 /* Selo Combi Brake, só no lado direito do para-lama (até 2022): acompanha a superfície pela malha */
 export function seloCombi(m){const V=m.v.filter(p=>p[2]>20),h=(x,y)=>{let a=0,b=0;for(const p of V){const d=(p[0]-x)**2+(p[1]-y)**2;if(d<300){const w=1/(d+4)**2;a+=w*p[2];b+=w}}return a/b+.9};
-  const r=grade((u,v)=>{const x=1052+25*u+9.5*v,y=620-61*u-1.5*v;return [x,y,h(x,y)]},24,6);r.uv=[];for(let i=0;i<r.v.length;i++){const p=r.v[i],u=(620-p[1]-(p[0]-1052)*.158)/57.05;r.uv.push([u,(p[0]-1052-25*u)/9.5])}return r}
+return grade((u,v)=>{const x=1067+35*u+10.5*v,y=619-61.5*u-.5*v;return [x,y,h(x,y)]},24,6)}
 /* Fundo do farol: tigela em gomos no meio e pedaços planos em volta, cada um virado para um lado, com a lâmpada na frente */
 export const refletorFarol=()=>{const h=(i,j)=>{const v=Math.sin(i*127.1+j*311.7)*43758.5;return (v-Math.floor(v)-.5)*2},o=pts(FAROL18),l=[...o,...o.slice(1,-1).reverse().map(([x,y,z])=>[x,y,-z])],cy=994,
     borda=g=>{const c=Math.cos(g),s=Math.sin(g);for(let i=0;i<l.length;i++){const a=l[i],b=l[(i+1)%l.length],ay=a[1]-cy,by=b[1]-cy,dy=by-ay,dz=b[2]-a[2],k=dy*c-dz*s;if(!k)continue;const t=(s*a[2]-c*ay)/k,y=ay+dy*t,z=a[2]+dz*t;if(t>=-1e-6&&t<=1+1e-6&&y*s+z*c>0)return [mix(a[0],b[0],t),Math.hypot(y,z)]}return [980,60]},
@@ -172,11 +173,12 @@ export const refletorFarol=()=>{const h=(i,j)=>{const v=Math.sin(i*127.1+j*311.7
     m.junta(grade((p,q)=>P(mix(a,b,p),mix(Q[j],Q[j+1],q),((p-.5)*2*u*s+(q-.5)*2*v)*w+(j===3?0:1.6*Math.sin(q*Math.PI))),3,3))}
   return m.junta(torno([962,1000,0],[1,.05,0],[[17,0],[17,24],[14,27],[0,28]],40))};
 
-/* Para-lama da frente pintado (gira com o guidão): mais redondo que o de 2025, com a ponta de trás mais comprida e dobrada */
-export const paralamaD=()=>peca(`c0 1040,664,0;c1 1125,678,0;c2 1187,677,0;c3 1261,667,0;c4 1335,642,0;c5 1400,609,0;c6 1441,566,0;re 1024,640,72;r0 1044,635,86;r1 1112,660,82;r2 1190,656,74;r3 1262,643,66;r4 1334,614,55;r5 1398,585,38;
-  rm 1040,597,96;fm 1076,588,106;m1 1145,608,105;m2 1202,614,97;m3 1262,612,82;rb 1062,550,112;f1 1110,529,122;bt 1097,522,119;e1 1158,550,117;e2 1212,578,108;e3 1242,591,97;e4 1307,587,69;e5 1390,576,42`,
- 'c0 c1 r1 r0,c0 r0 re,c1 c2 r2 r1,c2 c3 r3 r2,c3 c4 r4 r3,c4 c5 r5 r4,c5 c6 r5,r0 fm rm re,fm f1 rb rm,f1 bt rb,r0 r1 m1 fm,m1 e1 f1 fm,r1 r2 m2 m1,m1 m2 e2 e1,r2 r3 m3 m2,m2 m3 e3 e2,m3 e4 e3,r3 r4 e4 m3,r4 r5 e5 e4,r5 c6 e5',
- [K('r0 fm f1',2.6),K('r1 r2 r3 r4',.8)],{c6:2,bt:2,f1:1.5,rb:1,re:1.5},{...FR,aba:4,fora:()=>[.3,1,.3]});
+/* Para-lama da frente pintado (gira com o guidão): vinco fino dos dois lados do topo, que some antes da ponta, e a dobra de trás; a ponta é larga e redonda */
+export const paralamaD=()=>paralamaLiso({
+  meio:'1040,656,0;1080,666,0;1120,673,0;1186,676,0;1230,670,0;1280,655,0;1344,627,0;1390,597,0;1419,576,0;1434,562.5,0',
+  vinco:'1038,637,90;1072,650,80;1108,662,71;1145,669,67;1200,667,66;1260,654,63;1310,637,57;1350,618,53;1385,596,46;1410,577,37;1429,563.5,23',
+  beira:'1104,524,122;1130,536,113;1160,552,100;1195,572,86;1222,585,77;1250,590,72.5;1290,588,69;1330,583,65;1362,578,62;1388,572.5,57;1406,568,50;1420,564,37',
+  tras:'1018,653,0;1005,632,88;1019,596,101;1053,546,115',some:[.5,.72]});
 
 /* Forro escuro no vão entre o banco e a lateral, visto de cima */
 export const vaoBanco=()=>peca('a0 -100,744,113;a1 19,725,131;a2 119,700,143;a3 214,676,148;a4 298,654,147;a5 376,627,142;a6 422,597,130;b0 -100,742,70;b1 19,723,80;b2 119,698,88;b3 214,674,92;b4 298,652,92;b5 376,625,90;b6 422,595,84','a0 a1 b1 b0,a1 a2 b2 b1,a2 a3 b3 b2,a3 a4 b4 b3,a4 a5 b5 b4,a5 a6 b6 b5',[],{},{aba:2,fora:()=>[0,1,0]});
