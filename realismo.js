@@ -47,7 +47,7 @@ const REGRAS=[
   ...(window.MOTO.id==='160'?[[/^motor_partida/,'preto']]:[]),
   // CG 125 Fan 2008: peças que as outras não têm
   ...(window.MOTO.id==='2008'?[[/^isolador$/,'plastico'],[/^(porcas?_|arruelas?_cab|arruela_paraf|placa_limit|prisioneiros?_)/,'zincado'],[/^(suporte_(balancins|retentor)|tampa_pinhao)/,'fundido'],[/^tubo_ar/,'chapa'],[/^(pinos_coroa|pino_guia_ar)/,'aco'],[/^anel_coroa/,'mola'],[/^(haste_|eixo_osc|eixo_comando)/,'aco'],[/^braco_osc/,'forjado'],[/^cabo_estator/,'borracha'],[/^tampao/,'fundido']]:[]),
-  ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola'],[/^(duto_oleo|espacador_par)/,'aco'],[/^arruela_tampa_lateral/,'cobre'],[/^parafuso_(tampa_lateral|carcaca)/,'zincado']]:[]),
+  ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola'],[/^(duto_oleo|espacador_par)/,'fundido'],[/^arruela_tampa_lateral/,'cobre'],[/^parafuso_(tampa_lateral|carcaca)/,'zincado']]:[]),
   // Carburador da Bros 150 KS e das Fan
   ...(window.MOTO.carbInclinado?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
     [/^(junta_cuba|anel_tampa|diafragma_ar|oring_)/,'borracha'],[/^alavanca_afogador/,'plastico'],[/^(afogador|placa_afogador)/,'chapa']]:[]),
@@ -69,7 +69,7 @@ const DETALHE={'#d9d7cb':'zincado','#b9965a':'chapa','#f1f4f6':'polido','#f6f4ee
   '#d3d6d8':'usinado','#d3d6d2':'chapa','#c9cdd0':'aco','#c6ccd1':'usinado','#4a4d50':'escuro','#2b2d30':'plastico','#c8512a':'fio','#a8381c':'fio','#2f9e6b':'verde','#dfe3e6':'branco','#eceee6':'branco',
   '#b4b2ac':'chapa','#d0a24a':'latao','#c08a5a':'cobre','#d8d4c4':'zincado','#99a3ac':'engrenagem','#3d454c':'escuro','#d9dee2':'aco','#5f6972':'escuro'};
 /* Eixo em volta do qual a peça foi torneada, para os riscos de usinagem. Quase todas usam o X. */
-const EIXO_Z=/^(valvula|mola_(adm|esc)|prato|trava_(adm|esc)|assento|guia_val|presilha|retentor_(adm|esc)|vela|regulagem|porca_reg|prisioneiro|pistao|anel\d|coxim|oring|arruela_(dreno|eot)|bujao|tela|cilindro|cabecote|junta_(cil|cab|tampa)|tampa_cab|braco_emb|arruela_cab|porca_cab|pino_guia|parafuso_lat|parafuso_tampa$)/;
+const EIXO_Z=/^(duto_oleo|espacador_par|junta_espacador|valvula|mola_(adm|esc)|prato|trava_(adm|esc)|assento|guia_val|presilha|retentor_(adm|esc)|vela|regulagem|porca_reg|prisioneiro|pistao|anel\d|coxim|oring|arruela_(dreno|eot)|bujao|tela|cilindro|cabecote|junta_(cil|cab|tampa)|tampa_cab|braco_emb|arruela_cab|porca_cab|pino_guia|parafuso_lat|parafuso_tampa$)/;
 const linear=h=>new T.Color(h),classe=id=>(REGRAS.find(r=>r[0].test(id))||[0,'aco'])[1];
 
 /* ---------- Superfície: grão da fundição e riscos do torno, calculados no próprio desenho ---------- */
