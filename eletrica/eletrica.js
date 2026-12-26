@@ -1,4 +1,4 @@
-/* Tela Elétrica: a lista de circuitos, o caminho da corrente, os testes e os conectores. Todo texto vem de <moto>-dados.js; aqui só há o que é da tela.
+/* Tela Elétrica: a lista de circuitos, o caminho da corrente, os testes e os conectores. Todo texto vem de <moto>/dados.json; aqui só há o que é da tela.
    O endereço diz o que está aberto, e a volta do navegador fecha uma camada por vez:
      #carga              o circuito          #carga/f_bateria    um fio ou peça dele      #carga/testes/t_x   um teste
      #modulo  #con_x     um conector         #con_x/3            um pino dele
@@ -120,7 +120,7 @@ painel.addEventListener('click',e=>{const b=e.target.closest('button,a[href^="#"
   if('item' in d)vai(x===d.item?a:a+'/'+d.item,true);
   if('aba' in d)vai(d.aba?a+'/'+d.aba:a,true);
   if('teste' in d)vai(a+'/testes/'+d.teste,true);
-  if('pino' in d)vai(a+'/'+d.pino,!!x)});
+  if('pino' in d)vai(a+'/'+d.pino,true)});
 /* Toque no 3D: dentro do circuito, abre o item na lista; fora, abre a peça ou o fio */
 function tocou(t){const [a,b]=alvoDe(),c=circuitos.find(x=>x.id===a);
   if(!t){if(c&&b&&b!=='testes')vai(a,true);return}
@@ -135,7 +135,7 @@ const DE_LADO=[.55,.22,.85];
 /* ---------- Abertura ---------- */
 const pega=s=>new Promise((ok,erro)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=erro;document.head.append(e)});
 const pronta=(async()=>{
-  try{await Promise.all([pega(moto.id+'.js'+(moto.v?'?v='+moto.v:'')),pega(moto.id+'-dados.js'+(moto.vd?'?v='+moto.vd:''))])}catch{$('#espera').textContent='Não carregou. Confira a internet e abra a página de novo.';return}
+  try{await Promise.all([pega(moto.id+'/modelo.js?v='+moto.v),pega(moto.id+'/dados.js?v='+moto.vd)])}catch{$('#espera').textContent='Não carregou. Confira a internet e abra a página de novo.';return}
   const {dados,traco}=window.ELETRICA[moto.id];D={conectores:[],emendas:[],testes:[],...dados};const mapa=l=>new Map(l.map(x=>[x.id,x]));
   peca=mapa(D.componentes);con=mapa(D.conectores);fio=mapa(D.fios);emenda=mapa(D.emendas);circuitos=D.circuitos.filter(c=>c.passos?.length&&!c.escondido);
   cena=criaCena({tela:$('#tela'),palco,aoTocar:tocou});cena.monta(window.CARENAGENS[moto.id+'-eletrica'],traco,D.fios);

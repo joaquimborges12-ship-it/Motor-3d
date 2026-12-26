@@ -326,7 +326,7 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   #entrada .duas{flex:none;grid-template-columns:1fr;min-height:0;max-height:none;grid-auto-rows:clamp(150px,calc((100svh - 250px)/3),188px);gap:4px}
   #entrada .duas a{flex-direction:row;align-items:center;justify-content:flex-start;padding:0}
   #entrada .duas a>span{flex:0 0 46%;padding:0 0 0 18px}
-  #entrada .duas strong{font-size:25px}
+  #entrada .duas strong{font-size:clamp(21px,6.2vw,25px)}
   #entrada .duas small{font-size:14px}
   #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
   .escolhas.motores{display:block;background:none}
