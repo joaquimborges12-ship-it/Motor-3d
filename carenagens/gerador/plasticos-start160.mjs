@@ -110,10 +110,10 @@ export function quadroStart(add){
 }
 
 /* ---------- Frente toda preta, em plástico acetinado: as laterais do farol, a parte de baixo delas e a grade de três aletas entre a lateral e a lente ---------- */
-export function frenteStart({poe,par,add}){
+export function frenteStart({poe,par,add,bolha=bolhaFan()}){
   const v=vedaFarol(),gr=new Malha(),A=[[1140,900,102],[1156,862,101],[1167,830,90],[1178,800,74]],B=[[1136,911,97],[1160,876,90],[1182,840,79],[1190,804,71]];
   for(const [i,k] of [[0,.55],[1,.2],[1,.85],[2,.5]])for(const s of [1,-1]){const a=[0,1,2].map(c=>mix(A[i][c],A[i+1][c],k)),b=[0,1,2].map(c=>mix(B[i][c],B[i+1][c],k));gr.junta(tubo([[a[0]-1,a[1]-3,(a[2]+1)*s],[mix(a[0],b[0],.5)+2,mix(a[1],b[1],.5),(mix(a[2],b[2],.5)+3.5)*s],[b[0]+1,b[1]+3,(b[2]+1)*s]],2.4,{lados:8,passo:3}))}
-  poe('bolha','fosco',J(bolhaFan(),v,gr),44);poe('aranha','fosco',aranhaFan(),36);par('lateral_farol','plastico',lateralFarolFan(),27);add('farol_baixo','plastico',fundoFarol(9),30);
+  poe('bolha','fosco',J(bolha,v,gr),44);poe('aranha','fosco',aranhaFan(),36);par('lateral_farol','plastico',lateralFarolFan(),27);add('farol_baixo','plastico',fundoFarol(9),30);
 }
 
 /* ---------- Roda raiada: aro cromado, 36 raios cruzados e cubo largo de alumínio ---------- */

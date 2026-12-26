@@ -15,9 +15,11 @@ export async function grava(nome,pecas,comAdesivo=/^aba|^tampa_lateral|^bico/,fi
 const fora=/lente|visor_painel|espelho([-1]|_[de]$)/,tem=l=>l.filter(v=>pecas.some(p=>p.id.endsWith('_'+v))),freios=tem(['es','ex']),protetores=tem(['pa','pb']),
   /* cada versão da moto é a lista dos finais que ela NÃO usa: _es/_ex pelo freio, _pa/_pb pelo protetor de pernas */
   V=(freios.length>1?freios:['']).flatMap(a=>(protetores.length>1?protetores:['']).map(b=>[...freios.filter(x=>a&&x!==a),...protetores.filter(x=>b&&x!==b)]));let ao,chao;
-if(V.length<2)({ao,chao}=await ocluir(pecas,fora));
-else{ /* duas versões na mesma moto: cada uma recebe só a sombra das suas peças; nas peças comuns vale o lado mais claro */
+if(V.length>1){ /* duas versões na mesma moto: cada uma recebe só a sombra das suas peças; nas peças comuns vale o lado mais claro */
   ao=pecas.map(()=>null);for(const sai of V){const quais=pecas.map((p,i)=>i).filter(i=>!sai.some(w=>pecas[i].id.endsWith('_'+w))),r=await ocluir(quais.map(i=>pecas[i]),fora);chao||=r.chao;quais.forEach((i,k)=>{const a=ao[i];ao[i]=a?a.map((x,j)=>Math.max(x,r.ao[k][j])):r.ao[k]})}}
+else{ /* Peça com final _v16 ou _v25 só aparece em parte dos anos: cada versão recebe a luz como se a outra não existisse */
+  const N=/_v25$/;({ao,chao}=await ocluir(pecas.filter(p=>!N.test(p.id)),fora));
+  if(pecas.some(p=>N.test(p.id))){const l=pecas.filter(p=>!/_v16$/.test(p.id)),o=await ocluir(l,fora,N),q=[...ao];ao=[];for(const p of pecas)ao.push(N.test(p.id)?o.ao[l.indexOf(p)]:q.shift())}}
 /* Posições em passos de 0,05 mm, guardadas como diferença para o ponto anterior, tudo num bloco só comprimido. */
 const blocos=[];let onde=0,tri=0;
 const guarda=(lista,n,Tipo)=>{const q=lista.length/n,o=new Tipo(lista.length);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){const x=lista[i*n+k];o[k*q+i]=x-a;a=x}}

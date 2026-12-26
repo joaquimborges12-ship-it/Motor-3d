@@ -42,6 +42,8 @@ button,input,output{font:inherit;color:inherit}
   #qual-bros .fila{row-gap:28px}
   #qual-bros .foto{height:clamp(200px,19vw,300px);padding:16px}
   #qual-bros .familias{gap:40px}
+  /* As duas filas de motos da Elétrica cabem na tela com os nomes à vista */
+  #qual-eletrica .foto{height:clamp(200px,50vh - 186px,340px);aspect-ratio:auto}
 }
 .inicio .nota{max-width:none}
 /* Todas as funções em cartões: página inicial e janela do celular */
