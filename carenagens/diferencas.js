@@ -100,6 +100,7 @@ window.DIFERENCAS={
   paralama_dianteiro:["adesivo","Mesma forma nas fotos da peça. O código muda com a cor e o adesivo."]
  },
  'biz125-2011|biz125-2025':{
+  capa_farol:["mudou","O código é outro nos dois freios. Na 2025 a ES é tambor e a EX é disco."],
   paralama_dianteiro:["nao-conferido","Formas diferentes nas fotos. Falta confirmar o código da 2025."],
   escudo:["so-a","Na 2025 a frente tem três peças: o bico e um painel de cada lado."],
   bico:["so-b","Na 2011 a frente é uma peça só, o escudo."],
