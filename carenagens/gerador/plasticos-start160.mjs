@@ -24,7 +24,7 @@ export function tanqueStart(){
   for(const k in R){const [x,y,z]=R[k][12],o=k==='c'?[0,4.5]:k==='p'?[2,4]:[3.5,0];R[k].push([x+1.5,y+o[1],z?z+o[0]:0],[x+6.5,y+o[1],z?z+o[0]:0])}
   const g=linhas(R);
   const corpo=casco({...g,vincos:[[seq('k',0,12),1.5],[seq('l',0,12),2.6],[seq('v',0,13),2.6],[seq('w',0,14),2.6],[Object.keys(R).slice(0,-2).map(k=>k+'13'),2.6],[seq('s',4,12),2],[seq('p',5,9),1.6],[['c12','p12','h12','e12','s12','m12','k12','l12'],2.6]],nivel:3,espelha:true,aba:5,fio:0,fora:p=>[p[0]-690,p[1]-800,p[2]]});
-  return {corpo,tampa:bocal([790,960,0],uni([.2,1,0]))};
+  return {corpo,tampa:bocal([790,957,0],uni([.16,1,0]))};
 }
 
 /* ---------- Tampa lateral: face que sobe em ponta sob o tanque, linha em diagonal, painel de trás com dois rasgos ---------- */
@@ -58,8 +58,17 @@ export function caixaStart(){
   const f=[[537,555],[557,596],[609,649],[649,612],[643,575],[611,553]],z=[140,140,138,138,138,139],r=[[524,540],[545,604],[618,658],[668,614],[663,566],[624,534]],P={},F=[];
   f.forEach((p,i)=>{const j=(i+1)%6;P['f'+i]=[...p,z[i]+6];P['r'+i]=[...r[i],122];P['s'+i]=[...r[i],70];F.push(['f'+i,'f'+j,'r'+j,'r'+i],['r'+i,'r'+j,'s'+j,'s'+i])});P.o=[592,592,146];
   for(let i=0;i<6;i++)F.push(['f'+i,'f'+(i+1)%6,'o']);const anel=k=>[...seq(k,0,5),k+0];
-  const x=casco({pontos:P,faces:F,vincos:[[anel('f'),2.6],[anel('r'),2.6],...seq('f',0,5).map((a,i)=>[[a,'r'+i,'s'+i],2.2])],nivel:3,aba:0,fio:0,fora:p=>[p[0]-595,p[1]-595,p[2]-90]});
-  const b=new Malha().junta(x);return x.junta(cunha(b,[[552,584,0],[560,588,3],[622,576,0],[556,576,4]],3));
+  const x=casco({pontos:P,faces:F,vincos:[[anel('f'),4],[anel('r'),3.4],...seq('f',0,5).map((a,i)=>[[a,'r'+i,'s'+i],3.4])],nivel:3,aba:0,fio:0,fora:p=>[p[0]-595,p[1]-595,p[2]-90]});
+  const b=new Malha().junta(x);x.junta(cunha(b,[[557,596,3],[626,582,0],[609,571,0],[547,578,3]],3));
+  return {corpo:x,letras:letrasPGM(x)};
+}
+
+/* PGM-FI gravado na caixa: traços de letra inclinada, assentados na chapa */
+function letrasPGM(chapa){
+  const L={P:[[0,0,0,1],[0,1,.8,1],[.8,1,.8,.45],[.8,.45,0,.45]],G:[[.85,1,0,1],[0,1,0,0],[0,0,.85,0],[.85,0,.85,.5],[.85,.5,.45,.5]],M:[[0,0,0,1],[0,1,.5,.3],[.5,.3,1,1],[1,1,1,0]],'-':[[.1,.5,.3,.5]],F:[[0,0,0,1],[0,1,.85,1],[0,.52,.7,.52]],I:[[0,0,0,1]]},m=new Malha();let u=0;
+  const p=(a,b)=>{const x=562+a*5.6+b*1.9,y=582.6-(x-562)*.135+b*4.6;return [x,y,naChapa(chapa,[x,y])+.35]};
+  for(const c of 'PGM-FI'){for(const [a,b,d,e] of L[c]){const l=Math.hypot((d-a)*5.6,(e-b)*4.6),k=.62,nx=-(e-b)*4.6/l*k/5.6,ny=(d-a)*5.6/l*k/4.6,ex=(d-a)/l*.5,ey=(e-b)/l*.5;m.junta(grade((s,t)=>p(u+mix(a-ex,d+ex,s)+nx*(2*t-1),mix(b-ey,e+ey,s)+ny*(2*t-1)),6,2))}u+={M:1.5,I:.5,'-':.62}[c]||1.32}
+  return m;
 }
 
 /* ---------- Roda raiada: aro cromado, 36 raios cruzados e cubo largo de alumínio ---------- */
