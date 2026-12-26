@@ -54,7 +54,7 @@ function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l
 const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
 const daMoto=id=>orc.motos[id]||={ano:'',cor:''};
 /* A mesma cor pode ter um desenho por ano: vale a do ano escolhido, se houver */
-function pintaMoto(id){const m=orc.motos[id];if(!m?.cor||id!==carenagens.id)return;const l=modeloDe(id).cores.filter(c=>semAnos(c.nome)===m.cor),ano=m.ano.split('|')[1],c=l.find(c=>ano&&c.nome.includes(ano))||l[0];if(c&&c.id!==carenagens.est.cor)carenagens.pinta(c.id)}
+function pintaMoto(id){const m=orc.motos[id];if(!m?.cor||id!==carenagens.id)return;const l=modeloDe(id).cores.filter(c=>semAnos(c.nome)===m.cor),ano=m.ano.split('|')[1],c=l.find(c=>ano&&/\d{4}/.test(c.nome)&&anosDe(c.nome.replace(/^[^,]*,/,'')).includes(+ano))||l[0];if(c&&c.id!==carenagens.est.cor)carenagens.pinta(c.id)}
 /* A original é vendida por unidade, cada lado é uma linha. Na paralela, a carenagem de dois lados só vem em par: uma linha e um preço para os dois */
 const outroLado=it=>it.lado&&carenagens.itens.find(x=>x.id===it.id&&x.lado&&x.lado!==it.lado),emPar=it=>orc.tipo==='paralela'&&!PARALELA_POR_LADO.includes(it.id)&&carenagens.carenagem(it)&&!!outroLado(it);
 const nomeNovo=it=>emPar(it)?it.nome+', par':it.nomeLado;
