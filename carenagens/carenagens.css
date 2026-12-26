@@ -11,7 +11,12 @@ button:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
 main{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(90% 75% at 50% 45%,#fff,#e9ebed)}
 #palco{position:relative;flex:1;min-height:0}
 #tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
-#etiqueta{position:absolute;left:0;top:0;padding:6px 12px;color:#fff;font-weight:600;font-size:15px;white-space:nowrap;pointer-events:none;background:var(--tinta)}
+/* O nome da peça fica no espaço vazio ao lado da moto, com uma linha fina até ela, como na Elétrica */
+#etiqueta{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#etiqueta svg{position:absolute;inset:0;width:100%;height:100%}
+#etiqueta line{stroke:var(--tinta2);stroke-width:1.2}
+#etiqueta circle{fill:var(--tinta)}
+#etiqueta span{position:absolute;left:0;top:0;padding:2px 4px;font-weight:600;font-size:15px;white-space:nowrap}
 .barra{display:flex;flex-wrap:wrap;align-items:center;background:var(--papel);border-top:1px solid var(--linha);padding:10px 32px;gap:6px 28px}
 .barra>div{display:flex;gap:2px}
 .barra button{min-height:44px;font-size:15px;padding:0 11px;border:0;background:none;color:var(--tinta2);font-weight:500}
@@ -28,7 +33,7 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
 #ficha{border-bottom:1px solid var(--linha);display:grid;gap:10px;padding:28px 32px 22px}
 #ficha h2{font:600 var(--t-painel)/1.2 var(--titulo)}
 .fraco{color:var(--tinta2);font-size:14.5px}
-.grupo{color:var(--destaque);font-size:14px;font-weight:600}
+.grupo{color:var(--tinta2);font-size:14px;font-weight:600}
 #lista{display:grid;padding:8px 32px 32px;gap:0}
 #lista button{min-height:44px;padding:8px 12px;border:1px solid var(--linha);background:none;text-align:left;font-size:15px}
 #lista button[aria-current=true]{font-weight:600;background:var(--suave);box-shadow:inset 3px 0 0 var(--destaque)}
@@ -67,7 +72,8 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   #cores{flex-wrap:wrap}
   #cores{gap:0;margin-left:-8px}
   aside{overflow:visible}
-  #ficha .volta{display:none}
+  /* no celular o nome já está logo abaixo do 3D */
+  #etiqueta{display:none}
   #volta-topo:not([hidden])+#palco{scroll-margin-top:44px}
   .barra{padding:4px 16px;gap:0}
   #ficha{padding:22px 16px}
