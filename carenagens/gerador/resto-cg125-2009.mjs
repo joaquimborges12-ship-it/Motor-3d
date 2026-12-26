@@ -115,12 +115,11 @@ function traseira(add){
   for(const [k,y,x,xb,z] of R)[[0,0],[.42,.1],[.78,.48],[1,1]].forEach(([f,g],i)=>P[k+i]=[mix(x,xb,g),y,z*f]);
   P.f0=[-236,777,0];P.f1=[-234,776,33];P.f2=[-222,774,60];P.f3=[-184,775,79];
   const l=casco({pontos:P,faces:['ab','bc','cd','de','ef'].flatMap(([p,q])=>[0,1,2].map(i=>[p+i,p+(i+1),q+(i+1),q+i])),vincos:[[['a0','a1','a2','a3'],1.4]],cantos:{a3:1,f3:1,f2:.8},nivel:4,espelha:true,aba:6,fio:0,fora:()=>[-1,.1,.1]});
-  add('lanterna','lente_rubi_clara',l,50);add('lanterna_caixa','fundo_rubi',l.move(([x,y,z])=>[x+20+16*Math.max(0,1-(z/60)**2),y,z*.95]),50);
-  const em=(y,f,o)=>{let i=0;while(i<R.length-2&&R[i+1][1]>y)i++;const a=R[i],b=R[i+1],t=lim((a[1]-y)/(a[1]-b[1]),0,1),x=mix(a[2],b[2],t),xb=mix(a[3],b[3],t),z=mix(a[4],b[4],t),q=Math.abs(f);return [mix(x,xb,q<.42?q/.42*.1:q<.78?mix(.1,.48,(q-.42)/.36):mix(.48,1,(q-.78)/.22))+o,y,z*f]};
-  /* fundo vermelho por trás da lente inteira, também na volta do lado, para ela não clarear; por cima, frisos deitados no meio, os dois riscos em pé e os dois parafusos */
-  const dentro=([x,y,z],k)=>[x,y,z*k];
-  add('lanterna_refletor','fundo_rubi',grade((s,t)=>{const f=mix(-1,1,t);return dentro(em(mix(880,778,s),f,8),.965)},40,60),40);
-  add('lanterna_sombra','friso_rubi',J(...[0,1,2,3].map(i=>grade((s,t)=>em(847-i*6.4-4*s,mix(-.59,.59,t),5),2,30)),...LD.map(e=>grade((s,t)=>em(mix(874,797,s),e*mix(.605,.63,t),6),30,2)),...LD.map(e=>torno([0,0,0],[-1,0,0],[[0,2],[3,2],[4,0]],16).move(([x,y,z])=>{const q=em(826,e*.42,4);return [q[0]+x,q[1]+y,q[2]+z]}))),30);
+  add('lanterna','lente_rubi_clara',l,50);add('lanterna_caixa','fundo_rubi',J(l).move(([x,y,z])=>[x+2.6,mix(y,829,.004),z*.985]),50);
+  /* logo atrás da lente vai um fundo vermelho com a mesma curva dela, para ela não clarear; entre os dois, os frisos deitados do meio, os dois riscos em pé e os dois parafusos */
+  const larg=y=>{let i=0;while(i<R.length-2&&R[i+1][1]>y)i++;return mix(R[i][4],R[i+1][4],lim((R[i][1]-y)/(R[i][1]-R[i+1][1]),0,1))};
+  const naLente=(y,z,o)=>{let m=1e9;for(const [a,b,c] of l.t){const A=l.v[a],B=l.v[b],C=l.v[c],d=(B[2]-A[2])*(C[1]-A[1])-(C[2]-A[2])*(B[1]-A[1]);if(Math.abs(d)<1e-9)continue;const u=((z-A[2])*(C[1]-A[1])-(C[2]-A[2])*(y-A[1]))/d,w=((B[2]-A[2])*(y-A[1])-(z-A[2])*(B[1]-A[1]))/d;if(u>-1e-6&&w>-1e-6&&u+w<1+1e-6)m=Math.min(m,A[0]+u*(B[0]-A[0])+w*(C[0]-A[0]))}return [m+o,y,z]},em=(y,f,o)=>naLente(y,larg(y)*f,o);
+  add('lanterna_sombra','friso_rubi',J(...[0,1,2,3].map(i=>grade((s,t)=>em(847-i*6.4-4*s,mix(-.59,.59,t),1.3),2,30)),...LD.map(e=>grade((s,t)=>em(mix(872,797,s),e*mix(.605,.63,t),1.3),30,2)),...LD.map(e=>torno([0,0,0],[-1,0,0],[[0,2.4],[.8,2.4],[1.2,0]],16).move(([x,y,z])=>{const q=em(826+y,e*.42,1.8);return [q[0]+x,q[1],q[2]+z]}))),30);
   /* moldura preta em volta da lente, no fundo da boca da rabeta */
   const Pm=Object.fromEntries(Object.entries(P).map(([k,[x,y,z]])=>[k,[x+(k[0]==='f'?52:50),k[0]==='f'?y-16:835+(y-835)*1.13,z*1.11]]));
   add('lanterna_moldura','preto',casco({pontos:Pm,faces:['ab','bc','cd','de','ef'].flatMap(([p,q])=>[0,1,2].map(i=>[p+i,p+(i+1),q+(i+1),q+i])),cantos:{a3:1,f3:1},nivel:3,espelha:true,aba:6,fio:0,fora:()=>[-1,.1,.1]}),40);
