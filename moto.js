@@ -156,7 +156,11 @@ const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
 if(!id){
   // Sem motor no endereço: a entrada com as duas áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'))}
-  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/'})}
+  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/'});
+    // O orçamento que ficou esperando preço volta com um toque
+    let guardados=[];try{guardados=(JSON.parse(localStorage.getItem('motor3d-orcamentos'))||[]).filter(o=>o.itens.length)}catch(e){}
+    const primeiro=guardados[0],moto=primeiro?.itens.find(i=>i.moto)?.moto;
+    if(moto){const a=$('orc-guardado');a.href='carenagens/index.html?moto='+moto+'#orcamento';a.textContent=guardados.length>1?guardados.length+' orçamentos guardados':'Continuar o orçamento'+(primeiro.cliente?' de '+primeiro.cliente:'');a.hidden=false}}
   else $('entrada').hidden=false}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.

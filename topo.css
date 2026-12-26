@@ -49,6 +49,8 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 .volta svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Uma linha que leva a outra tela: a seta fina fica à direita */
 .seta-vai::after{content:"";flex:none;width:8px;height:8px;margin:0 6px 0 auto;border:solid var(--tinta2);border-width:2px 2px 0 0;transform:rotate(45deg)}
+/* Na escolha da moto: volta para o orçamento guardado */
+.guardado:not([hidden]){display:flex;align-items:center;min-height:52px;margin-bottom:22px;border:solid var(--linha);border-width:1px 0;color:inherit;font-weight:600;text-decoration:none}
 /* De uma página para a outra: a barra preta fica parada e o resto troca em 0,16 s */
 @view-transition{navigation:auto}
 ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation-duration:.16s}
