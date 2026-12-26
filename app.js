@@ -160,7 +160,11 @@ P.corrente.o.frustumCulled=false;
 /* ---------- Queima (queima.js) e borboleta ---------- */
 const ct=DIM.TILT?Math.cos(DIM.TILT*GR):.9659258,st=DIM.TILT?Math.sin(DIM.TILT*GR):.2588190;   // inclinação do cilindro
 const QUEIMA=window.criaQueima({T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st});
-const naQueima=()=>S.tela==='func'&&F.vista==='queima',cortado=()=>S.tela==='tempos'||naQueima();   // telas com o motor aberto ao meio
+const cortado=()=>S.tela==='tempos';   // tela com o motor aberto ao meio
+// Em Ligar o motor a queima aparece por dentro do motor transparente, com o clarão no pistão e nas válvulas.
+const mostraFogo=()=>S.tela==='func'&&F.vista==='dentro'&&F.ligado;let comFogo=false;   // comFogo: como a câmera está arrumada
+// Com o motor ligado, o que fica entre o olho e o cilindro também fica quase transparente, e o caminho do ar também.
+const NA_FRENTE=/^(coxim|prisioneiro|junta_c|pino_guia|tensor$|guia$|guia_corrente|corrente$|coroa$|cabo|rolete_guia|pino_rolete|arruela_cab|porca_cab|parafuso_lat|isolador|bracadeira|oring_isolador|coletor|oring_coletor|parafusos_coletor|junta_acionador|acionador_tensor|sensor_temperatura|arruela_eot|tb_corpo|tb_conexao|tb_suporte|corpo_carb|carburador)/;
 // A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete: ele sobe com a agulha e aperta a mola contra a tampa. O da Bros 150 KS é inclinado.
 const abreBorboleta=(()=>{let partes=null,mola,meio,topo,alto,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4(),SOBE=MOTO.pedalKS?19:9,INC=MOTO.pedalKS?17.25*GR:0,eixo=[0,-Math.sin(INC),Math.cos(INC)];
   const solta=l=>l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}}),anda=l=>{for(const {o,m} of l){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}};
@@ -229,7 +233,7 @@ const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S={tela:'inicio',
   tempos:{giro:20,roda:!parado,vel:60},
   pecas:{item:null,conj:null,noMotor:false},
-  func:{giro:0,ligado:false,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:1400,rot:1400,lento:200,real:true,marcha:0,pos:MOTO.cambio4?0:1,emb:0,pressa:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:0,passo:null,vista:'dentro',carga:0,
+  func:{giro:0,ligado:false,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:1400,rot:1400,lento:40,real:false,marcha:0,pos:MOTO.cambio4?0:1,emb:0,pressa:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:0,passo:null,vista:'dentro',carga:0,
     carc:0,vcarc:0,arranque:0,pegou:0,pisado:0,lado:1}};   // só na Biz: carcaça da embreagem centrífuga, partida elétrica e pedal
 const F=S.func, L=S.pecas;
 
@@ -343,19 +347,20 @@ function alvos(rapido){
   const t=cortado(),pc=S.tela==='pecas',v=F.vista;
   for(const id in P){const r=P[id];
     r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):r.inj?(!NO_MOTOR.has(id)||v==='cambio'&&!t?0:TAMPA_TAMBOR.has(id)&&(t||v!=='fechado')?.0:1):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
+    if(!pc&&!t&&mostraFogo()&&r.alvo===1&&NA_FRENTE.test(id))r.alvo=id==='corrente'||id==='coroa'?.35:.2;
     if(rapido)r.op=r.alvo;
     r.mat.clippingPlanes=t?comCorte:semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
     if(r.face)r.face.visible=t&&r.alvo>0;
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
   INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
-function aplicaOp(dt){const corta=cortado();QUEIMA.grupo.visible=corta;for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
+function aplicaOp(dt){const corta=cortado();QUEIMA.grupo.visible=corta;QUEIMA.vol.visible=mostraFogo();for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==(tr||!!r.frente)){r.mat.transparent=tr||!!r.frente;r.mat.needsUpdate=true}r.mat.depthWrite=!tr;
   r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!(corta&&r.fora)}}
 
 /* ---------- Câmera ---------- */
 // Direção de onde se olha, centro e raio, nas medidas do modelo.
-const VISTAS={tempos:{de:[1,-.1,.08],...MOTO.vistas.tempos},fechado:{de:[.8,-1,.45],...MOTO.vistas.motor},dentro:{de:[.8,-1,.45],...MOTO.vistas.motor},cambio:{de:[.75,1,.6],...MOTO.vistas.cambio},queima:{de:[1,-.1,.08],...MOTO.queima.vista}};
+const VISTAS={tempos:{de:[1,-.1,.08],...MOTO.vistas.tempos},fechado:{de:[.8,-1,.45],...MOTO.vistas.motor},dentro:{de:[.8,-1,.45],...MOTO.vistas.motor},cambio:{de:[.75,1,.6],...MOTO.vistas.cambio}};
 let viagem=null,raioPeca=100,girou=false;try{girou=localStorage.getItem('motor3d-girou')==='1'}catch(e){}
 function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ids)if(P[id])b.expandByObject(P[id].o);
@@ -377,13 +382,12 @@ const deOnde=q=>new T.Vector3(q[0],q[2],-q[1]);
 function poeCamera(suave,d,c,dist,min,max,y=0){
   cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=min;orb.maxDistance=max;
   if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
-// Queima: o cilindro de perto, no espaço que sobra embaixo da linha do ciclo.
-function enquadraQueima(suave,de){const v=VISTAS.queima,l=tela.clientWidth,h=tela.clientHeight,q=$(l<700?'ciclo':'por-cima'),alto=q.offsetTop+q.offsetHeight+6,baixo=l<700?58:20,fv=cam.fov*GR/2,
-    fh=Math.atan(Math.tan(fv)*l/h)*1.05,dist=v.r*(h<340?.68:1)/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh)),c=deOnde(v.c);
-  poeCamera(suave,(de||deOnde(v.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
+// Motor ligado: chega perto do cilindro, no espaço livre entre os botões.
+function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ['cilindro','cabecote'])b.expandByObject(P[id].o);
+  const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*.8,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
+  poeCamera(suave,(de||deOnde(VISTAS.dentro.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 function enquadra(suave,de){
-  if(naQueima()){enquadraQueima(suave,de);return}
-  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='func'){const c=$('por-cima');if(comFogo){enquadraFogo(suave,de,c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
   const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
@@ -455,7 +459,6 @@ function mostraFunc(){
   $('f-lento-v').textContent=num(F.lento)+' vezes';$('f-lento').setAttribute('aria-valuetext',num(F.lento)+' vezes mais devagar');$('lento-quanto').hidden=F.real;
   $('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
-  $('ciclo').hidden=$('c-nota').hidden=!naQueima();document.body.toggleAttribute('data-queima',naQueima());
   if(window.COMANDOS)COMANDOS.mostra()}
 function daPartida(){F.ligado=true;if(NO_PE&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
@@ -463,27 +466,7 @@ const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel()};
 $('f-devagar').onclick=()=>filme(!F.real);
 // Ao trocar a velocidade do filme, câmbio e motor mudam juntos.
 function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.vcarc*=k;F.w=n;mostraFunc()}
-// A queima só se vê devagar: entra em câmera lenta e, na saída, inclusive para outra tela, tudo volta à velocidade de antes.
-let antesDaQueima=null;
-function lentoNaQueima(){const q=naQueima();if(q===!!antesDaQueima)return;
-  if(q){antesDaQueima=[F.real,F.lento];F.real=false;F.lento=120}else{[F.real,F.lento]=antesDaQueima;antesDaQueima=null}
-  $('f-lento').value=F.lento;ajustaVel()}
-$('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista];F.vista=b.dataset.v;lentoNaQueima();mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c)enquadra(true)};
-
-/* ---------- Vista Queima: o nome do momento e a linha do ciclo ---------- */
-function momento(g,k,corrido){
-  if(!F.ligado)return['Motor parado','Ligue para ver a queima.'];
-  if(k.corta&&(corrido||g>k.faisca&&g<k.esc[0]))return['Sem queima','Acelerador solto: o bico não solta gasolina.'];
-  if(corrido)return['Tempo real',num(F.rot*F.ritmo/120)+' queimas por segundo.'];
-  if(g<k.adm[1]-20||g>=712)return['Admissão','O pistão desce e puxa ar com gasolina.'];
-  if(g<k.faisca)return['Compressão','O pistão sobe e aperta a mistura.'];
-  if(g<k.faisca+8)return['Faísca','A vela acende a mistura.'];
-  if(g<k.esc[0])return['Queima',g<360?'A chama cresce e o pistão termina de subir.':'Os gases quentes empurram o pistão.'];
-  return['Escape',g<Math.max(540,k.esc[0]+45)?'A válvula abre e os gases saem com força.':'O pistão sobe e empurra o resto.']}
-function poeCiclo(corrido){const g=mod(F.giro,720),k=QUEIMA.marcos(),[nome,texto]=momento(g,k,corrido),pc=x=>limita(x/7.2,0,100)+'%',poe=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
-  poe('c-nome',nome);poe('c-texto',texto);
-  $('c-agora').hidden=corrido;$('c-agora').style.left=pc(g);$('c-vela').hidden=k.corta;$('c-vela').style.left=pc(k.faisca);
-  const b=$('c-bico');b.hidden=!k.gasolina;if(k.gasolina){b.style.left=pc(k.gasolina[0]);b.style.right=100-parseFloat(pc(k.gasolina[1]))+'%'}}
+$('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista],fogo=comFogo;F.vista=b.dataset.v;comFogo=mostraFogo();mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c||fogo!==comFogo)enquadra(true)};
 
 /* ---------- Tela 4: peças, com fotos ----------
    Primeiro a parte do motor, depois as peças dela. As fotos ficam na pasta fotos, com o nome da peça no 3D. */
@@ -602,7 +585,7 @@ const VOLTA=$('volta-topo');
 function poeVolta(){const b=[...document.querySelectorAll('.painel .volta')].find(x=>!x.closest('[hidden]'));VOLTA.hidden=!b;if(b){VOLTA.lastElementChild.textContent=b.textContent;VOLTA.onclick=()=>b.click()}}
 function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
   const plana=t==='pecas'&&!L.item||!!(ex&&ex.semMotor&&ex.semMotor()),semMotor=t==='inicio'||plana;
-  abreBorboleta(0);lentoNaQueima();document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
+  abreBorboleta(0);comFogo=mostraFogo();document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
   $('inicio').hidden=t!=='inicio';$('conteudo').hidden=t==='inicio';
   for(const k of TELAS)$('painel-'+k).hidden=k!==t;
   marcaMenu(t);
@@ -646,8 +629,16 @@ tela.addEventListener('keydown',e=>{if(S.tela==='func'&&tela.dataset.mouse)retur
 /* ---------- Relógio ---------- */
 // O acelerador chega à borboleta e à queima com um pequeno atraso. Acima de 1.400 graus por segundo não dá para ver cada queima: vira um brilho parado.
 function poeCarga(dt){const alvo=$('f-acel').value/100;F.carga+=(alvo-F.carga)*(1-Math.exp(-dt/.12));if(Math.abs(alvo-F.carga)<(alvo?.004:.04))F.carga=alvo;abreBorboleta(F.carga);
-  if(naQueima()){const corrido=F.w>1400;QUEIMA.poe(F.giro,{rpm:F.rot*F.ritmo,carga:F.carga,corrido,ligado:F.ligado});poeCiclo(corrido)}}
+  // Ao ligar e desligar, a câmera chega perto e volta sem mudar de lado.
+  if(mostraFogo()!==comFogo){comFogo=!comFogo;alvos();enquadra(true,cam.position.clone().sub(orb.target))}
+  const luz=comFogo?QUEIMA.poeDentro(F.giro,{rpm:F.rot*F.ritmo,carga:F.carga,corrido:F.w>1400,ligado:F.ligado,tempo:tempoFogo+=dt}):0;
+  ilumina(luz)}
+// A chama clareia as peças em volta dela. A peça tocada fica com a cor de selecionada.
+function ilumina(luz){if(luz||luzAntes)for(const id of ILUMINA){if(marcada&&marcada.id===id)continue;const m=P[id].mat;m.emissive.set(luz?'#ff6a10':0);m.emissiveIntensity=luz*(BRILHO[id]||.7)}luzAntes=luz}
+const BRILHO={pistao:.16,vela:.15};
+let tempoFogo=0,luzAntes=0;const ILUMINA=['pistao','anel1','anel2','valvula_adm','valvula_esc','vela'].filter(id=>P[id]);
 function passo(dt,semDesenho){let de=null;
+  if(S.tela!=='func')luzAntes=0;   // ao trocar de tela, alvos() já devolve a cor das peças
   if(S.tela==='inicio'||document.body.classList.contains('partes')){poeSom();return}
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);abreBorboleta(.5);QUEIMA.poe(Q.giro,{rpm:4000,carga:.5})}
   else if(S.tela==='pecas')poeMotor(0);
