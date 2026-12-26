@@ -4,7 +4,7 @@
 window.criaInjecao=function(app){
 'use strict';
 const {T,motor,P,S,cam,tela,limita,cria,parado}=app,$=id=>document.getElementById(id);
-const CARB=window.MOTO.id==='100', BIZ=window.MOTO.id==='125';
+const CARB=!!window.MOTO.carburador, BIZ=window.MOTO.id==='125';
 
 /* ---------- Para onde cada peça vai quando o conjunto é desmontado, em mm: [esquerda, para trás, para cima] ---------- */
 const SAI=CARB?{
@@ -25,13 +25,13 @@ const SAI=CARB?{
   sensor_tp:[34,44,8],oring_mistura:[0,46,34],mola_mistura:[0,48,46],parafuso_mistura:[0,50,62],suporte_cabo_acel:[-22,34,46],parafuso_sup_cabo:[-22,30,68]};
 
 /* ---------- Itens da lista ---------- */
-const ITENS=window.INJ_ITENS,porId={},itemDaPeca={};
-for(const x of ITENS){x.lista=x.ids.split(' ');porId[x.id]=x}
-// A peça tocada abre o item mais específico (o que tem menos peças).
-for(const x of [...ITENS].sort((a,b)=>b.lista.length-a.lista.length))if(!x.motor)for(const k of x.lista)itemDaPeca[k]=x;
+const ITENS=window.INJ_ITENS,itemDaPeca={};
+for(const x of ITENS)x.lista=x.ids.split(' ');
+// A peça tocada abre o item mais específico (o que tem menos peças). Item com "parte" divide a peça com outro, que abre no lugar dele.
+for(const x of [...ITENS].sort((a,b)=>b.lista.length-a.lista.length))if(!x.motor&&!x.parte)for(const k of x.lista)itemDaPeca[k]=x;
 
 /* ---------- O que aparece ---------- */
-const J={modo:'inteiro',item:null,explode:0};
+const J={modo:'inteiro',item:null,explode:0,aba:'pecas'};
 const corte=[new T.Plane(new T.Vector3(-1,0,0),-.005)],nada=[];
 const noMotor=()=>!!J.item&&!!J.item.motor;   // sensores que ficam longe do corpo do acelerador aparecem no motor inteiro
 function alvos(){const sel=J.item&&new Set(J.item.lista),cor=J.modo==='corte'&&!noMotor();
@@ -56,33 +56,19 @@ const vista=()=>({de:noMotor()?J.item.motor:VISTA[J.modo],pronto(mede){separa(al
 /* ---------- Nomes ao lado do 3D (nomes.js) ---------- */
 const ancora=k=>{const o=P[k].o;o.geometry.computeBoundingBox();return{r:P[k],o,p:o.geometry.boundingBox.getCenter(new T.Vector3())}};
 const TITULO=CARB?'Carburador':'Corpo do acelerador';
-const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:TITULO,estado:()=>({modo:noMotor()?'motor':J.modo,item:J.item}),ancoras:x=>x.lista.map(ancora),
+const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:TITULO,estado:()=>({modo:noMotor()?'motor':J.modo,item:J.item,aba:J.aba}),ancoras:x=>x.lista.map(ancora),
   nomes:CARB?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
-    ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['parafusos','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],
+    ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],
     ['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('afogador'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
   :BIZ?[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['unidade','Unidade de sensores',ancora('unidade_sensores'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'inteiro solto corte'],
     ['conexao','Conexão da gasolina',ancora('junta_injetor'),'inteiro solto'],['lenta','Parafuso da marcha lenta',ancora('parafuso_ar_lenta'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
   :[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['tp','Sensor TP',ancora('sensor_tp'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'solto corte'],
     ['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],['conexao','Conexão da gasolina',ancora('junta_injetor'),'solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]});
 
-/* ---------- Painel ---------- */
-const botoes=[...$('i-modos').children];
-for(const b of botoes)b.onclick=()=>{J.modo=b.dataset.m;J.item=null;atualiza(true)};
-const caixaL=$('i-lista');for(const x of ITENS){const li=cria('li',caixaL),b=cria('button',li,x.n);b.type='button';b.onclick=()=>escolhe(J.item===x?null:x);x.li=li;x.b=b}
-NOMES.numera();
-const ficha=cria('div',null,null,'ficha');
-function atualiza(camera){for(const b of botoes)b.setAttribute('aria-pressed',b.dataset.m===J.modo);
-  NOMES.diz(J.item?J.item.n:'');mostraFicha();alvos();app.aplicaOp();if(camera)app.enquadra(true)}
-function mostraFicha(){const x=J.item;for(const i of ITENS)i.b.setAttribute('aria-expanded',i===x);ficha.remove();if(!x)return;ficha.replaceChildren();cria('p',ficha,x.t);
-  if(x.dados){const d=cria('dl',ficha,null,'leituras');for(const [a,b] of x.dados){const l=cria('div',d);cria('dt',l,a);cria('dd',l,b)}}
-  const par=(t,v,c)=>{if(!v)return;const p=cria('p',ficha,null,c||'');cria('b',p,t+' ');p.append(v)};
-  par('Se falhar:',x.falha);par('Cuidado:',x.cuidado,'cuidado');x.li.append(ficha)}
-function escolhe(x){const antes=J.modo,longe=noMotor();J.item=x;
-  if(x&&J.modo==='corte'&&x.lista.every(k=>P[k].fora))J.modo='inteiro';   // no corte, o que fica do outro lado não aparece
-  atualiza(J.modo!==antes||longe!==noMotor());
-  if(x)requestAnimationFrame(()=>{const palco=document.querySelector('.palco'),painel=document.querySelector('.painel'),cel=getComputedStyle(palco).position==='sticky',topo=cel?palco.offsetHeight+8:painel.getBoundingClientRect().top+8;
-    (cel?window:painel).scrollBy({top:x.li.getBoundingClientRect().top-topo,behavior:parado?'auto':'smooth'})})}
+/* ---------- Painel (injecao-painel.js) ---------- */
+const PAINEL=window.criaPainelInjecao(app,{J,nomes:NOMES,alvos,longe:noMotor,
+  ajeita(x){if(J.modo==='corte'&&x.lista.every(k=>P[k].fora))J.modo='inteiro'}}),escolhe=PAINEL.escolhe;   // no corte, o que fica do outro lado não aparece
 
 return{J,Q:{},alvos,arruma,escolhe,vista,nomes:NOMES.poe,livre:NOMES.livre,mira:NOMES.mira,passo,
-  entra(){atualiza(false)},
+  entra(){PAINEL.atualiza(false)},
   toca(p){const x=p&&itemDaPeca[p.id];if(x)escolhe(x);else if(p&&p.n&&p.id in SAI)NOMES.diz(p.n);else if(J.item)escolhe(null)}}};
