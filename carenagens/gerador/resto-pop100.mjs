@@ -31,5 +31,6 @@ function capa(){
     placa([[180,382],[440,376],[440,316],[180,318]],-107,-101,{passo:12,ch:3}),parafuso([262,344,-106],[0,0,-1],7,5));
 }
 export const pop100=()=>({combi:false,medida:{caboFim:[[965,735,-50],[915,765,-46],[870,790,-44]],pivo:[433,298],amort:[[108,612,118],[14,296,106]],motor:[640,282,'motor-modelo-100.js'],pinhao:[540,287],
-  mexe:id=>corpo.test(id)?doCorpo:maos.test(id)?dasMaos:/escape/.test(id)&&id!=='flange_escape'?doEscape:id==='pedal_marcha'?doMotor:null},
+  /* chapa da buzina menor, para não atravessar a saia do para-lama */
+  mexe:id=>/^chapa_buzina/.test(id)?p=>{const q=doCorpo(p);return [mix(920,q[0],q[0]>920?.5:.85),mix(481,q[1],.8),q[2]-3]}:/^buzina/.test(id)?p=>{const q=doCorpo(p);return [mix(920,q[0],.85),mix(481,q[1],.85),q[2]]}:corpo.test(id)?doCorpo:maos.test(id)?dasMaos:/escape/.test(id)&&id!=='flange_escape'?doEscape:id==='pedal_marcha'?doMotor:null},
   troca:{cabos:['borracha',J(...[1,-1].flatMap(s=>[[0,4.2],[1,3.4]].slice(0,s>0?2:1).map(([k,r])=>tubo([[818,978-k*6,(218-k*8)*s],[856,944-k*8,168*s],[868,894-k*6,(112-k*8)*s],[861,846,(66-k*8)*s],[861,808,(42-k*8)*s],[868,765,(34-k*8)*s]],r,{lados:10,passo:10})))),70],capa_corrente:null,para_barro:['preto_fosco',capa(),36],capa_interna_d:null,capa_interna_e:null,...(p=>({protetor_escape:['cromo',p.pele,32],protetor_fundo:['preto',p.fundo,40],protetor_barra:['cromo',p.barra,40],paraf_protetor:['zinco',parafusosProtetor(),30]}))(protetorCromado())}});

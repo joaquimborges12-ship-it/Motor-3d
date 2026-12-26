@@ -112,7 +112,7 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
    add('caixa_ar','preto_fosco',casco({pontos:P,faces:F,espelha:true,nivel:3,aba:0,fio:0,fora:p=>[p[0]-748,p[1]-405,p[2]],vincos:[[[...k.map(n=>n+'1'),'a1'],2],[[...k.map(n=>n+'2'),'a2'],2]]}),36);
    add('mangueira_ar','borracha',J(tubo([[716,410,0],[660,436,0],[600,456,0],[540,476,0]],24,{lados:22,passo:8}),...Array.from({length:9},(_,i)=>torno([mix(690,570,i/8),mix(423,467,i/8),0],[-.94,.34,0],[[22,-3],[27,0],[22,3]],24))),40)}
   add('miolo','preto_fosco',J(placa([...(medida.topoMiolo||[[700,560],[930,820],[1010,840]]),[1060,700],[930,560],[800,470],[660,490]],-46,46,{ch:12}),placa([[300,600],[640,570],[660,470],[560,440],[420,470],[300,520]],-52,52,{ch:12}),...(novo?[placa([[430,470],[650,480],[668,430],[640,386],[560,350],[486,350],[440,400]],-46,46,{ch:10})]:[])),36);
-  if(novo)add('fiacao','borracha',J(tubo([[600,470,58],[590,420,66],[610,380,74],[640,356,80]],3.2,{lados:8,passo:8}),tubo([[560,470,62],[530,420,72],[520,370,86],[536,336,98]],3.6,{lados:8,passo:8}),tubo([[690,450,54],[676,400,62],[690,360,66]],3,{lados:8,passo:8})),60);
+  if(novo)add('fiacao','borracha',J(tubo([[600,470,58],[592,420,66],[606,376,62],[616,350,50],[618,322,40]],3.2,{lados:8,passo:8}),tubo([[560,470,62],[530,420,72],[520,370,86],[536,336,98]],3.6,{lados:8,passo:8}),tubo([[690,450,54],[682,416,60],[694,390,46],[716,386,20]],3,{lados:8,passo:8})),60);
   /* capa de dentro da frente: une a lateral à coluna, com a buzina redonda e a trava da chave */
   for(const s of LD){const l=[[1040,628],[1010,560],[972,470],[944,430],[886,440],[872,480],[892,520],[930,560],[980,600],[1024,634]];
     add('capa_interna'+(s>0?'_d':'_e'),'pintura2',placa(l,s>0?50:-56,s>0?56:-50,{passo:14,ch:3}),36);
@@ -142,8 +142,8 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
     add('corrente','aco_escuro',co,30)}
 
   /* ---------- Motor ---------- */
-  const pecasMotor=motor(...G.motor).filter(p=>!/pedal$|pedal_partida/.test(p.id)&&(p.id='r_'+p.id.replace(/^r_/,''),true)).filter(p=>!(novo&&/^r_motor_(vela|cilindro|cabecote|tampa_cabecote|porca_cab|parafuso_lat|parafuso_limitador|isolador)/.test(p.id)));
-  if(novo)topoMotor(G.motor).forEach(([id,...p])=>out.push(poe('r_'+id,...p)));
+  const pecasMotor=motor(...G.motor).filter(p=>!/pedal$|pedal_partida/.test(p.id)&&(p.id='r_'+p.id.replace(/^r_/,''),true)).filter(p=>!(/^r_motor_(vela|cilindro|cabecote|tampa_lateral$|tampa_cabecote|porca_cab|parafuso_lat|parafuso_limitador|isolador)/.test(p.id)));
+  topoMotor(G.motor,{frente:novo?1:.9}).forEach(([id,...p])=>out.push(poe('r_'+id,...p)));
 
   /* ---------- Escapamento com o protetor de dois rasgos ---------- */
   const v16=novo?'_v16':'';

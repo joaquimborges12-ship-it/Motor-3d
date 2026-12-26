@@ -3,8 +3,8 @@
 import {tubo,torno,placa,grade,contorno,parafuso,mix,lim,soma,uni,Malha,cil,circulo} from './geo.mjs';
 const J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m};
 /* s: ao longo do cilindro a partir do virabrequim; h: para cima dele; z: para a direita da moto */
-export function topoMotor([cx,cy],{inclina=9.7}={}){
-  const c=Math.cos(inclina*Math.PI/180),n=Math.sin(inclina*Math.PI/180),P=(s,h,z)=>[cx+s*c-h*n,cy+s*n+h*c,z],D=(s,h,z)=>[s*c-h*n,s*n+h*c,z],L=P;
+export function topoMotor([cx,cy],{inclina=9.7,frente=1}={}){
+  const c=Math.cos(inclina*Math.PI/180),n=Math.sin(inclina*Math.PI/180),P=(S,h,z)=>{const s=S>144?144+(S-144)*frente:S;return [cx+s*c-h*n,cy+s*n+h*c,z]},D=(s,h,z)=>[s*c-h*n,s*n+h*c,z],L=P;
   /* seção: retângulo de cantos redondos; d é a metade para baixo, a para cima, e a esquerda, r a direita */
   const sec=(b,a,e,r,q,t)=>{const g=t*2*Math.PI,x=Math.cos(g),y=Math.sin(g),p=2/q,X=Math.sign(x)*Math.abs(x)**p,Y=Math.sign(y)*Math.abs(y)**p;return [mix(-b,a,(Y+1)/2),mix(-e,r,(X+1)/2)]};
   const corpo=(l,lados=72)=>{const an=l.flatMap(([s,b,a,e,r,q=5])=>[[s,b,a,e,r,q]]);const m=grade((u,t)=>{const k=an[Math.round(u*(an.length-1))],[h,z]=sec(...k.slice(1),1-t);return P(k[0],h,z)},an.length-1,lados);const f=(k,inv)=>{const g=grade((u,t)=>{const [h,z]=sec(...k.slice(1),1-t);return P(k[0],h*u+(1-u)*(k[2]-k[1])/2,z*u+(1-u)*(k[4]-k[3])/2)},1,lados);if(inv)g.t=g.t.map(t=>[t[0],t[2],t[1]]);return g};return J(m,f(an[0],true),f(an.at(-1)))};

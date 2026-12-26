@@ -45,20 +45,6 @@ export function visor(){
   const f=faces('c0 c1 m1 m0,c1 c2 m2 m1,c2 c3 m3 m2,c3 c4 m4 m3,m0 m1 r1 r0,m1 m2 r2 r1,m2 m3 r3 r2,m3 m4 r4 r3');
   return casco({pontos:p,faces:f,espelha:true,nivel:4,aba:3,fio:.8,fora:()=>[1,.6,0],cantos:{r0:.6,r1:.8,r2:1,r4:2.4},vincos:[],uv:([x,y,z])=>[z,1100-y]});
 }
-/* Tampa preta do painel, atrás do visor, com o velocímetro quadrado do lado esquerdo e a chave no direito */
-export function painel(poe){
-  const p=pts(`a0 1002,972,0; a1 1000,965,58; a2 1004,934,92; b0 985,918,0; b1 984,917,60; b2 996,900,105; c0 935,868,0; c1 936,866,66; c2 958,846,116; d0 868,822,0; d1 872,820,44; d2 912,806,108`);
-  const f=[];for(const [i,l] of ['a','b','c'].entries())for(const j of [0,1])f.push([l+j,l+(j+1),'bcd'[i]+(j+1),'bcd'[i]+j]);
-  poe('painel','preto',casco({pontos:p,faces:f,espelha:true,nivel:3,aba:3,fora:()=>[-.6,1,0],cantos:{a2:1,d2:9},vincos:[[['b0','b1','b2'],1]]}),36);
-  const o=[958,892,-28],u=uni([-50,-50,0]),n=uni([-.707,.707,0]),P=(a,b,h)=>[o[0]+u[0]*b+n[0]*h,o[1]+u[1]*b+n[1]*h,o[2]+a];
-  poe('velocimetro_aro','preto_brilho',placa(contorno([[-48,-30],[48,-30],[40,36],[-40,36]],12),2,9,{ch:2,passo:20}).move(q=>P(q[0],q[1],q[2])),34);
-  poe('velocimetro_vidro','preto_brilho',placa(contorno([[-42,-25],[42,-25],[35,31],[-35,31]],9),9,10,{ch:.4,passo:20}).move(q=>P(q[0],q[1],q[2])),34);
-  /* mostrador: arco, riscos, hodômetro e ponteiro */
-  const G=Math.PI/180,arco=(r,a,b,g)=>tubo(Array.from({length:25},(_,i)=>{const t=mix(a,b,i/24)*G;return P(-r*Math.cos(t),15-r*Math.sin(t),10.3)}),g,{lados:6,passo:3}),risco=(t,a,b,g)=>tubo([a,b].map(r=>P(-r*Math.cos(t*G),15-r*Math.sin(t*G),10.3)),g,{lados:6});
-  poe('velocimetro_escala','leitoso',J(arco(28,-22,202,1.3),arco(16,0,180,.5),...Array.from({length:11},(_,i)=>risco(i*18,28,i%2?31:34,i%2?.4:.7)),...[[-9,5],[-9,11],[9,11],[9,5]].map((p,i,l)=>{const q=l[(i+1)%4];return tubo([P(p[0],p[1],10.3),P(q[0],q[1],10.3)],.35,{lados:6})})),40);
-  poe('velocimetro_ponteiro','vermelho',J(tubo([P(-30,16,11),P(7,15,11)],.9,{lados:8})),40);
-  const c=[948,884,66];poe('chave','preto_brilho',J(torno(c,n,[[19,-2],[19,8],[16,11],[0,11]],30)),34);poe('chave_miolo','zinco',torno(soma(c,n,11),n,[[9,0],[8,1.5],[0,1.5]],24),34);
-}
 /* ---------- Queixo preto embaixo do farol, por dentro da beira da lateral ---------- */
 export function queixo(){
   const p=pts(`a0 1164,712,0; a1 1156,710,40; a2 1132,714,63; b0 1184,706,0; b1 1168,703,46; b2 1137,707,69; c0 1150,676,0; c1 1130,672,52; c2 1084,680,79; d0 1080,640,0; d1 1066,640,54; d2 1018,642,92; e0 1005,590,0; e1 994,592,50; e2 948,598,96; g0 960,540,0; g1 950,545,46; g2 905,556,96`);
@@ -83,7 +69,7 @@ export function paralama(){
   const cima=casco({pontos:p,faces:f,espelha:true,nivel:4,aba:4,fio:.8,fora:()=>[.3,1,0],uv:([x,y,z])=>[x,500+200*Math.atan2(z,y-470)],cantos:{e0:1.6,e2:1.8,e3:1.6,c7:1},vincos:[[['m0','m1'],1.4],[['m1','x','e2'],2.2],[['m1','m2','m3','m4'],1],[['k3','k4','k5','k6','k7'],1.3]]});
   const tras=trilho([[1010,640,0],[958,572,0],[921,508,0],[897,428,0],[891,350,0],[899,285,0],[918,259,0]]),fr=trilho([[1046,612,56],[1008,545,58],[985,507,58],[970,460,57],[950,364,54],[937,314,46],[920,261,14]]);
   const lar=curva([[0,56],[.4,58],[.75,54],[.88,44],[.96,26],[1,8]]),P=(s,t,d=0)=>{const a=mix(-1,1,t),g=a*Math.PI/2,k=(1-Math.cos(g))**1.7,q=tras(s),r=fr(s),w=lar(s);return [mix(q[0],r[0],k)-d,mix(q[1],r[1],k),Math.sign(g)*w*Math.abs(Math.sin(g))**.82]};
-  const m=J(cima,grade((s,t)=>P(s,1-t),60,50),grade((s,t)=>{const o=P(s,t),e=1-Math.abs(2*t-1)**10;return [o[0]+2.5*e,o[1],o[2]*(1-.03*e)]},60,50));
+  const m=J(cima,grade((s,t)=>P(s,1-t),60,50),grade((S,t)=>{const s=S*.86,o=P(s,t),e=1-Math.abs(2*t-1)**10;return [o[0]+2.5*e,o[1],o[2]*(1-.08*e)]},60,50));
   for(let i=0;i<4;i++){const s0=.55+i*.05;m.junta(grade((u,v)=>P(mix(s0,s0+.036,u),mix(.75,.25,v),1+7*Math.sin(Math.PI*u**.7)*Math.min(1,Math.sin(Math.PI*v)*4)),8,24))}
   return m;
 }

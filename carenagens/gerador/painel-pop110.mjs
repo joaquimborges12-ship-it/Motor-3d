@@ -15,9 +15,10 @@ export function painel110(poe){
   const saia=grade((s,t)=>{const n=FORA.length,g=t*n,i=Math.floor(g)%n,f=g-Math.floor(g),p=FORA[i],q=FORA[(i+1)%n],k=1-.05*s;return noPainel(mix(p[0],q[0],f)*k,mix(p[1],q[1],f)*k,-2-26*s)},3,160);
   poe('painel_moldura','textura_cg',J(chapa(FORA,-6,0),chapa(dentroDe(FORA,10),-2,2.4,1.6),saia),32);
   /* aba de cima: sai da moldura e encosta por dentro do visor */
-  const borda=[[121,8],[119,30],[93,55],[62,53],[57,47],[0,47]],vis=[[962,884,124],[981,906,125],[981,936,110],[1003,948,80],[1012,949,64],[1040,944,0]];
+  const borda=[[121,8],[119,30],[93,55],[62,53],[57,47],[0,47]],vis=[[962,884,124],[981,906,125],[981,936,110],[1003,948,80],[1009,948,64],[1029,945,34],[1036,943.5,0]];
   const pega=(l,x)=>{const n=l.length-1,g=lim(x)*n,i=Math.min(n-1,Math.floor(g)),f=g-i;return l[i].map((v,e)=>mix(v,l[i+1][e],f))};
-  poe('painel_aba','textura_cg',grade((s,t)=>{const l=t<.5?1:-1,x=1-Math.abs(1-2*t),a=pega(borda,x),A=noPainel(a[0],a[1],-3),B=pega(vis,x),y=Math.sin(Math.PI*s)*-6*x;return [mix(A[0],B[0],s),mix(A[1],B[1],s)+y,l*mix(A[2],B[2],s)]},10,80),40);
+  poe('painel_aba_friso','preto_brilho',tubo([...vis.map(p=>[...p]),...vis.slice(0,-1).reverse().map(p=>[p[0],p[1],-p[2]])],2.2,{lados:12,passo:6}),50);
+  poe('painel_aba','textura_cg',grade((s,t)=>{const l=t<.5?1:-1,x=1-Math.abs(1-2*t),a=pega(borda,x),A=noPainel(a[0]*.985,a[1]-3,-1.2),B=pega(vis,x),y=Math.sin(Math.PI*s)*-6*x;return [mix(A[0],B[0],s),mix(A[1],B[1],s)+y,l*mix(A[2],B[2],s)]},10,80),40);
   /* mostrador: fundo desenhado, moldura da lente e vidro */
   const inv=l=>l;
   poe('mostrador','preto',poli(L,2.9,(z,b)=>[z-DZ,-b]),30);
@@ -31,11 +32,14 @@ export function painel110(poe){
   /* chave: copo preto, miolo de metal e o corte */
   const k=[78,3],n=[-R2,R2,0],o=noPainel(...k,2);
   poe('chave_copo','preto_brilho',torno(o,n,[[20,-2],[20,5],[18.6,6.6],[15.6,6.6],[14.5,4.4],[0,4.4]],48),32);
-  poe('chave_miolo','zinco',torno(o,n,[[12.2,4],[12.2,7],[11.4,7.8],[0,7.8]],40),32);
-  poe('chave_corte','furo',J(placa([[-1.3,-6.5],[1.3,-6.5],[1.3,6.5],[-1.3,6.5]],9.7,10,{passo:9,ch:.05}).move(q=>noPainel(k[0]+q[0],k[1]+q[1],q[2]))),30);
+  poe('chave_miolo','zinco',torno(o,n,[[14.4,4],[14.4,5.6],[13,6.4],[11,6.4],[10.6,5]],40),32);
+  poe('chave_corte','preto',J(torno(o,n,[[10.6,4],[10.6,6.4],[9.8,7.2],[0,7.2]],36),placa(contorno([[-2.6,-10],[2.6,-10],[3.2,0],[2.6,10],[-2.6,10],[-3.2,0]],2),9,16,{passo:6,ch:1}).move(q=>noPainel(k[0]+q[0],k[1]+q[1],q[2]))),30);
   /* plaquinha lisa no lugar do emblema e o texto em relevo */
-  poe('painel_plaquinha','zinco',placa(contorno([[31,-8.5,1],[52,-8.5,1],[50,8.5,1],[29,8.5,1]],2),2,3.6,{passo:6,ch:.6}).move(q=>noPainel(...q)),32);
-  poe('painel_texto','textura_cg',poli([[50,20],[100,20],[100,34],[50,34]],2.7,(z,b)=>[z,-b]),30);
+  poe('painel_plaquinha','aco_escuro',placa(contorno([[31,-8.5,1],[52,-8.5,1],[50,8.5,1],[29,8.5,1]],2),2,3.6,{passo:6,ch:.6}).move(q=>noPainel(...q)),32);
+  /* PGM-FI em relevo: só as letras, no mesmo preto da moldura */
+  const LET={P:[[[0,0],[0,1],[.8,1],[1,.85],[1,.6],[.8,.45],[0,.45]]],G:[[[1,.82],[.8,1],[.2,1],[0,.8],[0,.2],[.2,0],[1,0],[1,.48],[.55,.48]]],M:[[[0,0],[0,1],[.5,.35],[1,1],[1,0]]],'-':[[[.1,.48],[.9,.48]]],F:[[[0,0],[0,1],[1,1]],[[0,.52],[.8,.52]]],I:[[[.4,0],[.4,1]]]};
+  let u=54;const letras=[];for(const ch of 'PGM-FI'){const w=ch==='M'?7:ch==='I'?2:ch==='-'?4:5.6;for(const l of LET[ch])for(let i=0;i+1<l.length;i++)letras.push(cil(...[l[i],l[i+1]].map(([x,y])=>noPainel(u+x*w+y*2,23+y*7.6,2.5)),.75,6));u+=w+2.2}
+  poe('painel_texto','preto_brilho',J(...letras),40);
 }
 /* Fundo escuro embaixo do painel e entre as laterais: por cima não se vê o farol nem o chão */
 export function fechaVao(){
@@ -44,8 +48,8 @@ export function fechaVao(){
     grade((s,t)=>[mix(1075,1062,s),mix(800,905,s),mix(92,62,s)*A(1-t)],10,20));
 }
 /* Suportes do guidão: duas abraçadeiras com dois parafusos, na mesa que vem da coluna */
-export function suporteGuidao(){
-  const bar=[883,830],q=[.55,-.835];/* direção da coluna, para baixo */
+export function suporteGuidao(bar=[883,830]){
+  const q=[.55,-.835];/* direção da coluna, para baixo */
   const P=(a,b,z)=>[bar[0]+a*.835+b*.55,bar[1]+a*.55-b*.835,z];
   const corpo=J(...[1,-1].map(s=>J(caixa([0,0,0],[46,24,24],5).move(p=>P(p[0],14+p[1],40*s+p[2])),caixa([0,0,0],[46,15,24],5).move(p=>P(p[0],-11+p[1],40*s+p[2])))),caixa([0,0,0],[52,13,112],4).move(p=>P(p[0],32+p[1],p[2])),torno(P(0,38,0),[q[0],q[1],0],[[24,0],[26,3],[26,60],[20,64]],32));
   const paraf=J(...[1,-1].flatMap(s=>[-17,17].map(a=>parafuso(P(a,-19,40*s),[-q[0],-q[1],0],6.5,6))));

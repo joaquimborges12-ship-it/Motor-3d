@@ -559,10 +559,10 @@ window.MODELOS=[
   ['rabeta_central',{grupo:'Traseira',nome:'Tampa central da rabeta',outros:'tampa traseira central',malhas:['rabeta_central'],texto:'Tampa preta pequena, entre os dois lados da rabeta, em cima da lanterna.'}],
   ['paralama_traseiro',{texto:'Plástico preto que desce atrás da roda. Segura a placa e o refletor.'}]),
  cores:[
-  {id:'branca',nome:'Branca, 2016 a 2024',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#b01c1c',visor110:'#0d0e0f'},
+  {id:'branca',nome:'Branca, 2016 a 2024',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f'},
   {id:'vermelha',nome:'Vermelha, 2016 a 2024',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,visor110:'#0d0e0f'},
   {id:'preta',nome:'Preta, 2016 a 2024',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1},
-  {id:'branca-2025',nome:'Branca, 2025',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#b01c1c',visor110:'#0d0e0f',novo:1,nome25:'#55575a',seta25:'#d2160f',risco25:'#121315',es25:'#f3f3f3',visorBorda:'#d2160f',visorMeio:'#f1f1ef'},
+  {id:'branca-2025',nome:'Branca, 2025',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f',novo:1,nome25:'#55575a',seta25:'#d2160f',risco25:'#121315',es25:'#f3f3f3',visorBorda:'#d2160f',visorMeio:'#f1f1ef'},
   {id:'vermelha-2025',nome:'Vermelha, 2025',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,visor110:'#0d0e0f',novo:1,nome25:'#17181a',seta25:'#f3f3f3',risco25:'#121315',es25:'#17181a',visorBorda:'#f1f1ef',visorMeio:'#cf0c18'},
   {id:'preta-2025',nome:'Preta, 2025',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1,novo:1,nome25:'#4b4e52',seta25:'#4b4e52',risco25:'#2b2d30',es25:'#e0401c',visorBorda:'#b9bbbf',visorMeio:'#5a5d61'}],
  codigos:{
