@@ -91,9 +91,12 @@ export const protetor=()=>peca(`h0 940,892,0;h1 940,891,62;c0 842,826,0;c1 846,7
 export const portaObjetos=()=>peca(`a0 846,772,-60;a1 802,766,-72;a2 774,770,-104;a3 790,780,-146;a4 856,790,-182;a5 922,800,-196;b0 838,690,-62;b1 806,688,-74;b2 784,690,-104;b3 800,696,-142;b4 852,704,-164;b5 912,706,-168`,
  'a0 a1 b1 b0,a1 a2 b2 b1,a2 a3 b3 b2,a3 a4 b4 b3,a4 a5 b5 b4',[K('a1 a2',.4)],{a0:3,a5:3,b0:3,b5:3},{aba:6,fora:()=>[-1,0,-.4]}).junta(peca('b0 838,691,-62;b1 806,689,-74;b2 784,691,-104;b3 800,697,-142;b4 852,705,-164;b5 912,707,-168;b6 912,707,-62','b0 b1 b2 b6,b2 b3 b4 b6,b4 b5 b6',[],{b0:3,b5:3,b6:9},{aba:3,fora:()=>[0,-1,0]}));
 /* Miolo da chave, gancho de sacola, tampinha da tomada e as grelhas do assoalho */
-export const miudezas=()=>{const m=new Malha();m.junta(torno([905,802,112],[-1,.2,.1],[[0,0],[17,0],[17,10],[14,13],[8,13],[8,9],[0,9]],36));
-  m.junta(placa(contorno([[-9,-34],[9,-34],[11,-26],[11,30],[7,36],[-7,36],[-11,30],[-11,-26]],3),0,3,{ch:1}).move(([a,b,c])=>[849-c,760+b,34+a]));
-  for(const s of [1,-1])for(let i=0;i<4;i++)m.junta(caixa([0,0,0],[3,7,34],1.4).move(([a,b,c])=>[830-i*13+a+c*.12*s*s,612-i*13+b,s*(78+i*2)+c*.8]));return m};
+export const miudezas=()=>{const m=new Malha();m.junta(torno([893,812,104],[-1,.25,.1],[[0,2],[7,2],[8,5],[15,5],[19,3],[20,-4],[20,-10]],40));m.junta(caixa([884,814,104],[8,18,4],1.4));
+  m.junta(placa(contorno([[-9,-34],[9,-34],[11,-26],[11,30],[7,36],[-7,36],[-11,30],[-11,-26]],3),0,3,{ch:1}).move(([a,b,c])=>[847-c,750+b,34+a]));
+  m.junta(placa(contorno([[-13,-24],[13,-24],[15,-20],[15,20],[13,24],[-13,24],[-15,20],[-15,-20]],2),0,3,{ch:1}).move(([a,b,c])=>[914-c,746+b,140+a]));return m};
+/* Grelhas do assoalho: quatro rasgos inclinados de cada lado, presos na chapa */
+export function grelhas(m){const r=new Malha(),toca=([y,z])=>{let b=null;for(const p of m.v){const d=(p[1]-y)**2+(p[2]-z)**2;if(!b||d<b[0])b=[d,p[0]]}return b[1]};
+  for(const s of [1,-1])for(let i=0;i<4;i++)r.junta(placa([[-16,-3,1],[14,-3],[18,3,1],[-12,3]],-1.5,1.5,{ch:.8}).move(([a,b,c])=>{const t=i*13,y=612-t*1.05+b*.7-a*.25,z=s*(104-t*.35+a*.62);return [toca([y,z])-c-1.2,y+c*.6,z]}));return r}
 /* Carenagem interna: do assoalho até embaixo do banco */
 export const interna=()=>peca(`j0 645,541,0;j1 645,533,68;j2 636,520,85;k0 588,562,0;k1 586,556,72;k2 568,544,86;l0 566,622,0;l1 562,618,72;l2 540,590,88;m0 470,640,0;m1 460,640,84;m2 447,606,112;n0 392,655,0;n1 390,655,108;n2 394,638,140`,
  'j0 j1 k1 k0,j1 j2 k2 k1,k0 k1 l1 l0,k1 k2 l2 l1,l0 l1 m1 m0,l1 l2 m2 m1,m0 m1 n1 n0,m1 m2 n2 n1',[K('k1 l1 m1',1)],{j2:3,n2:3},{espelha:true,aba:5,fora:()=>[0,1,.4]});

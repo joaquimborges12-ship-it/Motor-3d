@@ -1,6 +1,7 @@
 // Honda Biz 125, carenagem de 2025 e 2026. Gera ../biz125-2025.js
 import {nova,grava} from './base.mjs';
 import {restoBiz} from './resto-biz.mjs';
+import {restoBiz25,FORA} from './resto-biz25.mjs';
 import * as B from './plasticos-biz25.mjs';
 const {pecas,poe,par,solta}=nova();
 par('tampa_lateral','lateral',B.lateral(),40);
@@ -15,7 +16,7 @@ poe('farol_lente','vidro',B.lenteFarol(),50);
 poe('farol_refletor','cromo',B.refletorFarol(),20);
 poe('capa_tras','escudo',B.capaTras(),40);
 poe('visor','visor',B.vidroPainel(),50);
-poe('protetor','escudo',B.protetor(),40);
+const prot=B.protetor();poe('protetor','escudo',prot,40);poe('grelhas','furo',B.grelhas(prot),30);
 poe('porta_objetos','escudo',B.portaObjetos(),40);
 poe('miudezas','preto',B.miudezas(),30);
 poe('interna','escudo',B.interna(),40);
@@ -35,5 +36,6 @@ poe('paralama_traseiro','fosco',B.paralamaT(),40);
 poe('suporte_placa','preto',B.suportePlaca(),30);
 poe('placa','placa_moto',B.placaMoto());
 const troca={protetor_escape_es:'preto',protetor_escape_ex:'preto',canela1:'preto_brilho','canela-1':'preto_brilho'};
-pecas.push(...restoBiz({poe:solta,sem:/^pisca_/,troca}));
+Object.assign(troca,{'pedaleira_garupa1':'preto','pedaleira_garupa-1':'preto',cubo_tras:'preto',espelho_freio:'grafite',pedal_freio:'preto'});
+pecas.push(...restoBiz({poe:solta,sem:FORA,troca}),...restoBiz25({poe:solta}));
 await grava('biz125-2025',pecas,/^tampa_lateral/,true);
