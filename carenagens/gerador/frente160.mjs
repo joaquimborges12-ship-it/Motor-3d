@@ -141,7 +141,7 @@ export function frente160(){
 
   /* ================= Painel e chave ================= */
   {const X0=[1010,1118],pq=-.80,pl=(x,y,z)=>[X0[0]+x*Math.cos(pq)-y*Math.sin(pq),X0[1]+x*Math.sin(pq)+y*Math.cos(pq),z],de=m=>m.move(p=>pl(-p[2],p[1],p[0]));
-    for(const p of painelKre({centro:[X0[0]-10,X0[1]-16],inclina:pq}))add(...p);
+    for(const p of painelKre({centro:[X0[0]-10,X0[1]-16],inclina:pq,fundo:52}))add(...p);
     add('suporte_painel','preto',J(...LD.map(q=>tubo([pl(26,10,52*q),[1032,1060,50*q],[1030,1012,40*q]],5,{lados:12}))));
     const kt=F(-34,32);add('chave_corpo','preto',J(torno(F(-34,32),cima,[[22,-60],[24,-58],[24,-30],[21.8,-28],[21.8,5],[20,8],[9,8],[8,5],[0,5]],40),caixa([0,0,0],[36,30,40],4).move(p=>F(6+p[1],36+p[0],p[2]))));
     add('chave_miolo','zinco',torno(kt,cima,[[8,4],[8,8],[7,9],[0,9]],28));
