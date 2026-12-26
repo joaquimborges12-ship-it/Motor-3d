@@ -7,9 +7,9 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=bb4b019d">
-<link rel="stylesheet" href="estilo.css?v=d361a0e4">
-<link rel="stylesheet" href="comandos.css?v=4205d21d">
+<link rel="stylesheet" href="topo.css?v=c4384f80">
+<link rel="stylesheet" href="estilo.css?v=fd219bab">
+<link rel="stylesheet" href="comandos.css?v=4c950c18">
 <link rel="stylesheet" href="treino.css?v=34dc0bfd">
 <link rel="stylesheet" href="diagnostico.css?v=891b89d7">
 <link rel="stylesheet" href="cliente.css?v=daa5117b">
@@ -25,8 +25,8 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 
 <header class="topo">
   <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="fotos/logo-celular.svg"><img src="fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <!-- As duas áreas do site -->
-  <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a></nav>
+  <!-- As áreas do site -->
+  <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a><a href="eletrica/index.html">Elétrica</a></nav>
   <h1 id="nome-motor">Motos em 3D</h1>
   <!-- O nome da moto é o botão de troca; moto.js escreve -->
   <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden></button>
@@ -45,12 +45,13 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <div class="funcoes"></div>
 </dialog>
 
-<!-- ====== Entrada: as duas áreas ====== -->
+<!-- ====== Entrada: as três áreas ====== -->
 <section class="inicio" id="entrada" aria-labelledby="entrada-titulo" hidden>
   <h2 id="entrada-titulo">O que você quer ver?</h2>
   <div class="duas">
     <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
     <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small>Bros e CG Titan por ano, peça por peça, e orçamento</small></span></a>
+    <a href="eletrica/index.html"><img src="eletrica/fotos/entrada.webp" alt=""><span><strong>Elétrica</strong><small>Circuitos, fios e módulo da Pop 110i</small></span></a>
   </div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
