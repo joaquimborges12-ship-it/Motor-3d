@@ -247,7 +247,7 @@ export function piscas(add){
 export function farol(ad){const add=(id,mat,m,a)=>ad(id,mat,sobe(m),a);
   add('farol_bandeja','preto_fosco',bandeja());add('farol_refletor','visor_refletor',refletor(),42);add('farol_lente','vidro',lente(),60);
   add('farol_lampada','cristal',J(tubo([[1140,848,0],[1186,848,0]],q=>9*(q>.9?.75:1),{lados:20})));add('farol_soquete','cromado',J(torno([1136,848,0],[1,0,0],[[24,0],[24,6],[20,9],[13,9],[12,14],[9,14]],32)));
-  add('farol_filamento','lampada',cil([1146,848,0],[1172,848,0],3.2,12));add('farol_capuz','grafite',J(torno([1180,848,0],[1,0,0],[[17,-8],[18.5,-2],[17,4],[12,9],[6,11.5],[0,12]],32)));
+  add('farol_filamento','lampada',cil([1146,848,0],[1172,848,0],3.2,12));add('farol_capuz','inox',J(torno([1180,848,0],[1,0,0],[[11.5,-9],[12,-2],[11,4],[8,7.5],[4,9],[0,9.4]],32)));
   /* lâmpada pequena, no canto do lado direito e do esquerdo */for(const k of [1,-1])add('farol_lanterna'+k,'cristal',cil([1122,915,76*k],[1140,912,78*k],5,14,3.5));
   /* faixa canelada nos dois lados do vidro */for(const k of [1,-1])add('farol_frisos'+k,'friso_vidro',grade((s,v)=>{const p=naLente(mix(.03,.98,s),k*mix(mix(.95,.86,lim(s*2)),1,v));return [p[0]-.7-.9*Math.sin(Math.PI*v)*Math.abs(((s*70)%1)-.5)*2,p[1],p[2]]},280,4),20);
 }
