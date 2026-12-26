@@ -100,7 +100,7 @@ window.PECAS=[
  {n:'Rotor interno da bomba de óleo',ids:'rotor_interno',t:'Gira dentro do rotor externo. O espaço entre os dois aumenta e diminui, e isso puxa e empurra o óleo.'},
  {n:'Rotor externo da bomba de óleo',ids:'rotor_externo',t:'Gira em volta do rotor interno e completa a bomba.'},
  {n:'Eixo da bomba de óleo',ids:'eixo_bomba',t:'Atravessa a carcaça e leva o giro da engrenagem até o rotor interno.'},
- {n:'Engrenagem da bomba de óleo',ids:'engrenagem_bomba',t:'Nas Pop, quem gira a bomba é a própria corrente de comando, que passa por esta engrenagem.'},
+ {n:'Engrenagem guia da corrente (gira a bomba de óleo)',ids:'engrenagem_bomba',t:'A corrente de comando passa por esta roda dentada, na parte de baixo da carcaça, e é ela que gira a bomba de óleo. O rolete que fica no cilindro é outra peça, e é liso.'},
  {n:'Tela do filtro de óleo',ids:'tela_oleo',t:'Segura a sujeira maior antes de o óleo entrar na bomba.'},
  {n:'Rotor do filtro centrífugo',ids:'rotor_filtro',t:'Gira com o virabrequim e joga a sujeira do óleo para a parede, onde ela fica presa.'},
  {n:'Tampa do filtro centrífugo',ids:'tampa_filtro',t:'Fecha o filtro com quatro parafusos. É retirada para fazer a limpeza. Aperto do manual: 9 N.m.'},

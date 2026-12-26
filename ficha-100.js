@@ -49,6 +49,7 @@ porca_reg_adm:{"c":[["90206-001-000","",["Pop 100","Pop 110i","Biz 125"]]],"a":[
 coroa:{"c":[["14321-GFP-B00","",["Pop 100"]]],"a":[["Parafusos da engrenagem do comando (2)","9,0 N.m (0,9 kgf.m)"]],"s":[100]},
 parafuso_coroa:{"c":[["90083-GB6-911","substitui 90083-KRM-840",["Pop 100","Pop 110i","Biz 125","Bros 150","Bros 160"]]],"a":[["Parafusos da engrenagem do comando (2)","9,0 N.m (0,9 kgf.m)"]],"s":[100,110,125,150,160]},
 corrente:{"c":[["14401-178-003","Daido",["Pop 100"]]],"s":[100]},
+engrenagem_bomba:{"c":[["14670-GBJ-M30","engrenagem",["Pop 100"]],["14675-178-000","eixo da engrenagem",["Pop 100"]]],"s":[100]},
 rolete_guia:{"c":[["14610-086-010","",["Pop 100"]]],"a":[["Parafuso-pino do rolete guia","10 N.m (1,0 kgf.m)"]],"s":[100]},
 pino_rolete:{"c":[["14615-035-010","",["Pop 100"]]],"a":[["Parafuso-pino do rolete guia","10 N.m (1,0 kgf.m)"]],"s":[100]},
 rolete_tensor:{"c":[["14502-086-000","",["Pop 100"]]],"s":[100]},

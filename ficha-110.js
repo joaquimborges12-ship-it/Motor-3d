@@ -50,6 +50,7 @@ porca_reg_adm:{"c":[["90206-001-000","",["Pop 100","Pop 110i","Biz 125"]]],"a":[
 coroa:{"c":[["14321-KWW-740","",["Pop 110i"]]],"a":[["Parafuso da engrenagem do comando","27 N.m (2,8 kgf.m)"]],"o":["Passe óleo de motor na rosca e no assento."],"s":[110]},
 parafuso_coroa:{"a":[["Parafuso da engrenagem do comando","27 N.m (2,8 kgf.m)"]],"o":["Passe óleo de motor na rosca e no assento."]},
 corrente:{"c":[["14401-KWB-601","Daido",["Pop 110i"]]],"s":[110]},
+engrenagem_bomba:{"c":[["14670-KWB-600","engrenagem",["Pop 110i"]],["14675-KWW-740","eixo da engrenagem",["Pop 110i"]]],"a":[["Eixo da engrenagem guia","10 N.m (1,0 kgf.m)"]],"s":[110]},
 rolete_guia:{"c":[["14610-KWB-600","",["Pop 110i"]]],"a":[["Parafuso-pino do rolete guia","10 N.m (1,0 kgf.m)"]],"s":[110]},
 pino_rolete:{"c":[["14615-KFL-850","",["Pop 110i"]]],"a":[["Parafuso-pino do rolete guia","10 N.m (1,0 kgf.m)"]],"s":[110]},
 rolete_tensor:{"c":[["14502-K03-C81","",["Pop 110i"]]],"s":[110]},
