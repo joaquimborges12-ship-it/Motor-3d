@@ -112,6 +112,17 @@ M.visor_freio=P('#ffffff',.35);M.visor_freio.map=pintaTela(868,392,(x,w,h)=>{x.f
   x.fillRect(38,112,430,48);x.fillRect(566,112,264,48);x.font='600 34px Inter,Arial';x.fillText('ESQUERDO',160,204);x.fillText('DIREITO',726,204);x.fillStyle='#0b0b0c';x.fillText('DIANTEIRO + TRASEIRO',253,150);x.fillText('DIANTEIRO',698,150);
   x.strokeStyle='#f2f2f2';x.lineWidth=9;x.lineJoin='round';x.beginPath();x.moveTo(170,330);x.lineTo(270,300);x.lineTo(350,256);x.lineTo(434,276);x.lineTo(518,256);x.lineTo(598,300);x.lineTo(698,330);x.stroke();x.lineWidth=5;x.beginPath();x.moveTo(190,276);x.lineTo(320,240);x.moveTo(678,276);x.lineTo(548,240);x.moveTo(350,290);x.lineTo(400,320);x.lineTo(468,320);x.lineTo(518,290);x.stroke();
   x.fillStyle='#f2f2f2';for(const u of [110,758]){x.fillRect(u-9,232,18,56);x.beginPath();x.moveTo(u-26,286);x.lineTo(u+26,286);x.lineTo(u,326);x.fill()}});
+/* Lanterna e pisca de trás da Biz: por dentro do vidro claro, o vermelho em camadas com a faixa clara em V, os cristais embaixo e as aletas do pisca com a lâmpada laranja atrás */
+M.visor_lanterna=P('#ffffff',.5,{specularIntensity:.3});M.visor_lanterna.map=pintaTela(1024,640,(x,w,h)=>{let n=5;const sorte=()=>(n=(n*73+41)%997)/997;x.fillStyle='#8e0d12';x.fillRect(0,0,w,h);
+  const V=(a,b,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(0,h*a);x.lineTo(w/2,h*(a+.13));x.lineTo(w,h*a);x.lineTo(w,h*b);x.lineTo(w/2,h*(b+.13));x.lineTo(0,h*b);x.fill()};
+  V(-.13,.05,'#c4161c');V(.05,.2,'#c9b3b3');V(.07,.1,'#f3eceb');V(.16,.2,'#8f6a6b');V(.2,.24,'#d8242a');V(.44,.455,'#d5343a');V(.64,.655,'#d5343a');
+  const g=x.createRadialGradient(w/2,h*.62,20,w/2,h*.62,w*.34);g.addColorStop(0,'#d2171d');g.addColorStop(1,'rgba(122,8,13,0)');x.fillStyle=g;x.fillRect(0,h*.36,w,h*.64);
+  for(let i=0;i<420;i++){const u=sorte()*w,e=Math.abs(u-w/2)/(w/2),v=h*(1-sorte()*(.12+.3*e*e));x.fillStyle=['#e8353a','#f3787b','#6f060a','#b01218'][i%4];x.beginPath();x.moveTo(u,v);x.lineTo(u+16,v+5);x.lineTo(u+7,v+16);x.fill()}
+  for(const s of [0,1]){const k=x.createLinearGradient(s?w:0,0,s?w-90:90,0);k.addColorStop(0,'#dfe3e5');k.addColorStop(.5,'rgba(205,170,170,.75)');k.addColorStop(1,'rgba(160,20,26,0)');x.fillStyle=k;x.fillRect(s?w-90:0,0,90,h)}});
+M.visor_pisca=P('#ffffff',.14,{metalness:.35,clearcoat:.6});M.visor_pisca.map=pintaTela(768,512,(x,w,h)=>{const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'#aeb6ba');g.addColorStop(.3,'#eef2f4');g.addColorStop(.65,'#cfd6da');g.addColorStop(1,'#f7fafb');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const a=x.createRadialGradient(w*.52,h*.5,8,w*.52,h*.5,120);a.addColorStop(0,'#d9781c');a.addColorStop(.55,'rgba(205,120,40,.75)');a.addColorStop(1,'rgba(220,160,90,0)');x.fillStyle=a;x.fillRect(w*.3,h*.2,w*.45,h*.6);
+  for(let i=0;i<8;i++){const y=h*(.04+i*.125);x.fillStyle='#6f7b81';x.fillRect(0,y,w,7);x.fillStyle='#ffffff';x.fillRect(0,y+7,w,16)}
+  x.fillStyle='rgba(120,132,138,.55)';for(let i=0;i<46;i++)x.fillRect(i*17,0,3,h*.16);x.fillStyle='#e9eef0';x.beginPath();x.moveTo(0,0);x.lineTo(w*.16,0);x.lineTo(w*.3,h);x.lineTo(0,h);x.fill();x.fillStyle='#8d979c';x.fillRect(w*.02,h*.1,6,h*.8)});
 M.visor_cg25=P('#ffffff',.08,{clearcoat:1});
 /* Mostrador da Bros 160 de 2015 a 2024, com as três janelas, e o da 2025, com a trama de pontos em volta */
 M.visor_kre=P('#ffffff',.3,{clearcoat:.25,clearcoatRoughness:.2});M.visor_kre.map=pintaTela(1140,736,(x,w,h)=>{const U=u=>(u-37)*2,V=v=>(v-57)*2;x.fillStyle='#0a0b0c';x.fillRect(0,0,w,h);x.fillStyle='#4a4e50';x.beginPath();x.roundRect(U(170),V(194),616,174,6);x.fill();
