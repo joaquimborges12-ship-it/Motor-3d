@@ -182,6 +182,8 @@ export const fechoFrente=()=>{const A=[[846,815,0],[866,829,76],[898,847,126],[9
   return grade((s,t)=>{const q=mix(-1,1,t),w=Math.abs(q);return [0,1,2].map(k=>mix(a[k](w),b[k](w),s)*(k===2&&q<0?-1:1))},6,60)};
 
 /* Caixa de teclas quase rente à capa: acompanha a chapa no ponto [y,z] de cada lado. m = malha da capa de trás */
-export function teclas(m,[Y,Z]){const X=(y,z)=>{let l=[];for(const v of m.v){if(Math.abs(v[2]-z)>14||Math.abs(v[1]-y)>14)continue;l.push([(v[1]-y)**2+(v[2]-z)**2+.4,v])}l.sort((a,b)=>a[0]-b[0]);l=l.slice(0,6);let s=0,w=0;for(const [d,v] of l){s+=v[0]/d;w+=1/d}return s/w},moldura=new Malha(),tecla=new Malha();
+export function teclas(m,[Y,Z],plano){const X0=(y,z)=>{let l=[];for(const v of m.v){if(Math.abs(v[2]-z)>14||Math.abs(v[1]-y)>14)continue;l.push([(v[1]-y)**2+(v[2]-z)**2+.4,v])}l.sort((a,b)=>a[0]-b[0]);l=l.slice(0,6);let s=0,w=0;for(const [d,v] of l){s+=v[0]/d;w+=1/d}return s/w},moldura=new Malha(),tecla=new Malha();
+  /* `plano`: em capa curva a caixinha fica reta, encostada no ponto do meio */
+  const reto=new Map(),X=!plano?X0:(y,z)=>{const s=Math.sign(z);if(!reto.has(s))reto.set(s,[(X0(Y+12,s*Z)+X0(Y-12,s*Z)+X0(Y,s*(Z+10))+X0(Y,s*(Z-10)))/4-1,(X0(Y+12,s*Z)-X0(Y-12,s*Z))/24,(X0(Y,s*(Z+10))-X0(Y,s*(Z-10)))/20]);const [a,b,c]=reto.get(s);return a+b*(y-Y)+c*(Math.abs(z)-Z)};
   const caixinha=(o,s,c,[h,l],alto)=>{const n=10,k=grade((a,b)=>{const u=mix(-1,1,a),v=mix(-1,1,b),e=Math.min(1,Math.min(1-Math.abs(u),1-Math.abs(v))*7)**.5,y=Y+c+u*h/2,z=s*(Z+v*l/2);return [X(y,z)+3-(alto+3)*e,y,z]},16,16);if(s<0)k.t=k.t.map(t=>[t[0],t[2],t[1]]);o.junta(k)};
   for(const s of [1,-1]){caixinha(moldura,s,0,[36,31],1.4);caixinha(tecla,s,8,[14,23],3.2);caixinha(tecla,s,-8,[14,23],2.6)}return {moldura,tecla}}
