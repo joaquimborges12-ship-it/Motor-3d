@@ -184,7 +184,7 @@ export const paralamaT=()=>{const m=paralamaTraseiro({
   return m};
 /* furos dos suportes */
 export const suportePlaca=()=>{const m=new Malha();for(const s of [1,-1])m.junta(chapinha([...Array(16)].map((_,i)=>[s*60+4.5*Math.cos(i/16*(2*Math.PI)),636+4.5*Math.sin(i/16*(2*Math.PI))]),-190.4,1.2,{ch:.2}));return m};
-export const placaMoto=()=>tronco([-193,654,0],[-263,499,0],99,99,1.2,1.2);
-export const parafusosPlaca=()=>{const m=new Malha();for(const s of [1,-1])m.junta(chapinha([...Array(20)].map((_,i)=>[s*60+7*Math.cos(i/20*(2*Math.PI)),638+7*Math.sin(i/20*(2*Math.PI))]),-199,3.4,{ch:1.6}));return m};
+export const placaMoto=()=>tronco([-198,654,0],[-269,499,0],99,99,1.2,1.2);
+export const parafusosPlaca=()=>{const m=new Malha();for(const s of [1,-1])m.junta(chapinha([...Array(20)].map((_,i)=>[s*60+7*Math.cos(i/20*(2*Math.PI)),638+7*Math.sin(i/20*(2*Math.PI))]),-204,3.4,{ch:1.6}));return m};
 export const paralamaDentro=()=>calha((u,v,z)=>[1261-Math.cos(u)*v,279+Math.sin(u)*v,z],[-.2,1.1],()=>312,()=>86,()=>-34,40);
 export const parafusosFrente=()=>{const m=new Malha();for(const s of [1,-1])m.junta(torno([820,276,147*s],[0,0,s],[[0,3],[4,3],[4,1],[9,2],[11,0],[11,-6]],24));return m};
