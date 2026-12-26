@@ -42,14 +42,14 @@ export function eletricafan2009(){
   ch.no('CB',[545,646,-62]);ch.liga('CB','F9',[[548,676,-46]]);
   con('con_freio_tras',[528,594,-74],Yb,{cima:Zc,mat:'leitoso',L:20,h:[532,622,-70],c:[528,566,-74]});con('con_motor',[546,594,-74],Yb,{cima:Zc,mat:'leitoso',L:20,h:[546,622,-70],c:[546,566,-75]});con('con_neutro',[562,594,-74],Yb,{cima:Zc,L:20,h:[558,622,-70],c:[561,566,-75]});
   for(const k of ['con_freio_tras','con_motor','con_neutro'])tronco(k+'.h','CB');
-  /* ================= Em cima do quadro, debaixo do tanque: bobina, regulador e módulo ================= */
+  /* ================= Em cima do quadro, debaixo do tanque: bobina, regulador e módulo (o conector do módulo sai para trás, p. 1-23) ================= */
   const Db=uni([-.92,-.38,0]);
   {const f=bobina([812,838,0],Db,Yc);add('c_bobina__suporte','preto',J(caixa([812,815,0],[34,16,8],1.2)),36);
     ch.no('BO',[866,846,-34]);ch.liga('BO','F4',[[874,812,-48],[866,776,-54]]);pn('bobina.comando',f([-30,0,-8]),'BO',[f([-39,1,-9])]);pn('bobina.terra',f([-30,0,8]),'BO',[f([-39,2,8]),f([-46,4,-4])]);
     ch.no('V0',f([62,-1,2]));ch.no('V1',[671,622,62]);ch.liga('V0','V1',[[736,784,26],[714,752,42],[694,712,52],[676,664,60]]);pn('bobina.alta',f([44,0,0]),'V0');pn('vela.terminal',[720,547,60],'V1',[[697,570,72]])}
   {const R=regulador('regulador_retificador',[700,802,10],Zc,uni([.85,.53,0]));add('c_regulador_retificador__suporte','preto',J(caixa([700,776,-6],[26,40,4],1.2)),36);con('con_regulador',R([-4,-44,0]),uni([.85,.53,0]),{cima:Zc,mat:'verde',L:20,h:R([-8,-66,0])});ch.liga('con_regulador.h','F8',[[630,744,-18],[622,718,-30]])}
-  add('c_icm','preto_fosco',J(caixa([588,786,0],[36,46,30],2.5),caixa([588,810,0],[30,4,24],1.2),caixa([586,762,0],[24,8,20],1.5)),36);
-  con('con_icm',[586,752,0],Yc,{cima:Xc,L:18,h:[576,734,-20]});ch.liga('con_icm.h','F9',[[570,714,-31]]);
+  add('c_icm','preto_fosco',J(caixa([588,786,0],[36,46,30],2.5),caixa([588,810,0],[30,4,24],1.2),caixa([571,772,0],[8,20,24],1.5)),36);
+  con('con_icm',[562,772,0],Xc,{cima:Yc,L:18,h:[540,766,-8]});ch.liga('con_icm.h','F9',[[530,744,-22],[540,712,-32]]);
   /* terra do chassi: dois olhais pequenos no mesmo parafuso, no tubo de cima do quadro (lugar estimado) */
   {const Zb=[0,0,-1],q=[724,746,-19];add('c_terra_chassi','preto',J(cil([724,746,-10],[724,746,-19],6.5,18)),36);add('c_terra_chassi__parafuso','zinco',parafuso([724,746,-22.6],Zb,4,4));
     add('c_terra_chassi__terminais','metal',J([[0,-1],[1.5,1]].map(([k,s])=>J(torno([q[0],q[1],q[2]-k],Zb,[[3,0],[6,0],[6,1.3],[3,1.3],[3,0]],20),cil([q[0]+s*4,q[1]-3.5,q[2]-k-.7],[q[0]+s*11,q[1]-9,q[2]-k-1.4],1.8,8)))),36);
