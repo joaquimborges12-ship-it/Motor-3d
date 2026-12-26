@@ -12,6 +12,7 @@ const MOTOS={
 100:{
   queima:{lenta:9,vela:[-14,-145,25],voo:55,cabeca:12,tubo:9,nevoa:[[-83,132],[-100,137],[-129,137],[-145,128],[-150,110],[-154,81],[-155,61],[-148,48],[-141,39]],entra:[[-72,138],[-100,137],[-129,137],[-145,128],[-150,110],[-154,81],[-155,61],[-148,48],[-141,39]],sai:[[-152,8],[-162,6],[-166,-8],[-169,-25],[-172,-42]],vista:{c:[0,-130,72],r:104}},
   nome:'Pop 100', dados:'97,1 cc, 4 marchas, carburador',
+  carburador:true,   // a tela Ver o carburador no lugar da injeção
   marchas:{1:[12,34],2:[17,29],3:[21,26],4:[24,23]},
   primaria:[17,69], pinhao:14, coroa:35, raioRoda:.25,
   molaValvula:26.6, escalaValvula:8, taxa:'8,8',
@@ -25,7 +26,6 @@ const MOTOS={
     kick:12/22,engata:2.1},
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
   fica:'',cambio:'',
-  carburador:true,
   aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
   textos:{
     'm-primaria':'17 e 69 dentes',

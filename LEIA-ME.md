@@ -34,6 +34,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `edicoes.js` | Guarda no aparelho os nomes e as localizações mudados no site |
 | `motor-modelo.js` | As peças do motor em 3D |
 | `injecao.js` | A aba Injeção eletrônica: corpo do acelerador, sensores e bico |
+| `injecao-painel.js` | O painel da injeção e do carburador: a lista de peças em camadas e o caminho da gasolina |
 | `nomes.js` | Os nomes das peças em volta do 3D, na injeção e no carburador: colunas com linha fina, ou números no celular |
 | `textos-injecao.js` | Nomes, medidas e explicações da injeção |
 | `injecao-modelo.js` | O corpo do acelerador, os sensores e o bico em 3D |
