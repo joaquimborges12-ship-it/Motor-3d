@@ -112,12 +112,15 @@ window.DIFERENCAS={
   paralama_dianteiro:["mudou","Na 2018 tem um vinco marcado do lado."],
   paralama_dentro:["nao-conferido","Há loja que vende a mesma de 2011 a 2021. Confirme o código."],
   paralama_traseiro:["nao-conferido","Há loja que vende o mesmo de 2011 a 2018. Confirme o código."],
+  tampa_lateral:["mudou","Os códigos conferidos são outros. Falta o da direita da 2018."],
   capa_quadro:["nao-conferido"],
   tampa_inferior:["nao-conferido"],
   lateral_dentro:["nao-conferido"],
   carcaca_lanterna:["nao-conferido"]
  },
  'biz125-2018|biz125-2025':{
+  tampa_lateral:["mudou","Os códigos conferidos são outros. Falta o da direita da 2018."],
+  painel_frente:["mudou","Os códigos conferidos são outros. Falta o da esquerda da 2018."],
   lateral_dentro:["nao-conferido","Não aparece separada na 2025."]
  },
  'pop100-2007|pop100-2013':{
@@ -139,7 +142,8 @@ window.comparaPecas=(A,B,anoA,anoB)=>{'use strict';
   const pelaRegra=(a,b)=>{if(!a.length||!b.length)return 'nao-conferido';
     const chave=c=>c.lado+'|'+c.freio,cada=[...new Set([...a,...b].map(chave))].map(k=>{const x=a.filter(c=>chave(c)===k),y=b.filter(c=>chave(c)===k);if(!x.length||!y.length)return 'falta';
       const igual=new Set([...x,...y].map(c=>[...c.codigos].sort().join())).size===1,algum=x.some(c=>y.some(d=>c.codigos.some(z=>d.codigos.includes(z))));return igual?'serve':algum?'depende':'mudou'});
-    const s=new Set(cada);if(s.size===1&&!s.has('falta'))return cada[0];return s.has('depende')||s.has('serve')&&s.has('mudou')?'depende':'nao-conferido'};
+    /* Um lado diferente já basta para dizer que mudou. Um lado igual não prova o outro */
+    const s=new Set(cada);return s.has('depende')?'depende':s.has('serve')&&s.size>1||!s.has('serve')&&!s.has('mudou')?'nao-conferido':s.has('mudou')?'mudou':'serve'};
   const direto=DIFERENCAS[A.id+'|'+B.id],par=direto||DIFERENCAS[B.id+'|'+A.id]||{},vira={'so-a':'so-b','so-b':'so-a'};
   const da=new Map(A.pecas.map(p=>[p.id,p])),db=new Map(B.pecas.map(p=>[p.id,p]));
   return [...new Map([...A.pecas,...B.pecas].map(p=>[p.id,p])).values()].flatMap(p=>{const [e,frase='']=par[p.id]||[''],estado0=direto?e:vira[e]||e;

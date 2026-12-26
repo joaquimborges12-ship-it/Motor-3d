@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparar duas motos</title>
+<link rel="stylesheet" href="../topo.css?v=8936ff3b"><link rel="stylesheet" href="comparar.css?v=88b680de"><script>
+// Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
+for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
+window.COMPARAR=1; // carenagens.js não abre a moto sozinho nesta página
+</script>
+</head><body>
+<header class="topo">
+  <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
+  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a></nav>
+  <h1>Comparar duas motos</h1>
+</header>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
+<div class="tela">
+  <main class="duplo"><div class="nomes"></div>
+    <div class="palcos"><canvas id="tela" aria-label="As duas motos em 3D. Arraste para girar as duas. Toque numa peça para comparar."></canvas><div class="lado" role="status"></div><div class="lado" role="status"></div></div>
+    <div class="barra"><div class="vistas" role="group" aria-label="Lado da moto"><button type="button" data-vista="direita">Direita</button><button type="button" data-vista="esquerda">Esquerda</button><button type="button" data-vista="frente">Frente</button><button type="button" data-vista="traseira">Traseira</button></div><div class="modo" role="group" aria-label="O que aparece em cor"></div></div></main>
+  <aside aria-label="O que mudou"></aside>
+</div>
+<script src="modelos.js?v=80cf7517"></script><script src="grupos.js?v=d0fabaab"></script><script src="diferencas.js?v=f70c30d0"></script><script src="comparar.js?v=88315c68"></script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="adesivos.js?v=3f7580e5"></script><script src="carenagens.js?v=2169afa2"></script><script src="comparar3d.js?v=cc0cce63"></script>
+</body></html>

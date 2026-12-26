@@ -38,6 +38,8 @@ button,input,output{font:inherit;color:inherit}
 .duas strong{display:block;font:700 40px/1.1 var(--titulo)}
 .duas small{display:block;margin-top:6px;font-size:17px;color:var(--tinta2)}
 /* Qual é a moto? */
+.titulo-comparar{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 24px}
+.titulo-comparar a{display:flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:none}
 @media (min-width:861px){
   #qual-bros .fila{row-gap:28px}
   #qual-bros .foto{height:clamp(200px,19vw,300px);padding:16px}

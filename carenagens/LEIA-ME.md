@@ -54,3 +54,8 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - Código só entra nos anos em que foi visto. Nos outros o orçamento escreve "Não conferido para este ano".
 - Nomes das peças para as sugestões (`JUNTOS_DA_FAMILIA`, em `juntos.js`). Pop: lateral, visor, farol, paralama_dianteiro, rabeta, lanterna, paralama_traseiro. Biz: bico, escudo, capa_farol, capa_tras, painel_frente, paralama_dianteiro, protetor, interna, tampa_lateral, paralama_traseiro.
 - Peça pintada vai sem o final da cor no código: `61405-K62-B00`, e não `61405-K62-B00ZA`. O orçamento já pede o final ao distribuidor.
+
+## Comparar duas motos (comparar.html)
+- `comparar.html?a=bros160-2015&b=bros160-2022&peca=aba`. `comparar.js` é a tela, `comparar3d.js` o 3D e `diferencas.js` a regra do que mudou e as frases do mecânico, por par.
+- `carenagens.js` é uma função, `abreMoto(op)`. A página da moto abre uma; a de comparar abre duas com o mesmo desenhador. O que for mudado ali vale para as duas páginas: teste as duas.
+- Moto nova com `pronta:1` em `grupos.js` já entra na comparação pela regra dos códigos. As frases e o "Só tem em uma" só saem de `diferencas.js`.

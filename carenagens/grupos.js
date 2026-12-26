@@ -26,15 +26,17 @@ window.GRUPOS_BROS=[
  {id:'biz125-2006',nome:'Biz 125',periodo:'2006 a 2010',pronta:1}
 ];
 /* Os cartões com foto, separados por família, na ordem da lista. raiz = caminho até a pasta carenagens; atual = a moto aberta. A moto sem pronta:1 não aparece */
-window.cartoesDeMotos=(caixa,{raiz='',atual})=>{
+/* sem = moto que não aparece; travada = aparece, mas não dá para escolher; antes = moto cuja família vem primeiro; endereco = para onde o cartão leva */
+window.cartoesDeMotos=(caixa,{raiz='',atual,sem,travada,antes,endereco=id=>raiz+'index.html?moto='+id})=>{
   const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;pai.append(e);return e},filas={};caixa.replaceChildren();
   /* No celular a página é comprida: os nomes das famílias levam até cada uma */
   const pular=raiz&&cria('nav',caixa,null,'pular');pular&&pular.setAttribute('aria-label','Famílias');
-  for(const g of GRUPOS_BROS){if(!g.pronta)continue;const [familia]=g.familia?[g.familia]:g.nome.match(/^\S+ \d+/)||[g.nome],versao=g.familia?g.nome:g.nome.slice(familia.length).trim();
+  const familiaDe=g=>g.familia||g.nome.match(/^\S+ \d+/)?.[0]||g.nome,primeira=antes&&familiaDe(GRUPOS_BROS.find(g=>g.id===antes)),naFrente=g=>familiaDe(g)===primeira;
+  for(const g of [...GRUPOS_BROS.filter(naFrente),...GRUPOS_BROS.filter(g=>!naFrente(g))]){if(!g.pronta||g.id===sem)continue;const familia=familiaDe(g),versao=g.familia?g.nome:g.nome.slice(familia.length).trim();
     if(!filas[familia]){const s=cria('section',caixa);const t=cria('h3',s,familia);if(pular){t.tabIndex=-1;const b=cria('button',pular,familia);b.type='button';b.onclick=()=>{s.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});t.focus({preventScroll:true})}}
       filas[familia]=cria('div',s,null,'fila')}
     const a=cria('a',filas[familia]),f=cria('span',a,'','foto'),i=cria('img',f);
-    a.href=raiz+'index.html?moto='+g.id;a.dataset.moto=g.id;i.src=raiz+'fotos/'+g.id+'.webp';i.alt='';if(g.id===atual)a.setAttribute('aria-current','true');
+    if(g.id===travada){a.setAttribute('aria-disabled','true');a.setAttribute('role','link')}else{a.href=endereco(g.id);a.dataset.moto=g.id}i.src=raiz+'fotos/'+g.id+'.webp';i.alt='';if(g.id===atual)a.setAttribute('aria-current','true');
     cria('strong',a,g.periodo);if(versao||g.tambem)cria('small',a,[versao,g.tambem].filter(Boolean).join('. '))}};
 /* "CG, Bros e Pop": as famílias que já estão no site, para o texto da entrada */
 window.familiasProntas=()=>{const l=[...new Set(GRUPOS_BROS.filter(g=>g.pronta).map(g=>g.nome.split(' ')[0]))];return l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l[l.length-1]};

@@ -1,40 +1,83 @@
-/* Comparar duas motos: um 3D só, dividido em dois. As duas são desenhadas pelo mesmo abreMoto da página da moto (carenagens.js), com o mesmo desenhador, a mesma câmera e a mesma escala.
-   Dois 3Ds separados gastariam o dobro da memória do celular */
-window.comparar3D=(tela,lados,op)=>{'use strict';const {moto,avisa,muda}=op;
-const T=window.THREE,render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.autoClear=false;render.setScissorTest(true);
-const VISTAS={direita:[0,.06,1],esquerda:[0,.06,-1],frente:[1,.08,0],traseira:[-1,.14,0],tres:[.72,.3,.8]},parado=matchMedia('(prefers-reduced-motion:reduce)');
-/* A câmera de quem arrasta gira em volta do zero. Cada moto soma o ponto que ela está mostrando: o meio dela, ou a peça escolhida */
-const mao=new T.PerspectiveCamera(26,1,.05,60),orb=new T.OrbitControls(mao,tela);Object.assign(orb,{enableDamping:true,dampingFactor:.09,enablePan:false,minDistance:1,maxDistance:9,maxPolarAngle:1.62});mao.position.set(...VISTAS.tres).multiplyScalar(5);
-const motos=[],olha=[new T.Vector3(0,.55,0),new T.Vector3(0,.55,0)];let caixas=[],pede=true,anda=null,W=0,H=0,peca=null,emPe=false;
-const pronta=i=>motos[i]?.itens.length;
-function centros(ids){const c=[0,1].map(i=>{if(!pronta(i))return olha[i].clone();const ms=ids?motos[i].itens.filter(p=>ids===p.id).flatMap(p=>p.ms):motos[i].tudo();return motos[i].caixa(ms.length?ms:motos[i].tudo()).getCenter(new T.Vector3())});
-  /* o chão das duas fica na mesma altura */
-  if(!ids&&pronta(0)&&pronta(1))c[0].y=c[1].y=(c[0].y+c[1].y)/2;return c}
-/* A maior das duas manda na distância, para a escala ser a mesma */
-function vai(c,dir,folga=1.05,rapido){const d=(dir?new T.Vector3(...dir):mao.position.clone()).normalize();let k=0;for(const i of [0,1])if(pronta(i))k=Math.max(k,motos[i].distancia(motos[i].tudo(),c[i],d));if(k)leva(c,d.multiplyScalar(k*folga),rapido)}
-function leva(c,p,rapido){if(rapido||parado.matches){mao.position.copy(p);c.forEach((x,i)=>olha[i].copy(x));anda=null}else anda={t:0,p0:mao.position.clone(),p1:p,c0:olha.map(x=>x.clone()),c1:c};pede=true}
-function vista(nome){peca=null;vai(centros(),VISTAS[nome])}
-/* Aproxima as duas da mesma peça, pelo lado em que ela fica */
-function aproxima(id){peca=id;const c=centros(id),lado=[0,1].flatMap(i=>pronta(i)?motos[i].itens.filter(p=>p.id===id):[]);if(!lado.length)return;
-  const m=c[[0,1].find(i=>pronta(i)&&motos[i].itens.some(p=>p.id===id))],d=new T.Vector3(m.x>.25?.8:m.x<-.25?-.75:.35,.3,.85).normalize();
-  let k=0;for(const i of [0,1])if(pronta(i)){const ms=motos[i].itens.filter(p=>p.id===id).flatMap(p=>p.ms);if(ms.length)k=Math.max(k,motos[i].distancia(ms,c[i],d))}
-  leva(c,d.multiplyScalar(Math.min(5.5,Math.max(1.9,k*1.5))))}
-function escolhe(id,ladoDaPeca,perto){for(const m of motos)m?.escolhe(id?m.itens.find(p=>p.id===id&&(!ladoDaPeca||p.lado===ladoDaPeca))||m.itens.find(p=>p.id===id)||null:null);if(perto&&id)aproxima(id);else if(!id&&peca)vista('tres');pede=true}
-function abre(i,id){return motos[i].troca(id).then(()=>{vai(centros(),null,1.05,true);pede=true;muda?.(i)})}
-/* A primeira moto aparece sozinha; a segunda abre em seguida, com o estúdio de luz já pronto */
-const comeco=(async()=>{for(const i of [0,1]){motos[i]=abreMoto({raiz:lados[i],render,luz:motos[0]?.cena.environment,moto:moto[i]});await motos[i].pronta;vai(centros(),VISTAS.tres,1.05,true);pede=true;muda?.(i);await new Promise(ok=>setTimeout(ok,60))}})();
-function tamanho(){const w=tela.clientWidth,h=tela.clientHeight;if(!w||!h||w===W&&h===H)return;W=w;H=h;render.setSize(w,h,false);emPe=h>w*.85;
-  caixas=emPe?[[0,h/2,w,h/2],[0,0,w,h/2]]:[[0,0,w/2,h],[w/2,0,w/2,h]];ajusta();if(pronta(0))vai(centros(),null,1.05,true);pede=true}
-function ajusta(){motos.forEach((m,i)=>{if(!m)return;const a=caixas[i][2]/caixas[i][3];if(m.cam.aspect!==a){m.cam.aspect=a;m.cam.updateProjectionMatrix()}})}
-new ResizeObserver(tamanho).observe(tela);
-let desce=null;tela.addEventListener('pointerdown',e=>desce=e.isPrimary?[e.clientX,e.clientY]:null);
-tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e.clientY-desce[1])>7)return;const r=tela.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,i=+(emPe?y>H/2:x>W/2),[a,b,l,h]=caixas[i];
-  if(!pronta(i))return;const p=motos[i].acerta((x-a)/l*2-1,1-(y-(H-b-h))/h*2);avisa?.(p&&{id:p.id,lado:p.lado,moto:i})});
-orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>anda=null);
-function desenha(){ajusta();render.setScissorTest(false);render.clear();render.setScissorTest(true);
-  motos.forEach((m,i)=>{if(!pronta(i))return;m.cam.position.copy(mao.position).add(olha[i]);m.orb.target.copy(olha[i]);render.setViewport(...caixas[i]);render.setScissor(...caixas[i]);m.desenha()})}
-let ant=0;function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05,(t-ant)/1000);ant=t;
-  if(anda){anda.t=Math.min(1,anda.t+dt/.6);const k=anda.t,s=k*k*(3-2*k),r=anda.p0.clone().normalize().lerp(anda.p1.clone().normalize(),s);if(r.length()<.05)r.set(.1,.1,1);mao.position.copy(r.normalize().multiplyScalar(anda.p0.length()+(anda.p1.length()-anda.p0.length())*s));olha.forEach((o,i)=>o.lerpVectors(anda.c0[i],anda.c1[i],s));if(k>=1)anda=null;pede=true}
-  orb.update();if(pede&&W){pede=false;desenha()}}
-requestAnimationFrame(quadro);
-return {motos,vista,escolhe,abre,desenha,comeco,render,destaca(ids){motos.forEach(m=>m?.destaca(ids));pede=true},repinta(){pede=true},get emPe(){return emPe}}};
+/* A tela de comparar duas motos: os nomes, o painel com o que mudou e o endereço. O 3D fica em comparar3d.js, e a regra do que mudou em diferencas.js.
+   Endereço: comparar.html?a=bros160-2015&b=bros160-2022, e &peca=aba para abrir uma peça */
+(()=>{'use strict';
+const $=s=>document.querySelector(s),celular=matchMedia('(max-width:860px)'),painel=$('aside');
+const grupo=id=>GRUPOS_BROS.find(g=>g.id===id&&g.pronta),modelo=id=>MODELOS.find(m=>m.id===id);
+const ESTADOS={mudou:'Mudou',adesivo:'Mesma forma, outro código',so:'Só tem em uma',depende:'Depende do ano',serve:'Serve nas duas','nao-conferido':'Falta conferir'};
+let motos=[],pecas=[],aberta=null,soMudou=false,lugar=0,cena=null;
+const nota=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;pai.append(e);return e};
+const conta=(n,um,varios)=>n+' '+(n===1?um:varios),endereco=(a,b,peca)=>`comparar.html?a=${a}&b=${b}${peca?'&peca='+peca:''}`;
+
+/* ---------- Dados ---------- */
+const anosDe=t=>{const n=t.match(/\d{4}/g).map(Number);return / a /.test(t)?Array.from({length:n[1]-n[0]+1},(_,i)=>n[0]+i):n};
+/* "em 2009 e 2013", "de 2015 a 2024" */
+function conferido(p){const anos=[...new Set([...p.a,...p.b].flatMap(c=>anosDe(c.anos)))].sort(),faixas=[];for(const x of anos){const f=faixas.at(-1);if(f&&f[1]===x-1)f[1]=x;else faixas.push([x,x])}
+  return 'Mesmo código, conferido '+faixas.map(([x,y])=>y-x>1?`de ${x} a ${y}`:y>x?`em ${x} e ${y}`:'em '+x).join(', ').replace(/, ([^,]*)$/,' e $1').replace(/^(em \d{4}) e em (\d{4})$/,'$1 e $2')+'.'}
+/* Em qual das duas a peça existe, pelo período; se o período não basta, com o nome */
+const soNa=p=>{const [a,b]=motos.map(grupo),g=p.estado==='so-a'?a:b;return `Só na ${a.nome===b.nome?'de ':g.nome+', '}${g.periodo}.`};
+const frases=p=>[p.estado.startsWith('so-')&&soNa(p),p.estado==='serve'&&conferido(p),p.frase].filter(Boolean);
+const doEstado=k=>pecas.filter(p=>k==='so'?p.estado.startsWith('so-'):p.estado===k);
+
+/* ---------- Painel ---------- */
+function botoesDeModo(){for(const caixa of document.querySelectorAll('.modo')){caixa.replaceChildren();for(const [t,v] of [['Moto inteira',false],['Só o que mudou',true]]){const b=nota('button',caixa,t);b.type='button';b.setAttribute('aria-pressed',soMudou===v);b.onclick=()=>{soMudou=v;document.querySelectorAll('.modo').forEach(m=>[...m.children].forEach((x,i)=>x.setAttribute('aria-pressed',!!i===v)));pintaModo()}}}}
+function pintaModo(){cena?.destaca(soMudou?pecas.filter(p=>/^(mudou|adesivo|so-)/.test(p.estado)).map(p=>p.id):null)}
+function lista(){painel.replaceChildren();
+  const [mudou,serve,falta,so]=['mudou','serve','nao-conferido','so'].map(k=>doEstado(k).length),servem=conta(serve,'peça serve','peças servem')+' nas duas motos';
+  nota('h2',painel,mudou?conta(mudou,'peça mudou','peças mudaram'):so?conta(so,'peça só tem','peças só têm')+' em uma':falta?serve?servem:'Nada confirmado ainda':'Nenhuma peça mudou').tabIndex=-1;
+  if(serve&&(mudou||so||!falta))nota('p',painel,servem+'.','fraco');else if(falta)nota('p',painel,falta===1?'Falta conferir 1 peça.':`Falta conferir ${falta} peças.`,'fraco');
+  const modo=nota('div',painel,'','modo');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que aparece em cor');botoesDeModo();
+  for(const [k,t] of Object.entries(ESTADOS)){const l=doEstado(k);if(!l.length)continue;const h=nota('h3',painel,t);nota('span',h,String(l.length));
+    for(const p of l){const b=nota('button',painel,'','linha seta-vai'),s=nota('span',b);b.type='button';b.dataset.peca=p.id;nota('strong',s,p.nome);const f=frases(p).join(' ');if(f)nota('small',s,f);b.onclick=()=>abre(p.id)}}}
+const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
+function ficha(p){painel.replaceChildren();const v=nota('button',painel,'','volta');v.type='button';v.innerHTML=SETA+'Todas as peças';v.onclick=fecha;
+  nota('p',painel,ESTADOS[p.estado]||ESTADOS.so,'estado');nota('h2',painel,p.nome).tabIndex=-1;for(const f of frases(p))nota('p',painel,f);
+  /* Os códigos em duas colunas, na ordem das motos, e cada lado da peça na mesma altura */
+  const caixa=nota('div',painel,'','codigos'),lados=['','d','e'].filter(l=>[...p.a,...p.b].some(c=>c.lado===l));
+  motos.forEach(id=>{const g=grupo(id),h=nota('h4',caixa,g.nome);nota('small',h,g.periodo)});
+  for(const l of lados.length?lados:[''])[p.a,p.b].forEach((codigos,i)=>{const d=nota('div',caixa),dela=codigos.filter(c=>c.lado===l);if(l)nota('h5',d,l==='d'?'Direita':'Esquerda');
+    if(p.estado===(i?'so-a':'so-b')){nota('p',d,'Não tem esta peça','fraco');return}
+    if(!dela.length)nota('p',d,'Código não conferido','fraco');
+    for(const c of dela){const e=nota('p',d);c.codigos.forEach((k,n)=>{if(n)e.append(' ou',document.createElement('br'));e.append(k)});
+      /* parte dos códigos é da Bros 125, que usa a mesma carenagem */
+      nota('small',e,[c.moto==='125'&&'Bros 125',c.freio&&'freio a '+c.freio,c.anos].filter(Boolean).join(', '))}})}
+/* No celular o alto do painel fica logo embaixo das motos presas */
+const rolado=()=>celular.matches?scrollY:painel.scrollTop,rola=y=>celular.matches?scrollTo(0,y):painel.scrollTop=y;
+function mostra(id,lado){const p=pecas.find(x=>x.id===id),antes=aberta;if(p&&!antes)lugar=rolado();aberta=p?p.id:null;
+  if(p){ficha(p);rola(celular.matches?Math.min(scrollY,painel.offsetTop-$('.duplo').offsetHeight):0);painel.querySelector('h2').focus({preventScroll:true})}
+  else if(antes||!painel.children.length){lista();if(antes){rola(lugar);painel.querySelector(`[data-peca="${antes}"]`)?.focus({preventScroll:true})}}
+  if(p||antes)cena?.escolhe(aberta,lado);marcaVista(p||antes?null:undefined)}
+/* A ficha entra no histórico: o voltar do navegador fecha a peça e volta para a lista */
+function abre(id,lado){if(id===aberta){cena?.escolhe(id,lado);return}history[aberta?'replaceState':'pushState']({ficha:1},'',endereco(...motos,id));mostra(id,lado)}
+function fecha(){if(!aberta)return;if(history.state?.ficha)history.back();else{history.replaceState(null,'',endereco(...motos));mostra(null)}}
+
+/* ---------- As motos ---------- */
+function nomes(){const caixa=$('.nomes');caixa.replaceChildren();motos.forEach((id,i)=>{const g=grupo(id),b=nota('button',caixa,'','nome');b.type='button';b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label',`Trocar a ${i?'segunda':'primeira'} moto, agora ${g.nome}, ${g.periodo}`);nota('strong',b,g.nome);nota('small',b,g.periodo);b.onclick=()=>escolheMoto(i)});
+  document.title='Comparar '+motos.map(id=>grupo(id).nome+', '+grupo(id).periodo).join(' com ')}
+/* As duas abrem na mesma cor, de preferência vermelha: o par de cores mais parecido */
+function cores(){const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),longe=(x,y)=>Math.hypot(...rgb(x).map((v,i)=>v-rgb(y)[i])),[A,B]=motos.map(id=>modelo(id).cores.filter(c=>/^#[0-9a-f]{6}$/i.test(c.bola)));let melhor=1/0,par=[];
+  for(const x of A)for(const y of B){const n=longe(x.bola,y.bola)+.25*(longe(x.bola,'#c30b17')+longe(y.bola,'#c30b17'))+(!!x.bola2!==!!y.bola2?20:0);if(n<melhor){melhor=n;par=[x.id,y.id]}}return par}
+const janela=$('#troca');$('#troca-fecha').onclick=()=>janela.close();
+function escolheMoto(i){const outra=motos[1-i];$('#troca-titulo').textContent=i?'Trocar a segunda moto':'Trocar a primeira moto';
+  cartoesDeMotos(janela.querySelector('.familias'),{atual:motos[i],travada:outra,antes:motos[i],endereco:id=>i?endereco(outra,id):endereco(id,outra)});
+  janela.onclick=e=>{const a=e.target.closest('a[href]');if(e.target===janela)janela.close();else if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close();if(a.dataset.moto===motos[i])return;history.pushState(null,'',a.getAttribute('href'));doEndereco()}};
+  janela.showModal();janela.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})}
+
+/* ---------- Endereço ---------- */
+function doEndereco(){const q=new URLSearchParams(location.search),[a,b]=['a','b'].map(k=>grupo(q.get(k))?.id);
+  if(!a||!b||a===b){location.replace('../index.html?area=carenagens&comparar'+(a||b?'='+(a||b):''));return false}
+  if(a!==motos[0]||b!==motos[1]){const eram=motos;motos=[a,b];pecas=comparaPecas(modelo(a),modelo(b));aberta=null;lugar=0;painel.replaceChildren();nomes();lista();rola(0);pintaModo();
+    if(cena){cena.escolhe(null);motos.forEach((id,i)=>id!==eram[i]&&cena.troca(i,id));cena.cores(cores())}}
+  mostra(q.get('peca'));return true}
+addEventListener('popstate',doEndereco);
+
+/* ---------- 3D ---------- */
+const marcaVista=nome=>{if(nome!==undefined)document.querySelectorAll('[data-vista]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.vista===nome))};
+$('.vistas').onclick=e=>{const v=e.target.closest('button')?.dataset.vista;if(v&&cena){cena.vista(v);marcaVista(v)}};
+function espera(i,como){const l=document.querySelectorAll('.lado')[i];l.replaceChildren();if(como==='carregando')nota('span',l,'Carregando a moto…');
+  if(como==='falhou'){nota('span',l,'Não carregou.');const b=nota('button',l,'Tentar de novo');b.type='button';b.onclick=()=>cena.troca(i,motos[i])}}
+if(!doEndereco())return;
+/* A lista já aparece antes do 3D, que é pesado */
+espera(0,'carregando');espera(1,'carregando');
+addEventListener('DOMContentLoaded',()=>requestAnimationFrame(()=>setTimeout(()=>{try{cena=comparar3D($('#tela'),{motos,cores:cores(),espera,girou:()=>marcaVista(null),toca:p=>{if(!p)fecha();else if(pecas.some(x=>x.id===p.id))abre(p.id,p.lado)}});pintaModo();if(aberta)cena.escolhe(aberta)}
+  catch(e){for(const l of document.querySelectorAll('.lado'))l.textContent='O 3D não abriu neste aparelho.';throw e}})));
+})();

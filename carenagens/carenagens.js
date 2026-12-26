@@ -1,6 +1,7 @@
 /* Tela Carenagens: a moto em 3D, cada carenagem é uma peça que se toca para ver o nome e o código. */
 /* A mesma função serve à página da moto e à de comparar (comparar.js), que abre duas motos num 3D só:
-   op.raiz = onde ficam os botões e a ficha dela; op.render = o desenhador das duas; op.luz = o estúdio, feito uma vez só; op.avisa = quem escuta a peça escolhida */
+   op.raiz = onde ficam os botões e a ficha dela; op.render = o desenhador das duas; op.luz = o estúdio, feito uma vez só; op.avisa = quem escuta a peça escolhida;
+   op.soContorno = a peça escolhida ganha só o contorno, sem o azul por cima da cor */
 window.abreMoto=op=>{'use strict';op=op||{};
 const raiz=op.raiz||document,sozinha=!op.raiz,T=window.THREE,$=s=>raiz.querySelector(s),MODELOS=window.MODELOS,CORPECA=['pintura','pintura2','bico','rabeta','tanque','lateral','alca','banco','escudo'];
 let mod=MODELOS.find(m=>m.id==='bros160-2015'),CORES=mod.cores;
@@ -318,7 +319,7 @@ function propria(m){const o=m.material;m.material=copia(o);copias.push([o,m.mate
 /* Quem escolhe uma peça vê a ficha dela, e volta para o mesmo lugar da lista quando fecha a ficha */
 const pequena=matchMedia('(max-width:860px)');let lugar=0;
 const apaga=it=>it.ms.forEach(m=>{m.children.slice().forEach(c=>m.remove(c));m.material.emissive.set(m.material===M.lampada?'#fff6df':'#000000')});
-const acende=it=>it.ms.forEach(m=>{if(m.material.transparent&&it.ms.length>1&&!/lente/.test(m.name))return;if(!m.userData.propria){m.userData.propria=true;if(!m.material.map)propria(m)}m.material.emissive.set('#1273e6');m.material.emissiveIntensity=.16;const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
+const acende=it=>it.ms.forEach(m=>{if(m.material.transparent&&it.ms.length>1&&!/lente/.test(m.name))return;if(!m.userData.propria){m.userData.propria=true;if(!m.material.map)propria(m)}if(!op.soContorno){m.material.emissive.set('#1273e6');m.material.emissiveIntensity=.16}const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
 /* As peças do orçamento ficam contornadas na moto enquanto ele está aberto */
 let marcadas=new Set();
 const contorna=it=>it.ms.forEach(m=>{const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
@@ -332,7 +333,7 @@ function escolhe(it,centra){
   if(centra&&it){const c=caixa(it.ms).getCenter(new T.Vector3()),d=c.clone().sub(new T.Vector3(0,.75,0));d.y=.25;if(it.lado)d.set(d.x*.4,.22,it.lado==='d'?1:-1);else d.z=.55;if(!it.lado&&Math.abs(d.x)<.3)d.set(.35,.8,.8);
     if(carenagem(it))enquadra(tudo(),d.toArray());else if(!est.foco){const o=it.olha||VISTAS.tres,l=it.lado&&!it.olha?(it.lado==='d'?1:-1)*Math.abs(o[2]):o[2];enquadra(it.perto?it.ms:itens.filter(i=>i.grupo===it.grupo&&!i.solto).flatMap(i=>i.ms),[o[0],o[1],l],it.perto||1.15)}}pede=true}
 function ficha(){const i=est.sel,f=$('#ficha'),e=$('#etiqueta');if(sozinha)document.body.classList.toggle('com-peca',!!i);
-  if(!i){f.innerHTML=`<h2>${mod.titulo}</h2><p class="fraco">${mod.pecas.some(p=>p.conjunto)?'Toque em qualquer peça':'Toque numa carenagem'} para ver o nome e o código. Arraste para girar a moto.</p><h3>O que é só desta</h3><ul>${mod.muda.map(t=>`<li>${t}</li>`).join('')}</ul>`;e.hidden=true;avisa(null,[]);return}
+  if(!i){f.innerHTML=`<h2>${mod.titulo}</h2><a class="seta-vai comparar" href="../index.html?area=carenagens&comparar=${mod.id}">Comparar com outra moto</a><p class="fraco">${mod.pecas.some(p=>p.conjunto)?'Toque em qualquer peça':'Toque numa carenagem'} para ver o nome e o código. Arraste para girar a moto.</p><h3>O que é só desta</h3><ul>${mod.muda.map(t=>`<li>${t}</li>`).join('')}</ul>`;e.hidden=true;avisa(null,[]);return}
   const cod=(mod.codigos[i.id]||[]).filter(c=>!c.lado||c.lado===i.lado);
   /* Os códigos e o botão do orçamento entram em .orcar, por orcamento.js */
   f.innerHTML=`<p class="grupo">${i.grupo}</p><h2>${i.nomeLado}</h2>${i.outros?`<p class="fraco">Outros nomes: ${i.outros}</p>`:''}<p>${i.texto}</p><div class="orcar"></div>${cod.length&&i.cor?'<p class="fraco">O final do código muda com a cor da moto. Confira a cor antes de pedir.</p>':''}`;
@@ -403,7 +404,7 @@ function desenha(){render.shadowMap.needsUpdate=sombra;sombra=false;
   const era=[];if(cinza)for(const m of alvo){const i=dono.get(m);if(i&&(cinza.has(i.id)||i===est.sel)||m.material.transparent)continue;era.push([m,m.material]);m.material=CINZA}
   render.render(cena,cam);for(const [m,o] of era)m.material=o;etiqueta()}
 /* Deixa em cinza claro tudo o que não está na lista de peças; null volta as cores */
-let cinza=null;const CINZA=P('#d9dbdd',.75);function destaca(ids){cinza=ids&&new Set(ids);pede=true}
+let cinza=null;const CINZA=P('#dfe2e4',.8);function destaca(ids){cinza=ids&&new Set(ids);pede=true}
 /* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 ou ?moto=biz125-2015 abre a moto que serve nesse ano */
 function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,f,q,a]=e.match(/^(bros|pop|biz)(\d+)-(\d{4})$/)||[],serve=m=>Object.keys(m.anos).some(k=>(f==='bros'?k===q:k.toLowerCase().replace(/ |i$/g,'')===f+q)&&m.anos[k].includes(+a));return (MODELOS.find(m=>m.id===e)||MODELOS.find(serve)||mod).id}
 if(sozinha)addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
