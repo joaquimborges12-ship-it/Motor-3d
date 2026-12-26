@@ -65,13 +65,13 @@ export function eletrica110(){
     pn('fusivel_principal.bateria',f(-1),'N9',[[537,560,101],[528,544,103],[518,526,99]]);pn('fusivel_principal.saida',f(1),'N9',[[541,558,104],[533,542,106],[523,524,101]]);
     const g=fus('fusivel_secundario',[752,592,-8],'fusivel2');add('c_fusivel_secundario__suporte','preto_fosco',placa([[738,548],[752,548],[752,580],[738,580]],-20,-17,{ch:.6}));
     pn('fusivel_secundario.entrada',g(1),'S',[[752,560,-2],[742,556,16],[728,572,32]]);pn('fusivel_secundario.saida',g(-1),'S',[[754,556,-12],[748,546,10],[734,562,34]])}
-  add('c_dlc','vermelho',J(caixa([466,596,86],[26,22,24],2.5),caixa([450,596,86],[8,16,18],2)),36);
-  con('con_dlc',[489,596,86],[-1,0,0],{mat:'preto_fosco',L:20,h:[514,584,96]});ch.liga('con_dlc.h','N9',[[513,566,101],[510,540,101]]);
-  {const c=[478,470,86],an=(g,r=0)=>soma(c,[Math.cos(g)*(12+r),Math.sin(g)*(12+r),3]);const ag=[1.95,1.45,.95,.45];
-    add('c_terra_chassi','preto',J(placa([[462,484],[494,484],[490,452],[466,452]],68,82,{ch:2}),cil([478,470,60],[478,470,82],7,12)),36);
-    add('c_terra_chassi__parafuso','zinco',parafuso([478,470,88],Zc,6.5,6));
+  add('c_dlc','vermelho',J(caixa([446,596,86],[26,22,24],2.5),caixa([430,596,86],[8,16,18],2)),36);
+  con('con_dlc',[469,596,86],[-1,0,0],{mat:'preto_fosco',L:20,h:[496,593,91]});ch.liga('con_dlc.h','N9',[[509,583,98],[513,566,101],[510,540,101]]);
+  {const c=[530,440,102],an=(g,r=0)=>soma(c,[Math.cos(g)*(12+r),Math.sin(g)*(12+r),3]);const ag=[2.75,2.3,1.85,1.4];
+    add('c_terra_chassi','preto',J(placa([[514,452],[546,452],[542,424],[518,424]],84,98,{ch:2}),cil([530,440,60],[530,440,98],7,12)),36);
+    add('c_terra_chassi__parafuso','zinco',parafuso([530,440,104],Zc,6.5,6));
     add('c_terra_chassi__terminais','metal',J(ag.map((g,i)=>J(torno(soma(c,[0,0,-3+i*1.5]),Zc,[[4,0],[9.5,0],[9.5,1.3],[4,1.3],[4,0]],20),cil(soma(c,[Math.cos(g)*8,Math.sin(g)*8,-2.4+i*1.5]),an(g,4),2.3,8)))));
-    ag.forEach((g,i)=>pn('terra_chassi.t'+(i+1),an(g,2),'N9',[an(g,14),[mix(484,502,i/3),498,90]]))}
+    ag.forEach((g,i)=>pn('terra_chassi.t'+(i+1),an(g,2),'N9',[an(g,12),[508+i*4,472,105],[506+i*3,492,101]]))}
 
   /* ================= Regulador, atrás da coluna, em cima do tubo ================= */
   {const c=[900,672,0],e=eixos([-.5,.86,0],[.86,.5,0]),f=leva(c,e);
@@ -127,7 +127,7 @@ export function eletrica110(){
   /* ================= Relé das setas, freio de trás ================= */
   {const c=[424,540,100];add('c_rele_setas','preto_fosco',J(caixa(c,[28,34,22],2.4),caixa([c[0],c[1]-19,c[2]],[20,8,15],1.5)),36);add('c_rele_setas__suporte','borracha',caixa([c[0],c[1]+4,c[2]-13],[32,24,6],2));
     con('con_rele_setas',[424,512,100],[0,1,0],{cima:[1,0,0],mat:'leitoso',L:18,h:[430,493,97]});ch.liga('con_rele_setas.h','N10')}
-  con('con_freio_tras',[534,484,104],[-1,-.08,0],{L:22,mat:'leitoso',h:[566,492,100],c:[508,474,104]});ch.liga('con_freio_tras.h','N8').no('FT',[502,430,100]).liga('con_freio_tras.c','FT',[[501,462,103]]);
+  con('con_freio_tras',[556,484,106],[-1,-.08,0],{L:22,mat:'leitoso',h:[584,493,102],c:[530,477,112]});ch.liga('con_freio_tras.h','N8').no('FT',[502,430,100]).liga('con_freio_tras.c','FT',[[508,462,114]]);
   {const a=[503,398,97],d=[0,-1,0];add('c_interruptor_freio_tras','borracha',torno(a,d,[[0,0],[7,0],[9,6],[9.5,20],[8,24]],20),40);add('c_interruptor_freio_tras__corpo','preto_fosco',torno(a,d,[[8,22],[12.5,23],[12.5,29],[9,30],[9,46],[12.5,47],[12.5,52],[8,53],[8,64],[0,64]],24),36);add('c_interruptor_freio_tras__haste','zinco',J(cil(soma(a,d,60),soma(a,d,84),2.4,10),tubo([[503,314,97],[506,296,98],[512,270,102],[520,226,112]],1.6,{lados:6})));
     pn('interruptor_freio_tras.entrada',[501.6,398,97],'FT',[[501.6,408,97]]);pn('interruptor_freio_tras.saida',[504.6,398,97],'FT',[[504.6,408,97]])}
   /* ================= Traseira ================= */
