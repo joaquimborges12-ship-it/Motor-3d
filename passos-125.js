@@ -3,7 +3,7 @@ window.PASSOS={
 fonte:'Ordem, medidas e apertos do manual de serviço da Biz 125 KS, ES e +. O que o manual não diz está marcado em cada passo. Este guia ajuda a estudar e a lembrar a ordem. Na dúvida, siga o manual da Honda.',
 conjuntos:{
   cabecote:'cabecote valvula_adm valvula_esc mola_adm* mola_esc* prato_adm prato_esc trava_adm* trava_esc* assento_adm assento_esc guia_val_* oring_guia_* retentor_adm retentor_esc junta_escape vela balancim_adm balancim_esc eixo_bal_adm eixo_bal_esc regulagem_adm regulagem_esc porca_reg_adm porca_reg_esc embolo_comando mola_comando parafuso_embolo arruela_embolo',
-  injecao:'corpo_acelerador borboleta mola_borboleta unidade_sensores parafusos_unidade suporte_cabo_acel parafuso_sup_cabo injetor anel_injetor anel_injetor2 junta_injetor parafusos_injetor abracadeira',
+  injecao:'corpo_acelerador parafuso_ar_lenta mola_ar_lenta oring_ar_lenta borboleta mola_borboleta unidade_sensores parafusos_unidade suporte_cabo_acel parafuso_sup_cabo injetor anel_injetor anel_injetor2 junta_injetor parafusos_injetor abracadeira',
   coletor:'coletor parafusos_coletor oring_coletor',
   cilindro:'cilindro borracha_cima borracha_baixo borracha_lado suporte_escudo_* borracha_suporte_* bucha_suporte_* parafuso_suporte_* sensor_temperatura protetor_eot',
   tampaDir:'tampa_dir parafusos_tampa_dir protetor_dir parafusos_protetor parafuso_ajuste porca_ajuste anel_ajuste placa_ajuste rol_ponta retentor_kick medidor_oleo oring_medidor',
