@@ -12,6 +12,7 @@ window.GRUPOS_BROS=[
  {id:'cg160-start-2022',nome:'CG 160 Start',periodo:'2022 a 2024',pronta:1},
  {id:'cg160-start-2016',nome:'CG 160 Start',periodo:'2016 a 2021',pronta:1},
  {id:'cg125-fan-2008',nome:'CG 125 Fan',periodo:'2008'},
+ {id:'cg125-fan-2009',nome:'CG 125 Fan',periodo:'2009'},
  {id:'bros160-2025',nome:'Bros 160',periodo:'2025 e 2026',pronta:1},
  {id:'bros160-2022',nome:'Bros 160',periodo:'2022 a 2024',pronta:1},
  {id:'bros160-2015',nome:'Bros 160',periodo:'2015 a 2021',pronta:1},

@@ -136,7 +136,7 @@ const Y=[800,740,690,650,600,549,500,455,421,390,362],fr=[1003,1010,994,976,950,
     add('corpo_amort'+n,'cromado',J(cil(soma(a,d,D*.61),soma(b,d,-14),13,30),torno(soma(b,d,-16),d,[[13,-1],[12,5],[9,9]],28),cil([b[0],b[1],b[2]-13*s],[b[0],b[1],b[2]+13*s],14,24)),40);
     add('topo_amort'+n,'canela',J(cil([a[0],a[1],a[2]-12*s],[a[0],a[1],a[2]+12*s],15,32),torno(soma(a,d,10),d,[[9,0],[10,4],[17,9],[25,13],[25,19],[12,21]],36)),34);
     add('paraf_amort'+n,'cromado',J(torno([a[0],a[1],a[2]+12*s],[0,0,s],[[12,0],[12,7],[10,10],[0,11]],28),parafuso([b[0],b[1],b[2]+13*s],[0,0,s],8,8)),34)}
-  { const cz=-62,rc=41*12.7/TAU,rp=14*12.7/TAU,pn=[552,352],yT=305,cor=[];for(let i=0;i<82;i++){const g=(i+.5)/82*TAU;cor.push([(rc+(i%2?4.5:-4))*Math.cos(g),yT+(rc+(i%2?4.5:-4))*Math.sin(g)])}
+  { const cz=-62,rc=41*12.7/TAU,rp=14*12.7/TAU,pn=[549,362],yT=305,cor=[];for(let i=0;i<82;i++){const g=(i+.5)/82*TAU;cor.push([(rc+(i%2?4.5:-4))*Math.cos(g),yT+(rc+(i%2?4.5:-4))*Math.sin(g)])}
     add('coroa','aco_escuro',chapa(cor,[circulo(0,yT,36,36),...Array.from({length:4},(_,i)=>circulo(58*Math.cos(i/4*TAU+.4),yT+58*Math.sin(i/4*TAU+.4),12,18))],cz-3,cz+3));
     const D=Math.hypot(pn[0],pn[1]-yT),th=Math.atan2(pn[1]-yT,pn[0]),al=Math.acos((rc-rp)/D),cam=[],arco=(o,r,a,b)=>{const n=Math.ceil(Math.abs(b-a)*r/3);for(let i=0;i<=n;i++){const g=mix(a,b,i/n);cam.push([o[0]+r*Math.cos(g),o[1]+r*Math.sin(g)])}};
     arco([0,yT],rc,th+al,th+TAU-al);arco(pn,rp,th-al,th+al);cam.push(cam[0]);const ac=[0];for(let i=1;i<cam.length;i++)ac.push(ac[i-1]+Math.hypot(cam[i][0]-cam[i-1][0],cam[i][1]-cam[i-1][1]));
@@ -150,7 +150,7 @@ const Y=[800,740,690,650,600,549,500,455,421,390,362],fr=[1003,1010,994,976,950,
   add('paraf_chapa_eixo','zinco',J(torno([464,341,-108],[0,0,-1],[[17,0],[17,3],[13,5],[11,3],[0,3]],32)),34);
 
   /* ---------- Motor ---------- */
-  out.push(...motor(682,351,'motor-modelo-2008.js',/^(porcas_cabecote|parafuso_cabecote|eixo_osc|tubo_ar|parafusos_cilindro|parafusos_tampa_cabecote|parafusos_tampa_dir|parafusos_tampa_esq|carburador|tampa_carb|cuba|parafusos_cuba|parafuso_dreno_cuba|afogador|alavanca_afogador|tampa_ar|parafusos_ar|bracadeira|parafuso_lenta|prisioneiros_escape|bujao_dreno|medidor_oleo)$/).filter(p=>!/pedal|motor_partida/.test(p.id)));
+  out.push(...motor(682,351,'motor-modelo-2008.js',/^(porcas_cabecote|parafuso_cabecote|eixo_osc|tubo_ar|parafusos_cilindro|parafusos_tampa_cabecote|parafusos_tampa_dir|parafusos_tampa_esq|carburador|tampa_carb|cuba|parafusos_cuba|parafuso_dreno_cuba|afogador|alavanca_afogador|tampa_ar|parafusos_ar|bracadeira|parafuso_lenta|prisioneiros_escape|bujao_dreno|medidor_oleo|parafusos_tubo_ar|parafusos_isolador|porcas_carburador|placa_afogador|cachimbo|cabo_vela|suporte_cabo|braco_embreagem|parafuso_empuxo)$/).filter(p=>!/pedal|motor_partida/.test(p.id)).map(p=>/cachimbo|cabo_vela/.test(p.id)?{...p,mat:'borracha'}:p));
   escape(add);pedais(add);bancoELanterna(add);
   return out;
 }
@@ -189,8 +189,8 @@ function pedais(add){
   add('paraf_escape','zinco',parafuso([430,270,152],[0,0,1],9,7),34);
   add('pedal_freio','cromado',J(tubo([[474,214,104],[484,196,122],[520,182,140],[600,176,150],[660,180,150],[694,200,150],[708,236,150],[714,258,150]],8,{lados:18,passo:6}),cil([474,214,84],[474,214,116],13,22),placa(contorno([[690,258],[736,264],[734,272],[690,267]],3),130,172,{ch:2})),40);
   /* partida: braço prateado em pé, com o pino dobrado para dentro */
-  add('pedal_partida','fundido_liso',J(cil([517,299,118],[517,299,150],17,26),tubo([[517,299,140],[520,328,146],[540,400,148],[552,470,146],[562,512,142]],q=>mix(11,8,q),{lados:18,passo:6}),torno([562,516,150],[0,0,-1],[[0,0],[10,0],[11,3],[11,28],[9,30],[0,30]],24)),40);
-  add('pedal_marcha','fundido_liso',J(tubo([[573,292,-112],[578,291,-136],[606,280,-146],[642,266,-150],[672,262,-152],[692,262,-153]],7,{lados:14,passo:6}),cil([573,292,-96],[573,292,-138],11,18)),36);add('borracha_marcha','borracha',torno([692,262,-148],[0,0,-1],[[0,0],[9,0],[10,2],[10,36],[8,39],[0,39]],22),36);
+  add('pedal_partida','fundido_liso',J(cil([513,315,118],[513,315,150],17,26),tubo([[513,315,140],[517,338,146],[540,400,148],[552,470,146],[562,512,142]],q=>mix(11,8,q),{lados:18,passo:6}),torno([562,516,150],[0,0,-1],[[0,0],[10,0],[11,3],[11,28],[9,30],[0,30]],24)),40);
+  add('pedal_marcha','fundido_liso',J(tubo([[583,306,-112],[586,302,-136],[606,280,-146],[642,266,-150],[672,262,-152],[692,262,-153]],7,{lados:14,passo:6}),cil([583,306,-96],[583,306,-138],11,18)),36);add('borracha_marcha','borracha',torno([692,262,-148],[0,0,-1],[[0,0],[9,0],[10,2],[10,36],[8,39],[0,39]],22),36);
   add('descanso','preto_brilho',J(tubo([[404,284,-108],[402,220,-132],[402,130,-172],[400,60,-196],[394,20,-208],[384,12,-228]],q=>q>.86?7:11,{lados:18,passo:6}),placa(contorno([[368,6],[410,6],[410,14],[368,14]],3),-246,-214,{ch:2}),placa(contorno([[384,300],[432,316],[430,280],[392,262]],5),-112,-92,{ch:3})),40);
   add('paraf_descanso','zinco',parafuso([406,286,-116],[0,0,-1],8,7));
   {const p=[424,300,-120],q=[402,150,-172],d=uni(sub(q,p)),L=Math.hypot(...sub(q,p)),x=uni(cruz(d,Zd)),y=cruz(d,x),l=[];for(let i=0;i<=16*14;i++){const t=i/224,w=t*16*TAU,r=6*Math.min(1,Math.min(t,1-t)*12);l.push(soma(soma(soma(p,d,L*t),x,r*Math.cos(w)),y,r*Math.sin(w)))}add('mola_descanso','zinco',tubo(l,1.5,{lados:6,passo:20}),50)}
@@ -217,6 +217,8 @@ function bancoELanterna(add){
    P.d2=[-291,780,50];P.e2=[-277,757,46];P.g2=[-268,728,46];P.g3=[-246,729,65];P.gm=[-259,727,57];P.em=[-267,757,61];
    const l=casco({pontos:P,faces:[...['ab','bc','cd','de'].flatMap(([p,q])=>[0,1,2].map(i=>[p+i,p+(i+1),q+(i+1),q+i])).filter(f=>!(f[0]==='d2')),['d2','d3','em','e2'],['d3','e3','em'],['e2','em','gm','g2'],['em','e3','g3','gm']],vincos:[[['a0','a1','a2','a3'],1.4]],cantos:{a3:1,e2:1.6,g2:1.6,g3:1.6},nivel:4,espelha:true,aba:14,fio:0,fora:()=>[-1,.1,.1]});
    add('lanterna','lente_rubi',l,50);
+   /* fundo vermelho escuro atrás de tudo, para não se ver através da lente */
+   add('lanterna_caixa','vermelho_escuro',l.move(([x,y,z])=>[x+11+20*Math.max(0,1-(z/58)**2),y,z*.985]),50);
    /* fundo com frisos: deitados no meio e em pé dos lados, claros e escuros, como na lente original */
    const cy=y=>{let i=0;while(i<3&&filas[i+1][1]>y)i++;const a=filas[i],b=filas[i+1],t=lim((a[1]-y)/(a[1]-b[1]),0,1);return [mix(a[2],b[2],t),mix(a[3],b[3],t),mix(a[4],b[4],t)]},
      em=(y,f,o)=>{const [x,xb,z]=cy(y),q=Math.abs(f);return [mix(x,xb,q<.42?q/.42*.1:q<.78?mix(.1,.48,(q-.42)/.36):mix(.48,1,(q-.78)/.22))+o,y,z*f]};
