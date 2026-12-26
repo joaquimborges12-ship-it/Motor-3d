@@ -379,7 +379,7 @@ function enquadraQueima(suave,de){const v=VISTAS.queima,l=tela.clientWidth,h=tel
   poeCamera(suave,(de||deOnde(v.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 function enquadra(suave,de){
   if(naQueima()){enquadraQueima(suave,de);return}
-  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:F.real?0:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='func'){const c=$('por-cima');enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
   const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
@@ -448,18 +448,15 @@ const gPres=grafico($('g-pres'),[{nome:'Pressão',t:'PR',cor:'#d9631e'}],50,[0,2
 /* ---------- Tela 2: controles ---------- */
 // A barra (ligar, marcha, acelerador e velocidade) é de comandos.js. Aqui fica o que está em cima do 3D.
 function mostraFunc(){
-  $('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';$('bloco-lento').hidden=F.real;
-  $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
+  $('f-lento-v').textContent=num(F.lento)+' vezes';$('f-lento').setAttribute('aria-valuetext',num(F.lento)+' vezes mais devagar');$('lento-quanto').hidden=F.real;
+  $('f-devagar').setAttribute('aria-pressed',!F.real);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
   $('ciclo').hidden=$('c-nota').hidden=!naQueima();document.body.toggleAttribute('data-queima',naQueima());
   if(window.COMANDOS)COMANDOS.mostra()}
 function daPartida(){F.ligado=true;if(NO_PE&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
-// O controle da câmera lenta ocupa o pé do 3D: o motor sobe um pouco, visto do mesmo lado.
-const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel();enquadra(true,cam.position.clone().sub(orb.target))};
-$('f-real').onclick=()=>filme(true);
-// No celular não cabe o botão do tempo real: o da câmera lenta liga e desliga.
-$('f-devagar').onclick=()=>filme(!F.real&&!$('f-real').offsetWidth);
+const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel()};
+$('f-devagar').onclick=()=>filme(!F.real);
 // Ao trocar a velocidade do filme, câmbio e motor mudam juntos.
 function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.vcarc*=k;F.w=n;mostraFunc()}
 // A queima só se vê devagar: entra em câmera lenta e, na saída, inclusive para outra tela, tudo volta à velocidade de antes.

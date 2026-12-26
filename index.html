@@ -24,7 +24,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <body data-tela="escolha">
 
 <header class="topo">
-  <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><img src="fotos/logo-radical.webp" width="320" height="178" alt=""></a>
+  <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="fotos/logo-celular.svg"><img src="fotos/logo.svg" width="733" height="144" alt=""></picture></a>
   <!-- As duas áreas do site -->
   <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a></nav>
   <h1 id="nome-motor">Motos em 3D</h1>
@@ -114,19 +114,20 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
     <button class="recentrar" id="recentrar" type="button" aria-label="Recentrar"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Recentrar</span></button>
     <!-- Só na tela Ligar o motor: o que mostrar, velocidade da imagem, som e os dados da marcha -->
     <div class="por-cima so-func" id="por-cima">
-      <div class="juntos" id="vistas" role="group" aria-label="O que mostrar">
+      <div class="abas" id="vistas" role="group" aria-label="O que mostrar">
         <button type="button" data-v="fechado">Fechado</button><button type="button" data-v="dentro" aria-label="Por dentro"><span class="longo">Por dentro</span><span class="curto">Dentro</span></button><button type="button" data-v="queima">Queima</button><button type="button" data-v="cambio" aria-label="Só o câmbio"><span class="longo">Só o câmbio</span><span class="curto">Câmbio</span></button>
       </div>
-      <div class="juntos" role="group" aria-label="Velocidade da imagem">
-        <button type="button" id="f-devagar" aria-label="Câmera lenta"><span class="longo">Câmera lenta</span><span class="curto">Lenta</span></button><button type="button" id="f-real" aria-label="Tempo real"><span class="longo">Tempo real</span><span class="curto">Real</span></button>
-      </div>
-      <button type="button" class="chip" id="f-som" aria-pressed="true" aria-label="Som"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="ondas" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg><span>Som</span></button>
+      <button type="button" class="so-icone" id="f-som" title="Som" aria-pressed="true" aria-label="Som"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l5 4V6L7 10z"/><path class="ondas" d="M16 9q2 3 0 6M18.5 6.5q4 5.5 0 11"/><path class="mudo" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
     </div>
     <!-- Só na vista Queima: o momento e a linha do ciclo, com a gasolina (amarelo) e a faísca (azul) -->
     <div class="ciclo so-func" id="ciclo" hidden><strong id="c-nome"></strong><span id="c-texto"></span>
       <div class="c-linha" aria-hidden="true"><i>Admissão</i><i>Compressão</i><i>Queima</i><i>Escape</i><b id="c-bico"></b><b id="c-vela"></b><b id="c-agora"></b></div></div>
     <p class="c-nota so-func" id="c-nota" hidden>Cores ilustrativas</p>
-    <label class="so-func" id="bloco-lento"><output id="f-lento-v" for="f-lento"></output><input type="range" id="f-lento" min="50" max="400" step="10" value="200" aria-label="Quanto mais devagar"></label>
+    <!-- A câmera lenta e, quando ligada, o quanto -->
+    <div class="so-func" id="bloco-lento">
+      <button type="button" id="f-devagar" aria-pressed="false"><span>Câmera lenta</span><i class="chave" aria-hidden="true"></i></button>
+      <label id="lento-quanto"><input type="range" id="f-lento" min="50" max="400" step="10" value="200" aria-label="Quanto mais devagar"><output id="f-lento-v" for="f-lento"></output></label>
+    </div>
     <div class="dados-marcha so-func" id="f-dados" hidden>
       <p id="f-marcha"></p>
       <dl class="leituras">
@@ -136,7 +137,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
       </dl>
       <p class="nota" id="m-nota-vel">Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 49 dentes e o raio da roda estimado em 315 mm.</p>
     </div>
-    <button type="button" class="chip so-func" id="f-abre-dados" aria-expanded="false" aria-controls="f-dados" aria-label="Dados da marcha"><span class="longo">Dados da marcha</span><span class="curto">Dados</span></button>
+    <button type="button" class="so-func" id="f-abre-dados" aria-expanded="false" aria-controls="f-dados" aria-label="Dados da marcha"><span class="longo">Dados da marcha</span><span class="curto">Dados</span></button>
     <div class="peca-modo" id="p-modo" role="group" aria-label="Como mostrar a peça"><button type="button" id="p-so">Só a peça</button><button type="button" id="p-motor">No motor</button></div>
   </section>
 
