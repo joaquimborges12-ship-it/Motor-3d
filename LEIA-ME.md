@@ -12,13 +12,13 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `moto.js` | A escolha entre as cinco motos e os números de cada uma (dentes, molas, câmera) |
 | `app.js` | Movimento do motor e controles |
 | `realismo.js` | Materiais, luz e sombra das peças na aba Peças e, nas Pop e na Biz, no motor fechado |
-| `comandos.js`, `comandos.css` | Os comandos de moto da tela Motor funcionando: painel digital, chave, partida, pedal, embreagem e acelerador |
+| `comandos.js`, `comandos.css` | A barra da tela Ligar o motor: ligar e desligar, marcha, acelerador, velocidade e os dados da marcha |
 | `treino.js`, `treino.css` | A tela Treinamento: achar a peça no motor e as trilhas do vendedor e do mecânico. O progresso fica guardado só no aparelho |
 | `treino-conteudo.js` | As etapas e as perguntas do treinamento, com os valores dos manuais de cada moto |
 | `treino-achar.js` | Quais peças dá para achar e tocar no 3D (arquivo gerado) |
 | `diagnostico.js`, `diagnostico.css`, `textos-diagnostico.js` | Tela Diagnóstico: sintomas, códigos da luz da injeção e ordem dos testes. Para mudar um texto, mexa só no `textos-diagnostico.js` |
-| `cliente.js`, `cliente.css` | O modo cliente: a peça boa ao lado da gasta. O desgaste é desenhado na hora sobre a mesma peça |
-| `trocas.js` | Os serviços: o que se troca junto, o que se confere e os textos do modo cliente. É aqui que se muda a lista |
+| `cliente.js`, `cliente.css` | A tela Mostrar ao cliente: a peça boa ao lado da gasta. O desgaste é desenhado na hora sobre a mesma peça |
+| `trocas.js` | Os serviços: o que se troca junto, o que se confere e os textos de Mostrar ao cliente. É aqui que se muda a lista |
 | `passo.js`, `passo.css` | A tela Passo a passo: desmontar e montar em 3D, com ferramentas e apertos |
 | `passos-100.js`, `passos-110.js`, `passos-125.js`, `passos-150.js`, `passos-160.js` | A ordem, os textos e os apertos do passo a passo de cada moto. O formato está explicado em `passos-150.js` |
 | `desmonta.js`, `desmonta.css` | A tela Desmontar: tocar em uma peça ou parafuso, pintar de vermelho e ocultar |

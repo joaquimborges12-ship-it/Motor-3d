@@ -1,4 +1,4 @@
-/* Modo cliente: a peça boa ao lado da gasta, para explicar um serviço no balcão.
+/* Tela Mostrar ao cliente: a peça boa ao lado da gasta, para explicar um serviço no balcão.
    Os serviços e os textos estão em trocas.js, as cores e tamanhos em cliente.css.
    O desgaste é desenhado na hora sobre a mesma peça em 3D. É uma ilustração, não uma foto de peça usada. */
 (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'cliente',cria(app){
@@ -126,7 +126,6 @@ const palco=document.querySelector('.palco'),faixa=cria('div',palco,null,'c-faix
 const modo=cria('div',palco,null,'c-modo');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que mostrar');
 const bComp=cria('button',modo,'Boa e gasta'),bOnde=cria('button',modo,'Onde fica');for(const b of [bComp,bOnde])b.type='button';
 bComp.onclick=()=>{E.onde=false;app.refaz()};bOnde.onclick=()=>{E.onde=true;app.refaz()};
-const sair=cria('button',null,'Sair','c-sair');cria('span',sair,' do modo cliente');sair.type='button';sair.onclick=()=>$('ir-inicio').click();document.querySelector('.topo').append(sair);
 function vai(r,c){E.r=r;E.c=c||r&&r.compara[0]||null;E.onde=false;monta();app.refaz()}
 function monta(){lista.hidden=!!E.r;ficha.hidden=!E.r;ficha.replaceChildren();if(!E.r)return;const r=E.r,s=r.s;
   const v=cria('button',ficha,null,'volta');v.type='button';v.innerHTML='<svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Outros serviços';v.onclick=()=>vai(null);

@@ -126,22 +126,18 @@ const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.s
 const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null, M=id&&MOTOS[id];
 window.MOTO=Object.assign({id},M);
 
-// Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela.
+// Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const k in MOTOS){const x=MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
   a.href='?moto='+k+tela;i.src=x.fotos+'inicio-func.webp';i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
   if(k===id){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
 
 const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
-// Os cartões das carenagens, por moto e ano. A que ainda não tem 3D aparece sem link.
-function gruposBros(caixa){for(const g of window.GRUPOS_BROS){const a=document.createElement(g.pronta?'a':'div'),f=document.createElement('span'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('b'),s=document.createElement('small');
-  f.className='foto';if(g.pronta){a.href='carenagens/index.html?moto='+g.id;const i=document.createElement('img');i.src='carenagens/fotos/'+g.id+'.webp';i.alt='';f.append(i)}else f.textContent='3D em preparo';
-  n.textContent=g.nome;d.textContent=g.periodo;s.textContent=g.tambem||'';t.append(n,d,s);a.append(f,t);caixa.append(a)}}
 
 if(!id){
   // Sem motor no endereço: a entrada com as duas áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'),'')}
-  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');gruposBros($('qual-bros').querySelector('.grupos'))}
+  else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');cartoesDeMotos($('qual-bros').querySelector('.familias'),{raiz:'carenagens/',todas:true})}
   else $('entrada').hidden=false}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.
@@ -165,6 +161,6 @@ else{
   busca.onclick=procura;busca.oninput=e=>{if(!e.isComposing)procura()};busca.addEventListener('compositionend',procura);
   addEventListener('error',e=>{if(e.error||e.target.tagName==='SCRIPT')MOTO.falha()},true);
   const janela=$('troca');$('trocar').hidden=false;
-  $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/')[0]);janela.showModal()};
+  $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/').slice(0,/^#cliente/.test(location.hash)?2:1).join('/'));janela.showModal()};
   $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}
 })();

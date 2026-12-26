@@ -5,10 +5,10 @@
    app.js          = este arquivo: movimento do motor e controles
    moto.js         = a escolha entre Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160 e os números de cada uma
    som.js          = o som do motor, calculado na hora
-   comandos.js     = os comandos de moto da tela Motor funcionando, com comandos.css
+   comandos.js     = a barra da tela Ligar o motor (ligar, marcha e acelerador), com comandos.css
    diagnostico.js, textos-diagnostico.js e diagnostico.css = a tela Diagnóstico, com os testes de cada sintoma
-   cliente.js      = o modo cliente, peça boa ao lado da gasta, com cliente.css
-   trocas.js       = os serviços: o que se troca junto e os textos do modo cliente
+   cliente.js      = a tela Mostrar ao cliente, peça boa ao lado da gasta, com cliente.css
+   trocas.js       = os serviços: o que se troca junto e os textos de Mostrar ao cliente
    desmonta.js     = a tela Desmontar: tocar em uma peça ou parafuso e ocultar, com desmonta.css
    realismo.js     = materiais, luz e sombra das peças na aba Peças
    textos-pecas.js = nomes e explicações da aba Peças
@@ -34,9 +34,9 @@ const FASES=[
  {nome:'Escape',cor:'#6a737c',titulo:'4º tempo: escape',texto:'A válvula de escape está aberta e o pistão sobe, empurrando para fora os gases queimados. Depois o ciclo recomeça.'}];
 const MARCHAS=MOTO.marchas;
 // Câmbio de 4 marchas das Pop e da Biz (na Bros são 5). Nele o tambor vai em ordem: N, 1, 2, 3, 4.
-const QUATRO=MOTO.cambio4;if(QUATRO)document.querySelector('#marchas [data-m="5"]').remove(),$('marchas').prepend(document.querySelector('#marchas [data-m="0"]'));
+const QUATRO=MOTO.cambio4;if(QUATRO)document.querySelector('#marchas [data-m="5"]').remove();
 // Biz: não tem manete. A embreagem centrífuga pega sozinha com a rotação e o pedal de câmbio solta a outra.
-const AUTO=MOTO.centrifuga;if(AUTO)$('f-manete').remove();
+const AUTO=MOTO.centrifuga;
 const PECAS_MARCHA={1:['eixo_primario','movida1'],2:['motora2','movida2'],3:['motora3','movida3'],4:['motora4','movida4'],5:['motora5','movida5']};
 
 /* ---------- Movimento: contas do motor ---------- */
@@ -221,7 +221,7 @@ const parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const S={tela:'inicio',
   tempos:{giro:20,roda:!parado,vel:60},
   pecas:{item:null,conj:null,noMotor:false},
-  func:{giro:0,ligado:false,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:1400,rot:1400,lento:200,real:true,marcha:1,pos:MOTO.cambio4?1:0,emb:0,manete:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:1,passo:null,vista:'dentro',
+  func:{giro:0,ligado:false,ritmo:0,part:0,engk:0,pe:null,arr:0,rpm:1400,rot:1400,lento:200,real:true,marcha:0,pos:MOTO.cambio4?0:1,emb:0,pressa:false,prim:0,saida:0,vprim:0,vsai:0,pedal:0,engatada:0,passo:null,vista:'dentro',
     carc:0,vcarc:0,arranque:0,pegou:0,pisado:0,lado:1}};   // só na Biz: carcaça da embreagem centrífuga, partida elétrica e pedal
 const F=S.func, L=S.pecas;
 
@@ -256,7 +256,7 @@ function andaFunc(dt){
   const eixo=AUTO?centrifuga(w,pe,dt):w;   // giro que chega ao câmbio
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
   // Enquanto isso a moto continua andando: o eixo de saída gira livre e o primário se ajusta a ele.
-  let puxa=F.manete?1:0;
+  let puxa=0;
   if(p){
     if(p.t==='aperta'){puxa=1;if(F.emb>.98){p.t='gira';F.engatada=0;p.de=F.pos;p.para=F.pos;p.x=1}}
     else if(p.t==='gira'){puxa=1;
@@ -264,11 +264,11 @@ function andaFunc(dt){
         if(F.pos===alvo){F.engatada=F.marcha;if(F.marcha)F.vprim=-rel(F.marcha)*F.vsai;p.t='solta'}
         else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.r=m&&rel(m);p.livre=F.prim;
           if(m){const passo=QUATRO?(QUATRO.livres[m]==='movida'?90*p.r:90):m<=3?120*p.r:120,fim=.2;p.c=Math.round((F.prim+F.vprim*fim+p.r*(F.saida+F.vsai*fim))/passo)*passo}}}
-      if(p.t==='gira'){p.x=Math.min(1,p.x+dt/.45);const y=Math.min(1,p.x/.65),s=y*y*(3-2*y),q=p.r?Math.min(1,s*1.6):0;F.pos=p.de+(p.para-p.de)*s;
+      if(p.t==='gira'){p.x=Math.min(1,p.x+dt/(F.pressa?.15:.45));const y=Math.min(1,p.x/.65),s=y*y*(3-2*y),q=p.r?Math.min(1,s*1.6):0;F.pos=p.de+(p.para-p.de)*s;
         // A ponta do pedal desce para voltar marcha e sobe para passar; no fim ele volta sozinho.
         F.pisado=p.x<.65?s:.5+.5*Math.cos(Math.PI*(p.x-.65)/.35);if(p.x<1)F.lado=Math.sign(p.de-p.para);F.pedal=11*F.lado*F.pisado;
         F.saida+=F.vsai*dt;p.livre+=F.vprim*dt;F.prim=p.livre+(p.r?(p.c-p.r*F.saida-p.livre)*q:0);if(q===1){F.vprim=-p.r*F.vsai;p.livre=F.prim}}}
-    else if(F.emb<.02||F.manete)F.passo=null}
+    else if(F.emb<.02)F.passo=null}
   F.emb+=limita(puxa-F.emb,-dt/.35,dt/.22);
   if(AUTO){if(p&&p.t==='aperta')F.lado=Math.sign(F.pos-posDe(F.marcha))||F.lado;F.pedal=F.lado*(4*F.emb+7*(F.emb>.5?F.pisado:0))}   // na Biz, o começo do curso do pedal solta a embreagem
   // O eixo primário acompanha o motor quando os discos estão apertados.
@@ -346,21 +346,38 @@ let viagem=null,raioPeca=100,girou=false;try{girou=localStorage.getItem('motor3d
 function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja ela grande ou pequena
   motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ids)if(P[id])b.expandByObject(P[id].o);
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
-function enquadra(suave){
-  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),perto=S.tela==='func'&&a>1.2?.86:1,dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r*perto/Math.sin(Math.min(fv,fh*1.12));   // perto: no palco baixo do celular o motor enche a altura
+/* Ligar o motor: o motor inteiro cabe no espaço livre entre os botões de cima e a barra, com o centro no meio desse espaço.
+   Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. */
+let desvio=0;const poeDesvio=y=>{desvio=y;if(y)cam.setViewOffset(tela.clientWidth,tela.clientHeight,0,-y,tela.clientWidth,tela.clientHeight);else cam.clearViewOffset()};
+const pontosDe=r=>r.pontos||(r.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(r.o.geometry.attributes.position));
+function enquadraFunc(suave,de){
+  const l=tela.clientWidth,h=tela.clientHeight,alto=$('por-cima').offsetTop+$('por-cima').offsetHeight,baixo=!F.real?$('bloco-lento').offsetHeight+16:0,livre=h-alto-baixo,cheio=l<700?.84:.93;
+  const ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*cheio,kl=ky*livre/h*cheio,q=VISTAS[F.vista].de,f=(de||new T.Vector3(q[0],q[2],-q[1])).normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
+  // A distância certa sai direto das contas: para cada lado, o ponto que chegaria primeiro à borda.
+  const m=[-1e9,-1e9,-1e9,-1e9,-1e9,1e9],p=new T.Vector3();motor.updateMatrixWorld(true);
+  for(const id in P){const r=P[id];if(r.alvo<.01||!r.o.geometry)continue;for(const v of pontosDe(r)){p.copy(v).applyMatrix4(r.o.matrixWorld);const a=p.dot(x),b=p.dot(y),c=p.dot(f);
+    m[0]=Math.max(m[0],a+kx*c);m[1]=Math.max(m[1],-a+kx*c);m[2]=Math.max(m[2],b+kl*c);m[3]=Math.max(m[3],-b+kl*c);m[4]=Math.max(m[4],c);m[5]=Math.min(m[5],c)}}
+  const meio=(m[4]+m[5])/2,dist=Math.max((m[0]+m[1])/2/kx,(m[2]+m[3])/2/kl)-meio;
+  const alvo=x.multiplyScalar((m[0]-m[1])/2).addScaledVector(y,(m[2]-m[3])/2).addScaledVector(f,meio);
+  poeCamera(suave,f.multiplyScalar(dist).add(alvo),alvo,dist,120,2600,(alto-baixo)/2)}
+function poeCamera(suave,d,c,dist,min,max,y=0){
+  cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=min;orb.maxDistance=max;
+  if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c,y0:desvio,y1:y};else{viagem=null;poeDesvio(y);cam.position.copy(d);orb.target.copy(c);orb.update()}}
+function enquadra(suave,de){
+  if(S.tela==='func'){enquadraFunc(suave,de);return}
+  const ex=EX[S.tela]&&EX[S.tela].vista(),so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(S.tela==='injecao'?INJ.vista():so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  cam.near=Math.max(.2,dist/60);cam.far=dist*20+2000;cam.updateProjectionMatrix();orb.minDistance=so||S.tela==='injecao'?v.r*.6:120;orb.maxDistance=so?dist*3:2600;
-  if(suave&&!parado)viagem={t:0,p0:cam.position.clone(),c0:orb.target.clone(),p1:d,c1:c};else{viagem=null;cam.position.copy(d);orb.target.copy(c);orb.update()}}
+  poeCamera(suave,d,c,dist,so||S.tela==='injecao'?v.r*.6:120,so?dist*3:2600)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}
   if(parado)$('dica').hidden=true;else $('dica').animate([{opacity:1},{opacity:0}],200).onfinish=()=>{$('dica').hidden=true}});
-function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h/(EX[S.tela]&&EX[S.tela].fatias||1);cam.updateProjectionMatrix();if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
+function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h/(EX[S.tela]&&EX[S.tela].fatias||1);cam.updateProjectionMatrix();if(desvio)poeDesvio(desvio);if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
 new ResizeObserver(tamanho).observe(tela);
 
 /* ---------- Tocar em uma peça ---------- */
 const raio=new T.Raycaster();let toque=null,marcada=null,tempoPeca=0;
-tela.addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY]});
+tela.addEventListener('pointerdown',e=>{toque=[e.clientX,e.clientY];tela.dataset.mouse=1});tela.addEventListener('blur',()=>{delete tela.dataset.mouse});
 tela.addEventListener('pointerup',e=>{if(S.tela==='pecas'||!toque||Math.hypot(e.clientX-toque[0],e.clientY-toque[1])>6)return;
   const q=tela.getBoundingClientRect();raio.setFromCamera(new T.Vector2((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2),cam);
   const lista=[];for(const id in P){const r=P[id];if(r.o.visible&&r.op>.5)lista.push(r.o);if(r.face&&r.face.visible)lista.push(r.face)}
@@ -413,38 +430,17 @@ const gPres=grafico($('g-pres'),[{nome:'Pressão',t:'PR',cor:'#d9631e'}],50,[0,2
  lin(['Ângulo','Admissão (mm)','Escape (mm)','Pressão (bar)'],'th');for(let g=0;g<=720;g+=60){const i=g/3;lin([g+'°',num(TAB.LA[i],1),num(TAB.LE[i],1),num(TAB.PR[i],1)],'td')}}
 
 /* ---------- Tela 2: controles ---------- */
-const kmh=()=>F.engatada?F.rpm*MOTO.pinhao/MOTO.coroa*K1/rel(F.engatada)*2*Math.PI*MOTO.raioRoda*60/1000:0;
-let ultTxt='';
+// A barra (ligar, marcha, acelerador e velocidade) é de comandos.js. Aqui fica o que está em cima do 3D.
 function mostraFunc(){
-  $('f-liga').textContent=F.ligado?'Desligar o motor':'Ligar o motor';
-  $('f-rpm-v').textContent=num(F.rpm)+' rpm';$('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';$('bloco-lento').hidden=F.real;$('f-nota-real').hidden=!F.real;
+  $('f-lento-v').textContent=num(F.lento)+' vezes mais devagar';$('bloco-lento').hidden=F.real;
   $('f-real').setAttribute('aria-pressed',F.real);$('f-devagar').setAttribute('aria-pressed',!F.real);
-  for(const b of $('marchas').children)b.setAttribute('aria-pressed',+b.dataset.m===F.marcha);
   for(const b of $('vistas').children)b.setAttribute('aria-pressed',b.dataset.v===F.vista);
-  if(!AUTO)$('f-manete').setAttribute('aria-pressed',F.manete),$('f-manete').textContent=F.manete?'Soltar a embreagem':'Apertar a embreagem';
-  $('f-pedal').hidden=!AUTO||F.ligado;
-  const m=F.marcha;
-  $('f-marcha').textContent=m?`Na ${m}ª, a engrenagem de ${MARCHAS[m][0]} dentes gira a de ${MARCHAS[m][1]}. ${F.vista==='cambio'?'As duas estão acesas no desenho.':'Escolha “Só o câmbio” para ver as duas acesas.'}`:'Em neutro, nenhum par de engrenagens prende os dois eixos. O motor gira e a roda não recebe força.';
-  $('l-dentes').textContent=m?MARCHAS[m].join(' e ')+' dentes':'nenhuma';$('l-rel').textContent=m?num(rel(m)/K1,2):'não gira';ultTxt=''}
-function mostraVel(){
-  let v=0,t;const tr=F.passo&&F.passo.t!=='solta';
-  if(AUTO&&(tr||F.emb>.5))t='O pedal de câmbio soltou a embreagem e está trocando a marcha.';
-  else if(AUTO&&F.ligado&&(F.arr>LIGACAO||F.pe&&F.pe!=='volta'))t=F.pe?'O pedal de partida gira o motor, passando pelo câmbio.':'O motor de partida está girando o motor.';
-  else if(tr)t='Embreagem apertada, trocando a marcha.';
-  else if(F.emb>.5)t='Embreagem apertada: o motor gira solto do câmbio.';
-  else if(!F.ligado)t='Motor desligado.';
-  else if(!F.marcha)t='Em neutro.';
-  else if(AUTO&&F.pegou<.01)t='Em marcha lenta, a embreagem centrífuga fica aberta: o motor gira e a moto não anda.';
-  else if(AUTO&&F.pegou<.99){v=kmh()*F.ritmo*F.pegou;t='A embreagem centrífuga está pegando aos poucos e ainda patina.'}
-  else{v=kmh()*F.ritmo;t=`O motor leva a moto a esta velocidade em ${F.marcha}ª.`}
-  const k=Math.round(v)+t;if(k===ultTxt)return;ultTxt=k;$('f-kmh').textContent=tr||(F.emb>.5&&F.marcha)?'–':num(v);$('f-estado').textContent=t}
-$('f-pedal').onclick=()=>{if(F.ligado)return;F.ligado=true;pisa();mostraFunc()};
-$('f-liga').onclick=()=>{F.ligado=!F.ligado;if(F.ligado){if(QUATRO&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}mostraFunc()};
-$('marchas').onclick=e=>{const b=e.target.closest('button');if(b){trocaMarcha(+b.dataset.m);alvos()}};
-if(!AUTO)$('f-manete').onclick=()=>{F.manete=!F.manete;mostraFunc()};
-$('f-rpm').oninput=e=>{F.rpm=+e.target.value;mostraFunc()};
+  if(window.COMANDOS)COMANDOS.mostra()}
+function daPartida(){F.ligado=true;if(QUATRO&&!AUTO)pisa();else{F.arr=1.1;if(som&&som.ligado)som.arranca()}}
 $('f-lento').oninput=e=>{F.lento=+e.target.value;ajustaVel()};
-$('f-real').onclick=()=>{F.real=true;ajustaVel()};$('f-devagar').onclick=()=>{F.real=false;ajustaVel()};
+// O controle da câmera lenta ocupa o pé do 3D: o motor sobe um pouco, visto do mesmo lado.
+const filme=real=>{if(F.real===real)return;F.real=real;ajustaVel();enquadra(true,cam.position.clone().sub(orb.target))};
+$('f-real').onclick=()=>filme(true);$('f-devagar').onclick=()=>filme(false);
 // Ao trocar a velocidade do filme, câmbio e motor mudam juntos.
 function ajustaVel(){const n=F.rot*6/(F.real?1:F.lento)*F.ritmo,k=F.w>0?n/F.w:0;F.vprim*=k;F.vsai*=k;F.vcarc*=k;F.w=n;mostraFunc()}
 $('vistas').onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=VISTAS[F.vista];F.vista=b.dataset.v;mostraFunc();alvos();if(a.c!==VISTAS[F.vista].c&&(F.vista==='cambio'||a===VISTAS.cambio))enquadra(true)};
@@ -497,8 +493,8 @@ $('p-arquivo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if
 
 /* ---------- Som (feito na hora pelo som.js, sem gravação) ---------- */
 let som=null;
-$('f-som').onclick=()=>{const on=$('f-som').getAttribute('aria-pressed')!=='true';$('f-som').setAttribute('aria-pressed',on);
-  if(on&&!som)som=window.__motor.som=window.SomMotor.cria(TAB);if(som){som.ligado=on;on?som.c.resume():som.c.suspend()}};
+function ligaSom(on){
+  if(on&&!som)som=window.__motor.som=window.SomMotor.cria(TAB);if(som){som.ligado=on;on?som.c.resume():som.c.suspend()}}
 // O som segue sempre a rotação real, mesmo com a imagem em câmera lenta.
 function poeSom(){if(!som||!som.ligado)return;const puxando=F.pe?F.pe!=='volta':F.arr>LIGACAO,solto=F.passo&&F.passo.t!=='solta';
   som.poe(F.rot*F.ritmo,S.tela!=='func'?0:puxando?.12:!F.ligado?.3*F.ritmo:solto?.6:1)}
@@ -594,15 +590,16 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
   L.aba='tecnica';L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
 
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
-const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true);c.append(n);return n}));
+const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+i.dataset.mini+'.webp';c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
 $('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);
-function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio'||t==='cliente';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
+function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
   $('tudo').setAttribute('aria-current',PE.some(b=>b.dataset.tela===t)?'false':'page')}
 MOTO.procura=()=>{const t=$('i-busca').value;$('i-busca').value='';vai('pecas');$('p-busca').value=t;filtra();$('p-busca').focus()};
 $('recentrar').onclick=()=>enquadra(true);
-tela.addEventListener('keydown',e=>{const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
+tela.addEventListener('keydown',e=>{if(S.tela==='func'&&tela.dataset.mouse)return;   // depois de arrastar com o mouse, as setas são da marcha e do acelerador
+  const d={ArrowLeft:[-.12,0],ArrowRight:[.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(!d)return;e.preventDefault();viagem=null;
   const v=cam.position.clone().sub(orb.target),r=v.length(),a=Math.atan2(v.x,v.z)+d[0],b=limita(Math.acos(v.y/r)+d[1],.1,3);v.set(r*Math.sin(b)*Math.sin(a),r*Math.cos(b),r*Math.sin(b)*Math.cos(a));cam.position.copy(orb.target).add(v)});
 
 /* ---------- Relógio ---------- */
@@ -612,10 +609,10 @@ function passo(dt,semDesenho){let de=null;
   else if(S.tela==='pecas')poeMotor(0);
   else if(EX[S.tela]){if(EX[S.tela].passo)EX[S.tela].passo(dt);aplicaOp(dt)}
   else if(S.tela==='injecao'){INJ.passo(dt);faisca.visible=false;aplicaOp(dt)}
-  else{de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);faisca.visible=false;mostraVel();aplicaOp(dt)}
+  else{if(window.COMANDOS)COMANDOS.anda(dt);de=onde();andaFunc(dt);if(!borrao||F.w<480){de=null}poeMotor(F.giro);poeCambio(F);faisca.visible=false;aplicaOp(dt)}
   poeSom();
   if(tempoPeca>0&&(tempoPeca-=dt)<=0)marca(null);
-  if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.t===1)viagem=null}
+  if(viagem){viagem.t=Math.min(1,viagem.t+dt/.8);const s=viagem.t*viagem.t*(3-2*viagem.t);cam.position.lerpVectors(viagem.p0,viagem.p1,s);orb.target.lerpVectors(viagem.c0,viagem.c1,s);if(viagem.y0!==viagem.y1)poeDesvio(viagem.y0+(viagem.y1-viagem.y0)*s);if(viagem.t===1)viagem=null}
   orb.update(dt);if(S.tela==='injecao')INJ.nomes();if(REAL.ligado)REAL.luz(S.tela==='func'||EX[S.tela]&&!(EX[S.tela].fatias>1)?VISTAS.fechado.r:raioPeca);else{sol.position.copy(cam.position);sol.position.y+=cam.position.distanceTo(orb.target)*.4}sol.target.position.copy(orb.target);
   if(semDesenho)return;if(EX[S.tela]&&EX[S.tela].fatias>1){if(borrao)borrao.para();EX[S.tela].desenha()}else if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
@@ -624,6 +621,6 @@ botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 MOTO.pronto();if(MOTO.toque==='pecas'&&($('i-busca').value||document.activeElement===$('i-busca')))MOTO.procura();else if(MOTO.toque)vai(MOTO.toque);   // o cartão tocado antes da hora
-window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,ITENS,escolhe,modoPeca,borrao};
+window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,daPartida,ligaSom,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();
