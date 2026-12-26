@@ -15,3 +15,6 @@ window.JUNTOS={
  paralama_traseiro:['lanterna'],
  cobertura_tanque:['cobertura_central','aba']
 };
+/* Regra do Joaquim (25/12/2026): a carenagem paralela de dois lados só vem em par, e a original é vendida por lado.
+   Se alguma paralela for vendida solta, ponha aqui o nome dela, como em 'alca' */
+window.PARALELA_POR_LADO=[];

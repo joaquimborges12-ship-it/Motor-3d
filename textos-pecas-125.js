@@ -25,6 +25,8 @@ window.PECAS=[
  {n:'Retentor da válvula',ids:'retentor_adm',outras:'retentor_esc',t:'Não deixa o óleo descer pela haste e queimar no cilindro.'},
  {n:'Junta do escapamento',ids:'junta_escape',t:'Anel que veda a união do cano de escape com o cabeçote.'},
  {n:'Vela de ignição',ids:'vela',t:'Solta a faísca que inicia a queima da mistura. Fica do lado direito do cabeçote. Modelo do manual: CPR6EA-9, com folga de 0,80 a 0,90 mm. Aperto: 16 N.m.'},
+ {n:'Cachimbo da vela',ids:'cachimbo',t:'Encaixa na vela e leva a faísca do cabo até ela. O manual chama de supressor de ruído, porque também diminui a interferência no rádio e nos módulos da moto. Nesta moto ele faz um ângulo reto, com o cabo saindo para trás e para cima. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
+ {n:'Cabo da vela',ids:'cabo_vela',t:'Leva a alta tensão da bobina de ignição até o cachimbo. Aqui aparece só um pedaço, porque a bobina fica no chassi.'},
  {n:'Sensor de oxigênio',ids:'sensor_oxigenio',t:'Fica embaixo do cabeçote, do lado direito, junto da saída do escape. Mede o oxigênio que sobra da queima, para a injeção acertar a gasolina. Aperto do manual: 25 N.m.'}]},
 {conjunto:'Comando e corrente',itens:[
  {n:'Eixo de comando de válvulas',ids:'comando',t:'Tem ressaltos que empurram os balancins. Dá uma volta a cada duas do virabrequim. É oco, e o parafuso longo da tampa esquerda passa por dentro dele.'},
