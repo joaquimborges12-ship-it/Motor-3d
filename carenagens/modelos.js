@@ -606,6 +606,18 @@ window.MODELOS=[
  codigos:{
   lateral_farol:lados('61302','61303',[['2020','KWG-A00']]),bolha:um(['2020','61300-KVS-K00']),aranha:um(['2020','61310-KVS-F10']),paralama_dianteiro:um(['2020','61000-KVS-N00']),
   tampa_lateral:lados('83520','83620',[['2020','KVS-R00']]),rabeta:lados('77215','77225',[['2020','KWG-A00']]),rabeta_central:um(['2020','77220-KVS-F10']),tanque:um(['2019','17530-KVS-N00'])}},
+{id:'cg125-fan-2008',titulo:'CG 125 Fan, 2008',anos:{'CG 125 Fan':faixa(2008,2008)},
+ muda:['Mesma forma das peças da Fan 125 de 2005 a 2007 e da Titan 125 de 2000 a 2004. O que muda é a cor e o adesivo.','Na cinza, só o tanque leva a cor. Para-lama, tampas laterais e rabeta são pretos nas duas cores.','Tanque de 13,5 litros, sem aba. A Fan 2009 é outra moto: tanque, tampas e rabeta não servem de uma na outra.','A ponta preta fosca da tampa lateral entra embaixo do tanque.'],
+ sai:{paralama_dianteiro:[.2,-.12,0],tampa_lateral:[-.02,-.05,.34],rabeta:[-.16,.08,.24]},
+ pecas:[
+  {id:'paralama_dianteiro',grupo:'Frente',nome:'Para-lama dianteiro',outros:'bico de pato',masc:1,cor:1,malhas:['paralama_dianteiro'],texto:'Peça única, preta nas duas cores. Prende nas bengalas por dois parafusos de cada lado.'},
+  {id:'tampa_lateral',grupo:'Meio',nome:'Tampa lateral',outros:'lateral, carenagem lateral',cor:1,par:1,malhas:['tampa_lateral','tampa_ponta','tampa_baixo','paraf_lateral'],texto:'Peça preta embaixo do banco, com uma ponta fosca que entra embaixo do tanque. Cada lado é diferente: a esquerda tem embaixo uma parte fosca com furo.'},
+  {id:'rabeta',grupo:'Traseira',nome:'Rabeta',outros:'carenagem traseira, rabeta lateral',cor:1,par:1,malhas:['rabeta'],texto:'Duas metades que se juntam atrás do banco e abraçam a lanterna. Cada lado tem a sua peça.'},
+  {id:'tanque',grupo:'Tanque',nome:'Tanque de combustível',outros:'',masc:1,cor:1,malhas:['tanque','aro_tanque','tampa_tanque'],texto:'Tanque de aço de 13,5 litros, sem aba, com tampa cromada redonda.'}],
+ cores:[
+  {id:'cinza',nome:'Cinza metálica',bola:'#55585a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#3b3e40',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',metalTanque:.55,escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#5c6062',contorno:'#c9ccce',numero:'#c9ccce',cg:'#5c6062'}},
+  {id:'preta',nome:'Preta',bola:'#141416',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#b9bfc2',contorno:'#eceeef',numero:'#d5d9db',cg:'#5c6062'}}],
+ codigos:{paralama_dianteiro:um(['2008','61100-KGA-K00ZA'])}},
 {id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},deLoja:1,
  muda:['As carenagens têm a mesma forma nos dez anos. O que muda é o adesivo.','Lateral comprida, uma peça só de cada lado: vai do farol até embaixo do banco.','O nome Pop 110i é em relevo no plástico, perto da ponta de trás.','2025: adesivo novo com o nome POP ES, visor com adesivo, garfo e escapamento pretos. As laterais têm código novo.','A Pop 2026 e a 2027 não entram aqui.'],
  sai:{lateral:[0,0,.36],rabeta:[-.14,-.02,.26],rabeta_central:[-.26,.14,0],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
