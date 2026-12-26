@@ -1,5 +1,5 @@
 // Escapamento da Bros 160 de 2025 e 2026: silencioso mais em pé, tampa preta facetada na ponta, protetor em placa com degrau e três rasgos, protetor da curva com três janelas. Medidas em mm.
-import {tubo,cil,torno,placa,grade,contorno,allen,parafuso,Malha,mix,lim,suave,soma,sub,uni,cruz,norma} from './geo.mjs';
+import {painel,tubo,cil,torno,placa,grade,contorno,allen,parafuso,Malha,mix,lim,suave,soma,sub,uni,cruz,norma} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {J,anel,escape160,varre} from './escape160.mjs';
 const Zd=[0,0,1],L=s=>s.split(',').map(f=>f.trim().split(' ')),K=(s,f)=>[s.split(' '),f];
@@ -16,34 +16,33 @@ export function escape2025(p3){
     m.junta(J(...[1,-1].map(q=>placa([[-24,R-3,1],[24,R-3,1],[9,72],[-9,72]],q*10-1.5,q*10+1.5,{ch:.5}).move(p=>P(210+p[0],p[1],-38+p[2])))));add('escape_solda','preto',m,40);
     const c=P(210,62,-38);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-9,9,1.6,32),anel(c,Zd,6,9.5,-13,13,1,32)));
     add('paraf_escape','zinco',J(parafuso([c[0],c[1],c[2]+13.5],Zd,5.5,6),cil([c[0],c[1],c[2]-22],[c[0],c[1],c[2]+14],4,14)),36)}
-  /* ---------- Tampa da ponta: anéis de oito lados, da boca até a emenda com o protetor ---------- */
-  {const oito=(t,al,la,ca,cl,inc=0,dy=0,dz=0)=>[[al,cl],[al,-cl],[ca,-la],[-ca,-la],[-al,-cl],[-al,cl],[-ca,la],[ca,la]].map(([a,b])=>P(t-a*inc,a+dy,b+dz));
-    const aneis=[oito(9,24,15,14,8,.3,3),oito(-1,26,17,15,9,.3,3),oito(-1,41,29,22,16,.3),oito(5,50,38,29,22,.3),oito(46,58,56,32,27,.1),oito(84,54,55,32,28,0)],v={},f=[],vn=[];
-    aneis.forEach((l,i)=>l.forEach((q,j)=>v['a'+i+j]=q));for(let i=0;i<aneis.length-1;i++)for(let j=0;j<8;j++)f.push(['a'+i+j,'a'+i+(j+1)%8,'a'+(i+1)+(j+1)%8,'a'+(i+1)+j]);
-    for(const i of [2,4])vn.push([Array.from({length:9},(_,j)=>'a'+i+j%8),i===2?1.4:1.8]);for(let j=0;j<8;j++)vn.push([['a2'+j,'a3'+j,'a4'+j,'a5'+j],1.5]);
-    const c0=P(40,0,0),m=casco({pontos:v,faces:f,vincos:vn,nivel:3,aba:5,fio:.6,fora:p=>{const d=sub(p,c0);return d}});
-    add('ponteira','plastico_preto',m,30);
-    /* boca: tubo de saída pequeno, no alto do rasgo, e o fundo escuro */
-    add('boca_escape','preto',J(anel(P(0,8,0),e,10.4,12.6,4,60,.7,40)),36);
-    add('fundo_boca','furo',torno(P(0,3,0),e,[[40,30],[0,30]],24));
-    /* dois parafusos em poço e o rasgo em V do lado de fora */
-    const pf=(t,a,b)=>{const c=P(t,a,b),d=uni(sub(c,P(t+26,0,0)));return J(allen(soma(c,d,-1),d,5.2))};
-    add('paraf_ponteira','zinco',J(pf(30,49,22),pf(28,-49,18)));
-    const li=l=>tubo(l.map(q=>P(...q)),1.5,{lados:8});
-    add('rasgo_ponteira','furo',J(li([[22,20,46],[56,28,54.6],[60,20,55],[62,-14,54.8]]),li([[24,-4,47.6],[62,-14,54.8]])));
+  /* ---------- Tampa da ponta, já na posição final: face de trás estreita e alta com a boca, lados que abrem até um friso e a aba que encosta no protetor ---------- */
+  {const v=pts(`a0 -138,861,118;a1 -138,861,140;a2 -140,846,159;a3 -145,800,160;a4 -140,751,140;a5 -138,745,116;a6 -146,780,98;a7 -143,830,98;
+      b0 -57,858,135;b1 -57,856,172;b2 -73,824,200;b3 -112,768,211;b4 -125,739,190;b5 -118,730,140;b6 -100,770,112;b7 -70,830,112;
+      c0 -5,836,140;c1 -5,831,176;c2 -47,807,203;c3 -89,752,215;c4 -104,728,194;c5 -98,723,142;c6 -70,765,112;c7 -30,815,112;
+      d0 -137,843,122;d1 -137,843,134;d2 -139,832,145;d3 -142,790,145;d4 -141,767,134;d5 -141,767,122;d6 -143,785,111;d7 -141,830,111;
+      e0 -116,830,122;e1 -116,830,134;e2 -118,820,144;e3 -121,780,144;e4 -119,757,133;e5 -119,757,122;e6 -121,775,112;e7 -119,819,112`),f=[];
+    for(let k=0;k<8;k++)for(const [a,b] of ['ed','da','ab','bc'])f.push([a+k,a+(k+1)%8,b+(k+1)%8,b+k]);
+    const volta=q=>Array.from({length:9},(_,k)=>q+k%8);
+    add('ponteira','plastico_preto',casco({pontos:v,faces:f,vincos:[[volta('a'),2],[volta('b'),2],[volta('d'),2.4],...['1','2','3','4'].map(k=>[['a'+k,'b'+k,'c'+k],1.5])],cantos:{a1:1,a2:1.4,b2:1.6,b3:1.4,b1:1.2,c2:1.6},nivel:4,aba:5,fio:.6,fora:p=>sub(p,[-70,795,155])}),30);
+    const c=[-141,822,128];add('boca_escape','preto',anel(c,e,10.4,12.6,-2,50,.7,40),36);add('fundo_boca','furo',torno([-112,800,128],e,[[34,6],[0,6]],24));
+    const pf=(c,d)=>allen(c,uni(d),5.2);add('paraf_ponteira','zinco',J(pf([-86,851,158],[-.1,.95,.35]),pf([-138,755,150],[-.8,-.3,.6])));
+    const li=(r,...l)=>tubo(l,r,{lados:8});add('rasgo_ponteira','furo',J(li(1.6,[-121,828,176],[-107,822,187],[-93,816,194]),li(2.6,[-93,816,194],[-106,793,201],[-119,771,202]),li(1.6,[-142,801,163],[-130,785,186],[-119,771,202])));
   }
   /* ---------- Protetor: colunas ao longo do silencioso; a parte de trás é uma placa e a da frente fica mais alta, com o degrau no meio ---------- */
   const C=[ /* cada coluna: beirada de cima, dobra, meio, beirada de baixo */
-    [[-26,850,128],[-50,820,156],[-78,776,170],[-103,734,161]],[[32,822,134],[14,795,167],[-20,745,177],[-52,697,167]],[[92,782,142],[78,752,173],[46,700,182],[12,651,170]],[[150,722,150],[134,694,180],[104,652,184],[66,617,171]]],
-    F=[[[158,722,156],[143,690,187],[111,646,191],[70,611,177]],[[176,710,160],[163,676,195],[126,628,197],[84,599,181]],[[222,652,166],[208,636,196],[178,592,194],[146,562,176]],[[262,606,164],[254,592,186],[232,566,184],[204,545,168]],[[284,578,152],[279,567,158],[266,551,158],[248,539,150]]];
+    [[-6,832,98],[-62,815,160],[-82,776,170],[-103,734,161]],[[38,816,94],[10,765,176],[-12,722,180],[-40,693,166]],[[66,802,92],[80,714,186],[60,668,188],[18,656,170]],[[90,789,92],[152,662,192],[139,619,190],[75,621,175]]],
+    F=[[[84,790,88],[144,667,185],[130,624,184],[70,626,168]],[[112,773,92],[170,651,190],[152,604,188],[90,602,171]],[[206,704,104],[210,630,192],[180,586,192],[146,562,175]],[[272,622,124],[254,592,186],[232,566,184],[204,545,168]],[[284,578,152],[279,567,158],[266,551,158],[248,539,150]]];
   const chapa=(cols,vi,cantos)=>{const v={},f=[];cols.forEach((l,i)=>l.forEach((q,j)=>v['p'+i+j]=q));for(let i=0;i<cols.length-1;i++)for(let j=0;j<3;j++)f.push(['p'+i+j,'p'+(i+1)+j,'p'+(i+1)+(j+1),'p'+i+(j+1)]);
     return casco({pontos:v,faces:f,vincos:[[cols.map((_,i)=>'p'+i+1),2.4],...vi],cantos,nivel:4,aba:9,fio:.8,fora:()=>[.1,.2,1]})};
-  add('protetor_escape','plastico_preto',J(chapa(C,[],{p00:2.5,p01:2.5,p02:1.4,p03:2.5,p31:2.4,p32:2,p33:2,p30:2}),chapa(F,[[['p10','p11','p12','p13'],2]],{p01:2.6,p02:2.2,p03:2.5,p00:2,p11:2,p12:1.6,p40:1.5,p43:1.5})),30);
+  add('protetor_escape','plastico_preto',J(chapa(C,[],{p00:2.5,p01:2.5,p02:1.4,p03:2.5,p31:3,p32:2.6,p33:2.4,p30:2}),chapa(F,[[['p10','p11','p12','p13'],2]],{p01:2.6,p02:2.2,p03:2.5,p00:2,p11:2,p12:1.6,p40:1.5,p43:1.5})),30);
   /* três rasgos em V na dobra, o comprido perto do degrau e o curto junto do parafuso */
   const na=(cols,i,j,k=1.2)=>{const a=Math.min(cols.length-2,Math.floor(i)),b=Math.min(2,Math.floor(j)),q=(x,y)=>cols[x][y],s=i-a,t=j-b,p=[0,1,2].map(c=>mix(mix(q(a,b)[c],q(a+1,b)[c],s),mix(q(a,b+1)[c],q(a+1,b+1)[c],s),t));const du=sub(q(a+1,b),q(a,b)),dv=sub(q(a,b+1),q(a,b)),nn=uni(cruz(du,dv));return soma(p,nn[2]<0?nn.map(x=>-x):nn,k)};
   const fita=(cols,l,w,k)=>grade((s,t)=>{const x=s*(l.length-1),a=Math.min(l.length-2,Math.floor(x+1e-9)),u=x-a,i=mix(l[a][0],l[a+1][0],u)+(t-.5)*w*Math.min(1,.15+4*s*(1-s)*2),j=mix(l[a][1],l[a+1][1],u);return na(cols,i,j,k)},(l.length-1)*10,4);
-  const ra=new Malha();for(let k=0;k<3;k++){const b=.24+k*.34;ra.junta(fita(C,[[b+.5,.5],[b+.16,1],[b-.04,1.6]],.21,1.6))}
-  ra.junta(fita(F,[[.32,.42],[.5,.62],[.95,.86]],.07,1.4)).junta(fita(F,[[2.32,1.05],[2.44,1.9]],.12,1.4));add('rasgos_protetor','furo',ra);
+  /* os três rasgos: um braço deitado em cima da dobra e outro que desce pelo lado, com cantos vivos */
+  const noLado=(x,y)=>{let i=1,j=1;for(let k=0;k<14;k++){const p=na(C,lim(i,0,2.99),lim(j,0,2.99),0),a=na(C,lim(i+.05,0,2.99),j,0),b=na(C,i,lim(j+.05,0,2.99),0),A=(a[0]-p[0])/.05,B=(b[0]-p[0])/.05,D=(a[1]-p[1])/.05,E=(b[1]-p[1])/.05,q=A*E-B*D||1,ex=x-p[0],ey=y-p[1];i=lim(i+(ex*E-ey*B)/q,0,2.9);j=lim(j+(ey*A-ex*D)/q,0,2.9)}return na(C,i,j,3)};
+  const ra=new Malha();for(let k=0;k<3;k++)ra.junta(painel({borda:[[-53,801,1],[-13,802,1],[0,792,1],[-31,791],[-49,768,1],[-64,778,1]].map(([x,y,q])=>[x+20*k,-y+14*k,q]),P:(u,v)=>noLado(u,-v),h:4,dobra:.6,mm:1,aba:3}));
+  ra.junta(fita(F,[[1.02,.32],[1.02,.62],[1.03,.9]],.055,2)).junta(fita(F,[[1.62,1.12],[1.85,1.5],[1.98,1.9]],.13,2));add('rasgos_protetor','furo',ra);
   {const w=[231,586,188];add('paraf_protetor','zinco',J(allen(w,Zd,7)));add('poco_protetor','furo',anel([w[0],w[1],w[2]-1],Zd,8.6,13.6,-3,1,.6,36))}
   /* protetor de dentro, rente ao corpo, do lado do pneu */
   add('protetor_frente','preto',J(...[1.8,0].map(k=>grade((s,t)=>EE(mix(240,320,s),mix(-3.3,-2,t),R+4.5+k),20,26))),40);
@@ -53,6 +52,6 @@ export function escape2025(p3){
     const jan=new Malha();for(const x of [664,701,737])jan.junta(placa([[x-13,574,1],[x-5,569.5,1],[x+14,597,1],[x+11,601,1],[x+2,599,1]],150,155.2,{ch:.4,passo:6}));add('janelas_curva','furo',jan);
     const w=[776,588,151.5];add('paraf_curva','zinco',allen(w,Zd,6.8));add('poco_curva','furo',anel([w[0],w[1],w[2]-1],Zd,8.4,13,-3,1.2,.6,36))}
   /* visto de trás, o silencioso abre para fora: até 45 mm na boca */
-  for(const p of out)if(!/curva|junta_escape|porcas|vedante/.test(p[0]))p[2]=p[2].move(([x,y,z])=>[x,y,z+45*lim((240-x)/380,0,1.05)*suave(330,200,x)]);
+  for(const p of out)if(!/curva|junta_escape|porcas|vedante|ponteira|boca/.test(p[0]))p[2]=p[2].move(([x,y,z])=>[x,y,z+45*lim((240-x)/380,0,1.05)*suave(330,200,x)]);
   return out;
 }

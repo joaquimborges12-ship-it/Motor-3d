@@ -50,7 +50,7 @@ pecas.push(solta('r_parede_banco','preto',paredeBanco25()));
 
 /* ---------- Rabeta, borrachas e alças ---------- */
 poe('rabeta','rabeta',rabeta25(),30);
-{const yR=curva([[-322,1012],[-307,1015],[-200,1007],[-125,993],[-60,972]]),c=new Malha();for(const [a,b] of [[-284,-203],[-190,-116]])c.junta(grade((s,t)=>{const x=mix(a,b,s),bd=Math.min(s*1.4,(1-s)*1.4,t,1-t);return [x,yR(x)-2-t*3+7*suave(0,.1,bd),mix(20,57,t)]},22,18));par('coxim','borracha',c,50)}
+{const yR=curva([[-322,1012],[-307,1015],[-200,1007],[-125,993],[-60,972]]),c=new Malha();for(const [a,b] of [[-284,-203],[-190,-116]])c.junta(grade((s,t)=>{const x=mix(a,b,s),bd=Math.min(s*1.4,(1-s)*1.4,t,1-t);return [x,yR(x)-3-t*3+5.5*suave(0,.1,bd),mix(20,57,t)]},22,18));par('coxim','borracha',c,50)}
 {const zA=curva([[-262,92],[-200,122],[-100,155],[0,175],[90,186],[153,184],[200,174]]),yA=curva([[-262,973],[-190,957],[-110,946],[-5,918],[50,900],[110,858],[200,824]]);
  const a=painel({borda:[[-263,979,1],[-255,989],[-240,987],[-187,968],[-111,957],[-60,949],[-5,937],[48,926,1],[78,908],[115,867],[153,829],[178,820],[200,822,1],[187,829],[150,838],[115,850],[62,862],[51,868],[36,891,1],[-6,899],[-77,906],[-89,932,1],[-142,943],[-187,949],[-244,965]].map(([x,y,q])=>[x,-y,q]),
   P:(u,v)=>{const d=(-v-yA(u))/17,z=zA(u)-d*d*4,k=(1-z/3250)/(1-115/3250);return [678+(u-678)*k,647+(-v-647)*k,z]},h:8,dobra:5,mm:1,aba:42});
@@ -77,5 +77,5 @@ poe('refletor','lente_vermelha',tronco([-287,798,0],[-280,758,0],33,33,3.4,3.4))
 poe('placa','placa_moto',tronco([-307,746,0],[-379,620,0],98,98,1.2,1.2));
 
 const fora=p=>!TROCA_ESC.test(p.id)&&!TROCA_LAT.test(p.id);
-pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,canela:'preto_brilho',espelho:'angular',apoioGarupa:false,escora:false,recuoPainel:[14,8],tamPisca:1.25,piscas:[['f',[1089,1084],156,1],['t',[-197,931],144,-1]]}).filter(fora),...[...laterais160(),...escape2025(p3)].map(a=>solta(...a)));
+pecas.push(...rolante({X,Y,p3,poe:solta,sanfona:true,canela:'preto_brilho',espelho:'angular',apoioGarupa:false,escora:false,recuoPainel:[14,8],tamPisca:1.32,piscas:[['f',[1089,1084],156,1],['t',[-189,928],144,-1]]}).filter(fora),...[...laterais160(),...escape2025(p3)].map(a=>solta(...a)));
 await grava('bros160-2025',pecas,/^aba|^tampa_lateral|^cobertura_tanque|^paralama_dianteiro/,true);
