@@ -42,9 +42,9 @@ const linha=l=>{const c=new T.CatmullRomCurve3(l.map(([y,z])=>new T.Vector3(0,y,
 function nuvem(n){const g=new T.BufferGeometry(),K=[-1,-1,1,-1,1,1,-1,1],c=new Float32Array(n*12),k=new Float32Array(n*16),l=new Float32Array(n*8),s=new Float32Array(n*4),d=new Float32Array(n*8),ant=new Float32Array(n*2),ix=[];
   for(let i=0;i<n;i++){l.set(K,i*8);const j=i*4;ix.push(j,j+1,j+2,j,j+2,j+3)}
   const p={position:[c,3],cor:[k,4],canto:[l,2],tam:[s,1],rumo:[d,2]};for(const q in p)g.setAttribute(q,new T.BufferAttribute(...p[q]));g.setIndex(ix);
-  const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,toneMapped:false,
-    vertexShader:'attribute vec4 cor;attribute vec2 canto;attribute float tam;attribute vec2 rumo;varying vec4 k;varying vec2 c;void main(){k=cor;c=canto;vec4 v=modelViewMatrix*vec4(position,1.);float e=length(rumo);if(e>0.){vec2 r=rumo/e;v=modelViewMatrix*vec4(position+vec3(0.,(r*canto.x*(1.+e)+vec2(-r.y,r.x)*canto.y)*tam),1.);}else v.xy+=canto*tam;gl_Position=projectionMatrix*v;}',
-    fragmentShader:'varying vec4 k;varying vec2 c;void main(){float a=k.a*pow(max(0.,1.-length(c)),.8);if(a<.01)discard;gl_FragColor=vec4(k.rgb,a);}'}));
+  const m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{corte:{value:new T.Vector3(0,0,-1e9)}},transparent:true,depthWrite:false,depthTest:false,toneMapped:false,
+    vertexShader:'uniform vec3 corte;attribute vec4 cor;attribute vec2 canto;attribute float tam;attribute vec2 rumo;varying vec4 k;varying vec2 c,l;void main(){l=position.yz+canto*tam;k=cor;c=canto;vec4 v=modelViewMatrix*vec4(position,1.);float e=length(rumo);if(e>0.){vec2 r=rumo/e;v=modelViewMatrix*vec4(position+vec3(0.,(r*canto.x*(1.+e)+vec2(-r.y,r.x)*canto.y)*tam),1.);}else if(corte.z>-1e8)v=modelViewMatrix*vec4(position+vec3(0.,canto*tam),1.);else v.xy+=canto*tam;gl_Position=projectionMatrix*v;}',
+    fragmentShader:'uniform vec3 corte;varying vec4 k;varying vec2 c,l;void main(){if(dot(l,corte.xy)<corte.z)discard;float a=k.a*pow(max(0.,1.-length(c)),.8);if(a<.01)discard;gl_FragColor=vec4(k.rgb,a);}'}));
   m.frustumCulled=false;m.renderOrder=5;grupo.add(m);
   return{m,n,poe(i,y,z,t,r,g,b,a,e=0,ry=0,rz=0){const h=Math.hypot(ry,rz);for(let j=0;j<4;j++){const q=(i*4+j);d[q*2]=h?ry/h*e:0;d[q*2+1]=h?rz/h*e:0;c[q*3]=.6;c[q*3+1]=y;c[q*3+2]=z;k[q*4]=r;k[q*4+1]=g;k[q*4+2]=b;k[q*4+3]=a;s[q]=a>0?t/360:0}},pronto(){for(const q of ['position','cor','tam','rumo'])g.attributes[q].needsUpdate=true}}}
 const AR=nuvem(170),GAS=nuvem(260),FUM=nuvem(240);
@@ -87,7 +87,7 @@ function move(g){
     if(u<.4){const d=lugar(i,4),e=suave(0,.4,u),p=pt(d[0]+(c[0]-d[0])*e,d[1]+(c[1]-d[1])*e);y=p[0];z=p[1]}
     else{const s=u-.4,p=sai(s),q=sai(s+.02),l=Math.hypot(q.y-p.y,q.z-p.z)||1,j=(sorte(i,2)*2-1)*C.tubo*.9,e=suave(0,.18,s),c1=pt(...c);y=p.y-(q.z-p.z)/l*j;z=p.z+(q.y-p.y)/l*j;y=c1[0]+(y-c1[0])*e;z=c1[1]+(z-c1[1])*e}
     const h=sopro?1-.7*u:0,dentro=suave(.25,.45,u);
-    FUM.poe(i,y,z,2100+900*sorte(i,6),.40+.5*h,.38+.12*h,.38-.16*h,(sopro?.42:.3)*(.25+.75*dentro)*(sorte(i,8)<.45+.55*E.c?1:0)*suave(0,.15,u)*(1-suave(1.1,1.4,u)))}
+    FUM.poe(i,y,z,2100+900*sorte(i,6),.40+.16*h,.385+.09*h,.38+.03*h,(sopro?.42:.3)*(.25+.75*dentro)*(!E.corta&&sorte(i,8)<.45+.55*E.c?1:0)*suave(0,.15,u)*(1-suave(1.1,1.4,u)))}
   AR.pronto();GAS.pronto();FUM.pronto()}
 
 /* ---------- Faísca ---------- */
@@ -109,11 +109,11 @@ function poe(g,rpm,corrido,c){
   U.calor.value=fogo?forca*(1-suave(385,440,a)):0;
   U.mist.value=E.corta?0:corrido?.3:a<ADM[1]?suave(ADM[0]+30,ADM[1]-60,a)*.7:q<0?.7+.4*suave(ADM[1],E.f,a):fogo?.9*(1-x):0;
   U.fum.value=corrido?0:E.corta?0:q>0?suave(390,450,a)*(1-.75*suave(ESC[0]+30,ESC[1],a)):.2*(1-suave(0,60,a));
-  const p=q/8,on=!corrido&&p>=0&&p<=1;risco.visible=on;if(on){const n=Math.floor(q/1.2),s=360*(1-.4*p)*(.85+.3*sorte(n,9));brilho.poe(0,C.vela[1],C.vela[2],s*9,.35,.58,1,.5);brilho.poe(1,C.vela[1],C.vela[2],s*3.6,.85,.93,1,.9);brilho.pronto();rabisca(n)}
+  const p=q/8,on=!corrido&&!E.corta&&p>=0&&p<=1;risco.visible=on;if(on){const n=Math.floor(q/1.2),s=360*(1-.4*p)*(.85+.3*sorte(n,9));brilho.poe(0,C.vela[1],C.vela[2],s*9,.35,.58,1,.5);brilho.poe(1,C.vela[1],C.vela[2],s*3.6,.85,.93,1,.9);brilho.pronto();rabisca(n)}
   for(const n of [AR,GAS,FUM]){n.m.visible=!corrido}
   // A luz da chama escapa um pouco para as peças em volta.
   const luz=corrido?U.real.value*.35:U.calor.value*Math.sqrt(x)*.36,meio=pt(0,(DIM.DECK+Math.min(coroa,DIM.DECK-6))/2);
-  halo.poe(0,meio[0],meio[1],360*b*2,1,.55,.16,luz);halo.poe(1,meio[0],meio[1],360*b*1.2,1,.8,.45,luz*.6);halo.m.visible=luz>0;halo.pronto();brilho.m.visible=on;
+  halo.poe(0,meio[0],meio[1],360*b*2,1,.55,.16,luz);halo.poe(1,meio[0],meio[1],360*b*1.2,1,.8,.45,luz*.6);halo.m.material.uniforms.corte.value.set(-st,ct,coroa);halo.m.visible=luz>0;halo.pronto();brilho.m.visible=on;
   borboleta(c);if(!corrido)move(g)}
 /* O nome do momento, para a linha do ciclo. */
 const marcos=()=>({faisca:E.f,injeta:C.bico&&!E.corta?[E.ini,725]:null,adm:ADM,esc:ESC,corta:E.corta});

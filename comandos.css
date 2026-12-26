@@ -1,5 +1,6 @@
 /* Tela "Ligar o motor": o 3D na largura toda, a barra no pé e poucos botões em cima do 3D. O funcionamento está em comandos.js */
-body:not([data-tela=func]) .so-func,body[data-tela=func] .dica{display:none}
+body:not([data-tela=func]) .so-func{display:none!important}   /* vale também para os que têm display próprio pelo id */
+body[data-tela=func] .dica{display:none}
 .so-leitor{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 body[data-tela=func] main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
 body[data-tela=func] .painel{overflow:visible;padding:0;border-top:1px solid var(--linha)}

@@ -204,7 +204,7 @@ function poeCambio4(s){
   if(AUTO){desliza('empurra_came',1.6*s.emb);const c=s.carc||0,a=s.arranque||0;gira('giro_carcaca',c);gira('giro_campana',-c*K1);
     gira('arranque',a);gira('arranque_int',MOTO.partida[0]*a);gira('arranque_motor',MOTO.partida[1]*a)}
   else{desliza('empurra_haste',1.6*s.emb);gira('gira_braco',18*s.emb)}
-  const i=Math.min(3,Math.floor(s.pos)),f=s.pos-i,v=k=>QUATRO.garfos[k][i]+(QUATRO.garfos[k][i+1]-QUATRO.garfos[k][i])*f;
+  const i=Math.min(4,Math.floor(s.pos)),f=s.pos-i,v=k=>{const g=QUATRO.garfos[k];return g[i]+((g[i+1]??g[0])-g[i])*f};   // depois da 4ª, o tambor rotativo da Biz completa a volta e cai no neutro
   for(const k in QUATRO.garfos)desliza(k,v(k));for(const k in QUATRO.deslizam)desliza(k,v(QUATRO.deslizam[k]));
   for(const m in QUATRO.livres)if(QUATRO.livres[m]==='movida')gira('giro_movida'+m,-s.prim/rel(m));else gira('giro_motora'+m,-s.saida*rel(m));
   gira('tambor_gira',72*s.pos);gira('detente',11*Math.abs(Math.sin(s.pos*Math.PI)));
@@ -236,9 +236,11 @@ const F=S.func, L=S.pecas;
 
 function trocaMarcha(m){if(F.marcha===m&&!F.passo)return;
   // Rotação em que o motor encontra a marcha nova sem dar tranco: cai ao subir marcha e sobe ao reduzir.
-  F.sinc=F.engatada&&m?limita(F.rot*rel(m)/rel(F.engatada),1400,9000):F.passo&&F.sinc&&m?F.sinc:0;F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
-const posDe=m=>QUATRO?m:m===1?0:m===0?1:m;
-const marchaEm=p=>QUATRO?p:p===0?1:p===1?0:p;
+  F.sinc=F.engatada&&m?limita(F.rot*rel(m)/rel(F.engatada),1400,9000):F.passo&&F.sinc&&m?F.sinc:0;F.volta=!m&&F.pos>3.5&&giraTudo();F.marcha=m;F.passo=F.passo&&F.passo.t!=='solta'?F.passo:{t:'aperta'};mostraFunc()}
+// Câmbio rotativo da Biz: com a moto parada (menos de 1 km/h), depois da 4ª vem o neutro. Andando, o tambor trava na 4ª.
+const giraTudo=()=>!!QUATRO&&!!QUATRO.rotativo&&Math.abs(F.vsai)*(F.real?1:F.lento)<150;
+const posDe=m=>QUATRO?(!m&&F.volta?5:m):m===1?0:m===0?1:m;
+const marchaEm=p=>QUATRO?p%5:p===0?1:p===1?0:p;
 
 const LIGACAO=.4;  // nos primeiros instantes quem gira o motor é o motor de partida
 // Partida no pedal, nas Pop e na Biz. O pedal desce livre até a catraca encontrar o encaixe do pinhão, empurra o motor e volta com a mola.
@@ -269,7 +271,7 @@ function andaFunc(dt){
   if(p){
     if(p.t==='aperta'){puxa=1;if(F.emb>.98){p.t='gira';F.engatada=0;p.de=F.pos;p.para=F.pos;p.x=1}}
     else if(p.t==='gira'){puxa=1;
-      if(p.x>=1){F.pos=p.para;const alvo=posDe(F.marcha);
+      if(p.x>=1){F.pos=p.para;if(QUATRO&&F.pos===5){F.pos=0;F.volta=false}const alvo=posDe(F.marcha);
         if(F.pos===alvo){F.engatada=F.marcha;if(F.marcha)F.vprim=-rel(F.marcha)*F.vsai;p.t='solta'}
         else{p.de=F.pos;p.para=F.pos+Math.sign(alvo-F.pos);p.x=0;const m=marchaEm(p.para);p.r=m&&rel(m);p.livre=F.prim;
           if(m){const passo=QUATRO?(QUATRO.livres[m]==='movida'?90*p.r:90):m<=3?120*p.r:120,fim=.2;p.c=Math.round((F.prim+F.vprim*fim+p.r*(F.saida+F.vsai*fim))/passo)*passo}}}
@@ -551,9 +553,9 @@ const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,carc:F.carc,a
 /* ---------- Vista Queima: nome do momento e linha do ciclo ---------- */
 let voltaReal=null;
 function poeCiclo(corrido){const g=mod(F.giro,720),k=QUEIMA.marcos(),pc=x=>x/7.2+'%',t=$('c-nome'),x=$('c-texto');
-  const [n,l]=F.ritmo<.02?['Motor parado','Ligue para ver a queima.']:corrido?['Tempo real',num(F.rot*F.ritmo/120)+' queimas por segundo.']
+  const [n,l]=F.ritmo<.02?['Motor parado','Ligue para ver a queima.']:corrido&&k.corta?['Sem queima','Acelerador solto: o bico não solta gasolina.']:corrido?['Tempo real',num(F.rot*F.ritmo/120)+' queimas por segundo.']
     :k.corta&&(g>k.faisca&&g<k.esc[0])?['Sem queima','Acelerador solto: o bico não solta gasolina.']
-    :g>=k.faisca&&g<k.faisca+8?['Faísca','A vela acende a mistura.']:g>=k.faisca&&g<k.esc[0]?['Queima','A chama cresce e empurra o pistão.']
+    :g>=k.faisca&&g<k.faisca+8?['Faísca','A vela acende a mistura.']:g>=k.faisca&&g<360?['Queima','A chama cresce enquanto o pistão termina de subir.']:g>=360&&g<k.esc[0]?['Queima','Os gases quentes empurram o pistão.']
     :g>=k.esc[0]&&g<k.esc[0]+45?['Escape','A válvula abre e os gases saem com força.']:g>=k.esc[0]&&g<712?['Escape','O pistão sobe e empurra o resto.']
     :g>=712||g<k.adm[1]-20?['Admissão','O pistão desce e puxa ar com gasolina.']:['Compressão','O pistão sobe e aperta a mistura.'];
   if(t.textContent!==n)t.textContent=n;if(x.textContent!==l)x.textContent=l;
@@ -650,6 +652,6 @@ botaoPlay();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 MOTO.pronto();if(MOTO.toque==='pecas'&&($('i-busca').value||document.activeElement===$('i-busca')))MOTO.procura();else if(MOTO.toque)vai(MOTO.toque);   // o cartão tocado antes da hora
-window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,daPartida,ligaSom,ITENS,escolhe,modoPeca,borrao};
+window.__motor={EX,rel,K1,alvos,INJ,S,passo,P,G,cam,orb,enquadra,abreTela,trocaMarcha,giraTudo,daPartida,ligaSom,ITENS,escolhe,modoPeca,borrao};
 requestAnimationFrame(quadro);
 })();
