@@ -41,7 +41,7 @@ const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.l
 function doItem(i){if(!i.moto)return {cods:i.fixo};if(i.avulsa)return {};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));return l.length<2||l[0].ano?l[0]:l.every(c=>c.cods)?{cods:l[0].cods+' e '+l[1].cods,par:l}:{}}
 /* ---------- Colocar e tirar ---------- */
 /* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "Vermelha" */
-const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase()||'cor a confirmar';
+const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
 const daMoto=id=>orc.motos[id]||={ano:'',cor:''};
 /* A mesma cor pode ter um desenho por ano: vale a do ano escolhido, se houver */
 function pintaMoto(id){const m=orc.motos[id];if(!m?.cor||id!==carenagens.id)return;const l=modeloDe(id).cores.filter(c=>semAnos(c.nome)===m.cor),ano=m.ano.split('|')[1],c=l.find(c=>ano&&c.nome.includes(ano))||l[0];if(c&&c.id!==carenagens.est.cor)carenagens.pinta(c.id)}
@@ -98,13 +98,13 @@ const dia=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digi
 const situacao=o=>!o.itens.length?'Sem peças':o.enviado?'Enviado ao cliente em '+dia(o.enviado):!faltam(o)?'Pronto para enviar':o.pedido?'Esperando preço desde '+dia(o.pedido):'Falta pedir o preço';
 /* As peças juntas por moto, na ordem em que entraram */
 const porMoto=o=>[...Map.groupBy?Map.groupBy(o.itens,i=>i.moto||i.nome):o.itens.reduce((m,i)=>m.set(i.moto||i.nome,[...m.get(i.moto||i.nome)||[],i]),new Map())];
-function motoEscrita(o,id){const g=grupoDe(id);if(!g)return id;const a=opcoes(id).find(x=>x.v===o.motos[id]?.ano),nome=a&&Object.keys(modeloDe(id).anos).length>1?nomeDe(a.q):g.nome;return [nome,a?a.ano:g.periodo,corDe(o,id)].filter(Boolean).join(', ')}
+function motoEscrita(o,id,semCor=''){const g=grupoDe(id);if(!g)return id;const a=opcoes(id).find(x=>x.v===o.motos[id]?.ano),nome=a&&Object.keys(modeloDe(id).anos).length>1?nomeDe(a.q):g.nome;return [nome,a?a.ano:g.periodo,corDe(o,id)||semCor].filter(Boolean).join(', ')}
 const ADESIVO={com:'com adesivo',sem:'sem adesivo'},escolhas=i=>[i.tipo,ADESIVO[i.adesivo],i.nota].filter(Boolean).join(', ');
 const quantos=i=>i.q+(i.q>1?' pares de ':' par de ');
 const cheias=()=>porMoto(orc).map(([id,l])=>[id,l.filter(cheia)]).filter(([,l])=>l.length);
 /* Ao distribuidor vão o código e o lado bem visível. Ao cliente vão os preços, sem código */
 function paraLoja(){let t='Olá! Preciso de preço e prazo:';
-  for(const [id,l] of cheias()){t+='\n\n*'+motoEscrita(orc,id)+'*'+(orc.motos[id]?.ano||!grupoDe(id)?'':'\n(ano a confirmar)');
+  for(const [id,l] of cheias()){t+='\n\n*'+motoEscrita(orc,id,'cor a confirmar')+'*'+(orc.motos[id]?.ano||!grupoDe(id)?'':'\n(ano a confirmar)');
     for(const i of l){const e=escolhas(i),{cods:c,par}=doItem(i),final=i.pintada?' (final da cor a confirmar)':'',ref=i.tipo==='paralela'?' Honda de referência':'';t+='\n\n'+(i.lado==='par'?quantos(i)+i.peca+' (DIREITA e ESQUERDA)':i.q+'x '+(i.lado?nome(i).replace(/ \S+$/,x=>x.toUpperCase()):i.peca||'Peça'))+(e?', '+e:'');
       if(!i.avulsa)t+='\n'+(par?'Códigos'+ref+': direita '+par[0].cods+', esquerda '+par[1].cods+final:c?'Código'+ref+' '+c+final:'Código: não tenho, confirmar pela moto e ano')}}
   return t+'\n\nTem para pronta entrega?'}
