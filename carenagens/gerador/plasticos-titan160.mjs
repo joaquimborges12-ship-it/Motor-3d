@@ -129,7 +129,7 @@ export function paralama(){
 /* Contornos do farol montado, visto de frente (foto F): [distância do meio, altura], em px */
 const DOBRA=[[372,338],[240,410],[118,508]],FRISO=[[328,388],[240,446],[111,523]];
 /* Furo redondo numa chapa: some com o miolo, encosta a borda no círculo e dobra um colarinho para dentro */
-function fura(m,c,r,fundo,ang=0){
+export function fura(m,c,r,fundo,ang=0){
   const co=Math.cos(ang),si=Math.sin(ang),d=p=>{const x=p[0]-c[0],y=p[1]-c[1];return [x*co+y*si,(y*co-x*si)*1.0]},R=m.v.map(p=>Math.hypot(...d(p))),lado=m.v.map(p=>p[2]>c[2]-22);
   m.t=m.t.filter(t=>!t.every(i=>R[i]<r&&lado[i]));const usa=new Set(m.t.flat()),borda=[];
   for(const i of usa)if(lado[i]&&R[i]<r){const p=m.v[i],k=r/(R[i]||1);m.v[i]=[c[0]+(p[0]-c[0])*k,c[1]+(p[1]-c[1])*k,p[2]];borda.push(m.v[i])}
@@ -178,17 +178,23 @@ function vincoBolha(m){
       /* vizinho: abre só no lado que foi cortado, para não sobrar fresta */let l=[a,b,c],pol=[];for(let i=0;i<3;i++){const A=l[i],B=l[(i+1)%3],k=A<B?A+'_'+B:B+'_'+A;pol.push(A);if(meio.has(k))pol.push(meio.get(k))}for(let i=1;i<pol.length-1;i++)T.push([pol[0],pol[i],pol[i+1]])});m.t=T}
   m.v=m.v.map(p=>{const d=fd(p);return d?soma(p,n,d):p});return m;
 }
-export function bolha(){
-  const g=linhas({c:[[1064,1063,0],[1095,1048,0],[1122,1030,0],[1146,1006,0],[1169,978,0],[1194,940,0]],a:[[1060,1054,45],[1091,1040,42],[1117,1022,38],[1140,999,33],[1162,973,27],[1186,940,17]],b:[[1044,1037,85],[1074,1023,77],[1104,1008,66],[1127,990,55],[1153,965,42],[1178,940,29]],e:[[995,1003,115],[1036,998,107],[1086,998,82],[1111,987,64],[1138,964,50],[1168,940,37]]});
-  const a=vincoBolha(casco({...g,vincos:[[seq('b',0,3),1.3]],cantos:{c5:9,e0:9,e5:9,b0:1},nivel:4,espelha:true,meio:1.5,aba:4,fora:()=>[1,1,0]}));
+export function queixo(){
   /* queixo em V, com os dois braços que sobem por baixo da carenagem pintada */
   const q=linhas({t:[[1218,759,0],[1216,763,30],[1212,769,60],[1202,776,94],[1146,765,105],[1080,818,122],[1058,846,122]],l:[[1219,746,0],[1216,751,30],[1209,759,62],[1197,767,94],[1140,756,103],[1074,810,118],[1052,842,118]],u:[[1164,736,0],[1163,738,30],[1158,743,56],[1149,751,78],[1115,754,90],[1068,806,105],[1048,838,106]],r:[[1108,745,0],[1108,746,30],[1106,748,50],[1101,753,66],[1094,762,76],[1062,804,97],[1046,836,98]]});
-  a.junta(casco({...q,vincos:[[seq('l',0,6),1.6],[['t0','l0','u0','r0'],2],[seq('t',0,3),2]],cantos:{l0:2,t0:9,t3:2,l3:2},nivel:3,espelha:true,meio:1.6,aba:3,fora:()=>[0,-1,0]}));
+  return casco({...q,vincos:[[seq('l',0,6),1.6],[['t0','l0','u0','r0'],2],[seq('t',0,3),2]],cantos:{l0:2,t0:9,t3:2,l3:2},nivel:3,espelha:true,meio:1.6,aba:3,fora:()=>[0,-1,0]});
+}
+export function faixaLente(a){
   /* faixa preta entre a carenagem pintada e a lente, com os degraus de quina viva; a fileira w dobra para trás e fecha a fresta por baixo da carenagem */
   for(const s of [1,-1]){const z=p=>[p[0],p[1],p[2]*s],o=[[1095,949,125],[1124,896,123],[1149,861,117],[1170,832,111],[1182,822,103],[1200,780,95]],i=[[1102,954,105],[1131,908,106],[1154,882,103.5],[1178,852,98],[1190,817,92],[1198,781,84]];
     a.junta(casco({...linhas({w:o.map((p,k)=>z([p[0]-16,p[1],p[2]+(k>4?0:5)])),o:o.map(z),i:i.map(z)}),vincos:[[seq('o',0,5),2]],cantos:{w0:9,o0:9,i0:9,w5:9,o5:9,i5:9},nivel:3,aba:5,fora}));
     const O=curva3d(o),I=curva3d(i);for(const [A,B,C,q] of [[.36,1.0,.1,.5],[1.0,1.7,.66,.62],[2.0,2.55,1.6,.62]]){const p=[[0,1,2].map(k=>mix(O(A/5)[k],I(A/5)[k],.12)),[0,1,2].map(k=>mix(O(B/5)[k],I(B/5)[k],q)),[0,1,2].map(k=>mix(O(C/5)[k],I(C/5)[k],.16))],nr=uni(cruzN(sub(p[1],p[0]),sub(p[2],p[0]))),d=nr[2]<0?-1:1,al=[0,1].map(i=>soma(p[i],nr,d*(i?1.6:3.4))),m=new Malha(),id=[...al,p[2],p[0],p[1]].map(q=>m.ponto(z(q)));
       /* degrau: triângulo chato que levanta na quina de baixo */for(const f of [[0,1,2],[0,3,4],[0,4,1],[0,2,3],[1,4,2]])m.t.push(f.map(i=>id[i]));a.junta(viraFora(m,z(soma(p[0],nr,-d*20))))}}
+  return a;
+}
+export function bolha(){
+  const g=linhas({c:[[1064,1063,0],[1095,1048,0],[1122,1030,0],[1146,1006,0],[1169,978,0],[1194,940,0]],a:[[1060,1054,45],[1091,1040,42],[1117,1022,38],[1140,999,33],[1162,973,27],[1186,940,17]],b:[[1044,1037,85],[1074,1023,77],[1104,1008,66],[1127,990,55],[1153,965,42],[1178,940,29]],e:[[995,1003,115],[1036,998,107],[1086,998,82],[1111,987,64],[1138,964,50],[1168,940,37]]});
+  const a=vincoBolha(casco({...g,vincos:[[seq('b',0,3),1.3]],cantos:{c5:9,e0:9,e5:9,b0:1},nivel:4,espelha:true,meio:1.5,aba:4,fora:()=>[1,1,0]}));
+  a.junta(queixo());faixaLente(a);
   return a;
 }
 export function aranha(){
