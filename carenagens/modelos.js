@@ -524,7 +524,7 @@ window.MODELOS=[
   {id:'capa_tanque',grupo:'Tanque',nome:'Capa do tanque',outros:'carenagem do tanque, cobertura',cor:1,par:1,malhas:['capa_tanque'],texto:'Plástico pintado que cobre o tanque de aço de 14 litros, uma peça de cada lado. É a única peça na cor da moto.'},
   {id:'capa_central',grupo:'Tanque',nome:'Capa central do tanque',outros:'cobertura do bocal',masc:0,malhas:['capa_central'],texto:'Peça preta do meio, do bocal até o banco. Une as duas capas pintadas.'}],
  cores:[
-  ...[['prata-2025','Prata, 2025','#a9aaa8','#979895',.45],['vermelha','Vermelha, 2025 e 2026','#b01418','#8e0a0e'],['preta','Preta, 2025 e 2026','#141416','#0a0a0c'],['azul-2026','Azul, 2026','#1430b8','#0a1c84']].map(([id,nome,bola,tanque,metalTanque])=>({id,nome,bola,bola2:'#111214',pintura:PRETO,pintura2:PRETO,bico:'#08090b',rabeta:'#0b0c0e',lateral:'#333436',tanque,metalTanque,alca:'#202224',motor:'#a7abaf',banco:ASSENTO,letra:'#d61a1c',contorno:'#e9eaeb'}))],
+  ...[['prata-2025','Prata, 2025','#a9aaa8','#979895',.45],['vermelha','Vermelha, 2025 e 2026','#b01418','#8e0a0e'],['preta','Preta, 2025 e 2026','#141416','#0a0a0c'],['azul-2026','Azul, 2026','#1a44b0','#0a2a86']].map(([id,nome,bola,tanque,metalTanque])=>({id,nome,bola,bola2:'#111214',pintura:PRETO,pintura2:PRETO,bico:'#08090b',rabeta:'#0b0c0e',lateral:'#333436',tanque,metalTanque,alca:'#202224',motor:'#a7abaf',banco:ASSENTO,letra:'#d61a1c',contorno:'#e9eaeb'}))],
  codigos:{
   lateral_farol:lados('61302','61303',[['2025','K2G-B00']]),bolha:um(['2025','61301-K2G-900']),aranha:um(['2025','61311-K2G-900']),
   aba:lados('64220','64320',[['2025','K2G-900']]),aba_interna:lados('64225','64325',[['2025','K2G-900']]),tampa_lateral:lados('83520','83620',[['2025','K2G-900']]),

@@ -44,22 +44,27 @@ export function capaCentralStart(){
   return cc;
 }
 
-/* ---------- Aba: triângulo preto com a borda em bisel e a boca de ar com duas aletas ---------- */
+/* ---------- Aba: triângulo preto com a borda em bisel de largura constante e a boca de ar com duas aletas ---------- */
+const NE=(x,y,z)=>naFoto('E',1330+.42*x,640+.42*(y-652),z);
+const BOCA=[[575,1187,204],[490,1248,201],[410,1322,196],[358,1385,190],[348,1455,182],[360,1525,172],[382,1562,167]].map(p=>NE(...p));
+const MIOLO=[[530,1168,212],[440,1240,210],[362,1316,207],[321,1385,202],[312,1455,194],[325,1525,182],[350,1567,172]].map(p=>NE(...p));
 export function abaStart(){
-  const P={A1:[785,759,205],A2:[915,798,210],A3:[981,784,204],A4:[1047,762,192],B1:[806,753,221],B2:[923,782,221],B3:[1000,767,212],C7:[1019,756,205],M2:[968,744,212],M:[893,700,209],Cx:[968,718,202],C6:[924,680,195],C5:[911,656,189],C4:[922,619,171],C3:[880,629,158],C2:[856,648,176],C1:[823,700,197]};
-  return casco({pontos:P,faces:[['A1','A2','B2','B1'],['A2','A3','B3','B2'],['A3','A4','C7','B3'],['A1','B1','C1'],['B1','B2','M','C1'],['B2','B3','M2','M'],['B3','C7','M2'],['M2','C7','Cx','M'],['M','Cx','C6'],['C1','M','C5','C2'],['M','C6','C5'],['C2','C5','C4','C3']],
-    vincos:[[['B1','B2','B3','C7'],4],[['B1','C1'],2.4]],cantos:{A1:9,A4:9,C7:3,C4:9,C3:3,C2:1,B1:9,B2:1.4,A2:1.4},nivel:4,aba:8,fora,uv:uvLado});
+  const P={A1:[785,759,205],A2:[915,798,210],A3:[981,784,204],A4:[1047,762,192],B1:[806,753,221],B2:[923,782,221],B3:[1000,767,212],C7:[1024,757,203],C1:[823,700,197],C2:[856,648,176],
+    ...Object.fromEntries(MIOLO.map((p,i)=>['m'+i,p])),...Object.fromEntries(BOCA.map((p,i)=>['e'+i,p]))};
+  return casco({pontos:P,faces:[['A1','A2','B2','B1'],['A2','A3','B3','B2'],['A3','A4','C7','B3'],['A1','B1','C1'],['B1','B2','m2','C1'],['B2','B3','m0','m1'],['B2','m1','m2'],['C1','m2','m3','C2'],['C2','m3','m4'],['C2','m4','m5','m6'],['B3','C7','e0','m0'],...[0,1,2,3,4,5].map(i=>['m'+i,'e'+i,'e'+(i+1),'m'+(i+1)])],
+    vincos:[[['B1','B2','B3','C7'],4],[['B1','C1'],2.4],[['B3',...seq('m',0,6)],4]],cantos:{A1:9,A4:9,C7:3,e6:9,m6:9,C2:1,B1:9,B2:1.4,A2:1.4},nivel:4,aba:8,fora,uv:uvLado});
 }
 const em=(l,q)=>[0,1,2].map(k=>curva(l.map((p,i)=>[i/(l.length-1),p[k]]))(q)),rampa=t=>{t=lim(t);return t*t*(3-2*t)};
 export function abaInternaStart(){
-  /* boca de ar: canal que acompanha a borda da aba, com duas conchas */
-  const o=[[1046,762,190],[1019,756,203],[994,737,204],[968,718,200],[942,697,197],[924,680,193],[911,656,187],[916,634,178],[922,619,170]],k=[[1047,762,190],[1038,741,176],[1017,717,169],[995,696,165],[972,676,164],[950,660,163],[933,648,161],[925,633,162],[922,618,169]];
-  const canal=(s,t)=>{const p=em(o,s),r=em(k,s),d=9*Math.sin(Math.PI*lim(t))*rampa(s/.12)*rampa((1-s)/.2);return [0,1,2].map(i=>mix(p[i],r[i],t)-(i===2?d*.7:i?0:d*.6))};
-  const m=J(grade(canal,60,16));
-  for(const s of [.36,.63]){const c=(a,b)=>{const t=mix(.02,.84,b),q=canal(s+(a-.35)*.05,t),h=(a<.35?rampa(a/.35):1-rampa((a-.35)/.65))*8*(1-b*.6)*Math.sin(Math.PI*mix(.12,1,b));return [q[0]+h*.75,q[1]-h*.1,q[2]+h]};m.junta(grade(c,14,14))}
+  /* boca de ar: canal que acompanha a borda da aba, com duas conchas; do lado de fora a beirada é grossa */
+  const o=[[1046,762,190],[1024,757,200],...BOCA.map((p,i)=>[0,1,2].map(c=>mix(p[c],MIOLO[i][c],.45)-(c===2?9:0)))],k=[[668,1160,190],[672,1195,183],[600,1270,172],[500,1365,165],[432,1424,163],[410,1455,162],[402,1505,163],[399,1562,166]].map(p=>NE(...p));
+  const canal=(s,t)=>{const p=em(o,s),r=em(k,s),d=10*rampa(t/.2)*(1-rampa((t-.86)/.14))*rampa(s/.12)*rampa((1-s)/.2);return [0,1,2].map(i=>mix(p[i],r[i],t)-(i===2?d*.8:i?0:d*.6))};
+  const m=J(grade(canal,60,30)),l1=k.map(([x,y,z])=>[x+3,y-4,z-7]);
+  m.junta(grade((s,t)=>{const p=em(k,s),r=em(l1,s);return [0,1,2].map(i=>mix(p[i],r[i],t))},40,3));
+  for(const s of [.44,.7]){const c=(a,b)=>{const t=mix(.02,.84,b),q=canal(s+(a-.35)*.05,t),h=(a<.35?rampa(a/.35):1-rampa((a-.35)/.65))*11*(1-b*.6)*Math.sin(Math.PI*mix(.12,1,b));return [q[0]+h*.75,q[1]-h*.1,q[2]+h]};m.junta(grade(c,14,14))}
   /* parede de dentro da boca, até perto do quadro */
-  const n=k.map(([x,y,z],i)=>[x-66,y+[6,4,2,0,0,0,0,0,0][i],z-54]);
-  m.junta(grade((s,t)=>{const p=em(k,s),r=em(n,s);return [0,1,2].map(i=>mix(p[i],r[i],t))},40,8));
+  const n=k.map(([x,y,z],i)=>[x-66,y+[6,4,2,0,0,0,0,0][i],z-54]);
+  m.junta(grade((s,t)=>{const p=em(l1,s),r=em(n,s);return [0,1,2].map(i=>mix(p[i],r[i],t))},40,8));
   /* painel entre a capa pintada e a capa do meio, com o rebaixo em gota */
   const F=FRENTE,l=[[859,909,75],F.n,F.n2,F.g0,F.g1,F.g,F.f].map(p=>[p[0]-3,p[1]-1.5,p[2]-3]),j=[[862,908,72],[884,884,82],[906,860,90],[928,836,97],[948,812,102],[960,792,104],[980,772,120]];
   m.junta(grade((s,t)=>{const p=em(l,s),r=em(j,s),d=11*rampa((s-.14)/.1)*rampa((.6-s)/.22)*rampa((t-.16)/.16)*rampa((.86-t)/.16);return [mix(p[0],r[0],t)-d*.75+6*Math.sin(Math.PI*t),mix(p[1],r[1],t)-d*.3+3*Math.sin(Math.PI*t),mix(p[2],r[2],t)-d*.5]},70,30));
@@ -70,27 +75,30 @@ export function abaInternaStart(){
 }
 
 /* ---------- Tampa lateral: painel com o adesivo, chanfro em volta e o braço com a entrada de ar ---------- */
+const NDt=(x,y,z)=>naFoto('D',960+.46*x,790+.46*y,z);
 export function tampaStart25(){
-  const P={L1:[238,697,140],K1:[286,684,154],L2:[382,694,118],K2:[423,650,165],L3:[528,678,136],K3:[533,622,166],I1:[520,601,171],I2:[512,552,166],I3:[421,520,172],N:[420,590,172],L12:[261,634,150],L11:[401,514,170],L10:[421,502,166],L9:[533,542,158],L8:[549,614,157],
+  const P={L1:[238,697,140],K1:[286,684,154],L2:[382,694,118],K2:[423,650,165],L3:[528,678,136],K3:[533,622,166],I1:[520,601,171],I2:NDt(440,414,167),I3:NDt(228,470,171),I4:NDt(114,331,161),L13:NDt(74,335,145),N:[420,590,172],L12:NDt(12,250,138),L11:NDt(213,524,153),L10:NDt(243,538,152),L9:NDt(466,482,149),L8:[549,614,157],
     L4:[647,710,146],L5:[783,747,164],Q:[838,706,170],L6:[850,646,162],L7:[698,642,130],T2:[805,668,163],S1:[636,680,152],S2:[720,706,157],S3:[787,687,164],S4:[714,653,152],s1:[645,676,132],s2:[727,698,134]};
-  const m=casco({pontos:P,faces:[['L1','L2','K2','K1'],['L2','L3','K3','K2'],['L1','K1','L12'],['K1','K2','N','L12'],['K2','K3','I1','N'],['N','I1','I2','I3'],['L12','N','I3','L11'],['K3','L8','I1'],['I1','L8','L9','I2'],['I2','L9','L10','I3'],['I3','L10','L11'],
+  const m=casco({pontos:P,faces:[['L1','L2','K2','K1'],['L2','L3','K3','K2'],['L1','K1','L12'],['K1','K2','N','L12'],['K2','K3','I1','N'],['N','I1','I2','I3'],['L12','N','I3','I4'],['L12','I4','L13'],['I4','I3','L11','L13'],['K3','L8','I1'],['I1','L8','L9','I2'],['I2','L9','L10','I3'],['I3','L10','L11'],
     ['L3','L4','S1','K3'],['S1','S4','K3'],['K3','S4','L7','L8'],['L4','L5','S2','S1'],['L5','Q','S3','S2'],['Q','L6','T2','S3'],['S4','S3','T2'],['S4','T2','L6','L7'],['S1','S2','s2','s1'],['s1','s2','S3','S4'],['S1','s1','S4'],['S2','S3','s2']],
-    vincos:[[['K1','K2','K3'],3],[['I1','I2','I3','L11'],3.6],[['K3','I1'],3],[['K3','S4','T2','L6'],3.2],[['S1','S2','S3'],9],[['S1','S4'],9],[['s1','s2'],9],[['S1','s1'],9],[['S2','s2'],9]],
+    vincos:[[['K1','K2','K3'],3],[['I1','I2','I3','I4'],3.8],[['I4','L12'],.8],[['K3','I1'],3],[['K3','S4','T2','L6'],3.2],[['S1','S2','S3'],9],[['S1','S4'],9],[['s1','s2'],9],[['S1','s1'],9],[['S2','s2'],9]],
     cantos:{L1:9,L3:3.2,L5:9,L6:9,Q:1,L8:3.6,L9:9,L10:3,L11:2,K3:3,I1:2,I2:2.4,I3:2.4,S1:4,S2:4,S3:4,S4:4,s1:2,s2:2},nivel:4,aba:7,fora,uv:uvLado});
   const base=new Malha().junta(m),E=(u,v)=>naFoto('E',930+u/2,580+v/2,152).slice(0,2);
   for(const [a,b] of [[[736,704],[846,754]],[[786,698],[880,744]]]){const p=E(...a),q=E(...b);m.junta(tubo([[...p,146],[mix(p[0],q[0],.5),mix(p[1],q[1],.5),mix(148,naChapa(base,q),.5)],[...q,naChapa(base,q)-1]],s=>mix(6.5,2,s),{lados:4,passo:4}))}
   return m;
 }
 
-/* Caixa preta ao lado do cilindro: frente lisa que afina para o motor, chanfro atrás com o rasgo em pé */
+/* Caixa facetada ao lado do cilindro: frente em trapézio que abre para o motor, chanfro em volta e o rebaixo em V que afunda até o rasgo em pé */
 export function caixaStart25(){
-  const D=(u,v,z)=>naFoto('D',930+u/2,520+v/2,z);
-  const f={a:D(572,812,158),b:D(700,806,158),c:D(752,838,150),d:D(748,905,146),e:D(716,952,146),g:D(560,975,154),h:D(520,958,152),i:D(538,858,154),m:D(640,880,164)},o=[...'abcdeghi'],P={...f};
-  const B={a:D(560,806,140),b:D(712,800,138),c:D(780,838,128),d:D(778,915,124),e:D(735,968,126),g:D(552,988,136),h:D(492,968,138),i:D(512,842,138)};
-  for(const k of o){P[k+'1']=B[k];P[k+'0']=[B[k][0],B[k][1],70]}
-  const F=[['a','b','m','i'],['b','c','d','m'],['m','d','e'],['m','e','g'],['i','m','g','h']];o.forEach((k,n)=>{const q=o[(n+1)%8];F.push([k,q,q+'1',k+'1'],[k+'1',q+'1',q+'0',k+'0'])});
-  const x=casco({pontos:P,faces:F,vincos:[[[...o,'a'],2.4],[[...o.map(k=>k+'1'),'a1'],3]],cantos:{h:2,i:1.5,h1:3,i1:2,g1:1.5},nivel:4,aba:0,fio:0,fora:p=>[p[0]-590,p[1]-590,p[2]-105]});
-  const l=[[532,868],[556,872],[550,930],[524,944]].map(([u,v])=>D(u,v,152)),rasgo=placa(l.map(p=>[p[0],p[1],1]),0,.6,{passo:3,ch:0}).move(p=>[p[0],p[1],naChapa(x,p)+.7+p[2]]);
+  const D=(u,v,z)=>naFoto('D',960+u/3,790+v/3,z);
+  const P={a:D(690,440,152),b:D(735,404,155),c:D(1000,404,155),d:D(1108,500,136),n:D(1080,610,131),e:D(985,650,132),f:D(720,662,140),g:D(645,650,144),
+    A:D(708,446,161),B:D(745,420,163),C:D(955,414,164),D:D(1024,448,162),M:D(975,535,163),E:D(945,612,159),F:D(725,640,154),G:D(662,630,152),
+    s1:D(727,486,160),s2:D(900,556,163),s3:D(905,592,161),s4:D(692,607,153),t1:D(746,492,149),t2:D(716,604,145)},o=[...'abcdnefg'],B={};for(const k of o)B[k+'0']=[P[k][0]-(/[cdne]/.test(k)?14:0),P[k][1],80];
+  const F=[['a','b','B','A'],['b','c','C','B'],['c','d','D','C'],['d','n','M','D'],['n','e','E','M'],['e','f','F','E'],['f','g','G','F'],['g','a','A','G'],['A','B','s1'],['B','C','s2','s1'],['C','D','M','s2'],['M','E','s3','s2'],['E','F','s4','s3'],['F','G','s4'],['G','A','s1','s4'],['s1','s2','t1'],['s2','s3','t2','t1'],['s3','s4','t2'],['s1','t1','t2','s4']];
+  o.forEach((k,n)=>{const q=o[(n+1)%8];F.push([k,q,q+'0',k+'0'])});
+  const v=l=>l.split(' ').map(x=>[[...x],3.2]);
+  const x=casco({pontos:{...P,...B},faces:F,vincos:[...v('ABCDMEFGA dD eE fF gG aA ab bc cd dn ne ef fg ga'),[['s4','s1','t1','t2','s4'],4],[['s1','s2'],3],[['s3','s4'],3],...o.filter(k=>k!=='n').map(k=>[[k,k+'0'],2])],cantos:Object.fromEntries([...o,...'ACDEFG'].map(k=>[k,2.2]).concat(['s1','s4','t1','t2'].map(k=>[k,9]))),nivel:4,aba:0,fio:0,fora:p=>[p[0]-600,p[1]-590,p[2]-105]});
+  const l=['s1','t1','t2','s4'].map(k=>P[k]),rasgo=grade((a,b)=>[0,1,2].map(c=>mix(mix(l[0][c],l[1][c],.08+.84*a),mix(l[3][c],l[2][c],.08+.84*a),.05+.9*b)),6,14).move(p=>[p[0],p[1],naChapa(x,p)+1]);
   return {corpo:x,rasgo};
 }
 /* Fundo escuro que tapa o vão entre o tanque, o banco e a tampa lateral */

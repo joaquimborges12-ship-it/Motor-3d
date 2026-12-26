@@ -11,7 +11,7 @@ import {abaInternaStart,abaStart,bolhaStart25,caixaStart25,capaCentralStart,fund
 const {pecas,poe,par,solta}=nova(),so=(re,f)=>(id,...r)=>re.test(id)?f(id,...r):null,add=(id,...r)=>pecas.push(solta('r_'+id,...r));
 plasticosTitan2025({poe:so(/^(rabeta_central|paralama_dianteiro|paralama_extensao)$/,poe),par:so(/^(rabeta|tampa_lateral_b)$/,(id,mat,...r)=>par(id,mat==='textura_cg'?'lateral':mat,...r))});
 par('capa_tanque','tanque',capaTanqueStart(),22);poe('capa_central','fosco',capaCentralStart(),40);
-par('aba','lateral',abaStart(),30);par('aba_interna','fosco',abaInternaStart(),30);par('tampa_lateral','lateral',tampaStart25(),28);
+par('aba','lateral',abaStart(),30);par('aba_interna','lateral',abaInternaStart(),30);par('tampa_lateral','lateral',tampaStart25(),28);
 const sai=/^r_(farol|painel|visor_painel|pisca_\w*diant|caixa|rasgo_caixa|bocal|reservatorio)/;
 pecas.push(...restoTitan2025(solta,true).filter(p=>!sai.test(p.id)),...restoFan160(solta).filter(p=>/^r_(farol|painel|visor_painel|pisca_\w*diant)/.test(p.id)),
   ...restoCG({poe:solta,suporte:SUPORTE,sem:/^(quadro|cabos|caixa_ar|janela_ar|capa_quadro|escape|ponteira|boca_escape|escape_curva|flange_escape|\w+_protetor|protetor_escape|paraf_paralama-?1)$/,troca:{canela1:'preto','canela-1':'preto',mola1:'mola_preta','mola-1':'mola_preta'}}));
