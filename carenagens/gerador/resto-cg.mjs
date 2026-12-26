@@ -132,7 +132,7 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={},suporte=null}
     add('topo_amort'+s,'fundido_liso',J(cil([a[0],a[1],a[2]-14*s],[a[0],a[1],a[2]+14*s],15.5,32),torno(soma(a,d,11),d,[[10,0],[11,4],[17,12],[21,18],[21,25],[12,27]],36)),34);
     add('paraf_amort'+s,'zinco',parafuso([a[0],a[1],a[2]+14*s],[0,0,s],9,8))}
 
-  for(const s of LD){const p=naFoto('G',2436,1438,104);add('paraf_paralama'+s,'inox',J(torno([p[0],p[1]+10,103*s],[0,0,s],[[13,-6],[13,2],[11,4],[0,4]],28),parafuso([p[0],p[1]+10,106*s],[0,0,s],6,5)),34)}
+  for(const s of LD){const p=naFoto('G',2436,1438,104);add('paraf_paralama'+s,'inox',J(torno([p[0],p[1]+10,100*s],[0,0,s],[[13,-6],[13,2],[11,4],[0,4]],28),parafuso([p[0],p[1]+10,103*s],[0,0,s],6,5)),34)}
   /* ---------- Cubo de trás com freio a tambor, vareta e braço ---------- */
   add('cubo_tras',corRoda,torno(ct,Zd,[[20,-60],[60,-58],[70,-50],[74,-34],[76,-10],[78,20],[76,36],[70,38]],72),36);
   { const ne=new Malha();for(let i=0;i<9;i++){const g=i/9*TAU;ne.junta(cil([28*Math.cos(g),303+28*Math.sin(g),62],[60*Math.cos(g),303+60*Math.sin(g),52],3.4,8))}

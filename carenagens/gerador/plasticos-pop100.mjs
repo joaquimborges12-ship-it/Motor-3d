@@ -60,19 +60,6 @@ export function farol(poe){
   const l=[...e,[1158,707,30],[1168,706,0]],volta=[...l,...l.slice(0,-1).reverse().map(p=>[p[0],p[1],-p[2]])];
   poe('farol_guarnicao','preto',J(tubo(volta.map(p=>[p[0]-4,p[1]-(p[1]<725?2:0),p[2]+Math.sign(p[2])*1.5]),4,{lados:10,passo:5})),36);
 }
-/* ---------- Para-lama da frente: ponta, abas por fora das bengalas e a saia de trás com quatro frisos, tudo numa peça ---------- */
-export function paralama(){
-  const p=pts(`c0 1040,658,0; c1 1088,677,0; c2 1130,687,0; c3 1171,685,0; c4 1212,677,0; c5 1254,665,0; c6 1315,637,0; c7 1371,610,0;
-    k0 1036,652,70; k1 1082,656,78; k2 1125,658,74; k3 1168,657,66; k4 1212,650,59; k5 1256,644,52; k6 1312,628,46; k7 1362,609,29;
-    m0 1024,636,112; m1 1046,640,117; m2 1088,634,110; m3 1130,630,88; m4 1170,630,74; e0 986,611,102; e1 1025,583,106; e2 1066,554,108; e3 1106,556,111; e4 1117,586,96; e5 1150,602,76; e6 1198,607,64; e7 1251,610,53; e8 1310,608,45; e9 1362,604,31; x 1076,594,114`);
-  const f=faces('c0 c1 k1 k0,c1 c2 k2 k1,c2 c3 k3 k2,c3 c4 k4 k3,c4 c5 k5 k4,c5 c6 k6 k5,c6 c7 k7 k6,k0 k1 m1 m0,k1 k2 m2 m1,k2 k3 m3 m2,k3 k4 m4 m3,m0 m1 x e1,m0 e1 e0,e1 x e2,x e3 e2,m1 m2 e4 x,x e4 e3,m2 m3 e5 e4,m3 m4 e6 e5,k4 k5 e7 e6 m4,k5 k6 e8 e7,k6 k7 e9 e8,k7 c7 e9');
-  const cima=casco({pontos:p,faces:f,espelha:true,nivel:4,aba:4,fio:.8,fora:()=>[.3,1,0],uv:([x,y,z])=>[x,500+200*Math.atan2(z,y-470)],cantos:{e0:1.6,e2:1.8,e3:1.6,c7:1},vincos:[[['m0','m1'],1.4],[['m1','x','e2'],2.2],[['m1','m2','m3','m4'],1],[['k3','k4','k5','k6','k7'],1.3]]});
-  const tras=trilho([[1010,640,0],[958,572,0],[921,508,0],[897,428,0],[891,350,0],[899,285,0],[918,259,0]]),fr=trilho([[1046,612,56],[1008,545,58],[985,507,58],[970,460,57],[950,364,54],[937,314,46],[920,261,14]]);
-  const lar=curva([[0,56],[.4,58],[.75,54],[.88,44],[.96,26],[1,8]]),P=(s,t,d=0)=>{const a=mix(-1,1,t),g=a*Math.PI/2,k=(1-Math.cos(g))**1.7,q=tras(s),r=fr(s),w=lar(s);return [mix(q[0],r[0],k)-d,mix(q[1],r[1],k),Math.sign(g)*w*Math.abs(Math.sin(g))**.82]};
-  const m=J(cima,grade((s,t)=>P(s,1-t),60,50),grade((S,t)=>{const s=S*.86,o=P(s,t),e=1-Math.abs(2*t-1)**10;return [o[0]+2.5*e,o[1],o[2]*(1-.08*e)]},60,50));
-  for(let i=0;i<4;i++){const s0=.55+i*.05;m.junta(grade((u,v)=>P(mix(s0,s0+.036,u),mix(.75,.25,v),1+7*Math.sin(Math.PI*u**.7)*Math.min(1,Math.sin(Math.PI*v)*4)),8,24))}
-  return m;
-}
 /* ---------- Setas quadradas da frente: pé preto na lateral e lente âmbar na ponta ---------- */
 export function setas(poe){
   const o=[1024,704,132],d=uni([.18,0,1]),x=uni([1,0,-.18]),P=(a,b,h)=>soma(soma([o[0],o[1]+b,o[2]],x,a),d,h),LL=m=>J(m,m.espelhada());

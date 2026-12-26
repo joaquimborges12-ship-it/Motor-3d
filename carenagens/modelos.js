@@ -201,9 +201,9 @@ const faixa=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
 const da=(moto,o)=>Object.fromEntries(Object.entries(o).map(([k,l])=>[k,l.map(c=>({...c,moto}))]));
 const PRETO='#0c0c0e',GRAFITE='#2a2b2c',ALCA='#333435',ASSENTO='#151617';
 window.MODELOS=[
-{id:'bros160-2015',titulo:'Bros 160, 2015 a 2021',anos:{160:faixa(2015,2021)},
+{id:'bros160-2015',dentroPintado:1,titulo:'Bros 160, 2015 a 2021',anos:{160:faixa(2015,2021)},
  muda:['Carenagem do farol inteira, em volta da lente.','Aba do tanque estreita, com um braço preto que vai até a tampa lateral.','Tampa lateral com uma janela atrás e o nome 160 BROS.','2018 em diante: o freio passa a ser combinado, e a pinça, as pastilhas e o cilindro mestre da frente têm outros códigos.','2020 e 2021: a tampa lateral e a aba têm código e adesivo novos.'],
- pecas:lista('bico','moldura','farol','tras_farol','paralama_dianteiro','aba','aba_inferior','tampa_lateral','rabeta','coxim','alca','tampa_lanterna','lanterna','paralama_traseiro','tanque','banco',
+ pecas:lista('bico','moldura','farol','tras_farol',['paralama_dianteiro',{malhas:['paralama_dianteiro','furos_paralama']}],'aba','aba_inferior','tampa_lateral','rabeta','coxim','alca','tampa_lanterna','lanterna','paralama_traseiro','tanque','banco',
   'guidao','fixador_guidao','manopla','manete_freio','manete_embreagem','cilindro_mestre','suporte_manete','interruptor_d','interruptor_e','cabo_acelerador_a','cabo_acelerador_b','cabo_embreagem','retrovisor','painel_instrumentos','chave_ignicao','pisca_dianteiro',
   'mesa_superior','mesa_inferior','rolamento_coluna','tubo_bengala','mola_bengala','guarda_po','retentor_bengala','canela',
   'pneu_dianteiro','camara_dianteira','fita_dianteira','aro_dianteiro','raios_fora','raios_dentro','cubo_dianteiro','rolamento_roda','retentor_roda','bucha_roda','espacador_roda','eixo_dianteiro','porca_eixo',
@@ -606,12 +606,24 @@ window.MODELOS=[
  codigos:{
   lateral_farol:lados('61302','61303',[['2020','KWG-A00']]),bolha:um(['2020','61300-KVS-K00']),aranha:um(['2020','61310-KVS-F10']),paralama_dianteiro:um(['2020','61000-KVS-N00']),
   tampa_lateral:lados('83520','83620',[['2020','KVS-R00']]),rabeta:lados('77215','77225',[['2020','KWG-A00']]),rabeta_central:um(['2020','77220-KVS-F10']),tanque:um(['2019','17530-KVS-N00'])}},
+{id:'cg125-fan-2008',titulo:'CG 125 Fan, 2008',anos:{'CG 125 Fan':faixa(2008,2008)},
+ muda:['Mesma forma das peças da Fan 125 de 2005 a 2007 e da Titan 125 de 2000 a 2004. O que muda é a cor e o adesivo.','Na cinza, só o tanque leva a cor. Para-lama, tampas laterais e rabeta são pretos nas duas cores.','Tanque de 13,5 litros, sem aba. A Fan 2009 é outra moto: tanque, tampas e rabeta não servem de uma na outra.','A ponta preta fosca da tampa lateral entra embaixo do tanque.'],
+ sai:{paralama_dianteiro:[.2,-.12,0],tampa_lateral:[-.02,-.05,.34],rabeta:[-.16,.08,.24]},
+ pecas:[
+  {id:'paralama_dianteiro',grupo:'Frente',nome:'Para-lama dianteiro',outros:'bico de pato',masc:1,cor:1,malhas:['paralama_dianteiro'],texto:'Peça única, preta nas duas cores. Prende nas bengalas por dois parafusos de cada lado.'},
+  {id:'tampa_lateral',grupo:'Meio',nome:'Tampa lateral',outros:'lateral, carenagem lateral',cor:1,par:1,malhas:['tampa_lateral','tampa_ponta','tampa_baixo','paraf_lateral'],texto:'Peça preta embaixo do banco, com uma ponta fosca que entra embaixo do tanque. Cada lado é diferente: a esquerda tem embaixo uma parte fosca com furo.'},
+  {id:'rabeta',grupo:'Traseira',nome:'Rabeta',outros:'carenagem traseira, rabeta lateral',cor:1,par:1,malhas:['rabeta'],texto:'Duas metades que se juntam atrás do banco e abraçam a lanterna. Cada lado tem a sua peça.'},
+  {id:'tanque',grupo:'Tanque',nome:'Tanque de combustível',outros:'',masc:1,cor:1,malhas:['tanque','aro_tanque','tampa_tanque'],texto:'Tanque de aço de 13,5 litros, sem aba, com tampa cromada redonda.'}],
+ cores:[
+  {id:'cinza',nome:'Cinza metálica',bola:'#55585a',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#444342',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',metalTanque:.55,escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#5c6062',contorno:'#c9ccce',numero:'#c9ccce',cg:'#5c6062'}},
+  {id:'preta',nome:'Preta',bola:'#141416',pintura:'#08090b',pintura2:'#08090b',bico:'#08090b',rabeta:'#08090b',lateral:'#07080a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',tampa:{fundo:'#0a0b0c',letra:'#b9bfc2',contorno:'#eceeef',numero:'#d5d9db',cg:'#5c6062'}}],
+ codigos:{paralama_dianteiro:um(['2008','61100-KGA-K00ZA'])}},
 {id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},deLoja:1,
  muda:['As carenagens têm a mesma forma nos dez anos. O que muda é o adesivo.','Lateral comprida, uma peça só de cada lado: vai do farol até embaixo do banco.','O nome Pop 110i é em relevo no plástico, perto da ponta de trás.','2025: adesivo novo com o nome POP ES, visor com adesivo, garfo e escapamento pretos. As laterais têm código novo.','A Pop 2026 e a 2027 não entram aqui.'],
  sai:{lateral:[0,0,.36],rabeta:[-.14,-.02,.26],rabeta_central:[-.26,.14,0],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
  pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada comprida, uma de cada lado, do farol até embaixo do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
   ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Peça preta brilhante, em cima do farol. A Pop não tem bico: a peça da frente é esta.'}],
-  ['paralama_dianteiro',{texto:'Peça pintada única, com a ponta comprida e uma aba larga de cada lado, por fora das bengalas.'}],
+  ['paralama_dianteiro',{alvo:[1190,672,30],texto:'Peça pintada única: a ponta comprida, as duas abas por fora das bengalas e a saia que desce atrás da roda.'}],
   ['rabeta',{cor:0,par:1,outros:'tampa lateral traseira',texto:'Plástico preto sem pintura, um de cada lado, embaixo do banco e em volta da lanterna. A seta de trás encaixa nele.'}],
   ['rabeta_central',{grupo:'Traseira',nome:'Tampa central da rabeta',outros:'tampa traseira central',malhas:['rabeta_central'],texto:'Tampa preta pequena, entre os dois lados da rabeta, em cima da lanterna.'}],
   ['paralama_traseiro',{texto:'Plástico preto que desce atrás da roda. Segura a placa e o refletor.'}]),
@@ -629,7 +641,7 @@ window.MODELOS=[
  sai:{lateral:[0,0,.36],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
  pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada comprida, uma de cada lado, do farol até embaixo do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
   ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Peça preta brilhante, em cima do farol. É o mesmo visor de 2011 em diante.'}],
-  ['paralama_dianteiro',{texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
+  ['paralama_dianteiro',{alvo:[1190,672,30],texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
   ['paralama_traseiro',{texto:'Plástico preto que começa embaixo do banco e desce atrás da roda. Segura a placa.'}]),
  cores:[
   {id:'vermelha-2013',nome:'Vermelha, 2013 e 2014',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,nome100:'#f3f3f3',traco1:'#f3f3f3',traco2:'#17181a'},
@@ -645,7 +657,7 @@ window.MODELOS=[
  sai:{lateral:[0,0,.36],visor:[.22,.2,0],paralama_traseiro:[-.3,-.1,0]},
  pecas:lista(['lateral',{grupo:'Laterais',nome:'Lateral',outros:'carenagem, tampa lateral',cor:1,par:1,malhas:['lateral'],texto:'Peça pintada, uma de cada lado, do farol até a ponta do banco. A seta da frente encaixa nela. Cada lado tem o seu código.'}],
   ['visor',{grupo:'Frente',nome:'Visor do farol',masc:1,outros:'carcaça do farol, para-brisa',cor:0,malhas:['visor'],texto:'Fica em cima do farol. Em 2007 vem na cor da moto, de 2008 em diante é preto brilhante.'}],
-  ['paralama_dianteiro',{texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
+  ['paralama_dianteiro',{alvo:[1190,672,30],texto:'Peça pintada única: a ponta, as duas abas e a saia que desce atrás da roda.'}],
   ['paralama_traseiro',{texto:'Plástico preto que começa embaixo do banco e desce atrás da roda. Segura a placa.'}]),
  cores:[
   {id:'amarela',nome:'Amarela, 2007',bola:'#e3d400',pintura:'#ddd000',pintura2:'#ddd000',bico:'#ddd000',escape:'cromado',versao:'es',mola:'#e6a400',banco:ASSENTO},
@@ -663,10 +675,10 @@ window.MODELOS=[
   {id:'preta-2012',nome:'Preta, 2012',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,versao:'ex',banco:ASSENTO,asa:'#c4161f',asaNome:'#f3f3f3',asaFundo:'#17181a'}],
  codigos:{
   lateral:[...lados('61405','61406',[['2007 a 2011','GFP-B20']]),{lado:'d',anos:'2012',codigo:'61405-GFP-B20 ou 61405-GFP-750'},{lado:'e',anos:'2012',codigo:'61406-GFP-B20'}],visor:um(['2011 e 2012','61300-GFP-B20ZA'])}},
-{id:'bros160-2022',titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
+{id:'bros160-2022',dentroPintado:1,titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
  muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral nova, sem o braço preto da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba e tampa lateral com códigos novos, por causa do adesivo.','Rabeta, alças, lanterna e para-lama traseiro são os mesmos da 2015 a 2021.'],
  sai:{bico:[.16,.1,.3],aba:[.1,.03,.4]},
- pecas:lista(['bico',{par:1,outros:'aplique do farol, lateral da máscara',texto:'São duas peças pintadas, uma de cada lado do farol. Cada lado tem o seu código.'}],['moldura',{texto:'A carenagem preta do meio: o para-brisa, a testa em cima da lente e as laterais de baixo são uma peça só.'}],'farol','tras_farol',['paralama_dianteiro',{texto:'Peça única, mais larga e com vincos mais altos que a da 2015 a 2021. O código é outro.'}],
+ pecas:lista(['bico',{par:1,outros:'aplique do farol, lateral da máscara',texto:'São duas peças pintadas, uma de cada lado do farol. Cada lado tem o seu código.'}],['moldura',{texto:'A carenagem preta do meio: o para-brisa, a testa em cima da lente e as laterais de baixo são uma peça só.'}],'farol','tras_farol',['paralama_dianteiro',{malhas:['paralama_dianteiro','furos_paralama'],texto:'Peça única, mais larga e com vincos mais altos que a da 2015 a 2021. O código é outro.'}],
   ['aba',{texto:'Peça pintada grande: a asa com o nome BROS e a perna com o 160. Vem com o adesivo aplicado.'}],['aba_inferior',{texto:'Plástico preto sem pintura, entre o tanque e a aba. O respiro da frente faz parte dele.'}],'tampa_lateral','rabeta','coxim','alca','tampa_lanterna','lanterna','paralama_traseiro',['tanque',{texto:'Tanque de aço, de 12 litros. Aqui a lateral dele aparece e é pintada.'}],'banco'),
  cores:[
   {id:'vermelha',nome:'Vermelha e cinza, 2022',bola:'#d3101b',bola2:'#77797b',pintura:'#cf0c18',pintura2:'#cf0c18',bico:'#cf0c18',rabeta:'#cf0c18',lateral:'#cf0c18',lateralPintada:1,tanque:'#6f7173',alca:ALCA,banco:ASSENTO,balanca:'preta',letra:'#0f1011',contorno:'#e6e6ec',letra160:'#f3f3f5',faixa1:'#94969a',faixa2:'#0f1011',faixaLat:'#a5a7aa',riscoLat:'#0f1011'},
@@ -797,7 +809,7 @@ window.MODELOS=[
   {id:'branca-es',nome:'Branca (ES)',bola:'#f1f2f2',pintura:'#ecedee',pintura2:'#ecedee',bico:'#ecedee',rabeta:'#ecedee',lateral:'#ecedee',lateralPintada:1,tanque:PRETO,alca:'#9a9da0',banco:ASSENTO,plasticoFosco:1,escudo:'#1f2022',balanca:'preta',versao:'es',letra:'#17181a',pingo:'#b3161d'}],
  codigos:{
   capa_farol:um(['2025','53205-K1H-B50']),bico:um(['2025 e 2026','64310-K1H-B50']),painel_frente:[{lado:'d',anos:'2025',codigo:'64361-K1H-B50'},{lado:'e',anos:'2025 e 2026',codigo:'64371-K1H-B50'}],tampa_lateral:lados('64410','64420',[['2025','K1H-B50']])}},
-{id:'bros160-2025',titulo:'Bros 160, 2025 e 2026',anos:{160:[2025,2026]},
+{id:'bros160-2025',dentroPintado:1,titulo:'Bros 160, 2025 e 2026',anos:{160:[2025,2026]},
  muda:['Farol novo, com a carenagem pintada numa peça só em volta dele.','Tanque coberto por plástico: duas coberturas pintadas e uma central preta.','Aba do tanque grande, toda preta, com o nome BROS em cima.','Lateral em três peças: dianteira e do meio pretas, traseira pintada.','Rabeta, alças, lanterna, banco e para-lama traseiro novos. Não servem os da 2015 a 2024.'],
  sai:{aba:[.12,.02,.42],tampa_lateral:[-.16,-.02,.32],banco:[-.12,.34,0]},
  pecas:lista(['bico',{texto:'Uma peça pintada só, que passa por cima e pelos dois lados do farol.'}],['moldura',{malhas:['moldura','para_brisa'],texto:'Peça preta que segura o farol. O para-brisa escuro e o queixo ficam nela.'}],['farol',{malhas:['farol_lente','farol_refletor','farol_preto','farol_lampada'],texto:'Farol novo, dividido em duas partes, uma em cima da outra. Não é carenagem, mas costuma quebrar junto.'}],'tras_farol',['paralama_dianteiro',{texto:'Peça única, comprida e em ponta. Na frente do tanque ela encosta na cobertura pintada.'}],

@@ -7,10 +7,11 @@ const {T,P,cria,itemDe,cam,orb,render}=app,tela=document.getElementById('cena'),
 const COR_PARAFUSO='#d9d7cb', OUTRA_COR={bomba_oleo:'#a2abb3'};   // a cor dos parafusos em motor-modelo.js
 // Peças em que essa cor não é parafuso, ou é um detalhe que não sai sozinho.
 const NAO=/^(carcaca_|cabecote|corpo_acelerador|eixo_|vela|rol_|sensor_|interruptor|comando|coroa|biela|virabrequim|campana|estator|estrela|braco_|balancim|parafuso_lat|gerador|bujao|medidor|garra_)/;
-const SO=/paraf|^trava_eixo|^tb_tampa\.1$/;   // aqui a peça inteira é parafuso
+const SO=/paraf|^porcas_|^trava_eixo|^tb_tampa\.1$/;   // aqui a peça inteira é parafuso
 // Parafusos que são uma peça à parte e saem junto com o que eles prendem, se ainda estiverem no lugar.
 const PRENDE={base:'base_estator',pair:'tubo_pair',lat_dir:'tampa_lateral_dir',ar:'tampa_ar',carb:'carburador',cuba:'cuba',afogador:'placa_afogador',corpo:'corpo_acelerador',injetor:'junta_injetor',pinhao:'tampa_pinhao',filtro:'tampa_filtro',protetor:'protetor_dir',
-  acionador:'acionador_tensor',unidade:'unidade_sensores',livre:'roda_livre',separador:'separador_oleo',placa_rol:'placas_rolamento',bomba:'corpo_bomba',carcaca:'carcaca_dir carcaca_esq',tampa:'tampa_cabecote',tampa_lat:'tampa_lateral',conexao:'tb_conexao',sensores:'tb_sensores',tb_tampa:'tb_tampa',suporte:'tb_suporte_cabo'};
+  acionador:'acionador_tensor',unidade:'unidade_sensores',livre:'roda_livre',separador:'separador_oleo',placa_rol:'placas_rolamento',bomba:'corpo_bomba',carcaca:'carcaca_dir carcaca_esq',tampa:'tampa_cabecote',tampa_lat:'tampa_lateral',conexao:'tb_conexao',sensores:'tb_sensores',tb_tampa:'tb_tampa',suporte:'tb_suporte_cabo',eixo_bal:'suporte_balancins',suporte_bal:'suporte_balancins',cabecote:'cabecote',isolador:'isolador'};
+if(P.haste_adm)Object.assign(PRENDE,{pinhao:'placa_pinhao',bomba:'bomba_oleo'});   // Fan 2008
 
 /* ---------- Separa os parafusos ---------- */
 const inicial=r=>r.padrao?r.padrao.g:r.o.geometry;
@@ -73,7 +74,7 @@ function prepara(){if(pronto)return;pronto=true;const juntos={};
       s.l.forEach((c,i)=>{const u={k:id+'#'+i,ids:[],m:malha(r,c),x:itemDe[id]||null,id,grupo:id,dono:so?null:porPeca[id],parafuso:true,de:so?null:id},h=!so&&furo(id,inicial(r),c);
         u.m.userData.peca={id:u.k,n:'',u};if(h){u.furo=new T.Mesh(h,ASSENTO);u.furo.matrixAutoUpdate=false;u.furo.visible=false;r.o.parent.add(u.furo)}U.push(u);cortes[id].us.push(u)})}}
   // Os parafusos que são peça à parte também sabem o que prendem.
-  for(const u of U)if(u.parafuso&&!u.dono){const b=u.id.replace(/\.\d+$/,'').replace(/^(tb_)?paraf(uso)?s?_/,''),l=(PRENDE[b]||b).split(' ').map(x=>U.find(y=>!y.parafuso&&y.k===x)).filter(Boolean);if(l.length)u.prende=l}}
+  for(const u of U)if(u.parafuso&&!u.dono){const b=u.id.replace(/\.\d+$/,'').replace(/^(tb_)?(paraf(uso)?s?|porcas)_/,''),l=(PRENDE[b]||b).split(' ').map(x=>U.find(y=>!y.parafuso&&y.k===x)).filter(Boolean);if(l.length)u.prende=l}}
 const nome=u=>{const n=nomeDe(u.id);return u.de?'Parafuso':u.grupo?singular(n):n};
 const nomeInteiro=u=>u.de?'Parafuso: '+nomeDe(u.id):nome(u);
 
