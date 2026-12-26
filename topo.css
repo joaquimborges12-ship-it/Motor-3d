@@ -116,7 +116,7 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 .eletricas b{display:block;font-weight:500;color:var(--tinta)}
 .eletricas i{margin-left:10px;font-style:normal;font-weight:600;color:var(--destaque)}
 @media (max-width:860px){.eletricas{gap:20px 12px}.eletricas .foto{margin-bottom:8px;padding:4%}.eletricas strong{font-size:16px}.eletricas small{font-size:14px}.eletricas i{display:block;margin:2px 0 0}}
-@media (min-width:1200px){#troca:has(.eletricas){width:min(1320px,calc(100vw - 48px))}#troca .eletricas{grid-template-columns:repeat(4,minmax(0,1fr))}}   /* quatro por linha: todas as motos aparecem sem rolar */
+@media (min-width:1200px){#troca:has(.eletricas){width:min(1320px,calc(100vw - 48px))}.eletricas{grid-template-columns:repeat(4,minmax(0,1fr))}}   /* quatro por linha: todas as motos aparecem sem rolar */
 /* Cada modelo da área Carenagens numa fileira só: com quatro motos, quatro no computador e 2 e 2 no celular */
 @media (min-width:861px){
   .familias .fila:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
