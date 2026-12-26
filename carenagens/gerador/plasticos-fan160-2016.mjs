@@ -48,7 +48,7 @@ export function bolha16(){
 /* Queixo e a tira preta entre a lateral pintada e o vidro */
 function fundoFarol16(){
   const q=queixo();q.v=q.v.map(p=>[p[0],p[1]+11,p[2]]);
-  for(const s of [1,-1]){const z=p=>[p[0],p[1],p[2]*s];q.junta(casco({...linhas({o:[[1112,944,114],[1131,918,109],[1150,892,102],[1170,850,88],[1180,817,81],[1188,784,72]].map(z),i:[[1130,952,106],[1152,920,103],[1170,890,97],[1186,850,87],[1194,816,80],[1202,782,70]].map(z)}),cantos:{o0:9,o5:9,i0:9,i5:9},nivel:3,aba:8,fora}))}
+  for(const s of [1,-1]){const z=p=>[p[0],p[1],p[2]*s];q.junta(casco({...linhas({o:[[1112,944,114],[1131,918,109],[1150,892,102],[1170,850,88],[1180,817,81],[1188,784,72]].map(z),i:[[1137,952,112],[1161,920,110],[1180,890,103],[1195,850,94],[1201,816,86],[1207,782,74]].map(z)}),cantos:{o0:9,o5:9,i0:9,i5:9},nivel:3,aba:8,fora}))}
   return q;
 }
 
@@ -80,8 +80,11 @@ export function abaInterna16(){
   const o=[F(840,425,172),F(925,535,182),F(985,635,186),F(1000,725,193),F(800,772,181),F(615,833,169)],n=[[1000,790,112],[1020,745,112],[1034,709,114],[1030,672,118],[960,650,124],[890,650,126]];
   const at=(l,q)=>[0,1,2].map(k=>curva(l.map((p,j)=>[j,p[k]]))(q)),f=[[890,740,122],[900,720,122],[905,700,122],[900,690,124],[880,680,126],[850,672,128]];
   const a=grade((s,t)=>{const p=at(o,5*s),r=at(n,5*s);return [0,1,2].map(i=>mix(p[i],r[i],t))},50,8);a.junta(grade((s,t)=>{const p=at(n,5*s),r=at(f,5*s);return [0,1,2].map(i=>mix(p[i],r[i],t))},24,6));
-  const x=[F(615,833,169),F(450,778,173),F(314,642,187)],y=[[890,650,126],[830,668,132],[790,700,136]];
-  return a.junta(grade((s,t)=>{const p=at(x,2*s),r=at(y,2*s);return [0,1,2].map(i=>mix(p[i],r[i],t))},20,8));
+  const pano=(p,q,n=16)=>a.junta(grade((s,t)=>{const k=p.length-1,A=at(p,k*s),B=at(q,k*s);return [0,1,2].map(i=>mix(A[i],B[i],t))},n,8));
+  pano([F(615,833,169),F(450,778,173),F(314,642,187)],[[890,650,126],[838,640,128],[790,640,128]]);
+  /* fecha o espaço entre a ponta da tampa lateral, o fundo do tanque e a aba */
+  pano([F(314,642,186),F(400,604,196),F(478,570,204)],[[752,690,132],[800,716,132],[860,716,132]]);pano([F(314,642,186),[815,672,160]],[[740,700,130],[800,640,130]]);
+  return a;
 }
 /* Suporte preto que aparece no recorte da lateral, atrás do farol */
 export const aranha16=()=>placa([[1004,985],[1030,940],[1026,905],[1050,836],[1066,800],[1084,784],[1108,790],[1112,850],[1100,930],[1084,968],[1046,990]],-88,88,{passo:10,ch:10});
@@ -103,12 +106,12 @@ export function caixa16(){
 }
 
 export function plasticosFan16({poe,par}){
-  const tq=tanqueFan(true);poe('tanque','tanque',tq.corpo,60);poe('aro_tanque','metal',tq.tampa.aro,34);poe('tampa_tanque','grafite',tq.tampa.tampa,34);
-  par('aba','pintura',aba16(tq.corpo),17);par('aba_interna','fosco',abaInterna16(),34);
+  const tq=tanqueFan(true);poe('tanque','tanque',tq.corpo,80);poe('aro_tanque','metal',tq.tampa.aro,34);poe('tampa_tanque','grafite',tq.tampa.tampa,34);
+  par('aba','pintura',aba16(tq.corpo),46);par('aba_interna','fosco',abaInterna16(),34);
   par('tampa_lateral','lateral',tampaFan(),30);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),44);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   /* nas três fotos de 2016 a crista do para-lama é mais alta que na Titan, e mais ainda na quina de trás */
   const pl=paralama();pl.move(p=>{const r=x=>{x=lim(x);return x*x*(3-2*x)};return [p[0],p[1]+r((p[0]-1135)/30)*Math.max(r((p[1]-575)/40),r((78-Math.abs(p[2]))/34)*r((p[0]-1300)/80))*mix(14,8,r((p[0]-1170)/110)),p[2]]});pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
-  par('lateral_farol','bico',lateralFarol16(),17);
+  par('lateral_farol','bico',lateralFarol16(),38);
   poe('bolha','fosco',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);
 }
