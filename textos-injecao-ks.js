@@ -17,7 +17,7 @@ window.INJ_ITENS=[
  {id:'afogador',n:'Afogador',ids:'afogador alavanca_afogador placa_afogador parafuso_afogador',f:'Fecha o ar para pegar frio.',t:'É manual, por uma alavanca do lado esquerdo do carburador. Uma esfera na alavanca encaixa no furo da placa de ajuste e segura a posição.',dados:[['Aperto do parafuso da alavanca','3,4 N.m'+CG,'1-11']],falha:'Esquecido fechado, deixa a mistura rica: a moto falha, solta fumaça preta e gasta mais.',teste:'Veja se fecha e abre todo.'},
  {id:'corte',n:'Válvula de corte de ar',ids:'diafragma_ar mola_ar tampa_ar parafusos_ar',f:'Evita estouros no escape ao soltar o acelerador.',t:'O vácuo do motor puxa o diafragma e fecha uma passagem de ar. A mistura fica um pouco mais rica.',falha:'O escape estoura na desaceleração.',teste:'O diafragma não pode ter furos.',cuidado:'A lista destas peças vem do catálogo da CG 150 de 2008.'},
  {id:'coletor',n:'Isolador e braçadeira',ids:'isolador bracadeira oring_isolador',f:'Levam a mistura do carburador até o cabeçote.',t:'O isolador segura o calor do motor. A braçadeira aperta a borracha dele em volta do carburador.',dados:[['Aperto dos 2 parafusos do isolador','12 N.m'+CG,'1-11'],['Aperto da braçadeira','1 N.m, com 8 a 10 mm de abertura'+CG,'1-11']],falha:'Se entrar ar pela emenda, a mistura fica pobre: a lenta oscila e o motor esquenta.',teste:'Olhe se a borracha tem trincas e se a braçadeira está firme.'},
- {id:'ignicao',n:'Sensor de pulso e CDI',ids:'sensor_pulso',motor:[1,-.35,.3],f:'Soltam a faísca na hora certa.',t:'O sensor de pulso avisa a posição do virabrequim e o CDI, que fica no chassi, solta a faísca. Esta moto não tem módulo de injeção.',falha:'Sem o sinal do sensor, ou com o CDI queimado, não há faísca.',dados:[['Pico de tensão do sensor','0,7 V no mínimo'+CG]],teste:'Dê a partida e meça o pico de tensão do sensor.'}];
+ {id:'ignicao',n:'Sensor de pulso e CDI',ids:'sensor_pulso',motor:[1,-.35,.3],f:'Soltam a faísca na hora certa.',t:'O sensor de pulso avisa a posição do virabrequim e o CDI, que fica no chassi, solta a faísca. Esta moto não tem módulo de injeção.',falha:'Sem o sinal do sensor, ou com o CDI queimado, não há faísca.',dados:[['Pico de tensão do sensor','0,7 V no mínimo'+CG,'16-5']],teste:'Dê a partida e meça o pico de tensão do sensor.'}];
 window.INJ_CAMINHO=[
  {n:'Torneira do tanque',f:'A gasolina desce por gravidade. Posições: ON, OFF e RES, a reserva.'},
  {n:'Cuba e boia',f:'Guardam um pouco, sempre no mesmo nível.',ids:'cuba boia valvula_boia',modo:'corte'},
@@ -27,7 +27,7 @@ window.INJ_CAMINHO=[
 window.INJ_NUMEROS=[
  ['Marcha lenta','1.400 ± 100 rpm'],
  ['Chegada da gasolina','por gravidade'],
- ['Ponto da faísca na lenta','8° antes do ponto alto'+CG],
+ ['Ponto da faísca na lenta','8° antes do ponto alto'+CG,'1-10'],
  ['Giclês, nível da boia e abertura da mistura',NAO]];
 window.INJ_AVISOS=[
  ['Gasolina','Feche a torneira e drene a cuba em uma vasilha, em lugar ventilado e longe de fogo.','5-7'],
