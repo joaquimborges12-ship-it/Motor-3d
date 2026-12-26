@@ -12,7 +12,7 @@
      explica = para que serve;  sinais = o que o cliente percebe na moto */
 (function(){
 'use strict';
-const id=window.MOTO.id,biz=id==='125',carb=id==='100',bros=id==='150'||id==='160';
+const id=window.MOTO.id,biz=id==='125',carb=id==='100',bros=id==='150'||id==='160',vareta=id==='2008';
 const OLEO=['Óleo do motor','sempre','Ele é escoado para abrir este lado do motor.'];
 const JUNTA='Junta usada não veda de novo.';
 window.SERVICOS=[
@@ -85,11 +85,11 @@ window.SERVICOS=[
  fora:[]},
 {id:'comando',nome:'Comando e balancins',foto:'comando',troca:['comando','balancim_adm','balancim_esc'],
  junto:{'*':['confira','Comando e balancim gastam um ao outro.']},
- explica:'O comando gira e empurra os balancins, que abrem as válvulas.',
+ explica:vareta?'O comando gira embaixo, ao lado do virabrequim. Ele empurra os braços e as varetas, que movem os balancins e abrem as válvulas.':'O comando gira e empurra os balancins, que abrem as válvulas.',
  sinais:['Batida metálica na parte de cima do motor','Regulagem de válvulas que não segura','Motor fraco'],
  compara:[['comando','Comando','comando','O ressalto perde altura e a superfície fica áspera.'],['rol_cam1','Rolamento','ferrugem','Pistas marcadas fazem barulho e criam folga.']],
  sempre:[],
- confira:[['rol_cam1','Deve girar macio e sem folga.'],['rol_cam0','Deve girar macio e sem folga.'],['eixo_bal_adm','Veja se há degrau onde o balancim trabalha.'],['regulagem_adm','A ponta que toca a válvula deve estar lisa.'],['bomba_oleo','Comando gasto cedo pode ser falta de óleo.'],['tampa_bomba','Comando gasto cedo pode ser falta de óleo.'],['corpo_bomba','Comando gasto cedo pode ser falta de óleo.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_valvula_adm','Troque se estiver duro ou achatado.'],['oring_val_adm','Troque se estiver duro ou achatado.'],['oring_suporte','Troque se estiver duro ou achatado.'],['oring_lateral','Troque se estiver duro ou achatado.'],['junta_lateral_dir',JUNTA]],
+ confira:[['coroa','Olhe os dentes: é a engrenagem que gira o comando.'],['braco_osc_adm','Ressalto gasto costuma marcar a pista do braço também.'],['haste_adm','Role em uma mesa plana. Torta, troque.'],['rol_cam1','Deve girar macio e sem folga.'],['rol_cam0','Deve girar macio e sem folga.'],['eixo_bal_adm','Veja se há degrau onde o balancim trabalha.'],['regulagem_adm','A ponta que toca a válvula deve estar lisa.'],['bomba_oleo','Comando gasto cedo pode ser falta de óleo.'],['tampa_bomba','Comando gasto cedo pode ser falta de óleo.'],['corpo_bomba','Comando gasto cedo pode ser falta de óleo.'],['junta_tampa','Troque se estiver dura ou marcada.'],['oring_valvula_adm','Troque se estiver duro ou achatado.'],['oring_val_adm','Troque se estiver duro ou achatado.'],['oring_suporte','Troque se estiver duro ou achatado.'],['oring_lateral','Troque se estiver duro ou achatado.'],['junta_lateral_dir',JUNTA]],
  fora:[['Regulagem das válvulas','sempre','Precisa ser refeita depois do serviço.']]},
 {id:'virabrequim',nome:'Biela e virabrequim',foto:'biela',troca:['biela','virabrequim','rol_vira0','rol_vira1'],
  junto:{'*':['confira','Meça a folga junto com esta peça.']},
@@ -102,7 +102,7 @@ window.SERVICOS=[
 {id:'cambio',nome:'Câmbio',foto:'movida3',troca:['motora2','motora3','motora4','motora5','movida1','movida2','movida3','movida4','movida5','garfo_c4','garfo_c5','garfo_m3','garfo_primario','garfo_secundario','tambor'],
  explica:'As engrenagens mudam a força e a velocidade da moto. Os garfos empurram cada marcha para o lugar.',
  sinais:['Marcha escapando','Marcha dura de entrar','Ronco em uma marcha só'],
- compara:[['movida3','Engrenagem','quebrado','Dentes quebrados ou marcados roncam e fazem a marcha escapar.'],[bros?'garfo_m3':'garfo_primario','Garfo','garfo','A ponta gasta e azulada não segura a marcha.']],
+ compara:[['movida3','Engrenagem','quebrado','Dentes quebrados ou marcados roncam e fazem a marcha escapar.'],[bros||vareta?'garfo_m3':'garfo_primario','Garfo','garfo','A ponta gasta e azulada não segura a marcha.']],
  sempre:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['retentor_saida','Com o motor aberto, entra novo.'],['retentor_pedal','Com o motor aberto, entra novo.'],['retentor_kick','Com o motor aberto, entra novo.'],['retentor_vira','Com o motor aberto, entra novo.']],
  confira:[['rol_prim_d','Deve girar macio e sem barulho.'],['rol_prim_e','Deve girar macio e sem barulho.'],['rol_sec_d','Deve girar macio e sem barulho.'],['rol_sec_e','Deve girar macio e sem barulho.'],['mola_posicionador','Mola cansada deixa a marcha escapar.'],['mola_seletor','Mola cansada deixa o pedal sem retorno.']],
  fora:[OLEO,['A engrenagem que trabalha com ela','sempre','Dente novo com dente gasto ronca e estraga cedo: troque o par.']]},
@@ -118,7 +118,7 @@ window.SERVICOS=[
  explica:'O pedal gira a catraca, que encaixa no pinhão e faz o motor virar.',
  sinais:['Pedal pisa em falso','Estalo ao dar a partida','Pedal que não volta'],
  compara:[['catraca_kick','Catraca','arredonda','Os dentes ficam gastos e marcados e a catraca escapa.']],
- sempre:window.MOTO.pedalKS?[['junta_dir',JUNTA]]:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['retentor_kick','Com o motor aberto, entra novo.']],
+ sempre:window.MOTO.pedalKS&&!vareta?[['junta_dir',JUNTA]]:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['retentor_kick','Com o motor aberto, entra novo.']],
  confira:[['mola_catraca','Mola cansada não encosta a catraca.'],['mola_kick','É ela que faz o pedal voltar.'],['eixo_kick','Veja as ranhuras do eixo.'],...(window.MOTO.pedalKS?[['retentor_kick','Troque se houver óleo em volta do eixo.']]:[])],
  fora:[OLEO]},
 {id:'eletrica',nome:'Partida elétrica',foto:'roda_livre',troca:['roda_livre','partida_movida','roletes_livre','rolete_livre','rolamento_agulhas'],
@@ -135,13 +135,13 @@ window.SERVICOS=[
  sinais:['Marcha lenta irregular','Moto engasgando','Cheiro de gasolina ou carburador pingando'],
  compara:[['agulha_carb','Agulha','sulco','A agulha gasta deixa passar gasolina demais.']],
  sempre:[['junta_cuba','Incha com a gasolina e não veda de novo.'],['junta_carburador',JUNTA]],
- confira:[['boia','Troque se houver gasolina dentro dela.'],['diafragma_ar','Furado ou duro, faz estourar no escapamento.'],['oring_coletor','Entrada de ar por aqui estraga a regulagem.'],['oring_isolador','Entrada de ar por aqui estraga a regulagem.'],['bracadeira','Frouxa, deixa entrar ar falso.'],['pistonete','Veja se corre livre e sem riscos.']],
+ confira:[['boia','Troque se houver gasolina dentro dela.'],['diafragma_ar','Furado ou duro, faz estourar no escapamento.'],['oring_coletor','Entrada de ar por aqui estraga a regulagem.'],['oring_isolador','Entrada de ar por aqui estraga a regulagem.'],['bracadeira','Frouxa, deixa entrar ar falso.'],['oring_carburador','Entra novo. Entrada de ar por aqui estraga a regulagem.'],['pistonete','Veja se corre livre e sem riscos.']],
  fora:[['Filtro de ar','confira','Filtro sujo engana a regulagem.'],['Filtro da torneira de combustível','confira','A sujeira do tanque volta a entupir o giclê.']]},
 {id:'bico',nome:'Bico injetor',foto:'injetor',troca:['injetor','anel_injetor','anel_injetor2','bi_corpo'],compara:[],
  sempre:[['anel_injetor','Entra novo sempre que o bico sai.'],['anel_injetor2','Entra novo sempre que o bico sai.']],
  confira:[['oring_coletor','Entrada de ar por aqui deixa a lenta irregular.'],['oring_isolador','Entrada de ar por aqui deixa a lenta irregular.']],
  fora:[...(bros?[['Anéis de vedação do bico','sempre','Entram novos sempre que o bico sai.']]:[]),['Filtro de combustível','confira','Filtro sujo entope o bico de novo.']]}
-];
+].filter(s=>!(vareta&&s.id==='corrente'));   // a Fan 2008 não tem corrente de comando
 
 /* ---------- Lista "Troque junto" no painel da aba Peças ---------- */
 const cria=(t,pai,txt,cl)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};

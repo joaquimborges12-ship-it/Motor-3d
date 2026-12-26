@@ -20,8 +20,8 @@ const ADM=janela('LA',110),ESC=janela('LE',610);
    carga: quanto do acelerador está aberto (0 a 1). fogo: ângulo da faísca. dura: quanto a queima leva. injeta: começo e fim do jato.
    corta: sem gasolina, com o motor desligado ou com o acelerador solto em rotação alta (só na injeção). */
 const FIM_JATO=725,E={carga:0,corta:false,fogo:350,dura:60,injeta:[708,FIM_JATO]};
-function conta(rpm,carga,ligado){const x=limita((rpm-1400)/2600,0,1),ms=2+2*carga+2*carga*carga;
-  E.carga=carga;E.fogo=360-(C.lenta+(28-C.lenta)*x);E.dura=60-15*x;
+function conta(rpm,carga,ligado){const x=limita((rpm-(MOTO.lenta||1400))/(C.sobe||2600),0,1),ms=2+2*carga+2*carga*carga;
+  E.carga=carga;E.fogo=360-(C.lenta+((C.alta||28)-C.lenta)*x);E.dura=60-15*x;
   E.injeta[0]=FIM_JATO-Math.min(400,ms*rpm*.006);E.corta=!ligado||INJETA&&carga===0&&rpm>2300}
 
 /* ---------- Câmara: a área cortada entre o cabeçote e o pistão ---------- */
