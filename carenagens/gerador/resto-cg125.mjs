@@ -95,7 +95,7 @@ export function resto125({poe}){
     for(let i=0;i<q;i++){const e=(i+1)%q;m.t.push([k,k+1+i,k+1+e]);for(let r=1;r<A.length;r++){const a=k+1+(r-1)*q,b=a+q;m.t.push([a+i,b+i,b+e],[a+i,b+e,a+e])}}
     add('mostrador'+n,'preto',m,30);
     add('painel_vidro'+n,'vidro',grade((u,t)=>PP(s*Z+50.5*u*Math.cos(t*TAU),50.5*u*Math.sin(t*TAU),4+3*(1-u*u)),4,64),60)}
-   const g=200*Math.PI/180,d=[Math.cos(g),Math.sin(g)],p=(k,w,h)=>PP(-Z+d[0]*k-d[1]*w,d[1]*k+d[0]*w,h);add('ponteiro','vermelho',grade((s,t)=>p(mix(-10,41,s),mix(-1,1,t)*mix(2.3,.8,s),1.6),6,2),40);add('ponteiro_cubo','preto',torno(PP(-Z,0,-1),NP,[[6,0],[6,3],[5,4],[0,4]],28),34);
+   const g=200*Math.PI/180,d=[Math.cos(g),Math.sin(g)],p=(k,w,h)=>PP(-Z+d[0]*k-d[1]*w,d[1]*k+d[0]*w,h);add('ponteiro','ponteiro_vivo',grade((s,t)=>p(mix(-10,41,s),mix(-1,1,t)*mix(3.2,1.5,s),1.8),6,2),40);add('ponteiro_cubo','preto',torno(PP(-Z,0,-1),NP,[[6,0],[6,3],[5,4],[0,4]],28),34);
    add('painel_paraf','inox',J(...LD.map(s=>parafuso(PP(88*s,-20,-8),[0,0,s],4,4))),34);
    /* chave de contato */
    const o=PP(0,-70,0);add('chave_copo','preto',torno(o,NP,[[17,-22],[17,3],[15.5,5],[13.5,5],[13,1.5],[0,1.5]],44),32);add('chave_miolo','zinco',torno(o,NP,[[12,1],[12,5],[10.5,6.4],[0,6.4]],36),32);add('chave_corte','furo',placa([[-1.3,-6],[1.3,-6],[1.3,6],[-1.3,6]],6.3,6.8,{passo:9,ch:.05}).move(q=>PP(q[0],-70+q[1],q[2])),30);
@@ -169,7 +169,7 @@ function escape(add){
   const X=(s,q,f)=>{const m=(cima(s)+baixo(s))/2,h=(cima(s)-baixo(s))/2*ponta(s);return E(mix(s0,s1-78*lim((1-q)/1.3,0,1),s),m+h*q,f+3.2*Math.exp(-(((q-.34)/.12)**2)))};
   add('protetor_escape','cromado',J(grade((s,t)=>X(s,mix(-1,1,t),7),110,36),...[-1,1].map(e=>grade((s,t)=>X(s,e,mix(1,7,t)),110,2)),...[0,1].map(e=>grade((s,t)=>X(e,mix(-1,1,s),mix(1,7,t)),24,2))),40);
   /* fresta escura entre a chapa e o cano */
-  add('fresta_escape','furo',grade((s,t)=>X(mix(.004,1.012,s),mix(-1.05,1.06,t),2.4),110,30),40);
+  add('fresta_escape','aco_escuro',grade((s,t)=>X(mix(.01,.992,s),mix(-.99,.99,t),2.4),110,30),40);
   const rasgo=(a,b)=>grade((s,t)=>{const k=mix(a,b,s),w=.075*Math.sqrt(Math.max(0,1-(2*s-1)**8));return X(k,-.2+mix(-w,w,t),7.9)},40,2);
   add('rasgo_protetor','furo',J(rasgo(.14,.42),rasgo(.5,.86)),60);
   add('paraf_protetor','zinco',J(...[[.09,-.02],[.46,.1]].map(([s,q])=>{const o=X(s,q,7),d=uni(sub(X(s,q,17),o));return J(torno(o,d,[[12,-1],[12,1.4],[10,2]],28),allen(soma(o,d,1.4),d,6))})),34);
@@ -213,11 +213,15 @@ function bancoELanterna(add){
   /* lanterna: lente vermelha entre as duas metades da rabeta, com o refletor embaixo */
   {const filas=[['a',865,-335,-327,46],['b',845,-331,-313,58],['c',814,-318,-290,69],['d',780,-299,-263,74],['e',757,-283,-246,72]],P={};
    for(const [k,y,x,xb,z] of filas)[[0,0],[.42,.1],[.78,.48],[1,1]].forEach(([f,g],i)=>P[k+i]=[mix(x,xb,g),y-(k==='a'?2.5*f*f:0),z*f]);
-   const l=casco({pontos:P,faces:['ab','bc','cd','de'].flatMap(([p,q])=>[0,1,2].map(i=>[p+i,p+(i+1),q+(i+1),q+i])),vincos:[[['a0','a1','a2','a3'],1.4]],cantos:{a3:1,e3:1.2},nivel:4,espelha:true,aba:14,fio:0,fora:()=>[-1,.1,.1]});
-   add('lanterna','lente_vermelha',l,50);
-   /* fundo com frisos: deitados no meio e em pé dos lados, como na lente original */
-   const cy=y=>{let i=0;while(i<3&&filas[i+1][1]>y)i++;const a=filas[i],b=filas[i+1],t=lim((a[1]-y)/(a[1]-b[1]),0,1);return [mix(a[2],b[2],t),mix(a[3],b[3],t),mix(a[4],b[4],t)]};
-   add('lanterna_refletor','fundo_vermelho',grade((s,t)=>{const y=mix(862,755,s),[x,xb,z]=cy(y),f=mix(-.95,.95,t),q=Math.abs(f),meio=q<.6,o=meio?Math.abs(((s*13)%1)-.5):Math.abs(((q*30)%1)-.5);return [mix(x,xb,q<.42?q/.42*.1:q<.78?mix(.1,.48,(q-.42)/.36):mix(.48,1,(q-.78)/.22))+9+5*o,y,z*f]},104,96),24);
+   /* duas pernas da lente descem uma de cada lado do refletor */
+   P.d2=[-291,780,50];P.e2=[-277,757,46];P.g2=[-268,728,46];P.g3=[-246,729,65];P.gm=[-259,727,57];P.em=[-267,757,61];
+   const l=casco({pontos:P,faces:[...['ab','bc','cd','de'].flatMap(([p,q])=>[0,1,2].map(i=>[p+i,p+(i+1),q+(i+1),q+i])).filter(f=>!(f[0]==='d2')),['d2','d3','em','e2'],['d3','e3','em'],['e2','em','gm','g2'],['em','e3','g3','gm']],vincos:[[['a0','a1','a2','a3'],1.4]],cantos:{a3:1,e2:1.6,g2:1.6,g3:1.6},nivel:4,espelha:true,aba:14,fio:0,fora:()=>[-1,.1,.1]});
+   add('lanterna','lente_rubi',l,50);
+   /* fundo com frisos: deitados no meio e em pé dos lados, claros e escuros, como na lente original */
+   const cy=y=>{let i=0;while(i<3&&filas[i+1][1]>y)i++;const a=filas[i],b=filas[i+1],t=lim((a[1]-y)/(a[1]-b[1]),0,1);return [mix(a[2],b[2],t),mix(a[3],b[3],t),mix(a[4],b[4],t)]},
+     em=(y,f,o)=>{const [x,xb,z]=cy(y),q=Math.abs(f);return [mix(x,xb,q<.42?q/.42*.1:q<.78?mix(.1,.48,(q-.42)/.36):mix(.48,1,(q-.78)/.22))+o,y,z*f]};
+   add('lanterna_refletor','fundo_vermelho',grade((s,t)=>{const f=mix(-.95,.95,t),q=Math.abs(f);return em(mix(862,755,s),f,10+(q<.56?7*Math.abs(((s*9)%1)-.5)+9*(1-(q/.56)**2):8*Math.abs(((q*14)%1)-.5)))},108,140),20);
+   add('lanterna_sombra','vermelho_escuro',J(...Array.from({length:9},(_,i)=>grade((s,t)=>em(862-107*(i+.36+.28*s)/9,mix(-.54,.54,t),9+7*Math.abs(.36+.28*s-.5)+9*(1-(mix(-.54,.54,t)/.56)**2)),2,30)),...LD.map(e=>grade((s,t)=>em(mix(858,757,s),e*mix(.565,.62,t),9),30,2)),...LD.map(e=>grade((s,t)=>[mix(-252,-240,s),mix(757,732,s),e*mix(47,mix(68,63,s),t)],3,3))),30);
    add('lanterna_lampada','lampada',torno([-246,806,0],uni([-.8,.3,0]),[[7,-6],[12,6],[12,16],[7,24],[0,26]],24),40);
    add('refletor_tras','vermelho',caixa([-250,738,0],[14,22,78],3),30);add('refletor_moldura','preto',caixa([-244,737,0],[12,28,84],3),34)}
   /* para-lama de trás e para-barro: calha preta que segue por baixo da rabeta e desce atrás do pneu */
