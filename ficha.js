@@ -2,7 +2,7 @@
    Os valores ficam em ficha-100.js, ficha-110.js, ficha-125.js, ficha-150.js e ficha-160.js. */
 (function(){
 'use strict';
-const F=window.FICHA||{pecas:{}},moto=window.MOTO.nome,$=id=>document.getElementById(id);
+const F=window.FICHA||{pecas:{}},moto=window.MOTO.nome.replace(/ KS$/,''),$=id=>document.getElementById(id);
 const cria=(tag,pai,txt,cl)=>{const e=document.createElement(tag);if(txt!=null)e.textContent=txt;if(cl)e.className=cl;if(pai)pai.append(e);return e};
 const junta=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' e '+l[l.length-1];
 

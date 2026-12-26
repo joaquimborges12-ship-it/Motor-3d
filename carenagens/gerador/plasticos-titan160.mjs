@@ -205,8 +205,8 @@ export function aranha(){
 /* Pisca: gota deitada, com a lente na frente. `c` é o centro da base, d o sentido (1 frente, -1 trás) */
 export function pisca(c,s,d,esc=1){
   const w=curva([[0,17],[.12,23],[.3,25.5],[.55,22],[.8,13],[.94,6],[1,1.5]]),L=84*esc,P=(q,g,k=1)=>{const r=w(q)*esc*k;return [c[0]+d*(r*1.18*Math.cos(g)+(q*-6)),c[1]+r*Math.sin(g)+q*3,s*(c[2]+q*L)]};
-  const cor=J(grade((a,b)=>P(a,mix(Math.PI*.56,Math.PI*1.44,b)),24,24),grade((a,b)=>P(0,b*2*Math.PI,1-a),1,28)),len=grade((a,b)=>P(a,mix(-Math.PI*.56,Math.PI*.56,b)),24,20),fundo=grade((a,b)=>{const p=P(mix(.02,.97,a),mix(-1,1,b)*Math.PI/2,.93);return [c[0]+(p[0]-c[0])*.12,p[1],p[2]]},14,14);
-  return {cor,len,fundo,lamp:torno([c[0]+d*3,c[1]+2,s*(c[2]+30*esc)],[d,0,0],[[6,-4],[8,2],[9,9],[6,16],[0,18]],20)};
+  const cor=J(grade((a,b)=>P(a,mix(Math.PI*.56,Math.PI*1.44,b)),24,24),grade((a,b)=>P(0,b*2*Math.PI,1-a),1,28)),len=grade((a,b)=>P(a,mix(-Math.PI*.56,Math.PI*.56,b)),24,20),/* refletor em concha, com frisos em pé */fundo=grade((a,b)=>{const q=mix(.02,.97,a),g=mix(-1,1,b)*Math.PI/2,p=P(q,g,.95),r=w(q)*esc,v=Math.sin(g)**2,f=Math.abs((a*11)%1-.5)*2;return [c[0]+d*(r*(.3*v-.62*(1-v))+q*-6+3.2*(f-.5)*(1-v)),p[1],p[2]]},110,14);
+  return {cor,len,fundo,lamp:torno([c[0]-d*10,c[1]+2,s*(c[2]+30*esc)],[d,0,0],[[5,-6],[6.4,0],[6.8,8],[5.2,14],[2.6,17],[0,17.6]],20)};
 }
 
 /* ---------- O que não se toca: farol, painel, piscas, banco, alças, lanterna e suporte da placa ---------- */
@@ -242,12 +242,12 @@ const PISCA_D=[FURO_PISCA[0]+12,FURO_PISCA[1]+3+SOBE,190],PISCA_T=[-276,724,122]
 export function piscas(add){
   for(const [n,c,d,e] of [['diant',PISCA_D,1,1.06],['tras',PISCA_T,-1,1]])for(const s of [1,-1]){const p=pisca([c[0],c[1],c[2]],s,d,e),cx=c[0]-d*4;
     add(`pisca_${n}${s}`,'preto',J(p.cor,n==='diant'?J(cil([FURO_PISCA[0],FURO_PISCA[1]+SOBE,s*128],[FURO_PISCA[0]+3,FURO_PISCA[1]+SOBE,s*158],23.5,36,22),cil([FURO_PISCA[0]+3,FURO_PISCA[1]+SOBE,s*156],[cx,c[1],s*(c[2]+3)],21,32,17)):cil([cx,c[1],s*40],[cx,c[1],s*(c[2]+3)],17,28,15)),44);
-    add(`pisca_fundo_${n}${s}`,'cromo',p.fundo,40);add(`pisca_lente_${n}${s}`,'cristal',p.len,60);add(`pisca_lamp_${n}${s}`,'ambar',p.lamp)}
+    add(`pisca_fundo_${n}${s}`,'refletor_pisca',p.fundo,12);add(`pisca_lente_${n}${s}`,'vidro',p.len,60);add(`pisca_lamp_${n}${s}`,'bulbo',p.lamp)}
 }
 export function farol(ad){const add=(id,mat,m,a)=>ad(id,mat,sobe(m),a);
   add('farol_bandeja','preto_fosco',bandeja());add('farol_refletor','visor_refletor',refletor(),42);add('farol_lente','vidro',lente(),60);
   add('farol_lampada','cristal',J(tubo([[1140,848,0],[1186,848,0]],q=>9*(q>.9?.75:1),{lados:20})));add('farol_soquete','cromado',J(torno([1136,848,0],[1,0,0],[[24,0],[24,6],[20,9],[13,9],[12,14],[9,14]],32)));
-  add('farol_filamento','lampada',cil([1146,848,0],[1172,848,0],3.2,12));add('farol_capuz','grafite',J(torno([1186,848,0],[1,0,0],[[7,-7],[7.4,1],[5,4],[0,5]],24)));
+  add('farol_filamento','lampada',cil([1146,848,0],[1172,848,0],3.2,12));add('farol_capuz','inox',J(torno([1180,848,0],[1,0,0],[[11.5,-9],[12,-2],[11,4],[8,7.5],[4,9],[0,9.4]],32)));
   /* lâmpada pequena, no canto do lado direito e do esquerdo */for(const k of [1,-1])add('farol_lanterna'+k,'cristal',cil([1122,915,76*k],[1140,912,78*k],5,14,3.5));
   /* faixa canelada nos dois lados do vidro */for(const k of [1,-1])add('farol_frisos'+k,'friso_vidro',grade((s,v)=>{const p=naLente(mix(.03,.98,s),k*mix(mix(.95,.86,lim(s*2)),1,v));return [p[0]-.7-.9*Math.sin(Math.PI*v)*Math.abs(((s*70)%1)-.5)*2,p[1],p[2]]},280,4),20);
 }

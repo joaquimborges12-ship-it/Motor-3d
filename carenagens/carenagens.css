@@ -63,6 +63,7 @@ aside{display:flex;flex-direction:column;min-height:0;background:var(--papel);ov
   #palco{min-height:320px;flex:none;height:54svh}
   .barra>div{width:100%}
   .barra button{flex:1}
+  #cores{flex-wrap:wrap}
   #cores button{flex:none}
   aside{overflow:visible}
   #ficha .volta{display:none}

@@ -118,8 +118,8 @@ window.SERVICOS=[
  explica:'O pedal gira a catraca, que encaixa no pinhão e faz o motor virar.',
  sinais:['Pedal pisa em falso','Estalo ao dar a partida','Pedal que não volta'],
  compara:[['catraca_kick','Catraca','arredonda','Os dentes ficam gastos e marcados e a catraca escapa.']],
- sempre:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['retentor_kick','Com o motor aberto, entra novo.']],
- confira:[['mola_catraca','Mola cansada não encosta a catraca.'],['mola_kick','É ela que faz o pedal voltar.'],['eixo_kick','Veja as ranhuras do eixo.']],
+ sempre:window.MOTO.pedalKS?[['junta_dir',JUNTA]]:[['junta_carcaca','A carcaça é aberta neste serviço.'],['junta_dir',JUNTA],['junta_esq',JUNTA],['retentor_kick','Com o motor aberto, entra novo.']],
+ confira:[['mola_catraca','Mola cansada não encosta a catraca.'],['mola_kick','É ela que faz o pedal voltar.'],['eixo_kick','Veja as ranhuras do eixo.'],...(window.MOTO.pedalKS?[['retentor_kick','Troque se houver óleo em volta do eixo.']]:[])],
  fora:[OLEO]},
 {id:'eletrica',nome:'Partida elétrica',foto:'roda_livre',troca:['roda_livre','partida_movida','roletes_livre','rolete_livre','rolamento_agulhas'],
  junto:{'*':['confira','Uma peça gasta estraga a outra.']},
@@ -154,7 +154,7 @@ function resolve(s,itemDe){if(s.pronto)return s.pronto;const acha=l=>[...new Set
   return s.pronto={s,troca,alvo:s.alvo?acha(s.alvo):troca,sempre,confira,compara:s.compara.filter(c=>itemDe[c[0]])}}
 const existe=r=>r.alvo.length>0;
 function linha(pai,r,abre){const li=cria('li',pai),x=r.x,b=cria(x?'button':'div',li);
-  if(x){b.type='button';const i=cria('img',b);i.loading='lazy';i.alt='';i.src=window.MOTO.fotos+x.id+'.webp';b.onclick=()=>abre(x)}else cria('i',b,'','sem-foto');
+  if(x){b.type='button';const i=cria('img',b);i.loading='lazy';i.alt='';i.src=window.MOTO.fotos+(window.MOTO.nomeFoto?window.MOTO.nomeFoto(x.id):x.id)+'.webp';b.onclick=()=>abre(x)}else cria('i',b,'','sem-foto');
   const t=cria('span',b);cria('strong',t,x?x.n:r.nome);if(r.porque)cria('small',t,r.porque);
   const l=x&&window.EDICOES.local(x);if(l)cria('em',b,l)}
 function mostra(x,itemDe,abre,cliente){
