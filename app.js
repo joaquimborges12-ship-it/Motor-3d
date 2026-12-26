@@ -172,15 +172,6 @@ const abreBorboleta=(()=>{let partes=null,meio,aberta=0;const volta=new T.Matrix
     if(P.pistonete)gira.makeTranslation(0,0,16*c);else gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);
     for(const {o,m} of partes){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}}})();
 
-const QUEIMA=window.criaQueima&&criaQueima({T,motor,MOTO,DIM,TAB,le,limita,mod,alturaPino,ct,st,cam,tela,borboleta:c=>abreBorboleta(c)}),naQueima=()=>S.tela==='func'&&F.vista==='queima';
-// A borboleta (nas Pop 100, o pistonete com a agulha) acompanha o acelerador.
-let bPecas=null,bAberta=0;const _r=new T.Matrix4();
-function abreBorboleta(c){if(c===bAberta&&bPecas)return;bAberta=c;
-  if(!bPecas){const l=P.pistonete?[P.pistonete,P.agulha_carb]:P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,cx=new T.Box3();
-    bPecas=l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{o.updateMatrix&&o.matrixAutoUpdate&&o.updateMatrix();o.matrixAutoUpdate=false;return{o,m:o.matrix.clone()}});
-    for(const r of l){r.o.geometry.computeBoundingBox();cx.union(r.o.geometry.boundingBox.clone().applyMatrix4(r.o.matrix))}bPecas.c=cx.getCenter(new T.Vector3())}
-  const k=bPecas.c;for(const {o,m} of bPecas){if(P.pistonete)_r.makeTranslation(0,0,16*c);else{_r.makeTranslation(k.x,k.y,k.z).multiply(new T.Matrix4().makeRotationX((MOTO.queima.giraB||-1)*72*c*GR)).multiply(new T.Matrix4().makeTranslation(-k.x,-k.y,-k.z))}
-    o.matrix.multiplyMatrices(_r,m);o.matrixWorldNeedsUpdate=true}}
 /* ---------- Movimento de tudo que depende do virabrequim ---------- */
 const z0=alturaPino(0), K1=MOTO.primaria[0]/MOTO.primaria[1];
 function poeMotor(g){
@@ -578,17 +569,6 @@ const borrao=(()=>{
       q.material=mostra;mostra.uniforms.t.value=guarda.texture;quadro()}}})();
 const onde=()=>({giro:F.giro,prim:F.prim,saida:F.saida,part:F.part,carc:F.carc,arranque:F.arranque,emb:F.emb,pos:F.pos,pedal:F.pedal,engk:F.engk});
 
-/* ---------- Vista Queima: nome do momento e linha do ciclo ---------- */
-let voltaReal=null;
-function poeCiclo(corrido){const g=mod(F.giro,720),k=QUEIMA.marcos(),pc=x=>x/7.2+'%',t=$('c-nome'),x=$('c-texto');
-  const [n,l]=F.ritmo<.02?['Motor parado','Ligue para ver a queima.']:corrido&&k.corta?['Sem queima','Acelerador solto: o bico não solta gasolina.']:corrido?['Tempo real',num(F.rot*F.ritmo/120)+' queimas por segundo.']
-    :k.corta&&(g>k.faisca&&g<k.esc[0])?['Sem queima','Acelerador solto: o bico não solta gasolina.']
-    :g>=k.faisca&&g<k.faisca+8?['Faísca','A vela acende a mistura.']:g>=k.faisca&&g<360?['Queima','A chama cresce enquanto o pistão termina de subir.']:g>=360&&g<k.esc[0]?['Queima','Os gases quentes empurram o pistão.']
-    :g>=k.esc[0]&&g<k.esc[0]+45?['Escape','A válvula abre e os gases saem com força.']:g>=k.esc[0]&&g<712?['Escape','O pistão sobe e empurra o resto.']
-    :g>=712||g<k.adm[1]-20?['Admissão','O pistão desce e puxa ar com gasolina.']:['Compressão','O pistão sobe e aperta a mistura.'];
-  if(t.textContent!==n)t.textContent=n;if(x.textContent!==l)x.textContent=l;
-  $('c-vela').style.left=pc(k.faisca);$('c-vela').hidden=k.corta;$('c-agora').style.left=pc(g);$('c-agora').hidden=corrido;
-  const b=$('c-bico');b.hidden=k.corta;const a=k.injeta||[0,205],i=limita(a[0],0,720);b.style.left=pc(i);b.style.width=pc(Math.min(720,a[1])-i)}
 /* ---------- Troca de tela ---------- */
 const TELAS=['tempos','func','injecao','pecas'], ENDERECO={inicio:'#inicio',tempos:'#quatro-tempos',func:'#funcionando',injecao:'#injecao',pecas:'#pecas'};
 const DICA=$('dica').textContent;
