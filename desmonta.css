@@ -1,6 +1,6 @@
 /* Tela "Desmontar" (desmonta.js) */
 .desmonta .p-botoes{margin-top:4px}
-.dz-ficha{display:grid;gap:8px;padding:16px;background:var(--suave)}
+.dz-ficha{display:grid;gap:8px}
 .dz-ficha h3{margin:0;font-size:21px}
 .desmonta>h3{margin:4px 0 -8px}
 .dz-lista{list-style:none;margin:0;padding:0}
@@ -9,19 +9,19 @@
 .dz-cima{position:absolute;left:20px;top:20px;display:flex;gap:8px}
 .dz-cima button{min-height:44px;padding:8px 18px;border:1px solid var(--linha);background:var(--papel);font-weight:600}
 .dz-cima button:disabled{opacity:.5;cursor:default}
-.dz-barra{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 180px);padding:6px 6px 6px 18px;background:var(--tinta);color:#fff}
+/* O nome e o Ocultar em cima do 3D, só no celular: no computador o painel ao lado já mostra os dois */
+.dz-barra{display:none}
 .dz-barra strong{line-height:1.2;overflow-wrap:anywhere}
-.dz-barra button{flex:none;min-height:44px;padding:0 20px;border:0;background:var(--destaque);font-weight:700}
-.dz-barra :focus-visible{outline-color:#fff}
+.dz-barra button{flex:none;min-height:44px;padding:0 20px;border:0;background:var(--destaque);color:#fff;font-weight:700}
 body:not([data-tela=desmontar]) :is(.dz-cima,.dz-barra){display:none}
 [data-tela=desmontar] :is(.dz-escolhida .dica,.peca){display:none}
 @media (max-width:860px){
   .dz-cima{left:12px;top:12px}
   .dz-cima button{padding:8px 15px;font-size:15px}
-  .dz-barra{left:12px;bottom:12px;max-width:calc(100% - 24px)}
+  .dz-barra{position:absolute;left:16px;bottom:12px;display:flex;flex-direction:row-reverse;align-items:center;gap:14px;max-width:calc(100% - 32px)}
+  .dz-barra strong{padding:2px 6px;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9}
   /* com uma peça escolhida, a barra preta ocupa o pé do 3D: o botão sobe */
   [data-tela=desmontar] .dz-escolhida .recentrar{bottom:76px}
-  .dz-ficha{padding:14px}
   .desmonta>h2{display:none}
   /* o nome da tela já está logo acima do 3D */
   .desmonta>.vistas{order:-1}

@@ -326,9 +326,11 @@ const REAL=window.criaRealismo({T,render,cena,sol,cam,orb,formas,cores,indices:f
 const EX={};
 // ids sólidas, ids quase transparentes e ids acesas. real = metal de verdade em vez das cores de estudo.
 // frente: as acesas aparecem por cima das quase transparentes, com a cor cheia.
+// A peça clara com luz laranja fica rosada: escurecer a cor dela deixa o laranja cheio. Volta ao normal em seguida.
+function escurece(r,sim){if(sim&&!r.cor0){r.cor0=r.mat.color.clone();r.mat.color.multiplyScalar(.22)}else if(!sim&&r.cor0){r.mat.color.copy(r.cor0);r.cor0=null}}
 function mostraPecas({solidas,fracas,acesas,cor='#ff9500',real=false,opaco=.1,frente=false}){REAL.liga(real);const tem=(l,id)=>!!l&&l.has(id);
   for(const id in P)REAL.veste(P[id],false);INJ.arruma();   // arruma troca a forma das peças da injeção, por isso vem antes do metal
-  for(const id in P){const r=P[id],a=tem(acesas,id);r.frente=frente&&a;REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
+  for(const id in P){const r=P[id],a=tem(acesas,id);r.frente=frente&&a;escurece(r,r.frente);REAL.veste(r,real&&!a&&id!=='corrente');r.alvo=a||tem(solidas,id)?1:tem(fracas,id)?opaco:0;
     r.mat.clippingPlanes=semCorte;r.mat.side=T.FrontSide;r.mat.emissive.set(a?cor:0);r.mat.emissiveIntensity=a?.85:0;r.mat.needsUpdate=true;if(r.face)r.face.visible=false}
   aplicaOp()}
 
@@ -341,7 +343,7 @@ const ALTO=new Set('comando coroa corrente tensor guia'.split(' '));
 // O motor fechado aparece com o metal de verdade, como na aba Peças. As outras vistas ficam com as cores de estudo.
 function alvos(rapido){
   const fora=S.tela==='func'&&F.vista==='fechado',real=S.tela==='pecas'&&!!L.item&&!L.noMotor;REAL.liga(real||fora);
-  for(const id in P){REAL.veste(P[id],false);P[id].frente=false}
+  for(const id in P){REAL.veste(P[id],false);P[id].frente=false;escurece(P[id])}
   if(EX[S.tela]){if(EX[S.tela].alvos)EX[S.tela].alvos();if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   if(S.tela==='injecao'){INJ.alvos();if(rapido)for(const id in P)P[id].op=P[id].alvo;aplicaOp();return}
   const t=cortado(),pc=S.tela==='pecas',v=F.vista;
