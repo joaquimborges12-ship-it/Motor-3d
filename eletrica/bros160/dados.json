@@ -365,7 +365,7 @@
   {
    "id": "sensor_vs",
    "nome": "Sensor de velocidade (VS)",
-   "onde": "No motor, no lado esquerdo, perto do pinhão",
+   "onde": "Em cima da carcaça do motor, atrás do cilindro, perto do pinhão",
    "texto": "Conta a velocidade para o painel. Nesta moto ele não passa pelo módulo.",
    "pinos": [
     "mais",
