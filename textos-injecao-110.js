@@ -8,7 +8,7 @@
    INJ_NUMEROS e INJ_AVISOS: o que fica fechado no fim do caminho. */
 window.INJ_ITENS=[
  {id:'corpo',n:'Corpo do acelerador',ids:'corpo_acelerador',f:'Controla o ar que entra no motor.',t:'Peça de alumínio por onde passa todo o ar do motor. Na Pop 110i ela é bem simples: tem a borboleta, um sensor de posição e um parafuso de mistura.',dados:[['Diâmetro interno','22 mm','1-6'],['Folga da manopla','2 a 6 mm','1-7'],['Marcha lenta','1.400 ± 100 rpm','1-7']],falha:'Sujo, a marcha lenta oscila.',teste:'Não solte o que está pintado de branco.'},
- {id:'borboleta',n:'Borboleta e polia do cabo',ids:'borboleta tampa_acelerador suporte_cabo_acel parafuso_sup_cabo',f:'Abre a passagem do ar.',t:'O cabo do acelerador gira a polia, e a polia abre o disco que deixa o ar passar.',dados:[['Aperto do suporte do cabo','3,4 N.m']]},
+ {id:'borboleta',n:'Borboleta e polia do cabo',ids:'borboleta tampa_acelerador suporte_cabo_acel parafuso_sup_cabo',f:'Abre a passagem do ar.',t:'O cabo do acelerador gira a polia, e a polia abre o disco que deixa o ar passar.',dados:[['Aperto do suporte do cabo','3,4 N.m','1-11']]},
  {id:'injetor',n:'Bico injetor',ids:'injetor anel_injetor anel_injetor2',f:'Solta a gasolina em jato fino.',t:'É uma torneira elétrica muito rápida: o módulo liga a bobina e a gasolina sai em jato fino. Quanto mais tempo aberto, mais gasolina.',dados:[['Resistência a 24 °C','11 a 13 Ω','4-9'],['Pressão da gasolina','294 kPa','1-7']],falha:'O motor não pega.',codigos:[12],teste:'Meça a resistência. No fio preto/laranja tem que haver tensão de bateria.',cuidado:'A linha de gasolina fica com pressão. Alivie antes de soltar e troque os anéis de vedação.'},
  {id:'conexao',n:'Conexão da gasolina',ids:'junta_injetor parafusos_injetor',f:'Entrega a gasolina para o bico.',t:'Recebe a mangueira que vem da bomba, dentro do tanque.',dados:[['Pressão em marcha lenta','294 kPa','1-7']]},
  {id:'tp',n:'Sensor TP, posição do acelerador',ids:'sensor_tp',f:'Diz o quanto o acelerador abriu.',t:'Fica na ponta do eixo da borboleta. A Pop 110i não tem sensor de pressão nem de temperatura do ar no corpo do acelerador.',dados:[['Alimentação','4,75 a 5,25 V','4-7']],falha:'Aceleração fraca.',codigos:[8],teste:'Abra devagar: o sinal sobe sem saltos. Com defeito, troca o corpo inteiro.'},
@@ -38,5 +38,5 @@ window.INJ_AVISOS=[
  ['Inicializar o módulo','É preciso depois de trocar bico, bomba, filtro, sensor de oxigênio ou parafuso de mistura, ou de abrir o cabeçote ou o cilindro.','2-12'],
  ['Tirar a pressão','Antes de soltar a mangueira, solte o conector da bomba e deixe o motor funcionar até apagar.'],
  ['Bico novo','Ao trocar o bico, use anéis de vedação novos com óleo de motor.'],
- ['Sensor de oxigênio','Perto de 0,12 V é mistura pobre. Perto de 0,7 V é rica.'],
+ ['Sensor de oxigênio','Perto de 0,12 V é mistura pobre. Perto de 0,7 V é rica.','5-18 do manual básico da Honda'],
  ['Luz de falha','Cada piscada longa vale 10 e cada curta vale 1.']];
