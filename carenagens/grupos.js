@@ -6,6 +6,7 @@ window.GRUPOS_BROS=[
  {id:'cg160-titan-2022',nome:'CG 160 Titan',periodo:'2022 a 2024',pronta:1},
  {id:'cg160-titan-2016',nome:'CG 160 Titan',periodo:'2016 a 2021',pronta:1},
  {id:'cg160-fan-2022',nome:'CG 160 Fan',periodo:'2022 a 2024',pronta:1},
+ {id:'cg160-start-2025',nome:'CG 160 Start',periodo:'2025 e 2026'},
  {id:'cg160-start-2022',nome:'CG 160 Start',periodo:'2022 a 2024'},
  {id:'bros160-2025',nome:'Bros 160',periodo:'2025 e 2026',pronta:1},
  {id:'bros160-2022',nome:'Bros 160',periodo:'2022 a 2024',pronta:1},
