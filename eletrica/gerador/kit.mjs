@@ -6,7 +6,7 @@ export const Yc=[0,1,0],Zc=[0,0,1];
 /* Eixos de uma peça: D para onde ela aponta, U para cima dela, S para o lado */
 export const eixos=(d,c=Yc)=>{const D=uni(d);let U=soma(c,D,-(c[0]*D[0]+c[1]*D[1]+c[2]*D[2]));if(norma(U)<.05)U=soma([1,0,0],D,-D[0]);U=uni(U);return [D,U,cruz(D,U)]};
 export const leva=(p,[D,U,S])=>q=>[0,1,2].map(i=>p[i]+D[i]*q[0]+U[i]*q[1]+S[i]*q[2]);
-const FILAS={1:[1],2:[2],3:[3],4:[2,2],5:[2,3],6:[3,3],8:[4,4],9:[4,5],33:[11,11,11]};
+const FILAS={1:[1],2:[2],3:[3],4:[2,2],5:[2,3],6:[3,3],8:[4,4],9:[4,5],24:[12,12],33:[11,11,11]};
 /* dados: o dados.json do eletricista. ladoPeca: fios que chegam num conector do meio do chicote pelo lado da peça */
 export function abreKit(dados,ladoPeca=[]){
   const out=[],add=(id,mat,m,a)=>out.push([id,mat,m,a]),ch=new Chicote(),pino={},cons={},pontas={},LADO_C=new Set(ladoPeca),compCon={};
@@ -21,7 +21,7 @@ export function abreKit(dados,ladoPeca=[]){
     add('x_'+id+'__vias','borracha',J(Object.values(pn).map(([u,s])=>cil(f([-L*.5-1.6,u,s]),f([-L*.5+1,u,s]),1.75,8))),40);
     const fim=du?L*.77:L*.1,d1=e[0];
     cons[id]={id,h:id+'.h',c:id+'.c',n:pn,ponto:n=>f([-L*.5-1,...pn[n]]),meio:n=>f([0,...pn[n]]),fora:d1.map(x=>-x),pino_:(n,l)=>soma(f([-L*.5-1,...pn[n]]),d1,l),
-      pino:fio=>{const q=k.pinos.find(x=>x.fio===fio);const v=q?pn[q.n]:pn[1];return [f([-L*.5-3,...v]),f([fim+3,...v])]},numero:fio=>k.pinos.find(x=>x.fio===fio)?.n};
+      pino:fio=>{/* dois fios no mesmo pino: o segundo não está na lista e usa o pino do irmão */const F=id=>dados.fios.find(x=>x.id===id),me=F(fio),q=k.pinos.find(x=>x.fio===fio)||k.pinos.find(x=>{const o=F(x.fio);return o&&(o.de===me.de||o.para===me.para)});const v=q?pn[q.n]:pn[1];return [f([-L*.5-3,...v]),f([fim+3,...v])]},numero:fio=>k.pinos.find(x=>x.fio===fio)?.n};
     ch.no(id+'.h',h||f([-L*.5-24,0,0]));if(du||c)ch.no(id+'.c',c||f([fim+22,0,0]))};
   /* Pino de uma peça sem conector próprio */
   const pn=(id,p,no,via=[])=>{pino[id]={p,no,via}};
@@ -35,12 +35,13 @@ export function abreKit(dados,ladoPeca=[]){
     add('c_'+id,'preto_fosco',J(caixa([0,0,0],[26,15,20],1.6),caixa([-15,0,0],[8,11,16],1.4),caixa([2,-9,0],[18,4,10],1)).move(f),36);
     add('c_'+id+'__fusivel',cor,J(caixa([19,0,0],[8,6,17],.8),caixa([24,0,0],[3,7,18],.6)).move(f),36);return s=>f([-20,0,3.4*s])};
   /* Bateria em pé: c centro, [comprimento em X, altura, largura em Z]; os polos ficam na frente (fr=1) ou atrás (-1); positivo do lado `mais` */
-  const bateria=(c,[lx,h,lz],fr,mais)=>{const y=c[1]+h/2,x=c[0]+fr*(lx/2-10);
+  /* gira: deitada de lado, com os polos na borda de fora (fr=1: esquerda) e um em cada ponta; mais=-1: positivo atrás */
+  const bateria=(c,[lx,h,lz],fr,mais,gira=false)=>{const add=(id,mat,m,a)=>out.push([id,mat,gira?m.move(q=>[c[0]+q[2]-c[2],q[1],c[2]-q[0]+c[0]]):m,a]),y=c[1]+h/2,x=c[0]+fr*(lx/2-10);
     add('c_bateria','preto_fosco',J(caixa([c[0],c[1]-4,c[2]],[lx,h-8,lz],2.5),caixa([c[0],c[1]-10,c[2]+lz/2],[lx*.8,h*.5,1.4],.4),caixa([c[0]+lx/2,c[1]-10,c[2]],[1.4,h*.5,lz*.8],.4)),38);
     add('c_bateria__tampa','bateria',J(caixa([c[0]-fr*9,y-4,c[2]],[lx-19,10,lz-1],2),caixa([x,y-5,c[2]],[19,8,lz*.4],1.5)),38);
     add('c_bateria__polos','metal',J(...LD.map(s=>J(caixa([x,y,c[2]+(lz/2-21)*s],[13,8,13],1),torno([x,y+4,c[2]+(lz/2-21)*s],Yc,[[5.4,0],[5.4,3.4],[3,3.8],[0,2.8]],18)))));
     add('c_bateria__capa_mais','vermelho',J(caixa([x+fr*3,y+10,c[2]+(lz/2-21)*mais],[22,6,19],2.5),caixa([x+fr*12,y+5,c[2]+(lz/2-21)*mais],[7,13,17],2.5)),40);
-    return s=>[x+fr*8,y+6,c[2]+(lz/2-21)*mais*s]};
+    return s=>{const q=[x+fr*8,y+6,c[2]+(lz/2-21)*mais*s];return gira?[c[0]+q[2]-c[2],q[1],c[2]-q[0]+c[0]]:q}};
   /* Terminais olhal presos num parafuso no quadro. devolve(i): ponta do terminal i, para onde o fio sai */
   const terra=(id,c,d,u,nt,angs,chapa)=>{const e=eixos(d,u),f=leva(c,e),ag=angs,an=(g,r)=>f([3,Math.cos(g)*(12+r),Math.sin(g)*(12+r)]);
     add('c_'+id,'preto',J(chapa,cil(f([-14,0,0]),f([-1,0,0]),8,16)),36);add('c_'+id+'__parafuso','zinco',parafuso(f([nt*1.5+1,0,0]),e[0],6.5,6));
@@ -75,7 +76,8 @@ export function abreKit(dados,ladoPeca=[]){
       if(cons[a]){const k=cons[a];return LADO_C.has(f.id)?{p:k.meio(+b),no:k.c,via:[soma(k.meio(+b),k.fora,-26),soma(k.meio(+b),k.fora,-20)].reverse()}:conPino(a,+b)}
       const k=compCon[a];if(k){const n=cons[k].numero(f.id);if(!n)throw new Error(`${f.id} não está em ${k}`);return conPino(k,n)}throw new Error('ponta sem lugar: '+t)};
     const faltam=[...new Set(dados.fios.flatMap(f=>[f.de,f.para].filter(t=>{try{const a=acha(t,f);return !ch.nos[a.no]}catch(e){return 1}}).concat((f.passa||[]).filter(k=>!cons[k]))))];if(faltam.length)throw new Error('sem lugar: '+faltam.join(' '));
-    const fios=ch.traca(dados.fios,acha,k=>cons[k],raio),r=v=>v.map(x=>+x.toFixed(1)),emendas={},pinos={};
+    /* conector que já é a ponta do fio não conta como passagem */
+    const semPonta=f=>({...f,passa:(f.passa||[]).filter(k=>![f.de,f.para].some(t=>!pino[t]&&compCon[t.split('.')[0]]===k))}),fios=ch.traca(dados.fios.map(semPonta),acha,k=>cons[k],raio),r=v=>v.map(x=>+x.toFixed(1)),emendas={},pinos={};
     for(const id in pontas)emendas[id]=r(ch.nos[id]);
     for(const c of dados.componentes)for(const n of c.pinos){const t=c.id+'.'+n,k=compCon[c.id];if(pino[t])pinos[t]=r(pino[t].p);else if(k){const f=dados.fios.find(f=>f.de===t||f.para===t),q=f&&cons[k].numero(f.id);if(q)pinos[t]=r(cons[k].ponto(q))}}
     for(const k of dados.conectores)for(const n in cons[k.id].n)pinos[k.id+'.'+n]=r(cons[k.id].ponto(+n));
