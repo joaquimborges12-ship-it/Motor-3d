@@ -33,6 +33,7 @@ const nomeModo=(se,m)=>se.modo||NOME_MODO[m];
 // 'corrente 1-7' usa os passos 1 a 7 de outro serviço. {de:'embreagem 1',m:{...}} usa e muda alguma coisa.
 const usa=t=>{const [id,faixa]=t.split(' '),[a,b]=faixa.split('-').map(Number);return servico(id).passos.slice(a-1,b||a)};
 for(const se of D.servicos)if(se.passos)se.passos=se.passos.flatMap(p=>typeof p==='string'?usa(p):p.de?usa(p.de).map(x=>({...x,...p,m:p.m?{...x.m,...p.m}:x.m})):[p]);
+for(const se of D.servicos)if(se.passos)se.passos=se.passos.filter(p=>!p.fora);   // fora = passo que esta versão da moto não tem
 const saem=(se,f)=>{for(const p of se.passos)if(!p.banca)for(const g of grupos(p.s,p.d))g.ids.forEach(id=>f.add(id))};
 let L=[],fora=[],comeco=new Set(),fim=new Set();   // passos do modo atual, peças que já não estão no motor em cada um, no começo e no fim
 function prepara(){L=monta(A.se,A.modo);const f=new Set();

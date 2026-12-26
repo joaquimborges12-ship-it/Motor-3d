@@ -58,8 +58,8 @@ window.DIAG=[
 
 {id:'lenta-ruim',g:'Funcionamento',n:'Morre ou falha na marcha lenta',foto:'inicio-injecao',t:'A marcha lenta certa é de 1.400 rpm, com 100 para mais ou para menos.',testes:[
   arFalso,
-  {n:'Parafuso de mistura e marcha lenta',so:CARB,ids:'parafuso_lenta gicleur_lenta',t:'Com o motor quente, acerte a marcha lenta e o parafuso de mistura.',r:'Desregulado ou giclê de lenta entupido.'},
-  {n:'Ajuste da marcha lenta',so:'125',ids:'corpo_acelerador',t:'Com o motor quente, acerte o parafuso de ar da marcha lenta, no corpo do acelerador.',r:'Parafuso desregulado ou passagem suja.'},
+  {n:'Parafuso de mistura e marcha lenta',so:CARB,ids:'parafuso_mistura parafuso_lenta gicleur_lenta',t:'Com o motor quente, acerte a marcha lenta e o parafuso de mistura.',r:'Desregulado ou giclê de lenta entupido.'},
+  {n:'Ajuste da marcha lenta',so:'125',ids:'parafuso_ar_lenta',t:'Com o motor quente, acerte o parafuso de ar da marcha lenta, no corpo do acelerador.',r:'Parafuso desregulado ou passagem suja.'},
   {n:'IACV, o ar da marcha lenta',so:'150 160',ids:'tb_iacv',t:'Ligue a chave e veja se a luz da injeção pisca 29 vezes. Confira se a válvula se move livre.',r:'IACV presa: fechada, a lenta cai; aberta, a lenta sobe.'},
   vela,faisca100,luz,bomba,carbSujo,regula,compressao]},
 {id:'sem-forca',g:'Funcionamento',n:'Perdeu força',foto:'pistao',t:'A moto anda, mas ficou fraca.',testes:[
