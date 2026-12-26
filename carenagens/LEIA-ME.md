@@ -8,6 +8,7 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - `gerador/tras160.mjs`: a traseira da mesma moto peça por peça (roda, freio a disco, balança, amortecedor, corrente, coroa e pinhão). Os lados de fora vêm de foto; o que fica dentro do cubo e da balança é estimado.
 - `gerador/baixo160.mjs`: chassi, bateria com a partida, chicote e parte elétrica da mesma moto. O que se vê do chassi por fora vem de foto; o que fica debaixo do tanque e do banco é estimado.
 - `gerador/laterais160.mjs`: pedaleiras, pedais, cavalete lateral e escapamento da mesma moto. O que o motor e os protetores escondem é estimado.
+- `gerador/resto150.mjs`: o resto das Bros 150. Junta a frente e as laterais da 160 (o conjunto rolante é igual) com o quadro, a tampa do motor, o freio a tambor e os cabos da 150. `gerador/escape150.mjs`: escapamento e os dois protetores. `gerador/farol150.mjs`: farol. As meias larguras das abas foram medidas cruzando a foto lateral com fotos de três quartos e de cima, com erro de uns 15 mm. `escape150` tem um formato próprio para a 2003 (`modelo:"2003"`). Em `adesivos.js`, `faixaLetras` deita as letras traçadas (BROS13, N150, NXR, KS) numa faixa entre duas beiradas.
 - Peça fora das carenagens: em `modelos.js`, um grupo com `conjunto` ganha o botão de ver desmontado; `sai` diz para onde a peça vai e `dentro` marca a que fica escondida.
 - `modelos.js` tem as motos, cores, nomes, textos e códigos Honda por ano; `adesivos.js`, os adesivos.
 - Para refazer uma só: `RAIOS=48 node bros150-2009.mjs`.

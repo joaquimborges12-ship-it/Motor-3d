@@ -155,7 +155,7 @@ function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.classN
     if(p.c)cria('p',corpo,p.c,'cuidado');if(p.n)cria('p',corpo,'Não confirmado no manual: '+p.n,'p-nc');blocoFerr(corpo,p.f);
     const its=[...new Set(p.g.flatMap(g=>g.ids).concat(lista(p.acende)).map(id=>itemDe[id]).filter(Boolean))];
     if(its.length){cria('h3',corpo,'Peças deste passo');const u=cria('div',corpo,null,'p-pecas');for(const it of its.slice(0,12))bot(u,it.n,'',()=>app.abrePeca(it))}
-    if(p.p)cria('p',corpo,`Fonte: manual de serviço da ${MOTO.nome}, página ${p.p}.`,'nota')}
+    if(p.p)cria('p',corpo,`Fonte: manual de serviço da ${MOTO.versao==='ks'?'Bros 150 de 2009 a 2011':MOTO.nome}, página ${p.p}.`,'nota')}
   const nav=cria('div',painel,null,'p-nav'),ant=bot(nav,'Voltar','',()=>vai(A.n-1,true)),rep=bot(nav,'Repetir','',repete),prox=bot(nav,A.n===0?'Começar':A.n===total?'Concluir':'Próximo','principal',()=>vai(A.n+1,true));
   ant.disabled=A.n===0;rep.hidden=!(p&&anda&&anda.g.length||p&&p.gira);prox.hidden=A.n>total;if(prox.hidden)bot(nav,'Outros serviços','principal',servicos);
   const det=cria('details',painel,null,'p-todos');cria('summary',det,'Ver todos os passos');const ol=cria('ol',det);L.forEach((x,i)=>{const b=bot(cria('li',ol),x.t,'',()=>vai(i+1));if(i+1===A.n)b.setAttribute('aria-current','step')})}
