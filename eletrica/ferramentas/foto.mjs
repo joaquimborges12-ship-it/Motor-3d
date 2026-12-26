@@ -3,7 +3,7 @@ import {createRequire} from 'node:module';import {createServer} from 'node:http'
 const {chromium}=createRequire(import.meta.url)('playwright'),tipo={'.js':'text/javascript','.css':'text/css','.html':'text/html','.webp':'image/webp','.woff2':'font/woff2'};
 const s=createServer(async(q,r)=>{const f=q.url.split('?')[0];try{const b=await readFile(join(process.cwd(),f));r.writeHead(200,{'content-type':tipo[extname(f)]||''});r.end(b)}catch{r.writeHead(404);r.end()}}).listen(8130);
 const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']}),p=await b.newPage({viewport:{width:1000+440,height:900+64}});
-await p.addInitScript(()=>{window.PARADO=1});await p.emulateMedia({reducedMotion:'reduce'});await p.goto('http://localhost:8130/eletrica/index.html'+(process.argv[2]?'?moto='+process.argv[2]:''));await p.waitForFunction(()=>window.eletrica?.cena,null,{timeout:15000});
+await p.addInitScript(()=>{window.PARADO=1});await p.emulateMedia({reducedMotion:'reduce'});await p.goto('http://localhost:8130/eletrica/index.html?moto='+(process.argv[2]||'pop110'));await p.waitForFunction(()=>window.eletrica?.cena,null,{timeout:15000});
 const url=await p.evaluate(async daTroca=>{await eletrica.pronta;const c=eletrica.cena,m=daTroca&&MOTOS_ELETRICA.find(m=>m.id===daTroca);
   if(m){c.forcaFundo=1.5;if(m.cor)c.pintaPlasticos(m.cor,m.pintada.split(' '))}else c.forcaFundo=1.1;c.enquadra(null,{dir:m?[.35,.12,1]:[.75,.2,.8],rapido:true,folga:1});c.orb.update();c.desenha();
   /* corta o vazio em volta */
