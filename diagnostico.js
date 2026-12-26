@@ -22,7 +22,7 @@ function fotoDe(x){const f=x.foto.split(' ');return f.length>1?(f.find(id=>P[id]
 function lista(){cria('h2',painel,'O que a moto está fazendo?');
   let g=null,caixa;for(const x of LISTA){if(x.g!==g){g=x.g;cria('h3',painel,g);caixa=cria('div',painel,null,'d-sintomas')}
     const b=botao(caixa,'',()=>vaiPara(x));foto(b,fotoDe(x));cria('span',b,x.n)}
-  cria('p',painel,'A ordem dos testes segue '+(EU==='ks'?'os manuais de serviço da Honda, adaptada para esta moto com carburador':EU==='2008'?'o manual de serviço da CG 125 Titan, que tem o mesmo motor':'o manual de serviço da '+MOTO.nome)+'. O que veio só da prática de oficina está marcado.','nota')}
+  cria('p',painel,'A ordem dos testes segue '+(EU==='ks'?'os manuais de serviço da Honda, adaptada para esta moto com carburador':EU==='2008'?'o manual de serviço da CG 125 Titan, que tem o mesmo motor':'o manual de serviço da '+(MOTO.manual||MOTO.nome))+'. O que veio só da prática de oficina está marcado.','nota')}
 
 /* ---------- Códigos da luz da injeção ---------- */
 function codigos(){volta('Todos os sintomas',()=>vaiPara(null));cria('h2',painel,atual.n);

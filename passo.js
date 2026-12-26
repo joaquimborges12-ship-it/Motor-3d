@@ -11,7 +11,7 @@ const NOME_MODO={desmontar:'Desmontar',montar:'Montar',ajustar:'Ajustar'};
 const inc=(window.MOTOR.tabelas.dim.TILT||15)*Math.PI/180;
 // Para onde a peça sai, nas medidas do modelo: D lado direito, E lado esquerdo, C ao longo do cilindro, B baixo, A alto, T trás, F frente.
 const RUMO={D:[-1,0,0],E:[1,0,0],C:[0,-Math.sin(inc),Math.cos(inc)],B:[0,0,-1],A:[0,0,1],T:[0,1,0],F:[0,-1,0],V:D.eixoVela};
-const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7],T:inc>1?[-.7,.9,1.1]:[-.8,1,.65]};
+const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],I:[-.45,.95,-.6],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7],T:inc>1?[-.7,.9,1.1]:[-.8,1,.65]};
 
 /* ---------- Dados ---------- */
 const existe=id=>!!P[id];
@@ -154,7 +154,7 @@ function telaServico(){const se=A.se,p=passoAtual(),total=L.length;painel.classN
     if(p.c)cria('p',corpo,p.c,'cuidado');if(p.n)cria('p',corpo,'Não confirmado no manual: '+p.n,'p-nc');blocoFerr(corpo,p.f);
     const its=[...new Set(p.g.flatMap(g=>g.ids).concat(lista(p.acende)).map(id=>itemDe[id]).filter(Boolean))];
     if(its.length){cria('h3',corpo,'Peças deste passo');const u=cria('div',corpo,null,'p-pecas');for(const it of its.slice(0,12))bot(u,it.n,'',()=>app.abrePeca(it))}
-    if(p.p)cria('p',corpo,`Fonte: manual de serviço da ${MOTO.versao==='ks'?'Bros 150 de 2009 a 2011':MOTO.id==='2008'?'CG 125 Titan (páginas 25: suplemento da Fan 2006)':MOTO.nome}, página ${p.p}.`,'nota')}
+    if(p.p)cria('p',corpo,`Fonte: manual de serviço da ${MOTO.versao==='ks'?'Bros 150 de 2009 a 2011':MOTO.id==='2008'?'CG 125 Titan (páginas 25: suplemento da Fan 2006)':MOTO.manual||MOTO.nome}, página ${p.p}.`,'nota')}
   const nav=cria('div',painel,null,'p-nav'),ant=bot(nav,'Voltar','',()=>vai(A.n-1,true)),rep=bot(nav,'Repetir','',repete),prox=bot(nav,A.n===0?'Começar':A.n===total?'Concluir':'Próximo','principal',()=>vai(A.n+1,true));
   ant.disabled=A.n===0;rep.hidden=!(p&&anda&&anda.g.length||p&&p.gira);prox.hidden=A.n>total;if(prox.hidden)bot(nav,'Outros serviços','principal',servicos);
   const det=cria('details',painel,null,'p-todos');cria('summary',det,'Ver todos os passos');const ol=cria('ol',det);L.forEach((x,i)=>{const b=bot(cria('li',ol),x.t,'',()=>vai(i+1));if(i+1===A.n)b.setAttribute('aria-current','step')})}
