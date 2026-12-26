@@ -1,4 +1,4 @@
-/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160 ou CG 125 Fan 2008.
+/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160, CG 125 Fan 2008 ou CG 125 Fan 2009.
    Aqui ficam os números e os textos que mudam de uma moto para a outra. As peças ficam em:
      Bros 150: motor-modelo.js,     textos-pecas.js,     textos-injecao.js     e pasta fotos/
      Bros 160: motor-modelo-160.js, textos-pecas-160.js, textos-injecao-160.js e pasta fotos160/
@@ -6,6 +6,7 @@
      Pop 110i: motor-modelo-110.js, textos-pecas-110.js, textos-injecao-110.js e pasta fotos110/
      Biz 125:  motor-modelo-125.js, textos-pecas-125.js, textos-injecao-125.js e pasta fotos125/
      Fan 2008: motor-modelo-2008.js, textos-pecas-2008.js, textos-injecao-2008.js e pasta fotos2008/
+     Fan 2009: motor-modelo-2009.js, textos-pecas-2009.js, textos-injecao-2009.js e pasta fotos2009/
    Só os arquivos da moto escolhida são baixados. */
 (function(){
 'use strict';
@@ -105,7 +106,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.',
   // A versão KS tem endereço próprio (?moto=150&versao=ks). É a de 2006 a 2008, com carburador e partida a pedal. As peças e os textos dela ficam em versoes-150.js e textos-injecao-ks.js.
   // Sem "bico", a queima mostra a névoa contínua do carburador e não corta a gasolina com o acelerador solto. Ponto na lenta: 8 graus, manual da CG 150 Titan, motor de mesma medida.
-  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2006 a 2008, com carburador, partida a pedal',quadro:'2006 a 2008, carburador',pedalKS:true,carburador:true,
+  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2006 a 2008, com carburador, partida a pedal',quadro:'2006 a 2008, carburador',pedalKS:true,carburador:true,carbInclinado:true,
     queima:{lenta:8,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
     fotosMudam:'inicio-func inicio-injecao inicio-tempos inicio-desmontar inicio-dentro inicio-explodida',
     aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
@@ -139,7 +140,7 @@ const MOTOS={
   // A faísca vai de 15 graus na lenta a 35 graus a 5.500 rpm (suplemento da Fan 2006, p. 25-8).
   queima:{lenta:15,alta:35,sobe:4000,vela:[-18,-41,155],voo:55,cabeca:12,tubo:10,nevoa:[[97,208],[69,199],[27,187],[6,182],[-13,178],[-26,171],[-30,161]],entra:[[106,211],[69,199],[27,187],[6,182],[-13,178],[-26,171],[-30,161]],sai:[[-61,157],[-72,159],[-89,155],[-108,147],[-129,140]],vista:{c:[0,-17,160],r:92}},
   nome:'CG 125 Fan 2008', curto:'CG 125 Fan', dados:'124,1 cc, 2008, com carburador, partida a pedal', quadro:'2008, carburador',   // curto = o nome na tela de escolha, sem o ano, que vai embaixo
-  carburador:true, pedalKS:true,
+  carburador:true, carbInclinado:true, pedalKS:true,
   marchas:{1:[13,36],2:[17,32],3:[20,28],4:[23,26],5:[25,24]},
   primaria:[18,60], pinhao:14, coroa:44, raioRoda:.3,
   // Quanto cada garfo anda da 1ª, neutro, 2ª, 3ª, 4ª e 5ª, a engrenagem que vai junto e as que giram soltas no eixo.
@@ -161,6 +162,30 @@ const MOTOS={
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado do zero para a CG 125 Fan 2008, de 124,1 cc, com comando por varetas, carburador e partida a pedal. As medidas vêm do manual da CG 125 Titan e do suplemento da CG 125 Fan 2006, porque não existe manual com o ano 2008 na capa. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
   },
   resumo:'Explore em 3D o motor da CG 125 Fan 2008, com comando por varetas, carburador e partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o carburador por dentro e cada peça com o nome.'
+},
+2009:{
+  // Ponto na lenta: 10 graus (manual, p. 15-7). O manual não dá o avanço em rotação alta.
+  queima:{lenta:10,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
+  nome:'CG 125 Fan 2009', curto:'CG 125 Fan', dados:'124,7 cc, 2009 a 2011, com carburador, partida elétrica', quadro:'2009 a 2011, carburador',
+  manual:'CG 125 Fan de 2009 a 2011',   // o manual de serviço que as telas citam
+  carburador:true, carbInclinado:true,
+  marchas:{1:[14,39],2:[19,34],3:[20,27],4:[25,28],5:[24,23]},
+  primaria:[20,67], pinhao:14, coroa:43, raioRoda:.3,
+  molaValvula:28.4, escalaValvula:8, taxa:'9,2',
+  bomba:-.625, rotorBomba:-.5,
+  partida:[-58/15,58/15*5.3],
+  sobe:0,
+  fotos:'fotos2009/',
+  vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
+  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 tubo_ar oring_tubo_ar parafusos_tubo_ar parafuso_tampa_lateral arruela_tampa_lateral parafuso_carcaca_dir',
+  fica:'placas_rol_vira',
+  cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
+  aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
+  textos:{
+    'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 43 dentes e o raio da roda estimado em 300 mm.',
+    'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor é o da CG 125 Fan ES de 2009 a 2011, de 124,7 cc, com carburador e partida elétrica. A versão KS, de partida a pedal, não está neste desenho. Ele foi modelado a partir da Bros 150, que tem a mesma família de motor, com as medidas do manual de serviço da Fan. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
+  },
+  resumo:'Explore em 3D o motor da CG 125 Fan de 2009 a 2011, com comando no cabeçote, carburador e partida elétrica: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o carburador por dentro e cada peça com o nome.'
 }};
 
 // Cada motor tem o próprio endereço (?moto=160). Sem motor no endereço, abre a escolha.
@@ -173,9 +198,9 @@ window.MOTO=Object.assign({id,versao},M);
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
 // Na escolha, todos os motores ocupam quase a mesma área: quanto da largura livre cada foto usa. Trocou uma foto? largura = raiz(largura ÷ altura) ÷ 1,22
-const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715,2008:.71};
+const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715,2008:.71,2009:.71};
 // A ordem na escolha, a mesma das Carenagens e da Elétrica. Moto nova entra aqui.
-const ORDEM=['2008','150 ks','150','160','100','110','125'].map(o=>o.split(' '));
+const ORDEM=['2008','2009','150 ks','150','160','100','110','125'].map(o=>o.split(' '));
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v=''] of ORDEM){const x=v?{...MOTOS[k],...MOTOS[k].versoes[v]}:MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
   a.href=endereco(k,v)+(tela||'');i.src=fotoDe(x,v,'inicio-func');i.alt='';i.style.setProperty('--l',LARGURA[v||k]);n.textContent=tela==null&&x.curto||x.nome;if(tela==null)d.append(x.dados.split(' cc')[0]+' cc',document.createElement('br'),x.quadro);else d.textContent=x.dados;t.append(n,d);a.append(i,t);

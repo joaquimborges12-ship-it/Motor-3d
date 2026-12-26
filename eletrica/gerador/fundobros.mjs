@@ -3,7 +3,7 @@ import {abreMoto,leve,quinas,tracos} from './pronta.mjs';
 export const VIRA=[735,408]; // centro do virabrequim nas motos das Carenagens
 /* Peças que não fazem falta numa moto transparente ou que a parte elétrica desenha no lugar */
 const FORA=/^(forro_|r_faixa|r_niples|r_valvula|r_raios_dentro|coxim_|luz_placa|refletor|placa$|farol_|paraf_|lanterna_|r_pisca|r_espelho-?1$|r_visor|r_aro_painel|r_fundo_aba|r_miolo|r_paraf|r_rolamento|r_retentor|r_bucha|r_espacador|r_camara|r_fita|r_rebites|r_sangrador|r_pinos|r_pastilha|r_mola_bengala|r_mola_v|r_mola_p|r_mola_c|r_interruptor|r_pivo|r_capa_m|r_chave|r_motor_(isolador|motor_partida|tampa_esq|vela|paraf|sensor|bujao|tampao|eixo|pinhao|placa|braco)|r_cachimbo|r_pino|r_placa|r_olhal|r_borracha_c|r_junta|r_porca|r_vedante|r_coxim|r_trava|r_ponteira|r_escape_solda|r_regulagem|r_corpo_injecao|r_cabo_|r_painel|r_flexivel_ponta|r_eixo_c)/;
-const PLASTICO=/^(banco|tampa_|rabeta|alca_|paralama|tanque|aba_|bico|tras_farol|r_protetor_e|r_guarda)/;
+const PLASTICO=/^(banco|tampa_|rabeta|alca_|paralama|tanque|aba_|bico|tras_farol|r_protetor_e|r_guarda|r_banco$)/;
 /* mais: outras peças para tirar, só desta moto */
 export function fundoBros(arquivo,mais=/^$/){
   const out=[],t1=tracos(1.3,8,70),t2=tracos(1,9,90),lista=abreMoto(arquivo).filter(p=>!FORA.test(p.id)&&!mais.test(p.id)),usado={};
