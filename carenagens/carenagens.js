@@ -53,9 +53,12 @@ function veste(m,s={}){m.userData.s=s;m.defines={...m.defines,TRAMA:s.trama||0};
       float px=length(fwidth(vPe));float mancha=rui(vPe*.05)*.6+rui(vPe*.35)*.4;roughnessFactor=clamp(roughnessFactor*(.88+.24*mancha)+${(+(s.escova||0)).toFixed(3)}*(rui(vPe*vec3(2.,2.,2.))-.5)*(1.-smoothstep(.2,1.2,px)),.05,1.);`)
       .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
       {float g=${(+(s.grao||0)).toFixed(3)}*(1.-smoothstep(${s.trama?'.5,1.5':'.25,1.1'},px));if(g>0.){const float e=.25;float r0=relevo(vPe);vec3 dn=(vec3(relevo(vPe+vec3(e,0,0)),relevo(vPe+vec3(0,e,0)),relevo(vPe+vec3(0,0,e)))-r0)/e*g;vec3 nv=normalize(vNe);dn-=nv*dot(nv,dn);normal=normalize(normal-normalMatrix*dn*faceDirection);}}`);
+    /* pintura sob o teto de luz: segura a luz difusa perto de 1 para a cor não lavar (laranja virava salmão, vermelho virava rosa) */
+    const segura=s.avesso?`{vec3 cor=max(diffuseColor.rgb,vec3(.004)),lu=(reflectedLight.indirectDiffuse+reflectedLight.directDiffuse)/cor;float l=max(lu.r,max(lu.g,lu.b)),k=pow(1.+pow(l/.92,5.),-.2);reflectedLight.indirectDiffuse*=k;reflectedLight.directDiffuse*=k;}`:'';
     c.fragmentShader=f.replace('#include <aomap_fragment>',`float lz=mix(vLuz,1.,solta),som=lz*(1.6-.6*lz);reflectedLight.indirectDiffuse*=som;reflectedLight.indirectSpecular*=mix(lz,1.,.12);reflectedLight.directDiffuse*=mix(som,1.,.45);reflectedLight.directSpecular*=mix(som,1.,.3);
+      ${segura}
       #ifdef USE_CLEARCOAT
-      clearcoatSpecularIndirect*=mix(som,1.,.12);
+      clearcoatSpecularIndirect*=mix(som,1.,.12);${s.avesso?'{vec3 cor=max(diffuseColor.rgb,vec3(.004));clearcoatSpecularIndirect*=mix(vec3(1.),mix(vec3(1.),cor/max(cor.r,max(cor.g,cor.b)),.65)*.5,smoothstep(.55,.95,abs(inverseTransformDirection(normal,viewMatrix).y)));}':''}
       #endif
       `)};return m}
 const copia=m=>veste(m.clone(),m.userData.s);

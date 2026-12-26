@@ -1,6 +1,6 @@
 // Carenagem do farol da Bros 160 de 2015 a 2021, moldura preta e farol. Medidas: foto lateral oficial (u,v em px) e fotos das peças soltas vistas de frente (z em mm).
 import {casco} from './casco.mjs';
-import {vidro,espelho,capa} from './farol.mjs';
+import {vidro,espelho,capa,aro} from './farol.mjs';
 import {Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
 /* As larguras saem da foto de frente do farol completo (câmera achada pelos pontos do meio): na frente a peça é larga em cima, faz cintura e abre de novo na aba de trás (H, H2) */
 export function bico160(p3){
@@ -41,8 +41,8 @@ export function friso160(p3){
   return [anel,queixo];
 }
 /* Refletor: bacia espelhada em gomos verticais, como o farol de verdade, com a capa redonda na frente da lâmpada */
-export const refletor160=p3=>{const c=p3(716,213,0);return espelho(vidro160(p3).na,{y:c[1],raio:[66,72],uv:p=>[(p[2]+110)/220,(p[1]-855)/190]})};
-export const capa160=p3=>{const c=p3(739,209,0);return capa(c[0],c[1],20)};
+export const refletor160=p3=>{const c=p3(716,213,0),l=p3(739,209,0);return espelho(vidro160(p3).na,{y:c[1],raio:[66,72],uv:p=>[(p[2]+110)/220,(p[1]-855)/190]}).junta(aro(l[0]-9,l[1],12.5))};
+export const capa160=p3=>{const c=p3(739,209,0);return capa(c[0],c[1],12.5)};
 /* lu, lz: posição e meia largura da beirada, de cima (0) a baixo (1); meio: idem no centro; topo e pe: altura no centro e na beirada */
 export function refletor(p3,o){
   const m=new Malha(),lu=curva(o.lu),lz=curva(o.lz),c=p3(...o.lampada,0),rec=o.rec??3;

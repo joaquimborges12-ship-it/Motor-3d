@@ -1,6 +1,6 @@
 // Plásticos dos lados da Bros 160 2015 a 2021: aba do tanque, aba inferior, tampa lateral e rabeta.
 // Pontos em px da foto lateral oficial (u, v) e largura z em mm; as quinas vêm das fotos da peça solta.
-import {Malha,campo,curva,painel,mix,suave} from './geo.mjs';
+import {Malha,campo,curva,painel,mix,suave,grade} from './geo.mjs';
 import {casco} from './casco.mjs';
 const L=s=>s.split(',').map(f=>f.trim().split(' '));
 const peca=(p3,v,o)=>casco({pontos:Object.fromEntries(Object.entries(v).map(([k,q])=>[k,p3(...q)])),nivel:3,fora:()=>[0,.1,1],uv:o.uv,...o});
@@ -32,6 +32,9 @@ export function abaInferior160(p3){
   const z=(u,w)=>189+.145*(u-639)+1.104*(w-269),fr=(a,b)=>[[a,b,1],[a+13,b+7.5,1],[a+16,b+12,1],[a+3,b+4.5,1]];
   m.junta(painel({borda:[[637,268.8,1],[711,274.6,1],[704,262],[690,251],[668,234.5],[645,220],[624,210],[606,204,1],[610,220],[613,236],[619,250],[628,261]],P:(u,w)=>p3(u,w,z(u,w)),h:4,dobra:1,aba:4,
     furos:[fr(615,216),fr(617,226),fr(620,236),[[633,226.5,1],[647,234.5,1],[650,239,1],[636,231,1]],[[635.5,236.5,1],[649,244.3,1],[652,249,1],[638.5,241,1]],[[638.5,246.5,1],[651,253.5,1],[654,258,1],[641.5,251,1]]]}));
+  /* parede preta atrás da tela, até o quadro: de frente não se vê o outro lado da moto entre a aba e a bengala */
+  const fora=[[609,213,117],[610,217,127],[611,222,136],[613,236,151],[620,249,166],[630,260,181],[638,268,193],[642,274,193]];
+  m.junta(grade((s,t)=>{const i=s*7,k=Math.min(6,Math.floor(i)),f=i-k,q=[0,1,2].map(e=>fora[k][e]*(1-f)+fora[k+1][e]*f);return p3(q[0]+2,q[1],q[2]+(62-q[2])*t-1.5)},28,6));
   return m;
 }
 

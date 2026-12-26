@@ -19,3 +19,5 @@ export function espelho(na,{y,raio,funda=52,cols=[-1,-.78,-.56,-.36,-.17,.17,.36
 }
 /* Capa redonda da lâmpada, no centro do espelho */
 export const capa=(x,y,r=20)=>new Malha().junta(torno([x,y,0],[1,0,0],[[r*.8,-24],[r*.95,-8],[r,0],[r*.98,3],[r*.62,4],[r*.58,2.2],[r*.5,3.4],[0,4]],40));
+/* Aro cromado em volta da capa. Vai junto do espelho, num canto liso da textura */
+export const aro=(x,y,r)=>{const m=torno([x,y,0],[1,0,0],[[r+8.5,-14],[r+8,-3],[r+6.6,0],[r+4.6,.6],[r+2.6,-1],[r+1.6,-5],[r+1.4,-14]],56);m.uv=m.v.map(()=>[.5,.5]);return m};
