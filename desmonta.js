@@ -9,7 +9,7 @@ const COR_PARAFUSO='#d9d7cb', OUTRA_COR={bomba_oleo:'#a2abb3'};   // a cor dos p
 const NAO=/^(carcaca_|cabecote|corpo_acelerador|eixo_|vela|rol_|sensor_|interruptor|comando|coroa|biela|virabrequim|campana|estator|estrela|braco_|balancim|parafuso_lat|gerador|bujao|medidor|garra_)/;
 const SO=/paraf|^trava_eixo|^tb_tampa\.1$/;   // aqui a peça inteira é parafuso
 // Parafusos que são uma peça à parte e saem junto com o que eles prendem, se ainda estiverem no lugar.
-const PRENDE={base:'base_estator',pair:'tubo_pair',lat_dir:'tampa_lateral_dir',ar:'tampa_ar',carb:'carburador',corpo:'corpo_acelerador',injetor:'junta_injetor',pinhao:'tampa_pinhao',filtro:'tampa_filtro',protetor:'protetor_dir',
+const PRENDE={base:'base_estator',pair:'tubo_pair',lat_dir:'tampa_lateral_dir',ar:'tampa_ar',carb:'carburador',cuba:'cuba',afogador:'placa_afogador',corpo:'corpo_acelerador',injetor:'junta_injetor',pinhao:'tampa_pinhao',filtro:'tampa_filtro',protetor:'protetor_dir',
   acionador:'acionador_tensor',unidade:'unidade_sensores',livre:'roda_livre',separador:'separador_oleo',placa_rol:'placas_rolamento',bomba:'corpo_bomba',carcaca:'carcaca_dir carcaca_esq',tampa:'tampa_cabecote',tampa_lat:'tampa_lateral',conexao:'tb_conexao',sensores:'tb_sensores',tb_tampa:'tb_tampa',suporte:'tb_suporte_cabo'};
 
 /* ---------- Separa os parafusos ---------- */

@@ -161,15 +161,15 @@ P.corrente.o.frustumCulled=false;
 const ct=DIM.TILT?Math.cos(DIM.TILT*GR):.9659258,st=DIM.TILT?Math.sin(DIM.TILT*GR):.2588190;   // inclinação do cilindro
 const QUEIMA=window.criaQueima({T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st});
 const naQueima=()=>S.tela==='func'&&F.vista==='queima',cortado=()=>S.tela==='tempos'||naQueima();   // telas com o motor aberto ao meio
-// A borboleta acompanha o acelerador, de 0 a 1. Na Pop 100 quem abre é o pistonete, que sobe com a agulha.
+// A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete, que sobe com a agulha. O da Bros 150 KS é inclinado.
 const abreBorboleta=(()=>{let partes=null,meio,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4();
   // As formas só são procuradas quando a borboleta mexe pela primeira vez, já com tudo montado no lugar.
-  const acha=()=>{const l=P.pistonete?[P.pistonete,P.agulha_carb]:P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();
+  const acha=()=>{const l=P.pistonete?[P.pistonete,P.agulha_carb,P.arruela_agulha,P.retentor_agulha].filter(Boolean):P.borboleta?[P.borboleta]:INJ.Q.tb_borboleta.ps,b=new T.Box3();
     partes=l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}});
     for(const r of l){r.o.geometry.computeBoundingBox();b.union(r.o.geometry.boundingBox.clone().applyMatrix4(r.o.matrix))}
     meio=b.getCenter(new T.Vector3());volta.makeTranslation(-meio.x,-meio.y,-meio.z)};
   return c=>{if(c===aberta)return;if(!partes)acha();aberta=c;
-    if(P.pistonete)gira.makeTranslation(0,0,16*c);else gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);
+    if(P.pistonete)gira.makeTranslation(0,MOTO.pedalKS?-4.7*c:0,(MOTO.pedalKS?15.3:16)*c);else gira.makeRotationX(-72*c*GR).setPosition(meio).multiply(volta);
     for(const {o,m} of partes){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}}})();
 
 /* ---------- Movimento de tudo que depende do virabrequim ---------- */
@@ -630,7 +630,7 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
   L.aba='tecnica';L.item=t==='pecas'&&ITENS.find(x=>x.id===id)||null;if(!L.item)mostraConjunto(null);if(EX[t]&&EX[t].abre)EX[t].abre([id,...mais].filter(Boolean).join('/'));voltando=true;abreTela(t);voltando=false}
 
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
-const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+i.dataset.mini+'.webp';c.append(n);return n}));
+const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+(MOTO.nomeFoto?MOTO.nomeFoto(i.dataset.mini):i.dataset.mini)+'.webp';c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
 $('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);

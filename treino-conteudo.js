@@ -4,7 +4,7 @@
    so = só nestas motos; menos = em todas, menos nestas. */
 (function(){
 'use strict';
-const id=window.MOTO.id||'150',M=window.MOTO;
+const id=window.MOTO.id||'150',M=window.MOTO,CARB=!!M.carburador,KS=M.versao==='ks',eu=KS?'ks':id;   // nas perguntas, so e menos = só nestas motos e menos nestas; ks = Bros 150 KS, com carburador
 /* Valores dos manuais de serviço: Pop 100 (2007 a 2011), Pop 110i (2016), Biz 125 (2009), Bros 150 (2009 a 2011) e Bros 160 CBS/ABS */
 const V={
  100:{adm:'0,10',esc:'0,10',oleo:'0,7',desm:'0,9',sae:'20W-50',vela:'C7HSA',eletrodo:'0,60 a 0,70',dreno:24,taxa:'8,8',disco:'2,6'},
@@ -15,11 +15,11 @@ const V={
 // Monta as respostas de um valor: a certa e três erradas da lista.
 const op=(certa,lista,un='')=>[certa,...lista.filter(x=>x!==certa).slice(0,3)].map(x=>x+un);
 const NOME=M.nome||'';
-const DO_MANUAL=' (manual de serviço da '+NOME+').';
+const DO_MANUAL=KS?' (manuais da Bros 150 e da CG 150 Titan, motores de mesma medida).':' (manual de serviço da '+NOME+').';
 
 window.TREINO_MOTOS=[['','Pop 100','Pop 110i','Biz 125','Bros 150','Bros 160'],
  ['Cilindrada','97,1 cc','109,1 cc','124,9 cc','149,2 cc','162,7 cc'],
- ['Alimentação','Carburador','Injeção','Injeção','Injeção','Injeção'],
+ ['Alimentação','Carburador','Injeção','Injeção','KS até 2008: carburador. 2009 em diante: injeção','Injeção'],
  ['Marchas','4','4','4','5','5'],
  ['Embreagem','Com manete','Com manete','Automática, sem manete','Com manete','Com manete'],
  ['Partida','Pedal','Pedal','KS: pedal. ES e +: elétrica','KS: pedal. ES e ESD: elétrica','Elétrica']];
@@ -35,12 +35,12 @@ vendedor:[
  {p:'O que o alternador, atrás da tampa esquerda, faz?',r:['Gera a energia elétrica da moto','Leva a gasolina ao motor','Troca as marchas','Bombeia o óleo'],x:'O rotor gira junto com o virabrequim e o estator, parado, gera a energia.'}]},
 {id:'motos',n:'Qual é a moto do cliente?',t:'As diferenças entre as cinco motos que mais geram venda errada.',tabela:true,pecas:'',
  perguntas:[
- {p:'Qual destas motos usa carburador?',r:['Pop 100','Pop 110i','Biz 125 de 2009','Bros 150 de 2009'],x:'O “i” da Pop 110i vem de injeção. A Pop 100 é a única das cinco com carburador.'},
+ {p:'Qual destas motos usa carburador?',r:['Pop 100','Pop 110i','Biz 125 de 2009','Bros 150 de 2009'],x:'O “i” da Pop 110i vem de injeção. Aqui no site, só a Pop 100 e a Bros 150 KS de 2006 a 2008 têm carburador.'},
  {p:'Quais têm câmbio de 5 marchas?',r:['Bros 150 e Bros 160','Biz 125 e Pop 110i','Só a Bros 160','Todas as cinco'],x:'As duas Bros têm 5 marchas. As duas Pop e a Biz têm 4.'},
  {p:'O cliente pede manete de embreagem para a Biz 125. O que responder?',r:['A Biz não tem manete de embreagem: a embreagem é automática','Serve a da Bros 150','Serve a da Pop 100','Só existe para a versão KS'],x:'Na Biz a embreagem trabalha sozinha e com o pedal de câmbio. Confirme se ele quer o manete do freio ou se a moto é outra.'},
- {p:'O cliente pede bico injetor para a Pop 100. O que está errado?',r:['A Pop 100 tem carburador e não usa bico','Nada, é só pegar o da Pop 110i','O bico só vem com o corpo do acelerador','A Pop 100 usa dois bicos'],x:'Confirme o modelo: se a moto tem bico injetor, é a Pop 110i.'},
+ {p:'O cliente pede bico injetor para a Pop 100. O que está errado?',r:['A Pop 100 tem carburador e não usa bico','Nada, é só pegar o da Pop 110i','O bico só vem com o corpo do acelerador','A Pop 100 usa dois bicos'],x:'Confirme o modelo: se a moto tem bico injetor, é a Pop 110i.',menos:'ks'},
  {p:'O que perguntar antes de buscar qualquer peça?',r:['Modelo, ano e versão da moto','Só a cor da moto','Só a cilindrada','A quilometragem'],x:'A mesma moto muda de peça conforme o ano e a versão. Se der, peça para ver a peça velha.'},
- {p:'Na Bros 150, o que muda da versão KS para a ES?',r:['A KS liga no pedal e a ES tem partida elétrica','A KS tem 4 marchas e a ES tem 5','A KS tem carburador e a ES tem injeção','Nada, só o adesivo'],x:'KS é partida a pedal, ES é partida elétrica e ESD é partida elétrica com freio a disco na frente.'},
+ {p:'Na Bros 150, o que muda da versão KS para a ES?',r:['A KS liga no pedal e a ES tem partida elétrica','A KS tem 4 marchas e a ES tem 5','A KS tem dois carburadores','Nada, só o adesivo'],x:'KS é partida a pedal, ES é partida elétrica e ESD é partida elétrica com freio a disco na frente. Carburador ou injeção depende do ano: até 2008, carburador.'},
  {p:'Qual das cinco tem o maior motor?',r:['Bros 160','Bros 150','Biz 125','Pop 110i'],x:'São 162,7 cc na Bros 160 e 149,2 cc na Bros 150.'}]},
 {id:'cima',n:'Cabeçote e válvulas',t:'As peças de quem vai fazer o cabeçote.',
  pecas:'cabecote valvula_adm valvula_esc mola_adm1 retentor_adm guia_val_adm trava_adm1 junta_cabecote comando balancim_adm',
@@ -81,8 +81,8 @@ vendedor:[
  pecas:'vela rotor estator sensor_pulso gerador_pulsos bi_corpo injetor tb_corpo corpo_acelerador carburador boia gicleur_principal gicleur_lenta coletor',
  perguntas:[
  {p:'Qual vela NGK o manual indica para a '+NOME+'?',r:op(V.vela,['CPR8EA-9','C7HSA',id==='110'?'BKR6E':'CPR6EA-9','DPR8EA-9']),x:V.vela+DO_MANUAL+' Vela parecida pode ter rosca, tamanho ou calor diferentes.'},
- {p:'A luz da injeção acendeu e o cliente quer comprar o bico. O que fazer?',r:['Indicar o diagnóstico antes de vender peça','Vender o bico e a bomba juntos','Vender uma bateria nova'],x:'A luz avisa que existe uma falha, mas não que é o bico. O código da falha aponta onde olhar.',menos:'100'},
- {p:'O que é o giclê do carburador?',r:['Um furo calibrado que dosa a gasolina','A borracha que veda a cuba','A mola do acelerador'],x:'Há um para marcha lenta e um principal. O número gravado é a medida do furo.',so:'100'},
+ {p:'A luz da injeção acendeu e o cliente quer comprar o bico. O que fazer?',r:['Indicar o diagnóstico antes de vender peça','Vender o bico e a bomba juntos','Vender uma bateria nova'],x:'A luz avisa que existe uma falha, mas não que é o bico. O código da falha aponta onde olhar.',menos:'100 ks'},
+ {p:'O que é o giclê do carburador?',r:['Um furo calibrado que dosa a gasolina','A borracha que veda a cuba','A mola do acelerador'],x:'Há um para marcha lenta e um principal. O número gravado é a medida do furo.',so:'100 ks'},
  {p:'O cliente pede “aquilo que gera energia e fica parado, com fios de cobre”. O que é?',r:['O estator do alternador','O rotor do alternador','O motor de partida','A bobina de ignição'],x:'O estator tem as bobinas e fica parado. O rotor tem os ímãs e gira.'}]},
 {id:'transmissao',n:'Pinhão, correntes e pedal',t:'Para nunca confundir corrente de comando com corrente de transmissão.',
  pecas:'pinhao_saida placa_pinhao retentor_saida pedal eixo_pedal corrente tampa_pinhao guia_pinhao',
@@ -129,7 +129,7 @@ mecanico:[
  {p:'Como ficam as aberturas dos anéis na montagem?',r:['Separadas, a 120 graus uma da outra','Todas alinhadas com a admissão','Todas alinhadas com o pino'],x:'Alinhadas, elas formam um caminho por onde a pressão escapa.'},
  {p:'Fumaça azul o tempo todo e compressão baixa. O que é mais provável?',r:['Anéis, pistão ou cilindro gastos','Vela fria demais','Embreagem patinando'],x:'O óleo passa pelos anéis e queima. Meça cilindro e pistão antes de decidir pela retífica.'},
  {p:'Ao tirar o pistão, por que tampar a abertura da carcaça com um pano limpo?',r:['Para a trava do pino não cair dentro do motor','Para o óleo não esfriar','Para o virabrequim não girar'],x:'Se a trava cair, pode ser preciso abrir o motor para tirar.'},
- {p:'Para que serve o balanceiro?',r:['Diminuir a vibração do motor','Girar a bomba de óleo','Ajudar na partida'],x:'Ele gira ao contrário do virabrequim. Na montagem, as marcas das engrenagens precisam ficar alinhadas.',so:'150 160'}]},
+ {p:'Para que serve o balanceiro?',r:['Diminuir a vibração do motor','Girar a bomba de óleo','Ajudar na partida'],x:'Ele gira ao contrário do virabrequim. Na montagem, as marcas das engrenagens precisam ficar alinhadas.',so:'150 ks 160'}]},
 {id:'oleo',n:'Lubrificação',t:'O caminho do óleo e os números da '+NOME+'.',
  pecas:'bomba_oleo tampa_bomba corpo_bomba engrenagem_bomba rotor_interno rotor_externo tela_oleo tampa_filtro rotor_filtro passagem_oleo bujao_dreno arruela_dreno',
  perguntas:[
@@ -157,24 +157,24 @@ mecanico:[
 {id:'partida',n:'Partida e alternador',t:'Do botão ou do pedal até o virabrequim.',veja:[['Diagnóstico: não pega','diagnostico/nao-pega']],
  pecas:'motor_partida partida_intermediaria partida_redutora partida_movida roda_livre pedal_partida eixo_kick catraca_kick pinhao_kick mola_kick rotor porca_rotor estator sensor_pulso gerador_pulsos',
  perguntas:[
- {p:'O motor de partida gira, mas o motor da moto não. Qual peça suspeitar?',r:['A roda livre da partida','O estator','A junta do cabeçote'],x:'A roda livre prende em um sentido e solta no outro. Gasta, ela escorrega.',menos:'100 110'},
- {p:'O pedal de partida desce sem girar o motor. O que conferir?',r:['A catraca de partida e a mola dela','O estator','A boia do carburador'],x:'A catraca precisa encostar no pinhão de partida para levar o giro ao motor.',so:'100 110 125'},
+ {p:'O motor de partida gira, mas o motor da moto não. Qual peça suspeitar?',r:['A roda livre da partida','O estator','A junta do cabeçote'],x:'A roda livre prende em um sentido e solta no outro. Gasta, ela escorrega.',menos:'100 110 ks'},
+ {p:'O pedal de partida desce sem girar o motor. O que conferir?',r:['A catraca de partida e a mola dela','O estator','A boia do carburador'],x:'A catraca precisa encostar no pinhão de partida para levar o giro ao motor.',so:'100 110 125 ks'},
  {p:'Como tirar o rotor do alternador do virabrequim?',r:['Com o extrator próprio','Batendo com martelo por trás','Com alavanca apoiada na carcaça'],x:'O encaixe é cônico e muito justo. Pancada desmagnetiza o rotor e entorta o virabrequim.'},
  {p:'O que o sensor de pulsos (CKP) informa?',r:['A posição e a rotação do virabrequim','A temperatura do óleo','A pressão da gasolina'],x:'Sem esse sinal não há faísca na hora certa.'},
  {p:'Qual a folga dos eletrodos da vela na '+NOME+'?',r:op(V.eletrodo,['0,8 a 0,9','0,60 a 0,70','0,3 a 0,4','1,2 a 1,3'].filter(x=>!(x[2]==='8'&&V.eletrodo[2]==='8')),' mm'),x:'São '+V.eletrodo+' mm, com a vela '+V.vela+DO_MANUAL}]},
-{id:'alimentacao',n:id==='100'?'Carburador':'Injeção eletrônica',t:id==='100'?'Boia, giclês, agulha e marcha lenta.':'Os sensores, o bico e o que cada um muda na mistura.',
- veja:[[id==='100'?'Ver o carburador por dentro':'Ver a injeção desmontada','injecao'],['Diagnóstico: luz da injeção','diagnostico/luz-injecao']],
+{id:'alimentacao',n:CARB?'Carburador':'Injeção eletrônica',t:CARB?'Boia, giclês, agulha e marcha lenta.':'Os sensores, o bico e o que cada um muda na mistura.',
+ veja:[[CARB?'Ver o carburador por dentro':'Ver a injeção desmontada','injecao'],['Diagnóstico: luz da injeção','diagnostico/luz-injecao']],
  pecas:'tb_corpo corpo_acelerador tb_borboleta borboleta bi_corpo injetor tb_sensores unidade_sensores sensor_tp tb_iacv sensor_o2 sensor_oxigenio sensor_temperatura carburador cuba boia valvula_boia gicleur_principal gicleur_lenta agulha_carb pistonete afogador',
  perguntas:[
- {p:'O que a boia do carburador controla?',r:['O nível de gasolina na cuba','A abertura do acelerador','A entrada de ar da marcha lenta'],x:'Quando a cuba enche, a boia sobe e fecha a válvula.',so:'100'},
- {p:'O carburador pinga gasolina com a moto parada. O que conferir primeiro?',r:['A válvula da boia e a sede dela','O giclê principal','A agulha do pistão'],x:'Sujeira ou desgaste na válvula deixa a gasolina passar mesmo com a cuba cheia.',so:'100'},
- {p:'A moto só morre em marcha lenta e anda bem acelerada. Qual giclê olhar?',r:['O de marcha lenta','O principal','Nenhum dos dois'],x:'O furo dele é muito fino e entope primeiro.',so:'100'},
- {p:'O que o sensor TP informa?',r:['Quanto o acelerador está aberto','A temperatura do óleo','A rotação do motor'],x:'Ele fica no eixo da borboleta.',menos:'100'},
- {p:'O que o sensor de oxigênio mede?',r:['O oxigênio que sobra no escape','O ar que entra pelo filtro','O oxigênio dentro do tanque'],x:'Com isso o módulo acerta a mistura, para mais ou para menos gasolina.',menos:'100'},
- {p:'Qual a pressão de combustível em marcha lenta na '+NOME+'?',r:['Perto de 300 kPa','30 kPa','600 kPa','1.400 kPa'],x:(id==='160'?'De 288 a 300 kPa':id==='150'?'294 kPa no manual de 2009 e 299,8 kPa no de 2011':'294 kPa, cerca de 3 kgf/cm²')+DO_MANUAL+' Meça antes de condenar o bico.',menos:'100'},
+ {p:'O que a boia do carburador controla?',r:['O nível de gasolina na cuba','A abertura do acelerador','A entrada de ar da marcha lenta'],x:'Quando a cuba enche, a boia sobe e fecha a válvula.',so:'100 ks'},
+ {p:'O carburador pinga gasolina com a moto parada. O que conferir primeiro?',r:['A válvula da boia e a sede dela','O giclê principal','A agulha do pistão'],x:'Sujeira ou desgaste na válvula deixa a gasolina passar mesmo com a cuba cheia.',so:'100 ks'},
+ {p:'A moto só morre em marcha lenta e anda bem acelerada. Qual giclê olhar?',r:['O de marcha lenta','O principal','Nenhum dos dois'],x:'O furo dele é muito fino e entope primeiro.',so:'100 ks'},
+ {p:'O que o sensor TP informa?',r:['Quanto o acelerador está aberto','A temperatura do óleo','A rotação do motor'],x:'Ele fica no eixo da borboleta.',menos:'100 ks'},
+ {p:'O que o sensor de oxigênio mede?',r:['O oxigênio que sobra no escape','O ar que entra pelo filtro','O oxigênio dentro do tanque'],x:'Com isso o módulo acerta a mistura, para mais ou para menos gasolina.',menos:'100 ks'},
+ {p:'Qual a pressão de combustível em marcha lenta na '+NOME+'?',r:['Perto de 300 kPa','30 kPa','600 kPa','1.400 kPa'],x:(id==='160'?'De 288 a 300 kPa':id==='150'?'294 kPa no manual de 2009 e 299,8 kPa no de 2011':'294 kPa, cerca de 3 kgf/cm²')+DO_MANUAL+' Meça antes de condenar o bico.',menos:'100 ks'},
  {p:'Qual a marcha lenta da '+NOME+'?',r:['1.400 rpm','900 rpm','2.000 rpm','2.500 rpm'],x:'São 1.400 rpm, com 100 para mais ou para menos'+DO_MANUAL}]}
 ]};
-const vale=q=>q.so?q.so.split(' ').includes(id):!(q.menos||'').split(' ').includes(id);
+const vale=q=>q.so?q.so.split(' ').includes(eu):!(q.menos||'').split(' ').includes(eu);
 for(const t in etapas)for(const e of etapas[t])e.perguntas=e.perguntas.filter(vale);
 window.TREINO_TRILHAS={
  vendedor:{nome:'Trilha do vendedor',texto:'Reconhecer as peças, falar os nomes certos e não vender errado.',etapas:etapas.vendedor},

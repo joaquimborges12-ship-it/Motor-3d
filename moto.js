@@ -25,6 +25,7 @@ const MOTOS={
     kick:12/22,engata:2.1},
   casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
   fica:'',cambio:'',
+  carburador:true,
   aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
   textos:{
     'm-primaria':'17 e 69 dentes',
@@ -101,9 +102,14 @@ const MOTOS={
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
   resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.',
-  // A versão KS tem endereço próprio (?moto=150&versao=ks) e muda só a partida. As peças e os textos dela ficam em versoes-150.js.
-  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida a pedal',pedalKS:true,fotoMotor:'ks-inicio-func',
-    resumo:'Explore em 3D o motor da Bros 150 KS, com partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.'}}
+  // A versão KS tem endereço próprio (?moto=150&versao=ks). É a de 2006 a 2008, com carburador e partida a pedal. As peças e os textos dela ficam em versoes-150.js e textos-injecao-ks.js.
+  // Sem "bico", a queima mostra a névoa contínua do carburador e não corta a gasolina com o acelerador solto. Ponto na lenta: 8 graus, manual da CG 150 Titan, motor de mesma medida.
+  versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2006 a 2008, com carburador, partida a pedal',pedalKS:true,carburador:true,
+    queima:{lenta:8,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
+    fotosMudam:'inicio-func inicio-injecao inicio-tempos inicio-desmontar inicio-dentro',
+    aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
+    textos:{'m-rodape':'Projeto educativo independente, sem ligação com a Honda. Bros 150 KS de 2006 a 2008, com carburador. O motor foi modelado a partir da Bros 150 de 2009 a 2011, de mesma medida. O carburador segue a CG 150 Titan e fotos da peça da Bros. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'},
+    resumo:'Explore em 3D o motor da Bros 150 KS de 2006 a 2008, com carburador e partida a pedal: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o carburador por dentro e cada peça com o nome.'}}
 },
 160:{
   queima:{lenta:7.9,vela:[-18,-41,152],voo:30,cabeca:14,tubo:11,bico:[[47,202],[43,191],[28,183],[9,177],[-12,172],[-22,164]],entra:[[92,201],[74,195],[30,183],[9,177],[-10,174],[-24,166],[-29,156]],sai:[[-62,152],[-72,154],[-88,150],[-107,143],[-128,136]],vista:{c:[0,-12,156],r:92}},
@@ -134,10 +140,12 @@ const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.s
 const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null,
   versoes=id&&MOTOS[id].versoes||{},versao=Object.keys(versoes).find(v=>new RegExp('[?&]versao='+v+'(&|$)').test(location.search))||'',M=id&&{...MOTOS[id],...versoes[versao]},endereco=(k,v)=>'?moto='+k+(v?'&versao='+v:'');
 window.MOTO=Object.assign({id,versao},M);
+// O arquivo de uma foto de início: a versão que tem foto própria usa o nome dela na frente (ks-inicio-func.webp).
+const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v,x] of Object.keys(MOTOS).flatMap(k=>[[k,'',MOTOS[k]],...Object.entries(MOTOS[k].versoes||{}).map(([v,y])=>[k,v,{...MOTOS[k],...y}])])){const a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
-  a.href=endereco(k,v)+tela;i.src=x.fotos+(x.fotoMotor||'inicio-func')+'.webp';i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
+  a.href=endereco(k,v)+tela;i.src=fotoDe(x,v,'inicio-func');i.alt='';n.textContent=x.nome;d.textContent=x.dados;t.append(n,d);a.append(i,t);
   if(k===id&&v===versao){a.setAttribute('aria-current','true');a.onclick=e=>{e.preventDefault();$('troca').close()}}
   caixa.append(a)}}
 
@@ -153,11 +161,11 @@ else{
   document.body.dataset.tela='inicio';$('inicio').hidden=/^#(?!inicio)/.test(location.hash);
   document.title='Motor '+M.nome+' em 3D';document.querySelector('meta[name=description]').content=M.resumo;
   $('nome-motor').textContent=M.nome;$('ir-inicio').setAttribute('aria-current','page');$('ir-inicio').href='index.html'+endereco(id,versao);$('trocar').textContent=M.nome;$('trocar').setAttribute('aria-label','Trocar motor, agora '+M.nome);
-  for(const i of document.querySelectorAll('[data-foto]'))i.src=M.fotos+(i.dataset.foto==='inicio-func'&&M.fotoMotor||i.dataset.foto)+'.webp';
+  for(const i of document.querySelectorAll('[data-foto]'))i.src=fotoDe(M,versao,i.dataset.foto);
   for(const k in M.textos)$(k).textContent=M.textos[k];
   if(M.aba){const b=document.querySelector('#funcoes [data-tela=injecao]');b.querySelector('strong').textContent=M.aba.nome;b.querySelector('small').textContent=M.aba.cartao}
   /* Enquanto o motor é baixado: nas telas de dentro, a foto e o aviso; nas nove funções, o toque fica guardado e abre a tela quando der */
-  const aviso=$('abrindo'),funcoes=$('funcoes');let falhou='',pronto=false;aviso.querySelector('img').src=M.fotos+(M.fotoMotor||'inicio-func')+'.webp';
+  const aviso=$('abrindo'),funcoes=$('funcoes');let falhou='',pronto=false;aviso.querySelector('img').src=fotoDe(M,versao,'inicio-func');
   aviso.querySelector('p').textContent='Abrindo o motor da '+M.nome;aviso.querySelector('button').onclick=()=>location.reload();
   aviso.hidden=!$('inicio').hidden;
   const mostraFalha=()=>{$('inicio').hidden=true;aviso.hidden=false;aviso.classList.add('falhou');aviso.querySelector('p').textContent=falhou;aviso.querySelector('button').hidden=false};
