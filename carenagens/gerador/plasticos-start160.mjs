@@ -3,7 +3,7 @@
 import {campo,painel,tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,curva,soma,sub,uni} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {linhas,seq,uvLado,cunha,naChapa} from './plasticos-titan160.mjs';
-import {aranhaFan,bocal,bolhaFan,fundoFarol,lateralFarolFan,serra,vedaFarol} from './plasticos-fan160.mjs';
+import {aranhaFan,bocal,bolhaFan,fundoFarol,friso,lateralFarolFan,vedaFarol} from './plasticos-fan160.mjs';
 import {EIXO_T,EIXO_D} from './resto-cg.mjs';
 import {naFoto} from './fotocg.mjs';
 const Zd=[0,0,1],TAU=2*Math.PI,J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m},fora=p=>[p[0]*0,0,p[2]];
@@ -54,9 +54,11 @@ export function tampaStart(){
     ...(q=>({pontos:{...q.pontos,ta:T.G8,tc:T.O8,td:[641,709,121]},faces:[...q.faces,['a8','ta','tc','b8'],['b8','tc','c8'],['c8','tc','td','d8']]}))(linhas({a:G.map((p,i)=>i===8?[p[0]-.5,p[1]-.5,p[2]]:p),b:G.map((p,i)=>[mix(p[0],O[i][0],.4),mix(p[1],O[i][1],.4),mix(p[2],O[i][2],.22)]),c:O,d:O.map(p=>[p[0]-14,p[1]-9,p[2]-16])})),
     vincos:[[seq('b',0,8),1],[seq('c',0,8).concat('tc'),2.2]],cantos:{a0:9,ta:9,tc:9,d0:9,td:9},nivel:3,aba:3,fora:()=>[1,-.2,.4],uv:uvLado});
   face.junta(quina);
-  /* rebaixo de trás, com os dois rasgos em dente de serra: rentes na ponta de fora e fundos na quina */
-  {const v=k=>[T[k][0],T[k][1],1],l=k=>[T[k][0],T[k][1]],{L,z}=serra(campo(['K0','N0','K1','J2','J3','J4','m0','m1','mm','m2','m3','m4'].map(k=>T[k]),.02),[[[276,586],[308,575],[343,561]],[[320,531],[345,522],[367,509]]],{fundo:7,rampa:6,volta:24});
-    face.junta(painel({borda:[v('K0'),l('N0'),v('K1'),l('J2'),l('J3'),v('J4'),v('m4'),l('m3'),l('m2'),l('mm'),l('m1'),v('m0')],P:(x,y)=>[x,y,z(x,y)],h:2.4,dobra:.5,mm:1,aba:4,uv:(x,y)=>uvLado([x,y]),linhas:L.map(l=>[l,1.5])}))}
+  /* rebaixo de trás, com os dois frisos em relevo: ponta para fora, base na quina */
+  {const v=k=>[T[k][0],T[k][1],1],l=k=>[T[k][0],T[k][1]],z=campo(['K0','N0','K1','J2','J3','J4','m0','m1','mm','m2','m3','m4'].map(k=>T[k]),.02);
+    const m=painel({borda:[v('K0'),l('N0'),v('K1'),l('J2'),l('J3'),v('J4'),v('m4'),l('m3'),l('m2'),l('mm'),l('m1'),v('m0')],P:(x,y)=>[x,y,z(x,y)],h:4,dobra:.5,mm:1,aba:4,uv:(x,y)=>uvLado([x,y])}),f=new Malha();
+    for(const [a,b] of [[[274,592],[347,561]],[[312,537],[369,508]]])f.junta(friso(m,a,b));
+    face.junta(m).junta(f)}
   /* aba preta de trás, separada da face por uma dobra funda */
   const M=['m0','m1','mm','m2','m3','m4'].map(k=>T[k]);
   const tras=casco({...linhas({a:M.map(p=>[p[0],p[1],p[2]-1]),b:M.map(p=>[p[0]-3,p[1]-3,p[2]-7]),c:[[240,622,126],[246,574,128],[266,540,131],[298,504,136],[334,474,142],[388,443,153]],d:[[229,618,115],[217,583,114],[229,555,118],[262,515,124],[322,468,134],[384,441,148]],e:[[232,618,95],[222,583,94],[234,552,98],[268,511,104],[326,464,114],[386,438,128]]}),vincos:[[seq('b',0,5),2],[seq('d',0,5),1.6]],cantos:{a0:9,a5:9,d0:3,d5:3,e0:9,e5:9},nivel:3,aba:4,fora,uv:uvLado});
