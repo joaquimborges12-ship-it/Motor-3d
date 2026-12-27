@@ -106,12 +106,6 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
 .dados-marcha #lento-quanto output{display:block}
 /* Celular deitado: o 3D na altura toda à esquerda, com os botões dos lados do motor, e os controles à direita */
 @media (max-height:480px) and (orientation:landscape){
-  body[data-tela=func]{padding-bottom:0}
-  body[data-tela=func] .topo{flex-wrap:nowrap;align-content:center;height:48px;gap:20px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-  body[data-tela=func] :is(.logo,.pe,.lado){display:none}
-  body[data-tela=func] #tudo-topo{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:600 15px/1 var(--titulo)}
-  #tudo-topo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
-  body[data-tela=func] .areas{order:0;flex:none;height:48px}
   body[data-tela=func] main{display:grid;flex:none;grid-template:minmax(0,1fr)/minmax(0,1fr) auto;height:calc(100svh - 48px);min-height:0;margin-left:0!important}
   body[data-tela=func] .palco{position:relative;height:auto;min-height:0}
   body[data-tela=func] .painel{width:calc(300px + env(safe-area-inset-right));padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) 0;overflow-y:auto;border:0;border-left:1px solid var(--linha)}
@@ -131,16 +125,10 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
   .longo,body[data-tela=func] .recentrar span{display:none}
   .curto,body[data-tela=func] .recentrar .icone{display:inline}
   .por-cima{left:env(safe-area-inset-left);right:4px;top:4px}
-  .abas{flex-direction:column;align-items:flex-start;gap:0;padding:0 16px}
+  .por-cima .abas{flex-direction:column;align-items:flex-start;gap:0;padding:0 16px}
   body[data-tela=func] .recentrar{top:52px;right:4px;bottom:auto;width:44px;padding:0;display:grid;place-items:center}
   #f-abre-dados{left:calc(4px + env(safe-area-inset-left));bottom:6px}
   .dados-marcha{left:calc(16px + env(safe-area-inset-left));bottom:54px;max-height:calc(100% - 62px);padding:12px 16px}
   body[data-tela=func] .peca{left:auto;right:8px;bottom:8px;max-width:60%;padding:6px 12px;font-size:15px}
-  #menu{width:calc(100vw - 20px);max-width:none;max-height:calc(100svh - 20px);padding:14px;border:0}
-  #menu .funcoes{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px}
-  #menu .funcoes button{grid-column:span 1!important;flex-direction:column;align-items:stretch;gap:0;margin:0;border:0}
-  #menu .funcoes img{width:100%;height:84px!important;padding:8px;background:var(--palco)}
-  #menu .funcoes strong{font-size:14.5px!important}
-  #menu .funcoes small{display:none}
 }
 @media (max-width:374px) and (orientation:portrait){.f-conta strong{font-size:23px}}
