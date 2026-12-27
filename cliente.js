@@ -53,7 +53,7 @@ function materialGasto(tipo,r,med){const base=r.real.m,m=new T.MeshStandardMater
   const f=v=>(+v).toFixed(4),u=`const vec3 A=vec3(${[med.max.x,med.max.y,med.max.z].map(f)}),B=vec3(${[med.min.x,med.min.y,med.min.z].map(f)});const float A_r=${f(med.raio)},DR=${f(med.dr)},QA=${f(med.qa)},X3=${med.z?'1.':'0.'};`+(med.res?`const vec4 R1=vec4(${med.res[0].map(f)}),R2=vec4(${med.res[1].map(f)});`:'');
   m.onBeforeCompile=(s,re)=>{base.onBeforeCompile(s,re);const troca=(a,b)=>{if(!s.fragmentShader.includes(a))throw Error('desgaste: '+a);s.fragmentShader=s.fragmentShader.replace(a,b)};
     troca('void main() {',u+'\nfloat gMetal,gAlt;\nvoid main() {');
-    troca('roughnessFactor=clamp(roughnessFactor,.045,1.);',`{gMetal=vAc.x;gAlt=0.;vec3 p=vPe,n=normalize(vNe),cor=diffuseColor.rgb;float asp=roughnessFactor,metal=gMetal,alt=0.;${mancha}${TINTA[tipo].replaceAll('A.r','A_r')}
+    troca('roughnessFactor=clamp(roughnessFactor,.045,1.);',`{gMetal=vAc.x;gAlt=0.;vec3 p=vPe-vec3(0.,${eixoDe(tipo).map(f)}),n=normalize(vNe),cor=diffuseColor.rgb;float asp=roughnessFactor,metal=gMetal,alt=0.;${mancha}${TINTA[tipo].replaceAll('A.r','A_r')}
       diffuseColor.rgb=max(cor,0.);roughnessFactor=asp;gMetal=clamp(metal,0.,1.);gAlt=alt;}roughnessFactor=clamp(roughnessFactor,.045,1.);`);
     troca('float metalnessFactor=vAc.x;','float metalnessFactor=gMetal;');
     troca('#include <clearcoat_normal_fragment_begin>',normaDe+'\n#include <clearcoat_normal_fragment_begin>')};
@@ -79,7 +79,7 @@ function medidas(tipo,g,id){const v=g.attributes.position.array,b=g.boundingBox|
   for(let i=0;i<v.length;i+=3){const r=z?Math.hypot(v[i],v[i+1]):Math.hypot(v[i+1],v[i+2]);if(r>raio)raio=r;if(r<menor)menor=r}
   const m={min:b.min,max:b.max,raio,z,dr:menor,qa:0};
   if(tipo==='dentes')m.dr=raio-(id==='coroa'?3.2:Math.min(9,raio*.24));
-  if(tipo==='comando'){m.res=ressaltos(v);while(m.res.length<2)m.res.push(m.res[0]||[0,0,0,99])}
+  if(tipo==='comando'){m.res=ressaltos(noEixo(v,EIXO));while(m.res.length<2)m.res.push(m.res[0]||[0,0,0,99])}
   if(tipo==='cilindro')m.dr=menor+.3;
   if(tipo==='junta')m.dr=menor,m.qa=ladoCorrente(g,menor);
   if(tipo==='biela')m.dr=menor+.4;
@@ -90,6 +90,9 @@ function medidas(tipo,g,id){const v=g.attributes.position.array,b=g.boundingBox|
 function ladoCorrente(g,r){const v=g.attributes.position.array,ix=g.index.array,l=[];
   for(let i=0;i<ix.length;i+=3){const x=[];for(let k=0;k<3;k++){const a=ix[i+k]*3,b=ix[i+(k+1)%3]*3,ya=v[a+1]-.013,yb=v[b+1]-.013;if(ya*yb<0)x.push(v[a]+(v[b]-v[a])*ya/(ya-yb))}if(x.length===2&&Math.max(...x)>0)l.push([Math.min(...x),Math.max(...x)])}
   l.sort((a,b)=>a[0]-b[0]);let f=r;for(const [a,b] of l)if(a<=f+.6)f=Math.max(f,b);return f>r+1?f:r+14}
+// O desgaste do comando é medido em volta do eixo dele. Com varetas o comando fica embaixo, longe do meio do desenho: o eixo é o da engrenagem que o gira.
+const EIXO=(()=>{const g=P.coroa&&P.coroa.o.geometry;if(!P.braco_osc_adm||!g)return[0,0];g.computeBoundingBox();const c=g.boundingBox.getCenter(new T.Vector3());return[c.y,c.z]})(),eixoDe=tipo=>tipo==='comando'?EIXO:[0,0];
+const noEixo=(v,[y,z])=>{if(!y&&!z)return v;const s=v.slice();for(let i=0;i<s.length;i+=3){s[i+1]-=y;s[i+2]-=z}return s};
 // Comando: os trechos em que o contorno é fora de centro são os ressaltos. Devolve [início, fim, direção da ponta].
 function ressaltos(v){const fx={};for(let i=0;i<v.length;i+=3){const k=Math.round(v[i]*2)/2;(fx[k]=fx[k]||[]).push([v[i+1],v[i+2]])}
   const l=[];for(const k of Object.keys(fx).map(Number).sort((a,b)=>a-b)){let r=0,d=null;for(const q of fx[k]){const h=Math.hypot(...q);if(h>r){r=h;d=q}}if(r<9)continue;const op=Math.max(...fx[k].map(q=>-(q[0]*d[0]+q[1]*d[1])/r));if(r-op<2.2||fx[k].length<12)continue;
@@ -99,7 +102,7 @@ const GASTAS={};
 function gasta(pid,tipo){const k=pid+tipo;if(GASTAS[k])return GASTAS[k];const r=P[pid];if(!r.real){REAL.veste(r,true)}
   const g0=r.real.g,med=medidas(tipo,g0,pid);let g=g0;
   if(FORMA[tipo]||tipo==='aneis'){g=g0.clone();const a=g.attributes.position,v=a.array;
-    if(FORMA[tipo]){const f=FORMA[tipo](v.slice(),med,pid),q=new T.Vector3();for(let i=0;i<v.length;i+=3){q.set(v[i],v[i+1],v[i+2]);f(q);v[i]=q.x;v[i+1]=q.y;v[i+2]=q.z}}
+    if(FORMA[tipo]){const f=FORMA[tipo](v.slice(),med,pid),q=new T.Vector3(),[y,z]=eixoDe(tipo);for(let i=0;i<v.length;i+=3){q.set(v[i],v[i+1]-y,v[i+2]-z);f(q);v[i]=q.x;v[i+1]=q.y+y;v[i+2]=q.z+z}}
     else abreAnel(g);
     a.needsUpdate=true}
   return GASTAS[k]={g,m:materialGasto(tipo,r,med)}}
@@ -108,13 +111,16 @@ function corteAnel(g){const v=g.attributes.position,n=g.attributes.normal;let c=
 // No anel gasto as duas pontas ficam mais afastadas.
 function abreAnel(g){const v=g.attributes.position.array,c=corteAnel(g);for(let i=0;i<v.length;i+=3){const r=Math.hypot(v[i],v[i+1]);let d=Math.atan2(v[i+1],v[i])-c;d=((d%(2*Math.PI))+2*Math.PI)%(2*Math.PI);d=Math.PI+(d-Math.PI)*.965;v[i]=Math.cos(d+c)*r;v[i+1]=Math.sin(d+c)*r}}
 // Borra que tampa os furos da tela.
-const BORRA={};
+const BORRA={},enrola=(g,r)=>{const v=g.attributes.position;for(let i=0;i<v.count;i++){const a=v.getY(i);v.setY(i,Math.cos(a)*r);v.setZ(i,Math.sin(a)*r)}g.computeVertexNormals();return g};
 function borra(pid){if(BORRA[pid])return BORRA[pid];const r=P[pid],b=r.o.geometry.boundingBox,l=b.max.x-b.min.x-2,c=b.max.y-b.min.y-2;
   const m=new T.MeshStandardMaterial({color:0x2a1a0c,roughness:.28,metalness:0,side:T.DoubleSide});
   m.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec2 vB;').replace('#include <begin_vertex>','#include <begin_vertex>\nvB=position.xy;');
     s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>\nvarying vec2 vB;float hb(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}float nb(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hb(i),hb(i+vec2(1,0)),f.x),mix(hb(i+vec2(0,1)),hb(i+vec2(1,1)),f.x),f.y);}`)
      .replace('#include <color_fragment>','float b=nb(vB*.13+4.)*.62+nb(vB*.5)*.38;if(b<.42)discard;diffuseColor.rgb*=.35+1.1*nb(vB*1.7);')};
-  const o=new T.Mesh(new T.PlaneGeometry(l,c),m);o.position.set((b.min.x+b.max.x)/2,(b.min.y+b.max.y)/2,b.max.z+.15);o.visible=false;r.o.add(o);return BORRA[pid]=o}
+  // A tela em forma de copo leva a borra em volta do corpo; a tela plana, em cima.
+  const x=(b.min.x+b.max.x)/2,y=(b.min.y+b.max.y)/2,z=(b.min.z+b.max.z)/2,copo=b.max.z-b.min.z>(b.max.y-b.min.y)*.6;let ra=0;
+  if(copo){const v=r.o.geometry.attributes.position.array;for(let i=0;i<v.length;i+=3)if(Math.abs(v[i]-x)<(b.max.x-b.min.x)*.2)ra=Math.max(ra,Math.hypot(v[i+1]-y,v[i+2]-z))}
+  const o=new T.Mesh(copo?enrola(new T.PlaneGeometry(l*.8,2*Math.PI,1,48),ra+.2):new T.PlaneGeometry(l,c),m);o.position.set(copo?x-l*.08:x,y,copo?z:b.max.z+.15);o.visible=false;r.o.add(o);return BORRA[pid]=o}
 
 /* ---------- Página ---------- */
 const painel=cria('div');painel.id='painel-cliente';
@@ -163,7 +169,7 @@ return{painel,
     E.mexeu=false;E.t=0;const s=new Set(ids());app.mostra(E.onde?{fracas:new Set(Object.keys(P).filter(i=>CASCA.has(i))),acesas:s,opaco:.13}:{solidas:s,real:true})},
   vista(){if(E.onde)return VISTAS.fechado;const v=app.vistaDe(ids()),d=OLHAR[E.c[0]];if(d){v.de=d;const h=Math.hypot(...d),k=Math.abs(d[2])/h;v.alto=Math.max(v.alto,v.r*(.62+.3*k))}
     if(/^(comando|anel1)$/.test(E.c[0]))v.lado*=.8;
-    if(E.c[0]==='comando'){const o=P.comando.o,l=ressaltos(o.geometry.attributes.position.array),d=new T.Vector3();for(const u of l)d.add(new T.Vector3(0,Math.cos(u[2]),Math.sin(u[2])));if(d.length()>.2){d.normalize().transformDirection(o.matrixWorld);v.de=[.85,-d.z,d.y+.15]}}   // com os ressaltos virados para a tela
+    if(E.c[0]==='comando'){const o=P.comando.o,l=ressaltos(noEixo(o.geometry.attributes.position.array,EIXO)),d=new T.Vector3();for(const u of l)d.add(new T.Vector3(0,Math.cos(u[2]),Math.sin(u[2])));if(d.length()>.2){d.normalize().transformDirection(o.matrixWorld);v.de=[.85,-d.z,d.y+.15]}}   // com os ressaltos virados para a tela
     // Anel: com o corte virado para a tela.
     if(E.c[0]==='anel1'){const o=P.anel1.o,a=corteAnel(o.geometry),d=new T.Vector3(Math.cos(a),Math.sin(a),0).transformDirection(o.matrixWorld);v.de=[d.x,-d.z,.75];v.alto*=.8}
     return v},

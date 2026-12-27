@@ -103,16 +103,25 @@ function gira(p){let g=360;if(p&&p.gira&&anda){const e=suave((anda.t-.4)/2.6);g=
 function vista(){const p=passoAtual()||A.se||{};guarda();
   const [q,...f]=(p.v||'E').split(/\s+/),ids=f.length?lista(f.join(' ')):p.g&&p.g.length?p.g.flatMap(g=>g.ids):null;
   if(!ids||!ids.length)return{...app.VISTAS.fechado,de:OLHA[q]};
+  if(p.banca==='vela'){const o=P.vela.o;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);folgaVela(_v).z+=8;_v.applyMatrix4(o.matrixWorld);return{de:OLHA[q],c:[_v.x,-_v.z,_v.y],r:19}}   // a ponta, de perto
   const b=caixa(ids);if(anda)for(const g of anda.g){b.union(_b.copy(g.b));b.union(_b.copy(g.b).translate(_v.copy(g.d).multiplyScalar(g.dist*(anda.poe?.35:1))))}   // na montagem a peça termina no lugar, por isso o quadro fica mais perto
   const c=b.getCenter(new T.Vector3()),t=b.getSize(new T.Vector3());return{de:OLHA[q],c:[c.x,c.y,c.z],r:Math.max(62,t.length()/2*(p.z||.86))}}
 
 /* ---------- Letreiros sobre o 3D ---------- */
 const tocada=cria('div',palco,null,'passo-tocada');tocada.hidden=true;
 const rot=cria('div',palco,null,'rotulos passo-rot');let marcas=[];
-function poeMarcas(p){rot.textContent='';marcas=[];if(!p)return;for(const q of p.q||[]){if(!q[2])continue;const ids=lista(q[2]);if(!ids.length)continue;const e=cria('span',rot,q[0]);marcas.push({e,id:ids[0]})}}
-function andaMarcas(){if(!marcas.length)return;const l=palco.clientWidth,h=palco.clientHeight;for(const m of marcas){const o=P[m.id].o,g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
-  o.updateWorldMatrix(true,false);g.boundingBox.getCenter(_v).applyMatrix4(o.matrixWorld).project(app.cam);const w=m.e.offsetWidth;
-  m.e.style.transform=`translate(${Math.min(l-w-8,Math.max(8,(_v.x+1)/2*l+12)).toFixed(1)}px,${Math.min(h-60,Math.max(8,(1-_v.y)/2*h-13)).toFixed(1)}px)`}}
+function poeMarcas(p){rot.textContent='';marcas=[];if(!p)return;for(const q of p.q||[]){if(!q[2])continue;const ids=lista(q[2]);if(!ids.length)continue;const fio=cria('i',rot),e=cria('span',rot,q[0]);marcas.push({e,fio,id:ids[0]})}}
+// Onde a medida é feita: na vela, a folga entre os eletrodos; nas outras, o meio da peça.
+const folgaVela=v=>v.set(0,0,P.vela.o.geometry.boundingBox.min.z+2);
+// A etiqueta fica ao lado, com um traço até o ponto, para não cobrir o que se mede.
+function andaMarcas(){if(!marcas.length)return;const l=palco.clientWidth,h=palco.clientHeight,postas=[];for(const m of marcas){const o=P[m.id].o,g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
+  o.updateWorldMatrix(true,false);const ponta=m.id==='vela'&&passoAtual()&&passoAtual().banca==='vela';   // na ponta da vela, embaixo dela
+  (ponta?folgaVela(_v):g.boundingBox.getCenter(_v)).applyMatrix4(o.matrixWorld).project(app.cam);
+  const w=m.e.offsetWidth,a=m.e.offsetHeight,x=(_v.x+1)/2*l,y=(1-_v.y)/2*h,longe=Math.min(90,l*.16),dir=ponta||x+longe+w+8<=l||x<l/2;
+  const ex=Math.min(l-w-8,Math.max(8,ponta?x:dir?x+longe:x-longe-w));let ey=ponta?Math.min(h-a-8,y+48):Math.min(h-a-34,Math.max(52,y-a/2-longe*.45));
+  for(const q of postas)if(ex<q.x+q.w&&q.x<ex+w&&Math.abs(ey-q.y)<a+6)ey=Math.min(h-a-8,q.y+a+6);postas.push({x:ex,y:ey,w});
+  m.e.style.transform=`translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`;
+  const fx=ponta?ex+16:dir?ex:ex+w,fy=ponta?ey:ey+a/2,d=Math.hypot(fx-x,fy-y);m.fio.style.width=d.toFixed(1)+'px';m.fio.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${Math.atan2(fy-y,fx-x).toFixed(4)}rad)`}}
 
 /* ---------- Painel ---------- */
 const painel=cria('div',null,null,'passo');painel.id='painel-passo';
