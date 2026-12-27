@@ -182,9 +182,9 @@ export const rabeta22=(o={})=>justa(`W -7,775,222;a1 43,761,204;a2 90,744,184;a3
  `H a3 t6 tH,a3 a2 t5 t6,a2 a1 t4 t5,a1 W r1 t4,r1 r2 t3 t4,r2 Z s1 t3,s1 s2 t2 t3,s2 s3 t1 t2,s3 E t1,
   W a1 N w1,a1 a2 n1 N,a2 a3 n2 n1,a3 H H2 n2,Z r2 d1,r2 r1 d2 d1,r1 W d3 d2,W w1 Q d3,w1 N q4 Q,N p1 q3 q4,p1 p2 q2 q3,p2 P q1 q2,
   Z d1 e1,d1 d2 e2 e1,d2 d3 e3 e2,d3 Q J0 e3,Z e1 s1,s1 e1 e2 j2,e2 e3 Jc j2,e3 J0 Jc,s1 j2 j3 s2,s2 j3 j4 s3,s3 j4 j5 E`,
- {nivel:4,aba:8,fio:.9,fora:()=>[0,.1,1],dobra:[0,0,-1],uv:uvLado,
-  vincos:[v('H a3 a2 a1 W r1 r2 Z',2.4),v('Z s1 s2 s3 E',2.4),v('W w1 N',1.8),v('Z d1 d2 d3 Q',2.6),v('Z e1 e2 e3 J0',2.6)],
-  cantos:{H:2,H2:2,tH:2,N:1,P:2,Q:1.6,Z:1.6,W:1,E:3,J0:3,Jc:1},...o},['e1','e2','e3','J0','s1']);
+ {nivel:4,aba:8,fio:.9,fora:()=>[0,.1,1],dobra:[0,-.4,-.92],uv:uvLado,
+  vincos:[v('H a3 a2 a1 W r1 r2 Z',1.8),v('Z s1 s2 s3 E',1.8),v('W w1 N',1.8),v('Z d1 d2 d3 Q',2.6),v('Z e1 e2 e3 J0',2.6)],
+  cantos:{H:2,H2:2,tH:2,N:1,P:2,Q:1.6,Z:0,W:1,E:3,J0:3,Jc:1},...o},['e1','e2','e3','J0','s1']);
 /* plástico preto do recorte, com as duas réguas em relevo */
 export function janelaRabeta22(){
   const m=casco({pontos:{N:[24,746,177],m1:[79,728,156],m2:[126,713,137],m3:[170,697,119],b1:[150,680,117],b2:[122,667,118],b3:[92,661,119],c1:[60,694,142],i:[104,696,135]},
@@ -242,7 +242,7 @@ export function carcaca22(){
     L0:[-304,874,34],L1:[-286,863,62],L2:[-254,835,80],L3:[-229,808,74],L4:[-224,789,52],B1:[-203,765,86],B2:[-152,740,108],B3:[-88,702,112],
     g0:[-303,881,4],g1:[-268,877,26],g2:[-196,866,56]},
     faces:[['k0','k1','L1','L0'],['k1','k2','L2','L1'],['k2','s2','L3','L2'],['s2','s3','B1','L3'],['L3','B1','L4'],['s3','s4','B2','B1'],['s4','s5','B3','B2'],['s5','s6','B4','B3'],['g0','g1','k1','k0'],['g1','g2','k2','k1']],
-    vincos:[[['k0','k1','k2'],2.4],[['L0','L1','L2','L3','L4'],2]],cantos:{k0:4,g0:9,L0:2,k2:2,s6:2,B4:3,g2:9,L4:2},nivel:4,aba:7,fio:.8,fora:()=>[-.3,.3,1]});
+    vincos:[[['k0','k1','k2'],2.4],[['L0','L1','L2','L3','L4'],2]],cantos:{k0:4,g0:9,L0:2,k2:2,s6:2,B4:3,g2:9,L4:2},nivel:4,aba:15,fio:.8,fora:()=>[-.3,.3,1],dobra:[.8,-.1,-.59]});
   return m;
 }
 const BORDA=reta3([[-304,874,34],[-286,863,62],[-254,835,80],[-229,808,74],[-226,790,44]]),MEIO=curva3([[-317,879,0],[-300,863,0],[-272,833,0],[-246,805,0],[-233,786,0]]);
@@ -251,9 +251,13 @@ function curva3(l){const f=[0,1,2].map(e=>curva(l.map((p,i)=>[i/(l.length-1),p[e
 const pele22=(s,a,d)=>{const e=BORDA(s),c=MEIO(s),k=Math.abs(a),q=k**2.2;return [mix(c[0],e[0],q)+d,mix(c[1],e[1],q),a*e[2]*(1-d*.004)]};
 /* Lente em bojo, com as linhas finas em pé, e o refletor vermelho inteiro por trás dela */
 export const lente22=()=>grade((s,v)=>{const a=mix(-1,1,v);return pele22(s,a,-.5+.5*Math.cos(a*Math.PI*22))},28,264);
-export const fundoLente22=()=>grade((s,v)=>pele22(s,mix(-1,1,v),7),20,40);
+export const fundoLente22=()=>grade((s,v)=>pele22(s,mix(-1,1,v),2.4),20,40);
 /* costas pretas da lanterna, para o vermelho não aparecer pela frente */
-export const costasLente22=()=>grade((s,v)=>pele22(s,mix(1,-1,v),13),16,32);
+export function costasLente22(){
+  const m=grade((s,v)=>pele22(s,mix(1,-1,v),4.5),16,32);
+  /* calço preto entre a lanterna e a rabeta central: cobre a beirada vermelha e fecha a fresta */
+  return m.junta(placa([[2.6,-1.6],[22,-1.6],[22,1.6],[2.6,1.6]],0,1,{passo:.13,ch:.01}).move(([d,a,h])=>{const p=pele22(0,a,d);return [p[0],mix(p[1]+.4,mix(890,881,a*a/2.56),h),p[2]]}));
+}
 /* Alça do garupa: barra facetada, reta da ponta de trás até o cotovelo e do cotovelo até a ponta da frente, cortada em quina */
 export function alca22(){
   const S=[[[-298,888,76],[-292,896,62],[-292,884,60],[-300,877,72]],[[-276,890,118],[-268,898,97],[-268,886,95],[-277,878,113]],[[-186,876,167],[-180,888,142],[-180,873,138],[-188,861,160]],[[-93,854,213],[-84,867,184],[-86,851,179],[-97,839,205]],[[-52,830,188],[-46,842,163],[-49,827,159],[-56,815,181]],[[-16,807,164],[-13,816,146],[-17,804,143],[-21,797,158]]];
@@ -264,4 +268,4 @@ export function alca22(){
 /* pé preto da alça, na frente, que entra debaixo do banco */
 export const peAlca22=()=>placa([[-46,824],[-16,808],[6,792],[-2,780],[-40,798]],98,146,{ch:4});
 /* fundo preto entre a lanterna e o braço da placa */
-export const fundoRabeta22=()=>placa([[-226,794],[-150,772],[-50,742],[-50,728],[-150,756],[-222,782]],-86,86,{ch:10,passo:12}).move(p=>[p[0],p[1],p[2]*mix(.5,1,lim((p[0]+226)/110))]);
+export const fundoRabeta22=()=>placa([[-226,794],[-150,772],[-50,742],[-50,728],[-150,756],[-222,782]],-86,86,{ch:10,passo:12}).move(p=>[p[0],p[1],p[2]*mix(.62,1,lim((p[0]+226)/110))]);
