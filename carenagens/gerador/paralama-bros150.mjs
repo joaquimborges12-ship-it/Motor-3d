@@ -62,6 +62,8 @@ const VINCOS={
  2009:[[longo(2,0,4),1.6],[longo(2,7,10),2],[longo(3,7,14),1.6],[corte(4,0,2),2],[corte(5,0,2),1.6],[corte(6,1,4),2],[corte(7,2,4),3],[longo(1,5,6),1.6]],
  2003:[[longo(2,0,4),1.6],[longo(2,7,13),2],[longo(3,9,14),1.6],[corte(4,0,2),2],[corte(5,0,2),1.6],[corte(6,0,4),1.6],[corte(7,0,4),2.4],[longo(1,5,6),1.6]]};
 VINCOS[2013]=VINCOS[2009];
+/* 2009 a 2012: na peça solta a dobra só é viva perto da fixação e some antes da metade da ponta */
+VINCOS[2009]=[...VINCOS[2009].filter((_,i)=>i!==1&&i!==2),[longo(2,7,8),1.4],[longo(2,8,9),.4],[longo(3,7,8),1.2],[longo(3,8,10),.4]];
 const CANTOS={2009:{e0:1.4,k7:2.4,e7:2.4,c15:.6,e15:2.6},2013:{e0:1.4,k7:2.4,e7:2.4,c15:1.8,e15:3},2003:{e0:1.4,k7:1.6,e7:2,e10:1.4,c15:1,e15:2.6}};
 /* Pele de dentro, com 2,4 mm de parede */
 function pele(m,esp=2.4){const n=m.v.map(()=>[0,0,0]);for(const [a,b,c] of m.t){const q=cruz(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a]));for(const i of [a,b,c])n[i]=soma(n[i],q)}

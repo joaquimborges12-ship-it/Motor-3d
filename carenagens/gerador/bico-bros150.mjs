@@ -52,3 +52,11 @@ export function vidro09(V,F){
     for(const [k,f] of [['a',.31],['b',.64]]){const g=F(...V[k][i]);L[k].push([mix(c[0],e[0],(g[0]-c[0])/(o-c[0])),g[1],e[2]*f])}});
   return {...L,lampada:F(...V.lampada).slice(0,2),y0:V.y0};
 }
+/* Aba do tanque de 2009 a 2012, com a ponta de trás em rabo de peixe. fora(x,y,z): z mínimo naquele lugar, para não entrar no tanque */
+export function aba09({uv,minimo,recuo=0,...o}){
+  const g={f:G.aba09.f,p:Object.fromEntries(Object.entries(le(G.aba09.p)).map(([n,[x,y,z]])=>[n,[x,y,Math.max(z,minimo(x,y,z))]]))};
+  const m=justa(g,{nivel:4,aba:5,fio:.8,fora:()=>[.1,.1,1],uv,
+    vincos:[v('c1 c2 c3 c4 c5',1),v('c5 c6 c7 c8',1),v('h6 h7 h9 h10 A11',1.4),v('A7 h7',1)],
+    cantos:{A0:1.6,A1:1.4,A11:1.4,B7:1.2,B13:1.4,B14:1.2,V1:.8,V4:1,V5:.8,A8:.8,B10:.4},...o},4,['c1','B6','B8','B14','B12','A1','V5']);
+  return recuo?m.move(([x,y,z])=>[x,y,z-recuo]):m;
+}

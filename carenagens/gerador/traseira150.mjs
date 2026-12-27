@@ -6,7 +6,8 @@ import {banco,calha,tronco} from './base.mjs';
 export const G09=(u,v,z=0)=>{const k=2.837*(1-Math.abs(z)/3250);return [678+(u-399)*k,568+(300-v)*k,z]};
 /* De mm para px da foto, para o adesivo cair no lugar */
 export const uv09=([x,y,z])=>{const k=2.837*(1-Math.abs(z)/3250);return [399+(x-678)/k,300-(y-568)/k]};
-export function traseira150({poe,par}){
+/* rabicho: a parte de baixo do para-lama, quando a moto tem a sua */
+export function traseira150({poe,par,rabicho}){
   const G=G09,lado=(borda,z,o={})=>painel({borda,P:(u,v)=>G(u,v,z(u,v)),h:3.2,dobra:1.3,mm:2.837,aba:9,...o}),L=.03;
   poe('banco','banco',banco({de:123,ate:382,topo:curva([[123,158.5],[128,157],[135,158],[170,162],[200,166],[218,169],[230,173],[245,182],[265,190],[285,195],[305,197],[325,198],[340,197],[352,193],[365,184],[375,176],[382,173]]),
     baixo:curva([[123,161],[140,168],[165,179],[185,191],[205,207],[212,211],[240,221],[262,230],[285,241],[300,244],[325,240],[350,234],[362,215],[375,196],[382,179]]),larg:curva([[123,58],[132,78],[150,92],[200,112],[250,113],[300,102],[335,90],[360,78],[382,60]]),P:G}),60);
@@ -36,7 +37,7 @@ export function traseira150({poe,par}){
   const pt=new Malha(),cx=lado([[80,160.5,1],[98,163],[110,176],[109,190],[103.5,195,1],[99,184],[90,172]],(u,v)=>mix(64,42,(v-161)/33)+(u-80)*.35,{h:3});pt.junta(cx).junta(cx,true);
   pt.junta(grade((s,t)=>lz(1)(mix(-.14,.02,s),t),6,50));
   pt.junta(calha(G,[92,238],curva([[92,193],[108,192],[140,206],[190,240],[238,284]]),curva([[92,40],[110,70],[160,84],[238,62]]),curva([[92,4],[140,12],[205,10],[238,0]])));
-  pt.junta(tronco(G(108,196),G(86,206),60,46,22,14)).junta(tronco(G(90,202),G(73,222),48,46,14,9)).junta(tronco(G(75,219),G(34,274),62,40,8,4));poe('paralama_traseiro','fosco',pt);
+  if(rabicho)pt.junta(rabicho);else pt.junta(tronco(G(108,196),G(86,206),60,46,22,14)).junta(tronco(G(90,202),G(73,222),48,46,14,9)).junta(tronco(G(75,219),G(34,274),62,40,8,4));poe('paralama_traseiro','fosco',pt);
   poe('luz_placa','preto',caixa(G(72,214),[46,24,76],5));poe('refletor','lente_vermelha',caixa(G(62,228),[7,24,84],3));poe('placa','placa',tronco(G(63,226),G(32,268),98,98,1.2,1.2));
 }
 /* Miolo escuro que fecha as frestas entre banco, tanque, tampas e protetor do escape, como o filtro de ar e o para-lama de dentro da moto */

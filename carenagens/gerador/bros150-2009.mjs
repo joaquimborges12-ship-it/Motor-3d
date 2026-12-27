@@ -3,16 +3,17 @@
 import {allen,curva,placa,torno,Malha} from './geo.mjs';
 import {nova,grava,tanque} from './base.mjs';
 import {traseira150,G09 as G,uv09} from './traseira150.mjs';
-import {bico09,vidro09,le} from './bico-bros150.mjs';
-import {aba09,oficina,tras09,VIDRO09} from './plasticos150.mjs';
+import {aba09,bico09,vidro09,le} from './bico-bros150.mjs';
+import {oficina,tras09,VIDRO09} from './plasticos150.mjs';
 import {miolo150} from './traseira150.mjs';
 import {paralama150} from './paralama-bros150.mjs';
 import {bico09 as bico09cage} from './pontos-bros150.mjs';
+import {rabicho09} from './lingua-bros150.mjs';
 import {resto150} from './resto150.mjs';
 import {farol150} from './farol150.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z];
 const {pecas,poe,par,solta}=nova();
-traseira150({poe,par});
+traseira150({poe,par,rabicho:rabicho09(G)});
 const topo=curva([[351,235],[357,222],[366,208],[375,194],[380,177],[388,168],[400,160],[420,151],[440,147],[460,147],[470,152],[480,161],[495,172],[512,183]]);
 const tq=tanque({de:351,ate:512,topo,baixo:curva([[351,236],[375,240],[400,246],[440,250],[480,246],[512,222]]),larg:curva([[351,100],[365,110],[385,119],[420,128],[455,131],[485,120],[512,90]]),
   perfil:[[0,0],[.02,.34],[.05,.53],[.12,.74],[.27,.9],[.42,.97],[.6,1],[.8,1],[.92,.97],[1,.9]],P:G});poe('tanque','tanque',tq,46);
@@ -20,10 +21,10 @@ const tq=tanque({de:351,ate:512,topo,baixo:curva([[351,236],[375,240],[400,246],
 /* ---------- Plásticos ---------- */
 const P=oficina(G,uv09);
 /* a aba nunca entra no tanque: cada ponto fica pelo menos 9 mm para fora dele */
-const foraDoTanque=(u,v,z)=>G(u,v,u<512?Math.max(z,tq.z(u,v)+9):z);
-{const a=aba09(oficina(foraDoTanque,uv09)).junta(allen(foraDoTanque(416,164,100),[0,0,1],7));par('aba','pintura',a,42);
+{const minimo=(x,y,z)=>{const [u,v]=uv09([x,y,z]);return u<512?tq.z(u,v)+9:-1e3},c=G(415.5,164,0),p=aba09({uv:uv09,minimo});
+  par('aba','pintura',p.junta(allen([c[0],c[1],Math.max(minimo(c[0],c[1],100),100)+2],[0,0,1],7)),42);
   /* avesso preto e fosco, como o plástico sem pintura do lado de dentro */
-  const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-4.4]},uv09);par('forro_aba','preto_fosco',aba09((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
+  par('forro_aba','preto_fosco',aba09({uv:uv09,minimo,recuo:4.4,aba:.6}),42)}
 poe('bico','bico',bico09(),42);
 farol150({poe,F:(...q)=>q,...vidro09(VIDRO09,G)});
 {const [t,pf]=tras09(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
