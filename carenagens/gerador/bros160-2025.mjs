@@ -61,14 +61,15 @@ poe('rabeta','rabeta',rabeta25(),30);
  par('alca','alca',a)}
 
 /* ---------- Lanterna larga e baixa, em trapézio, fechada numa moldura preta que a separa da rabeta ---------- */
-const lw=curva([[0,60],[.18,68],[.36,71],[.7,64],[1,56]]),lant=(k,f=1)=>(s,t)=>{const a=mix(-1,1,t),w=lw(s)*f;return [mix(-289,-268,s)+27*Math.abs(a)**1.8+k,mix(950,902,s)+k*.3,a*w]};
+/* lados em reta, com a quina viva no terço de cima */
+const lw=s=>s<.34?mix(59,73,s/.34):mix(73,56,(s-.34)/.66),lant=(k,f=1)=>(s,t)=>{const a=mix(-1,1,t),w=lw(s)*f;return [mix(-289,-268,s)+27*Math.abs(a)**1.8+k,mix(961,922,s)+k*.3,a*w]};
 poe('lanterna_lente','lente_lanterna',grade(lant(0,1.02),20,40),50);
-{const lf=grade(lant(24),14,30);for(let i=0;i<5;i++){const s=.14+i*.18;lf.junta(grade((a,t)=>{const g=a*2*Math.PI,p=lant(11,.94)(s,t);return [p[0]+4*Math.cos(g),p[1]+2.4*Math.sin(g),p[2]]},8,24))}poe('lanterna_fundo','lanterna_acesa',lf,60)}
+{const lf=grade(lant(24),14,30);for(let i=0;i<5;i++){const s=.13+i*.18;lf.junta(grade((a,t)=>{const g=a*2*Math.PI,p=lant(11,.94)(s,t);return [p[0]+4*Math.cos(g),p[1]+2.4*Math.sin(g),p[2]]},8,24))}poe('lanterna_fundo','lanterna_acesa',lf,60)}
 const K=(s,f)=>[s.split(' '),f],pts=o=>Object.fromEntries(o.split(';').map(x=>{const [n,...q]=x.trim().split(/[\s,]+/);return [n,q.map(Number)]}));
-const ptr=casco({pontos:pts(`i0 -289,951,0;i1 -281,951,40;i2 -262,950,61;i3 -252,932,72;i4 -245,902,57;i5 -262,901,33;i6 -269,901,0;o0 -302,992,0;o1 -297,991,74;o2 -266,976,90;o3 -250,952,95;o4 -234,906,87;o5 -221,890,74;o6 -260,889,0;
+const ptr=casco({pontos:pts(`i0 -289,962,0;i1 -281,962,40;i2 -266,962,59;i3 -253,948,74;i4 -247,921,57;i5 -262,921,33;i6 -269,921,0;o0 -302,992,0;o1 -297,991,74;o2 -266,977,86;o3 -248,951,86;o4 -238,914,71;o5 -222,904,66;o6 -263,908,0;
    p1 -146,968,92;p2 -143,941,94;p3 -146,894,88;p4 -196,884,84`),
   faces:'o0 o1 i1 i0,o1 o2 i2 i1,o2 o3 i3 i2,o3 o4 i4 i3,o4 o5 i5 i4,o5 o6 i6 i5,o2 p1 p2 o3,o3 p2 p3 p4 o4,o4 p4 o5'.split(',').map(f=>f.split(' ')),vincos:[K('o2 o3 o4',2.2),K('o1 i1',1)],
-  cantos:{i2:2.5,i3:2.5,i4:2.5,i1:.8,o1:1.8,o4:1.6,o5:1.6,p1:1.5,p3:1.5,p4:1.5},nivel:4,aba:5,espelha:true,fora:()=>[-1,-.2,.3]});
+  cantos:{i2:4,i3:4,i4:4,i1:.8,o1:2.4,o3:2.5,o4:3,o5:2,p1:1.5,p3:1.5,p4:1.5},nivel:4,aba:5,espelha:true,fora:()=>[-1,-.2,.3]});
 ptr.junta(calha(D,[-205,150],alt([[-215,887],[-100,868],[0,836],[80,780],[150,712]]),curva([[-205,72],[-50,84],[150,60]]),curva([[-205,14],[-100,28],[150,30]])));
 /* pescoço e a chapa da placa, com quinas e recorte embaixo */
 const chapaZ=(l,w,ch=4)=>placa(l.map(p=>[...p,1]),-1,1,{ch:0,passo:9}).move(p=>[p[0],p[1],p[2]*(typeof w==='function'?w(p[1]):w)]);
