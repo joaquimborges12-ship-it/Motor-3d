@@ -258,6 +258,11 @@ export function costasLente22(){
   /* calço preto entre a lanterna e a rabeta central: cobre a beirada vermelha e fecha a fresta */
   return m.junta(placa([[2.6,-1.6],[22,-1.6],[22,1.6],[2.6,1.6]],0,1,{passo:.13,ch:.01}).move(([d,a,h])=>{const p=pele22(0,a,d);return [p[0],mix(p[1]+.4,mix(890,881,a*a/2.56),h),p[2]]}));
 }
+/* caixinha na ponta do suporte, com o refletor vermelho virado para trás */
+export const caixaRefletor22=()=>placa([[-290,712,1],[-290,747,1],[-332,745,1],[-332,713,1]],-40,40,{ch:2,passo:12});
+export const refletor22=()=>placa([[-331,717,1],[-331,741,1],[-334.5,741,1],[-334.5,717,1]],-36,36,{ch:.8,passo:12});
+/* parede preta debaixo do banco, que fecha o vão entre a alça e o banco */
+export const paredeBanco22=()=>placa([[-190,846],[-60,828],[-30,800],[-60,790],[-190,812]],58,61,{ch:.5,passo:14});
 /* Alça do garupa: barra facetada, reta da ponta de trás até o cotovelo e do cotovelo até a ponta da frente, cortada em quina */
 export function alca22(){
   const S=[[[-298,888,76],[-292,896,62],[-292,884,60],[-300,877,72]],[[-276,890,118],[-268,898,97],[-268,886,95],[-277,878,113]],[[-186,876,167],[-180,888,142],[-180,873,138],[-188,861,160]],[[-93,854,213],[-84,867,184],[-86,851,179],[-97,839,205]],[[-52,830,188],[-46,842,163],[-49,827,159],[-56,815,181]],[[-16,807,164],[-13,816,146],[-17,804,143],[-21,797,158]]];
