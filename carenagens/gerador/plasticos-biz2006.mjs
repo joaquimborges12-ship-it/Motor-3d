@@ -66,16 +66,17 @@ export const tampaInferior=()=>peca(`l6 183,503,122;l7 328,505,122;l8 457,498,11
  'l6 l7 n1 m0,m0 n1 m2 m1,l7 l8 n2 n1,n1 n2 m4 m3,n1 m3 m2,l8 t n3 n2,n2 n3 m5 m4,n3 s6 m6 m5,t s6 n3,s6 h0 m6',[],{l6:2,h0:2.5,t:2.5,s6:1.5},{aba:6});
 
 /* ---------- Capa do farol pintada (gira) ---------- */
-const LF='lt1 998,1019,25;lt2 984,1025,50;lt3 966,1031,77;lt4 950,1034,98;cn 942,1029,109;ls1 958,998,107;ls2 988,973,95;ls3 1010,951,79;lb1 1019,934,58;lb2 1026,922,32;lb0 1028,917,0;lt0 1005,1014,0';
-const capaInteira=()=>peca(`t0 902,1064,0;t1 900,1062,60;t2 895,1055,122;e0 888,1041,191;a0 958,1048,0;a1 951,1049,50;a2 928,1045,102;${LF};u1 931,1021,150;e1 919,1015,197;v1 947,994,150;e2 924,999,199;e3 922,978,197;w1 1000,945,104;w2 984,953,134;w3 962,960,162;w4 940,963,180;
-  e4 899,964,193;p4 905,950,170;p3 913,934,140;p2 948,912,95;k0 990,893,0;k1 988,896,38;s0 940,874,0;s1 938,880,30;s2 922,864,66;s3 900,912,108`,
- `t0 t1 a1 a0,t1 t2 a2 a1,a0 a1 lt1 lt0,a1 lt2 lt1,a1 a2 lt3 lt2,a2 cn lt4 lt3,t2 e0 e1 u1 a2,a2 u1 cn,cn u1 v1 ls1,u1 e1 e2 v1,ls1 v1 w3 w2 ls2,ls2 w2 w1 ls3,v1 e2 e3 w4 w3,e3 e4 p4 w4,w4 p4 p3 w3,w3 p3 p2 w1 w2,ls3 w1 p2 k1 lb1,lb1 k1 lb2,lb2 k1 k0 lb0,k0 k1 s1 s0,k1 p2 s3 s2 s1,p2 p3 s3,p3 p4 s3`,
- [K('u1 v1',.3),K('a2 u1',.6),K('w1 w2 w3 w4',.7)],{cn:1.8,e0:1.4,e4:1.2,s2:1.6},{...FR,aba:3});
+const LF='lt1 1001,1020,27;lt2 986,1024,53;lt3 965,1027,81;lt4 945,1029,101;cn 936,1028,111;ls1 956,1010,106;ls2 971,985,98;ls3 983,960,89;lb1 990,942,79;lb2 1000,925,46;lb0 1003,918,0;lt0 1009,1015,0';
+/* Medida em quatro fotos da peça solta: braços quase retos até as manoplas, boca do farol em trapézio com V raso em cima e a gola curta das duas perninhas */
+const capaInteira=()=>peca(`t0 892,1066,0;t1 890,1064,60;t2 881,1054,120;e0 856,1043,212;a0 952,1068,0;a1 946,1064,50;a2 924,1050,106;${LF};u1 938,1035,152;e1 908,1033,210;v1 974,1003,144;e2 945,993,206;e3 933,962,204;w1 995,938,89;w2 986,948,108;w3 973,954,136;w4 953,957,170;
+  e4 884,955,200;p4 868,952,172;p3 868,945,136;p2 876,922,92;k0 988,908,0;k1 984,910,40;s0 935,897,0;s1 927,894,37;s2 873,878,63`,
+ `t0 t1 a1 a0,t1 t2 a2 a1,a0 a1 lt1 lt0,a1 lt2 lt1,a1 a2 lt3 lt2,a2 cn lt4 lt3,t2 e0 e1 u1 a2,a2 u1 cn,cn u1 v1 ls1,u1 e1 e2 v1,ls1 v1 w3 w2 ls2,ls2 w2 w1 ls3,v1 e2 e3 w4 w3,e3 e4 p4 w4,w4 p4 p3 w3,w3 p3 p2 w2,ls3 w1 lb1,lb1 k1 lb2,lb1 w1 w2 k1,w2 p2 s1 k1,lb2 k1 k0 lb0,k0 k1 s1 s0,p2 s2 s1`,
+ [K('w1 w2 w3 w4',1.4),K('w4 e3',1)],{cn:1.8,lb1:1.4,e0:1.6,e1:.8,e3:1,e4:1.2,s2:2},{...FR,aba:3});
 /* Tambor: furo pequeno de cada lado, para a haste do espelho. Disco: recorte grande do lado direito, em volta do reservatório do freio */
 const VAO=contorno([[122,1042],[150,1060],[196,1056],[199,1026],[168,1016],[128,1020]],5);
-export function capaFarol(disco){const furo=s=>p=>p[1]<1020||p[2]*s<0?99:Math.hypot(p[0]-886,p[2]-188*s)-11;const m=abre(capaInteira(),furo(-1));
+export function capaFarol(disco){const furo=s=>p=>p[1]<1010||p[2]*s<0?99:Math.hypot(p[0]-893,(p[2]-186*s)/1.25)-10.5;const m=abre(capaInteira(),furo(-1));
   return disco?abre(m,p=>{if(p[2]<90||p[1]<1012)return 99;const q=[p[2],p[1]],d=distancia(q,VAO)[0];return dentro(q,VAO)?-d:d}):abre(m,furo(1))}
-export const lenteFarol=()=>peca(LF+';h0 1043,960,0;h1 1031,966,46;h2 1002,982,80','lt0 lt1 lt2 h1 h0,lt2 lt3 lt4 h2 h1,lt4 cn ls1 h2,ls1 ls2 ls3 h2,ls3 lb1 h1 h2,lb1 lb2 lb0 h0 h1',[],{cn:1.8},{...FR,aba:7}).move(p=>[p[0]-1.2,p[1],p[2]]);
+export const lenteFarol=()=>peca(LF+';h0 1032,960,0;h1 1021,966,50;h2 990,984,88','lt0 lt1 lt2 h1 h0,lt2 lt3 lt4 h2 h1,lt4 cn ls1 h2,ls1 ls2 ls3 h2,ls3 lb1 h1 h2,lb1 lb2 lb0 h0 h1',[],{cn:1.8,lb1:1.4},{...FR,aba:3}).move(p=>[p[0]-1.2,p[1],p[2]]);
 const naFarol=(()=>{const yT=curva([[-1,1031],[-.5,1024],[0,1014],[.5,1024],[1,1031]]),yB=curva([[-1,958],[-.8,934],[-.4,917],[0,912],[.4,917],[.8,934],[1,958]]),W=curva([[0,110],[.4,106],[.7,94],[1,82]]),
   xT=curva([[0,1003],[.5,983],[1,941]]),xM=curva([[0,1030],[.5,1010],[1,958]]),xB=curva([[0,1026],[.5,1018],[1,1002]]);
   return (s,q)=>{const a=Math.abs(q);return [mix(mix(xT(a),xM(a),Math.min(1,s*2)),xB(a),Math.max(0,s*2-1)),mix(yT(q),yB(q),s),q*W(s)]}})();
