@@ -193,8 +193,8 @@ function poeMotor(g){
   gira('cabeca_biela',-Math.asin(DIM.R*Math.sin(g*GR)/DIM.L)/GR-g);
   desliza('curso_pistao',alturaPino(g)-z0);
   gira('giro_comando',VARETA?-g/2:g/2);   // com engrenagem no lugar da corrente, o comando gira ao contrário
-  // As válvulas foram desenhadas na posição do ângulo 0. Na Fan 2008, fechadas.
-  const a=le('LA',g)-(VARETA?0:TAB.LA[0]),e=le('LE',g)-(VARETA?0:TAB.LE[0]);
+  // As válvulas foram desenhadas na posição do ângulo 0. Na Fan 2008, nas Pops e na Biz, fechadas.
+  const F=VARETA||TAB.fechado,a=le('LA',g)-(F?0:TAB.LA[0]),e=le('LE',g)-(F?0:TAB.LE[0]);
   if(VARETA){gira('gira_osc_adm',le('OA',g));gira('gira_osc_esc',le('OE',g));desliza('sobe_haste_adm',le('HA',g));desliza('sobe_haste_esc',le('HE',g))}
   desliza('abre_adm',a);desliza('abre_esc',e);
   gira('gira_balancim_adm',le('RA',g));gira('gira_balancim_esc',le('RE',g));
