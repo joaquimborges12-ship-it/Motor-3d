@@ -14,5 +14,6 @@ poe('r_tampa_banco','preto',tampaBanco(),30);poe('r_tubos_quadro','preto_brilho'
 /* peças que mudam com o ano: _es é 2007 e 2008, _ex é 2009 em diante */
 const ANO={r_capa_corrente:'_es',r_para_barro:'_ex'},porAno=(id,mat,m,a)=>poe(id+(ANO[id]||''),mat,id==='r_quadro'?inclinaTubo(m):m,a);
 const r=pop100();r.troca.capa_corrente=['preto',capaCorrente(),36];r.troca.banco=['banco',banco(),44];r.troca.cabos=['borracha',cabosGuidao100(),70];r.medida.topoMiolo=[[700,560],[840,680],[1000,730]];r.medida.caboFim=[[965,720,-50],[930,745,-40]];
+r.medida.matMotor=id=>id==='cilindro'?'preto_fosco':null; /* nas fotos de 2007 o cilindro é pintado de preto; em 2013 já é prateado */
 pecas.push(...restoPop({poe:porAno,...r}));
 await grava('pop100-2007',pecas,/^lateral|^paralama_d|^visor|^r_banco|^r_mostrador$|^r_painel_etiqueta$|^r_lanterna_(meio|ponta)/);
