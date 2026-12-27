@@ -68,7 +68,7 @@ export const tampaInferior=()=>peca(`l6 183,503,122;l7 328,505,122;l8 457,498,11
 /* ---------- Capa do farol pintada (gira) ---------- */
 const LF='lt1 1001,1020,27;lt2 986,1024,53;lt3 965,1027,81;lt4 945,1029,101;cn 936,1028,111;ls1 956,1010,106;ls2 971,985,98;ls3 983,960,89;lb1 990,942,79;lb2 1000,925,46;lb0 1003,918,0;lt0 1009,1015,0';
 /* Medida em quatro fotos da peça solta: braços quase retos até as manoplas, boca do farol em trapézio com V raso em cima e a gola curta das duas perninhas */
-const capaInteira=()=>peca(`t0 892,1066,0;t1 890,1064,60;t2 881,1054,120;e0 856,1043,212;a0 952,1068,0;a1 946,1064,50;a2 924,1050,106;${LF};u1 938,1035,152;e1 908,1033,210;v1 974,1003,144;e2 945,993,206;e3 933,962,204;w1 995,938,89;w2 986,948,108;w3 973,954,136;w4 953,957,170;
+const capaInteira=()=>peca(`t0 892,1066,0;t1 890,1064,60;t2 879,1049,122;e0 849,1028,211;a0 952,1068,0;a1 946,1064,50;a2 924,1050,106;${LF};u1 938,1035,152;e1 908,1033,210;v1 974,1003,144;e2 945,993,206;e3 933,962,204;w1 995,938,89;w2 986,948,108;w3 973,954,136;w4 953,957,170;
   e4 884,955,200;p4 868,952,172;p3 868,945,136;p2 876,922,92;k0 988,908,0;k1 984,910,40;s0 935,897,0;s1 927,894,37;s2 873,878,63`,
  `t0 t1 a1 a0,t1 t2 a2 a1,a0 a1 lt1 lt0,a1 lt2 lt1,a1 a2 lt3 lt2,a2 cn lt4 lt3,t2 e0 e1 u1 a2,a2 u1 cn,cn u1 v1 ls1,u1 e1 e2 v1,ls1 v1 w3 w2 ls2,ls2 w2 w1 ls3,v1 e2 e3 w4 w3,e3 e4 p4 w4,w4 p4 p3 w3,w3 p3 p2 w2,ls3 w1 lb1,lb1 k1 lb2,lb1 w1 w2 k1,w2 p2 s1 k1,lb2 k1 k0 lb0,k0 k1 s1 s0,p2 s2 s1`,
  [K('w1 w2 w3 w4',1.4),K('w4 e3',1)],{cn:1.8,lb1:1.4,e0:1.6,e1:.8,e3:1,e4:1.2,s2:2},{...FR,aba:3});
@@ -76,19 +76,20 @@ const capaInteira=()=>peca(`t0 892,1066,0;t1 890,1064,60;t2 881,1054,120;e0 856,
 const VAO=contorno([[122,1042],[150,1060],[196,1056],[199,1026],[168,1016],[128,1020]],5);
 export function capaFarol(disco){const furo=s=>p=>p[1]<1010||p[2]*s<0?99:Math.hypot(p[0]-893,(p[2]-186*s)/1.25)-10.5;const m=abre(capaInteira(),furo(-1));
   return disco?abre(m,p=>{if(p[2]<90||p[1]<1012)return 99;const q=[p[2],p[1]],d=distancia(q,VAO)[0];return dentro(q,VAO)?-d:d}):abre(m,furo(1))}
-export const lenteFarol=()=>peca(LF+';h0 1032,960,0;h1 1021,966,50;h2 990,984,88','lt0 lt1 lt2 h1 h0,lt2 lt3 lt4 h2 h1,lt4 cn ls1 h2,ls1 ls2 ls3 h2,ls3 lb1 h1 h2,lb1 lb2 lb0 h0 h1',[],{cn:1.8,lb1:1.4},{...FR,aba:3}).move(p=>[p[0]-1.2,p[1],p[2]]);
+export const lenteFarol=()=>peca(LF+';h0 1013,962,0;h1 1005,967,50;h2 984,985,86','lt0 lt1 lt2 h1 h0,lt2 lt3 lt4 h2 h1,lt4 cn ls1 h2,ls1 ls2 ls3 h2,ls3 lb1 h1 h2,lb1 lb2 lb0 h0 h1',[],{cn:1.8,lb1:1.4},{...FR,aba:3}).move(p=>[p[0]-1.2,p[1],p[2]]);
 const naFarol=(()=>{const yT=curva([[-1,1031],[-.5,1024],[0,1014],[.5,1024],[1,1031]]),yB=curva([[-1,958],[-.8,934],[-.4,917],[0,912],[.4,917],[.8,934],[1,958]]),W=curva([[0,110],[.4,106],[.7,94],[1,82]]),
-  xT=curva([[0,1003],[.5,983],[1,941]]),xM=curva([[0,1030],[.5,1010],[1,958]]),xB=curva([[0,1026],[.5,1018],[1,1002]]);
+  xT=curva([[0,1003],[.5,983],[1,941]]),xM=curva([[0,1010],[.5,1000],[1,966]]),xB=curva([[0,1000],[.5,997],[1,984]]);
   return (s,q)=>{const a=Math.abs(q);return [mix(mix(xT(a),xM(a),Math.min(1,s*2)),xB(a),Math.max(0,s*2-1)),mix(yT(q),yB(q),s),q*W(s)]}})();
 export const fundoFarol=()=>espelho(naFarol,{y:968,raio:[56,72],funda:50,cols:[-1,-.93,-.86,-.79,-.72,-.44,-.15,.15,.44,.72,.79,.86,.93,1],uv:p=>[(p[2]+110)/220,(p[1]-885)/170],pe:.97,rec:1.2}).junta(aro(1000,968,13));
 export const capaLampada=()=>capa(1000,968,13);
 export const bordaFarol=()=>{const f=pts(LF),l=['lb0','lb2','lb1','ls3','ls2','ls1','cn','lt4','lt3','lt2','lt1','lt0'].map(k=>f[k]),v=l.slice(1,-1).reverse().map(p=>[p[0],p[1],-p[2]]);return tubo(alisa([...l,...v],[...Array(6).fill(0),1.8,...Array(8).fill(0),0,1.8]),1.9,{lados:8,passo:5})};
 
-/* ---------- Capa de trás do guidão: beirada alta em volta do mostrador e o bico em V que desce até o protetor (gira) ---------- */
-const trasInteira=()=>peca(`t0 899,1065,0;t1 897,1063,60;t2 892,1055,122;e0 885,1041,191;r0 890,1067,0;r1 882,1060,66;r2 853,1036,113;r3 818,1004,90;r4 790,977,48;r5 781,969,0;d0 838,1021,0;d1 836,1019,52;
-  g2 836,1018,152;e5 846,1019,200;e6 832,985,201;e7 858,960,197;n2 811,983,118;m2 816,963,152;v0 819,972,86;p0 795,942,0;p5 799,946,46;c1 820,884,0;v1 830,896,40;c2 843,824,0;v2 843,830,16;x2 854,898,92;s1 880,930,152;s2 895,903,108;s3 884,846,66`,
- `t0 t1 r1 r0,t1 t2 r2 r1,r0 r1 d1 d0,r1 r2 r3 d1,d0 d1 r3 r4 r5,t2 e0 e5 g2 r2,r2 g2 n2 r3,g2 e5 e6 m2,g2 m2 n2,r3 n2 v0,r4 r5 p0 p5,r3 r4 p5 v0,p0 p5 v1 c1,p5 v0 v1,c1 v1 v2 c2,v0 n2 m2 x2 v1,m2 e6 e7 s1 x2,x2 s1 s2,v1 x2 s2 s3 v2`,
- [K('r2 r3 r4 r5',1.1),K('v0 v1 v2',2),K('g2 n2',.3)],{e0:1.6,e5:1,e6:1.2,e7:1.2,s3:1.5},{espelha:true,aba:7,fora:()=>[-1,.3,.2]});
+/* ---------- Capa de trás do guidão: beirada alta em volta do mostrador, braços retos e o corpo do meio que desce e acaba quase quadrado (gira). Medida em três fotos da peça solta ---------- */
+const trasInteira=()=>peca(`t0 891,1064,0;t1 889,1062,60;t2 879,1047,121;e0 849,1026,207;r0 884,1066,0;r1 877,1060,66;r2 850,1036,113;r3 818,1004,90;r4 790,977,48;r5 781,969,0;d0 838,1021,0;d1 836,1019,52;
+  g2 831,1010,152;e5 828,1006,203;e6 822,980,202;e7 866,956,199;n2 811,985,118;m2 815,966,152;v0 818,962,90;p0 797,940,0;p5 801,943,46;c1 828,886,0;v1 831,888,36;x1 854,899,63;
+  q1 838,943,132;q2 850,919,92;e65 866,952,172;s1 866,944,137;s15 875,920,92;s2 884,908,74;c15 845,858,0;v15 847,859,34;x15 862,862,57;s25 882,880,68;c2 857,835,0;v2 859,836,28;x3 867,841,47;s3 881,850,60`,
+ `t0 t1 r1 r0,t1 t2 r2 r1,r0 r1 d1 d0,r1 r2 r3 d1,d0 d1 r3 r4 r5,t2 e0 e5 g2 r2,r2 g2 n2 r3,g2 e5 e6 m2,g2 m2 n2,r3 n2 v0,r4 r5 p0 p5,r3 r4 p5 v0,p0 p5 v1 c1,p5 v0 q2 x1 v1,v0 n2 q1 q2,n2 m2 q1,m2 e6 e7 e65 q1,q1 e65 s1,q1 s1 s15 q2,q2 s15 s2 x1,c1 v1 v15 c15,v1 x1 x15 v15,x1 s2 s25 x15,c15 v15 v2 c2,v15 x15 x3 v2,x15 s25 s3 x3`,
+ [K('r2 r3 r4 r5',1.1)],{e0:1.6,e5:1,e6:1.2,e7:1.2,s3:1.2},{espelha:true,aba:7,fora:()=>[-1,.3,.2]});
 const RT=[899,1062],RD=[-.789,-.615],RN=[-.615,.789],naRampa=p=>[p[2],(p[0]-RT[0])*RD[0]+(p[1]-RT[1])*RD[1]],fundo=-7,daRampa=(z,t,h=0)=>[RT[0]+RD[0]*t+RN[0]*h,RT[1]+RD[1]*t+RN[1]*h,z];
 /* Janela em amêndoa, 176 x 82 mm */
 const JP=contorno(dobra2([[0,24],[26,24.8],[50,29],[75,42],[88,54],[86,64],[70,77],[47,96],[25,105],[0,107]]),4),FORA=contorno(dobra2([[0,14],[28,15],[56,20],[84,34],[100,50],[98,66],[78,86],[52,106],[28,117],[0,119]]),4);
@@ -96,7 +97,10 @@ const noAnel=(l,g)=>{const c=[0,64],dx=Math.cos(g),dy=Math.sin(g);let m=null;for
 export function capaTras(){const m=trasInteira(),perto=(z,t)=>{let d=1e9,h=0;for(const v of m.v){const q=naRampa(v),e=(q[0]-z)**2+(q[1]-t)**2;if(e<d){d=e;h=(v[0]-RT[0])*RN[0]+(v[1]-RT[1])*RN[1]}}return h};
   const n=160,alto=Array.from({length:n},(_,i)=>perto(...noAnel(FORA,i/n*2*Math.PI))),lisa=i=>{let s=0;for(let k=-4;k<=4;k++)s+=alto[(i+k+n)%n];return s/9};
   const o=abre(m,p=>{const q=naRampa(p),h=(p[0]-RT[0])*RN[0]+(p[1]-RT[1])*RN[1];if(h<-30||q[1]>150)return 99;const d=distancia(q,FORA)[0];return dentro(q,FORA)?-d:d},[-RN[0],-RN[1],0],1.5);
-  o.junta(grade((s,t)=>{const i=Math.round(t*n)%n,g=i/n*2*Math.PI,a=noAnel(FORA,g),b=noAnel(JP,g),k=1-(1-s)**1.7;return daRampa(mix(a[0],b[0],s),mix(a[1],b[1],s),mix(lisa(i)-.5,fundo,k))},12,n));return o}
+  o.junta(grade((s,t)=>{const i=Math.round(t*n)%n,g=i/n*2*Math.PI,a=noAnel(FORA,g),b=noAnel(JP,g),k=1-(1-s)**1.7;return daRampa(mix(a[0],b[0],s),mix(a[1],b[1],s),mix(lisa(i)-.5,fundo,k))},12,n));
+  /* fecho das pontas dos braços, em volta da manopla */
+  const P=[[849,1025],[880,1032],[908,1031],[932,1018],[942,994],[940,976],[931,961],[908,956],[884,955],[866,957],[842,966],[824,980],[821,993],[828,1007]];
+  for(const e of [-1,1])o.junta(grade((s,t)=>{const q=P[Math.round(t*P.length)%P.length];return [mix(883,q[0]-(q[0]-883)*.06,s),mix(994,q[1]-(q[1]-994)*.06,s),e*196]},4,P.length));return o}
 export const mostrador=()=>{const n=JP.length,m=grade((s,t)=>{const p=JP[Math.round(t*n)%n];return daRampa(p[0]*s,mix(64,p[1],s),fundo+.3)},14,n);m.uv=m.v.map(p=>{const q=naRampa(p);return [(q[0]+92)/184,1-(q[1]-20)/92]});return m};
 export const bordaMostrador=()=>tubo([...JP,JP[0]].map(p=>daRampa(p[0]*.985,mix(64,p[1],.985),fundo+1)),1,{lados:6,passo:4});
 /* Plaquinha lisa embaixo do mostrador e os dois parafusos em cima */
