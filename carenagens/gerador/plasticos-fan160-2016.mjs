@@ -113,7 +113,7 @@ export function plasticosFan16({poe,par}){
   const av=avisoTanque(tq.corpo);poe('r_aviso_tanque','placa',av.papel,30);poe('r_aviso_linhas','preto',av.linhas,30);
   par('aba','pintura',aba16(tq.corpo),46);par('aba_interna','fosco',abaInterna16(),34);
   par('tampa_lateral','lateral',tampaFan(true),16);par('tampa_moldura_a1617','fosco',molduraTampa(true),16);par('tampa_moldura_a1821','lateral',molduraTampa(),16);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
-  par('rabeta','rabeta',rabetaFan(),44);poe('rabeta_central','fosco',rabetaCentralFan(),44);
+  par('rabeta','rabeta',rabetaFan(),14);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
   par('lateral_farol','bico',lateralFarol16(),38);
   poe('bolha','fosco',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);
