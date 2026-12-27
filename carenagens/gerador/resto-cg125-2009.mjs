@@ -122,6 +122,8 @@ function traseira(add){
   add('lanterna','lente_rubi_clara',l,50);
   /* logo atrás da lente vai um fundo com a mesma curva dela, onde se desenham os refletores, os frisos e os parafusos (adesivos.js) */
   add('lanterna_fundo','fundo_lente',tinge(lente(1,.994)),50);
+  /* dois pezinhos da lente, que descem pela borda do para-barro */
+  add('lanterna_pes','rubi_biz',J(...LD.map(e=>casco({...linhas({a:[[-231,778,46],[-229,778,60]],b:[[-237,769.5,46.5],[-233.5,769.5,59]],c:[[-238.5,764.5,49],[-236,764.5,56.5]],d:[[-230,762.5,49],[-228,762.5,56.5]]}),vincos:[],cantos:{a0:9,a1:9,d0:9,d1:9},nivel:3,aba:3,fora:()=>[-1,0,0]})).map((m,i)=>LD[i]>0?m:m.espelhada())),40);
   /* moldura preta: enche o vão entre a lente e a boca da rabeta, em volta e em cima */
   const topoB=t=>[mix(-329,-320,t*t)+2,mix(880,879,t),mix(0,52,t)],topoL=t=>{const v=t,c=C(0),e=E(0);return [mix(c[0],e[0],v**2.6)+1.5,mix(c[1],e[1],v*v),e[2]*v]};
   const mold=grade((s,t)=>{const p=E(s),q=RB09.o(s),d=[q[0]+3,q[1],q[2]-1.2];return [0,1,2].map(i=>mix(p[i]+(i===0?1.5:0),d[i],t)+(i===0?3*Math.sin(Math.PI*t):0))},44,6).junta(grade((s,t)=>[0,1,2].map(i=>mix(topoL(s)[i],topoB(s)[i],t)),20,4)).junta(grade((s,t)=>[0,1,2].map(i=>mix(topoL(1)[i],t<.5?mix(topoB(1)[i],RB09.o(0)[i],t*2):RB09.o(0)[i],s)),4,4));
