@@ -3,7 +3,7 @@
 import {casco as liso} from './casco.mjs';
 import {naFoto} from './fotocg.mjs';
 import {allen,curva,grade,lim,Malha,mix,placa,torno,uni} from './geo.mjs';
-import {fura,linhas,naChapa,paralama,queixo,seq,uvLado} from './plasticos-titan160.mjs';
+import {fura,linhas,naChapa,paralama,queixo,seq,uvLado,naFrenteDoVidro} from './plasticos-titan160.mjs';
 import {uvPara} from './plasticos-titan160-2016.mjs';
 import {avisoTanque} from './plasticos-start160.mjs';
 import {molduraTampa,rabetaCentralFan,rabetaFan,tampaFan,tanqueFan} from './plasticos-fan160.mjs';
@@ -34,16 +34,16 @@ export function lateralFarol16(){
 /* ---------- Bolha: cúpula com vinco no meio e nos dois cantos, em cima da faixa larga que termina em bico ---------- */
 export function bolha16(){
   const g=linhas({c:[[1061,1071,0],[1088,1051,0],[1112,1024,0],[1131,1000,0],[1140,988,0],[1146,976,0]],
-    a:[[1058,1064,40],[1083,1045,43],[1105,1021,47],[1121,1000,49],[1129,990,50],[1134,980,50]],
+    a:[[1058,1060,40],[1083,1045,43],[1105,1021,47],[1121,1000,49],[1129,990,50],[1134,980,50]],
     b:[[1050,1050,74],[1073,1033,76],[1091,1013,78],[1103,998,79],[1109,991,80],[1113,983,80]],
     d:[[1039,1034,99],[1057,1024,101],[1071,1009,101],[1081,998,99],[1087,992,98],[1092,984,97]],
     e:[[1012,1012,103],[1026,1008,105],[1036,1003,105],[1043,998,104],[1046,995,104],[1047,989,104]],
     f:[[995,1003,98],[1000,1002,101],[1002,1000,102],[1003,998,102],[1004,997,102],[1004,993,102]]});
-  const alto=casco({...g,vincos:[[seq('d',0,5),4],[seq('c',0,5),1.2],[['c4','a4','b4','d4'],1.6]],cantos:{c0:1.4,d0:4,f0:9,f5:9,d5:3},nivel:4,espelha:true,meio:1.2,aba:5,fora:()=>[1,1,0]});
-  const h=linhas({i:[[984,1000,96],[1004,996,100],[1047,991,102],[1090,983,95],[1112,981,78],[1133,978,49],[1144,975,0]],o:[[981,1002,116],[1002,997,119],[1045,988,121],[1088,973,118],[1118,957,112],[1158,949,60],[1180,945,0]],
-    u:[[983,994,128],[1004,989,128],[1046,979,128],[1090,964,124],[1121,946,118],[1163,938,62],[1187,934,0]],v:[[985,987,124],[1005,981,124],[1047,971,124],[1090,956,120],[1118,938,113],[1157,929,60],[1180,925,0]]});
+  const alto=casco({...g,vincos:[[seq('d',0,5),4],[seq('c',0,5),1.2],[['c4','a4','b4','d4'],1.6]],cantos:{c0:3,d0:4,f0:9,f5:9,d5:3},nivel:4,espelha:true,meio:1.2,aba:5,fora:()=>[1,1,0]});
+  const h=linhas({i:[[984,1000,96],[1004,996,100],[1047,991,102],[1090,983,95],[1112,981,78],[1133,978,49],[1144,975,0]],o:[[981,1002,116],[1002,997,119],[1045,988,121],[1088,973,118],[1118,957,112],[1156,950,60],[1198,940,0]],
+    u:[[983,994,128],[1004,989,128],[1046,979,128],[1090,964,124],[1121,946,118],[1176,937,62],[1210,922,0]],v:[[985,987,124],[1005,981,124],[1047,971,124],[1090,956,120],[1118,938,113],[1168,929,60],[1202,913,0]]});
   const baixo=casco({...h,vincos:[[seq('o',0,6),1.8],[seq('u',0,6),2.4]],cantos:{u4:2.4,o4:1.6,i0:9,o0:3,u0:3,v0:9,v6:1,u6:1},nivel:4,espelha:true,meio:1.6,aba:4,fora:()=>[.4,1,0]});
-  return J(alto,baixo);
+  return J(alto,naFrenteDoVidro(baixo,11,y=>{const t=lim((y-868)/80);return 1+.13*t*t*(3-2*t)}));
 }
 
 /* Queixo e a tira preta entre a lateral pintada e o vidro */
@@ -112,7 +112,7 @@ export function plasticosFan16({poe,par}){
   const tq=tanqueFan(true);poe('tanque','tanque',tq.corpo,80);poe('aro_tanque','metal',tq.tampa.aro,34);poe('tampa_tanque','grafite',tq.tampa.tampa,34);
   const av=avisoTanque(tq.corpo);poe('r_aviso_tanque','placa',av.papel,30);poe('r_aviso_linhas','preto',av.linhas,30);
   par('aba','pintura',aba16(tq.corpo),46);par('aba_interna','fosco',abaInterna16(),34);
-  par('tampa_lateral','lateral',tampaFan(true),30);par('tampa_moldura_a1617','fosco',molduraTampa(true),24);par('tampa_moldura_a1821','lateral',molduraTampa(),30);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
+  par('tampa_lateral','lateral',tampaFan(true),16);par('tampa_moldura_a1617','fosco',molduraTampa(true),16);par('tampa_moldura_a1821','lateral',molduraTampa(),16);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),44);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
   par('lateral_farol','bico',lateralFarol16(),38);

@@ -6,7 +6,7 @@ import {naFoto,cruza,naLinhaF,volta} from './fotocg.mjs';
 import {allen,caixa,chapa,cil,circulo,contorno,curva,grade,lim,Malha,mix,parafuso,placa,sub,soma,suave,torno,tubo,uni} from './geo.mjs';
 const J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},t=(u,v,z)=>naFoto('T',u,v,z),m=(u,v,z)=>naFoto('M',u,v,z),fora=p=>[0,0,p[2]>=0?1:-1];
 /* O conjunto do farol sai das fotos F e T; conferido na lateral (M), fica 11 mm mais alto */
-const SOBE=11,sobe=m=>{m.v=m.v.map(p=>[p[0],p[1]+SOBE,p[2]]);return m};
+export const SOBE=11,sobe=m=>{m.v=m.v.map(p=>[p[0],p[1]+SOBE,p[2]]);return m};
 const FURO_PISCA=naFoto('G',2131,745,152);
 /* o mesmo, para o conjunto da frente, que na foto T está virado */const tf=(u,v,z)=>naFoto('G',u,v,z);
 /* Gaiola em linhas e colunas: linhas = {nome:[pontos]}, todas com o mesmo tanto de pontos. Os nomes viram nome0, nome1... */
@@ -171,6 +171,8 @@ export function lateralFarol(){
 }
 
 const LENTE={c:[[1190,937,0],[1214,905,0],[1229,868,0],[1232,830,0],[1227,790,0],[1214,765,0]],a:[[1181,939,33],[1207,906,36],[1223,868,37],[1227,831,35],[1223,791,31],[1214,767,24]],b:[[1152,943,68],[1185,908,71],[1206,871,69],[1215,834,66],[1215,794,60],[1212,770,48]],e:[[1107,945,104],[1134,908,103],[1168,873,99],[1186,836,94],[1194,801,87],[1207,774,76]]};
+/* friso preto fino que contorna o vidro dos lados e embaixo */
+export const molduraLente=(r=2.6)=>{const l=[...LENTE.e.slice(0,6),LENTE.b[5],LENTE.a[5]].map(p=>[p[0]-3,p[1],p[2]+1.5]);return tubo([...l.map((p,i)=>i>4?[p[0],p[1]-2.5,p[2]]:p),[LENTE.c[5][0]-3,LENTE.c[5][1]-3,0],...l.map((p,i)=>i>4?[p[0],p[1]-2.5,-p[2]]:[p[0],p[1],-p[2]]).reverse()],r,{lados:10,passo:5})};
 export const lente=()=>casco({...linhas(LENTE),vincos:[],cantos:{e0:3,e5:3},nivel:4,espelha:true,aba:10,fora:()=>[1,0,0]});
 /* Fundo do farol: o mesmo contorno, mais para trás */
 const naLente=(()=>{const n=LENTE.e.length,I=[...Array(n).keys()],f=I.map(i=>[0,1,2].map(k=>curva([[-LENTE.e[i][2],LENTE.e[i][k]*(k===2?-1:1)],[-LENTE.b[i][2],LENTE.b[i][k]*(k===2?-1:1)],[-LENTE.a[i][2],LENTE.a[i][k]*(k===2?-1:1)],[0,LENTE.c[i][k]],[LENTE.a[i][2],LENTE.a[i][k]],[LENTE.b[i][2],LENTE.b[i][k]],[LENTE.e[i][2],LENTE.e[i][k]]])));
@@ -178,6 +180,8 @@ const naLente=(()=>{const n=LENTE.e.length,I=[...Array(n).keys()],f=I.map(i=>[0,
 /* Espelho redondo com facetas em pé, compridas, cada uma levemente arqueada; nos dois cantos de cima, um triângulo com raios. Chega até a borda do vidro. */
 const ESP=[1140,848],RE=[84,83],COLS=[-104,-76,-56,-37,-18,18,37,56,76,104],TOMBO=[.12,-.2,.16,-.12,0,.12,-.16,.2,-.12];
 const meiaLente=curva([...LENTE.e].reverse().map(p=>[p[1],p[2]])),noVidro=(y,q)=>{let a=0,b=1;for(let i=0;i<16;i++){const m=(a+b)/2;if(naLente(m,q)[1]>y)a=m;else b=m}return naLente((a+b)/2,q)};
+/* empurra para a frente o que ficaria atrás do vidro: `sobe` é o quanto o vidro da moto está mais alto que LENTE, `larg(y)` o quanto está mais largo */
+export const naFrenteDoVidro=(m,subiu,larg,folga=2.5)=>m.move(p=>{const y=p[1]-subiu,w=meiaLente(lim(y,774,945))*larg(p[1]),q=p[2]/w;if(Math.abs(q)>1.04||y>990||p[0]<1080)return p;const x=noVidro(Math.min(y,936),lim(q,-1,1))[0]+folga-Math.max(0,y-936)*1.35;return p[0]<x?[x,p[1],p[2]]:p});
 export function refletor(){
   const zs=[],ys=[];for(let i=0;i<COLS.length-1;i++)for(let k=0;k<=15;k++)zs.push([mix(COLS[i]+(k?0:.05),COLS[i+1]-(k===15?.05:0),k/15),i]);for(let y=950;y>=762;y-=1.1)ys.push(y);
   const m=grade((a,b)=>{const y0=ys[Math.round(a*(ys.length-1))],[z0,i]=zs[Math.round(b*(zs.length-1))],w=meiaLente(lim(y0,774,945)),q=lim(z0/w,-1,1),p=noVidro(y0,q),y=p[1],z=p[2],r=Math.hypot((y-ESP[1])/RE[0],z/RE[1]),beira=lim(Math.min((1-Math.abs(q))*w,y-naLente(1,q)[1],naLente(0,q)[1]-y)/5);
