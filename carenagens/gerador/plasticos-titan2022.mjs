@@ -1,8 +1,9 @@
 // Plásticos da CG 160 Titan de 2022 a 2024 refeitos pelas dobras. Pontos em mm, achados juntando as fotos das peças soltas com as fotos da moto (três quartos, frente e lateral).
 import {justa} from './plasticos-bros2013.mjs';
 import {casco} from './casco.mjs';
-import {cunha,fura,naChapa,queixo,uvLado} from './plasticos-titan160.mjs';
-import {caixa,chapa,cil,contorno,torno,curva,lim,Malha,mix,placa,soma,suave,tubo,uni} from './geo.mjs';
+import {pele} from './paralama-bros150.mjs';
+import {cunha,fura,linhas,naChapa,pontosParalama,seq,queixo,uvLado} from './plasticos-titan160.mjs';
+import {caixa,chapa,cil,contorno,grade,torno,curva,lim,Malha,mix,placa,soma,suave,tubo,uni} from './geo.mjs';
 const v=(s,f)=>[s.split(' '),f];
 
 /* ---------- Lateral do farol: a asa de cima dobra num vinco que vai da ponta de trás até a ponta da frente; do vinco desce a perna, com o degrau por dentro e o gancho por fora ---------- */
@@ -171,3 +172,55 @@ export const tampaLateral22=(o={})=>justa(`A 233,717,124;t1 291,712,128;t2 349,7
  {nivel:4,aba:6,fio:.9,fora:()=>[0,0,1],dobra:[0,0,-1],uv:uvLado,
   vincos:[v('A1 m3 m2 m1 K',2.6),v('K ca cb cc cd ce GC',2.6),v('K ga gb gc V',2.8),v('S0 Bu Be',3),v('S0 Bt Be',3),v('Ab tb2 tb1 T2',1.6),v('TV K',.5),v('Bu Bt',2)],
   cantos:{A:3,T1:3,T2:2.4,TV:.6,U:.8,G1:3,G2:3,GC:1,A1:1.6,D1:1.6,V:3,K:1.6,KL:.4,Bt:2,Bu:2,S0:3,Be:3},...o},['tb1','tb2','S0','ga','gb','gc']);
+
+/* ---------- Rabeta: a camada de trás, que afina até a lanterna, e o painel da frente por cima dela, com a dobra em diagonal e o degrau; entre o braço que segue o banco e o painel fica o recorte fundo ---------- */
+export const rabeta22=(o={})=>justa(`W -7,772,206;a1 45,757,196;a2 94,741,183;a3 138,724,167;H 178,709,141;H2 166,700,131;n2 122,714,146;n1 76,729,163;N 27,744,183;w1 10,758,195;p1 48,721,165;p2 69,697,146;P 91,667,129;
+  q1 82,662,122;q2 68,659,112;q3 46,659,101;q4 20,667,92;Q -16,690,95;d3 -40,721,113;d2 -65,753,129;d1 -92,787,139;Z -114,815,139;r1 -41,784,190;r2 -76,799,165;
+  e1 -92,789,131;e2 -66,759,112;e3 -42,729,92;J0 -19,698,73;Jc -80,722,87;j2 -120,764,96;j3 -162,798,87;j4 -208,825,73;j5 -245,848,59;E -266,873,45;s1 -149,830,109;s2 -187,845,84;s3 -228,860,62;
+  tH 190,713,116;t6 163,729,120;t5 103,755,118;t4 30,785,112;t3 -62,816,108;t2 -163,843,98;t1 -224,863,68`,
+ `H a3 t6 tH,a3 a2 t5 t6,a2 a1 t4 t5,a1 W r1 t4,r1 r2 t3 t4,r2 Z s1 t3,s1 s2 t2 t3,s2 s3 t1 t2,s3 E t1,
+  W a1 N w1,a1 a2 n1 N,a2 a3 n2 n1,a3 H H2 n2,Z r2 d1,r2 r1 d2 d1,r1 W d3 d2,W w1 Q d3,w1 N q4 Q,N p1 q3 q4,p1 p2 q2 q3,p2 P q1 q2,
+  Z d1 e1,d1 d2 e2 e1,d2 d3 e3 e2,d3 Q J0 e3,Z e1 s1,s1 e1 e2 j2,e2 e3 Jc j2,e3 J0 Jc,s1 j2 j3 s2,s2 j3 j4 s3,s3 j4 j5 E`,
+ {nivel:4,aba:8,fio:.9,fora:()=>[0,.1,1],dobra:[0,0,-1],uv:uvLado,
+  vincos:[v('H a3 a2 a1 W r1 r2 Z',2.4),v('Z s1 s2 s3 E',2.4),v('W w1 N',1.8),v('Z d1 d2 d3 Q',2.6),v('Z e1 e2 e3 J0',2.6)],
+  cantos:{H:2,H2:2,tH:2,N:1,P:2,Q:1.6,Z:1.6,W:1,E:3,J0:3,Jc:1},...o},['e1','e2','e3','J0','s1']);
+/* plástico preto do recorte, com as duas réguas em relevo */
+export function janelaRabeta22(){
+  const m=casco({pontos:{N:[22,746,168],m1:[78,728,152],m2:[124,713,135],m3:[168,697,120],b1:[150,680,115],b2:[122,667,113],b3:[92,661,113],c1:[60,694,131],i:[104,696,130]},
+    faces:[['N','m1','i','c1'],['m1','m2','i'],['m2','m3','b1','i'],['i','b1','b2'],['i','b2','b3','c1']],cantos:{N:9,m3:3,b1:2,b2:2,b3:3},nivel:3,aba:5,fio:.6,fora:()=>[0,0,1]});
+  return m.junta(cunha(m,[[50,729,0],[146,693,8],[140,681,8],[56,717,0]],3)).junta(cunha(m,[[62,706,0],[118,680,7],[108,670,7],[68,696,0]],3));
+}
+/* Rabeta central: afina para trás em facetas, com a frente recortada em curva e as duas orelhas do parafuso debaixo do banco */
+export function rabetaCentral22(){
+  const m=justa(`c0 -200,888,0;a0 -191,888,44;b0 -178,883,82;e0 -176,869,93;c1 -236,899,0;a1 -226,898,40;b1 -210,892,70;e1 -208,874,87;c2 -286,899,0;a2 -284,898,31;b2 -280,892,53;e2 -277,877,63;c3 -334,892,0;a3 -326,891,25;b3 -313,886,40;e3 -308,877,46`,
+    `c0 a0 a1 c1,a0 b0 b1 a1,b0 e0 e1 b1,c1 a1 a2 c2,a1 b1 b2 a2,b1 e1 e2 b2,c2 a2 a3 c3,a2 b2 b3 a3,b2 e2 e3 b3`,
+    {nivel:4,espelha:true,aba:6,fio:.9,fora:()=>[0,1,0],dobra:[0,-1,0],vincos:[v('c1 a1 b1',1.8),v('b0 b1 b2 b3',2.6)],cantos:{e0:3,e3:2,b3:1.6,b0:1.6}});
+  const lado=[[-184,57],[-140,57],[-131,61],[-127,70],[-131,79],[-140,83],[-184,85]].map(p=>[...p,1]),ore=()=>chapa(contorno(lado,4),[Array.from({length:20},(_,i)=>[-140+7*Math.cos(i*Math.PI/10),70+7*Math.sin(i*Math.PI/10)])],-1.5,1.5);
+  for(const s of [1,-1])m.junta(ore().move(([x,z,y])=>[x,868+y+(x+184)*-.12,s*z]));return m;
+}
+/* Para-lama da frente: a peça das CG 160 de 2016 a 2024 com a borda da gola arredondada, as nervuras de trás cheias e a mesma cor por dentro */
+export function paralama22({P,r}=pontosParalama()){
+  /* os ombros da parte de trás são uma nervura cheia: o alto fica largo e vira de uma vez para o lado */
+  r.a=r.a.map((p,i)=>{const d=uni([p[0]-1315,p[1]-306]),k=i<7?1:.3;return [p[0]+d[0]*2.2*k,p[1]+d[1]*2.2*k,p[2]*(1+.3*k)]});P.c0[0]+=4;
+  const Fa=[['a0','a1','h1','v'],['v','h1','h0','o'],['c0','c1','a1','a0']];for(let i=1;i<6;i++)Fa.push(['c'+i,'c'+(i+1),'a'+(i+1),'a'+i],['a'+i,'a'+(i+1),'h'+(i+1),'h'+i]);
+  Fa.push(['h0','h1','j'],['h0','j','q0'],['q0','j','m'],['q0','m','q2','q1'],['h1','h2','j'],['j','k2','m'],['m','k2','q3','q2'],['h2','h3','k3','j'],['j','k3','k2'],['h3','h4','k4','k3'],['h4','h5','k5','k4'],['h5','h6','k5'],['q1','q2','b3','b0'],['q2','q3','b3'],['b0','b3','b2','b1']);
+  const VF=[[seq('h',0,3),.65],[['h3','h4'],.3],[['h0','j','k2'],2.6],[['q1','q2','q3'],2]],KF={b1:9,b2:3,h0:3,o:3,q0:3,q1:2,q3:1},f=casco({pontos:P,faces:Fa,vincos:VF,cantos:KF,nivel:4,espelha:true,aba:3,fio:0,fora:p=>[0,1,0]});
+  const C=[1315,306],tr=casco({...linhas({c:r.c,a:r.a,h:r.h,e:r.e}),vincos:[[seq('a',0,6),.8],[seq('h',0,6),.4]],cantos:{e3:2,e0:3},nivel:4,espelha:true,aba:2.5,fio:0,fora:p=>[p[0]-C[0],p[1]-C[1],p[2]*2]});
+  /* parede de dentro da gola e das orelhas, que desce até a parte de trás */
+  const g=linhas({c:[P.c0,P.a0,P.v,P.o,P.h0,P.q0].map(p=>[p[0]+.5,p[1]-1.5,p[2]]),b:[[1300,626,0],[1287,624,34],[1222,617,58],[1177,602,64],[1186,585,72],[1204,574,70]]});
+  const gola=casco({...g,cantos:{c3:2,c4:9,b4:3,c5:9,b5:9},nivel:3,espelha:true,aba:2,fio:0,fora:p=>[-1,0,-p[2]*.01]});
+  /* ressalto de trás com o furo redondo do segundo parafuso: abre a chapa e cobre a abertura com o ressalto, que desce até a beirada */
+  const H=[1134,537],perto=(m,x,y)=>{let w=0,z=0;for(const p of m.v){if(p[2]<20)continue;const q=1/((p[0]-x)**2+(p[1]-y)**2+4)**2;w+=q;z+=q*p[2]}return z/w},chapaT={v:tr.v.map(p=>[...p])};
+  const abre=tr.t.filter(t=>!t.every(k=>Math.abs(tr.v[k][2])>20&&Math.hypot(tr.v[k][0]-H[0],tr.v[k][1]-H[1])<13));tr.t=abre;
+  const borda=(g,d)=>{const c=Math.cos(g),n=Math.sin(g);return n>0?16+d:Math.min((16+d)/Math.max(Math.abs(c),1e-6),(29+d*.3)/Math.max(-n,1e-6))},voltas=[[3,-2.5],[1.2,1.6],[0,2.8],['c',2.8,8.6],['c',2,7.4],['c',-9,7.2]],apoio=new Malha();
+  for(const s of [1,-1])apoio.junta(grade((a,b)=>{const [d,h,rc]=voltas[Math.round(a*(voltas.length-1))],g=b*2*Math.PI*s,R=d==='c'?rc:borda(g,d),x=H[0]+R*Math.cos(g),y=H[1]+R*Math.sin(g);return [x,y,s*(perto(chapaT,x,y)+h)]},voltas.length-1,72));
+  const m=new Malha().junta(f).junta(tr).junta(gola).junta(apoio);
+  /* borda da gola: um rolete cheio que segue a beirada em U de uma orelha à outra */
+  const s=casco({pontos:P,faces:Fa,vincos:VF,cantos:KF,nivel:4,aba:0,fio:0,fora:p=>[0,1,0],espelha:true}),n=new Map(),k=(a,b)=>a<b?a+'_'+b:b+'_'+a;
+  for(const q of s.t)for(let i=0;i<3;i++){const e=k(q[i],q[(i+1)%3]);n.set(e,(n.get(e)||0)+1)}
+  const viz=new Map();for(const [e,c] of n)if(c===1){const [a,b]=e.split('_').map(Number);(viz.get(a)||viz.set(a,[]).get(a)).push(b);(viz.get(b)||viz.set(b,[]).get(b)).push(a)}
+  const d=(i,p)=>Math.hypot(...s.v[i].map((x,j)=>x-p[j])),perto2=p=>[...viz.keys()].reduce((a,b)=>d(b,p)<d(a,p)?b:a),ini=perto2(P.o),fim=perto2(P.o.map((x,j)=>j===2?-x:x));
+  let linha=null;for(const w of viz.get(ini)){const l=[ini,w];while(l.at(-1)!==fim&&l.length<900){const z=viz.get(l.at(-1)).find(i=>i!==l.at(-2));if(z===undefined)break;l.push(z)}if(l.at(-1)===fim&&(!linha||l.length<linha.length))linha=l}
+  const rolo=tubo(linha.map(i=>[s.v[i][0]+1.4,s.v[i][1]-2.2,s.v[i][2]]),2.7,{lados:12,passo:4});
+  return new Malha().junta(m).junta(pele(m,2)).junta(rolo);
+}
