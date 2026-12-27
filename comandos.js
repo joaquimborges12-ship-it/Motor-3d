@@ -6,7 +6,7 @@ const M=window.__motor;if(!M)return;
 const F=M.S.func,MOTO=window.MOTO,$=id=>document.getElementById(id),num=(v,c=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
 const PEDAL=MOTO.pedalKS||MOTO.cambio4&&!MOTO.centrifuga,   // as Pop e a Bros 150 KS só pegam no pedal de partida; as outras têm partida elétrica
   ULTIMA=MOTO.cambio4?4:5,LENTA=MOTO.lenta||1400,ROTATIVO=!!(MOTO.cambio4&&MOTO.cambio4.rotativo),   // Biz: depois da 4ª vem o neutro, só com a moto parada
-  CORTE=8500,acel=$('f-acel');
+  CORTE=8500,acel=$('f-acel'),emPe=matchMedia(MOTO.EM_PE),deitado=matchMedia(MOTO.DEITADO);
 // liga: o que a pessoa pediu, que vale antes de o motor pegar. marcha: a que ela tocou durante a partida, para entrar logo depois.
 const C={liga:false,marcha:null,som:true};
 const diz=t=>{$('f-aviso').textContent=t},daVez=()=>C.marcha??F.marcha;
@@ -23,7 +23,7 @@ function marchaPara(m){if(m===daVez())return;
   diz(m?m+'ª marcha':'Neutro');mostra()}
 
 function mostra(){
-  $('f-liga').classList.toggle('ligado',C.liga);$('f-liga').lastElementChild.textContent=C.liga?'Desligar':'Ligar o motor';acel.disabled=!C.liga;
+  $('f-liga').classList.toggle('ligado',C.liga);$('f-liga').lastElementChild.textContent=C.liga?'Desligar':emPe.matches||deitado.matches?'Ligar':'Ligar o motor';acel.disabled=!C.liga;
   const m=daVez();for(const b of $('marchas').children)b.setAttribute('aria-pressed',+b.dataset.m===m);
   $('f-marcha').textContent=m?`Na ${m}ª, a engrenagem de ${MOTO.marchas[m][0]} dentes gira a de ${MOTO.marchas[m][1]}. ${F.vista==='cambio'?'As duas estão acesas no desenho.':'Mostrando só o câmbio, dá para ver as duas acesas.'}${ROTATIVO&&m===ULTIMA?' Com a moto parada, mais um toque no pedal volta para o neutro. Andando, o câmbio trava na 4ª.':''}`:'Em neutro, nenhum par de engrenagens prende os dois eixos. O motor gira e a roda não recebe força.';
   $('l-dentes').textContent=m?MOTO.marchas[m].join(' e ')+' dentes':'Nenhuma';$('l-rel').textContent=m?num(M.rel(m)/M.K1,2):'Não gira'}
@@ -54,6 +54,12 @@ addEventListener('keydown',e=>{if(M.S.tela!=='func'||e.target===$('cena')&&!$('c
   else if(gas){e.preventDefault();if(C.liga)acelera(+acel.value+gas)}
   else if(e.key==='Escape'&&!$('f-dados').hidden){dados(false);$('f-abre-dados').focus()}});
 
+// No celular o quanto da câmera lenta fica dentro de Dados; deitado, a chave dela vai para junto dos controles
+const LENTO=$('bloco-lento'),QUANTO=$('lento-quanto');
+function arruma(){(emPe.matches||deitado.matches?$('f-dados'):LENTO).append(QUANTO);if(QUANTO.parentNode!==LENTO)$('f-dados').prepend(QUANTO);
+  if(deitado.matches)$('painel-func').append(LENTO);else $('f-dados').before(LENTO);mostra()}
+for(const q of [emPe,deitado])q.addEventListener('change',arruma);
+
 window.COMANDOS={C,anda,mostra,liga,marchaPara,acelera};
-acelera(0);mostra();
+acelera(0);arruma();
 })();
