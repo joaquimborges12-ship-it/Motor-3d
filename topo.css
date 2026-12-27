@@ -145,7 +145,10 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   body:not([data-tela=escolha],[data-tela=inicio]) .logo{display:none}
   body:not([data-tela=escolha],[data-tela=inicio]) .areas{order:0;flex:none;height:48px;gap:16px}
   body:not([data-tela=escolha],[data-tela=inicio]) .areas a{font-size:14.5px}
-  body:not([data-tela=escolha],[data-tela=inicio]) .trocar{min-width:0;font-size:14.5px;text-align:left}
+  body:not([data-tela=escolha],[data-tela=inicio]) .trocar{flex:0 1 auto;min-width:0;padding-left:8px;font-size:14.5px;text-align:left}
+  /* se não couber, o nome termina em reticências e a seta continua à vista */
+  .trocar span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .trocar::after{flex:none}
 }
 @media (max-width:379px){
   body:not([data-tela=escolha],[data-tela=inicio]) .areas{gap:12px}
