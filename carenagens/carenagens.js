@@ -312,7 +312,7 @@ const anoDa=c=>(/, (20.+)$/.exec(c.nome)||[])[1]||'',semAno=c=>c.nome.replace(/,
 function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(const k of CORPECA)if(c[k])M[k].color.set(c[k]);if(c.pintura2)DENTRO.value.set(c.pintura2);
   /* tampa lateral: plástico fosco ou pintada, conforme a cor */
   for(const n of ['tampa_lateral_d','tampa_lateral_e']){const m=malhas[n]?.material;if(!m)continue;m.clearcoat=c.lateralPintada?1:.25;m.clearcoatRoughness=c.lateralPintada?.05:.4;m.roughness=c.lateralPintada?.34:.5;m.specularIntensity=c.lateralPintada?.25:1}
-  for(const k of ['pintura','pintura2','bico','rabeta','tanque'])M[k].metalness=(k==='tanque'&&c.metalTanque)||c.metal||0;
+  for(const k of ['pintura','pintura2','bico','rabeta','tanque'])M[k].metalness=(k==='tanque'&&c.metalTanque)||(k==='bico'&&c.metalBico)||c.metal||0;
   for(const k of ['pintura','pintura2','bico','rabeta','tanque']){const m=M[k],f=c.fosca>(k==='tanque'?1:0)||(c.abaFosca&&k==='pintura');m.clearcoat=f?.22:1;m.clearcoatRoughness=f?.42:.03;m.roughness=f?.5:.42}
   /* Nas Biz a parte de dentro é plástico sem brilho */
   {const f=c.plasticoFosco,m=M.escudo;m.clearcoat=f?.06:.7;m.clearcoatRoughness=f?.6:.12;m.roughness=f?.56:.36}
