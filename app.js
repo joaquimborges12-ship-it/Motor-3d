@@ -403,8 +403,9 @@ function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b
   const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*.8,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
   poeCamera(suave,(de||deOnde(VISTAS.dentro.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 // O que está escrito por cima do 3D, no celular: o motor e a peça enchem o resto. Os botões do canto direito não contam.
+const fimDoTexto=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().bottom-palco3d.getBoundingClientRect().top};   // Boa e Gasta: a caixa vai até o pé, a palavra não
 function sobrando(){const mede=(s,f)=>s.reduce((m,q)=>{for(const e of palco3d.querySelectorAll(q))if(e.getClientRects().length)m=Math.max(m,f(e));return m},8);
-  return{alto:mede(['.volta-topo','.nome-cima','.treino-pede'],e=>e.offsetTop+e.offsetHeight),baixo:mede(['.dica','.peca-modo','.c-modo'],e=>palco3d.clientHeight-e.offsetTop+2)}}
+  return{alto:mede(['.volta-topo','.nome-cima','.treino-pede','.c-faixa strong'],e=>e.localName==='strong'?fimDoTexto(e)+4:e.offsetTop+e.offsetHeight),baixo:mede(['.dica','.peca-modo','.c-modo'],e=>palco3d.clientHeight-e.offsetTop+2)}}
 // A peça sozinha gira na tela: a distância em que ela cabe em toda a volta. Em Mostrar ao cliente ela só balança para os lados.
 function distGirando(v,alto,baixo){const kl=Math.tan(cam.fov*GR/2)*.94,ky=kl*(1-(alto+baixo)/tela.clientHeight),kx=kl*cam.aspect,d0=deOnde(v.de).normalize(),f=new T.Vector3(),x=new T.Vector3(),y=new T.Vector3(),p=new T.Vector3(),voltas=S.tela==='pecas'?[0,1,2,3,4,5,6,7].map(i=>i*Math.PI/4):[-.38,0,.38];let m=0;
   for(const g of voltas){f.copy(d0).applyAxisAngle(cam.up,g);x.crossVectors(cam.up,f).normalize();y.crossVectors(f,x);
