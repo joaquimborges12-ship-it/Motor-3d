@@ -1,13 +1,14 @@
 // O que não é carenagem nas Pop: rodas raiadas, freios a tambor, garfo, guidão, quadro, motor, escapamento, banco. Nada daqui se toca na tela.
 // Quadro, tanque, bandeja da bateria e filtro de ar vêm do desenho da área Elétrica (fundo110.mjs), que já foi medido e aprovado. O resto foi medido em foto-pop110.mjs.
 import {alturaPop} from './paralama-pop.mjs';
-import {topoMotor} from './motor-pop.mjs';
+
 import Delaunator from 'delaunator';
 import {tubo,cil,torno,placa,caixa,grade,painel,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,suave,curva,soma,sub,uni,cruz,dentro} from './geo.mjs';
 import {fundo110} from '../../eletrica/gerador/fundo110.mjs';
 import {S} from './foto-pop110.mjs';
 import {casco} from './casco.mjs';
-import {motor} from './motor.mjs';
+import {topoMotor} from './motor-pop.mjs';
+import {motorDeFora} from './motor.mjs';
 const Zd=[0,0,1],TAU=2*Math.PI,LD=[1,-1],J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m};
 const aneis=(a,b,p=10)=>{const n=Math.ceil(Math.hypot(...sub(b,a))/p);return Array.from({length:n+1},(_,i)=>soma(a,sub(b,a),i/n))};
 export const EIXO_T=[0,259,0],EIXO_D=[1234,278,0];
@@ -44,7 +45,7 @@ const furos=(c,r,z,s)=>J(...Array.from({length:18},(_,i)=>{const g=(i+.5)/18*TAU
 /* combi: freio que divide a força entre as rodas (três cabos na frente). preto: garfo e escape pretos, como na 2025 */
 export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false,medida={},troca={}}){
   /* medida: o que muda de lugar na Pop 100. mexe(id) devolve a função que leva a peça da 110 para o lugar dela; troca tem as peças refeitas (null tira a peça) */
-  const G={pivo:[474,252],amort:[[126,592,110],[40,290,106]],motor:[641,252,'motor-modelo-110.js'],pinhao:[541,257],mexe:()=>null,...medida};
+  const G={pivo:[474,252],amort:[[126,592,110],[40,290,106]],motor:[641,252,'motor-modelo-110.js'],pinhao:[541,257],ar:[[714,390,0],[690,391,0],[660,402,0],[610,430,0],[540,476,0]],saida:[821,222],mexe:()=>null,...medida};
   const out=[],add=(id,mat,m,a)=>{if(id in troca)return;const f=G.mexe(id);out.push(poe('r_'+id,mat,f?m.move(f):m,a))},D=EIXO_D,T=EIXO_T,F0=Object.fromEntries(fundo110().pecas.map(p=>[p[0],p]));
   const copia=(de,mat,a)=>add(de.slice(2),mat||F0[de][1],F0[de][2],a||F0[de][3]);
 
@@ -109,11 +110,11 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
 
   /* ---------- Quadro e o que fica debaixo do banco ---------- */
   copia('f_quadro');copia('f_tanque','preto');copia('f_caixa_bateria');
-  /* caixa preta do ar, em cima do corpo de injeção */
-  {const f={a:[700,428],b:[752,446],c:[796,430],d:[800,392],e:[770,366],g:[716,372]},P={},F=[],k=Object.keys(f);for(const n of k){P[n+'0']=[...f[n],0];P[n+'1']=[...f[n],36];P[n+'2']=[mix(f[n][0],748,.28),mix(f[n][1],405,.28),52]}
-   k.forEach((n,i)=>{const m=k[(i+1)%6];F.push([n+'0',m+'0',m+'1',n+'1'],[n+'1',m+'1',m+'2',n+'2'])});F.push(['a2','b2','c2','d2'],['a2','d2','e2','g2']);
-   add('caixa_ar','preto_fosco',casco({pontos:P,faces:F,espelha:true,nivel:3,aba:0,fio:0,fora:p=>[p[0]-748,p[1]-405,p[2]],vincos:[[[...k.map(n=>n+'1'),'a1'],2],[[...k.map(n=>n+'2'),'a2'],2]]}),36);
-   add('mangueira_ar','borracha',J(tubo([[716,410,0],[660,436,0],[600,456,0],[540,476,0]],24,{lados:22,passo:8}),...Array.from({length:9},(_,i)=>torno([mix(690,570,i/8),mix(423,467,i/8),0],[-.94,.34,0],[[22,-3],[27,0],[22,3]],24))),40)}
+  /* mangueira sanfonada, do carburador ou do corpo de injeção até a caixa do filtro */
+  {const L=G.ar,c=[0,1].map(e=>curva(L.map((q,i)=>[i/(L.length-1),q[e]]))),em=t=>[c[0](t),c[1](t),0],m=[tubo(Array.from({length:30},(_,i)=>em(i/29)),22,{lados:28,passo:99})];
+   for(let i=0;i<13;i++){const t=.16+i*.06;m.push(torno(em(t),uni(sub(em(t+.02),em(t-.02))),[[21,-4],[26,-1.4],[26,1.4],[21,4]],32))}
+   m.push(torno(em(.05),uni(sub(em(.07),em(.03))),[[21,-6],[25,-5],[25,5],[21,6]],32));
+   poe('r_mangueira_ar','borracha',J(...m),40);poe('r_bracadeira_ar','zinco',torno(em(.05),uni(sub(em(.07),em(.03))),[[25,-3.5],[26,-3],[26,3],[25,3.5]],36),40)}
   add('miolo','preto_fosco',J(placa([...(medida.topoMiolo||[[700,560],[930,820],[1010,840]]),[1060,700],[930,560],[800,470],[660,490]],-46,46,{ch:12}),placa([[300,600],[640,570],[660,470],[560,440],[420,470],[300,520]],-52,52,{ch:12}),...(novo?[placa([[430,470],[650,480],[668,430],[640,386],[560,350],[486,350],[440,400]],-46,46,{ch:10})]:[])),36);
   if(novo)add('fiacao','borracha',J(tubo([[600,470,58],[592,420,66],[606,376,62],[616,350,50],[618,322,40]],3.2,{lados:8,passo:8}),tubo([[560,470,62],[530,420,72],[520,370,86],[536,336,98]],3.6,{lados:8,passo:8}),tubo([[690,450,54],[682,416,60],[694,390,46],[716,386,20]],3,{lados:8,passo:8})),60);
   /* capa de dentro da frente: une a lateral à coluna, com a buzina redonda e a trava da chave */
@@ -147,8 +148,16 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
     add('corrente','aco_escuro',co,30)}
 
   /* ---------- Motor ---------- */
-  const pecasMotor=motor(...G.motor).filter(p=>!/pedal$|pedal_partida/.test(p.id)&&(p.id='r_'+p.id.replace(/^r_/,''),true)).filter(p=>!(/^r_motor_(vela|cilindro|cabecote|tampa_lateral$|tampa_cabecote|porca_cab|parafuso_lat|parafuso_limitador|isolador)/.test(p.id)));
-  topoMotor(G.motor,{frente:novo?1:.9}).forEach(([id,...p])=>out.push(poe('r_'+id,...p)));
+  /* o motor é o da área Motor do site, só com o que se vê por fora; os pedais são os da moto, medidos nas fotos */
+  const matMotor=id=>/^tampa_pinhao|^tampa_acelerador/.test(id)?'preto_fosco':/^sensor_(ox|temp)|^gerador_pulsos/.test(id)?'preto':/^(tampa_(dir|esq)|tampa_lateral)/.test(id)?'fundido_liso':G.matMotor?.(id);
+  let pecasMotor=motorDeFora(...G.motor,{tira:novo?/^pedal|^parafusos_pinhao/:/^pedal/,mat:matMotor});
+  if(novo){ /* até 2024 o motor é o de 2016, igual ao da área Motor; em 2025 mudam cilindro, cabeçote e tampas, e entra o motor de partida */
+    const TOPO=/^r_motor_(cilindro|cabecote|tampa_cabecote|vela|cachimbo|cabo_vela|junta_c|junta_tampa|parafuso_tampa|protetor_|paraf_protetor|sensor_ox|sensor_temp|abracadeira|parafuso_lat|tampa_dir$|parafusos_tampa_dir$)/;
+    pecasMotor=pecasMotor.map(p=>TOPO.test(p.id)?{...p,id:p.id+'_v16'}:p);
+    pecasMotor.push(...[...motorDeFora(G.motor[0],G.motor[1],'motor-modelo-100.js',{tira:/^pedal/,mat:matMotor}).filter(p=>/_(tampa_dir|parafusos_tampa_dir)$/.test(p.id)),...motorDeFora(G.motor[0],G.motor[1],'motor-modelo-125.js',{so:/^motor_partida/,mat:()=>'fundido_liso'})].map(p=>({...p,id:p.id+'_v25'})));
+    topoMotor(G.motor).forEach(([id,...p])=>poe('r_'+id+'_v25',...p));
+    {const [x,y]=G.motor,K=[0,0,-1],o=[x,y,-138];poe('r_motor_tampa_lisa_v25','fundido_liso',J(torno(o,K,[[58,-10],[58,0],[56.5,5],[52,10],[45,13.5],[38,15],[36.6,14.6],[36,11.6],[21,11.2],[20.4,10.6],[20.4,8]],80),torno([x+15,y+33,-138],K,[[16.5,0],[14.5,12],[13,20],[12.4,21],[10,21],[9.6,15],[0,15]],40)),30);
+      poe('r_motor_tampa_centro_v25','aco_escuro',torno(o,K,[[20,8],[20,11.6],[19.2,12.4],[0,12.4]],60),30);poe('r_motor_tampa_sextavado_v25','furo',torno([x,y,-150.4],K,[[6,0],[6,.3],[0,.3]],6),30);poe('r_motor_tampa_bujao_v25','zinco',parafuso([x+15,y+33,-153],K,5,4),30)}}
 
   /* ---------- Escapamento com o protetor de dois rasgos ---------- */
   const v16=novo?'_v16':'';
@@ -159,9 +168,12 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
       em=(u,g,f)=>{const p=X(u),r=R(u)+f;return [p[0]+r*Math.sin(g)*.13,p[1]+r*Math.sin(g),p[2]+r*Math.cos(g)*.95]};
     const f=X(735),G=Math.PI/180;
     add('escape_v25','escape_pop',J(grade((s,t)=>em(mix(140,735,s),t*TAU,0),60,40,{tampa:true}),torno(X(140),[-.99,.12,0],[[52,-3],[52,2],[47,8],[34,14],[18,16],[18,4],[0,4]],40),torno(X(440),[.985,-.17,0],[[47,-3],[51,-2],[51,2],[47,3]],40),
-      tubo([f,[600,132,106],[640,132,92],[668,138,78]],16,{lados:24,passo:8}),tubo(aneis([660,137,80],[868,150,34],8),q=>curva([[0,16],[.1,22],[.17,29],[.8,29],[.88,25],[.95,16],[1,7]])(q),{lados:32,passo:99}),
-      placa([[842,132],[872,136],[912,152,1],[914,158,1],[880,164],[846,162]],28,38,{passo:12,ch:2}),
-      tubo([[838,150,42],[836,176,24],[826,206,6],[821,236,0]],13,{lados:20,passo:6})),44);
+      tubo([f,[600,132,106],[640,132,92],[668,138,78]],16,{lados:24,passo:8}),...(()=>{ /* pela foto 09-motor-e-saia-2025: o cano desce do cabeçote, faz a curva para a frente e entra num bico chato, que volta para a panela; o bico tem uma emenda em volta */
+        const A=[660,137,80],B=[862,152,-12],pan=tubo(aneis(A,B,24),q=>curva([[0,16],[.04,17],[.2,27],[.225,29],[.25,28.4],[.27,29],[.86,29],[.885,27.6],[1,15]])(q),{lados:44,passo:99}),
+          H=curva([[848,9],[856,13.5],[870,14],[890,12.5],[906,9.5],[914,5.5],[917,1]]),W=curva([[848,14],[858,28],[872,33],[892,31],[906,25],[914,16],[917,3]]),Z=curva([[848,-10],[866,5],[917,6]]),
+          bico=grade((u,t)=>{const x=917-69*(1-u)**1.6,g=t*TAU,c=Math.cos(g),d=Math.sin(g);return [x,152+H(x)*Math.sign(d)*Math.abs(d)**.8,Z(x)+W(x)*Math.sign(c)*Math.abs(c)**.8]},34,48),
+          borda=grade((u,t)=>{const x=mix(862,919,u),k=t*4,w=W(Math.min(917,x))+2.6;return [x,152+(k<1||k>3?-1.3:1.3),Z(Math.min(917,x))+(k<2&&k>=1||k<1?1:-1)*0+mix(-w,w,k<1?k:k<2?1:k<3?3-k:0)]},26,4);
+        return [pan,bico,borda,tubo([[821,236,0],[821,216,1],[823,197,10],[830,178,22],[843,163,27],[858,155,25],[876,152,20]],13,{lados:26,passo:4}),torno([866,153.4,22],uni([1,-.12,-.2]),[[13,-3],[15.4,-2],[15.4,2],[13,3]],28)]})()),44);
     /* protetor, com o contorno da peça solta (61, original): x de trás para a frente e v de baixo para cima, em mm de foto. Lado plano, quina e aba de cima virada para dentro,
        recorte no meio da borda de cima, ponta que passa por cima do abafador atrás e uma ponteira separada na frente */
     const E=.9,ln=l=>x=>{let i=0;while(i<l.length-2&&l[i+1][0]<x)i++;return mix(l[i][1],l[i+1][1],lim((x-l[i][0])/(l[i+1][0]-l[i][0])))},
@@ -172,7 +184,8 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
     add('protetor_escape_v25','alca',J(folha(0,535,cima,0,26),folha(528,705,ln([[528,50],[690,36],[705,24]]),-3.5,0,40)),28);
     add('paraf_protetor_v25','zinco',J(...[113,355].map(x=>{const o=sec(x,27,1),n=uni([0,.1,.99]);return J(torno(o,n,[[13.5,1.2],[13,1.4],[12,-2],[11,-3],[10.5,0],[9,1.6],[0,1.6]],32),allen(soma(o,n,1.7),n,4.5))})),36);
   }
-  add('flange_escape','preto',J(caixa([821,192,0],[44,10,40],4),parafuso([836,186,0],[0,-1,0],8,12)),36);
+  {const [x,y]=G.saida;add('flange_escape','preto',J(placa(contorno([[-34,-10],[-34,10],[-16,21],[16,21],[34,10],[34,-10],[16,-21],[-16,-21]],5),0,8,{passo:14,ch:1.4}).move(q=>[x+q[1],y+q[2]-6,q[0]]),torno([x,y-5,0],[0,-1,0],[[19,0],[19,4],[15,9]],32)),36);
+   add('paraf_flange_escape','zinco',J(...LD.map(s=>J(cil([x,y+16,25*s],[x,y-22,25*s],3.4,14),parafuso([x,y-6,25*s],[0,-1,0],7,8)))),36)}
 
   /* ---------- Pedais, pedaleiras e descanso ---------- */
   add('barra_pedaleira','preto_brilho',J(tubo([[566,226,168],[562,196,160],[566,150,138],[572,136,90],[572,134,0],[572,136,-90],[570,160,-138],[572,200,-160],[574,222,-168]],9,{lados:14,passo:6}),placa([[540,150,1],[610,150,1],[604,134],[546,134]],-70,70,{ch:3})),50);

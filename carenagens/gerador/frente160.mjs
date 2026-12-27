@@ -7,7 +7,8 @@ const TAU=2*Math.PI,LD=[1,-1],Zd=[0,0,1];
 const J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m};
 /* Anel de revolução: raio de dentro e de fora, do começo ao fim no eixo */
 const anel=(o,d,ri,re,a,b,ch=.6,n=48)=>torno(o,d,[[ri,a+ch],[ri+ch,a],[re-ch,a],[re,a+ch],[re,b-ch],[re-ch,b],[ri+ch,b],[ri,b-ch],[ri,a+ch]],n);
-export function frente160(){
+/* yCabo: altura da ponta do ajustador do cabo da embreagem, no motor */
+export function frente160(yCabo=505){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]),lado=(id,s)=>id+(s>0?'_d':'_e');
   /* t: ao longo da bengala, de cima para baixo; o: para a frente; z: para a direita */
   const fa=[995,988],fb=[1200,574],fd=uni([fb[0]-fa[0],fb[1]-fa[1],0]),fn=[-fd[1],fd[0]],F=(t,o=0,z=0)=>[fa[0]+fd[0]*t+fn[0]*o,fa[1]+fd[1]*t+fn[1]*o,z],cima=[-fd[0],-fd[1],0],T1=Math.hypot(fb[0]-fa[0],fb[1]-fa[1]);
@@ -137,7 +138,7 @@ export function frente160(){
     const ac=(a,k)=>tubo([lc(a),soma(lc(a),k?[16,14,-4]:[8,18,-4]),[k?905:895,1186+k*8,170],[985,1190+k*10,118],[1040,1165+k*10,70],[1052,1100,48+k*8],[1020,1000,44+k*9],[968,905,46+k*9],[930,800,48+k*8],[905,700,46+k*6],G(968,742-k*12,50)],3.4,{lados:10});
     add('cabo_acelerador_a','borracha',ac([9,34,-4],0),70);add('cabo_acelerador_b','borracha',ac([22,26,-4],1),70);
     const lm=p=>soma(soma(soma(base(-1,-58),dg(-1),p[2]),[1,0,0],p[0]),[0,1,0],p[1]);
-    add('cabo_embreagem','borracha',tubo([lm([33,-7,-34]),lm([42,-4,-70]),[928,1122,-100],[966,1072,-66],[980,1000,-52],[978,880,-44],...em([[1190,560,10],[1150,640,75],[1146,790,88],[1130,850,96],[1090,858,104],[1040,846,106]])],3.8,{lados:10}),70)}
+    add('cabo_embreagem','borracha',tubo([lm([33,-7,-34]),lm([42,-4,-70]),[928,1122,-100],[966,1072,-66],[980,1000,-52],[978,880,-44],...em([[1190,560,10],[1150,640,75],[1146,790,88],[1130,850,96]]),[866,yCabo-2,86],[832,yCabo,66],[792,yCabo,57.5]],3.8,{lados:10}),70)}
 
   /* ================= Painel e chave ================= */
   {const X0=[1010,1118],pq=-.80,pl=(x,y,z)=>[X0[0]+x*Math.cos(pq)-y*Math.sin(pq),X0[1]+x*Math.sin(pq)+y*Math.cos(pq),z],de=m=>m.move(p=>pl(-p[2],p[1],p[0]));
