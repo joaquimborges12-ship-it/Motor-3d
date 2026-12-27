@@ -2,9 +2,9 @@
 import {tubo,placa,grade,torno,contorno,cil,parafuso,mix,suave,curva} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {J,pts,trilho} from './plasticos-pop110.mjs';
-const corpo=/^(quadro|tanque|caixa_bateria|miolo|caixa_ar|mangueira_ar|chapa_buzina|buzina|banco_apoio)/,maos=/^(guidao|manopla|comando|botoes|suporte_manete|manete|espelho_[de]|vidro)/;
+const corpo=/^(quadro|tanque|caixa_bateria|miolo|chapa_buzina|buzina|banco_apoio)/,maos=/^(guidao|manopla|comando|botoes|suporte_manete|manete|espelho_[de]|vidro)/;
 const doCorpo=([x,y,z])=>{const k=1-suave(760,1000,x);return [x-20*k,y+24*k,z]},dasMaos=([x,y,z])=>{const k=suave(840,960,y);return [x-22*k,y+34*k,z]};
-const eixoEsc=curva([[-190,30],[-60,34],[135,34],[300,30],[430,26],[620,16],[760,8],[840,2]]),doEscape=([x,y,z])=>{const X=-190+(x+158)*1.036;return [X,y+eixoEsc(X),z]};
+const eixoEsc=curva([[-190,30],[-60,34],[135,34],[300,30],[430,26],[620,16],[760,8],[840,2]]),doEscape=([x,y,z])=>{const X=-190+(x+158)*1.036,k=suave(165,236,y)*suave(760,790,x);return [X-13*k,y+eixoEsc(X)+12*k,z]};
 /* Protetor cromado comprido: cobre só a face de fora do abafador, que aparece preto por cima, com três rasgos e a ponta caindo na frente. Medidas da foto de estúdio, antes de ir para o lugar */
 const cyE=curva([[-160,266],[-40,253],[80,236],[200,213],[320,197],[440,173],[500,162]]),raioE=curva([[-160,52],[-40,51],[80,48.5],[200,44],[320,40],[440,27],[500,21]]),czE=curva([[-160,122],[200,119],[440,117],[500,116]]),GR=Math.PI/180;
 const naPele=(x,g,f)=>{const r=raioE(x)+f;return doEscape([x+r*Math.sin(g*GR)*.13,cyE(x)+r*Math.sin(g*GR),czE(x)+r*Math.cos(g*GR)*.97])};
@@ -28,7 +28,7 @@ function capa(){
     placa([[-114,326,1],[-60,346],[60,374],[180,390],[300,388],[420,384],[470,372],[474,318],[440,300],[300,300],[180,302],[60,308],[-40,316]],-104,-72,{passo:9,ch:6}),
     placa([[180,382],[440,376],[440,316],[180,318]],-107,-101,{passo:12,ch:3}),parafuso([262,344,-106],[0,0,-1],7,5));
 }
-export const pop100=()=>({combi:false,medida:{caboFim:[[965,735,-50],[915,765,-46],[870,790,-44]],pivo:[433,298],amort:[[108,612,118],[14,296,106]],motor:[640,282,'motor-modelo-100.js'],pinhao:[540,287],
+export const pop100=()=>({combi:false,medida:{caboFim:[[965,735,-50],[915,765,-46],[870,790,-44]],pivo:[433,298],amort:[[108,612,118],[14,296,106]],motor:[640,282,'motor-modelo-100.js'],pinhao:[540,287],ar:[[694,422,0],[674,423,0],[642,436,0],[596,462,0],[530,500,0]],saida:[812,250],
   /* chapa da buzina menor, para não atravessar a saia do para-lama */
-  mexe:id=>/^chapa_buzina/.test(id)?p=>{const q=doCorpo(p);return [mix(920,q[0],q[0]>920?.3:.85),mix(481,q[1],.8),q[2]-3]}:/^buzina/.test(id)?p=>{const q=doCorpo(p);return [mix(920,q[0],.85),mix(481,q[1],.85),q[2]]}:corpo.test(id)?doCorpo:maos.test(id)?dasMaos:/escape/.test(id)&&id!=='flange_escape'?doEscape:id==='pedal_marcha'?doMotor:null},
+  mexe:id=>/^chapa_buzina/.test(id)?p=>{const q=doCorpo(p);return [mix(920,q[0],q[0]>920?.3:.85),mix(481,q[1],.8),q[2]-3]}:/^buzina/.test(id)?p=>{const q=doCorpo(p);return [mix(920,q[0],.85),mix(481,q[1],.85),q[2]]}:corpo.test(id)?doCorpo:maos.test(id)?dasMaos:/escape/.test(id)&&!/flange_escape/.test(id)?doEscape:id==='pedal_marcha'?doMotor:null},
   troca:{cabos:['borracha',J(...[1,-1].flatMap(s=>[[0,4.2],[1,3.4]].slice(0,s>0?2:1).map(([k,r])=>tubo([[818,978-k*6,(218-k*8)*s],[856,944-k*8,168*s],[868,894-k*6,(112-k*8)*s],[861,846,(66-k*8)*s],[861,808,(42-k*8)*s],[868,765,(34-k*8)*s]],r,{lados:10,passo:10})))),70],capa_corrente:null,para_barro:['preto_fosco',capa(),36],capa_interna_d:null,capa_interna_e:null,...(p=>({protetor_escape:['cromo',p.pele,32],protetor_rasgos:['preto_fosco',p.rasgos,40],paraf_protetor:['zinco',parafusosProtetor(),30]}))(protetorCromado())}});
