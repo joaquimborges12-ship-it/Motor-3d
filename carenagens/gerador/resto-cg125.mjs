@@ -70,7 +70,10 @@ export function resto125({poe}){
    add('farol_aro','preto_brilho',torno(o,x,[[82,-10],[89,-10],[91,-4],[91,4],[89,9],[85,12],[82,11],[80.5,6]],96),40);
    add('farol_lente','vidro',grade((s,t)=>{const r=82*s,g=t*TAU;return [1168+16*(1-s*s),866+r*Math.sin(g),r*Math.cos(g)]},14,96),60);
    /* espelho: caneluras em pé, com duas faixas deitadas, como na peça solta */
-   add('farol_refletor','polido',grade((s,t)=>{const r=mix(15,81,s),g=t*TAU,z=r*Math.cos(g),y=r*Math.sin(g),f=Math.abs(((z/13+20)%1)-.5)*2,h=Math.abs(y)<26&&Math.abs(z)>18?0:1;return [1113+50*s**2-(h?3.4*f*f*suave(0,.25,s)*(1-suave(.93,1,s)):2),866+y,z]},30,220),24);
+   /* refletor de facetas em pé: em cima, no meio e embaixo as tiras têm larguras e inclinações diferentes, como no farol de cristal */
+   {const m=[],fundo=(y,z)=>1111+50*(y*y+z*z)/6561,tira=(z0,z1,y0,y1,k)=>{const zc=(z0+z1)/2,lim=z=>Math.sqrt(Math.max(0,81*81-z*z));m.push(grade((s,t)=>{const z=mix(z0,z1,t),Y=lim(z),y=mix(Math.max(-Y,Math.min(Y,y0)),Math.max(-Y,Math.min(Y,y1)),s),u=t*2-1,b=Math.min(1,(1-Math.hypot(y,z)/81.5)*9);return [fundo(y,z)+(2.6*(1-u*u)+k*u)*Math.max(0,b),866+y,z]},16,6))};
+    const faixa=(y0,y1,n,dz)=>{for(let i=0;i<n;i++){const a=t=>{const q=-80.8+161.6*t;return q};const z0=a(i/n),z1=a((i+1)/n);tira(z0,z1,y0,y1,dz*(((i*7)%5)-2)*.9)}};
+    faixa(30,81,17,1);faixa(18,30,13,-.7);faixa(-16,18,21,.8);faixa(-81,-16,19,-1);add('farol_refletor','polido',J(...m),14)}
    add('farol_lampada','cromado',torno([1117,867,0],x,[[17,-6],[17,18],[15,24],[8,26],[0,26]],36),40);
    add('farol_paraf','inox',J(...LD.map(s=>parafuso([1101,867,97*s],[0,0,s],8,6))),34);
    /* aranha: orelha de chapa que sai do garfo de cada lado e o arame de cima */
