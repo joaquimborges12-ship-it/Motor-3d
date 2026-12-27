@@ -3,7 +3,8 @@
 import {allen,curva,placa,torno,Malha,suave} from './geo.mjs';
 import {nova,grava,tanque} from './base.mjs';
 import {miolo150,traseira150} from './traseira150.mjs';
-import {aba13,bico13,oficina,tras13,VIDRO13,volta} from './plasticos150.mjs';
+import {oficina,tras13,VIDRO13,volta} from './plasticos150.mjs';
+import {aba13,bico13} from './plasticos-bros2013.mjs';
 import {paralama150} from './paralama-bros150.mjs';
 import {resto150} from './resto150.mjs';
 import {farol150} from './farol150.mjs';
@@ -18,16 +19,13 @@ const tq=tanque({de:359,ate:518,topo,baixo:curva([[359,253],[380,256],[405,262],
 {const c=G(443,166);poe('tampa_tanque','metal',new Malha().junta(torno([c[0],c[1]+1,0],[-.03,1,0],[[0,9],[17,9],[18,8],[37,8],[40.5,6],[41.5,2],[48,2],[50,.5],[50,-9]],56)))}
 /* ---------- Plásticos ---------- */
 const uv=volta(G,470,220),P=oficina(G,uv);
-/* a aba nunca entra no tanque: cada ponto fica pelo menos 9 mm para fora dele */
-/* na foto a ponta da frente fica 28 mm mais alta e 14 mais à frente do que G dá; as pontas de trás e de baixo não mudam */
-const ponta=(u,v)=>{const w=suave(430,541,u)*Math.max(0,Math.min(1,1-(v-231)/65));return [u+4.5*w,v-9*w]};
-const foraDoTanque=(u0,v0,z)=>{const [u,v]=ponta(u0,v0);if(u>=518)return G(u,v,z);const t=tq.z(u,v)+9,h=Math.max(0,14-Math.abs(z-t));return G(u,v,Math.max(z,t)+h*h/56*suave(518,500,u))};
-const uvAba=volta((u,v,z)=>G(...ponta(u,v),z),470,220);
-par('aba','pintura',aba13(oficina(foraDoTanque,uvAba)).junta(allen(foraDoTanque(416,187,100),[0,0,1],7)),42);
+/* a aba nunca entra no tanque: cada ponto fica pelo menos 7 mm para fora dele */
+const fora=p=>{const [u,v]=uv(p);if(u>=518||u<360)return p;const t=tq.z(u,v)+7,h=Math.max(0,14-Math.abs(p[2]-t));return Number.isFinite(t)?[p[0],p[1],Math.max(p[2],t)+h*h/56*suave(518,500,u)]:p};
+par('aba','pintura',aba13({uv}).move(fora).junta(allen(fora([733,932,146]),[0,.25,.97],7)),42);
 /* avesso preto e fosco, e uma parede escura no fundo da boca da aba */
-{const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-5.6]},uvAba);par('forro_aba','preto_fosco',aba13((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
-{const l=[[478,232],[496,226],[506,243],[486,268],[472,280],[467,270]].map(([u,v])=>G(...ponta(u,v),115).slice(0,2)),m=new Malha();for(const [a,b] of [[76,118],[-118,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
-poe('bico','bico',bico13(P),42);
+par('forro_aba','preto_fosco',aba13({aba:.6}).move(p=>{const q=fora(p);return [q[0],q[1],q[2]-5.6]}),42);
+{const l=[[480,231],[498,223],[508,238],[487,266],[472,280],[467,270]].map(([u,v])=>G(u,v,115).slice(0,2)),m=new Malha();for(const [a,b] of [[76,112],[-112,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
+poe('bico','bico',bico13({uv}),42);
 farol150({poe,F:G,...VIDRO13});
 {const [t,pf]=tras13(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
 poe('paralama_dianteiro','pintura2',paralama150(2013),36);
