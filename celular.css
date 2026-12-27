@@ -1,0 +1,72 @@
+/* Celular, nas telas de dentro do Motor: o 3D com a maior parte da tela. As mesmas medidas de MOTO.EM_PE e MOTO.DEITADO (moto.js).
+   A tela Ligar o motor tem o próprio arranjo em comandos.css. */
+.nome-cima{display:none}
+@media (max-width:759px) and (orientation:portrait),(max-height:480px) and (orientation:landscape){
+  /* Por cima do 3D: voltar e o nome à esquerda, Recentrar só com o desenho à direita, a dica numa linha */
+  .palco>.volta-topo:not([hidden]){position:absolute;z-index:3;left:4px;top:2px;width:auto;max-width:calc(100% - 64px);padding:0 10px 0 4px;border:0;font-size:15px;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9}
+  .palco>.volta-topo svg{width:22px;height:22px}
+  .palco>.volta-topo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body:not([data-tela=func]) .recentrar,[data-tela=desmontar] .dz-escolhida .recentrar{z-index:3;top:4px;right:4px;bottom:auto;display:grid;place-items:center;width:44px;padding:0}
+  .recentrar span{display:none}
+  .recentrar .icone{display:inline}
+  body:is([data-tela],[data-tela=pecas]) .dica{left:8px;bottom:8px;max-width:calc(100% - 16px);margin:0}
+  [data-tela=injecao] .aviso-fase{display:none}
+  .nomes3d.estreito .nome-tocado:not([hidden]){bottom:8px;max-width:calc(100% - 32px)}
+  /* Peça aberta: só o nome em cima; a função e a localização abrem o painel */
+  [data-tela=pecas] .nome-cima{display:block;position:absolute;z-index:2;left:16px;top:8px;max-width:calc(100% - 72px);font:600 var(--t-sobre)/1.15 var(--titulo);pointer-events:none}
+  [data-tela=pecas] .volta-topo:not([hidden])~.nome-cima{top:46px}
+  [data-tela=pecas] .palco:not(#x){display:block}
+  .partes[data-tela=pecas] .palco:not(#x){display:none}
+  [data-tela=pecas] #cena{position:absolute;height:100%}
+  [data-tela=pecas] .peca-modo{position:absolute;z-index:2;left:0;bottom:0;padding:0 16px 4px}
+  #p-conjunto .peca-ficha{min-height:0;padding:0}
+  #p-conjunto #p-nome{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #p-conjunto .p-local{margin-top:0}
+  #p-conjunto{grid-template-columns:minmax(0,1fr)}
+  #p-abas{gap:16px}
+  /* Boa e Gasta ficam abaixo do voltar */
+  .c-dupla[data-tela=cliente] .c-faixa strong{padding:48px 16px 0;font-size:18px}
+  [data-tela=cliente]:not(.partes) .c-modo{left:4px;bottom:4px}
+  .treino-pede{max-width:calc(100% - 72px)}
+  .volta-topo:not([hidden])~.treino-pede{top:46px}
+  body[data-tela=explodida] .dica{bottom:50px}
+  /* Alvos de toque do tamanho do dedo */
+  #painel-tempos input[type=range]{height:40px}
+  .ficha a{display:inline-block;padding:11px 0;margin:-11px 0}
+  /* O nome do serviço é uma linha pequena, junto da barra */
+  .passo:not(.passo-lista)>.volta+h2{margin:0 0 -4px;font-size:14.5px;font-weight:500;color:var(--tinta2)}
+  .passo:not(.passo-lista) .p-barra{height:4px}
+}
+@media (max-width:759px) and (orientation:portrait){
+  body:is([data-tela=desmontar],[data-tela=explodida]) .palco{height:60svh}
+  body:is([data-tela=injecao],[data-tela=tempos]) .palco{height:54svh}
+  body:is([data-tela=pecas],[data-tela=passo]:not(.partes)) .palco{height:52svh;min-height:260px}
+  body:is([data-tela=diagnostico],[data-tela=cliente],[data-tela=treino]) .palco{height:50svh}
+  /* Durante o serviço, só Voltar e Começar no pé */
+  body[data-tela=passo]:not(.partes){padding-bottom:env(safe-area-inset-bottom)}
+  body[data-tela=passo]:not(.partes) .pe{display:none}
+  body[data-tela=passo]:not(.partes) .painel{padding-bottom:0}
+  body[data-tela=passo]:not(.partes) .p-nav{bottom:0;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+}
+/* Deitado: o 3D na altura toda à esquerda, o painel rolando à direita, tudo numa linha no topo e sem a barra de baixo */
+@media (max-height:480px) and (orientation:landscape){
+  body:not([data-tela=inicio],[data-tela=escolha]){padding-bottom:0}
+  body:not([data-tela=inicio],[data-tela=escolha]) .topo{flex-wrap:nowrap;align-content:center;height:48px;gap:20px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  body:not([data-tela=inicio],[data-tela=escolha]) :is(.logo,.pe,.lado){display:none}
+  body:not([data-tela=inicio],[data-tela=escolha]) .areas{order:0;flex:none;height:48px}
+  body:not([data-tela=inicio],[data-tela=escolha]) #tudo-topo{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:600 15px/1 var(--titulo)}
+  #tudo-topo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+  body #conteudo{margin-left:0}
+  body:not(.partes,[data-tela=func]) main{display:grid;flex:none;grid-template:minmax(0,1fr)/minmax(0,1fr) calc(340px + env(safe-area-inset-right));height:calc(100svh - 48px)}
+  body:not(.partes) .palco:not(#x){position:relative;height:auto;min-height:0}
+  body:not(.partes,[data-tela=func]) .painel{overflow-y:auto;padding:16px calc(16px + env(safe-area-inset-right)) 24px 16px;border-left:1px solid var(--linha)}
+  .palco>.volta-topo:not([hidden]){left:calc(4px + env(safe-area-inset-left))}
+  body[data-tela=passo]:not(.partes) .painel{padding-bottom:0}
+  body[data-tela=passo]:not(.partes) .p-nav{bottom:0;margin:0 -16px;padding:8px 16px calc(8px + env(safe-area-inset-bottom))}
+  #menu{width:calc(100vw - 20px);max-width:none;max-height:calc(100svh - 20px);padding:14px;border:0}
+  #menu .funcoes{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px}
+  #menu .funcoes button{grid-column:span 1!important;flex-direction:column;align-items:stretch;gap:0;margin:0;border:0}
+  #menu .funcoes img{width:100%;height:84px!important;padding:8px;background:var(--palco)}
+  #menu .funcoes strong{font-size:14.5px!important}
+  #menu .funcoes small{display:none}
+}
