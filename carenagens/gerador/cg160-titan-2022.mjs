@@ -4,7 +4,7 @@ import {nova,grava} from './base.mjs';
 import {allen} from './geo.mjs';
 import {restoCG} from './resto-cg.mjs';
 import {plasticosTitan160,restoTitan160} from './plasticos-titan160.mjs';
-import {paralama22,aba22,abaPreta22,aranha22,furosBaixo22,janelaRabeta22,rabeta22,rabetaCentral22,tampaBaixo22,tampaLateral22,bolha22,copoPisca22,lateralFarol22,noFarol22,painelFarol22} from './plasticos-titan2022.mjs';
+import {capaCorrente22,paralama22,aba22,abaPreta22,aranha22,furosBaixo22,janelaRabeta22,rabeta22,rabetaCentral22,tampaBaixo22,tampaLateral22,bolha22,copoPisca22,lateralFarol22,noFarol22,painelFarol22} from './plasticos-titan2022.mjs';
 const {pecas,poe,par,solta}=nova();
 /* as peças refeitas entram no lugar das antigas */
 const NOVAS=/^(paralama_dianteiro|bolha|lateral_farol|aranha|aba|aba_interna|vao_aba|tampa_lateral|tampa_lateral_b|paraf_lateral|rabeta|rabeta_central)$/,menos=f=>(id,...r)=>NOVAS.test(id)||f(id,...r);
@@ -14,5 +14,7 @@ par('tampa_lateral','lateral',tampaLateral22(),18);const baixo=tampaBaixo22();pa
 /* o farol e os piscas da frente seguem a carenagem nova */
 const frente=restoTitan160((id,mat,m,a)=>/^r_janela_rabeta/.test(id)?solta(id,'plastico_tras',/-1$/.test(id)?janelaRabeta22().espelhada():janelaRabeta22(),a):/^r_farol_/.test(id)?solta(id,id==='r_farol_refletor'?'visor_refletor_fan':mat,noFarol22(m),a):/^r_pisca.*_diant/.test(id)?solta(id,mat,m.move(p=>[p[0]+4,p[1]-1,p[2]-Math.sign(p[2])*32]),a):solta(id,mat,m,a));
 for(const s of [1,-1]){const e=m=>s>0?m:m.espelhada();frente.push(solta('r_furos_baixo'+s,'furo',e(furosBaixo22(baixo)),30),solta('r_copo_pisca'+s,'preto',e(copoPisca22()),40),solta('r_painel_farol'+s,'plastico',e(painelFarol22()),30))}
-pecas.push(...restoCG({poe:solta,sem:/^(caixa_ar|janela_ar|capa_quadro)$/}),...frente);
+/* capa da corrente: prata na branca e preta, preta nas outras */
+frente.push(solta('r_capa_corrente_es','escudo',capaCorrente22(),30),solta('r_capa_corrente_ex','preto',capaCorrente22(),30));
+pecas.push(...restoCG({poe:solta,sem:/^(caixa_ar|janela_ar|capa_quadro|capa_corrente)$/}),...frente);
 await grava('cg160-titan-2022',pecas,/^aba_[de]$|^tampa_lateral_[de]$/,true); // true: normais em 16 bits, para o brilho não sair serrilhado nas chapas lisas

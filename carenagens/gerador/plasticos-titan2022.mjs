@@ -224,3 +224,12 @@ export function paralama22({P,r}=pontosParalama()){
   const rolo=tubo(linha.map(i=>[s.v[i][0]+1.4,s.v[i][1]-2.2,s.v[i][2]]),2.7,{lados:12,passo:4});
   return new Malha().junta(m).junta(pele(m,2)).junta(rolo);
 }
+/* Capa da corrente do lado esquerdo: chapa facetada com a ponta comprida para trás e a perna que prende perto do eixo da roda */
+export function capaCorrente22(){
+  const B=[[470,440,3],[362,441],[215,446],[65,448],[-56,450],[-182,451,2],[-170,438,2],[-93,430],[-47,422,4],[-9,395,4],[-14,362,4],[-22,344,5],[-14,334,5],[6,334,5],[20,354,4],[29,378,4],[47,410,4],[56,402,4],[166,396,8],[238,352,8],[299,352],[372,366],[470,384,3]],L=contorno(B,5),z=-84,m=new Malha();
+  m.junta(chapa(L,[],z,z+3)).junta(tubo([...L,L[0]].map(p=>[p[0],p[1],z+.6]),2.1,{lados:8,passo:9}));
+  /* aba de cima, que passa por cima da corrente, e o miolo mais alto que faz o chanfro da borda */
+  m.junta(placa([[470,436],[215,442],[65,444],[-56,446],[-150,447],[-150,450],[-56,450],[65,448],[215,446],[470,440]],z+1,-48,{passo:14,ch:1}));
+  m.junta(placa(contorno([[462,428],[362,430],[215,434],[65,437],[-50,439],[-140,443],[-92,437],[-40,428],[2,398],[-3,362],[10,362],[34,410],[62,416],[172,410],[244,366],[299,364],[372,377],[462,394]],4),z-3,z+1,{passo:16,ch:2.4}));
+  return m.junta(torno([-4,346,z-1],[0,0,-1],[[8.5,0],[8.5,1.5],[6.4,2],[6.4,5.5],[5.4,6.4],[0,6.4]],24));
+}
