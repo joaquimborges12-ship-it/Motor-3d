@@ -148,10 +148,10 @@ export function retrovisor(add,s){
   add('espelho'+s,'espelho',grade((k,v)=>{const p=q(v);return E(p[0]*k*.95,p[1]*k*.95,.6)},1,N));
 }
 
-/* ---------- Tampa preta embaixo da lateral (83650 e 83750): A dobra comprida até a ponta da frente, V a quina do losango, a perna de trás com o apoio ---------- */
-const INFERIOR=`r0 270.3,479.4,172.9;t1 320.2,492.3,166.1;a0 377.9,487.1,161.6;t2 440.6,482.7,157.1;t3 511.8,472.3,145.1;t4 614.1,460.1,122.6;t5 681,400.9,117.6;tip 708.8,395.1,116.5;a1 470,459,167;a2 549,434,161;a3 634,404,142;a4 680,390,127;V 421,409,176;b1 489,424,169;m 345,420,171;cb 277,455,164;r 335,352,161;b3 386,281,146;p1 438,330,159;p2 455,250,139;i0 640,395,130;ia 688,384,116;i1 565,413,145;i2 505,400,144;i3 462,381,140;i4 449,350,138;leg1 262,318,154;leg2 240,345,154;leg3 281,394,158;cauda 238,466,156`;
-export const tampaInferior=()=>fina(INFERIOR,`r0 t1 m cb,t1 a0 V m,cb m r,m V p1 r,r p1 p2 b3,a0 a1 b1 V,a1 a2 b1,a0 t2 a1,t2 t3 a2 a1,t3 t4 a3 a2,t4 t5 a4 a3,t5 tip a4,a2 i1 i2 b1,b1 i2 i3 V,V i3 i4 p1,p1 i4 p2,a2 a3 i0 i1,a3 a4 ia i0,a4 tip ia,cb r leg3 cauda,r leg1 leg2 leg3`,
- [K('a0 a1 a2 a3 a4 tip',3),K('a2 b1',1.6),K('b1 V',3),K('V p1 p2',3),K('cb r',2)],{V:2,r0:2,tip:3,p2:3,b3:2,cb:3,r:2,leg1:3,leg2:3,leg3:2,cauda:3,i3:.6},{aba:4,fora:()=>[0,0,1]});
+/* ---------- Tampa preta embaixo da lateral (83650 e 83750): A dobra comprida até a ponta da frente, V a quina do losango, sem as orelhas de fixação, que ficam escondidas ---------- */
+const INFERIOR=`r0 270.3,479.4,172.9;t1 320.2,492.3,166.1;a0 377.9,487.1,161.6;t2 440.6,482.7,157.1;t3 511.8,472.3,145.1;t4 614.1,460.1,122.6;t5 681,400.9,117.6;tip 708.8,395.1,116.5;a1 470,459,167;a2 549,434,161;a3 634,404,142;a4 680,390,127;V 421,409,176;b1 489,424,169;m 345,420,171;cb 277,455,164;r 335,352,161;b3 386,281,146;p1 438,330,159;p2 455,250,139;i0 640,395,130;ia 688,384,116;i1 565,413,145;i2 505,400,144;i3 462,381,140;i4 449,350,138`;
+export const tampaInferior=()=>fina(INFERIOR,`r0 t1 m cb,t1 a0 V m,cb m r,m V p1 r,r p1 p2 b3,a0 a1 b1 V,a1 a2 b1,a0 t2 a1,t2 t3 a2 a1,t3 t4 a3 a2,t4 t5 a4 a3,t5 tip a4,a2 i1 i2 b1,b1 i2 i3 V,V i3 i4 p1,p1 i4 p2,a2 a3 i0 i1,a3 a4 ia i0,a4 tip ia`,
+ [K('a0 a1 a2 a3 a4 tip',3),K('a2 b1',1.6),K('b1 V',3),K('V p1 p2',3),K('cb r',2)],{V:2,r0:2,tip:3,p2:3,b3:2,cb:3,r:2,i3:.6},{aba:4,fora:()=>[0,0,1]});
 
 /* pontos prontos da borda do painel, para o protetor de pernas encostar nela */
 export const bordaPainel=()=>PONTO(painel(),nomesDe(PAINEL),'i0 i1 i2 i3 i4 i5 i6 i7 i8 i9 i10 i11 i12');

@@ -13,27 +13,31 @@ export const lenteTras=()=>fina(txt({...C,t:[-279,793,27],n0:[-253,752,0],n:[-24
 const cv=l=>[0,1,2].map(k=>curva(l.map(([t,p])=>[t,p[k]]))),MEIO=cv([[0,C.T0],[.5,[-252,751.5,0]],[1,C.B0]]),LADO=cv([[0,C.T1],[.62,C.W],[1,C.J]]);
 const noMeio=(u,v,f=0)=>{const a=Math.abs(u),c=MEIO.map(g=>g(v)),l=LADO.map(g=>g(v)),k=a**1.45;return [mix(c[0],l[0],k)+f,mix(c[1],l[1],k),l[2]*u]};
 /* Fundo vermelho em gomos compridos que acompanham a curva da borda de cima */
-const degrau=v=>{const d=v*5.2,f=d-Math.floor(d);return f<.72?4.2*(f/.72):4.2*(1-f)/.28};
-export const lanterna=()=>{const m=grade((s,t)=>noMeio((s*2-1)*.88,mix(.05,.97,t),9+degrau(t)),60,150);m.uv=m.v.map(([,y,z])=>[(z+80)/160,(y-706)/98]);return m};
+const degrau=v=>{if(v<.3)return 1.5+v*4;const d=(v-.3)/.7*3,f=d-Math.floor(d);return f<.85?3.4*(f/.85):3.4*(1-f)/.15};
+export const lanterna=()=>{const m=grade((s,t)=>noMeio((s*2-1)*.95,mix(.03,.98,t),7+degrau(t)),60,150);m.uv=m.v.map(([,y,z])=>[(z+80)/160,(y-706)/98]);return m};
 /* fecha o fundo por cima e pelos lados, embaixo da faixa clara */
-export const lanternaDentro=()=>{const m=new Malha();m.junta(grade((s,t)=>{const p=noMeio((s*2-1)*.88,.05,9);return [p[0]+30*t,p[1]+5*t,p[2]]},50,4));return m};
-export const ladosLanterna=()=>{const m=new Malha();m.junta(placa([[-190,748,1],[-130,748,1],[-130,790,1],[-205,790,1]],-50,50));for(const s of DOIS)m.junta(grade((a,b)=>{const p=[-186,mix(790,742,b),mix(54,60,b)],q=[-92,mix(770,704,b),mix(101,99,b)];return [0,1,2].map(k=>mix(p[k],q[k],a)*(k===2?s:1))},8,6)).junta(grade((a,t)=>{const p=noMeio(s*mix(.875,.985,t),mix(.02,.97,a),mix(8.5,16,t));return [p[0]+26*t,p[1]+2*t,p[2]]},50,6));return m};
+export const lanternaDentro=()=>{const m=new Malha();m.junta(grade((s,t)=>{const p=noMeio((s*2-1)*.95,.03,8);return [p[0]+30*t,p[1]+5*t,p[2]]},50,4));return m};
+/* prateleira preta entre a tampa e a lateral pintada */
+const PRATELEIRA=[[[-236,789,54],[-181,789,65],[-92,790,75]],[[-192,758,74],[-131,750,104],[-60,742,118]]];
+export const ladosLanterna=()=>{const m=new Malha(),L=PRATELEIRA.map(l=>[0,1,2].map(k=>curva(l.map((p,i)=>[i/2,p[k]]))));for(const s of DOIS)m.junta(grade((a,b)=>L[0].map((g,k)=>mix(g(a),L[1][k](a),b)*(k===2?s:1)),16,4));m.junta(placa([[-190,748,1],[-130,748,1],[-130,790,1],[-205,790,1]],-50,50));for(const s of DOIS)m.junta(grade((a,b)=>{const p=[-186,mix(790,742,b),mix(54,60,b)],q=[-92,mix(770,704,b),mix(101,99,b)];return [0,1,2].map(k=>mix(p[k],q[k],a)*(k===2?s:1))},8,6)).junta(grade((a,t)=>{const p=noMeio(s*mix(.945,.985,t),mix(.02,.97,a),mix(8,14,t));return [p[0]+26*t,p[1]+2*t,p[2]]},50,6));return m};
+/* faixa clara em V no alto do vidro */
+export const faixaV=()=>grade((a,b)=>noMeio((a*2-1)*.93,mix(.2,.29,b),2.5),40,3);
 /* As duas lanças claras que entram do pisca para dentro do vermelho */
 export const lancas=()=>{const m=new Malha();for(const s of DOIS)m.junta(grade((a,b)=>{const u=mix(.99,.5,a),h=(1-a)**.8*.13,v=.73+(b-.5)*2*h;return noMeio(s*u,v,3+7*Math.abs(b-.5)*2*(1-a))},24,8));return m};
 /* ---------- Pisca: plano do vidro, moldura preta fina, faixa lisa, serrilha de cima e refletor em quadros ---------- */
 const plano=(()=>{const a=C.V,n=cruz(sub(C.P,a),sub(C.H,a));return (y,z,f=0)=>[a[0]-(n[1]*(y-a[1])+n[2]*(z-a[2]))/n[0]+f,y,z]})();
-const entre=(p,q,y)=>mix(p[2],q[2],lim((y-p[1])/(q[1]-p[1]))),zDentro=y=>mix(101,93,lim((y-668)/62)),zFora=y=>(y>C.P[1]?entre(C.P,C.V,y):y>C.G[1]?entre(C.G,C.P,y):entre(C.H,C.G,y))-5;
+const entre=(p,q,y)=>mix(p[2],q[2],lim((y-p[1])/(q[1]-p[1]))),zFora=y=>(y>C.P[1]?entre(C.P,C.V,y):y>C.G[1]?entre(C.G,C.P,y):entre(C.H,C.G,y))-2.5;
+const zBeira=y=>(y>C.J[1]?mix(C.J[2],C.V[2],Math.min(1,(y-C.J[1])/(C.V[1]-C.J[1]))):entre(C.H,C.J,y))+2;
 const yTopo=z=>mix(C.V[1],C.P[1],(z-C.V[2])/(C.P[2]-C.V[2]));
 export const refletorTras=()=>{const m=new Malha(),Y=[671,682,694,706,718];
-  for(let j=0;j<4;j++)for(let i=0;i<3;i++)m.junta(grade((a,b)=>{const y=mix(Y[j],Y[j+1],b),e=mix(zDentro(y),Math.max(zDentro(y),zFora(y)),(i+a)/3),yy=Math.min(y,yTopo(e)-9);return plano(yy,e,7+9*Math.sin(Math.PI*a)*Math.sin(Math.PI*b)+(i%2?2:0))},10,8));
+  for(let j=0;j<4;j++)for(let i=0;i<5;i++)m.junta(grade((a,b)=>{const y=mix(Y[j],Y[j+1],b),d=zBeira(y),e=mix(d,Math.max(d,zFora(y)),(i+a)/5),yy=Math.min(y,yTopo(e)-5);return plano(yy,e,5+1.6*Math.sin(Math.PI*a)+8*Math.sin(Math.PI*b)**.8)},8,10));
   return m};
-export const serrilha=()=>grade((a,b)=>{const z=mix(94,150,a);return plano(yTopo(z)-3-6*b,z,5+3*b+.8*Math.sin(a*30*Math.PI*2))},300,4);
-export const faixaPisca=()=>grade((a,b)=>{const y=mix(669,731,b),j=y>C.J[1]?mix(C.J[2],C.V[2],(y-C.J[1])/(C.V[1]-C.J[1])):entre(C.H,C.J,y);return plano(y,mix(Math.min(j+3,zDentro(y)),zDentro(y),a),4+3*a)},12,30);
+export const serrilha=()=>grade((a,b)=>{const z=mix(80,154,a);return plano(yTopo(z)-1.5-6*b,z,5+3*b+.8*Math.sin(a*30*Math.PI*2))},240,2);
 export const lampadasPisca=()=>{const m=new Malha();for(const [y,z] of [[701,117],[689,120]])m.junta(grade((a,b)=>{const g=b*2*Math.PI,h=a*Math.PI/2;return plano(y+3*Math.cos(h)*Math.sin(g),z+6*Math.cos(h)*Math.cos(g),13-4*Math.sin(h))},8,24));return m};
-export const contornoPisca=()=>{const o=['V','P','G','H'].map(k=>C[k]),c=[0,1,2].map(k=>o.reduce((s,p)=>s+p[k],0)/4),q=o.map(p=>{const d=sub(c,p),n=norma(d);return p.map((x,k)=>x+d[k]/n*5+(k?0:4))});return tubo([...q,plano(712,68,4)],1.5,{lados:8,passo:4,fecha:true})};
+export const contornoPisca=()=>{const o=['V','P','G','H'].map(k=>C[k]),c=[0,1,2].map(k=>o.reduce((s,p)=>s+p[k],0)/4),q=o.map(p=>{const d=sub(c,p),n=norma(d);return p.map((x,k)=>x+d[k]/n*5+(k?0:4))});return tubo([...q,plano(712,68,4)],1.4,{lados:8,passo:4,fecha:true})};
 /* ---------- Tampa em cima da lanterna: facetada em seta, com a borda de trás em V e o bisel ---------- */
-export const tampaRabeta=()=>fina('r0 -274,800,0;r 0,0,0;r1 -238,793,55;k0 -270,809,0;k1 -237,803,57;a0 -200,824,0;a1 -186,817,59;c0 -110,831,0;c1 -105,824,72;s1 -178,789,95;d -131,769,123;c2 -88,797,112;c3 -60,761,137'.replace('r 0,0,0;',''),
- 'r0 r1 k1 k0,k0 k1 a1 a0,a0 a1 c1 c0,k1 s1 a1,r1 s1 k1,a1 s1 c2 c1,s1 d c3 c2',[K('k0 k1',2.6),K('k1 a1 c1',2.2),K('k1 s1',.6)],{r1:3,k1:1.5,c3:2,d:1},{espelha:true,meio:.7,aba:5,fora:()=>[-.2,1,.1]});
+export const tampaRabeta=()=>fina('r0 -274,800,0;r 0,0,0;r1 -238,793,55;k0 -270,809,0;k1 -237,803,57;a0 -200,824,0;a1 -186,818,60;c0 -110,831,0;c1 -105,826,66;s1 -180,791,66;c2 -92,794,76'.replace('r 0,0,0;',''),
+ 'r0 r1 k1 k0,k0 k1 a1 a0,a0 a1 c1 c0,k1 s1 a1,r1 s1 k1,a1 s1 c2 c1',[K('k0 k1',2.6),K('k1 a1 c1',2.2),K('k1 s1',.6),K('r0 k0 a0',1.6),K('s1 a1',.5)],{r1:3,k1:1.5,c2:2,s1:1},{espelha:true,meio:.7,aba:5,fora:()=>[-.2,1,.1]});
 /* ---------- Alça: lâmina larga e chata, deitada para fora, com a face de cima lisa e a beirada de fora em pé ---------- */
 const ALCA=[[0,[-181,829,101]],[.08,[-165,825,106]],[.28,[-118,808,121]],[.42,[-86,793,131]],[.62,[-35,776,143]],[.82,[10,757,152]],[1,[40,743,156]]];
 export function alca(){const m=new Malha(),c=[0,1,2].map(k=>curva(ALCA.map(([t,p])=>[t,p[k]]))),w=curva([[0,7],[.06,11.5],[.3,14],[.55,18],[.8,17],[.95,9],[1,3]]),h=curva([[0,4],[.1,5.5],[.5,6.5],[.85,6],[1,2.5]]),g=curva([[0,.75],[.3,.6],[.6,.42],[1,.35]]);

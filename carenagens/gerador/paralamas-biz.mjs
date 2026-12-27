@@ -37,12 +37,14 @@ export function paralamaLiso({meio,vinco,aresta,beira,tras,some=[.55,.8],bojo=.5
     fim=j=>R?fimR(j):j<=nt?[mix(T[0][0],T[1][0],(j/nt)**2),mix(T[0][1],T[1][1],(j/nt)**2),T[1][2]*j/nt]:(()=>{const t=(j-nt)/ns,q=T.slice(1);return [0,1,2].map(e=>mix(mix(q[0][e],q[1][e],t),mix(q[1][e],q[2][e],t),t))})(),
     /* cantos da aba arredondados: a borda de trás recua perto do canto de cima e do pé */
     redondo=a=>{const t=R?(a-J)/(nv-J):(a-nt)/ns,q=canto*Math.max(0,1-Math.abs(t)/.22)**2,r=canto*Math.max(0,(t-.78)/.22)**2;return Math.max(q,r)},
-    P=(i,j)=>{const a=Math.abs(j),p=i<nd?(()=>{const x=fim(a),y=corte(0,a),c=redondo(a),k=c+(1-c)*(R&&i===nd-1?.96:i/nd);return x.map((v,q)=>mix(v,y[q],k))})():corte(R&&i===nd+1?.0015:(i-nd)/nu,a);return j<0?[p[0],p[1],-p[2]]:p};
+    P=(i,j)=>{const a=Math.abs(j),p=i<nd?(()=>{const x=fim(a),y=corte(0,a),c=redondo(a),k=c+(1-c)*i/nd;return x.map((v,q)=>mix(v,y[q],k))})():corte((i-nd)/nu,a);return j<0?[p[0],p[1],-p[2]]:p};
   const ni=nd+nu,nj=2*nv+1,F=[];for(let i=0;i<=ni;i++)for(let j=-nv;j<=nv;j++)F.push(P(i,j));
   /* na ponta os vincos se desfazem: cada corte vai virando um arco só */
   if(!R)for(let i=nd;i<=ni;i++){const k=suave(.42,.9,(i-nd)/nu),v=Math.round(k*260);for(let r=0;r<v;r++){const o=F.slice(i*nj,i*nj+nj);for(let j=1;j<nj-1;j++)F[i*nj+j]=o[j].map((c,e)=>c*.5+(o[j-1][e]+o[j+1][e])*.25)}}
   /* na de 2025 a quina do lado tem raio: a aba é a continuação da mesma pele, não uma chapa colada */
   if(R)for(let i=0;i<=ni;i++)for(let r=0;r<raioQuina;r++){const o=F.slice(i*nj,i*nj+nj);for(const s of [-1,1])for(let q=J-7;q<=J+7;q++){const j=nv+s*q,k=.25*Math.min(1,(8-Math.abs(q-J))/4);F[i*nj+j]=o[j].map((c,e)=>c*(1-2*k)+(o[j-1][e]+o[j+1][e])*k)}}
+  /* o mesmo na quina em pé de trás da aba */
+  if(R)for(let r=0;r<raioQuina+1;r++){const o=F.slice(0,(nd+8)*nj);for(let i=nd-6;i<=nd+6;i++){const k=.25*Math.min(1,(7-Math.abs(i-nd))/4);for(let j=1;j<nj-1;j++)F[i*nj+j]=o[i*nj+j].map((c,e)=>c*(1-2*k)+(o[(i-1)*nj+j][e]+o[(i+1)*nj+j][e])*k)}}
   /* na de 2025 a última fileira é um arco só, que continua a beirada de baixo; a correção some aos poucos para trás */
   if(R){const c=C(1),e=E(1),a=E(.97),h=Math.hypot(...sub(e,a)),l=e[2]*.3,g=[c,[c[0],c[1],e[2]*.5],[0,1,2].map(x=>e[x]+(e[x]-a[x])/h*l),e],
       B=t=>{const w=1-t;return [0,1,2].map(x=>w*w*w*g[0][x]+3*w*w*t*g[1][x]+3*w*t*t*g[2][x]+t*t*t*g[3][x])},passo=q=>{const o=[0];for(let i=1;i<q.length;i++)o.push(o[i-1]+Math.hypot(...sub(q[i],q[i-1])));return o.map(v=>v/o.at(-1))},
