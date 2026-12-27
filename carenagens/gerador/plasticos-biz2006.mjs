@@ -7,16 +7,16 @@ import {espelho,capa,aro} from './farol.mjs';
 import {uvMm,D,alt,peca,K,L,pts,abre,alisa,dobra2,FR} from './plasticos-biz.mjs';
 const junta=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},beira=l=>[0,1,2].map(c=>curva(l.map((p,i)=>[i/(l.length-1),p[c]]))),na=(b,s)=>b.map(f=>f(s));
 
-/* ---------- Bico pintado: capô com vinco em V no alto, janela do pisca e a perna estreita que desce ao lado da roda ---------- */
-const JAN='w0 971,830,132;wf1 1035,793,119;wf2 1097,751,107;w1 1153,710,94;wb 1108,720,126;w2 1063,732,148;wr 1017,782,143';
-const ATRAS='o0 902,854,138;o1 945,793,162;o2 984,739,180;o3 998,701,188;o35 992,652,193;o4 990,607,193;o5 989,539,186;o55 990,482,170;o6 989,435,147';
-export const bico=()=>peca(`t0 989,891,0;t1 973,885,52;t2 940,872,102;${ATRAS};${JAN};
-  c1 1040,844,0;c2 1118,783,0;c3 1172,729,0;c4 1195,689,0;d1 1022,843,58;d2 1103,781,56;d3 1158,727,54;d4 1184,687,50;v1 985,864,82;
-  b0 1181,657,0;b1 1172,668,50;b2 1148,664,96;b3 1101,645,132;s1 1118,681,121;s2 1034,706,171;
-  q2 1052,650,172;q3 1036,592,180;q4 1024,534,174;q5 1010,482,160;l2 1064,599,143;l3 1034,545,140;l4 1010,497,137`,
- `t0 t1 d1 c1,t1 t2 v1 d1,t2 o0 w0 v1,v1 w0 wf1 d1,d1 wf1 wf2 d2,c1 d1 d2 c2,c2 d2 d3 c3,d2 wf2 w1 d3,c3 d3 d4 c4,d3 w1 s1 d4,
-  o0 o1 wr w0,o1 o2 s2 w2 wr,w2 s2 s1 wb,wb s1 w1,c4 d4 b1 b0,d4 s1 b2 b1,s1 s2 q2 b3 b2,o2 o3 s2,o3 o35 q2 s2,o35 o4 q3 q2,o4 o5 q4 q3,o5 o55 q5 q4,o55 o6 q5,q2 q3 l2 b3,q3 q4 l3 l2,q4 q5 l4 l3,q5 o6 l4`,
- [K('c1 d1 v1',1.1),K('s2 s1 d4 c4',1.5),K('q2 q3 q4 q5',.8)],{w0:2.2,w1:2.2,w2:1.6,o0:1.4,o6:2.5,t0:0},{...FR,aba:7});
+/* ---------- Bico pintado, medido em duas fotos da peça solta e três da moto: vinco em V no alto da testa, lábio embaixo dela que vira e segue como quina pela frente das pernas, e a aba de dentro das pernas, cortada em chanfro ---------- */
+const JAN='w0 969,830,136;wf1 1035,793,121;wf2 1095,750,110;w1 1141,707,100;wb 1104,718,132;w2 1057,733,157;wr 1011,783,150';
+const ATRAS='o0 901,857,135;o1 938,804,162;o2 972,752,187;o3 994,696,198;o35 990,642,199;o4 990,597,196;o5 991,530,182;o55 990,486,170;o6 990,430,150';
+export const bico=()=>peca(`t0 990,896,0;t1 974,892,52;t2 938,877,103;${ATRAS};${JAN};vc 1064,834,0;vm 1037,856,35;ve 1005,877,69;
+  c2 1118,781,0;c3 1169,726,0;c4 1193,694,0;d2 1104,781,54;d3 1158,726,52;d4 1191,695,42;p1 1185,694,75;p2 1174,686,97;p3 1158,678,121;
+  l0 1186,666,0;l1 1172,670,40;l2 1158,671,67;l3 1134,667,91;l4 1118,661,110;l5 1094,648,133;i1 1056,625,144;i2 1022,567,141;i3 993,507,135;
+  k0 1119,670,155;k1 1092,620,167;k2 1069,578,168;k3 1049,542,166;k4 1031,507,165;k5 1010,466,159;f1 1060,692,175;f2 1022,718,179;f3 982,784,160;g1 1040,628,189;g2 1028,582,187;g3 1017,530,176`,
+ `t0 t1 vm vc,t1 t2 ve vm,t2 o0 w0 ve,vc vm d2 c2,vm ve wf1 d2,ve w0 wf1,c2 d2 d3 c3,d2 wf1 wf2 d3,d3 wf2 w1,c3 d3 d4 c4,d3 w1 p1 d4,p1 w1 p2,w1 wb p3 p2,wb w2 f2 f1,wb f1 k0 p3,w2 wr f3 f2,wr w0 o0 o1 f3,f3 o1 o2 f2,f2 o2 o3 f1,f1 o3 o35 g1,k0 f1 g1 k1,g1 o35 o4 g2,k1 g1 g2 k2,g2 o4 o5 g3,k2 g2 g3 k3,g3 o5 o55 k4,k3 g3 k4,k4 o55 o6 k5,
+  c4 d4 l1 l0,d4 p1 l2 l1,p1 p2 l3 l2,p2 p3 l4 l3,p3 k0 l5 l4,k0 k1 i1 l5,k1 k2 k3 i2 i1,k3 k4 i3 i2,k4 k5 o6 i3`,
+ [K('vc vm ve',3.1),K('p2 p3 k0 k1 k2 k3 k4 k5',1.2),K('k0 f1 f2',.5)],{w0:1.8,w1:1.3,w2:.9,o0:1.4,o6:1.6,i3:2,t0:0},{...FR,aba:7});
 
 /* Lente do pisca, fundo de gomos deitados e borracha em volta */
 const JO=['w0','wf1','wf2','w1','wb','w2','wr'],NP=[.5,.36,.79];
