@@ -34,8 +34,8 @@ export function vidro03(){
   return L;
 }
 /* Tampa lateral de trás da 2003: a aba que entra embaixo do banco, o canal, a quina ao longo da peça e o painel de baixo */
-export const tampaLateral03=()=>justa(G.tampa03,{nivel:4,aba:4,fio:.8,fora:()=>[.05,.1,1],uv:q=>q.slice(0,2),
-  vincos:[v('T A1 F1 F2',2),v('F3 F4 R1',2),v('G1 G2 G3 G4',.8),v('C0 C1 C2 C3 C4',1.3),v('C1 D1 D2 D3',.4)],
+export const tampaLateral03=uv=>justa(G.tampa03,{nivel:4,aba:4,dobra:[0,0,-1],fio:.8,fora:()=>[.05,.1,1],uv,
+  vincos:[v('T A1 F1 F2',2),v('F3 F4 R1',2),v('C0 C1 C2 C3',.45)],
   cantos:{T:1.6,A1:2,A2:2,A5:2,F2:2,F3:2,A6:2,R0:2.4,R1:2,R2:2.4,V:1.3,N1:.8,N2:.8,B4:.6}},4,['G5','C5','B5']);
 /* Carenagem do farol de 2009 a 2012: cúpula cheia que emenda nas pernas numa curva só, fresta fina de cada lado e a aba de baixo da perna, com a ponta para trás */
 export function bico09(){

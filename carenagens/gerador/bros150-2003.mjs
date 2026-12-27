@@ -21,10 +21,10 @@ const tq=tanque({de:448,ate:645,topo,baixo:curva([[448,320],[480,328],[530,333],
 const uv=volta(G,560,290),P=oficina(G,uv);
 /* a aba nunca entra no tanque: cada ponto fica pelo menos 14 mm para fora dele */
 const foraDoTanque=(u,v,z)=>G(u,v,u<645&&v<352?mix(z,Math.max(z,tq.z(u,v)+14),suave(352,334,v)):z);
-par('aba','pintura',aba03(oficina(foraDoTanque,uv)).junta(allen(foraDoTanque(531,234,119),[0,0,1],7)).junta(allen(G(589,350,127.5),[.05,-.35,1],7)),42);
 /* orelha de fixação na ponta de trás, com o furo grande e o pequeno (pontos em px da foto da peça solta) */
-{const q=(x,y)=>{const a=(495-x)/2.47,b=(y-383)/2.47,c=.961,s=.276;return G(446+a*c-b*s,315.5+a*s+b*c,124)},l=[[480,384],[478,393],[466,396],[466,407],[458,414],[446,415],[438,419],[426,419],[414,411],[374,372]].map(p=>q(...p).slice(0,2)),f=(x,y,r)=>{const o=q(x,y);return circulo(o[0],o[1],r,28)};
-  par('aba_orelha','pintura',chapa(contorno(l,3),[f(431,404,8.6),f(456,403,5)],122,124.2),30)}
+const orelha=(()=>{const q=(x,y)=>{const a=(495-x)/2.47,b=(y-383)/2.47,c=.961,s=.276;return G(446+a*c-b*s,315.5+a*s+b*c,124)},l=[[480,384],[478,393],[466,396],[466,407],[458,414],[446,415],[438,419],[426,419],[414,411],[374,372]].map(p=>q(...p).slice(0,2)),f=(x,y,r)=>{const o=q(x,y);return circulo(o[0],o[1],r,28)};
+  const m=chapa(contorno(l,3),[f(431,404,8.6),f(456,403,5)],132,134.2);/* sai do nível da aba e entra para trás da tampa dianteira */m.v=m.v.map(p=>{const [u,v]=uv(p),a=(u-446)*.961+(v-315.5)*.276;return [p[0],p[1],p[2]-24*Math.min(1,Math.max(0,(47-a)/14))]});m.uv=m.v.map(p=>uv(p));return m})();
+par('aba','pintura',aba03(oficina(foraDoTanque,uv)).junta(allen(foraDoTanque(531,234,119),[0,0,1],7)).junta(allen(G(589,350,127.5),[.05,-.35,1],7)).junta(orelha),42);
 /* avesso preto e fosco, e uma parede escura no fundo da boca da aba */
 {const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-4.8]},uv);par('forro_aba','preto_fosco',aba03((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
 {const l=[[597,276],[626,266],[640,284],[622,318],[606,330],[592,318]].map(([u,v])=>G(u,v,110).slice(0,2)),m=new Malha();for(const [a,b] of [[76,112],[-112,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
@@ -39,7 +39,7 @@ poe('paralama_dianteiro','pintura2',paralama150(2003),36);
 poe('banco','banco',banco({de:178,ate:478,topo:curva([[178,236],[182,229.5],[190,226.5],[210,228],[250,234],[290,240],[303,243.5],[320,254],[345,263],[370,267.5],[400,268],[425,266],[445,258],[460,248.5],[471,241.5],[478,242]]),
   baixo:curva([[178,239],[186,247],[200,256],[220,264],[240,275],[256,284],[280,292],[320,306],[350,319],[380,333],[400,334],[425,330],[447,323],[460,292],[470,266],[478,247]]),larg:curva([[178,56],[190,76],[215,92],[300,112],[380,104],[420,88],[450,76],[478,58]]),P:G}),60);
 /* ---------- Laterais ---------- */
-par('tampa_lateral','lateral',tampaLateral03(),42);
+par('tampa_lateral','lateral',tampaLateral03(uv),42);
 par('tampa_dianteira','escudo',tampaFrente03(P).junta(allen(G(436,374,131.5),[0,0,1],6.5)));
 /* ---------- Rabeta: uma peça só, até a ponta ---------- */
 const rt=curva([[93,229],[97,225.8],[120,227.6],[150,231],[178,234.5],[187,236]]),rb=curva([[93,231],[98,239],[104,247.5],[111,253],[125,257.6],[140,261],[160,265],[182,270],[187,271]]),rw=curva([[93,34],[97,46],[105,56],[120,66],[150,78],[187,90]]);

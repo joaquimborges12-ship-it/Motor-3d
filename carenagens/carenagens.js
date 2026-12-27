@@ -62,7 +62,7 @@ function veste(m,s={}){m.userData.s=s;m.defines={...m.defines,TRAMA:s.trama||0};
     c.fragmentShader=f.replace('#include <aomap_fragment>',`float lz=mix(vLuz,1.,solta),som=lz*(1.6-.6*lz);reflectedLight.indirectDiffuse*=som;reflectedLight.indirectSpecular*=mix(lz,1.,.12);reflectedLight.directDiffuse*=mix(som,1.,.45);reflectedLight.directSpecular*=mix(som,1.,.3);
       ${segura}
       #ifdef USE_CLEARCOAT
-      clearcoatSpecularIndirect*=mix(som,1.,.12);${s.avesso?'if(max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))<.0008)clearcoatSpecularIndirect*=.25;{vec3 cor=max(diffuseColor.rgb,vec3(.004));clearcoatSpecularIndirect*=mix(vec3(1.),mix(vec3(1.),cor/max(cor.r,max(cor.g,cor.b)),.65)*.5,smoothstep(.55,.95,abs(inverseTransformDirection(normal,viewMatrix).y)));}':''}
+      clearcoatSpecularIndirect*=mix(som,1.,.12);${s.avesso?'if(!gl_FrontFacing){clearcoatSpecularIndirect*=.08;clearcoatSpecularDirect*=.08;}if(max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))<.0008)clearcoatSpecularIndirect*=.25;{vec3 cor=max(diffuseColor.rgb,vec3(.004));clearcoatSpecularIndirect*=mix(vec3(1.),mix(vec3(1.),cor/max(cor.r,max(cor.g,cor.b)),.65)*.5,smoothstep(.55,.95,abs(inverseTransformDirection(normal,viewMatrix).y)));}':''}
       #endif
       `)};return m}
 const copia=m=>veste(m.clone(),m.userData.s);
