@@ -20,9 +20,12 @@ export function tanqueFan(alto=false,aba22=true){
     u:[[404,668,84],[461,656,96],[508,670,100],[556,689,104],[600,707,104],[650,725,104],[712,710,102],[770,700,98],[840,698,84],[900,698,70]]});
   if(alto){[0,6,8,9,12,11,8,3,2,0].forEach((d,i)=>{g.pontos['c'+i][1]+=d;g.pontos['p'+i][1]+=d*.45});}
   if(!aba22)[[720,886,164],[790,874,166],[850,850,165],[905,815,148],[945,790,108]].forEach((p,i)=>g.pontos['s'+(i+5)]=p); /* na de 2016 a aba entra por cima do tanque, sem a prateleira larga */
-  const corpo=casco({...g,vincos:[[seq('k',0,8),2.4],[seq('l',0,9),2],[seq('p',3,7),2.4],...(aba22?[[seq('h',4,7),3.2],[['h7','h8'],1.2],[seq('s',4,7),1.6]]:[[seq('h',3,8),4],[seq('s',3,9),4]])],nivel:aba22?4:3,espelha:true,aba:4,fio:0,fora:p=>[p[0]-670,p[1]-800,p[2]]});
   /* cova que entra no tanque no alto do rasgo preto, com a crista arredondada em volta */
-  if(aba22){const a=[664,886],b=[694,858],l=Math.hypot(b[0]-a[0],b[1]-a[1]),e=[(b[0]-a[0])/l,(b[1]-a[1])/l];corpo.v=corpo.v.map(p=>{if(Math.abs(p[2])<90)return p;const q=[p[0]-a[0],p[1]-a[1]],t=lim((q[0]*e[0]+q[1]*e[1])/l),r=Math.hypot(q[0]-e[0]*l*t,q[1]-e[1]*l*t)/mix(33,36,t),f=(1-suave(0,1,r))*mix(.8,1,t);return [p[0],p[1]-4*f,p[2]-Math.sign(p[2])*13*f]})}
+  if(aba22){
+    Object.assign(g.pontos,{r1:[636,890,163],r2:[646,858,171],r3:[676,836,173],o1:[674,876,132],o2:[702,850,140]});
+    const tira=['s3s4b4b3','s4s5b5b4'].map(k=>k.match(/../g).sort().join());g.faces=g.faces.filter(f=>!tira.includes([...f].sort().join())).concat([['s3','s4','r1'],['s3','r1','r2','b3'],['b3','r2','r3','b4'],['s4','o1','r1'],['r1','o1','r2'],['r2','o1','o2','r3'],['s4','s5','o2','o1'],['s5','b5','o2'],['o2','b5','r3'],['r3','b5','b4']]);
+  }
+  const corpo=casco({...g,vincos:[...(aba22?[[['r1','r2','r3'],1.4]]:[]),[seq('k',0,8),2.4],[seq('l',0,9),2],[seq('p',3,7),2.4],...(aba22?[[seq('h',4,7),3.2],[['h7','h8'],1.2],[seq('s',4,7),1.6]]:[[seq('h',3,8),4],[seq('s',3,9),4]])],nivel:3,espelha:true,aba:4,fio:0,fora:p=>[p[0]-670,p[1]-800,p[2]]});
   return {corpo,tampa:bocal(alto?[784,962,0]:[790,954,0],uni([.14,1,0]))};
 }
 /* Bocal: aro de metal largo com seis parafusos, tampa cinza com o relevo da chave */
@@ -56,7 +59,7 @@ export function abaInternaFan(){
   a.junta(grade((s,t)=>{const p=at(k,4*s),r=at(n,4*s),d=ra(s,.08,.13)*ra(s,.9,.85)*ra(t,.1,.17)*ra(t,.86,.79),b=Math.max(...[.3,.46,.62].map(c=>1-ra(Math.abs(s-c),.008,.02)))*ra(t,.55,.35);return [mix(p[0],r[0],t)-9*d*(1-.25*b),mix(p[1],r[1],t)-3*d,mix(p[2],r[2],t)]},120,40));
   a.junta(grade((s,t)=>{const p=at(n,4*s),r=at(f,4*s);return [0,1,2].map(i=>mix(p[i],r[i],t))},16,8));
   /* forro que sobe do painel até a beira do tanque, por baixo da aba */
-  a.junta(grade((s,t)=>[0,1,2].map(i=>mix(mix([1026,788,196][i],[1014,772,108][i],s),mix([898,833,192][i],[925,800,104][i],s),t)),10,14));
+  a.junta(grade((s,t)=>[0,1,2].map(i=>mix(mix([1022,789,196][i],[990,782,140][i],s),mix([898,833,192][i],[925,800,104][i],s),t)),10,14));
   /* fecha a fresta entre a asa preta e a ponta da tampa lateral */
   a.junta(grade((s,t)=>[mix(mix(728,800,s),mix(790,850,s),t),mix(706,640,t),130],6,6));
   return a;
