@@ -12,7 +12,7 @@ import {paralamaPop} from './paralama-pop.mjs';
 import {suave,curva,lim,caixa} from './geo.mjs';
 const {pecas,poe,par}=nova(),K=(id,mat,m,a)=>poe(id,mat,m.move(p=>c(p)),a),KP=(id,mat,m,a)=>par(id,mat,m.move(p=>c(p)),a);
 par('lateral','pintura',lateral110(),13);K('visor','fume',visor(),40);poe('r_tira_visor','preto_fosco',tiraVisor(),60);poe('queixo','preto',queixo(),40);farol(poe);poe('paralama_dianteiro','pintura2',paralamaPop('p110'),36);
-par('rabeta','preto',rabeta110(),26);poe('rabeta_central','preto',tampa110(),26);paralamaTras(poe);
+par('rabeta','plastico_tras',rabeta110(),26);poe('rabeta_central','plastico_tras',tampa110(),26);paralamaTras(poe);
 lanterna110(poe);setas(poe);painel110((id,...a)=>poe('r_'+id,...a));poe('r_fecha_vao','preto_fosco',fechaVao(),60);{const s=suporteGuidao();poe('r_suporte_guidao','preto',s.corpo,34);poe('r_paraf_guidao','preto_brilho',s.paraf,34)}
 poe('r_fundo_banco','preto',fundoBanco(),36);poe('r_fundo_frente','preto_fosco',caixa([628,588,0],[130,8,128],2),34);poe('r_gancho_banco','preto',ganchoBanco(),36);
 /* O que está preso na roda ou já nasce no lugar certo não se mexe; o que liga a roda ao corpo se mexe aos poucos */
@@ -25,4 +25,6 @@ pecas.push(...restoPop({poe,novo:true,troca:{cabos:['borracha',cabosGuidao(),70]
 const recolhe=(re,f)=>pecas.filter(x=>re.test(x.id)).forEach(({pos})=>{for(let i=0;i<pos.length;i+=3){const q=f([pos[i],pos[i+1],pos[i+2]]);for(let e=0;e<3;e++)pos[i+e]=q[e]}});
 recolhe(/^r_(caixa_bateria|fiacao|miolo)/,([x,y,z])=>[x,y,z*(1-.14*suave(440,560,x))]);recolhe(/^r_buzina_d/,([x,y,z])=>[x,y,z-5]);recolhe(/^r_gancho_banco/,([x,y,z])=>[x,y,z*.9]);
 recolhe(/^r_painel_(aba|moldura)/,([x,y,z])=>[x-4*suave(950,985,x),y-4*suave(950,985,x),z*(1-.1*suave(75,118,Math.abs(z)))]);recolhe(/^r_fecha_vao/,([x,y,z])=>[x,y-4*suave(1040,1060,x),z]);recolhe(/^r_quadro/,([x,y,z])=>[x,y,z*(1-.05*suave(640,655,y)*suave(200,225,x)*(1-suave(300,360,x)))]);
+/* os trilhos de trás do quadro correm por dentro das tampas, sem aparecer ao lado do banco */
+recolhe(/^r_quadro/,([x,y,z])=>[x,y,z*(1-.34*suave(645,672,y)*(1-suave(150,230,x)))]);
 await grava('pop110-2016',pecas,/^lateral|^paralama_d|^visor|^r_mostrador$|^r_banco$|^r_lanterna_(lente|lado)$/);

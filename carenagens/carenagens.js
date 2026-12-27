@@ -190,6 +190,8 @@ M.visor_farol=P('#ffffff',.1,{metalness:.55,clearcoat:.6,emissive:'#aab4bb',emis
   /* base estriada */const g=x.createLinearGradient(0,Y(27),0,Y(0));g.addColorStop(0,'#aeb8bf');g.addColorStop(1,'#e6ecef');x.fillStyle=g;x.fillRect(0,Y(26),w,h);for(let z=-110;z<110;z+=1.7)risca([[z,0],[z,26]],'rgba(70,80,88,.55)',2.4);risca([[-70,31],[0,26],[70,31]],'#ffffff',6);
   const q=x.createRadialGradient(X(0),Y(92),30,X(0),Y(92),118);q.addColorStop(0,'#121415');q.addColorStop(.7,'#33393d');q.addColorStop(1,'rgba(120,130,138,0)');x.fillStyle=q;x.beginPath();x.arc(X(0),Y(92),118,0,7);x.fill()});
 /* Espelho do farol da Pop 110i: bacia redonda com nervuras finas em pé, cantos claros com raios leves e a barra riscada embaixo */
+/* plástico fosco cinza escuro das tampas e do para-lama de trás da Pop 110i */
+M.plastico_tras=P('#3a3c3e',.62,{},{grao:.08});
 M.visor_farol110=P('#ffffff',.3,{metalness:.62,clearcoat:.25,emissive:'#aab4bb',emissiveIntensity:.05});M.visor_farol110.map=pintaTela(1100,950,(x,w,h)=>{const X=z=>(z+110)*5,Y=y=>950-y*5,risca=(a,b,cor,e)=>{x.strokeStyle=cor;x.lineWidth=e;x.beginPath();x.moveTo(X(a[0]),Y(a[1]));x.lineTo(X(b[0]),Y(b[1]));x.stroke()},bacia=()=>{x.beginPath();x.ellipse(X(0),Y(84),78*5,62*5,0,0,7)};
   let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c3ced6');g.addColorStop(.35,'#eef3f6');g.addColorStop(.7,'#c9d3da');g.addColorStop(1,'#e6ecef');x.fillStyle=g;x.fillRect(0,0,w,h);
   for(const s of [1,-1]){for(let i=0;i<4;i++)risca([s*104,166-i*9],[s*(64-i*2),148-i*13],'rgba(108,120,130,.5)',2.5);x.fillStyle='#5b666e';x.beginPath();x.arc(X(s*86),Y(146),8,0,7);x.fill()}

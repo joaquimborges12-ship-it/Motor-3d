@@ -28,7 +28,7 @@ export function paralamaTras(poe){
     ab=J(...[1,-1].map(k=>placa([[-256,505,1],[-270,505,1],[-269,481],[-260,476,1],[-250,495,1]],-1.6,1.6,{passo:6,ch:.5}).move(([x,y,z])=>[x,y,k*43+z])));
   /* suporte do refletor: caixa com a face em pé */
   const sup=casco({pontos:Object.fromEntries([['a',-303,466,47],['b',-303,430,45],['c',-272,467,52],['d',-300,424,50],['a0',-303,466,0],['b0',-303,430,0],['c0',-276,467,0],['d0',-298,424,0]].map(([n,...q])=>[n,q])),faces:[l('a0 a b b0'),l('c0 c a a0'),l('b0 b d d0'),l('a c d b')],espelha:true,nivel:3,aba:1,fio:.3,fora:()=>[-1,.3,.2],uv:()=>[0,0],vincos:[[l('a0 a b b0'),2.4],[l('a c'),1.6],[l('b d'),1.6]],cantos:{a:1,b:1,c:9,d:9}});
-  poe('paralama_traseiro','preto',J(corpo,torre,v,ap,ab,sup),20);
+  poe('paralama_traseiro','plastico_tras',J(corpo,torre,v,ap,ab,sup),20);
   /* placa sem número, presa nos dois apoios e encostada nas abas, e o refletor vermelho */
   const e=[-.5,-.866],n=[-.866,.5],o=[-212,617],P=(k,z,h)=>[o[0]+e[0]*k+n[0]*h,o[1]+e[1]*k+n[1]*h,z];
   const chapa=(k0,k1,w,h0,h1,ch)=>placa([[k0,-w,6],[k0,w,6],[k1,w,6],[k1,-w,6]],h0,h1,{passo:20,ch}).move(q=>P(q[0],q[1],q[2]));
