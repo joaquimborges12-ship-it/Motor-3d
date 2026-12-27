@@ -12,7 +12,7 @@ M.pecas=M.pecas.filter(p=>!p.v||p.v===(ks?'ks':'es'));
 if(!ks)return;
 
 /* ---------- Fotos que mudam: ficam em fotos/ com ks- na frente ---------- */
-const FOTOS=new Set('campana eixo_secundario tampa_dir carcaca_dir carcaca_esq placa_rol1 conjunto-4 conjunto-6 conjunto-7 conjunto-8 conjunto-0 conjunto-9 cabecote isolador bracadeira'.split(' ').concat(window.MOTO.fotosMudam.split(' ')));
+const FOTOS=new Set('campana eixo_secundario tampa_dir junta_dir carcaca_dir carcaca_esq placa_rol1 conjunto-4 conjunto-6 conjunto-7 conjunto-8 conjunto-0 conjunto-9 cabecote isolador bracadeira'.split(' ').concat(window.MOTO.fotosMudam.split(' ')));
 window.MOTO.nomeFoto=n=>FOTOS.has(n)?'ks-'+n:n;
 
 /* ---------- Aba Peças ---------- */
