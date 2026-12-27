@@ -181,8 +181,8 @@ export function eletrica110(){
     pn('interruptor_freio_diant.entrada',nela(840,961,209),'FD',[nela(834,953,206)]);pn('interruptor_freio_diant.saida',nela(840,961,215),'FD',[nela(833,952,210)])}
   /* buzina */
   {pega('r_buzina_e','buzina','preto_fosco',.3);pega('r_chapa_buzina_e','buzina__suporte','preto',.2);
-    add('c_buzina__terminais','metal',J([856,872].map(x=>caixa(nela(x,562,-57),[6,16,.9],.2))));
-    ch.no('BZ',nela(846,549,10)).liga('BZ','N3',[nela(846,560,40)]);pn('buzina.mais',nela(856,569,-57),'BZ',[nela(856,582,-57),nela(849,572,-46),nela(846,551,-20)]);pn('buzina.menos',nela(872,569,-57),'BZ',[nela(872,583,-56),nela(853,574,-43),nela(848,550,-17)])}
+    add('c_buzina__terminais','metal',J([15,-15].map(z=>caixa(nela(859,526,z),[16,6,.9],.2))));
+    ch.no('BZ',nela(846,549,10)).liga('BZ','N3',[nela(846,560,40)]);pn('buzina.mais',nela(852,526,15),'BZ',[nela(842,526,15),nela(841,535,13)]);pn('buzina.menos',nela(852,526,-15),'BZ',[nela(842,526,-15),nela(840,534,-8),nela(842,543,2)])}
   ch.liga('con_guidao.h','N2',[nela(938,684,50)]);
 
   /* ================= Peças que já existem no modelo do motor ================= */
