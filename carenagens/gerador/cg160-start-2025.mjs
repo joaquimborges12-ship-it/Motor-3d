@@ -10,7 +10,7 @@ import {bocal,SUPORTE,plasticosTitan2025,restoTitan2025} from './plasticos-titan
 import {frenteStart,quadroStart} from './plasticos-start160.mjs';
 import {abaInternaStart,abaStart,bolhaStart25,caixaStart25,capaCentralStart,fundoTanque,capaTanqueStart,tampaStart25,rasgosTampa25} from './plasticos-start160-2025.mjs';
 const {pecas,poe,par,solta}=nova(),so=(re,f)=>(id,...r)=>re.test(id)?f(id,...r):null,add=(id,...r)=>pecas.push(solta('r_'+id,...r));
-plasticosTitan2025({poe:so(/^(rabeta_central|paralama_dianteiro|paralama_extensao)$/,poe),par:so(/^(rabeta|tampa_lateral_b)$/,(id,mat,...r)=>par(id,mat==='textura_cg'?'lateral':mat,...r))});
+plasticosTitan2025({poe:so(/^(rabeta_central|paralama_dianteiro|paralama_extensao)$/,poe),par:so(/^(rabeta|tampa_lateral_b)$/,(id,mat,m)=>par(id,mat==='textura_cg'?'lateral':mat,m,16))});
 par('capa_tanque','tanque',capaTanqueStart(),14);poe('capa_central','fosco',capaCentralStart(),20);
 par('aba','lateral',abaStart(),15);par('aba_interna','lateral',abaInternaStart(),20);par('tampa_lateral','lateral',tampaStart25(),16);
 const sai=/^r_(farol|painel|\w+_painel|aro_visor|pisca_\w*diant|caixa|rasgo_caixa|bocal|reservatorio)/;
