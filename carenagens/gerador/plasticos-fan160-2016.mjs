@@ -25,7 +25,7 @@ export function lateralFarol16(){
   const a=casco({pontos:P,faces:[['A','T1','Q1'],['T1','T2','Q2','Q1'],['T2','L1','M0','Q2'],['M0','L1','L2','M1'],['M1','L2','L3','K'],['K','L3','L4','M3'],['M3','L4','L5','M2'],['M2','L5','D','k6'],
       ['A','Q1','S1','k2'],['Q1','Q2','S2','S1'],['Q2','M0','M1','S2'],['S2','M1','K'],['k2','S1','k1'],['k1','S1','c1','N5'],['S1','S2','c2','c1'],['S2','K','c2'],['c2','K','M3','c3'],['c3','M3','M2','c4'],['c4','M2','k6'],
       ['N5','c1','n1'],['c1','c2','n2','n1'],['c2','c3','N3','n2'],['c3','c4','h1','N3'],['c4','k6','h1'],['N3','h1','h2','hk']],
-    vincos:[[['A','Q1'],1.4],[['M0','M1','K','M3','M2'],3.4],[['c1','c2','c3','c4'],3],[['c2','K'],1.6],[['N3','h1'],3.4]],
+    vincos:[[['A','Q1'],1.4],[['M0','M1','K','M3','M2'],5],[['c1','c2','c3','c4','k6'],5],[['c2','K'],1.6],[['N3','h1'],3.4]],
     cantos:{A:9,L1:2,L3:2,D:9,k6:2,h1:2,h2:3,hk:9,N3:3,N5:2},nivel:4,aba:7,fora,uv:uvLado});
   /* o assento do pisca é um copo pintado que salta da chapa */
   return J(fura(a,FURO,24,9),torno([...FURO.slice(0,2),FURO[2]-14],uni([-.06,.02,1]),[[29,0],[29,15],[27.8,16.4],[25,16.4],[24,15],[24,-4]],48));
@@ -117,6 +117,6 @@ export function plasticosFan16({poe,par}){
   par('tampa_lateral','lateral',tampaFan(true),16);par('tampa_moldura_a1617','fosco',molduraTampa(true),16);par('tampa_moldura_a1821','lateral',molduraTampa(),16);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),14);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
-  par('lateral_farol','bico',lateralFarol16(),38);
+  par('lateral_farol','bico',lateralFarol16(),17);
   poe('bolha','lateral',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);
 }

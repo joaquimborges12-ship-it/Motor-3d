@@ -222,5 +222,5 @@ export function plasticosFan160({poe,par}){
   par('tampa_lateral','lateral',tampaFan(),16);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),14);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
-  par('lateral_farol','bico',lateralFarolFan(),27);poe('bolha','lateral',J(bolhaFan(),vedaFarol()),17);poe('aranha','fosco',J(aranhaFan(),fundoFarol()),36);
+  par('lateral_farol','bico',lateralFarolFan(),18);poe('bolha','lateral',J(bolhaFan(),vedaFarol()),17);poe('aranha','fosco',J(aranhaFan(),fundoFarol()),36);
 }
