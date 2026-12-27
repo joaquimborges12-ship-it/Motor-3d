@@ -643,7 +643,7 @@ window.MODELOS=[
   ['paralama_traseiro',{texto:'Plástico preto que desce atrás da roda. Segura a placa e o refletor.'}]),
  cores:[
   {id:'branca',nome:'Branca, 2016 a 2024',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f'},
-  {id:'vermelha',nome:'Vermelha, 2016 a 2024',bola:'#dc200f',pintura:'#dd200b',pintura2:'#dd200b',banco:ASSENTO,visor110:'#0d0e0f'},
+  {id:'vermelha',nome:'Vermelha, 2016 a 2024',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,visor110:'#0d0e0f'},
   {id:'preta',nome:'Preta, 2016 a 2024',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1},
   {id:'branca-2025',nome:'Branca, 2025',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f',novo:1,nome25:'#55575a',seta25:'#d2160f',risco25:'#121315',es25:'#f3f3f3',visorBorda:'#d2160f',visorMeio:'#f1f1ef'},
   {id:'vermelha-2025',nome:'Vermelha, 2025',bola:'#d3101b',pintura:'#e62d08',pintura2:'#e62d08',banco:ASSENTO,visor110:'#0d0e0f',novo:1,nome25:'#17181a',seta25:'#f3f3f3',risco25:'#121315',es25:'#17181a',visorBorda:'#f1f1ef',visorMeio:'#e62d08'},

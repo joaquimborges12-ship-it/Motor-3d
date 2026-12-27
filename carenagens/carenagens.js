@@ -195,14 +195,14 @@ M.visor_farol=P('#ffffff',.1,{metalness:.55,clearcoat:.6,emissive:'#aab4bb',emis
 /* Espelho do farol da Pop 110i: bacia redonda com nervuras finas em pé, cantos claros com raios leves e a barra riscada embaixo */
 /* plástico fosco cinza escuro das tampas e do para-lama de trás da Pop 110i */
 M.plastico_tras=P('#3a3c3e',.62,{},{grao:.08});
-M.visor_farol110=P('#ffffff',.2,{metalness:.74,clearcoat:.3,emissive:'#aab4bb',emissiveIntensity:.02});M.visor_farol110.map=pintaTela(1100,950,(x,w,h)=>{const X=z=>(z+110)*5,Y=y=>950-y*5,risca=(a,b,cor,e)=>{x.strokeStyle=cor;x.lineWidth=e;x.beginPath();x.moveTo(X(a[0]),Y(a[1]));x.lineTo(X(b[0]),Y(b[1]));x.stroke()},bacia=()=>{x.beginPath();x.ellipse(X(0),Y(84),78*5,62*5,0,0,7)};
+M.visor_farol110=P('#ffffff',.3,{metalness:.62,clearcoat:.25,emissive:'#aab4bb',emissiveIntensity:.05});M.visor_farol110.map=pintaTela(1100,950,(x,w,h)=>{const X=z=>(z+110)*5,Y=y=>950-y*5,risca=(a,b,cor,e)=>{x.strokeStyle=cor;x.lineWidth=e;x.beginPath();x.moveTo(X(a[0]),Y(a[1]));x.lineTo(X(b[0]),Y(b[1]));x.stroke()},bacia=()=>{x.beginPath();x.ellipse(X(0),Y(84),78*5,62*5,0,0,7)};
   let g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#c3ced6');g.addColorStop(.35,'#eef3f6');g.addColorStop(.7,'#c9d3da');g.addColorStop(1,'#e6ecef');x.fillStyle=g;x.fillRect(0,0,w,h);
   for(const s of [1,-1]){for(let i=0;i<4;i++)risca([s*104,166-i*9],[s*(64-i*2),148-i*13],'rgba(108,120,130,.5)',2.5);x.fillStyle='#5b666e';x.beginPath();x.arc(X(s*86),Y(146),8,0,7);x.fill()}
-  x.save();bacia();x.clip();g=x.createLinearGradient(0,Y(146),0,Y(22));g.addColorStop(0,'#525c63');g.addColorStop(.25,'#97a2a9');g.addColorStop(.5,'#5d686f');g.addColorStop(.76,'#a4aeb5');g.addColorStop(1,'#6b767d');x.fillStyle=g;x.fillRect(0,0,w,h);
+  x.save();bacia();x.clip();g=x.createLinearGradient(0,Y(146),0,Y(22));g.addColorStop(0,'#6d7880');g.addColorStop(.22,'#b9c3ca');g.addColorStop(.5,'#8b969e');g.addColorStop(.74,'#d3dbe0');g.addColorStop(1,'#7c8890');x.fillStyle=g;x.fillRect(0,0,w,h);
   for(let z=-77,i=0;z<=77;z+=2.2,i++){const f=i%6;risca([z,150],[z,f===2?18:f%2?58:76],f===2?'rgba(38,46,52,.62)':'rgba(62,72,80,.42)',f===2?3.4:1.8);risca([z+.9,150],[z+.9,f===2?18:64],f===4?'rgba(255,255,255,.8)':'rgba(255,255,255,.34)',f===4?3.4:1.6)}
   for(const y of [118,66,44])risca([-80,y],[80,y],'rgba(255,255,255,.35)',2);
-  g=x.createRadialGradient(X(0),Y(82),10,X(0),Y(82),125);g.addColorStop(0,'#465057');g.addColorStop(.6,'rgba(92,104,112,.7)');g.addColorStop(1,'rgba(120,130,138,0)');x.fillStyle=g;x.fillRect(0,0,w,h);x.restore();
-  bacia();x.lineWidth=2.5;x.strokeStyle='rgba(70,82,90,.75)';x.stroke();
+  g=x.createRadialGradient(X(0),Y(82),10,X(0),Y(82),125);g.addColorStop(0,'#5f6a72');g.addColorStop(.6,'rgba(120,132,140,.75)');g.addColorStop(1,'rgba(120,130,138,0)');x.fillStyle=g;x.fillRect(0,0,w,h);x.restore();
+  bacia();x.lineWidth=7;x.strokeStyle='#ffffff';x.stroke();x.lineWidth=2;x.strokeStyle='rgba(80,92,100,.7)';x.stroke();
   x.fillStyle='#dfe6ea';x.fillRect(0,Y(29),w,h);for(let z=-110;z<110;z+=1.7)risca([z,0],[z,29],'rgba(80,92,100,.4)',2)});
 /* Espelho do farol da Pop 100: facetas em pé de lado a lado, leque estriado em cima, um triângulo com barras em cada canto, dois riscos finos e a barra fosca embaixo */
 M.visor_farol100=P('#ffffff',.2,{metalness:.72,clearcoat:.4,emissive:'#aab4bb',emissiveIntensity:.02});M.visor_farol100.map=pintaTela(1100,950,(x,w,h)=>{const X=z=>(z+110)*5,Y=y=>(870-y)*5,pol=(l,cor)=>{x.fillStyle=cor;x.beginPath();l.forEach((k,i)=>x[i?'lineTo':'moveTo'](X(k[0]),Y(k[1])));x.closePath();x.fill()},risca=(l,cor,e)=>{x.strokeStyle=cor;x.lineWidth=e;x.beginPath();l.forEach((k,i)=>x[i?'lineTo':'moveTo'](X(k[0]),Y(k[1])));x.stroke()};
