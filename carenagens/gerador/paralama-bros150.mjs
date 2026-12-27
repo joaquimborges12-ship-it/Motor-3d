@@ -68,7 +68,7 @@ VINCOS[2009]=[...VINCOS[2009].filter((_,i)=>i!==1&&i!==2),[longo(2,7,8),1.4],[lo
 {const F=FORMA[2009]=FORMA[2009].map(l=>l.map(p=>[...p]));F.forEach((l,i)=>{const k=i<8?0:i===8?.2:.42;for(let v=0;v<2;v++)for(const j of [2,3]){const m=[0,1,2].map(e=>(l[j-1][e]+l[j+1][e])/2);l[j]=l[j].map((x,e)=>x+(m[e]-x)*k)}})}
 const CANTOS={2009:{e0:1.4,k7:2.4,e7:2.4,c15:.6,e15:2.6},2013:{e0:1.4,k7:2.4,e7:2.4,c15:1.8,e15:3},2003:{e0:1.4,k7:1.6,e7:2,e10:1.4,c15:1,e15:2.6}};
 /* Pele de dentro, com 2,4 mm de parede */
-function pele(m,esp=2.4){const n=m.v.map(()=>[0,0,0]);for(const [a,b,c] of m.t){const q=cruz(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a]));for(const i of [a,b,c])n[i]=soma(n[i],q)}
+export function pele(m,esp=2.4){const n=m.v.map(()=>[0,0,0]);for(const [a,b,c] of m.t){const q=cruz(sub(m.v[b],m.v[a]),sub(m.v[c],m.v[a]));for(const i of [a,b,c])n[i]=soma(n[i],q)}
  for(let k=0;k<4;k++){const a=n.map(v=>uni(v)),t=a.map(v=>[...v]);for(const f of m.t)for(const i of f)for(const j of f)if(i!==j)t[i]=soma(t[i],a[j],.5);t.forEach((v,i)=>n[i]=v)}
  const d=new Malha();m.v.forEach((p,i)=>d.ponto(soma(p,uni(n[i]),-esp),m.uv?.[i]));d.t=m.t.map(([a,b,c])=>[a,c,b]);return d}
 export function paralama150(ano,{F=FORMA[ano],nivel=3,simples}={}){
