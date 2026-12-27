@@ -67,12 +67,17 @@ export function rabeta160(p3,braco){
   est.forEach(([u,dp,zp,us,ds,zs,ue,ve,ze],i)=>{const k=i+1;v['c'+k]=[u,topo(u)+.6,0];v['p'+k]=[u,topo(u)+dp-.4,zp];v['s'+k]=[us,topo(us)+ds,zs];v['e'+k]=[ue,ve,ze]});
   const f=['c0 c1 p1 s0','s0 p1 s1','d0 c0 s0 e0','e0 s0 s1 e1'];for(let i=1;i<4;i++)f.push(`c${i} c${i+1} p${i+1} p${i}`,`p${i} p${i+1} s${i+1} s${i}`,`s${i} s${i+1} e${i+1} e${i}`);
   const m=peca(p3,v,{aba:4,espelha:true,fora:()=>[-.2,1,0],faces:L(f.join(',')),vincos:[[['c0','s0'],2.2],[['s0','s1','s2','s3','s4'],1.8],[['p1','p2','p3','p4'],1.4]],cantos:{c0:1,s0:1.6,e0:1.5,d0:1,s4:2,e4:2}});
+  /* relevo em M no meio da tampa */
+  const M=l=>{const h=[...l,...l.slice().reverse().filter(q=>q[1]>0).map(([u,z])=>[u,-z])];m.junta(painel({borda:h.map(([u,z])=>[u,z/2.262,1]),P:(u,w)=>{const p=p3(u,topo(u)+.05,w*2.262);return [p[0],p[1]+1.6,p[2]]},fora:[0,1,0],h:1.8,dobra:1.1,aba:3}))};
+  M([[157,0],[157,30],[149,30],[143,21],[130.5,0]]);M([[121.5,0],[137,19],[139,29],[121,33],[116,25],[101.5,4]]);
   if(braco)return m.junta(braco).junta(braco,true);
   const b={t1:[140,208,95],t2:[168,213.5,101],t3:[200,225,108],t4:[233,243,115],t5:[241,256,118],t6:[259.5,284.6,121],n1:[146,220,99],n2:[172,230,107],n3:[204,243,114],n4:[230,260,121],b1:[152,232.6,95],b2:[171,243,101],b3:[196,256.8,108],b4:[220,271,115],b5:[241,283.6,120]};
   const br=peca(p3,b,{aba:4,faces:L('t1 t2 n2 n1,n1 n2 b2 b1,t2 t3 n3 n2,n2 n3 b3 b2,t3 t4 n4 n3,n3 n4 b4 b3,t4 t5 n4,n4 t5 t6 b5,n4 b5 b4'),vincos:[[['n1','n2','n3','n4'],1.6]],cantos:{t6:3,b5:2,b1:2,t1:2}});
   return m.junta(br).junta(br,true);
 }
 export function coxim160(p3){
-  const k=2.262,o=[[93,35],[93,50],[97,62],[119,70],[123,66],[126,57],[131,60],[135,80],[158,92],[161,88],[160,44],[131,42],[122,40]].map(([u,z])=>[u,z/k,1]);
-  return painel({borda:o,P:(u,w)=>{const p=p3(u,topo(u)+.9*suave(38,80,w*k),w*k);return [p[0],p[1]+6,p[2]]},fora:[0,1,0],h:3,dobra:1.6,aba:6});
+  /* base fina com o recorte de fora e dois blocos altos em cima, o da frente e o de trás, com o degrau entre eles */
+  const k=2.262,faz=(l,y,h,dobra)=>painel({borda:l.map(([u,z])=>[u,z/k,1]),P:(u,w)=>{const p=p3(u,topo(u)+.9*suave(38,80,w*k),w*k);return [p[0],p[1]+y,p[2]]},fora:[0,1,0],h,dobra,aba:6});
+  return faz([[93,36],[93,52],[97,64],[119,72],[123,67],[126,58],[131,61],[135,83],[158,95],[162,90],[161,43],[131,41],[122,39]],5.5,3,1.6)
+    .junta(faz([[95,38.5],[95,51],[98.5,61],[118.5,68.5],[121.5,64],[122.5,55],[121,41.5]],9.5,3,2.4)).junta(faz([[132.5,43.5],[132,59],[136.5,80],[157,91.5],[160,87],[159,45.5]],10.5,3,2.4));
 }
