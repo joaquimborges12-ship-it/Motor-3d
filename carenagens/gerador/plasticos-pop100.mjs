@@ -69,22 +69,11 @@ export function setas(poe){
   poe('r_pisca_f_lente','lente_ambar',LL(seco([[22,26,29,8],[22.5,26.5,46,9],[21.5,25.5,58,10],[18,22,65,11],[10,13,68,9],[0,0,69,0]])),34);
   poe('r_pisca_f_fundo','ambar',LL(seco([[20,24,30,7],[0,0,31,0]])),34);
 }
-/* ---------- Lanterna: vermelha no meio e âmbar dos lados, em gota, logo embaixo do banco ---------- */
-export function lanterna(poe){
-  const g=(d,r)=>{const q=pts(`c0 -253,766,0; c1 -256,738,0; c2 -233,690,0; c3 -190,650,0; k0 -238,765,56; k1 -243,736,66; k2 -220,690,72; k3 -178,651,62;`);
-    const e=pts(`e0 -210,762,95; e1 -166,735,113; e2 -128,707,117; e3 -103,662,107; b0 -222,740,86; b1 -196,704,99; b2 -150,662,92`);const mv=o=>Object.fromEntries(Object.entries(o).map(([k,p])=>[k,[p[0]+(k[0]==='e'?-d*.6:d),p[1]+(k[1]==='3'?r:0),Math.max(0,p[2]-(p[2]?r*.8:0))]]));return [mv(q),mv({k0:q.k0,k1:q.k1,k2:q.k2,k3:q.k3,...e})]};
-  const F1=faces('c0 c1 k1 k0,c1 c2 k2 k1,c2 c3 k3 k2'),F2=faces('k0 k1 b0 e0,k1 k2 b1 b0,k2 k3 b2 b1,e0 b0 e1,b0 b1 e2 e1,b1 b2 e3 e2,k3 e3 b2');
-  const [a,b]=g(0,0),[a2,b2]=g(8,5),me=(p,x)=>casco({pontos:p,faces:F1,espelha:true,nivel:4,aba:x,fio:0,fora:()=>[-1,-.3,0],cantos:{k0:9,k3:9},vincos:[]}),la=(p,x)=>{const m=casco({pontos:p,faces:F2,nivel:4,aba:x,fio:0,fora:()=>[-.6,-.2,1],cantos:{k0:9,k3:9,e0:2,e3:2},vincos:[]});return J(m,m.espelhada())};
-  poe('r_lanterna_fundo','fundo_vermelho',me(a2,0),34);poe('r_lanterna_fundo_lado','ambar',la(b2,0),34);poe('r_lanterna_lente','lente_vermelha',me(a,3),34);poe('r_lanterna_lente_lado','lente_ambar',la(b,3),34);
-  /* risco fino na divisa das duas cores, por cima da mesma curva que a superfície alisada faz */
-  const K=['k0','k1','k2','k3'].map(k=>a[k]),C=[K[0].map((v,i)=>2*v-K[1][i]),...K,K[3].map((v,i)=>2*v-K[2][i])],risco=Array.from({length:37},(_,n)=>{const u=Math.min(2.9999,n/12),i=Math.floor(u),t=u-i,w=[(1-t)**3,3*t**3-6*t*t+4,-3*t**3+3*t*t+3*t+1,t**3].map(v=>v/6);return [0,1,2].map(e=>w.reduce((q,v,j)=>q+v*C[i+j][e],0))});
-  poe('r_lanterna_risco','preto_fosco',J(...[1,-1].map(s=>tubo(risco.map(p=>[p[0]+.4,p[1],p[2]*s]),1.1,{lados:6,passo:4}))),34);
-}
 /* ---------- Para-lama de trás: numa peça só, o corpo preto embaixo do banco e a aba larga da placa ---------- */
 export function paralamaTras(poe){
-  const p=pts(`t0 112,640,134; t1 60,662,133; t2 0,682,131; t3 -60,697,127; t4 -104,712,121; t5 -136,722,118; h0 105,622,130; h1 60,634,130; h2 5,646,129; h3 -40,656,124; h4 -88,664,113;
+  const p=pts(`t0 112,640,134; t1 60,662,133; t2 0,682,131; t3 -60,697,127; t4 -72,702,120; t5 -92,708,112; h0 105,622,130; h1 60,634,130; h2 5,646,129; h3 -40,656,124; h4 -70,661,115;
     b0 100,600,116; b1 62,609,120; b2 15,618,120; b3 -28,623,117; b4 -58,625,113; b5 -80,614,109; f1 -117,579,102; f2 -165,536,88; f3 -213,492,72; f4 -252,462,60; f5 -288,440,50; f6 -322,424,40;
-    v0 -112,652,104; v1 -120,628,90; v2 -170,572,78; v3 -222,512,66; v4 -280,452,53; v5 -324,422,42;
+    v0 -98,650,100; v1 -120,628,90; v2 -170,572,78; v3 -222,512,66; v4 -280,452,53; v5 -324,422,42;
     c0 -160,652,0; c1 -170,630,0; c2 -208,586,0; c3 -260,522,0; c4 -304,459,0; c5 -332,419,0; s0 -152,652,60; s1 -160,630,66; s2 -200,582,64; s3 -252,518,55; s4 -300,456,44; s5 -331,419,32`);
   const f=faces(`t0 t1 h1 h0,t1 t2 h2 h1,t2 t3 h3 h2,t3 t4 h4 h3,t4 t5 v0 h4,h0 h1 b1 b0,h1 h2 b2 b1,h2 h3 b3 b2,h3 h4 b4 b3,h4 v0 v1 b5 b4,v1 v2 f1 b5,v2 f2 f1,v2 v3 f3 f2,v3 v4 f5 f4 f3,v4 v5 f6 f5,
     v0 s0 s1 v1,v1 s1 s2 v2,v2 s2 s3 v3,v3 s3 s4 v4,v4 s4 s5 v5,s0 c0 c1 s1,s1 c1 c2 s2,s2 c2 c3 s3,s3 c3 c4 s4,s4 c4 c5 s5`);
