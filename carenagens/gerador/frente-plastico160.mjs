@@ -4,16 +4,16 @@ import {vidro,espelho,capa,aro} from './farol.mjs';
 import {Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
 /* As larguras saem da foto de frente do farol completo (câmera achada pelos pontos do meio): na frente a peça é larga em cima, faz cintura e abre de novo na aba de trás (H, H2) */
 export function bico160(p3){
-  const v={U0:[719,161,0],U1:[714.5,158,45],U2:[704,152,84],U3:[695.5,147,96],U4:[684.5,141,105],U5:[675,136,111],T:[671.5,139,138],
-    M0:[731.5,172.5,0],M1:[725.6,170,46],M2:[713,164.2,88],L0:[742,188,0],L1:[732.5,183.2,45],L2:[719.5,177.4,86],
+  const v={U0:[718,160,0],U1:[715,158.2,45],U2:[704,152,84],U3:[695.5,147,96],U4:[684.5,141,105],U5:[675,136,111],T:[671.5,139,138],
+    M0:[730,171.6,0],M1:[726,169.7,46],M2:[713,164.2,88],L0:[739.6,187.4,0],L1:[734,183.8,45],L2:[719.5,177.4,86],
     K4:[684,149.5,128],K3:[700,161,118],K2:[716,176,111],B4:[669.5,148,147],B3:[674,160,153],S:[684,162,149],O1:[680,173,156],O2:[695,179.5,150],O3:[709,187,137.5],O4:[718,198,123],O5:[727,214,104],O6:[732.5,231,88],
     E4:[725,187,103],E5:[733,200,89.5],E6:[740,215,76],E7:[743.5,232,71.5],E8:[743,243,70.5],C3:[713,182.5,117],C4:[722.5,193,108],C5:[730.5,206,95],C6:[736.8,221,81],C7:[739.5,237,75.5],
     R2:[686,188,150],R3:[697,207,128],R4:[710,219,106],N:[717,227,95],H:[699,232,111],H2:[704,240.5,107],G1:[718,244.5,94],T0:[736,249,74]};
   const pontos=Object.fromEntries(Object.entries(v).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
-  return casco({pontos,espelha:true,meio:.2,nivel:4,aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
+  return casco({pontos,espelha:true,meio:0,nivel:4,aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
     faces:['U0 U1 M1 M0','M0 M1 L1 L0','U1 U2 M2 M1','M1 M2 L2 L1','M2 K3 K2 L2','U2 U3 K3 M2','U3 U4 K4 K3','U4 U5 T K4','T B4 S K4','B4 B3 S','B3 O1 O2 S','K4 S O2 K3','K3 O2 O3 K2','O1 R2 O2','O2 R2 R3 O3','O3 R3 R4 O4','O4 R4 N O5','R4 H H2 N','N H2 G1 O6','O5 N O6','O6 G1 T0 C7','K2 C3 E4','K2 O3 C3','C3 O3 O4 C4','C3 C4 E4','C4 O4 O5 C5','C5 O5 O6 C6','C6 O6 C7','E4 C4 C5 E5','E5 C5 C6 E6','E6 C6 C7 E7','E7 C7 T0 E8'].map(s=>s.split(' ')),
     vincos:[[['T','K4','K3','K2'],2.4],[['O1','O2','O3'],2.6],[['O3','O4'],1.6],[['O4','O5','O6'],1],[['K2','C3','C4','C5','C6','C7'],1.8],[['R4','N','G1'],1]],
-    cantos:{U0:2,U2:1,U5:3,T:2,L0:3,K2:1.6,O1:2.5,H:2.6,R4:1.6,H2:2,T0:1.4,E8:1}});
+    cantos:{U0:2,U2:1,U5:3,T:2,L0:1.6,K2:1.6,O1:2.5,H:2.6,R4:1.6,H2:2,T0:1.4,E8:1}});
 }
 const L=s=>s.split(',').map(f=>f.trim().split(' ')),pts=(p3,o)=>Object.fromEntries(Object.entries(o).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
 /* Para-brisa preto: placa do meio quase plana, chanfro em volta e duas faces dos lados; a base fica escondida embaixo do bico */
@@ -66,7 +66,7 @@ const F160=[[[1131,825.6,0],[1122,825.4,38],[1098.4,872,63.1],[1110.6,820.7,70.2
   [[1391.1,820.7,0],[1391.1,820.2,21],[1391.1,817.8,39],[1391.1,796.9,88.2],[1391.1,781.4,100.2]],
   [[1459,790.3,0],[1459,789.8,19],[1459,787.4,35],[1459,771.1,74.9],[1459,756.4,87.9]],
   [[1520.1,757.6,0],[1520.1,757.2,15],[1519.5,755.6,28],[1516.5,747,55.9],[1517.8,732.7,82.2]],
-  [[1579,715.9,0],[1578.6,716.2,14],[1576.5,716.8,28],[1566,718.4,43.2]]]; // meio, fundo do canal, crista, lateral, borda de baixo
+  [[1579,715.9,0],[1578.6,716.2,14],[1577,716.6,27],[1561,720,55]]]; // meio, fundo do canal, crista, lateral, borda de baixo
 const T160=[[[1103.9,821.3,0],[1101.6,819,47],[1105,773,53]],
   [[1076.7,807.2,0],[1075.6,806.5,51],[1092,758,54]],
   [[1032,769.5,0],[1032,768,55.5],[1047,732,61]],
@@ -97,7 +97,7 @@ export function gaiolaInteira(F,T,{fundo=15}={}){
   faces.push(['m0','f00','g0'],['f00','f01','d0','g0'],['f01','f02','e0','d0'],['f02','f03','f04','e0']);
   for(let i=0;i<T.length-1;i++)for(const [a,b] of ['mg','gd','de'])faces.push([a+(i+1),a+i,b+i,b+(i+1)]);
   for(let i=0;i<4;i++){v1.push('f'+i+2);v2.push('f'+i+1)}for(let i=2;i<8;i++)v3.push('f'+i+3);
-  return {pontos,faces,vincos:[[v1,1.8],[v2,.8],[v3,1.3],[['f02','f03','f04'],2.4],[['g0','g1','g2'],1.6],[['m1','m2'],1],[['d2','d3','d4','d5'],1.2]],cantos:{f02:2.4,f04:1.6,f83:1,f74:1,e5:1.2}};
+  return {pontos,faces,vincos:[[v1,1.8],[v2,.8],[v3,1.3],[['f02','f03','f04'],2.4],[['g0','g1','g2'],1.6],[['m1','m2'],1],[['d2','d3','d4','d5'],1.2]],cantos:{f02:2.4,f04:1.6,f82:2.8,f83:2.6,f74:1.2,e5:1.2}};
 }
 export function paralamaInteiro(F,T,o){
   const m=casco({...gaiolaInteira(F,T,o),espelha:true,nivel:3,aba:5,fio:.7,fora:()=>[.35,1,0]});

@@ -2,7 +2,7 @@
 import {curva,campo,painel,grade,tubo,caixa,placa,Malha,mix} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {banco,calha,tronco} from './base.mjs';
-import {rabeta160,coxim160} from './lados-plastico160.mjs';
+import {rabeta160,coxim160,mRabeta160} from './lados-plastico160.mjs';
 export function traseira160({X,Y,E,p3,poe,par,braco,lentePlana}){ // lentePlana: lanterna quase chata, fechada dentro da moldura preta (2022)
 /* ---------- Banco ---------- */
 const bt=curva([[158,205],[172,204.4],[200,207.5],[250,213.5],[290,220.5],[304,225],[318,232.5],[332,240],[360,250.6],[390,255.6],[420,257],[442,254],[462,245],[480,231.5],[490,223],[497,221]]);
@@ -12,7 +12,7 @@ const bc=banco({de:158,ate:497,topo:bt,baixo:bb,larg:bw,P:p3});
 poe('banco','banco',bc,60);
 
 /* ---------- Rabeta ---------- */
-poe('rabeta','rabeta',rabeta160(p3,braco),40);
+poe('rabeta','rabeta',rabeta160(p3,braco,lentePlana),40);if(lentePlana)poe('rabeta_m','rabeta_fosca',mRabeta160(p3),30);
 par('coxim','borracha',coxim160(p3),50);
 
 /* ---------- Alça traseira ---------- */

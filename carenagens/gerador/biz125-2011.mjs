@@ -19,8 +19,8 @@ poe('visor_painel','visor_biz11',B.fundoPainel(),50);poe('visor_borda','cromado'
 poe('paralama_dianteiro','pintura2',B.paralamaD(),30);
 poe('paralama_dentro','fosco',B.paralamaDentro(),40);
 poe('r_banco','banco',B.bancoBiz(),40);
-poe('r_lanterna_lente','lente_lanterna',B.lanterna(),40);
-poe('r_lanterna_fundo','lanterna_acesa',B.refletorLanterna(),14);par('r_lanterna_lado_fundo','preto',B.lanternaLado().move(p=>[p[0],p[1]+1,p[2]-7]),40);pecas.push(solta('r_fecho_frente','preto_fosco',B.fechoFrente(),40));poe('r_refletor','vermelho_escuro',B.refletorTras(),30);
+poe('r_lanterna_lente','lente_vinho',B.lanterna(),40);
+poe('r_lanterna_fundo','lanterna_vinho',B.refletorLanterna(),14);par('r_lanterna_lado_fundo','preto',B.lanternaLado().move(p=>[p[0],p[1]+1,p[2]-7]),40);pecas.push(solta('r_fecho_frente','preto_fosco',B.fechoFrente(),40));poe('r_refletor','vermelho_escuro',B.refletorTras(),30);
 par('r_lanterna_lado','vermelho_escuro',B.lanternaLado(),40);
 poe('tampa_rabeta','fosco',B.tampaRabeta(),40);
 poe('r_alca','preto',B.alca(),50);

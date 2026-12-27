@@ -26,17 +26,23 @@ export const lateral=()=>abre(lateralInteira(),p=>p[1]<690?99:Math.hypot(p[0]-26
 
 /* ---------- Escudo frontal pintado: capô com o V rebaixado, asas em volta dos piscas, quina do arco e a perna que desce até embaixo ---------- */
 /* Medido em quatro fotos da peça original solta mais as três de estúdio. As pernas soltas fecham uns 5 cm; aqui estão abertas como na moto */
-const JANELA='w0 923,871,146;w1 968,856,138;w2 1020,833,129;w3 1074,805,120;w4 1125,773,110;w5 1174,718,98;u0 932,824,204;u1 983,809,194;u2 1035,793,184;u3 1088,779,170;u4 1136,759,153';
+const JANELA='w0 923,871,146;w1 968,856,138;w2 1020,833,129;w3 1074,805,120;w4 1125,773,110;w5 1184,707,98;u0 932,824,204;u1 983,809,194;u2 1035,793,184;u3 1088,779,170;u4 1142,752,150';
 export const BORDA='i0 932,824,204;i1 957,788,209;i2 980,754,212;i3 993,712,214;i4 985,685,214;i5 950,626,212;i6 895,548,212;i7 815,473,208;i8 768,437,204;i9 795,343,206;i10 840,264,194;i11 880,205,168;i12 908,160,130';
-export const escudo=()=>peca(`c0 962,880,0;c05 1041,854,0;v3 1110,814,0;d1 1163,768,0;c3 1212,713,0;c4 1237,676,0;g1 966,880,45;g2 947,876,88;v0 979,866,89;v1 1035,852,70;v2 1088,827,42;x1 1148,766,60;x2 1197,717,56;
+/* Vinco em V no alto da testa: a parte de cima do V fica um degrau abaixo e volta ao nível antes da beirada. V = x da linha para cada z */
+export const testaEmV=(m,V,topo,h,larg,voltas=2)=>{const f=curva(V),b=curva(topo),l=Array.from({length:81},(_,i)=>{const z=(i/40-1)*larg*1.15;return [z,f(Math.abs(z))]}),s=(d,A,B)=>{const t=Math.max(0,Math.min(1,(d-A)/(B-A)));return t*t*(3-2*t)};
+  const dist=p=>{let e=1e9;for(let i=0;i<80;i++){const [a,c]=l[i],dz=l[i+1][0]-a,dx=l[i+1][1]-c,t=Math.max(0,Math.min(1,((p[2]-a)*dz+(p[0]-c)*dx)/(dz*dz+dx*dx)));e=Math.min(e,Math.hypot(p[2]-a-t*dz,p[0]-c-t*dx))}return p[0]<f(Math.min(Math.abs(p[2]),larg*1.15))?e:-e},dentro=p=>Math.abs(p[2])<larg*1.1&&p[1]>700&&p[0]>850;
+  refina(m,p=>{if(!dentro(p))return false;const d=dist(p);return d>-5&&d<11},voltas);
+  return m.move(p=>{if(!dentro(p))return p;const z=Math.abs(p[2]),k=h*s(dist(p),0,6)*s(p[0]-b(z),2,42)*(1-s(z,larg*.65,larg));return [p[0]-k*.5,p[1]-k*.86,p[2]]})};
+const escudoLiso=()=>peca(`c0 962,880,0;c05 1041,854,0;v3 1110,814,0;d1 1163,768,0;c3 1212,713,0;c4 1243,677,0;g1 966,880,45;g2 947,876,88;v0 979,866,89;v1 1035,852,70;v2 1088,827,42;x1 1148,766,60;x2 1194,714,55;
   ${JANELA};${BORDA.replace('i0 932,824,204;','')};
-  q1 1202,700,74;q2 1231,677,28;l0 1239,662,0;l1 1227,663,45;l2 1197,668,88;l3 1153,673,138;l4 1108,675,173;m0 1042,735,206;m1 1101,727,188;
+  q1 1213,695,77;q2 1240,675,28;l0 1246,662,0;l1 1227,663,45;l2 1197,668,88;l3 1153,673,138;l4 1108,675,173;m0 1042,735,206;m1 1101,727,188;
   f0 1234,654,0;f1 1213,655,50;f2 1172,647,90;f3 1103,621,114;f4 1022,556,120;f5 970,480,122;f6 925,390,116;f7 903,290,106;f8 902,176,102;
   a4 1050,655,190;a5 990,565,193;a6 935,482,193;a7 902,385,189;a8 891,290,172;a9 898,206,148`,
  `c0 g1 v1 c05,g1 g2 v0 v1,c05 v1 v2 v3,g2 w0 w1 v0,v0 w1 w2 v1,v1 w2 w3 v2,v2 w3 w4 x1,v3 v2 x1 d1,d1 x1 x2 c3,x1 w4 w5 x2,c3 x2 q2 c4,x2 w5 q1 q2,
   c4 q2 l1 l0,q2 q1 l2 l1,w5 l3 l2 q1,u4 l3 w5,u4 m1 l3,u3 m1 u4,u2 m0 m1 u3,u1 m0 u2,u0 i1 u1,u1 i1 i2 m0,i2 i3 m0,m1 l4 l3,m0 a4 l4 m1,i3 i4 a4 m0,i4 i5 a5 a4,i5 i6 a6 a5,i6 i7 a7 a6,i7 i8 a7,i8 i9 a8 a7,i9 i10 a9 a8,i10 i11 a9,i11 i12 a9,
   l0 l1 f1 f0,l1 l2 f2 f1,l2 l3 f3 f2,l3 l4 f3,l4 a4 f3,a4 a5 f4 f3,a5 a6 f5 f4,a6 a7 f6 f5,a7 a8 f7 f6,a8 a9 f8 f7,a9 i12 f8`,
- [K('v0 v1 v2 v3',3.1),K('w5 q1 q2',3.6),K('l0 l1 l2 l3',2),K('l3 l4',.8),K('a4 a5 a6 a7 a8 a9',.8)],{w5:1.6,u0:2.5,w0:3,i12:1,f8:1.2,i8:2.2,c0:.5},{...FR,aba:7});
+ [K('v0 v1 v2 v3',3.1),K('w5 q1 q2',5),K('l0 l1 l2 l3',2),K('l3 l4',.8),K('a4 a5 a6 a7 a8 a9',.8)],{w5:1.1,u0:2.5,w0:3,i12:1,f8:1.2,i8:2.2,c0:.5},{...FR,aba:p=>p[1]>702&&Math.abs(p[2])>92&&Math.abs(p[2])<203?1.2:7});
+export const escudo=()=>testaEmV(escudoLiso(),[[0,1110],[6,1108.6],[14,1104],[42,1083],[66,1045],[90,980]],[[0,962],[90,947]],3.4,92);
 
 /* Lente do pisca e o fundo dela */
 const noFundo=(k,q)=>{const f=pts(JANELA),o={};for(const n in f){const q=/w0|u0|w5/.test(n)?Math.min(k,3):k;o[n]=[f[n][0]-q*.45,f[n][1]-q*.5,f[n][2]-q*.75]};return o};
@@ -47,7 +53,7 @@ export function pisca(k=1.2,bojo=5){const o=noFundo(k),md=(a,b,h)=>[0,1,2].map(c
 /* Fundo do pisca: nervuras em pé, finas, entre a beirada de cima e a de baixo; a parte de trás é escura */
 const beira=n=>{const f=pts(JANELA),l=n.split(' ').map(k=>f[k]);return s=>[0,1,2].map(c=>curva(l.map((p,i)=>[i/(l.length-1),p[c]]))(s))};
 export function fundoPisca(a,b,fio=1){const T=beira('w0 w1 w2 w3 w4 w5'),B=beira('u0 u1 u2 u3 u4 w5'),n=Math.round((b-a)*(fio?640:40));
-  return grade((s,t)=>{const u=mix(a,b,s),p=T(u),q=B(u),g=Math.min(1,Math.min(t,1-t,fio?u*2.4:1)*5)**.5,h=-3-g*(11+6*Math.sin(Math.PI*t))-(fio?1.7*Math.abs((u*80)%1*2-1)*g:0)-(t>.5&&fio?2:0)*g;return [0,1,2].map(c=>mix(p[c],q[c],t)+h*[.45,.5,.75][c])},n,fio?18:14)}
+  return grade((s,t)=>{const u=mix(a,b,s),p=T(u),q=B(u),g=Math.min(1,Math.min(t,1-t,fio?u*2.4:1)*5)**.5,h=-.8-g*(13+6*Math.sin(Math.PI*t))-(fio?1.7*Math.abs((u*80)%1*2-1)*g:0)-(t>.5&&fio?2:0)*g;return [0,1,2].map(c=>mix(p[c],q[c],t)+h*[.45,.5,.75][c])},n,fio?18:14)}
 /* Fundo do farol: bacia espelhada em facetas largas em volta da lâmpada, e gomos finos em pé nas duas pontas que sobem */
 const naFarol=(()=>{const yT=curva([[-1,1050],[-.72,1030],[-.4,1013],[0,1007],[.4,1013],[.72,1030],[1,1050]]),yB=curva([[-1,932],[-.9,922],[-.5,909],[0,904],[.5,909],[.9,922],[1,932]]),W=curva([[0,101],[.22,98],[.45,92],[.7,86],[.88,79],[1,70]]),
   xT=curva([[0,1010],[.41,998],[.74,968],[1,939]]),xM=curva([[0,1022],[.5,1005],[1,950]]),xB=curva([[0,1008],[.5,1000],[.9,986],[1,979]]);
@@ -78,9 +84,9 @@ const abaProt=e=>{const m=peca('a6 728,436,124;x3 657,456,122;x2 600,476,117;x1 
   return e?m.move(p=>[p[0],p[1],-p[2]]):m};
 export function protetor(){let m=protetorInteiro();
   /* janela comprida da perna, furo da chave e os dois rasgos do canal */
-  const fundo=new Malha(),ja=new Map();for(const t of m.t){if(t.some(i=>{const p=m.v[i];return p[0]<725||p[1]<252||p[1]>420||Math.abs(p[2])<136}))continue;fundo.t.push(t.map(i=>{if(!ja.has(i)){const p=m.v[i],l=Math.sign(p[2]);ja.set(i,fundo.ponto([p[0]+10,p[1],p[2]-l*11],m.uv[i]))}return ja.get(i)}))}
-  m=abre(m,p=>{const x=p[0],y=p[1],z=Math.abs(p[2]);if(y>400||y<270||x<730)return 99;const c=168+(340-y)*-.06,w=y>340?13-((y-340)/40)**2*13:13-((340-y)/48)**4*13;return Math.abs(z-c)-w},[.6,0,-.5],9);
-  m.junta(fundo);
+  const rip=new Malha();
+  m=abre(m,p=>{const x=p[0],y=p[1],z=Math.abs(p[2]);if(y>400||y<270||x<730)return 99;const c=168+(340-y)*-.06,w=y>340?17-((y-340)/52)**2*17:17-((340-y)/62)**4*17;return Math.abs(z-c)-w},[.6,0,-.5],9);
+  for(const s of [1,-1])rip.junta(tubo([[782,392,164*s],[790,340,166*s],[806,280,164*s]],2.2,{lados:8,passo:10}));m.junta(rip);
   m=abre(m,p=>p[2]<20||p[1]<750?99:Math.hypot(p[1]-803,p[2]-82)-25,[.86,-.3,-.3],9);
   for(const y of [765,749])m=abre(m,p=>Math.abs(p[2])>40||Math.abs(p[1]-y)>12||p[0]>930?99:Math.max(Math.abs(p[1]-y)-1.6,Math.abs(p[2])-23),[1,0,0],5);
   const e=abaProt(1);e.t=e.t.map(t=>[t[0],t[2],t[1]]);e.n=[];return m.junta(abaProt()).junta(e)}
@@ -107,11 +113,15 @@ const capaInteira=()=>peca(`t0 878,1085,0;t1 937,1071,0;t2 986,1041,0;s0 874,108
   r3 u1 b1,b1 u1 u2 b2,b2 u2 u3 b3,l5 b3 u3 j3,l5 j3 j2,l5 j2 j1 l6,l6 j1 j0 l7,j0 j1 c1 c0,j1 j2 c2 c1,j2 j3 n1 c2,u3 n1 j3`,
  [K('q0 q1 l1',1.2),K('v0 v1 v2 v3 l5',2.6),K('b1 b2 b3 l5',1.6),K('j0 j1 j2 j3',1.2)],{l1:3,l5:2,c2:1.5,r0:1.5,r1:1,r2:.6,r3:1,b1:.8},{...FR,aba:2.5});
 /* Abre um vão na chapa: fica o que tem f > 0, com a beirada virada para dentro */
-export function abre(m,f,vira=[-.45,-.89,0],aba=5){
-  for(let k=0;k<2;k++){const E=new Map(),meio=(a,b)=>{const c=a<b?a+'_'+b:b+'_'+a;if(!E.has(c))E.set(c,m.ponto(m.v[a].map((x,i)=>(x+m.v[b][i])/2),m.uv[a].map((x,i)=>(x+m.uv[b][i])/2)));return E.get(c)};
-    const G=m.v.map(f),parte=(a,b)=>Math.min(G[a],G[b])<12;
+/* Divide em quatro os triângulos em que perto(ponto) é verdade, sem abrir emenda */
+export function refina(m,perto,voltas=1){
+  for(let k=0;k<voltas;k++){const E=new Map(),meio=(a,b)=>{const c=a<b?a+'_'+b:b+'_'+a;if(!E.has(c))E.set(c,m.ponto(m.v[a].map((x,i)=>(x+m.v[b][i])/2),m.uv[a].map((x,i)=>(x+m.uv[b][i])/2)));return E.get(c)};
+    const G=m.v.map(perto),parte=(a,b)=>G[a]||G[b];
     m.t=m.t.flatMap(t=>{const e=[0,1,2].map(i=>parte(t[i],t[(i+1)%3])),n=e.filter(Boolean).length;if(!n)return [t];const j=n===1?e.indexOf(true):n===2?(e.indexOf(false)+1)%3:0,[a,b,c]=[t[j],t[(j+1)%3],t[(j+2)%3]],p=meio(a,b);
       if(n===1)return [[a,p,c],[p,b,c]];const q=meio(b,c);if(n===2)return [[p,b,q],[a,p,q],[a,q,c]];const r=meio(c,a);return [[a,p,r],[p,b,q],[r,q,c],[p,q,r]]})}
+  return m}
+export function abre(m,f,vira=[-.45,-.89,0],aba=5){
+  refina(m,p=>f(p)<12,2);
   const F=m.v.map(f),C=new Map(),corte=(a,b)=>{const k=a<b?a+'_'+b:b+'_'+a;if(!C.has(k)){const t=F[a]/(F[a]-F[b]);C.set(k,m.ponto(m.v[a].map((x,i)=>mix(x,m.v[b][i],t)),m.uv[a].map((x,i)=>mix(x,m.uv[b][i],t))))}return C.get(k)},bordas=[],T=[];
   for(const t of m.t){const d=t.map(i=>F[i]>0),n=d.filter(Boolean).length;if(n===3)T.push(t);if(n===3||!n)continue;const k=n===1?d.indexOf(true):d.indexOf(false),a=t[k],b=t[(k+1)%3],c=t[(k+2)%3],p=corte(a,b),q=corte(a,c);if(n===1){T.push([a,p,q]);bordas.push([p,q])}else{T.push([p,b,c],[p,c,q]);bordas.push([q,p])}}
   const fundo=new Map(),desce=i=>{if(!fundo.has(i))fundo.set(i,m.ponto(m.v[i].map((x,c)=>x+vira[c]*aba),m.uv[i]));return fundo.get(i)};
@@ -193,14 +203,14 @@ export const placaMoto=()=>tronco([-184,617,0],[-283,479,0],92,92,1.2,1.2);
 /* Desenhadas sobre a foto do par de peças originais: as medidas são da foto e giram para a posição na moto. A direita e a esquerda são diferentes */
 const naFotoTampa=(t,e)=>t.replace(/(\w+) (\d+),(\d+),(\d+)/g,(_,n,x,y,z)=>{const a=(e?12.4:7.4)*Math.PI/180,u=e?350-x:x-130,v=e?y-238:y-38;return `${n} ${(324.8+.846*(u*Math.cos(a)-v*Math.sin(a))).toFixed(1)},${(431-.846*(u*Math.sin(a)+v*Math.cos(a))).toFixed(1)},${z}`});
 const TAMPA_D=`e0 102,50,139;e1 130,38,130;e2 210,36,130;e3 305,47,130;e4 336,60,142;e5 324,82,139;e6 310,120,138;e7 308,146,139;e8 320,176,141;e9 331,209,143;ea 308,209,146;eb 265,200,148;ec 205,196,147;ed 155,125,146;s1 135,48,142;s2 210,46,142;s3 297,55,142;
-  i1 154,68,162;i2 212,64,164;i3 284,66,163;i4 274,95,163;i5 280,132,162;i6 298,163,159;i7 290,180,157;i8 226,180,159;i9 192,140,163`,
+  i1 154,70,163;i2 212,68,165;i3 280,71,164;i4 274,95,163;i5 280,132,162;i6 298,163,159;i7 290,180,157;i8 226,180,159;i9 192,140,163`,
  TAMPA_E=`e0 388,250,139;e1 350,238,130;e2 270,225,130;e3 155,224,130;ef 75,226,130;e4 69,240,141;e5 100,265,139;e6 140,298,138;e7 163,335,138;e8 164,365,139;e9 155,405,142;ea 148,436,143;eb 215,425,147;ec 250,405,148;ed 345,310,146;s1 345,248,142;s2 270,235,142;s3 155,233,142;
   i1 325,276,162;i2 270,255,164;i3 160,254,160;i4 190,290,163;i5 194,335,163;i6 188,380,161;i7 176,414,156;i8 222,408,159;i9 258,366,162`;
 export function capaQuadro(e){
   const m=e?peca(naFotoTampa(TAMPA_E,1),'e0 e1 s1,e1 e2 s2 s1,e2 e3 s3 s2,e3 ef e4 s3,s1 s2 i2 i1,s2 s3 i3 i2,e0 s1 i1 ed,s3 e4 e5 i3,e5 e6 i4 i3,e6 e7 i5 i4,e7 e8 i6 i5,e8 e9 i7 i6,e9 ea eb i7,i7 eb i8,i8 eb ec i9,i9 ec ed i1,i1 i2 i4 i9,i2 i3 i4,i4 i5 i9,i5 i6 i8 i9,i6 i7 i8',
-     [K('s1 s2 s3',2),K('i1 i9 i8',2),K('i3 i4 i5 i6 i7',1.4)],{e0:3,ea:1.6,ef:1.5,e4:1.5,ec:1},{aba:5})
+     [K('s1 s2 s3',5),K('i1 i2 i3',7),K('i1 i9 i8',7),K('i3 i4 i5 i6',2.2),K('i7 i8',5)],{e0:4,e1:2,e3:2,ea:2.5,ef:2,e4:2,ec:2,i1:4,s1:3},{aba:5})
    :peca(naFotoTampa(TAMPA_D),'e0 e1 s1,e1 e2 s2 s1,e2 e3 s3 s2,e3 e4 s3,s1 s2 i2 i1,s2 s3 i3 i2,e0 s1 i1 ed,s3 e4 e5 i4 i3,e5 e6 i5 i4,e6 e7 i6 i5,e7 e8 i6,e8 e9 ea i7 i6,i7 ea eb i8,i8 eb ec,i8 ec ed i9,i9 ed i1,i1 i2 i9,i2 i3 i4 i9,i4 i5 i8 i9,i5 i6 i7 i8',
-     [K('s1 s2 s3',2),K('i1 i9 i8',2),K('i3 i4 i5 i6',1.4)],{e0:3,e4:1.5,e9:1.6,ea:1.6,ec:1.6},{aba:5});
+     [K('s1 s2 s3',5),K('i1 i2 i3',7),K('i1 i9 i8',7),K('i3 i4 i5 i6',2.2)],{e0:4,e1:2,e3:2,e4:4,e9:3,ea:3,ec:3,i1:4,s1:3,i9:2},{aba:5});
   const [fx,fy]=naFotoTampa(e?'f 193,398,0':'f 308,186,0',e).slice(2).split(',').map(Number),
    rabo=peca(naFotoTampa(e?'a 418,234,134;b 384,252,142;c 335,308,142;d 430,284,131;e 473,250,124':'a 80,32,134;b 112,48,142;c 150,108,142;d 68,78,131;e 30,40,124',e),'a b c d e',[],{a:1.6,b:3,c:3,d:1.5,e:1.8},{aba:5});
   return abre(m,p=>Math.hypot(p[0]-fx,p[1]-fy)-8,[0,0,-1],7).junta(torno([fx,fy,146],[0,0,1],[[9,-2],[9,1],[6,3],[0,3]],24)).junta(rabo)}

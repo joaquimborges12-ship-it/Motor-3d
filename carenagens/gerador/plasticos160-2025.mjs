@@ -74,8 +74,8 @@ export const bico25=()=>peca(`c0 1183,1064,0;w2 1179,1064,34;w1 1167,1070,54;w0 
  'c0 w2 e1 e0,w2 w1 e2 e1,w1 f1 e2,w0 w1 f1 f2 r0,a0 w0 r0,a0 r0 a1,r0 f2 a2 a1,f2 d1 g1 a2,a2 g1 a3,d1 d2 g2 g1,d2 d3 d4 g2,d4 a4 g2,g2 a4 a3 g1',
  [K('w1 e2',1.6),K('r0 f2',1.8),K('g1 g2 a4',2),K('a2 g1',1.2)],{a0:2,w1:1,f1:2.2,f2:2.6,d3:2.4,d4:2.2,a4:2.5,a3:3.2,a2:1.2,e1:1,e2:1.4,w0:1.6,a1:.8},{...FR,aba:6});
 /* Para-brisa preto brilhante: face do meio chata, abas dos lados e as duas pontas para cima */
-export const paraBrisa25=()=>peca(`c0 1115,1154,0;t1 1108,1158,52;h1 1083,1164,88;h 1057,1170,105;n0 1151,1112,0;n1 1147,1113,42;n2 1130,1118,74;b0 1184,1066,0;b1 1179,1066,34;b2 1167,1072,54;o1 1073,1139,101;o2 1092,1111,108`,
- 'c0 t1 n1 n0,n0 n1 b1 b0,t1 h1 n2 n1,n1 n2 b2 b1,h1 h o1 n2,n2 o1 o2,n2 o2 b2',[K('h1 n2 b2',3)],{h:1.8,h1:1,b1:.8,b2:1.5,o2:1.8},{...FR,nivel:4,aba:3});
+export const paraBrisa25=()=>peca(`c0 1113,1154,0;t1 1110,1157,50;h1 1099,1163,90;h 1057,1170,107;n0 1150,1108,0;n1 1148,1108,44;n2 1135,1112,78;b0 1181,1054,0;b1 1177,1052,36;b2 1157,1056,58;o1 1074,1139,108;o2 1086,1104,121`,
+ 'c0 t1 n1 n0,n0 n1 b1 b0,t1 h1 n2 n1,n1 n2 b2 b1,h1 h o1 n2,n2 o1 o2,n2 o2 b2',[K('h1 n2 b2',4)],{h:2.4,h1:1.6,b1:.8,b2:2.5,o2:2.8},{...FR,nivel:4,aba:3});
 /* Moldura preta: aro facetado em volta da lente, lâmina de cada lado embaixo da peça pintada e queixo em V com o parafuso */
 export function moldura25(){
   const e={...FR,nivel:3,uv:undefined};
@@ -108,7 +108,7 @@ export function refletor25(){
   const modulo=(topo,pe,larg,cols,deg,fundo)=>grade((s,t)=>{const y0=mix(-1,1,t),W=curva(larg),z=y0*W(s),yt=curva(topo)(Math.abs(y0)),yb=curva(pe)(Math.abs(y0)),y=mix(yt,yb,s),
     q=(y0+1)/2*cols,f=q-Math.floor(Math.min(q,cols-1e-6))-.5,g=s*deg,h=g-Math.floor(Math.min(g,deg-1e-6)),b=Math.min(1,Math.min(s,1-s,(1-Math.abs(y0))*.6)*9);
     const p=na(Math.max(0,Math.min(1,(1028-y)/138)),Math.max(-1,Math.min(1,z/90)));return [p[0]-10-b*fundo*(.55+.45*Math.cos(y0*1.3))+(f*f*-12+h*6)*b,y,z]},deg*12,cols*10);
-  m.junta(modulo([[0,1015],[.5,1020],[1,1032]],[[0,970],[.3,972],[.62,978],[1,1004]],[[0,89],[.35,81],[.7,72],[1,63]],4,2,26));
+  m.junta(modulo([[0,1015],[.5,1021],[1,1033]],[[0,969],[.3,970],[.55,974],[.78,984],[1,1001]],[[0,90],[.45,86],[1,76]],4,2,26));
   m.junta(modulo([[0,960],[.5,961],[1,962]],[[0,910],[.5,905],[.75,908],[1,926]],[[0,50],[.35,50],[1,38]],3,2,22));
   return m;
 }

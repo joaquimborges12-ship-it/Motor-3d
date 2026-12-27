@@ -4,19 +4,20 @@ import {casco} from './casco.mjs';
 import {Malha,tubo,caixa,curva,grade,placa,torno,mix,suave,uni,contorno,dentro,distancia} from './geo.mjs';
 import {banco,tronco} from './base.mjs';
 import {espelho,capa,aro} from './farol.mjs';
-import {uvMm,D,alt,peca,K,L,pts,abre,alisa,dobra2,FR} from './plasticos-biz.mjs';
+import {testaEmV,refina,uvMm,D,alt,peca,K,L,pts,abre,alisa,dobra2,FR} from './plasticos-biz.mjs';
 const junta=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},beira=l=>[0,1,2].map(c=>curva(l.map((p,i)=>[i/(l.length-1),p[c]]))),na=(b,s)=>b.map(f=>f(s));
 
 /* ---------- Bico pintado, medido em duas fotos da peça solta e três da moto: vinco em V no alto da testa, lábio embaixo dela que vira e segue como quina pela frente das pernas, e a aba de dentro das pernas, cortada em chanfro ---------- */
 const JAN='w0 969,830,136;wf1 1035,793,121;wf2 1095,750,110;w1 1141,707,100;wb 1104,718,132;w2 1057,733,157;wr 1011,783,150';
 const ATRAS='o0 901,857,135;o1 938,804,162;o2 972,752,187;o3 994,696,198;o35 990,642,199;o4 990,597,196;o5 991,530,182;o55 990,486,170;o6 990,430,150';
-export const bico=()=>peca(`t0 990,896,0;t1 974,892,52;t2 938,877,103;${ATRAS};${JAN};vc 1064,834,0;vm 1037,856,35;ve 1005,877,69;
+const bicoLiso=()=>peca(`t0 990,896,0;t1 974,892,52;t2 938,877,103;${ATRAS};${JAN};vc 1064,834,0;vm 1037,856,35;ve 1005,877,69;
   c2 1118,781,0;c3 1169,726,0;c4 1193,694,0;d2 1104,781,54;d3 1158,726,52;d4 1191,695,42;p1 1185,694,75;p2 1174,686,97;p3 1158,678,121;
   l0 1186,666,0;l1 1172,670,40;l2 1158,671,67;l3 1134,667,91;l4 1118,661,110;l5 1094,648,133;i1 1056,625,144;i2 1022,567,141;i3 993,507,135;
   k0 1119,670,155;k1 1092,620,167;k2 1069,578,168;k3 1049,542,166;k4 1031,507,165;k5 1010,466,159;f1 1060,692,175;f2 1022,718,179;f3 982,784,160;g1 1040,628,189;g2 1028,582,187;g3 1017,530,176`,
  `t0 t1 vm vc,t1 t2 ve vm,t2 o0 w0 ve,vc vm d2 c2,vm ve wf1 d2,ve w0 wf1,c2 d2 d3 c3,d2 wf1 wf2 d3,d3 wf2 w1,c3 d3 d4 c4,d3 w1 p1 d4,p1 w1 p2,w1 wb p3 p2,wb w2 f2 f1,wb f1 k0 p3,w2 wr f3 f2,wr w0 o0 o1 f3,f3 o1 o2 f2,f2 o2 o3 f1,f1 o3 o35 g1,k0 f1 g1 k1,g1 o35 o4 g2,k1 g1 g2 k2,g2 o4 o5 g3,k2 g2 g3 k3,g3 o5 o55 k4,k3 g3 k4,k4 o55 o6 k5,
   c4 d4 l1 l0,d4 p1 l2 l1,p1 p2 l3 l2,p2 p3 l4 l3,p3 k0 l5 l4,k0 k1 i1 l5,k1 k2 k3 i2 i1,k3 k4 i3 i2,k4 k5 o6 i3`,
- [K('vc vm ve',3.1),K('p2 p3 k0 k1 k2 k3 k4 k5',1.2),K('k0 f1 f2',.5)],{w0:1.8,w1:1.3,w2:.9,o0:1.4,o6:1.6,i3:2,t0:0},{...FR,aba:7});
+ [K('vc vm ve',3.1),K('p2 p3 k0 k1 k2 k3 k4 k5',1.2),K('k0 f1 f2',.5)],{w0:1.8,w1:1.3,w2:.9,o0:1.4,o6:1.6,i3:2,t0:0},{...FR,aba:7,nivel:5});
+export const bico=()=>testaEmV(bicoLiso(),[[0,1064],[14,1060],[35,1037],[69,1001],[100,968]],[[0,990],[52,974],[103,936]],3.2,104,0);
 
 /* Lente do pisca, fundo de gomos deitados e borracha em volta */
 const JO=['w0','wf1','wf2','w1','wb','w2','wr'],NP=[.5,.36,.79];
@@ -40,16 +41,17 @@ const inteiro=()=>peca(`c0 836,822,0;c1 852,775,0;c2 887,722,0;c3 880,655,0;c4 8
   w3 n3 n35 w35,n3 m3 m35 n35,m3 f1 f2 m35,m35 f2 f3,n35 m35 f3 v4,w35 n35 v4 w4,w4 v4 v5 w5,w5 v5 v6 w6,w6 v6 v7 y1,w6 y1 e3 e2,y1 e4 e3,y1 v7 e5 e4,v7 t e5,v4 f3 f4 f5 v5,v5 f5 f6 v6,v6 f6 f7,v6 f7 f8 v7,v7 f8 t,
   f0 o35 o4 f1,f1 o4 o5 f2,f2 o5 o55 f3,f3 o55 o6 f4,f4 o6 g3 f5,f5 g3 f6,f6 g3 g4 f7,f7 g4 g5 f8,f8 g5 t`,
  [K('f0 f1 f2 f3 f4 f5 f6 f7 f8 t',2.4),K('d3 a1 a2 f0',2.2),K('b1 n3 n35 v4 v5 v6',1.5),K('w3 w35 w4',.8),K('r0 r1 r2',1.4),K('q0 q1 q2',.5)],{o0:1.2,t:3,e1:1,e12:1.4,e4:1.2},{espelha:true,aba:5,fora:()=>[-.8,.4,.3]});
-const JANELA=contorno([[852,501],[867,452],[880,401],[828,409],[775,424],[812,463]],14),RASGO=contorno([[886,510],[838,471],[781,439],[748,427],[778,416],[808,421],[838,444],[866,472]],4);
+const redonda=(P,r)=>P.flatMap((p,i)=>{const n=P.length,a=P[(i+n-1)%n],b=P[(i+1)%n],u=q=>{const d=Math.hypot(q[0]-p[0],q[1]-p[1]);return [p[0]+(q[0]-p[0])/d*r[i],p[1]+(q[1]-p[1])/d*r[i]]},A=u(a),B=u(b);return Array.from({length:9},(_,j)=>{const t=j/8,k=1-t;return [k*k*A[0]+2*k*t*p[0]+t*t*B[0],k*k*A[1]+2*k*t*p[1]+t*t*B[1]]})});
+const JANELA=redonda([[850,512],[888,394],[758,418]],[26,28,30]),RASGO=contorno([[886,510],[838,471],[781,439],[748,427],[778,416],[808,421],[838,444],[866,472]],4);
 const fura=l=>p=>{if(Math.abs(p[2])<66)return 99;const q=[p[0],p[1]],d=distancia(q,l)[0];return dentro(q,l)?-d:d};
 /* pa: dobra marcada que vem do meio até a frente da janela, com o rebaixo do lado dela. pb: degrau comprido entre a coluna do meio e o lado */
 const degrau=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
 const lado=(l,x,y)=>{let m=1e9,s=0,u=0;for(let i=0;i<l.length-1;i++){const [a,b]=l[i],dx=l[i+1][0]-a,dy=l[i+1][1]-b,c=dx*dx+dy*dy,k=Math.max(0,Math.min(1,((x-a)*dx+(y-b)*dy)/c)),e=Math.hypot(x-a-k*dx,y-b-k*dy);if(e<m){m=e;s=dx*(y-b)-dy*(x-a);u=(i+k)/(l.length-1)}}return [s<0?-m:m,u]};
 const DOBRA=[[818,568],[840,530],[863,496],[883,458],[897,420],[903,386],[892,356]],DEGRAU=[[716,508],[763,546],[806,576],[856,599],[909,620],[955,638]];
-const comDobras=(m,pa)=>m.move(p=>{const z=Math.abs(p[2]);
+const comDobras=(m,pa)=>(pa?refina(m,p=>Math.abs(p[2])>60&&(d=>d<20&&(d<5||!dentro([p[0],p[1]],JANELA)))(distancia([p[0],p[1]],JANELA)[0]),2):m).move(p=>{const z=Math.abs(p[2]);
   if(p[1]<706&&p[1]>540&&z<60){const k=706-p[1],l=3.2*degrau(0,7,k<47?47-Math.hypot(z,47-k):47-z)*degrau(540,620,p[1]);p=[p[0]-l*.75,p[1]+l*.65,p[2]]}
   if(z<30||p[0]<690||p[0]>985||p[1]>690||p[1]<320)return p;const [d,u]=lado(pa?DOBRA:DEGRAU,p[0],p[1]),f=degrau(0,.18,u)*degrau(0,.12,1-u);
-  const h=pa?-6*degrau(-2,14,-d)*(1-degrau(20,95,-d))*f:8*degrau(-3,6,-d)*(1-degrau(12,60,-d))*f*degrau(30,50,z);return [p[0]-h*.3,p[1]+h*.3,p[2]+Math.sign(p[2])*h*.9]});
+  const r=pa?distancia([p[0],p[1]],JANELA)[0]:0,h=pa?-9*degrau(-2,9,-d)*(1-degrau(20,95,-d))*f-5*(dentro([p[0],p[1]],JANELA)?1:1-degrau(9,18,r)):8*degrau(-3,6,-d)*(1-degrau(12,60,-d))*f*degrau(30,50,z);return [p[0]-h*.3,p[1]+h*.3,p[2]+Math.sign(p[2])*h*.9]});
 const abreDois=(m0,l,v)=>{const m=abre(m0,p=>p[2]<0?99:fura(l)(p),[.1,0,-1],v);return abre(m,p=>p[2]>0?99:fura(l)(p),[.1,0,1],v)};
 export const protetor=ano=>ano==='pa'?abreDois(comDobras(inteiro(),true),JANELA,11):abreDois(comDobras(inteiro(),false),RASGO,9);
 /* Chave: disco liso de aço, com o miolo em cima e a trava do banco embaixo */
