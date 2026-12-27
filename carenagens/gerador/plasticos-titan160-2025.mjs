@@ -108,7 +108,7 @@ export function rabetaCentral(){
 }
 /* Lanterna em trapézio de seis cantos: contorno [distância do meio, posição de cima (0) para baixo (1)] */
 const LANT=[[0,0],[44,0],[69,.5],[52,.93],[40,1],[0,1]],eixoL=(t,z,f=0)=>{const a=U(507,690,0),b=U(544,762,0);return [mix(a[0],b[0],t)+z*z*.0035+f,mix(a[1],b[1],t)+f*.3,z]};
-export function traseira(add){
+export function traseira(add,semPlaca){
   const pol=[];for(let i=0;i<5;i++)for(let k=0;k<12;k++)pol.push([mix(LANT[i][0],LANT[i+1][0],k/12),mix(LANT[i][1],LANT[i+1][1],k/12)]);pol.push(LANT[5]);const volta=[...pol,...pol.slice(1,-1).reverse().map(([z,t])=>[-z,t])],n=volta.length;
   const disco=(k,f)=>grade((s,q)=>{const [z,t]=volta[Math.round(q*n)%n],Z=z*s*k,T=mix(.5,t,s*k);return eixoL(T,Z,f(s,Z,T))},26,n);
   add('lanterna_lente','lente_vermelha',disco(1,s=>-9*(1-s**5)),40);
@@ -125,14 +125,16 @@ export function traseira(add){
   const g=linhas({t:pl([[422,834,33],[470,833,36],[520,816,40],[610,802,48],[690,832,58],[766,862,66]]),s:pl([[421,836,42],[470,836,47],[522,828,62],[612,812,72],[692,840,78],[766,866,82]]),b:pl([[422,878,42],[470,880,47],[530,884,66],[596,866,78],[690,860,84],[766,862,88]]),u:pl([[424,880,33],[472,884,36],[532,900,46],[590,884,60],[690,876,66],[766,880,70]])});
   const tampa=casco({...linhas({c:g.pontos.t0?[0,1,2,3,4,5].map(i=>[...g.pontos['t'+i].slice(0,2),0]):[],...Object.fromEntries([...'tsbu'].map(k=>[k,seq(k,0,5).map(q=>g.pontos[q])])),f:[0,1,2,3,4,5].map(i=>[...g.pontos['u'+i].slice(0,2),0])}),vincos:[[seq('s',0,5),2.4],[seq('b',0,5),2.4]],cantos:{t3:2,s3:3,u3:2,b3:3,s2:1.5,b2:1.5},nivel:3,espelha:true,aba:4,fora:p=>[0,p[1]-735,p[2]*.6]});
   add('suporte_placa','preto',J(tampa,
-    casco({...linhas({c:pl([[474,918,0],[452,960,0],[440,994,0],[376,1108,0],[345,1172,0]]),a:pl([[474,918,40],[450,960,58],[440,994,52],[378,1108,22],[346,1172,9]]),b:pl([[514,930,44],[494,968,60],[466,1012,52],[398,1106,24],[350,1174,10]])}),vincos:[[seq('a',0,4),2.4],[['c2','a2','b2'],1.4]],cantos:{a0:2,a1:1.5,a4:2},nivel:3,espelha:true,aba:7,fora:()=>[-1,.4,0]}),
+    ...(semPlaca?[]:[casco({...linhas({c:pl([[474,918,0],[452,960,0],[440,994,0],[376,1108,0],[345,1172,0]]),a:pl([[474,918,40],[450,960,58],[440,994,52],[378,1108,22],[346,1172,9]]),b:pl([[514,930,44],[494,968,60],[466,1012,52],[398,1106,24],[350,1174,10]])}),vincos:[[seq('a',0,4),2.4],[['c2','a2','b2'],1.4]],cantos:{a0:2,a1:1.5,a4:2},nivel:3,espelha:true,aba:7,fora:()=>[-1,.4,0]})]),
     placa(contorno([[474,890],[520,880],[536,905],[512,945],[494,945],[478,918]].map(([a,b])=>U(a,b,0).slice(0,2)),4),-34,34,{passo:12,ch:4})),32);
   /* luz da placa: vidro vermelho em cima e o refletor embaixo, num bloco só */
   const q=(a,b,z,e)=>caixa([U(a,b,0)[0],U(a,b,0)[1],0],[e,z,82],2);
   add('luz_placa','lente_vermelha',q(423,846,17,8),30);add('refletor_tras','lente_vermelha',q(421,867,18,7),30);add('luz_placa_vidro','leitoso',caixa(U(446,886,0),[30,9,56],2),30);
   const o=U(486,935,0),D=[-.5,-.866],K=[-.866,.5],pp=(x,y,z)=>[o[0]+D[0]*y+K[0]*z,o[1]+D[1]*y+K[1]*z,x];
+  if(!semPlaca){
   add('placa','placa',placa([[-99,8,1],[99,8,1],[99,176,1],[-99,176,1]],40,42,{passo:99,ch:.6}).move(p=>pp(...p)),30);add('placa_verso','preto',J(placa([[-99,8,1],[99,8,1],[99,176,1],[-99,176,1]],37,40,{passo:99,ch:.6}),placa([[-46,14],[46,14],[40,60],[-40,60]],8,38,{passo:14,ch:3})).move(p=>pp(...p)),30);
   for(const s of [1,-1])for(const y of [22,50])add('paraf_placa'+s+y,'zinco',parafuso(pp(50*s,y,42),[-.866,.5,0],5,4));
+  }
   for(const s of [1,-1])add('gancho'+s,'preto_brilho',tubo([[1010,940,118],[1003,955,128],[1004,972,136],[1016,974,138],[1024,962,136],[1026,945,126]].map(([a,b,z])=>[...U(a,b,z).slice(0,2),z*s]),4.4,{lados:10,passo:4}));
 }
 

@@ -62,12 +62,12 @@ export function plasticosCG25({poe,par}){
   par('capa_tanque','tanque',capaTanque(),40);poe('capa_central','fosco',capaCentral(),40);
   par('aba','pintura',abaExterna(),40);par('aba_interna','fosco',abaInterna(),50);par('aba_boca','fosco',bocaAba(),30);
   par('lateral_farol','bico',lateralFarol(),27);poe('bolha','fosco',visor(),20);
-  par('rabeta','rabeta',T25.rabeta(),34);poe('rabeta_central','fosco',T25.rabetaCentral(),34);
+  par('rabeta','rabeta',T25.rabeta(),34);poe('rabeta_central','fosco',T25.rabetaCentral(),34);par('fundo_bolso','fosco',T25.fundoBolso(),34);
 }
 /* O que não se toca na tela, em cima do que já vinha pronto */
 export function restoCG25(solta,fan){
   const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a));
   gradeAba(add);
   return [...V.restoTitan2025(solta,fan,{frente:farol,visor:visor(),setas:a=>{piscasFrente(a);T25.piscasTras(a)},
-    rabeira:a=>{V.traseira((id,...r)=>{if(!/^(lanterna_|moldura_lanterna)/.test(id))a(id,...r)});T25.lanterna(a)},alca:T25.alca,ponta:T25.pontaBanco}),...o];
+    rabeira:a=>{V.traseira((id,...r)=>{if(!/^(lanterna_|moldura_lanterna|luz_placa_vidro)/.test(id))a(id,...r)},true);T25.lanterna(a);T25.suportePlaca(a)},alca:T25.alca,ponta:T25.pontaBanco}),...o];
 }
