@@ -89,7 +89,10 @@ button{border-radius:0}
 }
 #ficha h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em}
 @media (max-width:860px){
-  .com-peca #palco,.orcando #palco{height:38svh;min-height:230px}
+  .com-peca #palco{height:46svh;min-height:270px}
+  .orcando #palco{height:38svh;min-height:230px}
+  /* com peças na lista, os preços e o total precisam do espaço */
+  .orcando:has(.item) #palco{height:28svh;min-height:170px}
   .com-peca .barra,.orcando .barra{display:none}
   aside{display:flex}
   .abas-painel{padding:0 16px}
@@ -97,4 +100,28 @@ button{border-radius:0}
   #tipo{padding:12px 16px 0}
   #orcamento{padding:6px 16px 0}
   #orc-pe{margin:0 -16px;padding:12px 16px calc(6px + env(safe-area-inset-bottom))}
+}
+/* Celular deitado: o 3D à esquerda, na altura toda, e o painel à direita, rolando sozinho */
+@media (max-height:480px) and (min-width:560px) and (orientation:landscape){
+  body{display:grid;grid-template:48px minmax(0,1fr)/minmax(0,1fr) 340px;height:100svh}
+  main{position:relative;min-height:0;overflow:clip}
+  .qual{flex-wrap:wrap}
+  #palco,.com-peca #palco,.orcando #palco,.orcando:has(.item) #palco{flex:1;height:auto;min-height:0}
+  #etiqueta:not([hidden]){display:block}
+  .barra{flex:none;flex-wrap:nowrap;gap:20px;overflow-x:auto;padding:0 16px 0 max(16px,env(safe-area-inset-left))}
+  .barra>div{flex:none;width:auto;gap:16px}
+  .barra button{min-height:44px;padding:0;font-size:14px;white-space:nowrap}
+  .barra .longo,#vistas{display:none}
+  #cores{flex-wrap:nowrap;margin:0;gap:0}
+  #cores button{width:36px;padding:8px 5px}
+  .volta-topo,.volta-topo:not([hidden]){display:none}
+  aside{min-height:0;overflow:auto;padding-right:env(safe-area-inset-right);border-left:1px solid var(--linha)}
+  .abas-painel{padding:0 16px}
+  .abas-painel button{min-height:44px}
+  #volta-pecas:not([hidden]){display:flex;margin:10px 16px -10px 8px}
+  #ficha{padding:16px}
+  #tipo{padding:8px 16px 0}
+  #lista{padding:4px 16px 24px}
+  #orcamento{padding:6px 16px 0}
+  #orc-pe{position:static;margin:0 -16px;padding:12px 16px}
 }

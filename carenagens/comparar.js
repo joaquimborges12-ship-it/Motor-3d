@@ -1,7 +1,7 @@
 /* A tela de comparar duas motos: os nomes, o painel com o que mudou e o endereço. O 3D fica em comparar3d.js, e a regra do que mudou em diferencas.js.
    Endereço: comparar.html?a=bros160-2015&b=bros160-2022, e &peca=aba para abrir uma peça */
 (()=>{'use strict';
-const $=s=>document.querySelector(s),celular=matchMedia('(max-width:860px)'),painel=$('aside');
+const $=s=>document.querySelector(s),celular=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)'),painel=$('aside');
 const grupo=id=>GRUPOS_BROS.find(g=>g.id===id&&g.pronta),modelo=id=>MODELOS.find(m=>m.id===id);
 const ESTADOS={mudou:'Mudou',adesivo:'Mesma forma, outro código',so:'Só tem em uma',depende:'Depende do ano',serve:'Serve nas duas','nao-conferido':'Falta conferir'};
 let motos=[],pecas=[],semPar=false,aberta=null,soMudou=false,lugar=0,cena=null;

@@ -131,6 +131,13 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   .familias .fila:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
   .familias .fila:has(>:nth-child(4):last-child) .foto{height:112px}
 }
+/* Celular deitado, nas Carenagens e na Elétrica: o topo com uma linha só */
+@media (max-height:480px) and (min-width:560px) and (orientation:landscape){
+  body:not([data-tela]) .topo{flex-wrap:nowrap;align-items:center;height:48px;gap:24px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  body:not([data-tela]) .topo .logo{height:48px;padding:0}
+  body:not([data-tela]) .topo .logo img{height:20px}
+  body:not([data-tela]) .topo .areas{order:0;flex:none;height:48px;gap:20px}
+}
 
 /* Celular: com uma moto aberta, o topo tem uma linha só, com as três áreas e a moto. A logo fica nas telas de entrada e de escolha */
 @media (max-width:759px){
