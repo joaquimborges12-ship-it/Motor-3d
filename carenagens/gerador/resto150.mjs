@@ -35,20 +35,24 @@ export function quadro150(add,mat='preto_brilho'){
 /* Calota: contorno em mm que sobe reto e fecha em cima com a borda redonda */
 function calota(b,z0,z1,r,n=9){const c=b.reduce((a,p)=>[a[0]+p[0]/b.length,a[1]+p[1]/b.length],[0,0]),N=b.length,an=[[0,z0]];for(let i=0;i<=n;i++){const a=i/n*Math.PI/2;an.push([r*(1-Math.cos(a)),z1-r+r*Math.sin(a)])}for(const k of [.6,.3,0])an.push([k,z1,1]);
   return grade((s,t)=>{const [d,z,f]=an[Math.round(s*(an.length-1))],p=b[Math.round(t*N)%N],L=Math.hypot(p[0]-c[0],p[1]-c[1]),k=f?d*(1-r/L):1-d/L;return [c[0]+(p[0]-c[0])*k,c[1]+(p[1]-c[1])*k,z]},an.length-1,N)}
+const EIXO=[639.5,515,121],DESCE=uni([.27,-.94,-.3]);
 export function tampaMotor150(add){
   const z=100,fl=contorno(xy([[351,338],[356,330],[366,326],[378,320],[398,318],[418,317],[434,325],[443,335],[447,349],[445,363],[437,371],[431,384],[410,387],[388,386],[369,382],[357,377],[349,366],[354,352]],70),5);
   const oval=contorno(xy([[363.4,347.5],[366,335.5],[374,327.3],[385,323.6],[398,322.6],[412,325],[426,331.2],[437,339],[442,347.5],[439.5,356.5],[430,363],[415,368],[399,370.6],[383,369.3],[370.5,361.5]],z),3);
   const D=G09(396.4,347.2,z),d=G09(427.6,347.4,z),pl=G09(357.8,367.5,84),m=J(placa(fl,55,80,{ch:4}),calota(oval,76,114,15));
-  /* friso em degrau que acompanha a oval, círculo grande abaulado e o pequeno */
-  m.junta(torno([D[0],D[1],0],Zd,[[53.5,110],[53.5,113.8],[52,116],[50,117.4],[48.6,117.2],[47.4,117.8],[44,120.6],[34,122.6],[18,123.6],[0,124]],96));
-  m.junta(torno([d[0],d[1],0],Zd,[[17.4,108],[17.4,114.6],[16,116],[13.4,116.2],[12.8,115],[12,115],[11.4,117],[9.6,118],[0,118.4]],56));
+  /* discos grande (0,45 da largura da tampa) e pequeno, lisos, quase encostados: manual da KREL, p. 10-6 */
+  m.junta(torno([D[0],D[1],0],Zd,[[60.5,110],[60.5,118],[60,120.6],[58.6,122.6],[56.4,123.6],[52,124],[30,124.4],[0,124.6]],110));
+  m.junta(torno([d[0]+3.5,d[1],0],Zd,[[22.6,108],[22.6,115.6],[22,117],[20.6,117.8],[18.6,118.1],[0,118.4]],64));
+  /* ressalto do eixo do braço da embreagem na beira de cima do disco, com o retentor de pó: o eixo segue por dentro da tampa */
+  m.junta(torno(EIXO,DESCE,[[0,1],[8.4,1],[9.6,2.2],[10,5],[10.2,14],[10.4,22],[9,25],[0,25]],36));
   m.junta(torno([pl[0],pl[1],0],Zd,[[17,76],[17,90],[15.4,92],[12.6,92],[12,90.4],[11,90.4],[10.4,92.6],[8.6,93.4],[0,93.6]],48));
-  /* parte de baixo, com as três nervuras deitadas */
-  m.junta(placa(contorno(xy([[372,371],[398,373.5],[424,369],[434,366],[430,382],[410,385],[388,384],[373,380]],88),4),78,90,{ch:4}));
-  for(const [a,b,v] of [[377,427,374.6],[378,426,378],[381,424,381.4]]){const A=G09(a,v,90),B=G09(b,v,90);m.junta(cil([A[0],A[1],88.6],[B[0],B[1],88.6],2.6,12))}
-  const bol=[[352.5,343],[365,327],[419,319.5],[441,333.5],[445.4,352],[434.5,376],[413,385],[389,384.5],[362,378.8]];for(const [u,v] of bol){const p=G09(u,v,72);m.junta(torno([p[0],p[1],0],Zd,[[9.5,58],[9.5,82],[8.4,83.4],[0,83.4]],24))}
+  /* bocal da vareta de óleo, atrás do disco grande, virado para trás */
+  m.junta(torno([576,431.2,91],[.89,-.456,0],[[8,0],[12.4,0],[13.4,1],[13.4,5],[12.2,6.4],[12.6,16],[14,26],[14,34]],36));
+  /* parte de baixo, com as três nervuras deitadas, direto na tampa */
+  for(const [a,b,v] of [[377,427,374.6],[378,426,378],[381,424,381.4]]){const A=G09(a,v,90),B=G09(b,v,90);m.junta(cil([A[0],A[1],79.6],[B[0],B[1],79.6],2.6,12))}
+  const bol=[...[[352.5,343],[365,327],[419,319.5],[441,333.5],[445.4,352],[434.5,376],[413,385],[389,384.5],[362,378.8]].map(([u,v])=>G09(u,v,72)),[627,512],[686,518],[799,390]];for(const p of bol)m.junta(torno([p[0],p[1],0],Zd,[[9.5,58],[9.5,82],[8.4,83.4],[0,83.4]],24));
   add('motor_tampa_dir','fundido_liso',m,38);
-  add('paraf_tampa_dir','zinco',J(...bol.map(([u,v])=>{const p=G09(u,v,72);return parafuso([p[0],p[1],83],Zd,4.6,5)})));
+  add('paraf_tampa_dir','zinco',J(torno(EIXO,DESCE,[[7.6,-1.4],[7.6,.4],[7,1.2]],28),...bol.map(p=>parafuso([p[0],p[1],83],Zd,4.6,5))));
 }
 
 /* ================= Freio de trás a tambor: braço, vareta e pedal prateado ================= */
@@ -72,7 +76,7 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,pi
   quadro150(add,corQuadro);tampaMotor150(add);freio150(add);painel.quadrado?painel2003(add,painel):painel2009(add,painel);add('bandeja_painel','preto_fosco',J(bandeja(beira,painel),painel.quadrado?fundoFarol(1046,.7):fundoFarol(),painel.quadrado?[]:chaoFarol()),60);chave150(add,[996,1052,34]);
   const lat=laterais160().filter(([id])=>!/^r_(pedal_freio|vedador_pedal|trava_pedal|mola_freio|mola_interruptor|interruptor_freio)$/.test(id)).map(([id,mat,m,a])=>[id,mat,/cavalete/.test(id)?m.move(p=>[p[0]-28,p[1],p[2]]):m,a]);
   /* os cabos da 150 passam baixo, entre o guidão e o painel */
-  const fr=frente160().filter(([id])=>!/^r_(cabo_acelerador_[ab]|flexivel_diant|painel.*|\w+_painel|tampa_mestre|chave.*)$/.test(id));
+  const fr=frente160(529).filter(([id])=>!/^r_(cabo_acelerador_[ab]|flexivel_diant|painel.*|\w+_painel|tampa_mestre|chave.*)$/.test(id));
   for(const f of fr)if(/tubo_bengala/.test(f[0])){f[1]='polido';f[2]=emAneis(f[2],15.5)}
   fr.push(...cabos150(!!painel.quadrado));
   const SAI=/^r_(quadro|suporte_motor|paraf_quadro|tambor_tras|braco_freio|motor_tampa_dir|haste_freio|suporte_freio)$/;
@@ -81,7 +85,11 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,pi
   if(piscaLosango)comum=[...comum.filter(p=>!/^r_pisca/.test(p.id)),...rolante({X,Y,p3,poe:solta,serie:'160',piscas:muda.piscas}).filter(p=>/^r_pisca/.test(p.id))];
   for(const p of comum){if(p.id==='r_motor_tampa_pinhao')p.mat='fundido_liso';
     /* o braço da embreagem e o suporte do cabo ficam em cima da oval */
-    if(/^r_motor_(suporte_cabo|braco_embreagem)$/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]+=24}
+    if(/^r_motor_(suporte_cabo|braco_embreagem)$/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]+=24;
+    if(/^r_motor_(medidor_oleo|oring_medidor)$/.test(p.id))for(let i=2;i<p.pos.length;i+=3)p.pos[i]+=14; /* a tampa da moto é mais alta ali */
+    /* o eixo do braço entra no ressalto da tampa: dali para baixo ele não aparece */
+    if(p.id==='r_motor_braco_embreagem'){const fora=k=>p.pos[k*3+1]<509&&p.pos[k*3]<676,l=[];for(let t=0;t<p.idx.length;t+=3)if(![0,1,2].every(j=>fora(p.idx[t+j])))l.push(p.idx[t],p.idx[t+1],p.idx[t+2]);
+      for(const k of l)if(fora(k)){const c=(p.pos[k*3+1]-505)/-.96;if(c>0){p.pos[k*3+1]=505;p.pos[k*3]-=c*.27}}p.idx=l}}
   return [...comum,...[...novas,...fr,...lat,...escape150({protetor,modelo:escape})].map(a=>solta(...a))];
 }
 /* Tubo da bengala em anéis curtos: só com as pontas, que ficam escondidas, a sombra delas escurecia o tubo inteiro */
