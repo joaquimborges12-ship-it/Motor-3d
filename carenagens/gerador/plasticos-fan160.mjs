@@ -19,6 +19,7 @@ export function tanqueFan(alto=false,aba22=true){
     l:[[402,673,120],[461,662,146],[508,679,147],[556,698,141],[600,716,141],[650,734,137],[712,718,136],[770,706,126],[840,705,120],[905,705,90]],
     u:[[404,668,84],[461,656,96],[508,670,100],[556,689,104],[600,707,104],[650,725,104],[712,710,102],[770,700,98],[840,698,84],[900,698,70]]});
   if(alto){[0,6,8,9,12,11,8,3,2,0].forEach((d,i)=>{g.pontos['c'+i][1]+=d;g.pontos['p'+i][1]+=d*.45});}
+  if(!aba22){const q=g.pontos;q.c9=[944,884,0];q.p9=[942,874,38];q.h9=[936,828,76]}
   if(!aba22)[[720,886,164],[790,874,166],[850,850,165],[905,815,148],[945,790,108]].forEach((p,i)=>g.pontos['s'+(i+5)]=p); /* na de 2016 a aba entra por cima do tanque, sem a prateleira larga */
   /* cova que entra no tanque no alto do rasgo preto, com a crista arredondada em volta */
   if(aba22){
@@ -79,20 +80,27 @@ export function tampaFan(de2016=false){
     ['r0','ra','k0','q0'],['ra','rb','g1','k0'],['k0','g1','k1'],['rb','r2','g2','g1'],['r2','c','f1','g2'],['k1','g1','g3','k2'],['g1','g2','g4','g3'],['g2','f1','g4'],['k2','g3','k3'],['k3','g3','m0','br'],['g3','g4','fb','m0'],['g4','f1','fb'],
     ['q0','k0','i0'],['k0','k1','i1','i0'],['k1','k2','i2','i1'],['k2','k3','i2'],['r0','q0','S0'],['q0','q1','S1','S0'],['q1','q2','S2','S1'],['q2','k3','S3','S2'],['k3','br','S4','S3']];
   const a=casco({pontos:P,faces:F,vincos:[...(de2016?[[['u2','t1','A1','A2','A3','A4','A5'],5]]:[]),[['r0','ra','rb'],4],[['rb','r2'],2.4],[['r2','M1'],1.6],[['c','B2','B3','B4','B5'],4],[['c','f1','fb'],4],[['q0','k0','k1','k2','k3','br'],4],[['q0','i0','i1','i2','k3'],4],[['q0','q1','q2','k3'],3]],cantos:{...(de2016?{w0:9,w5:9}:{}),r0:9,A5:9,B5:3,fb:3,br:3,S0:9,S2:4,S4:9,q0:2,k3:2,k1:.6,c:1},nivel:4,aba:6,fora,uv:uvLado});
-  /* fundo do rebaixo de trás: chapa lisa com os dois frisos em dente de serra, que nascem rentes perto da borda de fora e afundam até o pé da quina */
+  /* fundo do rebaixo de trás: chapa lisa com os dois frisos em relevo, ponta para fora e base na quina */
   a.junta(rebaixoTampa(P));
   if(de2016)return a;
   a.junta(molduraTampa());
   return a;
 }
 
-/* chapa com frisos em dente de serra: cada friso é uma linha da ponta (rente) até o pé (fundo); embaixo da linha a chapa afunda e volta devagar */
-export const serra=(base,frisos,{fundo=9,rampa=8,volta=24}={})=>{const L=frisos.map(l=>contorno(l,1.4,false));
-  const perto=(p,l)=>{let m=1e9,s=0,q=0;for(let i=0;i<l.length-1;i++){const [a,b]=[l[i],l[i+1]],ux=b[0]-a[0],uy=b[1]-a[1],t=lim(((p[0]-a[0])*ux+(p[1]-a[1])*uy)/(ux*ux+uy*uy)),dx=p[0]-a[0]-t*ux,dy=p[1]-a[1]-t*uy,d=Math.hypot(dx,dy);if(d<m){m=d;s=(i+t)/(l.length-1);q=ux*dy-uy*dx}}return [m*Math.sign(q||1),s]};
-  return {L,z:(x,y)=>{let z=base(x,y);for(const l of L){const [d,s]=perto([x,y],l);if(d<0&&s>0)z-=fundo*s**.75*suave(0,1.5+rampa*s,-d)*(1-suave(2.5+rampa*s,volta*(.75+.25*s),-d))}return z}}};
+/* friso em relevo: nasce em ponta em A, cresce reto e acaba em B na quina da tampa; de um lado a rampa larga (l1), do outro a parede estreita (l2) */
+export function friso(chapa,A,B,{alto=6,l1=9,l2=4,corte=0}={}){
+  const m=new Malha(),d=Math.hypot(B[0]-A[0],B[1]-A[1]),e=[(B[0]-A[0])/d,(B[1]-A[1])/d],n=e[0]>0?[-e[1],e[0]]:[e[1],-e[0]],N=14;
+  const p=(s,f,h)=>{const g=corte*f*s,x=A[0]+e[0]*(d*s+g)+n[0]*f*s,y=A[1]+e[1]*(d*s+g)+n[1]*f*s;return [x,y,naChapa(chapa,[x,y])+h]};
+  const faixa=(a,b)=>{for(let i=0;i<N;i++){const q=[a(i/N),b(i/N),b((i+1)/N),a((i+1)/N)].map(k=>m.ponto(k,uvLado(k)));m.t.push([q[0],q[1],q[2]],[q[0],q[2],q[3]])}};
+  const crista=s=>p(s,0,alto*Math.min(1,s*1.15)+.1),cima=s=>p(s,l1,-.8*(1-s)-.2),baixo=s=>p(s,-l2,-.2);
+  faixa(baixo,crista);faixa(crista,cima);const q=[baixo(1),crista(1),cima(1)].map(k=>m.ponto(k));m.t.push([q[0],q[2],q[1]],[q[0],q[1],q[2]]);
+  return m;
+}
 function rebaixoTampa(P){
-  const c=(ks,liso=.01)=>campo(ks.map(k=>P[k]),liso),{L,z}=serra(c(['q0','i0','i1','i2','k3','q1','q2']),[[[279,600],[312,587],[343,569]],[[308,549],[338,535],[366,514]]],{fundo:9,rampa:5,volta:24}),v=k=>[P[k][0],P[k][1],1],l=k=>[P[k][0],P[k][1]];
-  return painel({borda:[v('q0'),l('i0'),l('i1'),l('i2'),v('k3'),l('q2'),l('q1')],P:(x,y)=>[x,y,z(x,y)],h:2.4,dobra:.5,mm:1,aba:4,uv:(x,y)=>uvLado([x,y]),linhas:L.map(l=>[l,1.5])});
+  const z=campo(['q0','i0','i1','i2','k3','q1','q2'].map(k=>P[k]),.01),v=k=>[P[k][0],P[k][1],1],l=k=>[P[k][0],P[k][1]];
+  const m=painel({borda:[v('q0'),l('i0'),l('i1'),l('i2'),v('k3'),l('q2'),l('q1')],P:(x,y)=>[x,y,z(x,y)],h:4,dobra:.5,mm:1,aba:4,uv:(x,y)=>uvLado([x,y])}),f=new Malha();
+  for(const [a,b] of [[[276,606],[345,567]],[[304,556],[367,512]]])f.junta(friso(m,a,b,{alto:8,l1:11}));
+  return m.junta(f);
 }
 
 /* Moldura que contorna o vão do motor: faixa brilhante inclinada, um filete, o segundo degrau e a parede que some atrás da caixa de ar */
