@@ -9,7 +9,9 @@ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const moto=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'))||MOTOS_ELETRICA[0];
 document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica da '+moto.nome;$('#moto-aberta').textContent=moto.nome;
 /* Com mais de uma moto, o nome em cima vira o botão de troca, como nas Carenagens */
-if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.textContent=moto.nome;b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome);$('#moto-aberta').replaceWith(b);
+if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';const nome=document.createElement('span');nome.textContent=moto.curto||moto.nome;b.append(nome);
+  /* o que vem depois do nome curto ("carburador") desce para a segunda linha no celular */
+  if(moto.curto){const resto=document.createElement('small');resto.textContent=moto.nome.slice(moto.curto.length);nome.append(resto)}b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome);$('#moto-aberta').replaceWith(b);
   cartoesDaEletrica($('#troca .fila'),{atual:moto});
   b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
 
