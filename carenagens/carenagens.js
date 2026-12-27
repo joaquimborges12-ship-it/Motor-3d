@@ -10,12 +10,15 @@ const render=op.render||new T.WebGLRenderer({canvas:tela,antialias:true,alpha:tr
 if(!op.render)render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;render.toneMappingExposure=1;render.shadowMap.enabled=true;/* Não use PCFSoftShadowMap: a biblioteca troca por este no primeiro desenho da sombra, e o material criado antes da troca some da tela */render.shadowMap.type=T.PCFShadowMap;render.shadowMap.autoUpdate=false;
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,60);
 /* Estúdio fotográfico: teto de luz, painéis compridos dos lados e faixas escuras, que é o que desenha o brilho da pintura */
-cena.environment=op.luz||(()=>{const c=new T.Scene(),q=(l,a,x,y,z,f,cor='#ffffff')=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
+const fazLuz=()=>{const c=new T.Scene(),q=(l,a,x,y,z,f,cor='#ffffff')=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
   c.add(new T.Mesh(new T.SphereGeometry(24,32,16),new T.MeshBasicMaterial({color:new T.Color(.40,.40,.40),side:T.BackSide})));
   q(11,3.4,0,8,0,9);q(13,1.1,0,5.2,8.5,9);q(13,1.1,0,5.2,-8.5,9);q(3,7,10,3,3.5,4.5,'#fff8ee');q(3,7,10,3,-3.5,3,'#f1f6ff');q(3,6,-10,3,3,3.4,'#f1f6ff');q(3,6,-10,3,-3,3.4);
   q(22,1.6,0,1.2,11,.05);q(22,1.6,0,1.2,-11,.05);q(3.4,12,11,1,0,.06);
   const p=new T.Mesh(new T.PlaneGeometry(60,60),new T.MeshBasicMaterial({color:new T.Color(.40,.40,.40),side:T.DoubleSide}));p.rotation.x=-Math.PI/2;p.position.y=-3;c.add(p);
-  return new T.PMREMGenerator(render).fromScene(c,.008,.1,60,{size:512}).texture})();
+  return new T.PMREMGenerator(render).fromScene(c,.008,.1,60,{size:512}).texture};
+cena.environment=op.luz||fazLuz();
+/* O celular descarta o 3D para poupar memória, por exemplo ao trocar de aplicativo. Na volta, a biblioteca reenvia as peças; a luz e a sombra, que foram calculadas na placa, são refeitas aqui */
+render.domElement.addEventListener('webglcontextrestored',()=>{if(!op.luz)cena.environment=fazLuz();sombra=pede=true});
 cena.environmentIntensity=.95;
 const sol=new T.DirectionalLight('#fffaf2',1.35);sol.position.set(1.7,4.2,2.6);sol.castShadow=true;sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-1.3,right:1.3,top:1.3,bottom:-1.3,near:.5,far:9});sol.shadow.bias=-.0003;sol.shadow.normalBias=.004;sol.shadow.radius=6;cena.add(sol,sol.target);
 
@@ -290,8 +293,11 @@ function distancia(ms,c,d){
   const l=new T.Vector3().crossVectors(new T.Vector3(0,1,0),d).normalize(),a=new T.Vector3().crossVectors(d,l),tg=Math.tan(cam.fov*Math.PI/360);let k=0;
   const p=new T.Vector3();for(const m of ms){m.updateWorldMatrix(true,false);const q=m.geometry.attributes.position;for(let i=0;i<q.count;i+=23){p.fromBufferAttribute(q,i).applyMatrix4(m.matrixWorld).sub(c);k=Math.max(k,Math.abs(p.dot(l))/(tg*cam.aspect)+p.dot(d),Math.abs(p.dot(a))/tg+p.dot(d))}}
   return k}
-function enquadra(ms,dir,folga=1.05,rapido=false){
-  const c=caixa(ms).getCenter(new T.Vector3()),d=(dir?new T.Vector3(...dir):cam.position.clone().sub(orb.target)).normalize(),k=distancia(ms,c,d);
+/* perto = as peças em destaque: a câmera vai para elas, sem perder de vista em que lugar da moto ficam */
+let ultimo=null;
+function enquadra(ms,dir,folga=1.05,rapido=false,perto=null){ultimo={ms,dir,folga,perto};
+  const c=caixa(ms).getCenter(new T.Vector3()),d=(dir?new T.Vector3(...dir):cam.position.clone().sub(orb.target)).normalize();let k=distancia(ms,c,d);
+  if(perto?.length){c.lerp(caixa(perto).getCenter(new T.Vector3()),.8);k=Math.min(k,Math.max(k*.5,distancia(perto,c,d)*1.35))}
   const para=c.clone().addScaledVector(d,k*folga);if(rapido||matchMedia('(prefers-reduced-motion:reduce)').matches){cam.position.copy(para);orb.target.copy(c);anda=null}else anda={t:0,p0:cam.position.clone(),p1:para,c0:orb.target.clone(),c1:c};pede=true}
 /* Carenagem ou peça do resto da moto (guidão, roda, freio...), que mora no grupo `resto` */
 const carenagem=i=>i.ms[0]?.parent!==resto;
@@ -330,7 +336,8 @@ function fantasma(it){virou.splice(0).forEach(([m,o])=>{m.material=o});if(!it||e
 /* A peça escolhida ganha um material só dela, para poder brilhar sozinha */
 function propria(m){const o=m.material;m.material=copia(o);copias.push([o,m.material])}
 /* Quem escolhe uma peça vê a ficha dela, e volta para o mesmo lugar da lista quando fecha a ficha */
-const pequena=matchMedia('(max-width:860px)');let lugar=0;
+/* o celular em pé, com a página rolando. Deitado, o painel rola ao lado, como no computador */
+const pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');let lugar=0;
 const apaga=it=>it.ms.forEach(m=>{m.children.slice().forEach(c=>m.remove(c));m.material.emissive.set(m.material===M.lampada?'#fff6df':'#000000')});
 const acende=it=>it.ms.forEach(m=>{if(m.material.transparent&&it.ms.length>1&&!/lente/.test(m.name))return;if(!m.userData.propria){m.userData.propria=true;if(!m.material.map)propria(m)}if(!op.soContorno){m.material.emissive.set('#1273e6');m.material.emissiveIntensity=.16}const c=new T.Mesh(m.geometry,linha);c.raycast=()=>{};m.add(c)});
 /* As peças do orçamento ficam contornadas na moto enquanto ele está aberto */
@@ -339,12 +346,13 @@ const contorna=it=>it.ms.forEach(m=>{const c=new T.Mesh(m.geometry,linha);c.rayc
 function marca(chaves){const novas=new Set(chaves);for(const i of itens)if(i!==est.sel&&novas.has(i.chave)!==marcadas.has(i.chave))(novas.has(i.chave)?contorna:apaga)(i);marcadas=novas;pede=true}
 function escolhe(it,centra){
   if(it&&est.foco&&it.grupo!==est.foco)foca(null);if(it&&!est.resto&&!carenagem(it))$('#so').click();fantasma(null);
-  if(est.sel){apaga(est.sel);if(marcadas.has(est.sel.chave))contorna(est.sel)}est.sel=it||null;if(it){if(marcadas.has(it.chave))apaga(it);acende(it)}if(it?.dentro)fantasma(it);
+  const antes=est.sel;if(est.sel){apaga(est.sel);if(marcadas.has(est.sel.chave))contorna(est.sel)}est.sel=it||null;if(it){if(marcadas.has(it.chave))apaga(it);acende(it)}if(it?.dentro)fantasma(it);
   raiz.querySelectorAll('#lista button').forEach(b=>b.setAttribute('aria-current',!!it&&b.dataset.id===it.chave));if(it){const d=raiz.querySelector(`#lista button[data-id="${it.chave}"]`)?.closest('details');if(d)d.open=true}
   ficha();if(!it&&lugar){const y=lugar;lugar=0;if(pequena.matches)scrollTo(0,y);else $('aside').scrollTop=y}
   if(it&&!pequena.matches){const l=$('aside');lugar=lugar||l.scrollTop;l.scrollTop=0}
+  if(est.sel!==antes&&pequena.matches&&!est.foco&&!(centra&&it)&&(!it||carenagem(it)))enquadra(tudo(),null,1.05,false,it?.ms);
   if(centra&&it){const c=caixa(it.ms).getCenter(new T.Vector3()),d=c.clone().sub(new T.Vector3(0,.75,0));d.y=.25;if(it.lado)d.set(d.x*.4,.22,it.lado==='d'?1:-1);else d.z=.55;if(!it.lado&&Math.abs(d.x)<.3)d.set(.35,.8,.8);
-    if(carenagem(it))enquadra(tudo(),d.toArray());else if(!est.foco){const o=it.olha||VISTAS.tres,l=it.lado&&!it.olha?(it.lado==='d'?1:-1)*Math.abs(o[2]):o[2];enquadra(it.perto?it.ms:itens.filter(i=>i.grupo===it.grupo&&!i.solto).flatMap(i=>i.ms),[o[0],o[1],l],it.perto||1.15)}}pede=true}
+    if(carenagem(it))enquadra(tudo(),d.toArray(),1.05,false,pequena.matches?it.ms:null);else if(!est.foco){const o=it.olha||VISTAS.tres,l=it.lado&&!it.olha?(it.lado==='d'?1:-1)*Math.abs(o[2]):o[2];enquadra(it.perto?it.ms:itens.filter(i=>i.grupo===it.grupo&&!i.solto).flatMap(i=>i.ms),[o[0],o[1],l],it.perto||1.15)}}pede=true}
 function ficha(){const i=est.sel,f=$('#ficha'),e=$('#etiqueta');if(sozinha)document.body.classList.toggle('com-peca',!!i);
   if(!i){f.innerHTML=`<h2>${mod.titulo}</h2><a class="seta-vai comparar" href="../index.html?area=carenagens&comparar=${mod.id}">Comparar com outra moto</a><p class="fraco">${mod.pecas.some(p=>p.conjunto)?'Toque em qualquer peça':'Toque numa carenagem'} para ver o nome e o código. Arraste para girar a moto.</p><h3>O que é só desta</h3><ul>${mod.muda.map(t=>`<li>${t}</li>`).join('')}</ul>${mod.nota?`<p class="fraco">${mod.nota}</p>`:''}`;e.hidden=true;avisa(null,[]);return}
   const cod=(mod.codigos[i.id]||[]).filter(c=>!c.lado||c.lado===i.lado);
@@ -376,7 +384,10 @@ async function troca(id){
   if(m===mod&&alvo.length){$('#espera').hidden=true;ficha();return}
   $('#espera').hidden=false;$('#espera').textContent='Carregando a moto…';
   try{await pega(m.id)}catch{if(n===pedido){$('#espera').textContent='Não carregou. Confira a internet e escolha a moto outra vez.';if(alvo.length){pedida=mod.id;nomeia(mod)}}return}
-  if(n!==pedido)return;const peca=est.sel?.chave;foca(null);escolhe(null);marcadas=new Set();mod=m;CORES=m.cores;poeBranca(false);monta(m);$('#espera').hidden=true;resto.visible=est.resto;
+  if(n!==pedido)return;const peca=est.sel?.chave;foca(null);escolhe(null);marcadas=new Set();mod=m;CORES=m.cores;poeBranca(false);monta(m);$('#espera').hidden=true;const previa=$('#previa');if(previa)previa.hidden=true;
+  /* fica guardado só o arquivo da moto aberta: são 6 MB cada, e o navegador do celular fecha a página quando a memória acaba. Voltando a uma moto, ele vem do que o navegador guardou */
+  if(sozinha)for(const k in window.CARENAGENS)if(k!==m.id)delete window.CARENAGENS[k];
+  resto.visible=est.resto;
   /* Cada grupo abre e fecha, e os conjuntos têm o botão de ver desmontado */
   const inteira=m.pecas.some(p=>p.conjunto),bts=g=>itens.filter(i=>i.grupo===g).map(i=>`<div class="linha"><button data-id="${i.chave}">${i.nomeLado}</button><button class="mais" data-mais="${i.chave}" aria-label="Colocar no orçamento: ${i.nomeLado}"></button></div>`).join('');
   $('#lista').innerHTML=[...new Set(m.pecas.map(p=>p.grupo))].map(g=>{const c=m.pecas.find(p=>p.grupo===g).conjunto;const n=itens.filter(i=>i.grupo===g).length;return `<details name="grupo"><summary>${c||!inteira||g==='Tanque e banco'?g:'Carenagens, '+g.toLowerCase()}<span>${n} ${n===1?'peça':'peças'}</span></summary>${c?`<button class="desmonta" data-grupo="${g}" aria-pressed="false">${c}</button>`:''}${bts(g)}</details>`}).join('');
@@ -385,13 +396,14 @@ async function troca(id){
   escolhe(itens.find(i=>i.chave===peca)||null);sombra=true;pede=true}
 let primeira=true;
 $('#vistas').onclick=e=>{const b=e.target.closest('button');if(b)enquadra(tudo(),VISTAS[b.dataset.vista])};
+if($('#recentrar'))$('#recentrar').onclick=()=>enquadra(tudo(),VISTAS.tres,1.05,false,est.sel&&!est.foco&&carenagem(est.sel)&&pequena.matches?est.sel.ms:null);
 $('#so').onclick=e=>{foca(null);if(est.resto&&est.branca)poeBranca(false);est.resto=!est.resto;resto.visible=est.resto;sombra=true;sombraChao();e.currentTarget.setAttribute('aria-pressed',!est.resto);enquadra(tudo())};
 /* Destacar e "Só as carenagens" não ficam ligados juntos: ligar um desliga o outro */
 const poeBranca=sim=>{est.branca=sim;$('#branca')?.setAttribute('aria-pressed',sim);pede=true};
 if($('#branca'))$('#branca').onclick=()=>{if(!est.branca&&!est.resto)$('#so').click();poeBranca(!est.branca)};
 $('#abrir').onclick=e=>{foca(null);est.abreAlvo=est.abreAlvo?0:1;e.currentTarget.setAttribute('aria-pressed',!!est.abreAlvo);const v=est.abre;est.abre=est.abreAlvo;abre();moto.updateMatrixWorld(true);enquadra(tudo());est.abre=v;abre()};
 /* ---------- Quadro a quadro ---------- */
-function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(a-cam.aspect)>.01&&alvo.length)enquadra(tudo(),null,1.05,true);pede=true}
+function tamanho(){const w=palco.clientWidth,h=palco.clientHeight;if(!w||!h)return;const a=cam.aspect;render.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();if(Math.abs(a-cam.aspect)>.01&&alvo.length)enquadra(ultimo?.perto?ultimo.ms:tudo(),anda?ultimo?.dir:null,ultimo?.perto?ultimo.folga:1.05,true,ultimo?.perto);pede=true}
 if(sozinha)new ResizeObserver(tamanho).observe(palco);
 const v=new T.Vector3();
 /* O nome da peça escolhida vai para a beirada do 3D, na altura mais perto dela em que não cubra a moto. Só muda de lugar quando a moto passa por baixo */

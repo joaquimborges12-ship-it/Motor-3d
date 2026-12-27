@@ -4,7 +4,7 @@
      #modulo  #con_x     um conector         #con_x/3            um pino dele
      #ver/bateria        uma peça ou fio, fora de circuito       #ver/f_a,f_b             vários fios juntos */
 (()=>{'use strict';
-const $=s=>document.querySelector(s),painel=$('#painel'),palco=$('#palco'),pequena=matchMedia('(max-width:860px)');
+const $=s=>document.querySelector(s),painel=$('#painel'),palco=$('#palco'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const moto=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'))||MOTOS_ELETRICA[0];
 document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica da '+moto.nome;$('#moto-aberta').textContent=moto.nome;
