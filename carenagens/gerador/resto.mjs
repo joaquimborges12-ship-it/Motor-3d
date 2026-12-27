@@ -12,7 +12,7 @@ const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',carburador=false,colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',mangueiras='baixo',guidaoMat='preto_brilho',mesaMat='mesa',tamPisca=1,chaveFrente=0,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',carburador=false,polia25=false,colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',mangueiras='baixo',guidaoMat='preto_brilho',mesaMat='mesa',tamPisca=1,chaveFrente=0,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -179,6 +179,10 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
     mat:id=>/^(motor_partida|tampa_pinhao|sensor_pulso|sensor_vel|borracha)/.test(id)?'preto_fosco':id==='pedal'?'preto':/^(carburador|tampa_carb|cuba)$/.test(id)?'fundido_liso':null});
   out.push(...doMotor.filter((p,i)=>doMotor.findIndex(q=>q.id===p.id)===i));
   add('cachimbo_vela','borracha',J(tubo([[783,590,44],[789,607,72],[795,628,84],[800,655,86]],q=>q<.25?10:9-q,{lados:16}),tubo([[800,655,86],[802,690,78],[790,730,40],[760,770,10]],3.6,{lados:8})),60);
+  if(serie==='160'){ /* capa preta da polia do acelerador, do lado direito: disco com rebaixo na 2015 e na 2022, seis cantos na 2025 (medida pela foto lateral, com o disco de 68 mm) */
+    const nova25=polia25,[cx,cy]=nova25?[665,634]:[668,621],em=l=>l.map(([x,y,q])=>[cx+x,cy+y,q]),paraf=(x,y,z)=>torno([cx+x,cy+y,z],Zd,[[5.4,0],[5.4,2.6],[4.6,3.6],[2.6,3.6],[2.6,1.6],[0,1.6]],20);
+    if(nova25){add('capa_polia','preto',J(placa(em([[-62,-24],[-62,26],[-40,40],[30,44],[34,-26],[-20,-32]]),24,44,{ch:3}),placa(em([[-42,-10,1],[-10,42,1],[22,46,1],[38,28,1],[37,8,1],[19,-33,1],[-27,-33,1]]),44,60,{ch:7}),placa(em([[4,26,1],[15,14,1],[29,27,1],[18,38,1]]),59,61.6,{ch:1.2})),30);add('paraf_capa_polia','zinco',J(paraf(-54,-15,44)))}
+    else{add('capa_polia','preto_fosco',J(placa(em([[-60,-14],[-60,8],[-40,18],[-38,52],[-12,62],[4,62],[45,28],[40,-26],[20,-40],[-22,-36]]),24,42,{ch:3}),torno([cx,cy,42],Zd,[[34.5,-2],[34.5,9],[33.4,12.6],[30.6,14.2],[27,14.2],[25,13.4],[21,9.6],[18,8.8],[0,8.8]],64)),34);add('paraf_capa_polia','zinco',J(paraf(-5,45,42),paraf(-51,-3,42)))}}
   { const a=G(812,755,34),b=carburador?[606,587,-3]:serie==='150'?[620,599,-1]:[624,616,-1],n=11;const co=new Malha();co.junta(tubo([a,b],27,{lados:28}));for(let i=0;i<n;i++){const p=[0,1,2].map(e=>mix(a[e],b[e],(i+.6)/n));co.junta(torno(p,uni(sub(b,a)),[[27,-3.2],[30.5,-2.4],[30.5,2.4],[27,3.2]],28))}for(let i=0;i<8;i++){const g=i/8*TAU;co.junta(cil([a[0],a[1]+28.6*Math.sin(g),a[2]+28.6*Math.cos(g)],[b[0],b[1]+28.6*Math.sin(g),b[2]+28.6*Math.cos(g)],1.8,6))}add('duto_ar','borracha',co,40)}
   add('miolo','preto_fosco',J(placa([[X(330),Y(330,300)],[X(400),Y(400,306)],[X(478),Y(478,298)],[X(462),Y(462,318)],[X(440),Y(440,345)],[X(420),Y(420,385)],[X(370),Y(370,392)],[X(322),Y(322,350)]],-84,84,{ch:12})));
 
