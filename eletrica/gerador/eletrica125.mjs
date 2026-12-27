@@ -90,7 +90,8 @@ export function eletrica125(){
   /* ================= Módulo, relé de carga e diagnóstico, atrás do porta-objetos ================= */
   modulo('ecm',[246,578,118],[1,-.32,0],Zc);con('con_ecm',[303,560,118],[-1,.32,0],{cima:Zc,passo:3.7,L:24,h:[336,552,118]});tronco('con_ecm.h','A2');
   add('c_ecm__suporte','borracha',caixa([240,592,104],[30,76,5],1.5),36);
-  rele('rele_carga',[165,620,120],[-1,.25,0],Yc,[26,30,24]);add('c_rele_carga__suporte','preto',caixa([165,642,107],[14,34,3],.6),36);con('con_rele_carga',[188,614,120],[-1,.25,0],{cima:Yc,L:18,h:[212,618,119]});tronco('con_rele_carga.h','A4');
+  /* do lado de dentro do tubo direito, no vão entre os tubos (fotos das p. 6-47 e 16-12); medida estimada */
+  rele('rele_carga',[298,580,56],[-1,.25,0],Yc,[26,30,24]);add('c_rele_carga__suporte','preto',caixa([298,598,76],[14,34,16],1),36);con('con_rele_carga',[321,574,56],[-1,.25,0],{cima:Yc,L:18,h:[348,562,60]});ch.liga('con_rele_carga.h','A2',[[360,549,78],[366,546,100],[364,560,116]]);
   add('c_dlc','vermelho',J(caixa([392,601,96],[24,20,22],2.5),caixa([407,600.6,96],[8,15,16],2)),36);con('con_dlc',[372,601.5,96],[1,0,0],{L:18,h:[352,606,104]});tronco('con_dlc.h','A2');
   /* ================= Motor: tudo sobe entre o motor de partida e o cilindro ================= */
   con('con_motor',[707,422,64],[-.1,-1,-.15],{cima:Zc,mat:'leitoso',h:[709,446,58],c:[703,404,54]});tronco('con_motor.h','F5');
