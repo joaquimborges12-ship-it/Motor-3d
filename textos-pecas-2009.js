@@ -94,6 +94,10 @@ window.PECAS=[
  {n:'Placas de retenção do rolamento do virabrequim',ids:'placas_rol_vira',q:3,t:'Três chapas que prendem o rolamento esquerdo do virabrequim na carcaça. Aperto do manual: 12 N.m.'}]},
 {conjunto:'Lubrificação',itens:[
  {n:'Bomba de óleo',ids:'bomba_oleo',t:'Corpo da bomba que manda óleo para as peças do motor.'},
+ {n:'Tampa da bomba de óleo',ids:'tampa_corpo_bomba',t:'Fecha os rotores dentro da bomba, do lado que encosta na carcaça.'},
+ {n:'Parafuso da tampa da bomba de óleo',ids:'parafuso_tampa_bomba',t:'Parafuso Phillips que prende a tampa. Para chegar nele, tire a bomba do motor.'},
+ {n:'Parafusos da bomba de óleo',ids:'parafusos_montagem_bomba',q:2,t:'Prendem a bomba na carcaça direita.'},
+ {n:'Pino-guia da bomba de óleo',ids:'pino_bomba1',outras:'pino_bomba2',t:'Tubo curto que alinha a bomba com a carcaça.'},
  {n:'Engrenagem da bomba de óleo',ids:'engrenagem_bomba',t:'Recebe o movimento do virabrequim e gira a bomba.'},
  {n:'Rotor interno da bomba de óleo',ids:'rotor_interno',t:'Gira dentro do rotor externo. O espaço entre os dois aumenta e diminui, e isso puxa e empurra o óleo.'},
  {n:'Rotor externo da bomba de óleo',ids:'rotor_externo',t:'Gira em volta do rotor interno e completa a bomba.'},
