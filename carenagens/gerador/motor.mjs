@@ -59,6 +59,6 @@ export function motorDeFora(cx,cy,arquivo,{tira,so,mat,minimo=900,injecao=null}=
     const n=g.pos.length/3,no=new Int32Array(n),mapa=new Map();for(let k=0;k<n;k++){const c=Math.round(g.pos[k*3]*50)+','+Math.round(g.pos[k*3+1]*50)+','+Math.round(g.pos[k*3+2]*50);if(!mapa.has(c))mapa.set(c,mapa.size);no[k]=mapa.get(c)}
     let v=g.visto;for(let r=0;r<2;r++){const toca=new Uint8Array(mapa.size),w=new Uint8Array(v.length);v.forEach((x,t)=>{if(x)for(let j=0;j<3;j++)toca[no[g.idx[t*3+j]]]=1});for(let t=0;t<w.length;t++)w[t]=toca[no[g.idx[t*3]]]|toca[no[g.idx[t*3+1]]]|toca[no[g.idx[t*3+2]]];v=w}
     const novo=new Int32Array(n).fill(-1),pos=[],nor=[],idx=[];for(let t=0;t<v.length;t++)if(v[t])for(let j=0;j<3;j++){const k=g.idx[t*3+j];if(novo[k]<0){novo[k]=pos.length/3;pos.push(g.pos[k*3]+cx,g.pos[k*3+1]+cy,g.pos[k*3+2]);nor.push(g.nor[k*3],g.nor[k*3+1],g.nor[k*3+2])}idx.push(novo[k])}
-    reparte(pos,nor,idx);
+    if(!/^(cabecote|cilindro|pedal|eixo_|parafusos)/.test(g.id))reparte(pos,nor,idx,26); /* nas aletas a sombra já sai certa e partir só pesaria */
     return {id:'r_motor_'+g.id,mat:mat?.(g.id)||g.mat||(/^pedal/.test(g.id)?'inox':BORR.test(g.id)?'borracha':CARB.test(g.id)?'fundido_liso':/^(pinhao|eixo_)/.test(g.id)?'inox':/^(paraf|bujao|porca|sensor|pino|arruela)/.test(g.id)?'zinco':'fundido'),pos,nor,uv:new Array(pos.length/3*2).fill(0),idx}});
 }
