@@ -36,21 +36,31 @@ function beiras(){if(BEIRAS)return BEIRAS;
   return BEIRAS={A:linha([[868,902,176],[903,899,163],[940,891,149],[976,877,133],[1011,858,120],[1045,838,109],[1079,817,98],[1112,794,85],[1142,768,72],[1168,741,59]]),B:linha(q)}}
 const naFolha=(u,v,c0=0,folga=1.4,bojo=5)=>{const c=c0*mix(.35,1,suave(0,.13,u));const {A,B}=beiras(),a=A(u),b=B(u),d=sub(b,a),n=norma(d)||1,f=Math.min(.45,folga/n),t=mix(f,1-f,v),k=bojo*Math.sin(Math.PI*v)*Math.min(1,n/45)-c;return [0,1,2].map(i=>a[i]+d[i]*t-DENTRO[i]*k)};
 const folhaPisca=(u0,u1,v0,v1,c,nu,nv)=>grade((s,t)=>{const u=mix(u0,u1,s),v=mix(v0,v1,t);return naFolha(u,v,typeof c==='function'?c(u,v):c)},nu,nv);
-export const pisca=()=>folhaPisca(.008,.985,0,1,.4,80,10).junta(grade((s,t)=>naFolha(.008,s,mix(.4,9,t)),10,2));
-/* vedação preta em volta do vidro */
-export const frisoPisca=()=>{const m=new Malha();for(const v of [0,1])m.junta(grade((s,t)=>naFolha(mix(.006,.99,s),v?1+t*.03:-t*.03,mix(17,-.3,t),1.2),80,3));return m.junta(folhaPisca(.01,.985,0,1,u=>mix(23,7,suave(.5,.97,u)),50,4))};
-/* refletor cromado numa peça só: aletas largas na ponta de trás, tigela da lâmpada, bolsa comprida em bico e espelho liso até a ponta da frente */
-export function refletorPisca(){const U0=.3,V0=.52,fundo=(u,v)=>{let c=mix(15,5,suave(.5,.97,u));
-    if(u<.17){const s=(v*3)%1;return 9+5*Math.abs(s-.5)*2*(1-u*2)}
-    const r=Math.hypot((u-U0)/.115,(v-V0)/.46);if(r<1)return c+7*(1-r*r)-2.2+.5*Math.sin(r*26);
-    const x=(u-.42)/.2,l=.34*(1-x);if(x>0&&x<1&&Math.abs(v-.62)<l)c+=4*(1-Math.abs(v-.62)/l);
-    if(u>.62&&v>.55)c-=1.6*suave(.55,.62,v);
-    return c};
-  const m=folhaPisca(.015,.17,.03,.97,fundo,14,36).junta(folhaPisca(.17,.66,.16,.97,fundo,110,40)).junta(folhaPisca(.66,.975,.03,.97,fundo,40,24)).junta(folhaPisca(.17,.171,.03,.97,(u,v)=>u>.1705?17:10,1,20));
-  /* fileira de quadradinhos ao longo do bico */
-  for(let j=0;j<3;j++)for(let i=0;i<34;i++){const u=.175+.485*(i+.5)/34,v=.03+.14*(j+.5)/3;m.junta(torno(naFolha(u,v,12.5),DENTRO.map(x=>-x),[[2.6,0],[1.5,1.5],[0,1.8]],4))}
-  m.junta(folhaPisca(.17,.66,.03,.17,13,40,3));return m}
-export const bulboPisca=()=>{const m=new Malha();for(const [u,v,c,r] of [[.29,.62,17,5.6],[.375,.5,16.5,4.6]])m.junta(torno(naFolha(u,v,c),DENTRO.map(x=>-x),[[r,-3],[r,1],[r*.85,4],[r*.5,6],[0,6.8]],20));return m};
+/* o vidro dobra por cima da borda e desce até encostar no bico; N é a linha onde ele encosta */
+const encosto=linha([[868,874,134],[899,867.5,125.5],[938.5,868,121.5],[968,864.5,114.5],[1001,848.5,107],[1036,829.5,93.5],[1073,811.2,81.8],[1107.6,790,74],[1138,765,67.4],[1166,739.5,57.2]]);
+const naDobra=(u,t,c=0)=>{const a=naFolha(u,0),n=encosto(u),k=Math.sin(Math.PI*t)*Math.min(5,norma(sub(a,n))*.16);return [0,1,2].map(i=>mix(a[i],n[i],t)+[.35,.8,-.2][i]*(k-c))};
+const dobra=(u0,u1,t0,t1,c,nu,nt)=>grade((s,t)=>{const u=mix(u0,u1,s),q=mix(t0,t1,t);return naDobra(u,q,typeof c==='function'?c(u,q):c)},nu,nt);
+const tampaTras=(u,c)=>grade((s,t)=>{const p=naFolha(u,s,c),n=naDobra(u,1,c);return [0,1,2].map(i=>mix(p[i],n[i],t))},10,6);
+export const pisca=()=>folhaPisca(.008,.985,0,1,.4,80,10).junta(dobra(.008,.985,0,1,0,80,6)).junta(tampaTras(.008,.4));
+/* filete preto fino em volta do vidro e a carcaça por trás */
+export const frisoPisca=()=>{const m=new Malha(),fio=f=>m.junta(tubo([...Array(41).keys()].map(i=>f(mix(.006,.988,i/40))),.9,{lados:6,passo:6}));
+  fio(u=>naDobra(u,1.01));m.junta(grade((s,t)=>naFolha(mix(.006,.99,s),1+t*.03,mix(17,-.3,t),1.2),80,3));
+  return m.junta(folhaPisca(.02,.985,.02,1,u=>mix(23,7,suave(.5,.97,u)),50,4)).junta(dobra(.03,.985,0,1,u=>mix(14,5,suave(.4,.97,u)),50,4))};
+/* refletor cromado: aletas na ponta de trás, facetas quadradas no bojo da lâmpada, e chapa lisa com degrau reto até a ponta da frente */
+const FAC={u0:.17,u1:.6,v0:.13,v1:.985,nu:17,nv:8},sorte=(i,j)=>{const x=Math.sin(i*127.1+j*311.7)*43758.5453;return x-Math.floor(x)},bojoF=(u,v)=>3+(8+6*Math.max(0,1-((u-.31)/.2)**2-((v-.55)/.6)**2))*suave(0,.22,1-v);
+const temFaceta=(i,j)=>(i+.5)/FAC.nu<1.02-.34*Math.abs((j+.5)/FAC.nv-.62)*2; // o fim das facetas faz ponta
+const faceta=(i,j,c=0,q=[.03,.97,.03,.97])=>{const F=FAC,a=(sorte(i,j)-.5)*3.4,b=(sorte(j+9,i+3)-.5)*3.4;return folhaPisca(mix(F.u0,F.u1,(i+q[0])/F.nu),mix(F.u0,F.u1,(i+q[1])/F.nu),mix(F.v0,F.v1,(j+q[2])/F.nv),mix(F.v0,F.v1,(j+q[3])/F.nv),(u,v)=>{const x=((u-F.u0)/(F.u1-F.u0)*F.nu)-i,y=((v-F.v0)/(F.v1-F.v0)*F.nv)-j;return bojoF(u,v)+a*(x-.5)+b*(y-.5)+1.6*((x-.5)**2+(y-.5)**2)-c},4,4)};
+const LARANJA=new Set(['3,4','4,2','4,3','4,4','4,5','5,3','5,4','5,5','6,3','6,5','10,4','11,5']);
+export function refletorPisca(){
+  const m=folhaPisca(.015,.17,.03,.985,(u,v)=>9+5*Math.abs((v*3)%1-.5)*2*(1-u*2)*suave(0,.15,1-v)-5*suave(.85,1,v),14,36).junta(folhaPisca(.17,.171,.03,.97,(u,v)=>u>.1705?16:10,1,20));
+  for(let i=0;i<FAC.nu;i++)for(let j=0;j<FAC.nv;j++)if(temFaceta(i,j))m.junta(faceta(i,j));
+  m.junta(folhaPisca(.17,.975,.03,.985,(u,v)=>mix(17,5,suave(.45,.97,u))*mix(.3,1,suave(0,.2,1-v))+1,60,14));
+  /* chapa lisa de baixo, de borda reta, um degrau acima do fundo */
+  const lim=u=>mix(1.02,.3,suave(.42,.72,u)),alto=u=>mix(12,3.5,suave(.42,.95,u));
+  m.junta(grade((s,t)=>{const u=mix(.43,.97,s),v=mix(Math.min(.96,lim(u)),.97,t);return naFolha(u,v,alto(u))},40,8)).junta(grade((s,t)=>{const u=mix(.43,.97,s);return naFolha(u,Math.min(.96,lim(u)),alto(u)+5*t)},40,2));
+  /* fundo riscado da dobra de cima, encostado no bico */
+  return m.junta(dobra(.02,.97,0,1,(u,t)=>4+(u>.15&&u<.66?1.3*Math.abs((u*120)%1-.5)*2:0),240,5)).junta(tampaTras(.03,4))}
+export const bulboPisca=()=>{const m=new Malha();for(const k of LARANJA){const [i,j]=k.split(',').map(Number),r=mix(.55,.92,sorte(i+2,j+5)),x=(1-r)*sorte(j,i),y=(1-r)*sorte(i,j+7);m.junta(faceta(i,j,.5,[x,x+r,y,y+r]))}return m};
 
 /* ---------- Para-lama da frente pintado (61000, gira com o guidão): u a dobra do lado, que faz um bico em cima e some na frente; u0-b0 a dobra em pé da aba; K e N a volta da coluna ----------
    Ajustado em três fotos da peça solta (de 96 a 97% iguais) e nas fotos oficiais. */

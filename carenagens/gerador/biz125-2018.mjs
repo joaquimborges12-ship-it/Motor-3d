@@ -16,7 +16,7 @@ par('pisca_fundo','cromo',D.refletorPisca(),20);
 par('pisca_bulbo','ambar',D.bulboPisca(),40);
 par('pisca_friso','preto_brilho',D.frisoPisca(),40);
 poe('capa_farol','bico',D.capaFarol().junta(D.pontaCapa()).junta(D.golaFarol()),16);
-poe('farol_lente','vidro_biz',D.lenteFarol(),70);poe('farol_refletor','cromo',D.refletorFarol(),12);poe('farol_parede','cromo',D.paredeFarol(),40);poe('farol_aro','cromo',D.aroFarol(),8);poe('farol_costas','preto',D.costasFarol(),30);poe('farol_moldura','preto_brilho',D.molduraFarol(),40);poe('farol_lampada','cromo',D.lampadaFarol(),40);
+poe('farol_lente','vidro_farol',D.lenteFarol(),70);poe('farol_refletor','cromo',D.refletorFarol(),12);poe('farol_parede','cromo',D.paredeFarol(),40);poe('farol_aro','cromo',D.aroFarol(),8);poe('farol_costas','preto',D.costasFarol(),30);poe('farol_moldura','preto_brilho',D.molduraFarol(),40);poe('farol_lampada','cromo',D.lampadaFarol(),40);
 const capa=N.capaTras();poe('capa_tras','escudo',capa,30);
 poe('relevo_v','escudo',N.relevoV(capa),30);poe('visor','visor_biz18',N.vidroPainel(),50);poe('aro_visor','inox',N.aroPainel(),40);poe('botoes_painel','preto_brilho',N.botoesPainel(),40);
 poe('janelas_painel','fumaca',N.janelasPainel(),40);poe('aro_janelas','inox',N.aroJanelas(),40);poe('seta_painel_e','verde_seta',N.setaPainel(-1));poe('seta_painel_d','cinza_seta',N.setaPainel(1));poe('reservatorio','preto',N.reservatorio(),34);poe('freio_dentro','preto',N.freioDentro(),34);poe('paraf_freio','zinco',N.parafFreio(),20);
