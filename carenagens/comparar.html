@@ -18,10 +18,10 @@ window.COMPARAR=1; // carenagens.js não abre a moto sozinho nesta página
     <div class="barra"><div class="vistas" role="group" aria-label="Lado da moto"><button type="button" data-vista="direita">Direita</button><button type="button" data-vista="esquerda">Esquerda</button><button type="button" data-vista="frente">Frente</button><button type="button" data-vista="traseira">Traseira</button></div><div class="modo" role="group" aria-label="O que aparece em cor"></div></div></main>
   <aside aria-label="O que mudou"></aside>
 </div>
-<script src="modelos.js?v=cd00572d"></script><script src="grupos.js?v=3901f133"></script><script src="diferencas.js?v=3ed8d926"></script><script src="comparar.js?v=4e433718"></script>
+<script src="modelos.js?v=d5ff875b"></script><script src="grupos.js?v=3901f133"></script><script src="diferencas.js?v=3ed8d926"></script><script src="comparar.js?v=4e433718"></script>
 <script>
 // Os arquivos das duas motos são os mais pesados: começam a baixar já, junto com o resto
 for(const k of ['a','b']){const id=new URLSearchParams(location.search).get(k);if(GRUPOS_BROS.some(g=>g.id===id&&g.pronta)){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=id+'.js';document.head.append(l)}}
 </script>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="adesivos.js?v=b9dd7396"></script><script src="carenagens.js?v=9c0aa1ab"></script><script src="comparar3d.js?v=9d246e7d"></script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="adesivos.js?v=e0cd904d"></script><script src="carenagens.js?v=e057da38"></script><script src="comparar3d.js?v=9d246e7d"></script>
 </body></html>

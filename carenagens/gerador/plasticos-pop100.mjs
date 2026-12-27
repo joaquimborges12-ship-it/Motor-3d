@@ -46,10 +46,11 @@ export function visor(){
   return casco({pontos:p,faces:f,espelha:true,nivel:4,aba:3,fio:.8,fora:()=>[1,.6,0],cantos:{r0:.6,r1:.8,r2:1,r4:2.4},vincos:[],uv:([x,y,z])=>[z,1100-y]});
 }
 /* ---------- Queixo preto embaixo do farol, por dentro da beira da lateral ---------- */
-export function queixo(){
+/* curto: na 2007 a 2012 a beira da lateral sobe na frente, e o queixo acaba atrás do farol */
+export function queixo(curto){
   const p=pts(`a0 1164,712,0; a1 1156,710,40; a2 1132,714,63; b0 1184,706,0; b1 1168,703,46; b2 1137,707,69; c0 1150,676,0; c1 1130,672,52; c2 1084,680,79; d0 1080,640,0; d1 1066,640,54; d2 1018,642,92; e0 1005,590,0; e1 994,592,50; e2 948,598,96; g0 960,540,0; g1 950,545,46; g2 905,556,96`);
-  const f=[],l=['a','b','c','d','e','g'];for(let i=0;i<5;i++)for(let j=0;j<2;j++)f.push([l[i]+j,l[i]+(j+1),l[i+1]+(j+1),l[i+1]+j]);
-  return casco({pontos:p,faces:f,espelha:true,nivel:3,aba:3,fora:()=>[1,-1,0],cantos:{},vincos:[[['b0','b1','b2'],1.6],[['b1','c1','d1','e1'],1]]});
+  if(curto)Object.assign(p,{c2:[1092,716,72],d0:[1070,690,0],d1:[1062,694,40],d2:[1050,722,66]});const f=[],l=curto?['a','b','c','d']:['a','b','c','d','e','g'];for(let i=0;i<l.length-1;i++)for(let j=0;j<2;j++)f.push([l[i]+j,l[i]+(j+1),l[i+1]+(j+1),l[i+1]+j]);
+  return casco({pontos:p,faces:f,espelha:true,nivel:3,aba:3,fora:()=>[1,-1,0],cantos:{},vincos:[[['b0','b1','b2'],1.6],[curto?['b1','c1','d1']:['b1','c1','d1','e1'],1]]});
 }
 export function farol(poe){
   const c=[[1152,836],[1167,810],[1178,782],[1184,752],[1182,730],[1168,712]],e=[[1090,838,82],[1104,812,77],[1118,784,73],[1129,754,69],[1132,732,66],[1130,712,60]],fila=(q,fx)=>c.map((p,i)=>[mix(p[0],e[i][0],fx),mix(p[1],e[i][1],fx),e[i][2]*q]),y=768,x=1150;
@@ -61,20 +62,22 @@ export function farol(poe){
   poe('farol_guarnicao','preto',J(tubo(volta.map(p=>[p[0]-4,p[1]-(p[1]<725?2:0),p[2]+Math.sign(p[2])*1.5]),4,{lados:10,passo:5})),36);
 }
 /* ---------- Setas quadradas da frente: pé preto na lateral e lente âmbar na ponta ---------- */
-export function setas(poe){
-  const o=[1024,704,132],d=uni([.18,0,1]),x=uni([1,0,-.18]),P=(a,b,h)=>soma(soma([o[0],o[1]+b,o[2]],x,a),d,h),LL=m=>J(m,m.espelhada());
-  /* contorno de cantos redondos, esticado para cada fatia: [meia largura, meia altura, distância da lateral] */
-  const N=48,sg=(x,k)=>Math.sign(x)*Math.abs(x)**k,seco=l=>grade((s,t)=>{const u=s*(l.length-1),i=Math.min(l.length-2,Math.floor(u)),[w,h,z]=[0,1,2].map(e=>mix(l[i][e],l[i+1][e],u-i)),g=t*TAU;return P(w*sg(Math.cos(g),.42),h*sg(Math.sin(g),.42),z)},(l.length-1)*4,N);
-  poe('r_pisca_f','preto',LL(seco([[24,30,-8,10],[20,25,2,9],[17,22,9,8],[20,25,14,8],[23,27,18,8],[23,27,30,8],[21,25,30,8]])),34);
-  poe('r_pisca_f_lente','lente_ambar',LL(seco([[22,26,29,8],[22.5,26.5,46,9],[21.5,25.5,58,10],[18,22,65,11],[10,13,68,9],[0,0,69,0]])),34);
-  poe('r_pisca_f_fundo','ambar',LL(seco([[20,24,30,7],[0,0,31,0]])),34);
+/* A seta olha para a frente: caixa preta atrás, lente âmbar na frente e um pé curto preso na lateral. x, y e z0: onde ela fica e a chapa da lateral ali */
+export function setas(poe,{x:X=1040,y:Y=704,z0=134}={}){
+  const o=[X,Y,z0+31],d=uni([1,.03,.1]),x=uni([-.1,0,1]),P=(a,b,h)=>soma(soma([o[0],o[1]+b,o[2]],x,a),d,h),LL=m=>J(m,m.espelhada());
+  /* contorno de cantos redondos, esticado para cada fatia: [meia largura, meia altura, distância para a frente] */
+  const N=56,sg=(x,k)=>Math.sign(x)*Math.abs(x)**k,seco=(l,q=.36)=>grade((s,t)=>{const u=s*(l.length-1),i=Math.min(l.length-2,Math.floor(u)),[w,h,z]=[0,1,2].map(e=>mix(l[i][e],l[i+1][e],u-i)),g=t*TAU;return P(w*sg(Math.cos(g),q),h*sg(Math.sin(g),q),z)},(l.length-1)*4,N);
+  const pe=torno([o[0]-13,o[1],z0-14],[0,0,1],[[15,-8],[15,13],[13,17],[12,28]],32);
+  poe('r_pisca_f','preto',LL(J(seco([[0,0,-33],[12,18,-33],[15,22,-32],[17,24,-29],[22,28.5,-3],[23,29.5,-2],[23,29.5,2],[21.5,28,2]]),pe)),34);
+  poe('r_pisca_f_lente','lente_ambar',LL(seco([[22,28.5,1.5],[22,28.5,16],[21.2,27.6,24],[19.5,26,28],[16,22,30.5],[8,11,32.5],[0,0,33]])),34);
+  poe('r_pisca_f_fundo','ambar',LL(seco([[20.5,27,3],[0,0,3.6]])),34);
 }
 /* ---------- Para-lama de trás: numa peça só, o corpo preto embaixo do banco e a aba larga da placa ---------- */
 export function paralamaTras(poe){
   const p=pts(`t0 112,640,134; t1 60,662,133; t2 0,682,131; t3 -60,697,127; t4 -72,702,120; t5 -92,708,112; h0 105,622,130; h1 60,634,130; h2 5,646,129; h3 -40,656,124; h4 -70,661,115;
-    b0 100,600,116; b1 62,609,120; b2 15,618,120; b3 -28,623,117; b4 -58,625,113; b5 -80,614,109; f1 -117,579,102; f2 -165,536,88; f3 -213,492,72; f4 -252,462,60; f5 -288,440,50; f6 -322,424,40;
-    v0 -98,650,100; v1 -120,628,90; v2 -170,572,78; v3 -222,512,66; v4 -280,452,53; v5 -324,422,42;
-    c0 -160,652,0; c1 -170,630,0; c2 -208,586,0; c3 -260,522,0; c4 -304,459,0; c5 -332,419,0; s0 -152,652,60; s1 -160,630,66; s2 -200,582,64; s3 -252,518,55; s4 -300,456,44; s5 -331,419,32`);
+    b0 100,600,116; b1 62,609,120; b2 15,618,120; b3 -28,623,117; b4 -58,625,113; b5 -80,614,109; f1 -117,579,105; f2 -165,536,97; f3 -213,492,88; f4 -252,462,81; f5 -288,440,74; f6 -318,428,64;
+    v0 -98,650,100; v1 -120,628,96; v2 -170,572,88; v3 -222,512,79; v4 -280,452,69; v5 -323,424,56;
+    c0 -160,652,0; c1 -170,630,0; c2 -208,586,0; c3 -260,522,0; c4 -304,459,0; c5 -338,416,0; s0 -152,652,60; s1 -160,630,68; s2 -201,582,66; s3 -253,518,60; s4 -301,456,53; s5 -335,417,46`);
   const f=faces(`t0 t1 h1 h0,t1 t2 h2 h1,t2 t3 h3 h2,t3 t4 h4 h3,t4 t5 v0 h4,h0 h1 b1 b0,h1 h2 b2 b1,h2 h3 b3 b2,h3 h4 b4 b3,h4 v0 v1 b5 b4,v1 v2 f1 b5,v2 f2 f1,v2 v3 f3 f2,v3 v4 f5 f4 f3,v4 v5 f6 f5,
     v0 s0 s1 v1,v1 s1 s2 v2,v2 s2 s3 v3,v3 s3 s4 v4,v4 s4 s5 v5,s0 c0 c1 s1,s1 c1 c2 s2,s2 c2 c3 s3,s3 c3 c4 s4,s4 c4 c5 s5`);
   poe('paralama_traseiro','preto',casco({pontos:p,faces:f,espelha:true,nivel:3,aba:4,fio:.6,fora:()=>[-.3,.2,1],cantos:{t0:2,b0:2,t5:3,v5:1,f6:1,s0:1},vincos:[[['h0','h1','h2','h3','h4'],.8],[['h4','v0'],.8],[['v1','v2','v3','v4','v5'],2]]}),34);
@@ -89,10 +92,10 @@ export function paralamaTras(poe){
 const uvBanco=([x,y,z])=>{const u=Math.max(-140,Math.min(200,x));return [z<0?400-u:u,x<-120||x>170?255:1100-y]};
 /* ---------- Banco comprido, com o bico entre as laterais ---------- */
 export function banco(){
-  const x=[658,612,560,505,430,340,240,140,30,-70,-160,-215,-250],top=curva([[-256,762],[-245,786],[-212,808],[-160,821],[-106,824],[9,816],[119,807],[180,801],[260,794],[320,784],[436,765],[529,755],[569,730],[620,703],[660,672]].map(q=>q)),
+  const x=[658,612,560,505,430,350,285,235,185,130,30,-70,-160,-215,-250],top=curva([[-256,762],[-246,788],[-219,811],[-170,819],[-110,815],[-20,805],[70,797],[140,792],[190,785],[245,768],[300,756],[355,752],[414,754],[470,757],[526,752],[580,732],[625,708],[650,688],[660,674]]),
     lar=curva([[-256,54],[-245,74],[-212,98],[-160,117],[-70,132],[30,142],[140,148],[340,149],[430,143],[505,128],[560,106],[612,76],[658,40]]),baixo=curva([[-256,758],[-215,763],[-160,735],[-100,709],[0,681],[130,638],[240,607],[350,580],[454,550],[520,569],[570,612],[610,645],[660,664]]);
   const p={},f=[];x.forEach((X,i)=>{const T=top(X),B=baixo(X),w=lar(X),H=T-B,k=Math.min(1,H/90);p['a'+i]=[X,T,0];p['b'+i]=[X,T-3*k,w*.5];p['c'+i]=[X,T-14*k,w*.8];p['d'+i]=[X,mix(B,T,.55),w*.99];p['e'+i]=[X,B+8*k,w];p['g'+i]=[X,B-4,w*.93];
     if(i)for(const [m,n] of ['ab','bc','cd','de','eg'])f.push([m+(i-1),m+i,n+i,n+(i-1)])});
   p.z1=[-254,757,0];p.z2=[663,664,0];
-  return casco({pontos:p,faces:[...f,['a12','b12','z1'],['b12','c12','z1'],['c12','d12','z1'],['d12','e12','z1'],['e12','g12','z1'],['a0','z2','b0'],['b0','z2','c0'],['c0','z2','d0'],['d0','z2','e0'],['e0','z2','g0']],espelha:true,nivel:3,aba:3,fio:0,fora:q=>[0,1,q[2]*.02],uv:uvBanco,cantos:{g12:1},vincos:[[Array.from({length:7},(_,i)=>'c'+(i+1)),.9],[Array.from({length:12},(_,i)=>'e'+i),1.2]]});
+  return casco({pontos:p,faces:[...f,['a14','b14','z1'],['b14','c14','z1'],['c14','d14','z1'],['d14','e14','z1'],['e14','g14','z1'],['a0','z2','b0'],['b0','z2','c0'],['c0','z2','d0'],['d0','z2','e0'],['e0','z2','g0']],espelha:true,nivel:3,aba:3,fio:0,fora:q=>[0,1,q[2]*.02],uv:uvBanco,cantos:{g14:1},vincos:[[Array.from({length:9},(_,i)=>'c'+(i+1)),1.3],[Array.from({length:14},(_,i)=>'e'+i),1.2]]});
 }

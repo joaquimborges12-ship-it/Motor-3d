@@ -66,7 +66,7 @@ export function bocaSeta(p){const b=boca([MEIO[0]+(p[0]-MEIO[0])*3,MEIO[1]+(p[1]
 function moldura(){
   const n=ARO.length;
   return grade((s,t)=>{const q=ARO[Math.round((1-t)*n)%n],b=boca(q),v=(k,h)=>{const x=mix(q[0],b[0],k),y=mix(q[1],b[1],k),z=altura([x,y]);return [x,y,z+h]},alto=b[2]-altura(b);
-    return [()=>v(-.08,-3),()=>v(0,.3),()=>v(.3,mix(0,alto,.42)),()=>v(.6,mix(0,alto,.76)),()=>v(.9,alto*.98),()=>b,()=>[mix(b[0],MEIO[0],.05),mix(b[1],MEIO[1],.05),b[2]-1.5],()=>[mix(b[0],MEIO[0],.08),mix(b[1],MEIO[1],.08),b[2]-9]][Math.round(s*7)]()},7,n);
+    return [()=>v(-.08,-3),()=>v(0,.3),()=>v(.3,mix(0,alto,.42)),()=>v(.6,mix(0,alto,.76)),()=>v(.9,alto*.98),()=>b,()=>[mix(b[0],MEIO[0],.05),mix(b[1],MEIO[1],.05),b[2]-1.5],()=>[mix(b[0],MEIO[0],.1),mix(b[1],MEIO[1],.1),altura(b)-20],()=>[mix(b[0],MEIO[0],.16),mix(b[1],MEIO[1],.16),altura(b)-22],()=>[mix(b[0],MEIO[0],.52),mix(b[1],MEIO[1],.52),altura(b)-22],()=>[mix(b[0],MEIO[0],.54),mix(b[1],MEIO[1],.54),altura(b)-30]][Math.round(s*10)]()},10,n);
 }
 export function lateral110(){
   const p=PONTOS,lado=lado110();
@@ -74,5 +74,10 @@ export function lateral110(){
   const q=Object.fromEntries(['T4','T5','T6','T7','T8'].map(k=>[k,p[k]])),g=[];
   for(let i=4;i<9;i++){const t=p['T'+i];q['m'+i]=[t[0]+6,t[1]+7,t[2]*.55];q['n'+i]=[t[0]+8,t[1]+10,.6];if(i<8)g.push(['T'+i,'T'+(i+1),'m'+(i+1),'m'+i],['m'+i,'m'+(i+1),'n'+(i+1),'n'+i])}
   const volta=casco({pontos:q,faces:g,nivel:3,aba:3,fio:.8,fora:()=>[-.6,1,.2],uv:()=>[0,0],cantos:{T4:9,T5:9,T8:9,m4:1,m8:1,n4:9,n8:9},vincos:[]});
-  const pe=moldura();pe.uv=pe.v.map(uv);return J(lado,volta,pe);
+  const pe=moldura();pe.uv=pe.v.map(uv);
+  /* o encaixe da seta é fundo: a chapa abre dentro da moldura, e o fundo tem o furo do fio */
+  const quanto=([x,y])=>{let k=1;for(let i=0;i<6;i++){const a=BOCA[i],b=BOCA[(i+1)%6],o=(b[0]-a[0])*(MEIO[1]-a[1])-(b[1]-a[1])*(MEIO[0]-a[0]);k=Math.min(k,((b[0]-a[0])*(y-a[1])-(b[1]-a[1])*(x-a[0]))/o)}return k};
+  const chapa=new Malha(),k=lado.v.map(q=>q[2]>60?quanto(q):-1),fica=lado.t.filter(t=>t.some(i=>k[i]<=0)),beira=new Set(fica.flat().filter(i=>k[i]>0));
+  chapa.uv=lado.uv;chapa.t=fica;chapa.v=lado.v.map((q,i)=>{if(!beira.has(i))return q;const e=.97/(1-k[i]),p=[MEIO[0]+(q[0]-MEIO[0])*e,MEIO[1]+(q[1]-MEIO[1])*e];return [...p,altura(p)]});
+  return J(chapa,volta,pe);
 }
