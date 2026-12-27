@@ -619,7 +619,6 @@ function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(a
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
   if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc()}
 $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
-$('menu').querySelector('.areas a').onclick=e=>{e.preventDefault();$('menu').close();abreTela('inicio')};
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
   const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,tamanho,poeMotor,poeCambio,abrePeca,
