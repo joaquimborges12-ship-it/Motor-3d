@@ -24,10 +24,10 @@ const tq=tanque({de:359,ate:518,topo,baixo:curva([[359,253],[380,256],[405,262],
 /* ---------- Plásticos ---------- */
 const uv=volta(G,470,220),P=oficina(G,uv);
 /* a aba nunca entra no tanque: cada ponto fica pelo menos 7 mm para fora dele */
-const fora=p=>{const [u,v]=uv(p);if(u>=518||u<360)return p;const t=tq.z(u,v)+7,h=Math.max(0,14-Math.abs(p[2]-t));return Number.isFinite(t)?[p[0],p[1],Math.max(p[2],t)+h*h/56*suave(518,500,u)]:p};
+const fora=p=>{const [u,v]=uv(p);if(u>=518||u<360)return p;const t=tq.z(u,v)+7,h=Math.max(0,14-Math.abs(p[2]-t));return Number.isFinite(t)?[p[0],p[1],Math.max(p[2],t+(p[2]-t)*.15)+h*h/56*suave(518,500,u)]:p};
 furo('aba','pintura',aba13({uv}).move(fora),42,fora([733,932,147]),[-.05,.42,.9]);
 /* avesso preto e fosco, e uma parede escura no fundo da boca da aba */
-par('forro_aba','preto_fosco',aba13({aba:.6}).move(p=>{const q=fora(p);return [q[0],q[1],q[2]-5.6]}),42);
+par('forro_aba','preto_fosco',aba13({aba:.6,encolhe:4}).move(p=>{const q=fora(p);return [q[0],q[1],q[2]-5.6]}),42);
 {const l=[[480,231],[498,223],[508,238],[487,266],[472,280],[467,270]].map(([u,v])=>G(u,v,115).slice(0,2)),m=new Malha();for(const [a,b] of [[76,112],[-112,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
 poe('bico','bico',bico13({uv}),42);
 farol150({poe,F:G,...VIDRO13});

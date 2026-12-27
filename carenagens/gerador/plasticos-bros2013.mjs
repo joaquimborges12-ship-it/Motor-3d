@@ -8,9 +8,18 @@ import {G09} from './traseira150.mjs';
 const le=s=>Object.fromEntries(s.trim().split(/\s*;\s*/).map(t=>{const [n,q]=t.trim().split(/\s+/);return [n,q.split(',').map(Number)]}));
 const lados=s=>s.trim().split(/\s*,\s*/).map(f=>f.split(' '));
 const v=(s,f)=>[s.split(' '),f];
+/* Leva a beirada da peça uns mm para dentro: serve para o forro nunca aparecer em volta da peça pintada */
+function recua(p,faces,mm){
+  if(!mm)return p;const usos={},r=structuredClone(p),k=(a,b)=>[a,b].sort().join(' ');
+  for(const f of faces)f.forEach((a,i)=>{const c=k(a,f[(i+1)%f.length]);usos[c]=(usos[c]||0)+1});
+  const beira=new Set(Object.keys(usos).filter(c=>usos[c]===1).flatMap(c=>c.split(' ')));
+  for(const n of beira){const d=[0,0,0];let q=0;for(const f of faces)if(f.includes(n)){q++;for(let c=0;c<3;c++)d[c]+=f.reduce((s,m)=>s+p[m][c],0)/f.length-p[n][c]}
+    const l=Math.hypot(...d)||1;for(let c=0;c<3;c++)r[n][c]+=d[c]/l*mm}
+  return r;
+}
 /* O computador alisa a gaiola e a superfície encolhe: os pontos são empurrados até a peça lisa passar por cima das medidas */
-export function justa(p,f,o,livres=[],voltas=4){
-  const alvo=typeof p==='string'?le(p):p,faces=typeof f==='string'?lados(f):f,pontos=structuredClone(alvo),nomes=Object.keys(alvo);
+export function justa(p,f,{encolhe=0,...o},livres=[],voltas=4){
+  const faces=typeof f==='string'?lados(f):f,alvo=recua(typeof p==='string'?le(p):p,faces,encolhe),pontos=structuredClone(alvo),nomes=Object.keys(alvo);
   for(let i=0;i<voltas;i++){const b=casco({pontos,faces,...o,nivel:3}).base;nomes.forEach((n,k)=>{if(!livres.includes(n))for(let c=0;c<3;c++)pontos[n][c]+=(alvo[n][c]-b[k][c])*.8})}
   return casco({pontos,faces,...o});
 }
@@ -24,7 +33,7 @@ export const aba13=(o={})=>justa(`T 683,933,122;u1 724,950,133;u2 776,961,142;C 
   T a l1,a A0 l2 l1,A0 A1 l3 l2,A1 A2 I l3,A2 A3 v1 I,A3 F v2 v1,F v2 y1,v2 v1 y2 y1,v1 I P y2,
   I P y3 e3,y3 y4 e4 e3,y4 q e4,I e3 w1,w1 e3 e4 n1,w1 n1 S2,S2 n1 n2 S1,S1 n2 w2,w2 n2 xa xr,w2 xr R,n2 n1 xb xa,n1 e4 q xb,R xr xa x1,xa xb x2 x1,xb q Q x2,q Q x3 xc,xc x3 B b,
   F y1 k1,N F k1 G,y1 y2 k2 k1,y2 P k2,P y3 k3 k2,y3 y4 k4 k3,y4 q xc k4,k1 k2 z2 G,k2 k3 z1 z2,k3 k4 z1,k4 xc b z1,b B z1`,
- {nivel:4,aba:7,fio:.9,fora:()=>[.1,.15,1],vincos:[v('A0 A1 A2 A3 F',2.4),v('a A0',.8),v('F v2 v1 I',2),v('F y1 y2 P y3 y4 q',2.6),v('I e3 e4 q',.8),v('xr xa xb q xc b',1.4)],
+ {nivel:4,aba:7,fio:.9,fora:()=>[.1,.15,1],dobra:[0,.35,-.94],vincos:[v('A0 A1 A2 A3 F',2.4),v('a A0',.8),v('F v2 v1 I',2),v('F y1 y2 P y3 y4 q',2.6),v('I e3 e4 q',.8),v('xr xa xb q xc b',1.4)],
   cantos:{T:1.4,F:2.4,N:1.2,D:.8,C:.6,I:1.2,R:1.2,B:1.6,b:1,Q:.4,q:1.6,P:1,S1:.8,S2:.8},...o},['e3','e4','n1','n2','k1','k2','k3','k4','d0']);
 /* Frente do farol: cúpula inteira, sem vinco no meio, beira de baixo em curva e pernas finas com a dobra ao comprido */
 export const bico13=(o={})=>justa(`M 1056,1118,0;t1 1028,1121,53;T 994,1126,107;m1 1091,1099,0;a1 1075,1099,50;a2 1040,1098,99;m2 1122,1075,0;c1 1108,1076,49;c2 1075,1071,95;m3 1151,1046,0;d1 1136,1046,45;d2 1107,1046,83;B 1175,1015,0;b1 1156,1017,41;b2 1130,1024,76;O 1103,1030,105;
