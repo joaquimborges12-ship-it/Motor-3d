@@ -21,7 +21,7 @@ else{ /* Peça com final _v16 ou _v25 (ou _a1618, _a1921: anos) só aparece em p
   const N=/_v25$|_a(18|19)21(_[de])?$/;({ao,chao}=await ocluir(pecas.filter(p=>!N.test(p.id)),fora));
   if(pecas.some(p=>N.test(p.id))){const l=pecas.filter(p=>!/_v16$|_a16\d\d(_[de])?$/.test(p.id)),o=await ocluir(l,fora,N),q=[...ao];ao=[];for(const p of pecas)ao.push(N.test(p.id)?o.ao[l.indexOf(p)]:q.shift())}}
 /* Para-lama da frente numa peça só: a sombra das vizinhas fica mais leve, senão vira mancha quando a peça aparece sozinha */
-if(/^pop|^bros150/.test(nome))pecas.forEach((p,j)=>{if(p.id==='paralama_dianteiro')ao[j]=Array.from(ao[j],x=>x<228?Math.round(x+(228-x)*.65):x)});
+if(/^pop|^bros150|^biz125-20(06|11)/.test(nome))pecas.forEach((p,j)=>{if(p.id==='paralama_dianteiro')ao[j]=Array.from(ao[j],x=>x<228?Math.round(x+(228-x)*.65):x)});
 /* Posições em passos de 0,05 mm, guardadas como diferença para o ponto anterior, tudo num bloco só comprimido. */
 const blocos=[];let onde=0,tri=0;
 const guarda=(lista,n,Tipo)=>{const q=lista.length/n,o=new Tipo(lista.length);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){const x=lista[i*n+k];o[k*q+i]=x-a;a=x}}

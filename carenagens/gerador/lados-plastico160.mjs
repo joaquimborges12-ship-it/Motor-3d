@@ -1,23 +1,23 @@
 // Plásticos dos lados da Bros 160 2015 a 2021: aba do tanque, aba inferior, tampa lateral e rabeta.
 // Pontos em px da foto lateral oficial (u, v) e largura z em mm; as quinas vêm das fotos da peça solta.
-import {Malha,campo,curva,lim,painel,mix,suave,grade} from './geo.mjs';
+import {Malha,circulo,campo,curva,lim,painel,mix,suave,grade} from './geo.mjs';
 import {casco} from './casco.mjs';
 const L=s=>s.split(',').map(f=>f.trim().split(' '));
 const peca=(p3,v,o)=>casco({pontos:Object.fromEntries(Object.entries(v).map(([k,q])=>[k,p3(...q)])),nivel:3,fora:()=>[0,.1,1],uv:o.uv,...o});
 
 export function aba160(p3,uv){
   const v={R:[511.5,215.3,113],
-    a1:[528,204,108],m1:[530,208.7,130],q1:[533,215.4,150],l1:[530,223.2,142],
-    a2:[549,198.8,110],m2:[552,206,163],q2:[556,216.6,191],l2:[546,230,168],n:[562.5,237.3,180],
-    a3:[575,197.2,109],m3:[578,207,181],q3:[581,218.8,214],l3:[572,235,196],
-    a4:[602,197.4,112],m4:[604,209.5,193],q4:[607,224.3,232],l4:[594,244.6,214],
-    a5:[626,207,168],m5:[631,218,214],q5:[635,234.6,247],l5:[616,256,225],
-    a6:[653,222.2,191],m6:[658,231,226],q6:[662,246,244],l6:[636,268.4,222],
-    a7:[680,240.5,203],m7:[684,247,219],q7:[688,257.5,229],l7:[675,271.4,221],
+    a1:[528,204,108],m1:[530,208.7,133],q1:[533,215.4,150],l1:[530,223.2,142],
+    a2:[549,198.8,110],m2:[552,206,169],q2:[556,216.6,191],l2:[546,230,168],n:[562.5,237.3,180],
+    a3:[575,197.2,109],m3:[578,206.5,190],q3:[581,218.8,214],l3:[572,235,196],
+    a4:[602,197.4,112],m4:[604,208,204],q4:[607,224.3,232],l4:[594,244.6,214],
+    a5:[626,207,168],m5:[631,216.5,225],q5:[635,234.6,247],l5:[616,256,225],
+    a6:[653,222.2,191],m6:[658,230.5,235],q6:[662,246,244],l6:[636,268.4,222],
+    a7:[680,240.5,203],m7:[684,247,223],q7:[688,257.5,229],l7:[675,271.4,221],
     a8:[703,257.6,209],q8:[707,266.5,217],l8:[711.5,274.3,213]};
   const f=['R a1 m1','R m1 q1','R q1 l1','l2 l3 n'];for(let i=1;i<7;i++)f.push(`a${i} a${i+1} m${i+1} m${i}`,`m${i} m${i+1} q${i+1} q${i}`,`q${i} q${i+1} l${i+1} l${i}`);
   f.push('a7 a8 m7','m7 a8 q8 q7','q7 q8 l8 l7');
-  return peca(p3,v,{uv,nivel:4,aba:3,faces:L(f.join(',')),vincos:[[['q1','q2','q3','q4','q5','q6','q7','q8'],2.1],[['R','q1'],1.5]],cantos:{R:1.5,n:2.5,l3:1.4,l6:2.5,l8:1.5,a4:2}});
+  return peca(p3,v,{uv,nivel:4,aba:3,faces:L(f.join(',')),vincos:[[['q5','q6','q7','q8'],1.5],[['q4','q5'],.9],[['q3','q4'],.35]],cantos:{R:1.5,n:2.5,l3:1.4,l6:2.5,l8:1.5,a4:2}});
 }
 
 /* Quanto a aba de cima abre a mais por causa da barriga, medida na foto de cima do tanque: o que encosta nela acompanha e some para baixo */
@@ -31,6 +31,8 @@ export function abaInferior160(p3){
   for(const n of ['C0','C1','C2','C3','K0','K1','K2','K3','L0','L1','L2','L3'])v[n][2]+=barriga(...v[n]);
   const m=peca(p3,v,{aba:3,nivel:4,faces:L('C0 K0 K1 C1,C1 K1 K2 C2,C2 K2 K3 C3,C3 K3 K4 C4,C4 K4 C5,K0 L0 L1 K1,K1 L1 L2 K2,K2 L2 L3 K3,K3 L3 L4 K4,K4 L4 C5,A2 A1 H1 H2,A1 A0 H0 H1,A2 H2 D3,A0 C2 H0,A0 C1 C2,C2 C3 H4 H0,C3 C4 H5 H4,C4 C5 H5,H2 H1 D1 D2,D3 H2 D2,H1 H0 Dm D1,H0 H4 D4 Dm,H4 H5 D5 D4,H5 C5 D5'),
     vincos:[[['C1','C2','C3','C4','C5'],2.6],[['K0','K1','K2','K3','K4','C5'],1.7],[['D3','H2','H1','H0'],1.6],[['H0','H4','H5','C5'],.8]],cantos:{C0:2,C1:3,K0:2,L0:1.5,L4:2,C5:3,A0:3,A2:3,D3:3}});
+  /* ponta de trás: degrau e a orelha com os dois parafusos, que entra por baixo da tampa lateral */
+  m.junta(painel({borda:[[516,292.5,1],[499,297.5,1],[498,301.5,1],[478,307,1],[474,307.5],[461,311,1],[460.5,318.5,1],[474,320],[500,318],[514,312]],P:(u,w)=>p3(u,w,118),h:3,dobra:1,aba:4,furos:[circulo(485.5,312.3,3),circulo(466.5,314.9,1.7)]}));
   /* tela com as saídas de ar do radiador, por dentro da aba pintada */
   const z=(u,w)=>165+.057*(u-626)+.732*(w-207)-30*(1-suave(606,626,u)),fr=(a,b)=>[[a,b,1],[a+13,b+7.5,1],[a+16,b+12,1],[a+3,b+4.5,1]];
   m.junta(painel({borda:[[637,268.8,1],[711,274.6,1],[704,262],[690,251],[668,234.5],[645,220],[624,210],[616,209,1],[616,222],[617,236],[621,250],[628,261]],P:(u,w)=>p3(u,w,z(u,w)),h:4,dobra:1,aba:4,
@@ -66,7 +68,7 @@ export function rabeta160(p3,braco){
   const f=['c0 c1 p1 s0','s0 p1 s1','d0 c0 s0 e0','e0 s0 s1 e1'];for(let i=1;i<4;i++)f.push(`c${i} c${i+1} p${i+1} p${i}`,`p${i} p${i+1} s${i+1} s${i}`,`s${i} s${i+1} e${i+1} e${i}`);
   const m=peca(p3,v,{aba:4,espelha:true,fora:()=>[-.2,1,0],faces:L(f.join(',')),vincos:[[['c0','s0'],2.2],[['s0','s1','s2','s3','s4'],1.8],[['p1','p2','p3','p4'],1.4]],cantos:{c0:1,s0:1.6,e0:1.5,d0:1,s4:2,e4:2}});
   if(braco)return m.junta(braco).junta(braco,true);
-  const b={t1:[140,208,95],t2:[168,213.5,100],t3:[200,225,105],t4:[233,243,109],t5:[241,256,110],t6:[259.5,284.6,112],n1:[146,220,99],n2:[172,230,106],n3:[204,243,111],n4:[230,260,114],b1:[152,232.6,95],b2:[171,243,100],b3:[196,256.8,105],b4:[220,271,109],b5:[241,283.6,111]};
+  const b={t1:[140,208,95],t2:[168,213.5,101],t3:[200,225,108],t4:[233,243,115],t5:[241,256,118],t6:[259.5,284.6,121],n1:[146,220,99],n2:[172,230,107],n3:[204,243,114],n4:[230,260,121],b1:[152,232.6,95],b2:[171,243,101],b3:[196,256.8,108],b4:[220,271,115],b5:[241,283.6,120]};
   const br=peca(p3,b,{aba:4,faces:L('t1 t2 n2 n1,n1 n2 b2 b1,t2 t3 n3 n2,n2 n3 b3 b2,t3 t4 n4 n3,n3 n4 b4 b3,t4 t5 n4,n4 t5 t6 b5,n4 b5 b4'),vincos:[[['n1','n2','n3','n4'],1.6]],cantos:{t6:3,b5:2,b1:2,t1:2}});
   return m.junta(br).junta(br,true);
 }
