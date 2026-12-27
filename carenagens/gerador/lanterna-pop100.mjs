@@ -20,18 +20,18 @@ export function lente(C=CORTES){
   const S=C.slice(0,4),c3=C[3];
   /* além do quarto corte a altura segue a do quarto e é o arco que fecha */
   const X=[...S,[0,1,2].map(k=>k===2?c3[2].map(v=>v*.5):C[4][k].map((v,e)=>v+(k?-1:1)*(c3[0][e]-c3[1][e])/2*.8))];
-  return (u,v,d=0)=>{const [T,B,G]=passa(X,u),q=u<PONTA?1:Math.max(0,1-((u-PONTA)/(1-PONTA))**2.4)**(1/2.4),a=v*Math.PI,c=Math.cos(a),s=Math.sin(a)**.8;
+  return (u,v,d=0)=>{const [T,B,G]=passa(X,u),q=u<PONTA?1:Math.max(0,1-((u-PONTA)/(1-PONTA))**2.4)**(1/2.4),a=(.08+.92*v)*Math.PI,c=Math.cos(a),s=Math.sin(a)**.8;
     return [0,1,2].map(e=>{const m=(T[e]+B[e])/2,n=Math.hypot(...G)||1;return m+c*(T[e]-B[e])/2*q*(1-d/60)+s*G[e]*(.35+.65*q)-G[e]/n*d})};
 }
-/* o vinco entre o vermelho e o âmbar: mais aberto em cima que embaixo */
-const divisa=v=>mix(.40,.36,v);
+/* o vinco entre o vermelho e o âmbar: quase reto, 60% da largura em cima e 49% embaixo */
+const divisa=v=>mix(.355,.34,v);
 /* textura: na ponta, comprimento e altura no plano inclinado dela; no meio, de lado a lado e de cima para baixo */
 export const uvPonta=([x,y])=>[(x+250)*.87-(y-764)*.49,(x+250)*-.49-(y-764)*.87];
-const uvMeio=([x,y,z])=>[z,764-y],comUv=(m,f)=>{m.uv=m.v.map(f);return m};
+const uvMeio=([x,y,z])=>[z,Math.max(0,764-y)],comUv=(m,f)=>{m.uv=m.v.map(f);return m};
 export function lanterna100(poe){
   const P=lente(),dois=m=>J(m,m.espelhada());
   const tampo=grade((s,k)=>{const p=P(s*.97,0);return [p[0],p[1]-k*(1-k)*8,p[2]*(2*k-1)]},40,8);
-  poe('r_lanterna_meio','acrilico',J(comUv(dois(grade((s,t)=>P(s*divisa(t),t),16,32)),uvMeio),comUv(tampo,([x,y,z])=>[z,-3])),60);
+  poe('r_lanterna_meio','acrilico',J(comUv(dois(grade((s,t)=>P(s*divisa(t),t),16,32)),uvMeio),comUv(tampo,([x,y,z])=>[z,-4])),60);
   poe('r_lanterna_ponta','acrilico',comUv(dois(grade((s,t)=>P(mix(divisa(t),1,s),t),40,32)),uvPonta),60);
   /* friso fino e baixo na emenda das duas cores */
   poe('r_lanterna_risco','fundo_lente',dois(tubo(Array.from({length:21},(_,i)=>P(divisa(i/20),i/20,.5)),1,{lados:6,passo:9})),40);
@@ -41,7 +41,9 @@ export function lanterna100(poe){
   const beira=t=>{const v=t<.5?0:1,u=.8+.2*Math.sin(Math.PI*Math.min(t,1-t));return P(Math.min(u,.999),v)};
   /* a boca do para-lama, de cima para baixo (pontos t5, h4 e v0 de paralamaTras), um pouco para dentro dele */
   const boca=t=>{const q=2*t-1;return [mix(-88,-92,t)+19*(1-q*q),mix(714,644,t)-(1-q*q)*12,mix(110,97,t)+(1-q*q)*9]};
-  poe('r_lanterna_berco','preto',J(grade((s,k)=>{const a=2*s-1,p=P(Math.abs(a)*.99,1),z=Math.sign(a)*p[2];return [p[0]+5+k*70,p[1]+3-k*14,z]},60,4),
+  poe('r_lanterna_berco','preto',J(grade((s,k)=>{const a=2*s-1,p=P(Math.abs(a)*.99,1),z=Math.sign(a)*p[2];return [p[0]+5+k*55,mix(p[1]+3,642,k),z]},60,4),
+    /* aba que sobe por trás dela até embaixo do banco */
+    dois(grade((s,k)=>{const p=P(mix(.45,.97,1-s),0);return [p[0]+4+k*16,p[1]-4+k*16,p[2]-2+k*11]},30,3)),
     dois(grade((s,k)=>{const p=beira(s),q=boca(s),f=Math.sin(k*Math.PI/2);return [mix(p[0]-3,q[0],k),mix(p[1],q[1],k),mix(p[2]-2,q[2],f)]},48,8))),40);
 }
 export const casca=C=>{const P=lente(C),m=grade((s,t)=>P(s,1-t),30,16),t=grade((s,k)=>{const p=P(s*.9,0);return [p[0],p[1],p[2]*(1-2*k)]},24,2);return J(m,m.espelhada(),t)};
