@@ -95,6 +95,7 @@ const BROS13=[[[0,0],[1.12,0],[1.38,.18],[1.36,.4],[1.16,.5],[1.36,.6],[1.38,.84
 const NXR=[[[0,0],[.4,0],[.4,.62],[1.2,0],[1.6,0],[1.6,1],[1.2,1],[1.2,.4],[.42,1],[0,1]],[[1.75,0],[2.25,0],[2.7,.34],[3.15,0],[3.65,0],[2.95,.5],[3.65,1],[3.15,1],[2.7,.66],[2.25,1],[1.75,1],[2.45,.5]],[[3.85,0],[4.25,0],[4.25,.3],[4.5,.3],[5,0],[5.6,0],[4.95,.38],[5.3,.46],[5.45,.7],[5.3,1],[3.85,1]],[[4.25,.54],[5,.54],[5,.78],[4.25,.78]]],
  KS=[[[0,0],[.42,0],[.42,.36],[1.15,0],[1.8,0],[.8,.5],[1.8,1],[1.15,1],[.42,.64],[.42,1],[0,1]],[[2,0],[3.6,0],[3.85,.18],[3.85,.46],[3.6,.62],[2.45,.62],[2.45,.77],[3.85,.77],[3.85,1],[2.25,1],[2,.84],[2,.54],[2.25,.39],[3.4,.39],[3.4,.23],[2,.23]]];
 /* As mesmas letras na aba da 2013: bem grossas e coladas, só com uma fresta no miolo */
+const ESD=[[[0,0],[1.4,0],[1.4,.24],[.42,.24],[.42,.39],[1.3,.39],[1.3,.61],[.42,.61],[.42,.76],[1.4,.76],[1.4,1],[0,1]],[[1.6,0],[2.75,0],[2.98,.18],[2.98,.46],[2.75,.62],[2,.62],[2,.77],[2.98,.77],[2.98,1],[1.8,1],[1.6,.84],[1.6,.54],[1.8,.39],[2.56,.39],[2.56,.23],[1.6,.23]],[[3.2,0],[4.35,0],[4.6,.2],[4.6,.8],[4.35,1],[3.2,1]],[[3.62,.24],[4.16,.24],[4.16,.76],[3.62,.76]]];
 /* linha de baixo e de cima do nome na aba de 2013 */
 const BAIXO13=[[439.6,188.6],[452,191.2],[467.5,194.7],[480,199.5],[493,205.1],[506.4,211]],CIMA13=[[441,182.4],[454,184],[468,188],[481,194.1],[493,199.9],[506.4,206.8]];
 const BROS13G=[[[[0,0],[2.2,0],[2.55,.2],[2.5,.42],[2.3,.5],[2.5,.58],[2.6,.8],[2.3,1],[0,1]],[[.85,.27],[1.75,.27],[1.75,.39],[.85,.39]],[[.85,.62],[1.8,.62],[1.8,.75],[.85,.75]]],
@@ -154,13 +155,11 @@ const traco100=i=>TRACO100[i].map(l=>l.map(([x,y])=>[846+(x-833.6)*.8,446+(y-447
 const POP100=(u,v,w,h,g)=>POP.map(l=>l.map(([x,y])=>{const a=(x-814)/176,b=(y-(433+a*18))/22,X=a*w-b*h*.35,Y=b*h;return [u+X*Math.cos(g)-Y*Math.sin(g),v+X*Math.sin(g)+Y*Math.cos(g)]}));
 /* Nome da Biz de 2018 a 2024, traçado na foto oficial de trás: B com os dois furos, i, z e os dois riscos */
 const BIZ18=[[[[-16,427.6],[15.2,430.3],[21.6,428.1],[37.6,421.8],[94.8,438.2],[98.9,440.5],[95.7,443],[88.4,444.2],[79.5,443.4],[77.1,443.1],[85.2,446],[84.4,448.1],[77.9,449.3],[69.1,449.2],[23.2,439.1],[-7.2,430.1]],[[44.8,431],[50.5,430.2],[79.5,438.2],[74.7,439.7],[69.8,439.4],[47.3,433]],[[33.6,436.8],[37.7,435.7],[68.2,442.9],[63.4,444.4],[58.6,444.2]],[[83.6,451.6],[97.3,445.1],[102.1,444.6],[116.7,448.8],[110.3,450],[98.2,456.2],[93.3,457],[87.7,456.1],[74.7,452.5]],[[113.5,451.7],[121.6,450.8],[168.8,462.7],[171.2,464.4],[167.2,466.5],[157.4,467.4],[131.4,465.6],[160.7,473],[187.7,484.3],[168.9,480.5],[123.3,467.8],[103.9,461.6],[100.6,459.6],[104.6,456.7],[111.9,456.2],[137.1,459.5],[141.9,459.4]]],[[[102.9,442.2],[111.8,442],[167.1,458.9],[186.7,464],[173.7,465.7],[170.4,462.3],[136.2,453.3]],[[-16,430.3],[31.3,440.3],[109.6,466.4],[112,467.7],[108,470.6],[15.3,443.4],[5.6,439.5]]]];
-/* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na peça solta e posta no lugar pela foto de estúdio. Pontos em px da foto da peça */
-const PX_ASA=[.4017,-.0131,.0658,.3442,727,328]; /* px da foto da peça direita (canto do recorte no zero) para o plano da lateral */
-const ASA=[[[350,250],[410,275],[465,325],[497,372],[508,412],[502,448],[476,484],[398,541],[250,536],[300,506],[400,500],[430,455],[454,428],[452,418],[405,364],[411,380],[295,292]],
- [[250,309],[190,354],[310,415],[306,398],[428,452],[446,430],[340,366],[352,385]],
- [[140,384],[0,472],[262,504],[330,470],[160,395]]];
-const asa100=(x,c,esq)=>{x.save();x.transform(...PX_ASA);x.fillStyle=c.asa;caminho(x,ASA);x.fill();x.restore();
- letreiro100(x,{u:840,v:477,ang:.2,k:1,larg:1.08,cor:c.asaNome,borda:c.asaFundo,grosso:2.6,cem:1,esq})};
+/* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na foto da peça solta e levada para o plano da moto pela câmera da foto. Coordenadas em mm: [x, 1100 - y] */
+const ASA=[[[930.9,332.8],[974.2,354.3],[1002.7,372.7],[1015,384],[1018.5,393],[1017,402],[1000.6,420],[976.6,438],[964.1,441.6],[899.7,445.3],[922.8,432],[786.8,428.8],[854.4,391.2],[959.3,416.8],[968.8,413.6],[995.5,400.6],[993.5,395.1],[963,383.2],[971.5,379.5],[907.6,353.3]],
+ [[898.5,360.6],[988.2,395.7],[988.8,399.7],[964.6,409.8],[915.3,396.5],[925.8,394.1],[868.4,382.3]]];
+const asa100=(x,c,esq)=>{x.fillStyle=c.asa;caminho(x,ASA);x.fill();
+ letreiro100(x,{u:906,v:411,ang:.21,k:1,larg:1.08,cor:c.asaNome,borda:c.asaFundo,grosso:2.6,cem:1,esq})};
 /* Nome da Pop 100: letras quadradas, inclinadas, com a perna do P descendo e o 100 pequeno embaixo do último P.
    u, v no meio da palavra. Sem miolo é letra cheia (com borda opcional); com miolo é letra só de contorno, como no banco */
 const letreiro100=(x,{u,v,ang=0,k=1,larg=1,cor,borda,grosso=2,miolo,traco=6.4,cem,esq})=>{x.save();x.translate(u,v);x.rotate(ang);if(esq)x.scale(-1,1);x.scale(k,k);x.transform(1,0,-.36,1,0,0);x.lineJoin='miter';x.lineCap='butt';x.miterLimit=3;
@@ -221,10 +220,11 @@ window.ADESIVOS={
   x.transform(1,0.3079,-.3,1,13.8,417.5);x.fillStyle=c.pingo||c.letra;x.font='italic 900 10px Arial,sans-serif';x.textBaseline='alphabetic';const t='125 '+c.versao.toUpperCase(),w=91.6/x.measureText(t).width;x.scale(w,.62);x.fillText(t,0,0);x.strokeStyle=x.fillStyle;x.lineWidth=.55;x.strokeText(t,0,0);x.restore()}}},
 'pop100-2013':{
  lateral:{mat:'pintura',area:[560,180,1160,620],escala:4,desenha(x,c,esq){if(!c.traco1)return;
+  x.save();x.translate(868,455);x.scale(1.2,1.14);x.translate(-868,-455);
   x.fillStyle=c.traco1;caminho(x,traco100(0));x.fill();x.fillStyle=c.traco2;caminho(x,traco100(1));x.fill();
-  letreiro100(x,{u:926,v:412,ang:.2,k:.72,larg:.86,cor:c.nome100,traco:6.6,esq})}},
+  letreiro100(x,{u:915,v:419,ang:.2,k:.72,larg:.86,cor:c.nome100,traco:6.6,esq});x.restore()}},
  /* nome no banco: o lado direito à esquerda da textura e o esquerdo à direita (ver uvBanco) */
- r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;for(const [u,v,g] of [[5,360,.21],[395,357,-.21]])letreiro100(x,{u,v,ang:g,k:1.02,larg:1.65,cor:c.nomeBanco,miolo:'#141516',traco:8.4,cem:1})}},
+ r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;for(const [u,v,g] of [[5,360,.21],[395,357,-.21]])letreiro100(x,{u,v,ang:g,k:1.2,larg:1.6,cor:c.nomeBanco,traco:9.6,cem:1})}},
  r_painel_etiqueta:{mat:'leitoso',area:[0,0,58,14],escala:14,desenha(x){x.fillStyle='#efe6d2';x.fillRect(0,0,58,14);x.strokeStyle='#b5362c';x.lineWidth=.35;x.strokeRect(.8,.8,56.4,12.4);x.fillStyle='#a92f26';x.textAlign='center';x.textBaseline='middle';x.font='600 3.3px Inter,Arial';
   ['Para sua segurança, pilote','sempre equipado com capacete.','Leia o manual do proprietário.'].forEach((t,i)=>x.fillText(t,29,3.6+i*3.5))}},
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
@@ -240,7 +240,7 @@ window.ADESIVOS={
   for(const s of [1,-1]){x.beginPath();x.moveTo(40+s*1.3,-26.6);x.lineTo(40+s*4,-26.6);x.lineTo(40+s*4,-28.6);x.lineTo(40+s*7.4,-25);x.lineTo(40+s*4,-21.4);x.lineTo(40+s*4,-23.4);x.lineTo(40+s*1.3,-23.4);x.closePath();x.stroke()}
   x.strokeStyle='#9fb0d8';x.beginPath();x.arc(41,17,3.2,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(33.6,14.4+i*1.75);x.lineTo(39,14.4+i*1.75);x.stroke()}}}},
 'pop100-2007':{
- lateral:{mat:'pintura',area:[720,370,1020,520],escala:8,desenha(x,c,esq){if(!c.asa)return;asa100(x,c,esq)}}
+ lateral:{mat:'pintura',area:[776,322,1030,456],escala:8,desenha(x,c,esq){if(!c.asa)return;asa100(x,c,esq)}}
 },
 'pop110-2016':{
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
@@ -448,9 +448,23 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
 'bros150-2009':{
  r_mostrador:mostrador2009,
  aba:{mat:'pintura',area:[386,150,549,284],escala:11,desenha(x,c,esq){
-  colmeia(x,c.colmeia,[[479.5,169],[490,173],[508,182],[525,193],[540,206],[543.4,211.4],[541.5,214.4],[534,217.8],[524,222],[515,221],[518.4,214],[517,211],[508,204],[495,189.5],[486,179]]);
+  /* 2010 e 2012: o nome BROS subiu para a beira de cima e a ponta ganhou uma seta */
+  if(c.adesivo){const b=[[450.4,172.6],[480,183.4],[509.6,199.6]],t=[[445,165],[476.5,173.6],[509.6,190.8]],d=(l,a,e)=>l.map(p=>[p[0]+a,p[1]+e]);
+   if(c.adesivo==='10'){area(x,c.contorno,[[470,164.6],[487,171.4],[504,182.6],[525,196.4],[542,210.4],[520,199],[500,187.6],[482,175.4]]);risco(x,c.letra,.8,[[511,201],[526,207],[541.5,212.6]]);
+    area(x,c.contorno,[[497,217],[507,206.6],[524,207.4],[543,212.8],[520,215.8]]);area(x,c.letra,[[495,218.4],[520,216.2],[543,213.4],[529,220.6],[507,220.8]]);area(x,c.contorno,[[497,220.6],[505,221.6],[480,239.6]])}
+   else{risco(x,c.letra,1,[[510.6,201.4],[521,206.4],[531,212.4]]);area(x,c.faixa,[[505,200],[517,206.4],[532,213.6],[525,220],[514.6,213.2],[509,206.6]]);area(x,c.sombra,[[525,220],[532,213.6],[519,229],[508,237.8],[489,239.6],[501,232],[511,222.4],[515.4,214]]);
+    faixaLetras(x,NXR,5.6,[[463.6,250],[486,246.6]],[[463,246.4],[485.6,243]],c.letra2,esq)}
+   for(const [a,e] of [[.9,.8],[-.7,-.7],[.8,-.7],[-.7,.8]])faixaLetras(x,BROS13G,10.76,d(b,a,e),d(t,a,e),c.contorno,esq,.4);faixaLetras(x,BROS13G,10.76,b,t,c.letra,esq,.4);return}
+  /* a colmeia começa em ponta no alto do braço e vai até a ponta da frente; na original tem contorno prata e duas riscas */
+  if(c.prata)area(x,c.prata,[[461,157.4],[470,161.6],[487,171],[500,180],[515,189.4],[529,199.4],[541.4,209],[543.6,212.4],[534,218.2],[524,222.6],[515,222],[519,213.6],[517,209],[510,206.6],[502.4,202.6],[488,185.4],[468.6,168.2]]);
+  colmeia(x,c.colmeia,c.prata?[[468,162.8],[486,172.8],[499,181.8],[514,191.2],[528,201],[539.6,210],[541,212.2],[533,217],[524,221],[517,220.8],[520.6,213.6],[518.2,207.6],[511,205],[504,201.2],[489.6,184.2],[470.4,167.4]]:[[481,168.6],[490,173.8],[500,180.4],[513,188.6],[527,198.6],[541,209],[543.4,212],[541.5,214.4],[534,217.8],[524,222],[515,221],[518.4,214],[517,211],[508,204],[495,189.5],[486,179]]);
+  if(c.prata)for(const l of [[[492,190],[516,199.6],[541,211]],[[513,207.6],[528,209.4],[541,212.2]]])risco(x,c.prata,1.1,l);
   const M=[461.2, 262.1, 0.03711, -0.02071, 0.00642, -0.07952];brosTraco(x,[[FUNDO09]],M,c.contorno,0,esq);brosTraco(x,BROS09,M,c.letra,c.contorno,esq,.9);brosTraco(x,NXR09,M,c.letra2,0,esq);brosTraco(x,KS09,M,c.letra3,0,esq)}},
- tampa_lateral:{mat:'lateral',area:[152,196,330,298],escala:9,desenha(x,c,esq){area(x,c.contorno,[[222,238],[262,258],[290,271],[309,283],[318,291],[298,291.5],[287,281],[272,269],[250,256]]);area(x,c.contorno,[[224,216],[240,222.5],[256,233],[250,234],[238,227]]);colmeia(x,c.colmeia,[[268,266],[290,272.5],[309,284],[317,290.5],[298,291],[287,281]]);brosTraco(x,BROS09,[277, 272.5, 0.01316, 0.00825, 0.03173, -0.05062],c.letra,c.contorno,esq,.6,true)}}},
+ tampa_lateral:{mat:'lateral',area:[152,196,330,298],escala:9,desenha(x,c,esq){
+  if(c.adesivo==='12'){area(x,c.contorno,[[233.9,238.6],[255,248.3],[279.5,260.8],[303.9,274],[310.6,280.4],[291,277.8],[320.7,289.8],[302.1,290.8],[270,273.8],[290.1,273.4],[280.9,264.9],[261.8,253.3]]);
+   area(x,c.faixa2,[[230.4,236.1],[240.9,242.6],[265.3,257],[280.8,267],[279.6,270.6],[289.3,273],[268.3,272.8],[277,270.4],[276.4,267.4],[261.4,258.3],[245.9,247.6]]);
+   x.save();x.translate(276.4,260.4);x.rotate(.522);if(esq)x.scale(-1,1);x.fillStyle=c.letra;x.font='italic 700 3px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText('MIX FUEL INJECTION',0,0,50);x.restore();return}
+  area(x,c.contorno,[[222,238],[262,258],[290,271],[309,283],[318,291],[298,291.5],[287,281],[272,269],[250,256]]);area(x,c.contorno,[[224,216],[240,222.5],[256,233],[250,234],[238,227]]);colmeia(x,c.colmeia,[[268,266],[290,272.5],[309,284],[317,290.5],[298,291],[287,281]]);brosTraco(x,BROS09,[277, 272.5, 0.01316, 0.00825, 0.03173, -0.05062],c.letra,c.contorno,esq,.6,true)}}},
 'bros150-2013':{
  r_mostrador:mostrador2009,
  aba:{mat:'pintura',area:[393,172,545,300],escala:11,desenha(x,c,esq){
@@ -489,10 +503,11 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
   else{ /* 2006 a 2008: BROS em cima, num fundo preto, e o raio da cor da moto embaixo */
    area(x,c.faixa1,[[511.4,239.3],[535.5,228.3],[554.6,231.0],[590.3,240.5],[615.7,247.9],[641.2,258.6],[664.8,275.0],[641.3,268.6],[615.8,260.1],[590.3,252.2],[564.8,246.6],[539.4,242.8]]);risco(x,c.friso,.7,[[511.4,239.3],[535.5,228.3],[554.6,231.0],[590.3,240.5],[615.7,247.9],[641.2,258.6],[664.8,275.0],[641.3,268.6],[615.8,260.1],[590.3,252.2],[564.8,246.6],[539.4,242.8]]);
    faixaLetras(x,BROS13G,10.76,[[546,242.2],[564.8,244.9],[583.9,248.9],[605.6,255.2],[630,263.6]],[[551,235.8],[568,238.7],[587,242.9],[608,249.2],[633,258]],c.letra,esq,.5);
-   area(x,c.faixa1,[[592.9,267.3],[615.8,271.7],[641.3,278.0],[664.9,285.6],[657.9,295.3],[628.7,303.3],[590.0,315.5],[607.2,324.7],[539.7,321.1],[488.8,317.6],[455.7,315.0],[482.4,301.4],[510.3,294.6],[548.5,283.7],[571.3,276.0]]);area(x,c.pintura,[[455.7,313.2],[526.9,301.6],[568.9,296.2],[615.9,287.9],[553.6,284.8],[561.2,279.8],[603.2,283.0],[642.6,287.4],[642.0,289.7],[568.9,300.1],[526.9,305.9],[463.4,314.5]]);area(x,c.pintura,[[479.8,302.0],[497.6,293.2],[526.9,292.0],[568.9,296.2],[552.4,299.2],[524.3,295.8],[500.2,297.8]]);
+   area(x,c.faixa1,[[592.9,267.3],[615.8,271.7],[641.3,278.0],[664.9,285.6],[657.9,295.3],[628.7,303.3],[590.0,315.5],[607.2,324.7],[539.7,321.1],[488.8,317.6],[455.7,315.0],[482.4,301.4],[510.3,294.6],[548.5,283.7],[571.3,276.0]]);area(x,c.raio||c.pintura,[[455.7,313.2],[526.9,301.6],[568.9,296.2],[615.9,287.9],[553.6,284.8],[561.2,279.8],[603.2,283.0],[642.6,287.4],[642.0,289.7],[568.9,300.1],[526.9,305.9],[463.4,314.5]]);area(x,c.raio||c.pintura,[[479.8,302.0],[497.6,293.2],[526.9,292.0],[568.9,296.2],[552.4,299.2],[524.3,295.8],[500.2,297.8]]);
    faixaLetras(x,N150,4.02,[[603.1,273.3],[629.9,280.7]],[[606.3,268.2],[633.7,275.6]],c.linha,esq)}}},
- tampa_lateral:{mat:'lateral',area:[180,250,434,372],escala:7,desenha(x,c,esq){if(!c.tampa)return;const b=[[346,340.5],[384,350]],t=[[346,332.5],[384,342]],d=(l,a,e)=>l.map(p=>[p[0]+a,p[1]+e]);
-   for(const [a,e] of [[1.2,1.1],[-1,-1],[1.1,-.8],[-.9,1]])faixaLetras(x,N150,4.02,d(b,a,e),d(t,a,e),c.contorno,esq);faixaLetras(x,N150,4.02,b,t,c.tampa,esq)}}}
+/* 150 de números cheios com contorno, atrás do meio da tampa; na ESD as três letras vêm menores, na frente */
+ tampa_lateral:{mat:'lateral',area:[180,250,434,372],escala:9,desenha(x,c,esq){if(!c.tampa)return;const d=c.esd&&esq?[25.2,5.7]:[0,0],pe=[[249+d[0],320.4+d[1]],[298.6+d[0],331.6+d[1]]],al=[[250.6+d[0],311.8+d[1]],[300.2+d[0],323+d[1]]],anda=(l,a,e)=>l.map(p=>[p[0]+a,p[1]+e]),poe=(L,w,b,t,cor)=>{for(let k=0;k<12;k++)faixaLetras(x,L,w,anda(b,1.05*Math.cos(k*Math.PI/6),1.05*Math.sin(k*Math.PI/6)),anda(t,1.05*Math.cos(k*Math.PI/6),1.05*Math.sin(k*Math.PI/6)),'#141416',esq);faixaLetras(x,L,w,b,t,cor,esq)};
+   poe(N150,4.02,pe,al,c.tampa);if(c.esd){const k=esq?-52.6:0,h=esq?-11.9:0;poe(ESD,4.6,[[301.6+k,332.2+h],[322.6+k,337+h]],[[303+k,325.4+h],[324+k,330.2+h]],c.esd)}}}}
 };
 window.ADESIVOS['pop100-2007']={...window.ADESIVOS['pop100-2013'],...window.ADESIVOS['pop100-2007']};
 window.ADESIVOS['biz125-2011']={tampa_lateral:{mat:'lateral',area:[-240,340,500,660],escala:4,desenha(x,c,esq){
