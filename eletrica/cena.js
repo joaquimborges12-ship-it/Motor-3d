@@ -25,7 +25,7 @@ const material=n=>{const [cor,roughness,metalness,opacity=1]=MAT[n]||MAT.plastic
 const vidro=(forca,cor='#5f6a72',meio='.05',beira='.6')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',
   fragmentShader:'uniform float f;uniform vec3 c;varying vec3 n,v;void main(){float k=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,f*('+meio+'+'+beira+'*k*k*k));\n#include <colorspace_fragment>\n}'});
-let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55});
+let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55,side:T.DoubleSide});
 /* Contornos e vincos da moto: linhas finas; as do lado de lá ficam mais claras, para não embaralhar */
 const linhaMoto=forca=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{f:FUNDO.uniforms.f,c:{value:new T.Color('#46515a')}},
   vertexShader:'varying float a;void main(){a=mix(.3,1.,smoothstep(-.09,.03,position.z*normalize(cameraPosition).z+.02));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
