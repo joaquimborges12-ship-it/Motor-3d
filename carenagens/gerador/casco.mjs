@@ -45,7 +45,7 @@ export function casco({pontos,faces,vincos=[],cantos={},nivel=3,espelha=false,me
   const bordas=[...cont.values()].filter(Boolean),naB=new Set(bordas.flat());
   const m=new Malha(),U=uv||(()=>[0,0]);P.forEach((p,i)=>m.ponto(naB.has(i)?soma(p,nn[i],-fio):p,U(p)));
   for(const f of F){const [a,b,c,d]=inv?[...f].reverse():f;m.t.push([a,b,c],[a,c,d])}
-  const fundo=new Map();for(const i of naB)fundo.set(i,m.ponto(dobra?soma(P[i],dobra,aba):soma(P[i],nn[i],-fio-aba),U(P[i])));
+  const fundo=new Map();for(const i of naB)fundo.set(i,m.ponto(dobra?soma(P[i],dobra,aba):soma(P[i],nn[i],-fio-(aba.call?aba(P[i]):aba)),U(P[i])));
   for(const [a,b] of bordas){const A=fundo.get(a),B=fundo.get(b);m.t.push(...(inv?[[a,b,B],[a,B,A]]:[[b,a,A],[b,A,B]]))}
   m.base=P;return m;
 }
