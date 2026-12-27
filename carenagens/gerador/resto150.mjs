@@ -76,7 +76,7 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,pi
   for(const f of fr)if(/tubo_bengala/.test(f[0])){f[1]='polido';f[2]=emAneis(f[2],15.5)}
   fr.push(...cabos150(!!painel.quadrado));
   const SAI=/^r_(quadro|suporte_motor|paraf_quadro|tambor_tras|braco_freio|motor_tampa_dir|haste_freio|suporte_freio)$/;
-  let comum=rolante({X,Y,p3,poe:solta,serie:'150',lentePisca:'lente_ambar',apoioGarupa:false,eixoBalanca:false,...muda}).filter(p=>![TROCA.test(p.id)||/^r_(painel|visor_painel|chave)$/.test(p.id),TROCA_LAT.test(p.id),TROCA_ESC.test(p.id),SAI.test(p.id)].some(Boolean));
+  let comum=rolante({X,Y,p3,poe:solta,serie:'150',carburador:escape==='2003',lentePisca:'lente_ambar',apoioGarupa:false,eixoBalanca:false,...muda}).filter(p=>![TROCA.test(p.id)||/^r_(painel|visor_painel|chave)$/.test(p.id),TROCA_LAT.test(p.id),TROCA_ESC.test(p.id),SAI.test(p.id)].some(Boolean));
   /* da 2013 em diante o pisca é o losango de lente clara, o mesmo da 160 */
   if(piscaLosango)comum=[...comum.filter(p=>!/^r_pisca/.test(p.id)),...rolante({X,Y,p3,poe:solta,serie:'160',piscas:muda.piscas}).filter(p=>/^r_pisca/.test(p.id))];
   for(const p of comum){if(p.id==='r_motor_tampa_pinhao')p.mat='fundido_liso';
