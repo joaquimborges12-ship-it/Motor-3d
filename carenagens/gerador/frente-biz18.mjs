@@ -1,0 +1,71 @@
+// Frente da Biz 125 de 2018 a 2024: bico, painel lateral (64361 e 64371), pisca e capa do farol, em mm na moto montada.
+// As gaiolas saíram do ajuste das dobras marcadas em quatro fotos oficiais junto com o contorno das fotos das peças soltas.
+import {Malha,sub,norma,uni,mix,suave,grade,torno,tubo} from './geo.mjs';
+import {fina,abaReta,linha,PONTO,nomesDe} from './frente-biz25.mjs';
+const K=(s,f)=>[s.split(' '),f];
+
+/* Bico: E e I as orelhas de trás, Aa-P a dobra de cima, b1-Be a dobra do ombro, P-c7 a quina do meio, W a aba que entra */
+const BICO=`E 895.9,869.9,124.8;I 900.7,873.4,88.1;P 1004.2,890.5,0;Aa 944,868.9,120.8;b1 988.7,854.9,111.2;Be 1092.2,824,51.7;nt 1162.5,736.8,59.5;q 1184.6,699.5,47.2;c7 1197.4,699,0;N 982.7,901,0;J 931.3,878,69.6;
+  N1 965.4,892.4,41;A0 953.6,874.7,117.8;A1 974.1,884.4,90.9;A2 1001.5,890.7,48.3;B1 1006.3,846.5,105.9;B2 1037.5,847.8,77.2;r1 1058.6,857.5,0;r2 1106.1,823.7,0;r3 1141.5,791.5,0;r4 1172.8,751.9,0;e2 1019.8,838.3,98.7;
+  e3 1049.6,822.9,88.7;e4 1086.6,804.9,78.6;e5 1134,772.3,69.8;h1 1055.3,855,37.3;h2 1100.5,825.2,32.1;h3 1141.3,791.2,32;h4 1170.7,747.4,35.3;m4 1137.5,784.9,54.7;m5 1170.5,740.4,61.8;u1 1181.5,697.6,48.7;u2 1194.7,699.2,29.5;
+  Wj 921.3,872,66.1;W1 955.4,886.4,38.9;W0 972.7,895,0`;
+export const bico=()=>fina(BICO,`E I A0 Aa,I J A1 A0,J N1 A2 A1,N1 N P A2,J Wj W1 N1,N1 W1 W0 N,I Wj J,Aa A0 B1 b1,A0 A1 B2 B1,A1 A2 h1 B2,A2 P r1 h1,B2 h1 h2 Be,h1 r1 r2 h2,b1 B1 e2,B1 B2 e3 e2,B2 Be e4 e3,e4 Be m4 e5,Be h2 h3 m4,h2 r2 r3 h3,e5 m4 m5 nt,m4 h3 h4 m5,h3 r3 r4 h4,nt m5 u1 q,m5 h4 u2 u1,h4 r4 c7 u2`,
+ [K('Aa A0 A1 A2 P',3),K('b1 B1 B2',2.4),K('B2 Be',1.6),K('I J N1 N',2),K('P r1 r2',1.2),K('r2 r3 r4 c7',0.8)],{E:3,I:3,Aa:1.5,b1:1,nt:1.5,q:3,c7:2,Wj:2},{espelha:true,aba:3,fora:()=>[1,.2,.25]});
+
+/* Painel: s borda do pisca com o degrau, p dobra viva de trás, i borda do protetor até o canto ic, c dobra do arco da roda, e chanfro fino, b borda do arco */
+const PAINEL=`s0 888.2,868.8,192.9;s1 941,854.7,187.1;s2 992.2,831.2,169.3;s3 1036.4,816.1,149.4;sA 1058,803.7,142.8;sB 1074.6,785.3,139.1;s5 1104.8,775.4,128;s6 1143,751.3,103.5;t0 1172.6,736.2,62.3;i0 893.2,847,195.9;p1 920.3,842,199.8;
+  p2 957.4,813.1,197;p3 987.5,791.2,198.9;p4 999.3,772,195.5;p5 963.7,734.6,193.4;p6 902.5,686.4,184.3;p7 855.5,638.4,184.5;p8 832.9,579.6,181.6;p9 836.9,535.4,194.8;p10 835.2,489,199.9;p11 832.8,428.2,197.4;p12 831,364.9,190.2;
+  p13 834.1,306.6,182.1;p14 838.8,262.8,176.6;pk 848.3,237.1,169.1;pe 864.4,214.4,153.8;tb 883.6,187,124.8;i1 935.1,805.2,191.9;i2 961.3,775.3,188.3;i3 972.2,754.6,182.2;i4 964.6,739,189.4;i5 877.5,671.4,166.9;i6 795.1,566.7,117.1;
+  ic 776.4,542.7,89;j1 771.1,529.4,71;j2 788,530.4,121.1;j3 798,482.6,152.1;j4 801.6,410.3,155.4;j5 813.1,335.5,155.3;j6 825.6,273.9,152.5;j7 835.3,230,147.9;je 855.8,206.8,138.9;v7 789.4,550.6,122.1;v8 796.8,542.1,127;
+  v9 807.8,519.5,148.5;c0 1189,704.5,49.4;c1 1190.6,704,62.1;c2 1166.3,704.6,83.7;c3 1104.8,696.1,109.5;c4 1034.1,667.2,132.1;c5 982.2,634.5,160.7;c6 949.1,602.6,183.8;c7 920.1,582.6,187.5;b0 1184.1,697.9,47.3;b1 1148.4,692.6,98.7;
+  b2 1111.8,679.3,120.9;b3 1080.7,664.9,128.1;b4 1063.1,649.6,141.4;b5 1041.5,627.7,153.8;b6 1005.5,583.8,158;b7 969.6,521.9,148.3;b8 942.8,461,137.5;b9 923.6,412.3,133.5;b10 909.2,370.8,130.2;b11 899,334.1,126.7;b12 891.8,292.6,125.2;
+  b13 887.4,254.2,124.5;e4 1046.2,655.3,140.3;e5 1010.7,616.9,151.5;e6 984.4,572.5,151.4;e7 961.1,530.9,150.4;e8 939.1,483.2,145.7;e9 919.9,432.6,140.3;e10 905.4,392.1,136.5;e11 891.8,340.9,132.4;e12 882.6,292,129.4;e13 878.4,233.5,128.8;
+  n1 1024.7,738,161;n2 963.6,677.1,184;n3 918.6,641.7,198.2;n4 884.9,615.2,200.3;b14 886.3,217.3,124.3;e14 871.7,199.6,128.2;c8 899.8,543.4,177.6;c9 887.7,487.5,164.5;c10 878.5,423.2,154.7;c11 872.9,365.4,151.1;c12 867.5,308.8,149.6;
+  c13 862,265.8,148.6;c14 862.3,233.7,149.5;n5 866.7,578.7,193;n6 857.6,520.1,180.8;n7 856.3,456.4,176.1;n8 852.9,393.3,173;n9 849.7,335.6,169.6;n10 848.9,287.6,166.6;n11 850,256.4,165.9`;
+export const painel=()=>abaReta(fina(PAINEL,`i0 i1 p1 s0,i1 i2 p2 p1,i2 i3 p3 p2,i3 i4 p4 p3,i4 p5 p4,i4 i5 p6 p5,i5 i6 p7 p6,p7 i6 v7 p8,i6 ic v8 v7,ic j1 j2 v8,p8 v7 v8 p9,p9 v8 v9 p10,v8 j2 v9,p10 v9 j3 p11,v9 j2 j3,p11 j3 j4 p12,p12 j4 j5 p13,p13 j5 j6 p14,p14 j6 j7 pk,pk j7 je pe,pe je tb,s0 s1 p1,p1 s1 s2 p2,p2 s2 s3 p3,p3 s3 sA p4,p4 sA sB n1,t0 c0 c1 s6,s6 c1 c2 s5,s5 c2 c3 sB,sB c3 c4 n1,c0 b0 b1 c1,c1 b1 b2 c2,c2 b2 b3 c3,c3 b3 e4 c4,b3 b4 e4,p14 n11 pk,n11 c14 pe pk,c14 e14 tb pe,e14 b14 tb,e4 b4 b5 e5,c4 e4 e5 c5,e5 b5 b6 e6,c5 e5 e6 c6,e6 b6 b7 e7,c6 e6 e7 c7,e7 b7 b8 e8,c7 e7 e8 c8,e8 b8 b9 e9,c8 e8 e9 c9,e9 b9 b10 e10,c9 e9 e10 c10,e10 b10 b11 e11,c10 e10 e11 c11,e11 b11 b12 e12,c11 e11 e12 c12,e12 b12 b13 e13,c12 e12 e13 c13,e13 b13 b14 e14,c13 e13 e14 c14,n1 c4 c5 n2,p4 n1 n2 p5,n2 c5 c6 n3,p5 n2 n3 p6,n3 c6 c7 n4,p6 n3 n4 p7,n4 c7 c8 n5,p7 n4 n5 p8,n5 c8 c9 n6,p8 n5 n6 p9,n6 c9 c10 n7,p9 n6 n7 p10,n7 c10 c11 n8,p10 n7 n8 p11,n8 c11 c12 n9,p11 n8 n9 p12,n9 c12 c13 n10,p12 n9 n10 p13,n10 c13 c14 n11,p13 n10 n11 p14`,
+ [K('s0 p1 p2 p3 p4 p5 p6 p7 p8 p9 p10 p11 p12 p13 p14 pk pe tb',3),K('c0 c1 c2 c3 c4 c5',2.4),K('c5 c6',1.4),K('c6 c7',0.7),K('c7 c8',0.3),K('b3 e4 e5 e6 e7 e8 e9 e10 e11 e12 e13 e14 tb',2)],{s0:3,i0:3,sA:2.5,sB:2.5,t0:3,c0:3,b0:3,ic:4,tb:4,pk:1.2,p4:1.2},{aba:2,fora:()=>[.4,.1,1]}),p=>p[0]>860&&p[1]>725,uni([.45,.5,.75]),4);
+
+/* ---------- Pisca comprido da frente (33400 e 33450): a borda de cima passa por fora do bico e a de baixo encosta no painel, com o degrau ----------
+   u corre da ponta de trás (0) até a ponta da frente (1); v vai do bico (0) ao painel (1); c afunda na peça. */
+const DENTRO=uni([-.45,-.5,-.75]);
+let BEIRAS;
+function beiras(){if(BEIRAS)return BEIRAS;
+  const q=PONTO(painel(),nomesDe(PAINEL),'s0 s1 s2 s3 sA sB s5 s6 t0');
+  return BEIRAS={A:linha([[868,902,176],[903,899,163],[940,891,149],[976,877,133],[1011,858,120],[1045,838,109],[1079,817,98],[1112,794,85],[1142,768,72],[1168,741,59]]),B:linha(q)}}
+const naFolha=(u,v,c=0,folga=1.4,bojo=5)=>{const {A,B}=beiras(),a=A(u),b=B(u),d=sub(b,a),n=norma(d)||1,f=Math.min(.45,folga/n),t=mix(f,1-f,v),k=bojo*Math.sin(Math.PI*v)*Math.min(1,n/45)-c;return [0,1,2].map(i=>a[i]+d[i]*t-DENTRO[i]*k)};
+const folhaPisca=(u0,u1,v0,v1,c,nu,nv)=>grade((s,t)=>{const u=mix(u0,u1,s),v=mix(v0,v1,t);return naFolha(u,v,typeof c==='function'?c(u,v):c)},nu,nv);
+export const pisca=()=>folhaPisca(.008,.985,0,1,.4,80,10).junta(grade((s,t)=>naFolha(.008,s,mix(.4,9,t)),10,2));
+/* vedação preta em volta do vidro */
+export const frisoPisca=()=>{const m=new Malha();for(const v of [0,1])m.junta(grade((s,t)=>naFolha(mix(.006,.99,s),v?1+t*.03:-t*.03,mix(17,-.3,t),1.2),80,3));return m.junta(folhaPisca(.01,.985,0,1,u=>mix(23,7,suave(.5,.97,u)),50,4))};
+/* refletor cromado numa peça só: aletas largas na ponta de trás, tigela da lâmpada, bolsa comprida em bico e espelho liso até a ponta da frente */
+export function refletorPisca(){const U0=.3,V0=.52,fundo=(u,v)=>{let c=mix(15,5,suave(.5,.97,u));
+    if(u<.17){const s=(v*3)%1;return 9+5*Math.abs(s-.5)*2*(1-u*2)}
+    const r=Math.hypot((u-U0)/.115,(v-V0)/.46);if(r<1)return c+7*(1-r*r)-2.2+.5*Math.sin(r*26);
+    const x=(u-.42)/.2,l=.34*(1-x);if(x>0&&x<1&&Math.abs(v-.62)<l)c+=4*(1-Math.abs(v-.62)/l);
+    if(u>.62&&v>.55)c-=1.6*suave(.55,.62,v);
+    return c};
+  const m=folhaPisca(.015,.17,.03,.97,fundo,14,36).junta(folhaPisca(.17,.66,.16,.97,fundo,110,40)).junta(folhaPisca(.66,.975,.03,.97,fundo,40,24)).junta(folhaPisca(.17,.171,.03,.97,(u,v)=>u>.1705?17:10,1,20));
+  /* fileira de quadradinhos ao longo do bico */
+  for(let j=0;j<3;j++)for(let i=0;i<34;i++){const u=.175+.485*(i+.5)/34,v=.03+.14*(j+.5)/3;m.junta(torno(naFolha(u,v,12.5),DENTRO.map(x=>-x),[[2.6,0],[1.5,1.5],[0,1.8]],4))}
+  m.junta(folhaPisca(.17,.66,.03,.17,13,40,3));return m}
+export const bulboPisca=()=>{const m=new Malha();for(const [u,v,c,r] of [[.29,.62,17,5.6],[.375,.5,16.5,4.6]])m.junta(torno(naFolha(u,v,c),DENTRO.map(x=>-x),[[r,-3],[r,1],[r*.85,4],[r*.5,6],[0,6.8]],20));return m};
+
+/* ---------- Para-lama da frente pintado (61000, gira com o guidão): u a dobra do lado, que faz um bico em cima e some na frente; u0-b0 a dobra em pé da aba; K e N a volta da coluna ----------
+   Ajustado em três fotos da peça solta (de 96 a 97% iguais) e nas fotos oficiais. */
+const PARALAMA=`m0 1061.4,665.7,0;m1 1062.3,681.2,0;m2 1112.3,688.5,0;m3 1170.6,684.2,0;m4 1234.7,670.4,0;m5 1298.5,648.9,0;m6 1356.3,625,0;m7 1403.9,596.7,0;t0 1441.2,559,0;a0 1024.7,660.3,31.8;a1 1073.4,675.1,34.1;
+  a2 1115.3,681,29.5;a3 1175,681.7,20.5;a4 1239.3,668.3,13.3;a5 1301.2,647.5,10.7;a6 1355.9,624.7,11.2;a7 1399.8,595.5,15.8;t1 1432.8,559.4,22.1;u0 1033.1,634,82.2;u1 1069.1,654.6,75.1;u2 1127.5,673,50.4;u3 1188.6,670.1,40.7;
+  u4 1249.9,658,35.9;u5 1307.5,643.5,26.4;u6 1355.5,619.3,25.9;u7 1389.7,592.1,32.1;t2 1413.6,563.5,40.3;b0 1100,523.4,111.8;b1 1144.6,553.8,102.3;b2 1180,582.9,86.6;b3 1218.4,593.2,81.4;b4 1265.2,592.1,80;b5 1311.6,589.2,75.3;
+  b6 1348,582.7,67.9;b7 1372.2,577.4,59;t3 1391.2,571.6,51.4;N 996.7,621.5,13;K 988.1,562.2,31.8;k1 983.6,581.9,3.3;f1 1036.6,532.3,73.8;g0 1004.1,624.4,67.1;g1 1016,596.1,71.8;s0 1059.9,594.8,101.2;s1 1108,606.3,81.6;
+  s2 1153.8,621,75.3;s3 1205.2,639.6,65.7;s4 1259.7,641.9,55.8;s5 1311.5,625.8,48.9;s6 1353.5,605.4,45.2;s7 1380,585,46.6`;
+export const paralamaD=()=>fina(PARALAMA,`m0 m1 a1 a0,a0 a1 u1 u0,u0 u1 s1 s0,s0 s1 b1 b0,m1 m2 a2 a1,a1 a2 u2 u1,u1 u2 s2 s1,s1 s2 b2 b1,m2 m3 a3 a2,a2 a3 u3 u2,u2 u3 s3 s2,s2 s3 b3 b2,m3 m4 a4 a3,a3 a4 u4 u3,u3 u4 s4 s3,s3 s4 b4 b3,m4 m5 a5 a4,a4 a5 u5 u4,u4 u5 s5 s4,s4 s5 b5 b4,m5 m6 a6 a5,a5 a6 u6 u5,u5 u6 s6 s5,s5 s6 b6 b5,m6 m7 a7 a6,a6 a7 u7 u6,u6 u7 s7 s6,s6 s7 b7 b6,m7 t0 t1 a7,a7 t1 t2 u7,u7 t2 t3 s7,s7 t3 b7,a0 u0 g0 N,u0 s0 g1 g0,s0 b0 f1 g1,g0 g1 k1 N,g1 f1 K k1`,
+ [K('u0 u1 u2 u3',2.6),K('u3 u4',1.6),K('u4 u5',0.8),K('u5 u6',0.3),K('u0 s0 b0',2.2)],{u0:1.2,b0:2.5,f1:0.6,K:3,N:1.5,u2:0.6},{espelha:true,aba:4,fora:()=>[0,1,.6]});
+
+/* ---------- Encosto das peças de dentro no painel: ponto da borda na altura pedida ---------- */
+const naAltura=(nomes,y)=>{const l=PONTO(painel(),nomesDe(PAINEL),nomes);for(let i=1;i<l.length;i++){const [a,b]=[l[i-1],l[i]];if((a[1]-y)*(b[1]-y)<=0)return a.map((v,k)=>mix(v,b[k],(a[1]-y)/((a[1]-b[1])||1)))}return y>l[0][1]?l[0]:l.at(-1)};
+/* borda do protetor de pernas, de cima até o canto do painel */
+export const bordaPainel=()=>[868,838,810,780,752,717,689,663,637,611,585,557,532].map((y,i)=>{const p=naAltura('i0 i1 i2 i3 i4 i5 i6 ic',y);return i?p:[p[0]-2,p[1]-6,p[2]-5]});
+/* borda da frente da lateral de dentro, do canto do painel até o pé */
+export const bordaDentro=()=>[490,446,401,355,310,265,228,203].map(y=>{const p=naAltura('ic j1 j2 j3 j4 j5 j6 j7 je tb',y);return [p[0]+2,p[1],p[2]-2]});
+/* Forro preto por dentro da frente: acompanha a borda do arco da roda, 5 mm para dentro, e fecha no meio */
+export const forroFrente=()=>{const l=PONTO(painel(),nomesDe(PAINEL),'b0 b1 b2 b3 b4 b5 b6 b7 b8').map(([x,y,z],i)=>[x-4,y+6,z-(i?7:3)]),m=new Malha(),teto=[704,712,722,730,732,726,716,704,690],n=l.length;
+  for(const s of [1,-1])m.junta(grade((u,v)=>{const t=u*(n-1),i=Math.min(n-2,Math.floor(t)),f=t-i,a=l[i].map((q,k)=>mix(q,l[i+1][k],f)),h=mix(teto[i],teto[i+1],f),w=1-v;return [a[0],mix(a[1],Math.max(h,a[1]+2),1-w**2.4),a[2]*w*s]},40,14));return m};
