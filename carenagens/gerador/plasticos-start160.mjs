@@ -28,7 +28,7 @@ export function tanqueStart(){
   /* rebaixo embaixo do vinco: a chapa entra antes de voltar para a borda */
   L.n=L.k.map(([x,y,z],i)=>{const [a,b,c]=L.l[i],r=[2,4,6,7,8,9,10,11,11,9,6,2,0][i];return [mix(x,a,.45),mix(y,b,.45)+r*.35,mix(z,c,.5)-r]});
   for(let i=5;i<11;i++)L.m[i][2]-=[3,5,5,4,3,1][i-5];
-  const {u,l,...R}=L;R.l=l;const g=linhas(R),corpo=casco({...g,vincos:[[seq('k',0,10),2.8],[seq('s',4,8),1.1],[seq('s',8,12),1.8],[seq('p',5,9),1.2]],cantos:{l9:1.2},nivel:3,espelha:true,aba:5,fio:0,fora:p=>[p[0]-690,p[1]-800,p[2]]});
+  const {u,l,...R}=L;R.l=l;const g=linhas(R),corpo=casco({...g,vincos:[[seq('k',0,10),2.8],[seq('s',4,8),1.4],[['s4','m4'],1],[seq('s',8,12),1.8],[seq('p',5,9),1.2]],cantos:{l9:1.2},nivel:3,espelha:true,aba:5,fio:0,fora:p=>[p[0]-690,p[1]-800,p[2]]});
   /* lábio da costura: uma tira só, que corre embaixo, dobra no canto e sobe pela boca da frente */
   const nomes=Object.keys(g.pontos),beira=[...seq('l',0,12),...['k','m','s','e','h','p','c'].map(k=>k+'12')].map(k=>corpo.base[nomes.indexOf(k)]),n=beira.length-1;
   const cv=[0,1,2].map(c=>curva([...beira.map((p,i)=>[i/n,p[c]]),[1+1/n,beira[n-1][c]*(c===2?-1:1)]])),em=t=>cv.map(f=>f(t));
