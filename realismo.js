@@ -121,11 +121,14 @@ function veste(r,sim){if(sim){if(!r.real)r.real=prepara(r);if(!r.padrao)r.padrao
 
 /* ---------- Estúdio: painéis de luz claros e faixas escuras, que é o que faz o metal parecer metal ---------- */
 const comum={env:cena.environment,forca:cena.environmentIntensity,sol:sol.intensity};
-const estudio=(()=>{const c=new T.Scene(),painel=(cor,k,l,a,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
+const fazEstudio=()=>{const c=new T.Scene(),painel=(cor,k,l,a,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(cor).multiplyScalar(k),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
   c.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:new T.Color('#ffffff').multiplyScalar(.5),side:1})));
   painel('#ffffff',8.5,9,6,1,11,3);painel('#fff6ea',6.5,3.4,11,-11,3,5);painel('#eaf2ff',3.2,3,10,11,2,3);painel('#ffffff',2.4,8,2,0,4,-13);painel('#ffffff',1.6,7,2.4,2,-2,13);
   painel('#ffffff',.03,2.2,14,-7,1,11);painel('#ffffff',.03,2,14,7.5,0,9);painel('#ffffff',.05,24,8,0,-13,0);painel('#ffffff',.04,2.4,12,-9,0,-8);painel('#ffffff',.04,2.4,12,9,0,-8);
-  return new T.PMREMGenerator(render).fromScene(c,.012,.1,60).texture})();
+  return new T.PMREMGenerator(render).fromScene(c,.012,.1,60).texture};
+let estudio=fazEstudio();
+// O navegador perdeu o 3D e devolveu: refaz as duas luzes.
+function refaz(sala){comum.env=sala;estudio=fazEstudio();cena.environment=ligado?estudio:sala;if(sol.shadow.map){sol.shadow.map.dispose();sol.shadow.map=null}render.shadowMap.needsUpdate=true}
 let ligado=false;
 sol.shadow.mapSize.set(1024,1024);sol.shadow.radius=3;
 function liga(sim){if(sim===ligado)return;ligado=sim;cena.environment=sim?estudio:comum.env;cena.environmentIntensity=sim?1:comum.forca;sol.intensity=sim?2.1:comum.sol;sol.castShadow=sim;render.shadowMap.enabled=sim;render.shadowMap.autoUpdate=false}
@@ -135,4 +138,4 @@ const d=new T.Vector3(),l=new T.Vector3(),a=new T.Vector3();
 function luz(raio){if(!ligado)return;render.shadowMap.needsUpdate=true;d.copy(cam.position).sub(orb.target);const t=d.length();d.normalize();l.crossVectors(cam.up,d).normalize();a.crossVectors(d,l);
   sol.position.copy(orb.target).addScaledVector(d,raio*2.2).addScaledVector(l,-raio*2).addScaledVector(a,raio*2.6);
   const s=sol.shadow,c=s.camera;if(c.right!==raio*1.1){c.left=c.bottom=-raio*1.1;c.right=c.top=raio*1.1;c.near=raio*.5;c.far=raio*7;c.updateProjectionMatrix();s.normalBias=raio*.006;s.bias=-.0006}}
-return{veste,liga,luz,get ligado(){return ligado}}};
+return{refaz,veste,liga,luz,get ligado(){return ligado}}};

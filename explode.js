@@ -198,7 +198,7 @@ function cabe(dir,futuro){ // centro e distância para tudo que está à vista c
   const meio=(m[4]+m[5])/2,dist=Math.max((m[0]+m[1])/2/kx,(m[2]+m[3])/2/ky)-meio;
   return{dist,c:x.multiplyScalar((m[0]-m[1])/2).addScaledVector(y,(m[2]-m[3])/2).addScaledVector(f,meio)}}
 // No celular, enquanto a dica está na tela, nenhuma peça fica atrás dela.
-const livre=()=>({alto:12,baixo:barra.offsetHeight+8+(tela.clientWidth<620?document.getElementById('dica').offsetHeight:0)});
+const livre=()=>({alto:Math.max(12,...[...palco.querySelectorAll('.volta-topo')].map(e=>e.offsetTop+e.offsetHeight)),baixo:barra.offsetHeight+8+(tela.clientWidth<620?document.getElementById('dica').offsetHeight:0)});
 const noMundo=v=>V(v.x,v.z,-v.y),direcao=()=>cam.position.clone().sub(orb.target);
 let indo=null;   // passagem entre duas partes: de onde a câmera saiu
 function segue(){const d=direcao(),g=cabe(d,true),a=ultimo||g,zoom=d.length()/a.dist,anda=orb.target.clone().sub(a.c);ultimo=g;let c=g.c.clone(),t=g.dist;
@@ -215,7 +215,7 @@ const para=()=>{abrindo=null};
 const VERM=new T.MeshStandardMaterial({color:'#e3141c',metalness:.15,roughness:.42,emissive:'#d1191f',emissiveIntensity:.38}),pintadas=new Map();
 function pinta(){for(const [o,m] of pintadas)o.material=m;pintadas.clear();if(E.sel)for(const {o} of E.sel.os){pintadas.set(o,o.material);o.material=VERM}}
 const nomeParte=p=>PARTES.find(x=>x[0]===p)[1],achaPeca=k=>U.find(u=>u.k===k);
-function vaiPara(parte,sel){para();if(parte!==E.parte){indo={c:orb.target.clone(),t:direcao().length()};trocaParte(parte,true);if(!mist)posiciona();else{indo=null;posiciona();ultimo=null;segue()}
+function vaiPara(parte,sel){para();if(parte!==E.parte){indo={c:orb.target.clone(),t:direcao().length()};trocaParte(parte,true);if(!mist)posiciona();else{indo=null;posiciona();const d=direcao().normalize(),g=cabe(d,true);ultimo=g;orb.target.copy(g.c);cam.position.copy(g.c).addScaledVector(d,g.dist);limites(g.dist)}
     if(parte&&E.k<1){if(parado)poe(1);else abrindo={t:E.k*2}}}
   E.sel=sel||null;mostra();desenha();app.guarda()}
 

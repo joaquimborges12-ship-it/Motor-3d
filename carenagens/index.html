@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=87c54d6a"><link rel="stylesheet" href="carenagens.css?v=bd2c8805"><link rel="stylesheet" href="orcamento.css?v=5f4e70b9"><script>
+<link rel="stylesheet" href="../topo.css?v=c7c6771b"><link rel="stylesheet" href="carenagens.css?v=fafb2e01"><link rel="stylesheet" href="orcamento.css?v=7c03290a"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
@@ -12,7 +12,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </header>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
 <main><button type="button" class="volta-topo" id="volta-topo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Todas as peças</span></button>
-<div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" aria-hidden="true" hidden><svg><line/><circle r="3"/></svg><span></span></div><p id="espera" role="status">Carregando a moto…</p></div>
+<div id="palco"><canvas id="tela" aria-label="Moto em 3D. Toque numa carenagem para ver o nome."></canvas><div id="etiqueta" aria-hidden="true" hidden><svg><line/><circle r="3"/></svg><span></span></div><img id="previa" alt="" hidden><button type="button" id="recentrar" aria-label="Recentrar a moto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><p id="espera" role="status">Carregando a moto…</p></div>
 <div class="barra"><div id="cores" role="group" aria-label="Cor da moto"></div><div id="cor-anos" role="group" aria-label="Ano do adesivo" hidden></div>
 <div id="vistas" role="group" aria-label="Lado da moto"><button data-vista="direita">Direita</button><button data-vista="esquerda">Esquerda</button><button data-vista="frente">Frente</button><button data-vista="traseira">Traseira</button></div>
 <div><button id="branca" aria-pressed="false" aria-label="Destacar carenagens">Destacar<span class="longo"> carenagens</span></button><button id="so" aria-pressed="false" aria-label="Só as carenagens">Só <span class="longo">as </span>carenagens</button><button id="abrir" aria-pressed="false" aria-label="Separar as peças">Separar<span class="longo"> as peças</span></button></div></div></main>
@@ -20,5 +20,10 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <div id="painel-pecas"><button type="button" class="volta" id="volta-pecas" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Todas as peças</button><section id="ficha" aria-live="polite"></section><div id="tipo"></div><nav id="lista" aria-label="Lista de carenagens"></nav></div>
 <!-- O orçamento, montado por orcamento.js. A moto continua ao lado, com as peças dele acesas -->
 <section id="orcamento" aria-label="Orçamento" hidden></section></aside>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=2fa7d9d2"></script><script src="adesivos.js?v=b9dd7396"></script><script src="juntos.js?v=d6197ae5"></script><script src="grupos.js?v=3901f133"></script><script src="orcamento.js?v=405b6547"></script><script src="fluidez.js?v=851e3818"></script><script src="carenagens.js?v=5c78ea53"></script>
+<script src="grupos.js?v=3901f133"></script><script>
+// O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto. Enquanto isso, aparece a foto dela.
+{const id=(/[?&]moto=([\w-]+)/.exec(location.search)||[,'bros160-2015'])[1];
+if(GRUPOS_BROS.some(g=>g.id===id&&g.pronta)){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=id+'.js';document.head.append(l);const f=document.getElementById('previa');f.src='fotos/'+id+'.webp';f.hidden=false}}
+</script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=2fa7d9d2"></script><script src="adesivos.js?v=b9dd7396"></script><script src="juntos.js?v=d6197ae5"></script><script src="orcamento.js?v=bc5e351a"></script><script src="fluidez.js?v=db151a18"></script><script src="carenagens.js?v=0f38ded4"></script>
 </body></html>
