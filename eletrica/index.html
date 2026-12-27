@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=ffb2ab96"><link rel="stylesheet" href="eletrica.css?v=0b64cfaf"><script>
+<link rel="stylesheet" href="../topo.css?v=c7c6771b"><link rel="stylesheet" href="eletrica.css?v=c455e496"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como em Motor e em Carenagens.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=eletrica')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -28,5 +28,5 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['dados',m.vd]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=10ba9d53"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=28f57745"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=44cd16d7"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=1191e539"></script>
 </body></html>

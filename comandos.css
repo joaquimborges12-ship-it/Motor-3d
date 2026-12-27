@@ -80,8 +80,6 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
 }
 /* Celular em pé: o motor fica com a maior parte da tela */
 @media (max-width:759px) and (orientation:portrait){
-  body[data-tela=func] .topo{height:calc(48px + env(safe-area-inset-top))}
-  body[data-tela=func] .topo .areas{display:none}
   body[data-tela=func] main{height:calc(100svh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:400px}
   body[data-tela=func] .painel{position:relative}
   .painel>#painel-func{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:10px 16px 4px}
@@ -110,11 +108,10 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
 @media (max-height:480px) and (orientation:landscape){
   body[data-tela=func]{padding-bottom:0}
   body[data-tela=func] .topo{flex-wrap:nowrap;align-content:center;height:48px;gap:20px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
-  body[data-tela=func] :is(.topo .areas,.pe,.lado){display:none}
+  body[data-tela=func] :is(.logo,.pe,.lado){display:none}
   body[data-tela=func] #tudo-topo{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:600 15px/1 var(--titulo)}
   #tudo-topo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
-  body[data-tela=func] .logo{display:flex;align-items:center;height:48px;padding:0}
-  body[data-tela=func] .logo img{height:20px}
+  body[data-tela=func] .areas{order:0;flex:none;height:48px}
   body[data-tela=func] main{display:grid;flex:none;grid-template:minmax(0,1fr)/minmax(0,1fr) auto;height:calc(100svh - 48px);min-height:0;margin-left:0!important}
   body[data-tela=func] .palco{position:relative;height:auto;min-height:0}
   body[data-tela=func] .painel{width:calc(300px + env(safe-area-inset-right));padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) 0;overflow-y:auto;border:0;border-left:1px solid var(--linha)}
