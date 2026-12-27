@@ -215,7 +215,9 @@ window.MODELOS=[
   {id:'vermelha',nome:'Vermelha',bola:'#c8101b',pintura:'#c30b17',pintura2:'#c30b17',bico:'#c30b17',rabeta:'#c30b17',lateral:'#1f2123',tanque:'#0b0b0c',alca:ALCA,banco:ASSENTO,letra:'#e8eaeb'},
   {id:'preta',nome:'Preta',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,rabeta:PRETO,lateral:'#1f2123',tanque:'#0b0b0c',alca:ALCA,banco:ASSENTO,letra:'#e8eaeb'},
   {id:'branca',nome:'Branca',bola:'#f4f4f2',pintura:'#eeeeec',pintura2:'#eeeeec',bico:'#eeeeec',rabeta:'#eeeeec',lateral:'#1f2123',tanque:'#0b0b0c',alca:ALCA,banco:ASSENTO,letra:'#e8eaeb'},
-  {id:'laranja',nome:'Laranja e branca',bola:'#ee6a12',bola2:'#f4f4f2',pintura:'#eeeeec',pintura2:'#f26a00',bico:'#eeeeec',rabeta:'#f26a00',lateral:'#f26a00',tanque:'#eeeeec',alca:'#eeeeec',banco:ASSENTO,letra:'#f6f6f4',risco:'#1b1c1e',lateralPintada:1,balanca:'preta'}],
+  {id:'laranja',nome:'Laranja e branca',bola:'#ee6a12',bola2:'#f4f4f2',pintura:'#eeeeec',pintura2:'#f26a00',bico:'#eeeeec',rabeta:'#f26a00',lateral:'#f26a00',tanque:'#eeeeec',alca:'#eeeeec',banco:ASSENTO,letra:'#f6f6f4',risco:'#1b1c1e',lateralPintada:1,balanca:'preta'},
+  {id:'azul20',nome:'Azul, 2020 e 2021',bola:'#1450b4',bola2:'#111113',adesivo:'20',pintura:'#0d4db4',pintura2:'#0d4db4',bico:PRETO,rabeta:'#0d4db4',lateral:'#121315',lateralPintada:1,tanque:'#a3a3a2',alca:ALCA,banco:ASSENTO,letra:'#eceded',balanca:'preta'},
+  {id:'vermelha-se',nome:'Vermelha Special Edition, 2020 e 2021',bola:'#d3101b',bola2:'#f4f4f2',adesivo:'se',pintura:'#cf0c18',pintura2:'#cf0c18',bico:'#cf0c18',rabeta:'#cf0c18',lateral:'#cf0c18',lateralPintada:1,tanque:'#0b0b0c',alca:'#dcdddb',banco:'#a30e18',letra:'#f2f2f0',balanca:'preta'}],
  codigos:{
   bico:um(['2015 a 2019','61301-KRE-G00'],['2020 e 2021','61320-K1S-B00','61320-K1S-B10']),moldura:um(['2015 a 2021','61300-KRE-G00']),farol:um(['2019','33120-KRE-G01']),
   tras_farol:um(['2015 a 2017','61310-KRE-G00'],['2018 a 2021','61310-KRE-K00']),paralama_dianteiro:um(['2015 a 2017','61100-KRE-E30'],['2018 a 2021','61100-KRE-K00']),
