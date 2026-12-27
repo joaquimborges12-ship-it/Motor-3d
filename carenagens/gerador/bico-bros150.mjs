@@ -37,3 +37,18 @@ export function vidro03(){
 export const tampaLateral03=()=>justa(G.tampa03,{nivel:4,aba:4,fio:.8,fora:()=>[.05,.1,1],uv:q=>q.slice(0,2),
   vincos:[v('T A1 F1 F2',2),v('F3 F4 R1',2),v('G1 G2 G3 G4',.8),v('C0 C1 C2 C3 C4',1.3),v('C1 D1 D2 D3',.4)],
   cantos:{T:1.6,A1:2,A2:2,A5:2,F2:2,F3:2,A6:2,R0:2.4,R1:2,R2:2.4,V:1.3,N1:.8,N2:.8,B4:.6}},4,['G5','C5','B5']);
+/* Carenagem do farol de 2009 a 2012: cúpula cheia que emenda nas pernas numa curva só, fresta fina de cada lado e a aba de baixo da perna, com a ponta para trás */
+export function bico09(){
+  const p=le(G.bico09.p);
+  const m=justa(G.bico09,{espelha:true,nivel:4,aba:5,fio:.8,fora:()=>[1,.2,.25],uv:q=>q.slice(0,2),
+    vincos:[v('N d1 d2 K',2),v('c1 c2',.5),v('c2 c3 K',1)],
+    cantos:{T:1,S:1,N:3,A:1.6,Q3:1.4,ft:2.4,fi:1.3,fo:1.3,p42:.6,M:.6,K:1}},4,['K','K4','I3','p42','M','T']);
+  return m;
+}
+/* Vidro de 2009: fileiras de cima para baixo, com a beira acompanhando a perna por dentro */
+export function vidro09(V,F){
+  const p=le(G.bico09.p),x=curva([p.p42,p.I1,p.I2,p.I3,p.K].map(q=>[-q[1],q[0]])),z=curva([p.p42,p.I1,p.I2,p.I3,p.K].map(q=>[-q[1],q[2]])),L={c:V.c.map(q=>F(...q,0)),a:[],b:[],e:[]};
+  V.e.forEach((q,i)=>{const [,y]=F(...q),e=[x(-y)-2.5,y,z(-y)-1],c=L.c[i],o=F(...q)[0];L.e.push(e);
+    for(const [k,f] of [['a',.31],['b',.64]]){const g=F(...V[k][i]);L[k].push([mix(c[0],e[0],(g[0]-c[0])/(o-c[0])),g[1],e[2]*f])}});
+  return {...L,lampada:F(...V.lampada).slice(0,2),y0:V.y0};
+}

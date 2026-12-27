@@ -20,7 +20,7 @@ export function visor100(){
 }
 /* ---------- Farol: vidro largo em cima, estreito embaixo e com a beira de baixo em arco; espelho com facetas em pé e triângulos nos cantos ---------- */
 export function farol100(poe){
-  const c=[[1150,840],[1168,809],[1179,781],[1185,752],[1183,727],[1172,702]],e=[[1086,845,85],[1104,812,80],[1117,784,75],[1128,754,70],[1132,731,66],[1131,713,61]],fila=(q,fx,b)=>c.map((p,i)=>[mix(p[0],e[i][0],fx),mix(p[1],e[i][1],fx),e[i][2]*q]),y=766,x=1150;
+  const c=[[1150,840],[1168,809],[1179,781],[1185,752],[1183,727],[1172,702]],e=[[1086,845,85],[1104,812,80],[1117,784,75],[1128,754,69],[1133,731,62],[1137,714,50]],fila=(q,fx,b)=>c.map((p,i)=>[mix(p[0],e[i][0],fx),mix(p[1],e[i][1],fx),e[i][2]*q]),y=766,x=1150;
   const V=vidro({c:c.map(p=>[...p,0]),a:fila(.36,.08),b:fila(.72,.37),e},{cantos:{e0:1.6,e5:1.6},aba:8});
   poe('farol_lente','vidro',V.lente(),60);
   poe('farol_refletor','visor_farol100',espelho(V.na,{y,raio:[62,80],funda:46,cols:[-1,-.86,-.71,-.56,-.42,-.29,-.17,-.06,.06,.17,.29,.42,.56,.71,.86,1],uv:p=>[(p[2]+110)/220,(p[1]-680)/190]}),42);

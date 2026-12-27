@@ -29,6 +29,10 @@ const uv=([x,y])=>[x,1100-y];
 export function lateral07(){
   const cantos={};for(const k of ['F0','k1','t0','F6','u4','d18','c0','T','d1','d7','w4','q10','c11','a3','q9','a1','a2'])cantos[k]=9;
   Object.assign(cantos,{F5:3,F4:2,c2:1.2,c3:1.4,q3:1.4,q13:2,e1:2,d6:2,d17:1,u0:9});
-  return casco({pontos:structuredClone(PONTOS),faces:FACES,nivel:4,aba:4,fio:.8,fora:()=>[.05,.15,1],uv,cantos,vincos:[[['F0','k1','t0'],4],[['t0','t1','t2','t3','F6'],4],[seq('u',0,4),3],
+  /* beira da frente corrida, com a faixa que vira para dentro e encosta no visor e no farol */
+  const p=structuredClone(PONTOS),faces=[...FACES];[100.5,99,93,86,79,75,84].forEach((z,i)=>p['F'+i][2]=z);[113,112,109,102].forEach((z,i)=>p['t'+i][2]=z);[106,104,100.5,95,85].forEach((z,i)=>p['u'+i][2]=z);
+  const D=[['F0',6,5,94],['F1',6,5,93],['F2',5,5,88],['F3',5,5,81],['F4',4,4,74],['F5',7,0,73],['F6',-4,2,72],['u4',-8,2,70],['d18',-8,2,69],['d17',-6,2,64]];
+  D.forEach(([k,a,b,z],i)=>{const [x,y]=p[k];p['b_'+i]=[x-a,y-b,z];cantos['b_'+i]=i===0||i===9?9:0;if(i)faces.push([D[i-1][0],k,'b_'+i,'b_'+(i-1)])});
+  return casco({pontos:p,faces,nivel:4,aba:4,fio:.8,fora:()=>[.05,.15,1],uv,cantos,vincos:[[seq('F',0,6),3],[['u4','d18','d17'],3],[['F0','k1','t0'],4],[['t0','t1','t2','t3','F6'],4],[seq('u',0,4),3],
     [seq('c',0,3),2.4],[seq('c',3,9),3.6],[['c9','c10','c11'],1.4],[['m1','m2','h'],2.2],[seq('m',2,8),1],[seq('r',2,5),1.6],[['c2','o1','o2'],.7],[['w0','wa','w1','w2','w3','w4'],2.4],[seq('z',1,3),.9]]});
 }

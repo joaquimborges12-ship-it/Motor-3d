@@ -3,9 +3,11 @@
 import {allen,curva,placa,torno,Malha} from './geo.mjs';
 import {nova,grava,tanque} from './base.mjs';
 import {traseira150,G09 as G,uv09} from './traseira150.mjs';
-import {aba09,bico09,oficina,tras09,VIDRO09} from './plasticos150.mjs';
+import {bico09,vidro09,le} from './bico-bros150.mjs';
+import {aba09,oficina,tras09,VIDRO09} from './plasticos150.mjs';
 import {miolo150} from './traseira150.mjs';
 import {paralama150} from './paralama-bros150.mjs';
+import {bico09 as bico09cage} from './pontos-bros150.mjs';
 import {resto150} from './resto150.mjs';
 import {farol150} from './farol150.mjs';
 const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,p3=(u,v,z)=>[X(u),Y(u,v),z];
@@ -22,12 +24,12 @@ const foraDoTanque=(u,v,z)=>G(u,v,u<512?Math.max(z,tq.z(u,v)+9):z);
 {const a=aba09(oficina(foraDoTanque,uv09)).junta(allen(foraDoTanque(416,164,100),[0,0,1],7));par('aba','pintura',a,42);
   /* avesso preto e fosco, como o plástico sem pintura do lado de dentro */
   const O=oficina((u,v,z)=>{const p=foraDoTanque(u,v,z);return [p[0],p[1],p[2]-4.4]},uv09);par('forro_aba','preto_fosco',aba09((v,f,k,c,o)=>O(v,f,k,c,{...o,aba:.6})),42)}
-poe('bico','bico',bico09(P),42);
-farol150({poe,F:G,...VIDRO09});
+poe('bico','bico',bico09(),42);
+farol150({poe,F:(...q)=>q,...vidro09(VIDRO09,G)});
 {const [t,pf]=tras09(P,G);poe('tras_farol','fosco',t);poe('paraf_tras_farol','zinco',pf)}
 poe('paralama_dianteiro','pintura2',paralama150(2009),36);
 /* parede escura no fundo da boca da aba: de frente não se vê o outro lado da moto */
 {const l=[[476,214],[492,210],[500,228],[470,253],[452,264],[449,252]].map(([u,v])=>G(u,v,120).slice(0,2)),m=new Malha();for(const [a,b] of [[76,122],[-122,-76]])m.junta(placa(l,a,b,{ch:4}));poe('r_fundo_aba','preto_fosco',m)}
 poe('r_miolo_banco','preto_fosco',miolo150());
-pecas.push(...resto150({X,Y,p3,solta,painel:{centro:[1014,1092]},beira:[[544.5,102.5,0],[537,99.6,44],[517,96.2,106],[513.6,95.8,113],[525,117,136]].map(p=>G(...p)),piscas:[['f',G(533,124,190).slice(0,2),112,1],['t',G(82,170,130).slice(0,2),66,-1]]}));
+pecas.push(...resto150({X,Y,p3,solta,painel:{centro:[1014,1092]},beira:['p00','p01','p02','T','e1'].map(n=>le(bico09cage.p)[n]).map(([x,y,z],i)=>[x-3,y-(i<4?2:0),z?z-2:0]),piscas:[['f',G(533,124,190).slice(0,2),112,1],['t',G(82,170,130).slice(0,2),66,-1]]}));
 await grava('bros150-2009',pecas,/^aba|^tampa_lateral|^bico|^r_mostrador/,true);

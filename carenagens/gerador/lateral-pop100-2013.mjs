@@ -34,14 +34,16 @@ const uv=([x,y])=>[x,1100-y];
 export function lateral13(){
   const p=structuredClone(PONTOS),cantos={},faces=[...FACES];
   /* beira da frente bem corrida, com a aba que vira para dentro até o visor e o farol */
-  [106,107,101,91.5,83,76.5,73].forEach((z,i)=>p['F'+i][2]=z);const DENTRO=[97,98,92,85.5,78.5,72,68];
+  /* larguras acertadas com a foto de frente e de cima da moto de 2013: três faces grandes e lisas, que fecham até a ponta de baixo do farol */
+  [['F',[106,104,98,91,83,75,67]],['t',[,122,112]],['g',[137,131,117,93]],['y',[100,131,130,120,99,67]],['m',[122,151,145,132,107]]].forEach(([k,l])=>l.forEach((z,i)=>{p[k+i][2]=z}));p.X[2]=63;p.y5[0]=1147;p.y5[1]=729;
+  const DENTRO=[97,95,90,85,78,70.5,62.5];
   DENTRO.forEach((z,i)=>{const [x,y]=p['F'+i];p['b'+'_'+i]=[x-3,y-3,z];if(i)faces.push(['F'+(i-1),'F'+i,'b_'+i,'b_'+(i-1)])});
   /* aba de dentro, que entra por baixo do banco */
   const ABA=[[697,652,62],[684,656,60],[653,660,60],[616,664,60],[558,636,72],[515,612,82],[478,602,92],[448,596,100],[353,612,104],[262,632,112]];
   ABA.forEach((q,i)=>{p['a_'+i]=q;if(i)faces.push(['e'+i,'e'+(i+1),'a_'+i,'a_'+(i-1)])});
   for(const k of ['F0','b_0','b_6','y5','X','l0','Bb','e11','d0','k0','p3','i3','e4','y0','q1','i4','w1'])cantos[k]=9;
   Object.assign(cantos,{g0:9,m0:3,aU0:3,aL0:2.4,aU3:9,aL3:9,d9:3,k7:2,rL3:1.4,rR3:1,e8:1,d4:1.6});
-  const lado=casco({pontos:p,faces,nivel:4,aba:4,fio:.8,fora:()=>[.1,.1,1],uv,cantos,vincos:[[seq('F',0,6),3],[seq('g',0,3),2.6],[seq('y',0,5),4],[seq('m',0,4),1.8],[['m4','X'],2],[['y5','X'],4],
+  const lado=casco({pontos:p,faces,nivel:4,aba:4,fio:.8,fora:()=>[.1,.1,1],uv,cantos,vincos:[[seq('F',0,6),3],[['g0','g1','g2','g3','y5'],3.4],[seq('y',0,5),4],[seq('m',0,4),2.4],[['m4','X'],2],[['y5','X'],4],
     [['aU0','i1','i2','i3'],3],[['aL0','p1','p2','p3'],2.8],[['p3','w1','m0'],2.8],[['i3','i4'],3],[seq('aU',0,3),3],[seq('aL',0,3),3],
     [['aL0','rL1','rL2','rL3'],2.6],[['aL0','rR1','rR2','rR3'],1.4],[['rR3','b1','b2','m4'],1.2],[['rL3','bl1','bl0'],1.4],[['aL3','bl0','l0'],3.4],
     [seq('e',1,10),3],[seq('k',0,7),2.8],[['u0','u1','u2','u3','u4','u5','u6','k7','u8','aU3'],2]]});
