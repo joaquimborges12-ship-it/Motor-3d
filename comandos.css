@@ -78,3 +78,69 @@ body[data-tela=func] .peca{left:20px;bottom:76px;z-index:3}
   .f-marchas>span,.f-acel>span{margin-bottom:5px}
   #f-acel{height:36px}
 }
+/* Celular em pé: o motor fica com a maior parte da tela */
+@media (max-width:759px) and (orientation:portrait){
+  body[data-tela=func] main{height:calc(100svh - 108px - env(safe-area-inset-top) - env(safe-area-inset-bottom));min-height:400px}
+  body[data-tela=func] .painel{position:relative}
+  .painel>#painel-func{grid-template-columns:auto minmax(0,1fr);gap:4px 8px;padding:10px 16px 4px}
+  /* a velocidade fica escrita no pé do 3D */
+  .f-conta{position:absolute;z-index:3;left:16px;bottom:calc(100% + 10px);pointer-events:none}
+  .f-conta strong{font-size:26px}
+  .f-conta small{margin-top:3px;font-size:13px}
+  #f-liga{min-width:112px;min-height:48px;padding:0 10px;gap:7px;font-size:16px}
+  #f-liga .icone{width:19px;height:19px}
+  .f-marchas{grid-column:auto}
+  .f-marchas>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #marchas button{flex:1 1 0;width:auto}
+  .f-acel{display:flex;align-items:center;gap:14px}
+  .f-acel>span{flex:none;margin:0}
+  #f-acel{height:44px}
+  body[data-tela=func] .recentrar{top:4px;right:48px;bottom:auto}
+  #bloco-lento{right:8px;bottom:6px}
+  #f-abre-dados{left:auto;right:162px;bottom:6px;padding:0 8px}
+}
+/* No celular, o quanto da câmera lenta é a primeira linha de Dados */
+.dados-marcha #lento-quanto{gap:12px}
+.dados-marcha #lento-quanto::before{content:"Câmera lenta";font-weight:600;color:var(--tinta)}
+.dados-marcha #lento-quanto input{flex:1;width:auto;min-width:0}
+.dados-marcha #lento-quanto output{display:block}
+/* Celular deitado: o 3D na altura toda à esquerda, com os botões dos lados do motor, e os controles à direita */
+@media (max-height:480px) and (orientation:landscape){
+  body[data-tela=func]{padding-bottom:0}
+  body[data-tela=func] .topo{flex-wrap:nowrap;align-content:center;height:48px;gap:20px;padding:0 max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+  body[data-tela=func] :is(.logo,.pe,.lado){display:none}
+  body[data-tela=func] #tudo-topo{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;font:600 15px/1 var(--titulo)}
+  #tudo-topo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
+  body[data-tela=func] .areas{order:0;flex:none;height:48px}
+  body[data-tela=func] main{display:grid;flex:none;grid-template:minmax(0,1fr)/minmax(0,1fr) auto;height:calc(100svh - 48px);min-height:0;margin-left:0!important}
+  body[data-tela=func] .palco{position:relative;height:auto;min-height:0}
+  body[data-tela=func] .painel{width:calc(300px + env(safe-area-inset-right));padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) 0;overflow-y:auto;border:0;border-left:1px solid var(--linha)}
+  .painel>#painel-func{grid-template-columns:auto minmax(0,1fr);align-content:center;min-height:100%;gap:8px 12px;padding:8px 16px}
+  .f-conta{order:-1}
+  .f-conta strong{font-size:26px}
+  .f-conta small{margin-top:3px;font-size:13px}
+  #f-liga{justify-self:end;min-width:124px;min-height:48px;gap:7px;font-size:16px}
+  .f-marchas,.f-acel,#painel-func #bloco-lento{grid-column:1/-1}
+  .f-marchas>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #marchas button{flex:1 1 0;width:auto}
+  .f-acel{display:flex;align-items:center;gap:14px}
+  .f-acel>span{flex:none;margin:0}
+  #f-acel{height:44px}
+  #bloco-lento{position:static;height:44px;padding:0;background:none;box-shadow:none}
+  #f-devagar{justify-content:space-between;width:100%;font-size:14px}
+  .longo,body[data-tela=func] .recentrar span{display:none}
+  .curto,body[data-tela=func] .recentrar .icone{display:inline}
+  .por-cima{left:env(safe-area-inset-left);right:4px;top:4px}
+  .abas{flex-direction:column;align-items:flex-start;gap:0;padding:0 16px}
+  body[data-tela=func] .recentrar{top:52px;right:4px;bottom:auto;width:44px;padding:0;display:grid;place-items:center}
+  #f-abre-dados{left:calc(4px + env(safe-area-inset-left));bottom:6px}
+  .dados-marcha{left:calc(16px + env(safe-area-inset-left));bottom:54px;max-height:calc(100% - 62px);padding:12px 16px}
+  body[data-tela=func] .peca{left:auto;right:8px;bottom:8px;max-width:60%;padding:6px 12px;font-size:15px}
+  #menu{width:calc(100vw - 20px);max-width:none;max-height:calc(100svh - 20px);padding:14px;border:0}
+  #menu .funcoes{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 4px}
+  #menu .funcoes button{grid-column:span 1!important;flex-direction:column;align-items:stretch;gap:0;margin:0;border:0}
+  #menu .funcoes img{width:100%;height:84px!important;padding:8px;background:var(--palco)}
+  #menu .funcoes strong{font-size:14.5px!important}
+  #menu .funcoes small{display:none}
+}
+@media (max-width:374px) and (orientation:portrait){.f-conta strong{font-size:23px}}
