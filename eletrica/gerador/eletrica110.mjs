@@ -5,13 +5,22 @@ import {tubo,cil,torno,placa,caixa,grade,contorno,parafuso,allen,Malha,mix,soma,
 import {P,M,LD} from './medidas.mjs';
 import {motor} from './motor110.mjs';
 import {Chicote} from './chicote.mjs';
+import {abreMoto,leve} from './pronta.mjs';
+import {noPainel} from '../../carenagens/gerador/painel-pop110.mjs';
+/* O miolo foi medido com o virabrequim em VIRA; na moto da área Carenagens ele fica 27 mm para trás e 30 mm para cima. No fim tudo anda DESL.
+   nela(ponto da moto das Carenagens) dá o mesmo ponto nas medidas daqui. */
+const DESL=[-27,30,0],nela=(x,y,z)=>[x-DESL[0],y-DESL[1],z-DESL[2]],anda=p=>p.map((v,i)=>+(v+DESL[i]).toFixed(2));
 const J=(...l)=>{const m=new Malha();l.flat(9).forEach(x=>m.junta(x));return m},Yc=[0,1,0],Zc=[0,0,1];
 const dados=JSON.parse(readFileSync(new URL('../pop110/dados.json',import.meta.url),'utf8'));
 /* Eixos de uma peça: D para onde ela aponta, U para cima dela, S para o lado */
 const eixos=(d,c=Yc)=>{const D=uni(d);let U=soma(c,D,-(c[0]*D[0]+c[1]*D[1]+c[2]*D[2]));if(norma(U)<.05)U=soma([1,0,0],D,-D[0]);U=uni(U);return [D,U,cruz(D,U)]};
 const leva=(p,[D,U,S])=>q=>[0,1,2].map(i=>p[i]+D[i]*q[0]+U[i]*q[1]+S[i]*q[2]);
 export function eletrica110(){
-  const out=[],add=(id,mat,m,a)=>out.push([id,mat,m,a]),ch=new Chicote(),pino={},cons={};
+  const out=[],add=(id,mat,m,a)=>out.push([id,mat,m,a]),moto=abreMoto('carenagens/pop110-2016.js'),ch=new Chicote(),pino={},cons={};
+  /* Peça que a moto das Carenagens já tem; lado: 1 fica só a metade direita, -1 só a esquerda */
+  const pega=(de,id,mat,erro=.3,lado=0)=>{const p=moto.find(p=>p.id===de);if(!p)throw new Error('sem peça '+de);let m=p.m;
+    if(lado){const o=new Malha(),mapa=new Map(),v=i=>{if(!mapa.has(i))mapa.set(i,o.ponto(m.v[i]));return mapa.get(i)};for(const t of m.t)if(t.every(i=>m.v[i][2]*lado>0))o.t.push(t.map(v));m=o}
+    add('c_'+id,mat,leve(m,erro).move(p=>nela(...p)),36)};
   /* ================= Conectores ================= */
   /* p: centro; d: do lado do chicote para o lado da peça; fila: quantas vias em cada fileira; no: pontos extras até o nó do chicote */
   const FILAS={1:[1],2:[2],3:[3],4:[2,2],5:[2,3],6:[3,3],9:[4,5],33:[11,11,11]};
@@ -31,7 +40,7 @@ export function eletrica110(){
 
   /* ================= Tronco do chicote, da frente para trás, pelo lado direito ================= */
   const N={F0:[1012,664,20],N1:[1000,640,56],N2:[944,622,50],N3:[880,585,46],N4:[838,558,45],N5:[782,512,50],N6:[704,482,52],N7:[628,494,86],N8:[560,506,93],N9:[508,511,90],N10:[452,507,84],R1:[402,502,80],
-    S:[716,590,40],E:[702,612,-12],UC:[812,488,24],D1:[690,498,-64],D2:[646,455,-68],D3:[602,408,-80],D4:[566,382,-86],R2:[391,574,64],R3:[382,626,61],R4:[300,657,60],R5:[200,682,48],R6:[110,696,46],R7:[30,712,36],R8:[-90,712,14],FE:[1030,672,-34],G1:[985,742,-16],G2:[934,792,-36],G3:[893,818,-46],G4:[873,858,-90],G5:[856,912,-144],PN:[985,800,20]};
+    S:[716,590,40],E:[702,612,-12],UC:[812,488,24],D1:[690,498,-64],D2:[646,455,-68],D3:[602,408,-80],D4:[566,382,-86],R2:nela(364,606,107),R3:nela(352,652,104),R4:[300,657,60],R5:[200,682,48],R6:[110,696,46],R7:nela(3,730,58),R8:nela(-92,720,20),FE:nela(1002,688,-34),G1:nela(970,780,-32),G2:nela(924,815,-66),G3:nela(908,866,-68),G4:nela(890,927,-130),G5:nela(860,958,-184),PN:nela(992,820,22)};
   for(const k in N)ch.no(k,N[k]);
   ch.liga('F0','N1').liga('N1','N2').liga('N2','N3').liga('N3','N4').liga('N4','N5').liga('N5','N6').liga('N6','N7',[[665,482,74]]).liga('N7','N8').liga('N8','N9').liga('N9','N10').liga('N10','R1');
   ch.liga('N5','S',[[770,552,48],[745,582,46]]).liga('S','E').liga('N5','UC').liga('R2','R3').liga('R3','R4').liga('R4','R5').liga('R5','R6').liga('R6','R7').liga('R7','R8').liga('F0','FE').liga('D1','D2').liga('D2','D3').liga('D3','D4').liga('E','D1',[[728,585,-46],[720,540,-64]]);
@@ -122,7 +131,7 @@ export function eletrica110(){
     add('c_bomba_combustivel__anel','zinco',torno(f([0,0,0]),d,[[33,6],[33,9],[43,9],[43,3]],36),36);
     add('c_bomba_combustivel__saida','preto_fosco',J(torno(f([6,-12,-10]),d,[[0,0],[9,0],[9,10],[0,10]],18),tubo([f([12,-12,-10]),f([16,-6,-26]),f([14,10,-44])],5,{lados:12})),40);
     add('c_sensor_nivel','cobre',J(caixa([-46,-24,6],[26,3,22],.8),tubo([[-46,-26,6],[-52,-52,10],[-64,-86,14]],1.4,{lados:6}),caixa([-66,-96,14],[16,34,24],4)).move(f),36);
-    con('con_bomba',f([20,34,12]),e_neg(f([20,34,12]),f([14,14,10])),{L:22,cima:d,h:[412,640,34],c:f([15,20,10])});ch.liga('con_bomba.h','N10',[[432,622,52],[437,588,66],[440,545,82]]);
+    con('con_bomba',f([20,34,12]),e_neg(f([20,34,12]),f([14,14,10])),{L:22,cima:d,h:[412,640,34],c:f([15,20,10])});ch.liga('con_bomba.h','N10',[nela(404,662,58),nela(414,640,100),nela(420,590,108)]);
     [['bomba_combustivel.mais',4,3],['bomba_combustivel.comando',4,-3],['sensor_nivel.sinal',-3,3],['sensor_nivel.terra',-3,-3]].forEach(([n,u,v])=>pn(n,f([9,8+u,6+v]),'con_bomba.c'))}
   /* ================= Relé das setas, freio de trás ================= */
   {const c=[424,540,100];add('c_rele_setas','preto_fosco',J(caixa(c,[28,34,22],2.4),caixa([c[0],c[1]-19,c[2]],[20,8,15],1.5)),36);add('c_rele_setas__suporte','borracha',caixa([c[0],c[1]+4,c[2]-13],[32,24,6],2));
@@ -131,59 +140,50 @@ export function eletrica110(){
   {const a=[503,398,97],d=[0,-1,0];add('c_interruptor_freio_tras','borracha',torno(a,d,[[0,0],[7,0],[9,6],[9.5,20],[8,24]],20),40);add('c_interruptor_freio_tras__corpo','preto_fosco',torno(a,d,[[8,22],[12.5,23],[12.5,29],[9,30],[9,46],[12.5,47],[12.5,52],[8,53],[8,64],[0,64]],24),36);add('c_interruptor_freio_tras__haste','zinco',J(cil(soma(a,d,60),soma(a,d,84),2.4,10),tubo([[503,314,97],[506,296,98],[512,270,102],[520,226,112]],1.6,{lados:6})));
     pn('interruptor_freio_tras.entrada',[501.6,398,97],'FT',[[501.6,408,97]]);pn('interruptor_freio_tras.saida',[504.6,398,97],'FT',[[504.6,408,97]])}
   /* ================= Traseira ================= */
-  con('con_traseiro',[396,540,82],[-.12,1,-.12],{cima:Zc,mat:'leitoso',h:[402,512,86]});ch.liga('con_traseiro.h','R1').liga('con_traseiro.c','R2');
-  {const vv=(a,b)=>P(a,b),lt=(z,k)=>{const pts=[[40,460],[138,481],[140,540],[84,521]].map(([u,v])=>vv(u,v));return placa(pts.map(p=>[p[0]+k*(p[0]<-230?1:-1)*0,p[1],1]),-z,z,{ch:5})};
-    add('c_lanterna','lente',J(lt(48,0)),30);add('c_lanterna__fundo','preto_fosco',placa([P(138,476),P(152,480),P(154,545),P(139,543)].map(p=>[p[0],p[1],1]),-56,56,{ch:2}),36);
-    const b=[-176,690,0];add('c_lanterna__lampada','vidro',J(torno(b,[-1,-.1,0],[[7,-10],[7,2],[10,10],[10,18],[7,24],[0,26]],18)),40);
-    [['lanterna',5],['terra',0],['freio',-5]].forEach(([n,z])=>pn('lanterna.'+n,[-146,706,z],'R8',[[-128,710,z*1.2+4]]))}
-  const seta=(id,p,s,mat,lente,dx)=>{/* corpo na ponta da haste; dx: para onde a lente aponta */
-    const c=contorno([[-30,-14,1],[-20,-29,1],[16,-29,1],[34,-4,1],[22,25,1],[-18,30,1],[-30,14,1]],8),k=c.length,em=(q,x)=>[p[0]+dx*x,p[1]+q[1],p[2]+q[0]*s*.9];
-    add('c_'+id,mat,J(cil([p[0]-dx*6,p[1],p[2]-s*52],[p[0]-dx*10,p[1],p[2]-s*14],11,18),grade((a,b)=>{const q=c[Math.round(b*k)%k],r=Math.cos(a*Math.PI/2)**.7;return em([q[0]*r,q[1]*r],-26*Math.sin(a*Math.PI/2))},7,k)),40);
-    add('c_'+id+'__lente',lente,grade((a,b)=>{const q=c[Math.round(b*k)%k],r=Math.cos(a*Math.PI/2)**.5;return em([q[0]*r*.97,q[1]*r*.97],10*Math.sin(a*Math.PI/2)+.5)},6,k),40);
-    return [p[0]-dx*10,p[1],p[2]-s*50]};
+  con('con_traseiro',nela(369,570,106),[-.12,1,0],{cima:Zc,mat:'leitoso',h:[402,512,86]});ch.liga('con_traseiro.h','R1').liga('con_traseiro.c','R2');
+  {pega('r_lanterna_lente','lanterna','lente',.25);pega('r_lanterna_lado','lanterna__fundo','lente',.25);
+    add('c_lanterna__lampada','vidro',torno(nela(-206,728,0),[-1,-.1,0],[[9,-10],[9,2],[11,10],[11,18],[8,25],[0,27]],18),40);add('c_lanterna__soquete','preto_fosco',torno(nela(-196,729,0),[-1,-.1,0],[[0,-14],[12,-14],[14,-10],[14,4],[9,5]],24),36);
+    [['lanterna',5],['terra',0],['freio',-5]].forEach(([n,z])=>pn('lanterna.'+n,nela(-184,730,z),'R8',[nela(-160,727,z*1.2+3),nela(-132,718,z*1.2+8)]))}
   for(const s of LD){const l=s>0?'dir':'esq',L=s>0?'D':'E';
-    const a=seta('seta_diant_'+l,[1046,698,164*s],s,'preto','ambar',1),b=seta('seta_tras_'+l,[-124,640,142*s],s,'preto','ambar',-1);
-    con('con_seta_diant_'+l,[1008,s>0?668:676,86*s],[.5,.1,s],{mat:'borracha',L:24,h:s>0?[998,650,68]:[1022,676,-56]});ch.liga('con_seta_diant_'+l+'.h',s>0?'N1':'FE').no('SD'+L,[1030,692,106*s]).liga('con_seta_diant_'+l+'.c','SD'+L);
-    pn('seta_diant_'+l+'.mais',soma(a,[0,2.5,0]),'SD'+L,[[1036,700,110*s]]);pn('seta_diant_'+l+'.terra',soma(a,[0,-2.5,0]),'SD'+L,[[1036,695,110*s]]);
+    for(const [q,m] of [['f','diant'],['t','tras']]){pega('r_pisca_'+q,`seta_${m}_${l}`,'preto',.4,s);pega(`r_pisca_${q}_lente`,`seta_${m}_${l}__lente`,'ambar',.3,s)}
+    const a=nela(1000,688,141*s),b=nela(-150,668,108*s);
+    con('con_seta_diant_'+l,[1008,s>0?668:676,86*s],[.5,.1,s],{mat:'borracha',L:24,h:s>0?[998,650,68]:[1022,676,-56]});ch.liga('con_seta_diant_'+l+'.h',s>0?'N1':'FE').no('SD'+L,nela(998,706,116*s)).liga('con_seta_diant_'+l+'.c','SD'+L);
+    pn('seta_diant_'+l+'.mais',soma(a,[0,2.5,0]),'SD'+L);pn('seta_diant_'+l+'.terra',soma(a,[0,-2.5,0]),'SD'+L);
     con('con_seta_tras_'+l,[14,700,(s>0?66:62)*s],[-1,-.15,.12*s],{mat:'borracha',L:24,h:s>0?[44,704,60]:[44,706,-56]});if(s<0)ch.liga('con_seta_tras_esq.h','R7',[[52,712,-10]]);else ch.liga('con_seta_tras_dir.h','R7',[[52,710,50]]);
-    ch.no('ST'+L,[-76,664,62*s]).liga('con_seta_tras_'+l+'.c','ST'+L,[[-40,686,52*s]]);
-    pn('seta_tras_'+l+'.mais',soma(b,[0,2.5,0]),'ST'+L,[[-100,654,84*s]]);pn('seta_tras_'+l+'.terra',soma(b,[0,-2.5,0]),'ST'+L,[[-100,649,84*s]])}
+    ch.no('ST'+L,nela(-112,684,76*s)).liga('con_seta_tras_'+l+'.c','ST'+L,[[-40,686,52*s]]);
+    pn('seta_tras_'+l+'.mais',soma(b,[0,2.5,0]),'ST'+L);pn('seta_tras_'+l+'.terra',soma(b,[0,-2.5,0]),'ST'+L)}
   /* ================= Frente: três conectores no suporte atrás do farol ================= */
-  for(const [id,p,c] of [['con_guidao',[996,704,14],[990,738,2]],['con_ignicao',[1020,706,40],[1012,742,40]],['con_painel',[1040,704,68],[1030,744,60]]]){con(id,p,[-.12,1,0],{cima:[1,0,0],mat:id==='con_guidao'?'preto_fosco':'leitoso',c,h:[p[0]-2,672,p[2]+4]});ch.liga(id+'.h',p[2]>40?'N1':'F0')}
-  ch.liga('con_guidao.c','G1').liga('con_painel.c','PN').no('CH',[1002,786,62]).liga('con_ignicao.c','CH');
-  con('con_freio_diant',[972,676,66],[-.2,1,0],{cima:[1,0,0],mat:'borracha',L:22,h:[978,650,60],c:[966,712,64]});ch.liga('con_freio_diant.h','N1').no('H4',[873,858,90]).no('H5',[857,912,146]).liga('con_freio_diant.c','H4',[[946,762,50],[915,808,44],[893,826,48]]).liga('H4','H5');
+  for(const [id,p,c] of [['con_guidao',nela(945,738,46),nela(944,772,42)],['con_ignicao',nela(973,738,46),nela(976,772,50)],['con_painel',nela(1002,742,68),nela(1000,778,62)]]){con(id,p,[-.12,1,0],{cima:[1,0,0],mat:id==='con_guidao'?'preto_fosco':'leitoso',c,h:[p[0]-2,p[1]-34,p[2]+4]});ch.liga(id+'.h',p[2]>40?'N1':'F0')}
+  ch.liga('con_guidao.c','G1',[nela(966,784,20)]).liga('con_painel.c','PN').no('CH',nela(1002,822,72)).liga('con_ignicao.c','CH');
+  con('con_freio_diant',nela(936,700,82),[-.2,1,0],{cima:[1,0,0],mat:'borracha',L:22,h:nela(942,674,74),c:nela(930,736,80)});ch.liga('con_freio_diant.h','N1').no('H4',nela(890,927,130)).no('H5',nela(860,958,184)).liga('con_freio_diant.c','H4',[nela(926,790,66),nela(914,830,68),nela(907,866,70)]).liga('H4','H5');
   /* farol */
-  {const ax=uni([.985,-.17,0]),b=[1086,765,0],e=eixos(ax),f=leva(b,e),fr=(s,t)=>{const a=t*2*Math.PI,r=mix(.32,1,Math.sin(s*Math.PI/2)),y=Math.sin(a),z=Math.cos(a),k=(Math.abs(y)**3+Math.abs(z)**3)**(-1/3);return f([58*(1-Math.cos(s*Math.PI/2)),y*k*48*r,z*k*80*r])};
-    add('c_farol__refletor','cromado',grade(fr,12,40),40);
-    add('c_farol__lente','vidro',grade((s,t)=>{const p=fr(1,t),c=f([74,0,0]);return p.map((v,i)=>mix(v,c[i]+(i===0?0:0),1-s)).map((v,i)=>v+(ax[i]*10*(1-s*s)))},8,40),60);
-    add('c_farol','preto_fosco',J(torno(f([-16,0,0]),ax,[[0,0],[15,0],[24,5],[27,14],[27,18]],32)),40);
-    add('c_farol__lampada','vidro',torno(f([2,0,0]),ax,[[8,0],[8,22],[6,28],[0,30]],20),40);
-    con('con_farol',f([-26,0,0]),ax,{L:20,h:[1050,752,16]});ch.no('FR',[1064,700,40]).liga('con_farol.h','FR',[[1052,728,34]]).liga('FR','N1',[[1040,668,56],[1020,650,58]])}
+  {pega('farol_lente','farol__lente','vidro',.12);pega('farol_refletor','farol__refletor','cromado',.7);pega('farol_lampada','farol__lampada','vidro',.2);pega('farol_soquete','farol','preto_fosco',.2);
+    con('con_farol',nela(1097,772,0),[1,0,0],{L:20,h:nela(1066,760,14)});ch.no('FR',nela(1050,712,34)).liga('con_farol.h','FR',[nela(1056,736,26)]).liga('FR','N1',[nela(1024,694,52),nela(996,680,58)])}
   /* painel e interruptor de ignição */
-  {const c=[985,866,0],e=eixos([-.56,.83,0],[.83,.56,0]),f=leva(c,e),bo=contorno([[-42,-58],[-20,-78],[24,-76],[42,-50],[42,50],[24,76],[-20,78],[-42,58]],10);
-    add('c_painel','preto_fosco',placa(bo,-13,4,{ch:4,passo:12}).move(q=>f([q[2],q[0],q[1]])),38);
-    add('c_painel__mostrador','leitoso',placa(bo.map(q=>[q[0]*.82,q[1]*.82]),4,5.4,{ch:.4,passo:12}).move(q=>f([q[2],q[0],q[1]])),38);
-    add('c_painel__ponteiro','vermelho',J(caixa([7,6,-14],[1.4,30,2.4],.3),torno([7,-8,-14],[1,0,0],[[0,2],[5,2],[5,0]],16)).move(f),38);
-    const lz=[['luz_injecao',22,42,'ambar'],['luz_neutro',4,46,'verde'],['luz_farol_alto',-14,44,'azul'],['luz_reserva',22,-48,'ambar'],['luz_setas',-24,8,'verde'],['luz_painel',-6,-46,'leitoso']];
-    ch.no('PI',f([-24,4,0])).liga('PN','PI');
-    for(const [id,u,s,cor] of lz){add('c_'+id,cor,J(torno(f([-2,u,s]),e[0],[[0,9.5],[4.5,9],[5.5,7],[5.5,-4],[4,-6],[4,-16],[0,-16]],18)),40);
-      const l=dados.componentes.find(x=>x.id===id).pinos;l.forEach((n,i)=>pn(id+'.'+n,f([-19,u+(i?-2:2),s]),'PI',[f([-26,u*.8+(i?-2:2),s*.7])]))}
-    ch.no('e_painel_pt_1',f([-26,10,12])).no('e_painel_pt_2',f([-27,16,-4])).no('e_painel_vd',f([-25,-14,-10]));for(const k of ['e_painel_pt_1','e_painel_pt_2','e_painel_vd']){pontas[k]=2;ch.liga(k,'PI')}
-    const k=f([-2,-14,62]);k[2]=64;const kk=soma(k,[-14,-6,0]);
-    add('c_interruptor_ignicao','preto_fosco',torno(kk,e[0],[[0,-46],[13,-46],[15,-44],[15,-6],[17,-4],[17,4],[14,6]],28),36);add('c_interruptor_ignicao__chave','zinco',J(torno(kk,e[0],[[13.6,4],[13.6,7],[0,7]],28),caixa([22,0,0],[32,2.4,14],.8).move(leva(kk,e))),36);
-    const b=q=>leva(kk,e)(q);[['bat1',3,3],['vo1',3,-3],['bat2',-3,3],['vo2',-3,-3]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,b([-46,u,s]),'CH',[b([-58,u,s])]))}
+  {const f=(z,b,h)=>nela(...noPainel(z,b,h)),n=uni([-1,1,0]),DZ=-27,cx=[[-79,3],[-58,38],[72,43.5],[80,37],[67,21],[54,17],[49,12],[27,-37],[-21,-42],[-68,-31]].map(([a,b])=>[a+DZ,b]);
+    add('c_painel','preto_fosco',placa(contorno(cx,8),-15,2,{passo:10,ch:2.5}).move(q=>f(...q)),38);
+    pega('r_mostrador','painel__mostrador','preto',.1);pega('r_mostrador_borda','painel__borda','preto_brilho',.2);pega('r_ponteiro','painel__ponteiro','vermelho',.1);pega('r_ponteiro_cubo','painel__cubo','preto_fosco',.2);
+    /* luzes: o lugar de cada uma vem do mostrador solto */
+    const lz=[['luz_neutro',-84,17,'verde'],['luz_setas',-4,24,'verde'],['luz_reserva',17,24,'ambar'],['luz_farol_alto',34,28,'azul'],['luz_injecao',8,2,'ambar'],['luz_painel',-46,12,'leitoso']];
+    ch.no('PI',f(-20,0,-36)).liga('PN','PI');
+    for(const [id,z,b,cor] of lz){add('c_'+id,cor,J(torno(f(z,b,3),n,[[0,-22],[4,-22],[4,-12],[5.5,-10],[5.5,0],[5,.8],[0,1.1]],18)),40);
+      const l=dados.componentes.find(x=>x.id===id).pinos;l.forEach((q,i)=>pn(id+'.'+q,f(z,b+(i?-2:2),-19),'PI',[f(z*.8-4,b*.8+(i?-2:2),-28)]))}
+    ch.no('e_painel_pt_1',f(-10,10,-34)).no('e_painel_pt_2',f(-28,16,-35)).no('e_painel_vd',f(-34,-14,-34));for(const k of ['e_painel_pt_1','e_painel_pt_2','e_painel_vd']){pontas[k]=2;ch.liga(k,'PI')}
+    add('c_interruptor_ignicao','preto_fosco',torno(f(78,3,0),n,[[0,-46],[13,-46],[15,-44],[15,-6],[17,-4],[17,0]],28),36);
+    pega('r_chave_copo','interruptor_ignicao__copo','preto_brilho');pega('r_chave_miolo','interruptor_ignicao__miolo','zinco');pega('r_chave_corte','interruptor_ignicao__chave','preto');
+    [['bat1',3,3],['vo1',3,-3],['bat2',-3,3],['vo2',-3,-3]].forEach(([q,u,s])=>pn('interruptor_ignicao.'+q,f(78+s,3+u,-46),'CH',[f(78+s,3+u,-58)]))}
   /* comandos do guidão */
-  {const c=[836,957,-230];add('c_comutador_farol','preto_fosco',J(torno([836,957,-216],[0,0,-1],[[11,0],[19,0],[21,3],[21,26],[19,29],[11,29]],30),caixa([820,966,-230],[20,26,26],4)),38);
-    add('c_comutador_farol__botao','prata',caixa([808,978,-230],[8,9,15],1.6));add('c_interruptor_setas','prata',J(caixa([807,964,-230],[9,7,17],1.6),caixa([802,964,-230],[6,10,6],1.2)));add('c_interruptor_buzina','ambar',J(caixa([807,951,-230],[8,9,15],2)));
-    ch.no('CG',[836,930,-206]).liga('G5','CG',[[846,928,-178]]);
-    [['comutador_farol',['hl','lo','hi'],977],['interruptor_setas',['w','r','l'],964],['interruptor_buzina',['bat','ho'],951]].forEach(([id,l,y])=>l.forEach((n,i)=>pn(id+'.'+n,[813,y+(i-1)*2.6,-230+(i-1)*3.4],'CG',[[823,y*.6+932*.4+i*2,-226+(i-1)*3],[832,938,-218+(i-1)*2]])));
-    add('c_interruptor_freio_diant','preto_fosco',J(caixa([862,945,197],[24,11,15],1.6),cil([874,945,197],[880,945,198],2.4,8)),36);ch.no('FD',[848,928,182]).liga('H5','FD');
-    pn('interruptor_freio_diant.entrada',[850,945,194],'FD',[[844,940,192]]);pn('interruptor_freio_diant.saida',[850,945,200],'FD',[[844,940,197]])}
+  {const T=q=>[q[0]+17,q[1]-12,q[2]-12];pega('r_comando_e','comutador_farol','preto_fosco',.1);
+    add('c_comutador_farol__botao','prata',caixa(T([808,978,-230]),[8,9,15],1.6));add('c_interruptor_setas','prata',J(caixa(T([807,964,-230]),[9,7,17],1.6),caixa(T([802,964,-230]),[6,10,6],1.2)));add('c_interruptor_buzina','ambar',J(caixa(T([807,951,-230]),[8,9,15],2)));
+    ch.no('CG',nela(838,948,-212)).liga('G5','CG');
+    [['comutador_farol',['hl','lo','hi'],977],['interruptor_setas',['w','r','l'],964],['interruptor_buzina',['bat','ho'],951]].forEach(([id,l,y])=>l.forEach((n,i)=>pn(id+'.'+n,T([815,y+(i-1)*2.6,-230+(i-1)*3.4]),'CG',[T([823,y*.6+932*.4+i*2,-226+(i-1)*3]),T([832,938,-218+(i-1)*2])])));
+    add('c_interruptor_freio_diant','preto_fosco',J(caixa(nela(852,961,212),[24,11,15],1.6),cil(nela(864,961,212),nela(870,961,213),2.4,8)),36);ch.no('FD',nela(836,948,198)).liga('H5','FD');
+    pn('interruptor_freio_diant.entrada',nela(840,961,209),'FD',[nela(834,953,206)]);pn('interruptor_freio_diant.saida',nela(840,961,215),'FD',[nela(833,952,210)])}
   /* buzina */
-  {const c=[930,470,-34],d=uni([.72,.05,-.7]),e=eixos(d),f=leva(c,e);add('c_buzina','preto_fosco',J(torno(c,d,[[0,-20],[14,-20],[15,-10],[34,-6],[40,-2],[40,2],[36,5],[0,5]],40)),36);add('c_buzina__tampa','aco',torno(c,d,[[30,5],[30,7],[20,10],[10,8],[0,10]],36),36);
-    add('c_buzina__suporte','preto',J(tubo([f([-18,0,0]),f([-26,24,0]),[908,512,-20],[906,528,-14]],4,{lados:8}),parafuso([905,528,-18],[0,0,-1],5,4)),36);add('c_buzina__terminais','metal',J(LD.map(s=>caixa([-14,24,9*s],[.9,14,6],.2).move(f))));
-    ch.no('BZ',[900,560,20]).liga('BZ','N3');pn('buzina.mais',f([-14,31,9]),'BZ',[f([-14,44,8]),[896,530,-20],[900,545,0]]);pn('buzina.menos',f([-14,31,-9]),'BZ',[f([-14,46,-6]),[902,532,-18],[904,548,0]])}
-  ch.liga('con_guidao.h','N2',[[975,650,40]]);
+  {pega('r_buzina_e','buzina','preto_fosco',.3);pega('r_chapa_buzina_e','buzina__suporte','preto',.2);
+    add('c_buzina__terminais','metal',J([856,872].map(x=>caixa(nela(x,562,-57),[6,16,.9],.2))));
+    ch.no('BZ',nela(846,549,10)).liga('BZ','N3',[nela(846,560,40)]);pn('buzina.mais',nela(856,569,-57),'BZ',[nela(856,582,-57),nela(849,572,-46),nela(846,551,-20)]);pn('buzina.menos',nela(872,569,-57),'BZ',[nela(872,583,-56),nela(853,574,-43),nela(848,550,-17)])}
+  ch.liga('con_guidao.h','N2',[nela(938,684,50)]);
 
   /* ================= Peças que já existem no modelo do motor ================= */
   const mot=motor({estator:['c_alternador','cobre'],gerador_pulsos:['c_sensor_ckp','preto'],vela:['c_vela','leitoso'],sensor_oxigenio:['c_sensor_oxigenio','aco'],sensor_temperatura:['c_sensor_eot','aco'],interruptor_neutro:['c_interruptor_neutro','preto'],sensor_tp:['c_sensor_tp','preto'],injetor:['c_injetor','preto']});
@@ -203,7 +203,10 @@ export function eletrica110(){
   const pinos={};for(const c of dados.componentes)for(const n of c.pinos){const t=c.id+'.'+n,k=compCon[c.id];if(pino[t])pinos[t]=pino[t].p;else if(k){const f=dados.fios.find(f=>f.de===t||f.para===t),q=f&&cons[k].numero(f.id);if(q)pinos[t]=cons[k].ponto(q)}}
   for(const k of dados.conectores)for(const n in cons[k.id].n)pinos[k.id+'.'+n]=cons[k.id].ponto(+n);
   for(const k in pinos)pinos[k]=pinos[k].map(v=>+v.toFixed(1));
-  return {pecas:out,motor:mot,fios:{fios,emendas,pinos,capas:ch.capas()}};
+  /* tudo para o lugar da moto das Carenagens */
+  for(const p of out)p[2]=p[2].move(anda);for(const p of mot)p.pos=p.pos.map((v,i)=>v+DESL[i%3]);
+  for(const o of [emendas,pinos])for(const k in o)o[k]=anda(o[k]);for(const k in fios)fios[k].pontos=fios[k].pontos.map(anda);const capas=ch.capas();for(const c of capas)c.pontos=c.pontos.map(anda);
+  return {pecas:out,motor:mot,fios:{fios,emendas,pinos,capas}};
 }
 const R=p=>[...p];
 const e_neg=(a,b)=>sub(b,a);

@@ -54,7 +54,8 @@ render.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
 render.toneMapping=T.NeutralToneMapping; render.toneMappingExposure=1.0;
 render.localClippingEnabled=true;
 const cena=new T.Scene();
-cena.environment=new T.PMREMGenerator(render).fromScene(new T.RoomEnvironment(),.04).texture;
+const luzSala=()=>new T.PMREMGenerator(render).fromScene(new T.RoomEnvironment(),.04).texture;cena.environment=luzSala();
+const EM_PE=matchMedia(MOTO.EM_PE),DEITADO=matchMedia(MOTO.DEITADO),cel=()=>EM_PE.matches||DEITADO.matches;   // no celular o 3D fica com a maior parte da tela (celular.css)
 cena.environmentIntensity=.75;
 const sol=new T.DirectionalLight(0xffffff,1.6);cena.add(sol,sol.target);
 const cam=new T.PerspectiveCamera(30,1,10,5000);
@@ -381,7 +382,8 @@ function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja e
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
 /* Ligar o motor e injeção: o que está à vista cabe no espaço livre do palco, com o centro no meio desse espaço.
    Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. livre = quanto fica ocupado em cada borda, em px. */
-let desvio=0;const poeDesvio=y=>{desvio=y;if(y)cam.setViewOffset(tela.clientWidth,tela.clientHeight,0,-y,tela.clientWidth,tela.clientHeight);else cam.clearViewOffset()};
+// Em Mostrar ao cliente cada peça tem metade da largura.
+let desvio=0;const poeDesvio=y=>{desvio=y;const l=tela.clientWidth/(EX[S.tela]&&EX[S.tela].fatias||1),h=tela.clientHeight;if(y)cam.setViewOffset(l,h,0,-y,l,h);else cam.clearViewOffset()};
 const pontosDe=g=>g.userData.pontos||(g.userData.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(g.attributes.position));
 function enquadraLivre(suave,de,{alto,baixo,lados,cheio},min){
   const l=tela.clientWidth,h=tela.clientHeight,ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*(l-lados*2)/l*cheio,kl=ky*(h-alto-baixo)/h*cheio,f=de.normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
@@ -400,20 +402,35 @@ function poeCamera(suave,d,c,dist,min,max,y=0){
 function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b=new T.Box3();for(const id of ['cilindro','cabecote'])b.expandByObject(P[id].o);
   const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*.8,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
   poeCamera(suave,(de||deOnde(VISTAS.dentro.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
+// O que está escrito por cima do 3D, no celular: o motor e a peça enchem o resto. Os botões do canto direito não contam.
+const fimDoTexto=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().bottom-palco3d.getBoundingClientRect().top};   // Boa e Gasta: a caixa vai até o pé, a palavra não
+function sobrando(){const mede=(s,f)=>s.reduce((m,q)=>{for(const e of palco3d.querySelectorAll(q))if(e.getClientRects().length)m=Math.max(m,f(e));return m},8);
+  return{alto:mede(['.volta-topo','.nome-cima','.treino-pede','.c-faixa strong'],e=>e.localName==='strong'?fimDoTexto(e)+4:e.offsetTop+e.offsetHeight),baixo:mede(['.dica','.peca-modo','.c-modo'],e=>palco3d.clientHeight-e.offsetTop+2)}}
+// A peça sozinha gira na tela: a distância em que ela cabe em toda a volta. Em Mostrar ao cliente ela só balança para os lados.
+function distGirando(v,alto,baixo){const kl=Math.tan(cam.fov*GR/2)*.94,ky=kl*(1-(alto+baixo)/tela.clientHeight),kx=kl*cam.aspect,d0=deOnde(v.de).normalize(),f=new T.Vector3(),x=new T.Vector3(),y=new T.Vector3(),p=new T.Vector3(),voltas=S.tela==='pecas'?[0,1,2,3,4,5,6,7].map(i=>i*Math.PI/4):[-.38,0,.38];let m=0;
+  for(const g of voltas){f.copy(d0).applyAxisAngle(cam.up,g);x.crossVectors(cam.up,f).normalize();y.crossVectors(f,x);
+    for(const id in P){const r=P[id];if(r.alvo<.2||!r.o.geometry)continue;for(const q of pontosDe(r.o.geometry)){p.copy(q).applyMatrix4(r.o.matrixWorld).sub(v.mundo);m=Math.max(m,p.dot(f)+Math.max(Math.abs(p.dot(x))/kx,Math.abs(p.dot(y))/ky))}}}
+  return m}
+const palco3d=document.querySelector('.palco');
 function enquadra(suave,de){
-  if(S.tela==='func'){const c=$('por-cima');if(comFogo){enquadraFogo(suave,de,c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='func'){const c=$('por-cima'),[alto,baixo]=DEITADO.matches?[8,8]:[c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16];   // deitado, os botões ficam dos lados do motor
+    if(comFogo){enquadraFogo(suave,de,alto,baixo);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto,baixo,lados:0,cheio:tela.clientWidth<700?.96:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
   if(EX[S.tela]&&EX[S.tela].enquadra){const v=EX[S.tela].enquadra();if(v)poeCamera(suave,v.d,v.c,v.dist,v.min,v.max,v.y);return}   // a tela faz a própria conta
   // alto e baixo = quanto o texto por cima do 3D toma em cima e embaixo, em px
-  const tl=EX[S.tela],ex=tl&&tl.vista(),{alto=0,baixo=0}=(S.tela==='tempos'?{baixo:Math.max($('recentrar').offsetHeight,$('dica').offsetHeight)+20}:tl&&tl.livre&&tl.livre())||{},so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,ty=Math.tan(cam.fov*GR/2),fv=Math.atan(ty*(1-(alto+baixo)/tela.clientHeight)),fh=Math.atan(ty*a),dist=so?Math.max(2,Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
+  const tl=EX[S.tela],ex=tl&&tl.vista(),{alto=0,baixo=0}=(cel()?sobrando():S.tela==='tempos'?{baixo:Math.max($('recentrar').offsetHeight,$('dica').offsetHeight)+20}:tl&&tl.livre&&tl.livre())||{},so=ex?!!ex.mundo:S.tela==='pecas'&&!L.noMotor,v=ex||(so?vistaPeca():VISTAS[S.tela==='tempos'?'tempos':S.tela==='pecas'?'fechado':F.vista]),a=cam.aspect,ty=Math.tan(cam.fov*GR/2);
+  if(cel()&&(v.c===VISTAS.fechado.c||v===VISTAS.tempos)){enquadraLivre(suave,deOnde(v.de),{alto,baixo,lados:0,cheio:.96},120);return}   // o motor inteiro
+  const fv=Math.atan(ty*(1-(alto+baixo)/tela.clientHeight)),fh=Math.atan(ty*a),dist=so?Math.max(2,cel()&&S.tela!=='treino'?distGirando(v,alto,baixo):Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600,(alto-baixo)/2)}
+  poeCamera(suave,d,c,dist,so?v.r*.6:Math.min(120,v.r*2),so?dist*3:2600,(alto-baixo)/2)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}
   if(parado)$('dica').hidden=true;else $('dica').animate([{opacity:1},{opacity:0}],200).onfinish=()=>{$('dica').hidden=true}});
 function tamanho(){const l=tela.clientWidth,h=tela.clientHeight;if(!l||!h)return;const a0=cam.aspect;render.setSize(l,h,false);cam.aspect=l/h/(EX[S.tela]&&EX[S.tela].fatias||1);cam.updateProjectionMatrix();if(desvio)poeDesvio(desvio);if(Math.abs(a0-cam.aspect)>.02)enquadra(false)}
 new ResizeObserver(tamanho).observe(tela);
+// O iPhone joga fora o 3D quando falta memória (ao trocar de aplicativo, por exemplo). Na volta, a luz precisa ser refeita.
+tela.addEventListener('webglcontextrestored',()=>{REAL.refaz(luzSala());tamanho()});
 
 /* ---------- Tocar em uma peça ---------- */
 const raio=new T.Raycaster();let toque=null,marcada=null,tempoPeca=0;
@@ -497,7 +514,7 @@ function modoPeca(m){if(L.noMotor===m)return;L.noMotor=m;escolhe(L.item,true)}
 $('p-so').onclick=()=>modoPeca(false);$('p-motor').onclick=()=>modoPeca(true);
 function escolhe(x,suave){
   mostraConjunto(x.c);L.item=x;for(const y of x.c.itens)y.botao.setAttribute('aria-pressed',y===x);
-  $('p-nome').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);FICHAS.mostra(x);edita(false);if(window.TROCA_JUNTO)TROCA_JUNTO.mostra(x,itemDe,abrePeca,vaiCliente);mostraAba(L.aba);
+  $('p-nome').textContent=$('p-nome-cima').textContent=x.n;$('p-texto').textContent=x.t;$('p-qtd').textContent=x.qtd===1?'1 no motor':x.qtd+' no motor';mostraLocal(x);FICHAS.mostra(x);edita(false);if(window.TROCA_JUNTO)TROCA_JUNTO.mostra(x,itemDe,abrePeca,vaiCliente);mostraAba(L.aba);
   $('p-so').setAttribute('aria-pressed',!L.noMotor);$('p-motor').setAttribute('aria-pressed',L.noMotor);
   if(S.tela==='pecas'){alvos(true);enquadra(suave)}}
 // Abre a tela da peça, vinda da lista de partes, da busca ou do motor.
@@ -598,7 +615,10 @@ function suave(t,semMotor){const k=location.hash.split('/').slice(0,2).join('/')
   (EX[t]?EX[t].painel:$('painel-'+t)).animate(sobe,o);if(!semMotor){tela.animate(clareia,o);$('p-ficha').animate(clareia,o)}}
 // No celular o botão de voltar fica acima do 3D: um só, que repete o da tela aberta.
 const VOLTA=$('volta-topo');
-function poeVolta(){const b=[...document.querySelectorAll('.painel .volta')].find(x=>!x.closest('[hidden]'));VOLTA.hidden=!b;if(b){VOLTA.lastElementChild.textContent=b.textContent;VOLTA.onclick=()=>b.click()}}
+// No celular, a função, a quantidade e a localização da peça vão para o painel; em cima do 3D fica só o nome.
+function arruma(){if(cel())$('p-abas').before($('p-ficha'));else palco3d.prepend($('p-ficha'));poeVolta()}
+for(const q of [EM_PE,DEITADO])q.addEventListener('change',()=>{arruma();if(!girou&&S.tela!=='func')$('dica').textContent=cel()?'Arraste para girar':DICA});
+function poeVolta(){const b=[...document.querySelectorAll('.painel .volta')].find(x=>!x.closest('[hidden]'));VOLTA.hidden=!b;const casa=cel()&&!document.body.classList.contains('partes')?palco3d:$('conteudo');if(VOLTA.parentNode!==casa)casa.prepend(VOLTA);if(b){VOLTA.lastElementChild.textContent=b.textContent;VOLTA.onclick=()=>b.click()}}
 function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(antes&&antes!==ex&&antes.sai)antes.sai();
   const plana=t==='pecas'&&!L.item||!!(ex&&ex.semMotor&&ex.semMotor()),semMotor=t==='inicio'||plana;
   abreBorboleta(0);comFogo=mostraFogo();document.body.dataset.tela=t;document.body.classList.toggle('partes',plana);
@@ -611,10 +631,11 @@ function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(a
   $('aviso').hidden=t==='func'||t==='pecas'||!!ex;orb.autoRotate=false;
   if(semMotor){INJ.nomes();return}   // sem 3D nesta tela
   tamanho();
-  $('dica').textContent=t==='pecas'?'Arraste para girar.':DICA;$('dica').hidden=girou;marca(null);
+  $('dica').textContent=cel()?'Arraste para girar':t==='pecas'?'Arraste para girar.':DICA;$('dica').hidden=girou;marca(null);
   if(t!=='func'){poeCambio({prim:0,saida:0,emb:0,pos:QUATRO?0:1,part:0,engk:0});if(t==='pecas'||ex)poeMotor(0)}
   if(t==='pecas')escolhe(L.item);else alvos(true);
   if(t==='injecao')INJ.entra();
+  poeVolta();
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
   if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc()}
 $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
@@ -632,9 +653,9 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
 const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+(MOTO.nomeFoto?MOTO.nomeFoto(i.dataset.mini):i.dataset.mini)+'.webp';c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
-$('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
+$('tudo').onclick=$('tudo-topo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);
-function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
+function marcaMenu(t){$('lado').hidden=$('pe').hidden=$('tudo-topo').hidden=t==='inicio';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
   $('tudo').setAttribute('aria-current',PE.some(b=>b.dataset.tela===t)?'false':'page')}
 MOTO.procura=()=>{const t=$('i-busca').value;$('i-busca').value='';vai('pecas');$('p-busca').value=t;filtra();$('p-busca').focus()};
 $('recentrar').onclick=()=>enquadra(true);
@@ -668,7 +689,7 @@ function passo(dt,semDesenho){let de=null;
   if(semDesenho)return;if(EX[S.tela]&&EX[S.tela].fatias>1){if(borrao)borrao.para();EX[S.tela].desenha()}else if(de)borrao.desenha(de,onde(),dt);else{if(borrao)borrao.para();render.render(cena,cam)}}
 let ant=0;
 function quadro(t){const dt=Math.min(.05,(t-ant)/1000||0);ant=t;passo(dt);if(!window.__parar)requestAnimationFrame(quadro)}
-botaoPlay();tamanho();
+botaoPlay();arruma();tamanho();
 segueEndereco();
 addEventListener('popstate',segueEndereco);
 MOTO.pronto();if(MOTO.toque==='pecas'&&($('i-busca').value||document.activeElement===$('i-busca')))MOTO.procura();else if(MOTO.toque)vai(MOTO.toque);   // o cartão tocado antes da hora

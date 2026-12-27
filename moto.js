@@ -193,7 +193,9 @@ const MOTOS={
 const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.search)||[])[1];
 const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null,
   versoes=id&&MOTOS[id].versoes||{},versao=Object.keys(versoes).find(v=>new RegExp('[?&]versao='+v+'(&|$)').test(location.search))||'',M=id&&{...MOTOS[id],...versoes[versao]},endereco=(k,v)=>'?moto='+k+(v?'&versao='+v:'');
-window.MOTO=Object.assign({id,versao},M);
+window.MOTO=Object.assign({id,versao,
+  // O celular na tela Ligar o motor (os mesmos de comandos.css)
+  EM_PE:'(max-width:759px) and (orientation:portrait)',DEITADO:'(max-height:480px) and (orientation:landscape)'},M);
 // O arquivo de uma foto de início: a versão que tem foto própria usa o nome dela na frente (ks-inicio-func.webp).
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
@@ -239,11 +241,13 @@ else{
   const toque=e=>{const b=e.target.closest('button');if(!b)return;MOTO.toque=b.dataset.tela;for(const x of funcoes.children)x.classList.toggle('esperando',x===b);if(falhou)mostraFalha()};
   funcoes.addEventListener('click',toque);
   MOTO.falha=t=>{if(pronto||falhou)return;falhou=t||'O motor não abriu. Confira a internet.';if(MOTO.toque||!aviso.hidden)mostraFalha()};
-  MOTO.pronto=()=>{pronto=true;aviso.hidden=true;funcoes.removeEventListener('click',toque);for(const x of funcoes.children)x.classList.remove('esperando')};
+  MOTO.pronto=()=>{pronto=true;denovo();aviso.hidden=true;funcoes.removeEventListener('click',toque);for(const x of funcoes.children)x.classList.remove('esperando')};
   // A busca da página das funções leva à busca das peças. O que foi escrito antes da hora vai junto.
   const busca=$('i-busca'),procura=()=>{if(pronto)MOTO.procura();else MOTO.toque='pecas'};
   busca.onclick=procura;busca.oninput=e=>{if(!e.isComposing)procura()};busca.addEventListener('compositionend',procura);
-  addEventListener('error',e=>{if(e.error||e.target.tagName==='SCRIPT')MOTO.falha()},true);
+  // Um arquivo que não chegou, comum no sinal do celular: tenta mais uma vez sozinho, antes de avisar.
+  const denovo=v=>{try{const a=sessionStorage['motor3d-denovo'];if(v)sessionStorage['motor3d-denovo']=1;else delete sessionStorage['motor3d-denovo'];return a}catch(e){return 1}};
+  addEventListener('error',e=>{const falta=e.target.tagName==='SCRIPT';if(falta&&!pronto&&navigator.onLine&&!denovo(1))location.reload();else if(e.error||falta)MOTO.falha()},true);
   const janela=$('troca');$('trocar').hidden=false;
   $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/').slice(0,/^#cliente/.test(location.hash)?2:1).join('/'));janela.showModal()};
   $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}
