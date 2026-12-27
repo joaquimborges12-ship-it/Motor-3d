@@ -628,9 +628,9 @@ window.MODELOS=[
   {id:'rabeta_central',grupo:'Traseira',nome:'Tampa central da rabeta',outros:'tampa traseira central',masc:1,cor:1,malhas:['rabeta_central'],texto:'Tampa pequena atrás do banco, entre os dois lados da rabeta e em cima da lanterna.'},
   {id:'tanque',grupo:'Tanque',nome:'Tanque de combustível',outros:'',masc:1,cor:1,malhas:['tanque','aro_tanque','tampa_tanque'],texto:'Tanque de aço de 15,1 litros, sem aba, com tampa cromada redonda.'}],
  cores:[
-  {id:'azul',nome:'Azul',bola:'#1b2fc4',pintura:'#1226b8',pintura2:'#0a0a0c',bico:'#1226b8',rabeta:'#1226b8',lateral:'#2a2c2f',tanque:'#1226b8',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
-  {id:'vermelha',nome:'Vermelha',bola:'#c4161c',pintura:'#c30d14',pintura2:'#c30d14',bico:'#c30d14',rabeta:'#c30d14',lateral:'#2a2c2f',tanque:'#c30d14',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
-  {id:'preta',nome:'Preta',bola:'#141416',pintura:'#0a0a0c',pintura2:'#0a0a0c',bico:'#0a0a0c',rabeta:'#0a0a0c',lateral:'#2a2c2f',tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}}],
+  {id:'azul',nome:'Azul',bola:'#1b2fc4',pintura:'#1226b8',pintura2:'#0a0a0c',bico:'#1226b8',rabeta:'#1226b8',lateral:'#17181a',lateralPintada:1,tanque:'#1226b8',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
+  {id:'vermelha',nome:'Vermelha',bola:'#c4161c',pintura:'#c30d14',pintura2:'#c30d14',bico:'#c30d14',rabeta:'#c30d14',lateral:'#17181a',lateralPintada:1,tanque:'#c30d14',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
+  {id:'preta',nome:'Preta',bola:'#141416',pintura:'#0a0a0c',pintura2:'#0a0a0c',bico:'#0a0a0c',rabeta:'#0a0a0c',lateral:'#17181a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}}],
  codigos:{tampa_lateral:lados('83520','83620',[['2009, KS','KWG-600ZA']])}},
 {id:'pop110-2016',titulo:'Pop 110i, 2016 a 2025',anos:{'Pop 110i':faixa(2016,2025)},deLoja:1,
  muda:['As carenagens têm a mesma forma nos dez anos. O que muda é o adesivo.','Lateral comprida, uma peça só de cada lado: vai do farol até embaixo do banco.','O nome Pop 110i é em relevo no plástico, perto da ponta de trás.','2025: adesivo novo com o nome POP ES, visor com adesivo, garfo e escapamento pretos. As laterais têm código novo.','A Pop 2026 e a 2027 não entram aqui.'],

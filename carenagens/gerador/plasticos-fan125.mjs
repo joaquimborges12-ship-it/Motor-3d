@@ -44,9 +44,9 @@ const TP={t0:[257,630,113],t1:[306,640,116],t2:[363,652,114],t3:[416,661,111],t4
 export function tampa125(){
   const F=[];for(const [a,b] of ['ta','av','vn','nb','bl'])for(let i=0;i<5;i++)F.push([a+i,a+(i+1),b+(i+1),b+i]);
   F.push(['t5','t6','j1','a5'],['t6','t7','j1'],['a5','j1','j2'],['a5','j2','j3','v5'],['v5','j3','j4','n5'],['n5','j4','j5'],['n5','j5','l6','b5'],['b5','l6','l5'],['j5','l7','l6']);
-  const face=casco({pontos:TP,faces:F,vincos:[[seq('v',0,4),1.7],[seq('b',0,5),1]],cantos:{t0:2,t7:9,l7:9,l0:2},nivel:4,aba:6,fora:lado,uv:uvLado});
+  const face=casco({pontos:TP,faces:F,vincos:[[seq('v',0,4),1.7],[seq('b',0,5),1]],cantos:{t0:1,t7:9,l7:9,l0:1},nivel:4,aba:9,fora:lado,uv:uvLado});
   /* ponta: quina que corre da ponta até embaixo, com a beirada chanfrada */
-  const S={s0:[566,638,105],s1:[546,628,113],s2:[522,608,117],s3:[513,585,117],s4:[519,568,113],s5:[533,552,105],s6:[547,535,94],e1:[602,649,103],e2:[634,656,98],tip:[650,655,93],
+  const S={s0:[566,638,105],s1:[541,629,112],s2:[517,609,116],s3:[507.5,585,116],s4:[513,566,112],s5:[527.5,549,104],s6:[542,532,93],e1:[602,649,103],e2:[634,656,98],tip:[650,655,93],
     r1:[631,641,103],r2:[600,605,111],r3:[572,569,109],r4:[554,546,100],q1:[641,638,86],q2:[607,596,88],q3:[578,558,86],q4:[558,533,82],k:[562,606,120]};
   const ponta=casco({pontos:S,faces:[['s0','e1','k','s1'],['s1','k','s2'],['s2','k','s3'],['s3','k','r3','s4'],['s4','r3','r4','s5'],['s5','r4','s6'],['e1','e2','r1','k'],['k','r1','r2'],['k','r2','r3'],['e2','tip','r1'],['r1','tip','q1'],['r1','q1','q2','r2'],['r2','q2','q3','r3'],['r3','q3','q4','r4'],['r4','q4','s6']],
     vincos:[[['tip','r1','r2','r3','r4','s6'],1.5]],cantos:{s0:9,tip:1.5,s6:9,q4:9},nivel:4,aba:5,fora:lado,uv:uvLado});
@@ -57,7 +57,7 @@ export function baixoTampa(dir){
   const P=dir?{a:[320,506,97],b:[504,508,97],c:[445,391,66],d:[366,391,66]}:{a:[320,506,97],b:[512,512,97],c:[478,446,99],d:[344,446,99]};
   const [a,b,c,d]=[P.a,P.b,P.c,P.d],m=(p,q,t)=>p.map((v,i)=>mix(v,q[i],t)),g=(s,t,h=0)=>{const q=m(m(a,b,s),m(d,c,s),t);return [q[0],q[1],q[2]+h]},x={};
   const R=[];for(const t of [0,.06,.5,.94,1])R.push([0,.07,.35,.65,.93,1].map(s=>g(s,t,(t===0||t===1||s===0||s===1)?-1.5:1.5)));
-  const chapa=casco({...linhas(Object.fromEntries('abcde'.split('').map((k,i)=>[k,R[i]]))),cantos:{a0:9,a5:9,e0:2,e5:2},nivel:3,aba:14,fora:lado,uv:uvLado});
+  const chapa=casco({...linhas(Object.fromEntries('abcde'.split('').map((k,i)=>[k,R[i]]))),cantos:{a0:9,a5:9,e0:.7,e5:.7},nivel:3,aba:14,fora:lado,uv:uvLado});
   const f=dir?[385,407]:[361,474],z=naChapa(chapa,f);
   return {chapa,furo:dir?torno([...f,z],[0,0,1],[[11,-1],[11,2],[8.5,2.4],[8,.6]],32):null,miolo:dir?torno([...f,z],[0,0,1],[[8,.7],[0,.71]],24):null,trava:dir?null:J(torno([...f,z],[0,0,1],[[19,-1],[19,2],[16.5,3],[15,1.5],[15,4],[13,6],[0,6]],40)),fenda:dir?null:caixa([f[0],f[1],z+6.2],[2.6,11,.6],.1)};
 }

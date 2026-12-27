@@ -222,7 +222,7 @@ function bancoELanterna(add){
    /* fundo com frisos: deitados no meio e em pé dos lados, claros e escuros, como na lente original */
    const cy=y=>{let i=0;while(i<3&&filas[i+1][1]>y)i++;const a=filas[i],b=filas[i+1],t=lim((a[1]-y)/(a[1]-b[1]),0,1);return [mix(a[2],b[2],t),mix(a[3],b[3],t),mix(a[4],b[4],t)]},
      em=(y,f,o)=>{const [x,xb,z]=cy(y),q=Math.abs(f);return [mix(x,xb,q<.42?q/.42*.1:q<.78?mix(.1,.48,(q-.42)/.36):mix(.48,1,(q-.78)/.22))+o,y,z*f]};
-   add('lanterna_refletor','fundo_vermelho',grade((s,t)=>{const f=mix(-.95,.95,t),q=Math.abs(f);return em(mix(862,755,s),f,10+(q<.56?7*Math.abs(((s*9)%1)-.5)+9*(1-(q/.56)**2):8*Math.abs(((q*14)%1)-.5)))},108,140),20);
+   add('lanterna_refletor','fundo_rubi',grade((s,t)=>{const f=mix(-.95,.95,t),q=Math.abs(f);return em(mix(862,755,s),f,10+(q<.56?7*Math.abs(((s*9)%1)-.5)+9*(1-(q/.56)**2):8*Math.abs(((q*14)%1)-.5)))},108,140),20);
    add('lanterna_sombra','vermelho_escuro',J(...Array.from({length:9},(_,i)=>grade((s,t)=>em(862-107*(i+.36+.28*s)/9,mix(-.54,.54,t),9+7*Math.abs(.36+.28*s-.5)+9*(1-(mix(-.54,.54,t)/.56)**2)),2,30)),...LD.map(e=>grade((s,t)=>em(mix(858,757,s),e*mix(.565,.62,t),9),30,2)),...LD.map(e=>grade((s,t)=>[mix(-252,-240,s),mix(757,732,s),e*mix(47,mix(68,63,s),t)],3,3))),30);
    add('lanterna_lampada','lampada',torno([-246,806,0],uni([-.8,.3,0]),[[7,-6],[12,6],[12,16],[7,24],[0,26]],24),40);
    add('refletor_tras','vermelho',caixa([-250,738,0],[14,22,78],3),30);add('refletor_moldura','preto',caixa([-244,737,0],[12,28,84],3),34)}
