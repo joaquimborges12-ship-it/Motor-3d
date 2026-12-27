@@ -28,9 +28,9 @@ for(let i=pecas.length-1;i>=0;i--)if(/^r_(chapa_)?buzina_[de]$/.test(pecas[i].id
 /* Capa de dentro pintada: o arco por cima da buzina, a parede da frente rente à saia do para-lama e a ponta redonda embaixo, com a borracha do parafuso */
 for(let i=pecas.length-1;i>=0;i--)if(/^r_capa_interna_[de]$/.test(pecas[i].id))pecas.splice(i,1);
 {const F=[[978,612],[958,577],[943,538],[931,498],[924,464],[921,448]],lado=contorno([...F,[913,443],[904,449],[905,480],[911,520],[913,548],[905,570],[888,582],[868,577],[850,560,1],[838,592,1],[880,624],[935,642]],4),fx=curva([...F].reverse().map(p=>[p[1],p[0]])),
-  face=(d,inv)=>{const m=grade((s,t)=>{const y=mix(609,447,s);return [fx(y)+5-d,y,mix(-30,30,inv?t:1-t)]},24,14);return m},capa=new Malha();
- for(const s of [1,-1])capa.junta(placa(lado,s>0?28:-31.5,s>0?31.5:-28,{passo:14,ch:1.2}).move(([x,y,z])=>[x+5,y,z]));capa.junta(face(.5,1)).junta(face(3.5,0));poe('r_capa_interna_d','pintura2',capa,36);
- poe('r_borracha_capa','borracha',new Malha().junta(torno([927,604,31],[0,0,1],[[9,0],[9,2],[7,3.4],[0,3.6]],28)).junta(torno([927,604,-31],[0,0,-1],[[9,0],[9,2],[7,3.4],[0,3.6]],28)),34)}
+  face=(d,inv)=>{const m=grade((s,t)=>{const y=mix(609,447,s);return [fx(y)-d,y,mix(-30,30,inv?t:1-t)]},24,14);return m},capa=new Malha();
+ for(const s of [1,-1])capa.junta(placa(lado,s>0?28:-31.5,s>0?31.5:-28,{passo:14,ch:1.2}).move(([x,y,z])=>[x,y,z]));capa.junta(face(.5,1)).junta(face(3.5,0));poe('r_capa_interna_d','pintura2',capa,36);
+ poe('r_borracha_capa','borracha',new Malha().junta(torno([922,604,31],[0,0,1],[[9,0],[9,2],[7,3.4],[0,3.6]],28)).junta(torno([922,604,-31],[0,0,-1],[[9,0],[9,2],[7,3.4],[0,3.6]],28)),34)}
 /* Recolhe para dentro da lateral e do visor o que passava deles por poucos milímetros */
 const recolhe=(re,f)=>pecas.filter(x=>re.test(x.id)).forEach(({pos})=>{for(let i=0;i<pos.length;i+=3){const q=f([pos[i],pos[i+1],pos[i+2]]);for(let e=0;e<3;e++)pos[i+e]=q[e]}});
 recolhe(/^r_(caixa_bateria|fiacao|miolo)/,([x,y,z])=>[x,y,z*(1-.14*suave(440,560,x))]);recolhe(/^r_(trava|miolo_trava|fenda_trava)$/,([x,y,z])=>[x-6,y+30,z]);recolhe(/^r_miolo$/,([x,y,z])=>[x,y+52*suave(790,860,x)*(1-suave(610,700,y)),z]);recolhe(/^r_gancho_banco/,([x,y,z])=>[x,y,z*.9]);
