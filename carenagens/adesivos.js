@@ -285,8 +285,8 @@ window.ADESIVOS={
  paralama_dianteiro:{mat:'pintura2',area:[980,380,1400,600],escala:6,desenha(x,c){if(c.novo)return;
   x.save();x.translate(1051,507);x.rotate(.957);x.scale(.82,.86);x.fillStyle='#eceef0';x.beginPath();x.roundRect(-45,-7.6,90,15.2,5);x.fill();x.fillStyle='#000';x.beginPath();x.roundRect(-44,-6.6,88,13.2,4.2);x.fill();
   x.transform(1,0,0,1.12,0,0);x.font='italic 900 13px Inter,Arial';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#f4f5f6';x.fillText('Combi Brake',0,.6,80);x.restore()}},
- visor:{mat:'visor110',area:[-135,150,135,290],escala:5,desenha(x,c){if(!c.novo)return;const l=(w0,w1,y1,cor)=>{x.fillStyle=cor;x.beginPath();x.moveTo(-w0,140);x.lineTo(w0,140);x.lineTo(w1,y1-3);x.quadraticCurveTo(w1-3,y1,w1-9,y1);x.lineTo(-w1+9,y1);x.quadraticCurveTo(-w1+3,y1,-w1,y1-3);x.closePath();x.fill()};
-  l(70,24,215,c.visorBorda);l(60,20,209,c.visor110);l(55,18,206,c.visorMeio);x.fillStyle=c.visor110;x.fillRect(-140,120,280,45)}}},
+ visor:{mat:'visor110',area:[-135,150,135,290],escala:5,desenha(x,c){if(!c.novo)return;/* V largo, quase da largura do topo do visor: borda, filete preto e miolo */const v=(cor,l)=>{x.fillStyle=cor;x.beginPath();x.moveTo(-l[0][0],140);l.forEach(([z,y])=>x.lineTo(-z,y));[...l].reverse().forEach(([z,y])=>x.lineTo(z,y));x.lineTo(l[0][0],140);x.closePath();x.fill()};
+  v(c.visorBorda,[[87,150],[71,183],[3,214],[0,214.5]]);v(c.visor110,[[71,150],[59,180.5],[2,207.5],[0,208]]);v(c.visorMeio,[[66,150],[54.5,179],[2,203.5],[0,204]])}}},
 'cg160-titan-2016':{
  tanque:{mat:'tanque',area:[430,130,1010,870],escala:3.4,desenha(x,c){
   if(c.ano==='a')lados(x,()=>FAIXAS_A.forEach((p,i)=>area(x,c.tq[i],p)));
