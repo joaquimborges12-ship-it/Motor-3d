@@ -25,6 +25,9 @@
 .p-todos li button[aria-current]{color:var(--destaque);font-weight:700}
 .passo-tocada{position:absolute;left:24px;bottom:24px;max-width:calc(100% - 170px);margin-left:-8px;padding:2px 8px;background:#f0f2f3d9;box-shadow:0 0 8px 3px #f0f2f3d9;font-weight:600;pointer-events:none}
 .passo-rot span{position:absolute;left:0;top:0;padding:3px 10px;background:var(--tinta);color:#fff;font:600 16px/1.25 var(--titulo);white-space:nowrap}
+/* o traço da etiqueta até o ponto medido */
+.passo-rot i{position:absolute;left:0;top:-1px;height:2px;background:var(--tinta);transform-origin:0 50%}
+.passo-rot i::before{content:"";position:absolute;left:-3px;top:-2px;width:6px;height:6px;border-radius:50%;background:var(--tinta)}
 body:not([data-tela=passo]) :is(.passo-tocada,.passo-rot){display:none}
 body[data-tela=passo] .dica{display:none}
 @media (max-width:860px){

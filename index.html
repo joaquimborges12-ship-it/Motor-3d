@@ -9,14 +9,15 @@
 <meta name="theme-color" content="#0e0f10">
 <link rel="stylesheet" href="topo.css?v=c7c6771b">
 <link rel="stylesheet" href="estilo.css?v=96d44bb7">
-<link rel="stylesheet" href="comandos.css?v=a42aff51">
+<link rel="stylesheet" href="comandos.css?v=1ea009fc">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
 <link rel="stylesheet" href="diagnostico.css?v=1a5dcb65">
 <link rel="stylesheet" href="cliente.css?v=da6af18d">
-<link rel="stylesheet" href="passo.css?v=eb7aaa1d">
+<link rel="stylesheet" href="passo.css?v=0c93b016">
 <link rel="stylesheet" href="ficha.css?v=affbc842">
 <link rel="stylesheet" href="desmonta.css?v=0ef6ef74">
 <link rel="stylesheet" href="explode.css?v=41b744e9">
+<link rel="stylesheet" href="celular.css?v=c70ae850">
 <script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
@@ -120,6 +121,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
         <div class="p-botoes"><button type="submit" class="principal">Salvar</button><button type="button" id="p-cancela">Cancelar</button><button type="button" id="p-original">Voltar ao original</button></div>
         <p class="nota" id="p-erro" role="alert" hidden>O navegador não deixou guardar. Saia da navegação privada e tente de novo.</p>
       </form></div>
+    <p class="nome-cima" id="p-nome-cima" aria-hidden="true"></p>
     <canvas id="cena" tabindex="0" aria-label="Motor em 3D. Arraste para girar e toque em uma peça para ver o nome."></canvas>
     <div class="aviso-fase" id="aviso" aria-live="polite" hidden></div>
     <button type="button" class="peca" id="peca" hidden><span id="peca-nome" role="status"></span><u>Ver a peça</u></button>
@@ -231,18 +233,18 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="carenagens/grupos.js?v=3901f133"></script>
 <script src="eletrica/motos.js?v=6a56c662"></script>
-<script src="moto.js?v=25ca9c38"></script>
+<script src="moto.js?v=f05e73df"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
   100:'<script src="motor-modelo-100.js?v=9d45ee91"><\/script><script src="textos-pecas-100.js?v=b216ef68"><\/script><script src="textos-injecao-100.js?v=c467c802"><\/script><script src="ficha-100.js?v=34b5fab8"><\/script><script src="passos-100.js?v=9efa6ee2"><\/script>',
   110:'<script src="motor-modelo-110.js?v=4f899464"><\/script><script src="textos-pecas-110.js?v=cf4055e1"><\/script><script src="textos-injecao-110.js?v=bbd9f4ec"><\/script><script src="ficha-110.js?v=667ea47c"><\/script><script src="passos-110.js?v=93cf1784"><\/script>',
   125:'<script src="motor-modelo-125.js?v=636f3c42"><\/script><script src="textos-pecas-125.js?v=bef1eb32"><\/script><script src="textos-injecao-125.js?v=1788be93"><\/script><script src="ficha-125.js?v=b5ddc87f"><\/script><script src="passos-125.js?v=6adee649"><\/script>',
-  150:'<script src="motor-modelo.js?v=e37c0d4a"><\/script><script src="textos-pecas.js?v=feaf115e"><\/script>'+(MOTO.carburador?'<script src="textos-injecao-ks.js?v=9006ec3f"><\/script>':'<script src="textos-injecao.js?v=5fc7457c"><\/script>')+'<script src="ficha-150.js?v=a6f0f819"><\/script><script src="passos-150.js?v=c09a1bb1"><\/script><script src="versoes-150.js?v=7c24a55b"><\/script>',
+  150:'<script src="motor-modelo.js?v=7c4b7ef3"><\/script><script src="textos-pecas.js?v=feaf115e"><\/script>'+(MOTO.carburador?'<script src="textos-injecao-ks.js?v=9006ec3f"><\/script>':'<script src="textos-injecao.js?v=5fc7457c"><\/script>')+'<script src="ficha-150.js?v=a6f0f819"><\/script><script src="passos-150.js?v=c09a1bb1"><\/script><script src="versoes-150.js?v=c3a80400"><\/script>',
   160:'<script src="motor-modelo-160.js?v=7e138c3a"><\/script><script src="textos-pecas-160.js?v=bd5fb0b1"><\/script><script src="textos-injecao-160.js?v=f3ce9903"><\/script><script src="ficha-160.js?v=2a1f4928"><\/script><script src="passos-160.js?v=7fef558b"><\/script>',
   2008:'<script src="motor-modelo-2008.js?v=4bbb0297"><\/script><script src="textos-pecas-2008.js?v=194d9678"><\/script><script src="textos-injecao-2008.js?v=1f7f77e0"><\/script><script src="ficha-2008.js?v=d8d5ee4b"><\/script><script src="passos-2008.js?v=91ddda9a"><\/script>',
   2009:'<script src="motor-modelo-2009.js?v=4448045c"><\/script><script src="textos-pecas-2009.js?v=33de807d"><\/script><script src="textos-injecao-2009.js?v=c4be4e80"><\/script><script src="ficha-2009.js?v=fe7cb48d"><\/script><script src="passos-2009.js?v=647d1d16"><\/script>'
-}[MOTO.id]+'<script src="nomes.js?v=0ae86b05"><\/script><script src="injecao-painel.js?v=9757b5b2"><\/script>'+(MOTO.id<150||MOTO.carburador?'<script src="alimentacao.js?v=c043e49a"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=d8986297"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=2f4d6a49"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=29d1383e"><\/script><script src="treino-achar.js?v=f1b4c7a4"><\/script><script src="treino.js?v=f3a5426f"><\/script><script src="textos-diagnostico.js?v=60d14b4d"><\/script><script src="diagnostico.js?v=b9995c6d"><\/script><script src="trocas.js?v=9df1d6b1"><\/script><script src="cliente.js?v=2c6098d9"><\/script><script src="passo.js?v=f879309b"><\/script><script src="ficha.js?v=3304015b"><\/script><script src="desmonta.js?v=fc71b08d"><\/script><script src="explode.js?v=21478243"><\/script><script src="queima.js?v=077eded7"><\/script><script src="app.js?v=517333f1"><\/script><script src="comandos.js?v=8ec49a81"><\/script>');
+}[MOTO.id]+'<script src="nomes.js?v=405db1ec"><\/script><script src="injecao-painel.js?v=9757b5b2"><\/script>'+(MOTO.id<150||MOTO.carburador?'<script src="alimentacao.js?v=c043e49a"><\/script>':'<script src="injecao-modelo.js?v=ebd97a10"><\/script><script src="injecao.js?v=d8986297"><\/script>')+'<script src="som.js?v=f08b12d6"><\/script><script src="realismo.js?v=af2d7bcf"><\/script><script src="locais-pecas.js?v=55aa5ade"><\/script><script src="edicoes.js?v=774829ce"><\/script><script src="treino-conteudo.js?v=29d1383e"><\/script><script src="treino-achar.js?v=f1b4c7a4"><\/script><script src="treino.js?v=f3a5426f"><\/script><script src="textos-diagnostico.js?v=60d14b4d"><\/script><script src="diagnostico.js?v=0d441733"><\/script><script src="trocas.js?v=9df1d6b1"><\/script><script src="cliente.js?v=e143a015"><\/script><script src="passo.js?v=accc115e"><\/script><script src="ficha.js?v=3304015b"><\/script><script src="desmonta.js?v=fc71b08d"><\/script><script src="explode.js?v=3f8dc5a0"><\/script><script src="queima.js?v=077eded7"><\/script><script src="app.js?v=1f51a4c7"><\/script><script src="comandos.js?v=8ec49a81"><\/script>');
 </script>
 </body>
 </html>
