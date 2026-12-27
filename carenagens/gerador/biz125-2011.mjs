@@ -30,6 +30,6 @@ poe('paraf_interna','preto',B.parafusosInterna(),34);
 pecas.push(solta('r_miolo_farol','preto_fosco',caixa([866,990,0],[44,48,340],10),40));
 pecas.push(solta('r_coluna','preto_fosco',B.coluna(),40));
 par('r_fundo_rabeta','preto_fosco',B.fundoRabeta(),40);poe('r_farol_borda','preto',B.bordaFarol(),50);par('r_pisca_borda','preto',B.bordaPisca(),50);
-par('capa_quadro','fosco',B.capaQuadro(),30);
+poe('capa_quadro_d','fosco',B.capaQuadro(),30);poe('capa_quadro_e','fosco',B.capaQuadro(1).espelhada(),30);
 pecas.push(...restoBiz({poe:solta,sem:/^(moldura_tecla|botao)/}));
 await grava('biz125-2011',pecas,/^(tampa_lateral|escudo$)/,true);
