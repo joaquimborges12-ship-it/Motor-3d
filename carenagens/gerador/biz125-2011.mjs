@@ -9,7 +9,7 @@ poe('escudo','pintura',B.escudo(),30);
 par('r_pisca_lente','vidro',B.pisca(),50);
 par('r_pisca_fundo','refletor_pisca_biz11',B.fundoPisca(.012,.985),20);
 poe('protetor','fosco',B.protetor(),30);
-poe('chave','preto',B.chaveBiz(),34);poe('rasgos_protetor','furo',B.rasgosProtetor());poe('gancho','fosco',B.ganchoProtetor(),40);poe('paraf_protetor','preto',B.parafProtetor(),34);
+poe('chave','preto',B.chaveBiz(),34);poe('gancho','fosco',B.ganchoProtetor(),40);poe('paraf_protetor','preto',B.parafProtetor(),34);
 poe('interna','fosco',B.interna(),30);
 poe('capa_farol_es','bico',B.capaFarol(),30);poe('capa_farol_ex','bico',B.capaFarol(true),30);
 poe('r_farol_lente','vidro',B.lenteFarol(),50);
