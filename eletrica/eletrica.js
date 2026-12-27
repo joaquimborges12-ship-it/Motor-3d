@@ -13,7 +13,7 @@ if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#
   cartoesDaEletrica($('#troca .fila'),{atual:moto});
   b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
 
-let D,peca,con,fio,emenda,circuitos,cena,nomes,versaoVista='';
+let D,peca,con,fio,emenda,circuitos,cena,nomes,versaoVista=null;
 const NOME_COR={azul_claro:'azul claro',verde_claro:'verde claro'},nomeCor=c=>NOME_COR[c]||c,maiuscula=t=>t[0].toUpperCase()+t.slice(1);
 /* Quando o manual não diz a cor (cor_estimada), a tela não inventa uma: mostra o que o fio é */
 const semCor=f=>f.grosso?'Cabo grosso':'Fio sem cor no manual',corDoFio=f=>f.cor_estimada?semCor(f):maiuscula(nomeCor(f.cores[0]))+(f.cores[1]?' com listra '+nomeCor(f.cores[1]).replace(/o$/,'a'):'');
@@ -124,14 +124,19 @@ function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=
   else telaLista();
   if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.062:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
   if(chave)painel.querySelector(`[data-${chave[0]}="${chave[1]}"]`)?.focus({preventScroll:true});
-  if(!versaoVista&&(b||c))requestAnimationFrame(()=>(painel.querySelector('.este,[data-teste][aria-expanded=true]'))?.scrollIntoView({block:pequena.matches?'start':'center'}));
-  if(!mesma){painel.scrollTop=0;if(pequena.matches&&versaoVista)scrollTo(0,0)}
+  /* outra camada abre do começo; a lista de circuitos volta para onde estava */
+  if(!mesma){const y=a?0:lugarLista;painel.scrollTop=y;if(pequena.matches&&versaoVista!==null)scrollTo(0,y)}
+  if(b)aVista();
   versaoVista=a+(b==='testes'?'/t':'')}
+/* O item aberto muda de lugar quando o de cima fecha: traz para a vista, sem passar por baixo do 3D, que no celular fica preso no alto */
+let lugarLista=0;
+function aVista(){const e=painel.querySelector('.este,.pinos [aria-pressed=true]')||painel.querySelector('[data-teste][aria-expanded=true]')?.closest('.teste');if(!e)return;const r=e.getBoundingClientRect(),cel=pequena.matches,alto=(cel?palco:painel).getBoundingClientRect()[cel?'bottom':'top']+10,baixo=cel?innerHeight:painel.getBoundingClientRect().bottom,anda=r.top<alto?r.top-alto:Math.max(0,Math.min(r.top-alto,r.bottom+12-baixo));
+  if(anda)(cel?window:painel).scrollBy(0,anda)}
 /* No computador sobra espaço dos lados para os nomes */
 const folga=a=>!a?1.06:a.longe?1.45:a.nomes?.length>1&&!pequena.matches?1.7:1.25;
 let ultimo=null,ultimoLado=null,fundos=0;
 /* Trocar de item na mesma camada não cria mais um passo para a volta do navegador */
-function vai(h,troca){if('#'+h===location.hash)return;if(troca)history.replaceState(history.state,'','#'+h);else{history.pushState({n:++fundos},'','#'+h)}mostra()}
+function vai(h,troca){if('#'+h===location.hash)return;if(!alvoDe()[0])lugarLista=pequena.matches?scrollY:painel.scrollTop;if(troca)history.replaceState(history.state,'','#'+h);else{history.pushState({n:++fundos},'','#'+h)}mostra()}
 addEventListener('popstate',()=>{fundos=history.state?.n||0;if(cena)mostra()});
 painel.addEventListener('click',e=>{const b=e.target.closest('button,a[href^="#"]');if(!b)return;const [a,x]=alvoDe();
   if(b.matches('a')){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();return vai(b.hash.slice(1))}
@@ -144,7 +149,7 @@ painel.addEventListener('click',e=>{const b=e.target.closest('button,a[href^="#"
 function tocou(t){const [a,b]=alvoDe(),c=circuitos.find(x=>x.id===a);
   if(!t){if(c&&b&&b!=='testes')vai(a,true);return}
   const id=t.peca||t.fios[0];
-  if(c){const it=itemDe(c,id);if(it){vai(a+'/'+(it.peca||it.fio),true);painel.querySelector('.este')?.scrollIntoView({block:'nearest',behavior:'smooth'});return}if(con.has(id))return vai(id);return}
+  if(c){const it=itemDe(c,id);if(it)return vai(a+'/'+(it.peca||it.fio),true);if(con.has(id))return vai(id);return}
   if(con.has(id)||id===D.modulo?.componente&&temModulo())return vai(con.has(id)?id:'modulo');
   vai('ver/'+(t.fios?t.fios.slice(0,12).join(','):id),a==='ver')}
 $('#fundo').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of e.currentTarget.children)x.setAttribute('aria-pressed',x===b);cena.mostraFundo(b.dataset.fundo==='1')};

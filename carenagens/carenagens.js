@@ -322,7 +322,7 @@ function pinta(id){const c=CORES.find(x=>x.id===id)||CORES[0];est.cor=c.id;for(c
   copias.forEach(([o,n])=>{n.color.copy(o.color);n.roughness=o.roughness;n.metalness=o.metalness;n.clearcoat=o.clearcoat;n.clearcoatRoughness=o.clearcoatRoughness});lonas.forEach(f=>f(c));const pr=c.balanca==='preta';M.balanca.color.set(pr?'#17181a':'#b9bcbe');M.balanca.metalness=pr?.2:.9;M.canela_pop.color.set(c.novo?'#17181a':'#b4b8bb');M.canela_pop.metalness=c.novo?.2:.85;for(const m of alvo){const v=/_v(16|25)$/.exec(m.name);if(v)m.layers.set((v[1]==='25')===!!c.novo?0:1);/* peça que mudou no meio do grupo: _a1618 só aparece nas cores de 2016 a 2018 */const w=/_a(\d\d)(\d\d)(?:_[de])?$/.exec(m.name);if(w)m.layers.set(c.ano>=2000+ +w[1]&&c.ano<=2000+ +w[2]?0:1)}if(M.escape_pop){const e=c.escape==='cromado';M.escape_pop.color.set(e?'#e6e9eb':'#17181a');M.escape_pop.metalness=e?1:0;M.escape_pop.roughness=e?.12:.5}M.roda.color.set(c.roda||'#0d0e0f');M.plastico_cor.color.set(c.corProtetor||'#1b1d1f');M.carbono.color.set(c.corCapaTras||'#1f2123');M.visor_biz06.map=M.visor_biz06['mapa_'+(c.painel||'claro')];M.mola_preta.color.set(c.mola||'#141516');M.motor_escuro.color.set(c.motor||'#2b2d2f');M.motor_escuro.metalness=c.motor?.85:.45;const g=iguais(c);raiz.querySelectorAll('#cores button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cor===g[0].id));
   /* versões que mudam peças: _es e _ex seguem o freio da cor (versao); _pa e _pb seguem o protetor de pernas (protetor) */
   for(const m of alvo){const v=/_(es|ex|pa|pb)$/.exec(m.name),q=v&&(v[1][0]==='p'?c.protetor:c.versao);if(v)m.userData.fora=!!q&&q!==v[1];if(v)m.visible=!m.userData.fora}sombra=true;
-  const anos=$('#cor-anos');anos.hidden=!g[1];anos.innerHTML=g[1]?g.map(x=>`<button data-cor="${x.id}" aria-pressed="${x===c}" aria-label="${semAno(x)}, adesivo de ${anoDa(x)}">${anoDa(x)}</button>`).join(''):'';if(est.sel)ficha();pede=true}
+  botoesDeAno(g,c);if(est.sel)ficha();pede=true}
 /* Conjunto desmontado: mostra só as peças de um grupo, separadas na ordem em que saem */
 const volta=document.createElement('button');volta.id='volta-moto';volta.type='button';volta.textContent='Voltar para a moto inteira';volta.hidden=true;volta.onclick=()=>{foca(null);enquadra(tudo(),VISTAS.tres)};palco.append(volta);
 function foca(g){if(est.foco===g)return;est.foco=g;const ms=new Set(g?itens.filter(i=>i.grupo===g).flatMap(i=>i.ms):[]);
@@ -372,9 +372,11 @@ orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>an
 /* ---------- Botões ---------- */
 $('#lista').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.grupo){foca(est.foco===b.dataset.grupo?null:b.dataset.grupo);if(!est.foco)enquadra(tudo(),VISTAS.tres);if(pequena.matches)palco.scrollIntoView({block:'start',behavior:'smooth'})}else if(b?.dataset.id){if(pequena.matches)lugar=scrollY;escolhe(itens.find(i=>i.chave===b.dataset.id),true);if(pequena.matches)palco.scrollIntoView({block:'start'})}};
 // Ao trocar de cor, fica no mesmo ano quando a cor nova também tem esse ano
-$('#cores').onclick=e=>{const b=e.target.closest('button');if(!b)return;const ano=anoDa(CORES.find(c=>c.id===est.cor)),g=iguais(CORES.find(c=>c.id===b.dataset.cor));pinta((g.find(c=>anoDa(c)===ano)||g[0]).id)};
-$('#cor-anos').onclick=e=>{const id=e.target.dataset.cor;if(id){pinta(id);$('#cor-anos [aria-pressed=true]').focus()}};
+$('#cores').onclick=e=>{const b=e.target.closest('button');if(!b||!alvo.length)return;const ano=anoDa(CORES.find(c=>c.id===est.cor)),g=iguais(CORES.find(c=>c.id===b.dataset.cor));pinta((g.find(c=>anoDa(c)===ano)||g[0]).id)};
+$('#cor-anos').onclick=e=>{const id=e.target.dataset.cor;if(id&&alvo.length){pinta(id);$('#cor-anos [aria-pressed=true]').focus()}};
 /* ---------- Troca de moto ---------- */
+function botoesDeCor(){$('#cores').innerHTML=CORES.filter(c=>iguais(c)[0]===c).map(c=>{const n=iguais(c)[1]?semAno(c):c.nome;return `<button data-cor="${c.id}" title="${n}" aria-label="${n}"><i style="background:${c.bola2?`linear-gradient(135deg,${c.bola} 50%,${c.bola2} 50%)`:c.bola}"></i></button>`}).join('')}
+function botoesDeAno(g,c){const anos=$('#cor-anos');anos.hidden=!g[1];anos.innerHTML=g[1]?g.map(x=>`<button data-cor="${x.id}" aria-pressed="${x===c}" aria-label="${semAno(x)}, adesivo de ${anoDa(x)}">${anoDa(x)}</button>`).join(''):''}
 const pega=id=>window.CARENAGENS?.[id]?Promise.resolve():new Promise((ok,erro)=>{const s=document.createElement('script');s.src=(window.VERSAO_MODELO||(i=>i+'.js'))(id);s.onload=ok;s.onerror=()=>{s.remove();erro()};document.head.append(s)});
 let pedido=0,pedida='';
 /* O nome na barra de cima muda já no toque, antes de a moto carregar (fluidez.js) */
@@ -383,6 +385,8 @@ async function troca(id){
   const m=MODELOS.find(x=>x.id===id),n=++pedido;pedida=id;[est.moto,[est.ano]]=Object.entries(m.anos)[0];nomeia(m);
   if(m===mod&&alvo.length){$('#espera').hidden=true;ficha();return}
   $('#espera').hidden=false;$('#espera').textContent='Carregando a moto…';
+  /* Na primeira moto as cores já aparecem durante a espera, para a página não descer quando o 3D chega */
+  if(!alvo.length){CORES=m.cores;botoesDeCor();botoesDeAno(iguais(CORES[0]),CORES[0])}
   try{await pega(m.id)}catch{if(n===pedido){$('#espera').textContent='Não carregou. Confira a internet e escolha a moto outra vez.';if(alvo.length){pedida=mod.id;nomeia(mod)}}return}
   if(n!==pedido)return;const peca=est.sel?.chave;foca(null);escolhe(null);marcadas=new Set();mod=m;CORES=m.cores;poeBranca(false);monta(m);$('#espera').hidden=true;const previa=$('#previa');if(previa)previa.hidden=true;
   /* fica guardado só o arquivo da moto aberta: são 6 MB cada, e o navegador do celular fecha a página quando a memória acaba. Voltando a uma moto, ele vem do que o navegador guardou */
@@ -391,7 +395,7 @@ async function troca(id){
   /* Cada grupo abre e fecha, e os conjuntos têm o botão de ver desmontado */
   const inteira=m.pecas.some(p=>p.conjunto),bts=g=>itens.filter(i=>i.grupo===g).map(i=>`<div class="linha"><button data-id="${i.chave}">${i.nomeLado}</button><button class="mais" data-mais="${i.chave}" aria-label="Colocar no orçamento: ${i.nomeLado}"></button></div>`).join('');
   $('#lista').innerHTML=[...new Set(m.pecas.map(p=>p.grupo))].map(g=>{const c=m.pecas.find(p=>p.grupo===g).conjunto;const n=itens.filter(i=>i.grupo===g).length;return `<details name="grupo"><summary>${c||!inteira||g==='Tanque e banco'?g:'Carenagens, '+g.toLowerCase()}<span>${n} ${n===1?'peça':'peças'}</span></summary>${c?`<button class="desmonta" data-grupo="${g}" aria-pressed="false">${c}</button>`:''}${bts(g)}</details>`}).join('');
-  $('#cores').innerHTML=CORES.filter(c=>iguais(c)[0]===c).map(c=>{const n=iguais(c)[1]?semAno(c):c.nome;return `<button data-cor="${c.id}" title="${n}" aria-label="${n}"><i style="background:${c.bola2?`linear-gradient(135deg,${c.bola} 50%,${c.bola2} 50%)`:c.bola}"></i></button>`}).join('');
+  botoesDeCor();
   const cor0=est.cor;pinta(CORES.some(c=>c.id===cor0)?cor0:CORES[0].id);abre();moto.updateMatrixWorld(true);enquadra(tudo(),primeira?VISTAS.tres:null,1.05,true);primeira=false;
   escolhe(itens.find(i=>i.chave===peca)||null);sombra=true;pede=true}
 let primeira=true;

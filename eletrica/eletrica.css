@@ -113,7 +113,6 @@ dt{color:var(--tinta2)}
   .recentrar span{display:none}
   .ponta{width:22px;height:66px;margin:18px 0 0 3px;transform-origin:11px 66px}
   .pinos div{grid-template-columns:repeat(var(--n),minmax(0,44px));gap:3px}
-  .caminho li,.teste button{scroll-margin-top:calc(max(56svh,300px) + 10px)}
 }
 /* Celular deitado: o 3D à esquerda, na altura toda, e o painel à direita, rolando sozinho */
 @media (max-height:480px) and (min-width:560px) and (orientation:landscape){
@@ -124,6 +123,5 @@ dt{color:var(--tinta2)}
   .recentrar{right:4px;top:4px;bottom:auto;display:grid;place-items:center;width:44px;padding:0}
   .recentrar svg{display:block}
   .recentrar span{display:none}
-  .caminho li,.teste button{scroll-margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
