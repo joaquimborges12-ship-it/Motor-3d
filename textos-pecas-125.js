@@ -262,6 +262,7 @@ window.PECAS=[
 {conjunto:'Alternador e ignição',itens:[
  {n:'Rotor do alternador',ids:'rotor',t:'Gira com o virabrequim e leva os ímãs que geram eletricidade. O peso dele também deixa o motor mais suave.'},
  {n:'Porca do rotor',ids:'porca_rotor',t:'Prende o rotor na ponta do virabrequim. Aperto do manual: 64 N.m.'},
+ {n:'Arruela da porca do rotor',ids:'arruela_rotor',t:'Fica entre a porca e o volante.'},
  {n:'Estator do alternador',ids:'estator',t:'Bobinas de cobre paradas. Os ímãs giram em volta e geram a eletricidade da moto.'},
  {n:'Parafusos do estator',ids:'paraf_estator',q:2,t:'Prendem o estator na tampa esquerda. Aperto do manual: 10 N.m.'},
  {n:'Chicote do alternador',ids:'chicote_alternador',t:'Fios que saem do alternador e do sensor CKP. A borracha veda a passagem na tampa.'},

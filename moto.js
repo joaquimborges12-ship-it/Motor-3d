@@ -26,7 +26,7 @@ const MOTOS={
   cambio4:{garfos:{engate_m:[0,0,3.6,0,-3.6],engate_c:[0,3.6,0,-3.6,0]},deslizam:{desliza_motora3:'engate_m',desliza_movida2:'engate_c'},
     livres:{1:'movida',2:'motora',3:'movida',4:'motora'},
     kick:12/22,engata:2.1},
-  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
+  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo parafusos_suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
   fica:'',cambio:'',
   aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
   textos:{
@@ -49,7 +49,7 @@ const MOTOS={
   cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
     livres:{1:'movida',2:'motora',3:'motora',4:'movida'},
     kick:13/23,engata:-2.1},
-  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_pinhao parafusos_pinhao tampao_30 oring_30 tampao_14 oring_14 parafuso_tampa1 borracha_tampa1 parafuso_tampa2 borracha_tampa2 parafuso_lat1 parafuso_lat2 abracadeira_eot protetor_eot paraf_protetor_eot arruela_eot protetor_o2 paraf_protetor_o2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',
+  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo parafusos_suporte_cabo tampa_pinhao parafusos_pinhao tampao_30 oring_30 tampao_14 oring_14 parafuso_tampa1 borracha_tampa1 parafuso_tampa2 borracha_tampa2 parafuso_lat1 parafuso_lat2 abracadeira_eot protetor_eot paraf_protetor_eot arruela_eot protetor_o2 paraf_protetor_o2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',
   fica:'',cambio:'',
   aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador e bico'},
   textos:{
