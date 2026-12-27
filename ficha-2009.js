@@ -38,7 +38,7 @@ placa_rol1:{"a": [["Parafusos da placa do rolamento (2)", "12 N.m (1,2 kgf.m)"]]
 placa_empuxo:{"a": [["Parafuso do pino de encosto", "10 N.m (1,0 kgf.m)"]], "o": ["Passe trava química na rosca."]},
 pino_empuxo:{"a": [["Parafuso do pino de encosto", "10 N.m (1,0 kgf.m)"]], "o": ["Passe trava química na rosca."]},
 placas_rol_vira:{"a": [["Parafusos das placas de retenção (3)", "12 N.m (1,2 kgf.m)"]]},
-bomba_oleo:{"a": [["Parafuso da tampa da bomba", "3,0 N.m (0,3 kgf.m)"]]},
+parafuso_tampa_bomba:{"a":[["Parafuso da tampa da bomba", "3,0 N.m (0,3 kgf.m)"]]},
 rotor_interno:{"m": [["Folga entre os rotores", "0,15 mm", "0,20 mm"]]},
 rotor_externo:{"m": [["Folga entre os rotores", "0,15 mm", "0,20 mm"], ["Folga entre o rotor externo e a carcaça da bomba", "0,18 a 0,23 mm", "0,28 mm"], ["Folga entre os rotores e a face da bomba", "0,05 a 0,10 mm", "0,15 mm"]]},
 tampa_filtro:{"a": [["Parafusos da tampa do filtro (3)", "4,0 N.m (0,4 kgf.m)"]]},
