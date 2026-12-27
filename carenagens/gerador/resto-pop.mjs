@@ -156,7 +156,8 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
     pecasMotor=pecasMotor.map(p=>TOPO.test(p.id)?{...p,id:p.id+'_v16'}:p);
     pecasMotor.push(...[...motorDeFora(G.motor[0],G.motor[1],'motor-modelo-100.js',{tira:/^pedal/,mat:matMotor}).filter(p=>/_(tampa_dir|parafusos_tampa_dir)$/.test(p.id)),...motorDeFora(G.motor[0],G.motor[1],'motor-modelo-125.js',{so:/^motor_partida/,mat:()=>'fundido_liso'})].map(p=>({...p,id:p.id+'_v25'})));
     topoMotor(G.motor).forEach(([id,...p])=>poe('r_'+id+'_v25',...p));
-    poe('r_motor_tampa_lisa_v25','fundido_liso',torno([G.motor[0],G.motor[1],-138],[0,0,-1],[[58,-10],[58,3],[55,8],[46,11],[34,12.5],[32,11.5],[30,12],[0,12.6]],72),30)}
+    {const [x,y]=G.motor,K=[0,0,-1],o=[x,y,-138];poe('r_motor_tampa_lisa_v25','fundido_liso',J(torno(o,K,[[58,-10],[58,0],[56.5,5],[52,10],[45,13.5],[38,15],[36.6,14.6],[36,11.6],[21,11.2],[20.4,10.6],[20.4,8]],80),torno([x+15,y+33,-138],K,[[16.5,0],[14.5,12],[13,20],[12.4,21],[10,21],[9.6,15],[0,15]],40)),30);
+      poe('r_motor_tampa_centro_v25','aco_escuro',torno(o,K,[[20,8],[20,11.6],[19.2,12.4],[0,12.4]],60),30);poe('r_motor_tampa_sextavado_v25','furo',torno([x,y,-150.4],K,[[6,0],[6,.3],[0,.3]],6),30);poe('r_motor_tampa_bujao_v25','zinco',parafuso([x+15,y+33,-153],K,5,4),30)}}
 
   /* ---------- Escapamento com o protetor de dois rasgos ---------- */
   const v16=novo?'_v16':'';
@@ -167,9 +168,12 @@ export function restoPop({poe,combi=true,mBanco='banco',protetor=true,novo=false
       em=(u,g,f)=>{const p=X(u),r=R(u)+f;return [p[0]+r*Math.sin(g)*.13,p[1]+r*Math.sin(g),p[2]+r*Math.cos(g)*.95]};
     const f=X(735),G=Math.PI/180;
     add('escape_v25','escape_pop',J(grade((s,t)=>em(mix(140,735,s),t*TAU,0),60,40,{tampa:true}),torno(X(140),[-.99,.12,0],[[52,-3],[52,2],[47,8],[34,14],[18,16],[18,4],[0,4]],40),torno(X(440),[.985,-.17,0],[[47,-3],[51,-2],[51,2],[47,3]],40),
-      tubo([f,[600,132,106],[640,132,92],[668,138,78]],16,{lados:24,passo:8}),tubo(aneis([660,137,80],[868,150,34],8),q=>curva([[0,16],[.1,22],[.17,29],[.8,29],[.88,25],[.95,16],[1,7]])(q),{lados:32,passo:99}),
-      placa([[842,132],[872,136],[912,152,1],[914,158,1],[880,164],[846,162]],28,38,{passo:12,ch:2}),
-      tubo([[838,150,42],[836,176,24],[826,206,6],[821,236,0]],13,{lados:20,passo:6})),44);
+      tubo([f,[600,132,106],[640,132,92],[668,138,78]],16,{lados:24,passo:8}),...(()=>{ /* pela foto 09-motor-e-saia-2025: o cano desce do cabeçote, faz a curva para a frente e entra num bico chato, que volta para a panela; o bico tem uma emenda em volta */
+        const A=[660,137,80],B=[862,152,-12],pan=tubo(aneis(A,B,24),q=>curva([[0,16],[.04,17],[.2,27],[.225,29],[.25,28.4],[.27,29],[.86,29],[.885,27.6],[1,15]])(q),{lados:44,passo:99}),
+          H=curva([[848,9],[856,13.5],[870,14],[890,12.5],[906,9.5],[914,5.5],[917,1]]),W=curva([[848,14],[858,28],[872,33],[892,31],[906,25],[914,16],[917,3]]),Z=curva([[848,-10],[866,5],[917,6]]),
+          bico=grade((u,t)=>{const x=917-69*(1-u)**1.6,g=t*TAU,c=Math.cos(g),d=Math.sin(g);return [x,152+H(x)*Math.sign(d)*Math.abs(d)**.8,Z(x)+W(x)*Math.sign(c)*Math.abs(c)**.8]},34,48),
+          borda=grade((u,t)=>{const x=mix(862,919,u),k=t*4,w=W(Math.min(917,x))+2.6;return [x,152+(k<1||k>3?-1.3:1.3),Z(Math.min(917,x))+(k<2&&k>=1||k<1?1:-1)*0+mix(-w,w,k<1?k:k<2?1:k<3?3-k:0)]},26,4);
+        return [pan,bico,borda,tubo([[821,236,0],[821,216,1],[823,197,10],[830,178,22],[843,163,27],[858,155,25],[876,152,20]],13,{lados:26,passo:4}),torno([866,153.4,22],uni([1,-.12,-.2]),[[13,-3],[15.4,-2],[15.4,2],[13,3]],28)]})()),44);
     /* protetor, com o contorno da peça solta (61, original): x de trás para a frente e v de baixo para cima, em mm de foto. Lado plano, quina e aba de cima virada para dentro,
        recorte no meio da borda de cima, ponta que passa por cima do abafador atrás e uma ponteira separada na frente */
     const E=.9,ln=l=>x=>{let i=0;while(i<l.length-2&&l[i+1][0]<x)i++;return mix(l[i][1],l[i+1][1],lim((x-l[i][0])/(l[i+1][0]-l[i][0])))},
