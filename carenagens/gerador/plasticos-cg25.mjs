@@ -21,7 +21,8 @@ export function capaCentral(){
   const f=fio(['sn','t1','t2','pk','t4','fk'].map(k=>T[k])),b=[0,.12,.25,.4,.54,.68,.84,1].map(f),fr=[[T.y1[0]+2,T.y1[1],T.y1[2]],[T.lt[0]+2,T.lt[1],T.lt[2]]];
   const B=[...b,...fr].map(([x,y,z],i)=>[x+(i>7?2:0),y-1.2,z-1.2]),alt=[-1,3,6,9,9,9,8,7],Z=[.86,.8,.74,.68,.64,.62,.62,.6];
   const a=B.map((p,i)=>i<8?[p[0]+(i>6?6:0),p[1]+alt[i],Math.max(16,p[2]*Z[i])]:[p[0]+(i===8?9:12),p[1]+2,p[2]*.62]),c=a.map((p,i)=>[p[0]+(i>7?4:i>6?2:0),p[1]+(i<8?1:1),0]);
-  return casco({...linhas({c,a,b:B}),vincos:[[seq('a',0,9),2],[['c7','a7','b7'],2.4]],cantos:{b0:9,b9:9,b7:2},nivel:4,espelha:true,aba:7,fora:p=>[p[0]-670,p[1]-790,0]});
+  const d=B.map((p,i)=>i<8?[p[0],p[1]-9,p[2]+7]:[p[0]-6,p[1]-1,p[2]+7]); // continua por baixo da capa pintada, para não abrir fresta
+  return casco({...linhas({c,a,b:B,d}),vincos:[[seq('a',0,9),2],[['c7','a7','b7'],2.4]],cantos:{b0:9,b9:9,b7:2,d0:9,d9:9},nivel:4,espelha:true,aba:7,fora:p=>[p[0]-670,p[1]-790,0]});
 }
 
 /* ---------- Asa: uma lâmina só, com a haste em cima, a dobra que vai até a ponta e a face de baixo ---------- */
@@ -60,9 +61,9 @@ export function gradeAba(add){
 export function plasticosCG25({poe,par}){
   const velhas=/^(capa_tanque|capa_central|aba|aba_boca|aba_interna|lateral_farol|bolha|tampa_lateral|tampa_lateral_b|rabeta|rabeta_central)$/,so=f=>(id,...r)=>velhas.test(id)?null:f(id,...r);
   V.plasticosTitan2025({poe:so(poe),par:so(par)});
-  par('capa_tanque','tanque',capaTanque(),40);poe('capa_central','fosco',capaCentral(),40);
+  par('capa_tanque','tanque',capaTanque(),14);poe('capa_central','fosco',capaCentral(),40);
   par('aba','pintura',abaExterna(),40);par('aba_interna','fosco',abaInterna(),50);par('aba_boca','fosco',bocaAba(),30);
-  par('lateral_farol','bico',lateralFarol(),27);poe('bolha','fosco',visor(),20);
+  par('lateral_farol','bico',lateralFarol(),27);poe('bolha','fosco',visor(),12);
   par('tampa_lateral','lateral',tampaLateralA(),16);par('tampa_lateral_b','textura_cg',tampaLateralB(),16);
   par('rabeta','rabeta',T25.rabeta(),34);poe('rabeta_central','fosco',T25.rabetaCentral(),34);par('fundo_bolso','fosco',T25.fundoBolso(),34);
 }

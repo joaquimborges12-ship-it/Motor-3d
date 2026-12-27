@@ -37,7 +37,7 @@ export function lente(){
 /* faixa entre duas linhas, com frisos finos atravessados */
 const faixa=(f,g,n,fundo)=>grade((s,t)=>{const a=f(t),b=g(t),o=fundo*2*Math.abs((t*n)%1-.5);return [mix(a[0],b[0],s)-o,mix(a[1],b[1],s),mix(a[2],b[2],s)]},1,n*2);
 /* concha do LED: funda no meio, com gomos em pé que acompanham a curva */
-const concha=(y0,y1,z0,z1,d,f,n)=>grade((s,t)=>{const y=mix(y0(t),y1(t),s),z=mix(z0(s),z1(s),t),q=(1-(2*t-1)**2)*(1-(1.5*s-.6)**2),o=n?1.5*Math.abs(((t+.16*Math.sin(s*2.6))*n+9)%1-.5)*2:0;return naLente(y,z,d+f*q+o*Math.min(1,q*4))},16,Math.max(20,n*4));
+const concha=(y0,y1,z0,z1,d,f,n,N=naLente)=>grade((s,t)=>{const y=mix(y0(t),y1(t),s),z=mix(z0(s),z1(s),t),q=(1-(2*t-1)**2)*(1-(1.5*s-.6)**2),o=n?1.5*Math.abs(((t+.16*Math.sin(s*2.6))*n+9)%1-.5)*2:0;return N(y,z,d+f*q+o*Math.min(1,q*4))},16,Math.max(20,n*4));
 const k=v=>()=>v;
 export function farol(add){
   add('farol_lente','vidro_farol',lente(),50);
@@ -52,29 +52,33 @@ export function farol(add){
   add('farol_borracha','preto_brilho',b,30);
   /* fundo escuro */
   const larg=curva([[768,18],[786,36],[812,50],[826,53],[836,49],[862,76],[885,88],[910,80]]);
-  add('farol_bandeja','preto_fosco',grade((s,t)=>{const y=mix(768,910,s),z=mix(-1,1,t)*larg(y),d=Math.max(Math.abs(2*t-1),Math.abs(2*s-1));const p=naLente(y,z,mix(48,10,lim((d-.8)/.2)));return p},30,40),40);
+  add('farol_bandeja','prata',grade((s,t)=>{const y=mix(768,910,s),z=mix(-1,1,t)*larg(y),d=Math.max(Math.abs(2*t-1),Math.abs(2*s-1));const p=naLente(y,z,mix(34,7,lim((d-.86)/.14)));return p},30,40),40);
   const cr=new Malha(),esc=new Malha(),luz=new Malha();
+  /* as peças de dentro são desenhadas num molde pequeno e abertas até perto da beira do vidro: em cima acompanham o V do topo, embaixo fecham com a ponta */
+  const abre=(y,z)=>{if(y>836){const v=(y-849)/40,u=z/mix(51,62,v);return [mix(843,887+11*Math.abs(u),v),u*mix(51,79,Math.max(-.1,v))]}const v=(y-787)/35,u=z/mix(31,41,v);return [mix(779,828,v),u*mix(26,47,Math.min(1.02,v*1.15))]};
+  const N=(y,z,d=0)=>naLente(...abre(y,z),d*.75),conchaN=(...a)=>concha(...a,N);
   /* andar de cima: prateleira riscada, duas conchas de cada lado com a fresta escura no meio, e o fio cromado embaixo */
   const topo=t=>{const z=mix(-62,62,t);return [889-(z/62)**2*3,z]};
-  cr.junta(faixa(t=>{const [y,z]=topo(t);return naLente(y,z,13)},t=>{const [y,z]=topo(t);return naLente(y-9,z*.955,20)},58,.9));
-  const base=t=>{const z=mix(-50,50,t);return naLente(849,z,15)};
+  cr.junta(faixa(t=>{const [y,z]=topo(t);return N(y,z,13)},t=>{const [y,z]=topo(t);return N(y-9,z*.955,20)},58,.9));
+  const base=t=>{const z=mix(-50,50,t);return N(849,z,15)};
   cr.junta(tubo([0,.25,.5,.75,1].map(base),.9,{lados:8}));
   for(const s of [1,-1]){
-    cr.junta(faixa(t=>naLente(mix(886,849,t),s*mix(62,51,t),13),t=>naLente(mix(877,851,t),s*mix(58,47.5,t),20),12,.8));
-    cr.junta(concha(k(878),k(851),v=>s*mix(34,31,v),v=>s*mix(58,47.5,v),20,17,7));
-    cr.junta(concha(k(879.5),k(851),v=>s*mix(5,8,v),v=>s*mix(27,26,v),20,19,7));
-    cr.junta(tubo([naLente(865,s*6,19),naLente(865,s*30,19),naLente(865,s*53,18)],.7,{lados:6}));
-    for(const z of [4,28.5,33])cr.junta(tubo([naLente(879,s*z,19),naLente(851,s*(z*.93+1),19)],.6,{lados:6}));
-    esc.junta(concha(k(879),k(851),v=>s*mix(27,26,v),v=>s*mix(34,31,v),23,10,0));
+    cr.junta(faixa(t=>N(mix(886,849,t),s*mix(62,51,t),13),t=>N(mix(877,851,t),s*mix(58,47.5,t),20),12,.8));
+    cr.junta(conchaN(k(878),k(851),v=>s*mix(34,31,v),v=>s*mix(58,47.5,v),20,17,7));
+    cr.junta(conchaN(k(879.5),k(851),v=>s*mix(5,8,v),v=>s*mix(27,26,v),20,19,7));
+    cr.junta(tubo([N(865,s*6,19),N(865,s*30,19),N(865,s*53,18)],.7,{lados:6}));
+    for(const z of [4,28.5,33])cr.junta(tubo([N(879,s*z,19),N(851,s*(z*.93+1),19)],.6,{lados:6}));
+    esc.junta(conchaN(k(879),k(851),v=>s*mix(27,26,v),v=>s*mix(34,31,v),23,10,0));
     /* andar de baixo */
-    cr.junta(faixa(t=>naLente(mix(822,787,t),s*mix(41,31,t),13),t=>naLente(mix(812,789,t),s*mix(31,24,t),19),16,.8));
-    cr.junta(concha(k(812),k(788),v=>s*mix(9,5,v),v=>s*mix(31,24,v),19,17,7));
-    cr.junta(tubo([naLente(800,s*3,18),naLente(800,s*28,18)],.6,{lados:6}));cr.junta(tubo([naLente(812,s*9,18),naLente(788,s*5,18)],.6,{lados:6}));
-    for(const [y,z,w] of [[877.5,46,7],[877.5,16,7],[811,20,6]])luz.junta(grade((a,c)=>naLente(y+a*2.4,s*(z+(c-.5)*2*w),21),1,6));
+    cr.junta(faixa(t=>N(mix(822,787,t),s*mix(41,31,t),13),t=>N(mix(812,789,t),s*mix(31,24,t),19),16,.8));
+    cr.junta(conchaN(k(812),k(788),v=>s*mix(9,5,v),v=>s*mix(31,24,v),19,17,7));
+    cr.junta(tubo([N(800,s*3,18),N(800,s*28,18)],.6,{lados:6}));cr.junta(tubo([N(812,s*9,18),N(788,s*5,18)],.6,{lados:6}));
+    for(const [y,z,w] of [[877.5,46,7],[877.5,16,7],[811,20,6]])luz.junta(grade((a,c)=>N(y+a*2.4,s*(z+(c-.5)*2*w),21),1,6));
   }
-  esc.junta(concha(k(879),k(851),k(-4.5),k(4.5),21,6,0));esc.junta(concha(k(812),k(788),v=>-mix(9,5,v),v=>mix(9,5,v),20,14,0));
-  cr.junta(faixa(t=>{const z=mix(-41,41,t);return naLente(822+2*(1-(z/41)**2),z,13)},t=>{const z=mix(-31,31,t);return naLente(812+2*(1-(z/31)**2),z,19)},38,.9));
-  cr.junta(tubo([naLente(787,-31,14),naLente(786,0,14),naLente(787,31,14)],.9,{lados:8}));
+  esc.junta(conchaN(k(879),k(851),k(-4.5),k(4.5),21,6,0));esc.junta(conchaN(k(812),k(788),v=>-mix(9,5,v),v=>mix(9,5,v),20,14,0));
+  cr.junta(faixa(t=>{const z=mix(-41,41,t);return N(822+2*(1-(z/41)**2),z,13)},t=>{const z=mix(-31,31,t);return N(812+2*(1-(z/31)**2),z,19)},38,.9));
+  cr.junta(tubo([N(787,-31,14),N(786,0,14),N(787,31,14)],.9,{lados:8}));
+  add('farol_divisa','preto_fosco',grade((a,c)=>naLente(mix(842,829.5,a),mix(-50,50,c),9+8*Math.sin(a*Math.PI)),6,30),30);
   add('farol_refletor','cromo',cr,26);add('farol_escuro','preto_brilho',esc,40);add('farol_led','leitoso',luz,30);
 }
 

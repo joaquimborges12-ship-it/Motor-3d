@@ -47,7 +47,7 @@ function selo50(x,u,v,ang,esc,c,esq){x.save();x.translate(u,v);x.rotate(ang);x.s
   const oito=(l,a,b,k)=>[[-l+k,a],[l-k,a],[l,a+k],[l,b-k],[l-k,b],[-l+k,b],[-l,b-k],[-l,a+k]],escudo=g=>[[-22-g,21-g],[22+g,21-g],[22+g,34],[13+g*.6,42+g],[-13-g*.6,42+g],[-22-g,34]];
   if(c.borda)area(x,c.borda,oito(52,-29,31,13));area(x,c.anel,oito(50,-27,29,12));if(c.borda){area(x,c.borda,oito(43,-22,24,10));area(x,c.linha,oito(41.5,-20.5,22.5,9.5))}area(x,c.fundo,oito(39,-18,20,8.5));
   if(c.borda){area(x,c.borda,escudo(4));area(x,c.linha,escudo(2.4))}area(x,c.escudo,escudo(0));
-  const L=(t,a,b,alt,larg,cor,gr,inc,jun)=>{if(c.borda&&cor!==c.letra)letreiro(x,t,a,b,0,alt,larg,c.borda,esq,gr+5/alt,inc,jun);letreiro(x,t,a,b,0,alt,larg,cor,esq,gr,inc,jun)};
+  const L=(t,a,b,alt,larg,cor,gr,inc,jun)=>{if(t!=='50'||c.borda)letreiro(x,t,a,b,0,alt,larg,c.borda||c.fundo,esq,gr+5/alt,inc,jun);letreiro(x,t,a,b,0,alt,larg,cor,esq,gr,inc,jun)};
   L('CG',-21,-20,9.5,48,c.linha,.38,.5,.74);L('50',-31,12,22,66,c.num,.4,.12,.78);L('ANOS',-27,19.5,5.6,58,c.linha,.38,.3,.72);
   x.fillStyle=c.letra;x.font='900 7.8px Arial,Helvetica,sans-serif';x.textAlign='center';x.fillText('BRASIL',0,31.5,36);x.fillText('1976',0,40,22);x.restore()}
 const lados=(x,fn)=>{fn(false);x.save();x.transform(1,0,0,-1,0,1000);fn(true);x.restore()};
@@ -414,15 +414,15 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
   if(t.bronze){area(x,'#1b1a1a',[[360,866],[468,863],[560,822],[678,768],[716,770],[716,778],[678,780],[562,834],[470,876],[360,880]]);area(x,t.bronze,[[360,879],[470,877],[562,835],[680,781],[716,779],[690,796],[620,830],[572,862],[556,882],[546,914],[500,914],[448,900],[364,890]]);fio(x,t.friso,4.2,[[362,871],[468,869],[560,829],[678,774],[716,775]]);
    /* a tira de cima: preta, branca e bronze, fina atrás e larga na frente */
    area(x,'#1b1a1a',[[548,584],[650,578],[764,606],[826,634],[868,676],[862,694],[817,667],[760,630],[652,601]]);
-   area(x,t.bronze,[[552,588],[652,603],[760,632],[817,669],[862,700],[852,722],[806,690],[748,656],[650,622]]);fio(x,t.friso,5,[[552,588],[652,602],[760,632],[817,669],[862,700]]);
+   area(x,t.bronze,[[552,588],[652,603],[760,632],[817,669],[862,700],[866,706],[822,688],[748,658],[650,622]]);fio(x,t.friso,5,[[552,588],[652,602],[760,632],[817,669],[862,700]]);
    /* do lado de baixo do bronze, na ponta: preto e branco; por cima, 50 ANOS no preto interrompe o friso */
-   area(x,'#1b1a1a',[[800,686],[828,703],[854,722],[852,727],[826,708]]);area(x,t.friso,[[801,688.5],[826,707],[852,726],[850,730.5],[824,711.5]]);
-   fio(x,'#1b1a1a',9,[[664,605],[748,627]]);const no=(txt,a,l)=>letreiro(x,txt,a,606+(a-667)*.26,.25,7,l,t.bronze,esq,.34,.3,.76);no('50',esq?717:667,20);no('ANOS',esq?666:692,46);
-   const T='#8c121a';selo50(x,785,704,.24,.6,{anel:T,fundo:c.tanque,escudo:T,linha:T,num:T,letra:c.tanque},esq)}}},
+   area(x,'#1b1a1a',[[806,681.5],[822,687],[866,705],[865,709],[826,693]]);area(x,t.friso,[[829,693.2],[865,708],[863,712.5],[838,702]]);
+   fio(x,'#1b1a1a',9,[[664,605],[748,627]]);const no=(txt,a,l)=>letreiro(x,txt,a,606+(a-667)*.26,.25,7,l,t.bronze,esq,.34,.3,.76);no('50',esq?717:667,20);no('ANOS',esq?666:692,46);x.save();x.translate(705,629);x.rotate(.26);if(esq)x.scale(-1,1);x.fillStyle='#1b1a1a';x.font='italic 900 7.5px Arial,Helvetica,sans-serif';x.textAlign='center';x.fillText('BRASIL 1976',0,0,52);x.restore();
+   const T='#9c1c24';selo50(x,818,713,0,.47,{anel:T,fundo:c.tanque,escudo:T,linha:T,num:T,letra:c.tanque},esq)}}},
  paralama_dianteiro:{mat:'pintura2',area:[1130,120,1520,880],escala:3,desenha(x,c){const p=c.para;if(!p)return;
   lados(x,esq=>{x.save();x.translate(1211,668);x.scale(1,1.46);letreiro(x,'ABS',0,0,1.045,10,46,p.abs,esq,.27,.35,.76);x.restore()});
   if(p.bronze){const T=(cor,a,b)=>area(x,cor,[[1190,500-a],[1392,500-b],[1398,500-b*.6],[1398,500+b*.6],[1392,500+b],[1190,500+a]]);T(p.friso,34,14);T('#1b1a1a',28,10.5);T(p.bronze,23.5,7.6);
-   selo50(x,1252,500,-Math.PI/2,.8,{anel:'#ae1a24',fundo:'#1b1a1a',borda:'#141314',linha:'#eceae6',num:'#8d7b6a',escudo:'#ae1a24',letra:'#141314'},false)}}}},
+   selo50(x,1252,500,-Math.PI/2,.8,{anel:'#bf2830',fundo:'#1b1a1a',borda:'#141314',linha:'#eceae6',num:'#8d7b6a',escudo:'#bf2830',letra:'#141314'},false)}}}},
 'cg160-titan-2022':{
  tampa_lateral:{mat:'lateral',area:[225,355,822,645],escala:5,desenha(x,c,esq){const p=l=>l.map(([a,b])=>[a,1100-b]);
   area(x,c.faixa1,p([[483,667],[640,735],[652,737],[822,702],[822,682],[652,717],[640,715],[514,667]]));risco(x,c.faixa2,4.6,p([[512,661],[528,667.5],[641,711],[652,712.5],[822,678]]));
