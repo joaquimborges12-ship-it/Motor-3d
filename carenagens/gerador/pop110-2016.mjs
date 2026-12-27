@@ -4,7 +4,7 @@ import {lateral,visor,queixo,farol,setas,rabeta,tampaRabeta,paralamaTras,banco,f
 import {painel110,fechaVao,suporteGuidao,cabosGuidao} from './painel-pop110.mjs';
 import {restoPop} from './resto-pop.mjs';
 import {corrige as c} from './foto-pop110.mjs';
-import {lanterna110,FIM_RABETA,FIM_TAMPA} from './lanterna-pop110.mjs';
+import {lanterna110,FIM_RABETA,FIM_TAMPA,rente} from './lanterna-pop110.mjs';
 import {paralamaPop,porCima} from './paralama-pop.mjs';
 import {suave,curva,lim,caixa} from './geo.mjs';
 import {fundo110} from '../../eletrica/gerador/fundo110.mjs';
@@ -13,9 +13,7 @@ par('lateral','pintura',lateral(),13);K('visor','fume',visor(),40);K('queixo','p
 /* A correção geral deixou a traseira larga demais. A meia largura certa vem da foto exata de trás: rabeta por fora, lanterna 91, placa 100 */
 const larguraR=curva([[-300,66],[-250,92],[-190,101],[-100,113],[0,127],[100,132],[200,142],[290,146]]),eraR=curva([[-310,126],[-240,140],[-170,150],[-90,152],[0,150],[80,150],[140,147],[190,130],[280,110]]);
 const justa=p=>{const q=c(p),x=lim(q[0],-300,290),k=Math.min(1,larguraR(x)/eraR(x));return [q[0],q[1],q[2]*k*(1-.5*suave(270,380,q[0]))]};
-/* acha o ponto que, depois da correção, cai no lugar medido */
-const volta=o=>Object.fromEntries(Object.entries(o).map(([k,q])=>{let p=[...q];for(let i=0;i<40;i++){const r=justa(p);p=p.map((v,e)=>v+(q[e]-r[e])*.9)}return [k,p]}));
-par('rabeta','preto',rabeta(volta(FIM_RABETA)).move(justa),34);poe('rabeta_central','preto',tampaRabeta(volta(FIM_TAMPA)).move(justa),34);paralamaTras((id,mat,m,a)=>poe(id,mat,m.move(p=>{const q=c(p);return [q[0]+13*(1-suave(-345,-170,q[0])),q[1],q[2]*.77]}),a));
+par('rabeta','preto',rabeta(FIM_RABETA,justa),34);poe('rabeta_central','preto',tampaRabeta(FIM_TAMPA,justa),34);paralamaTras((id,mat,m,a)=>poe(id,mat,m.move(p=>{const q=c(p);return rente([q[0]+13*(1-suave(-345,-170,q[0])),q[1],q[2]*.77])}),a));
 lanterna110(poe);setas(poe);painel110((id,...a)=>poe('r_'+id,...a));poe('r_fecha_vao','preto_fosco',fechaVao(),60);{const s=suporteGuidao();poe('r_suporte_guidao','preto',s.corpo,34);poe('r_paraf_guidao','preto_brilho',s.paraf,34)}
 for(const [id,mat,m,a] of fundo110().pecas)if(id==='f_paralama_tras_dentro')K('r_paralama_dentro','preto_fosco',m,a);
 poe('r_fundo_banco','preto',fundoBanco(),36);poe('r_fundo_frente','preto_fosco',caixa([628,588,0],[130,8,128],2),34);poe('r_gancho_banco','preto',ganchoBanco(),36);

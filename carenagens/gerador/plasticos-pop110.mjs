@@ -107,17 +107,19 @@ export function setas(poe){
   seta(poe,'pisca_t',{T:[[-108,690,121],[-107,698,142],[-115,681,180]],M:[[-110,668,119],[-120,668,184]],B:[[-112,648,121],[-113,640,143],[-118,657,180]],b:[-9,0,3],base:p=>[-30,mix(668,p[1],.35),mix(102,p[2],.15)]});
 }
 /* ---------- Rabeta: dois lados pretos com o contorno da lanterna, e a tampa do meio (80110, 80120 e 80115) ---------- */
-export function rabeta(fim={}){
+/* acerto ajusta a gaiola, não a malha pronta: assim as bordas retas e as emendas continuam retas; os pontos de fim já vêm no lugar certo */
+const acerta=(p,fim,acerto)=>{if(acerto)for(const k in p)p[k]=acerto(p[k]);return Object.assign(p,fim)};
+export function rabeta(fim={},acerto){
   const l=(a,k)=>a.map((q,i)=>[k+i,S(...q)]),p=Object.fromEntries([
     ...l([[41,448,66],[110,450,84],[180,468,96],[260,491,102],[360,522,105],[440,551,104],[472,566,103],[527,640,99],[640,712,88],[735,738,82]],'t'),
     ...l([[41,454,69],[112,464,90],[182,488,103],[260,514,108],[360,547,111],[430,576,111],[490,622,109],[548,690,97],[640,734,85],[715,742,78]],'k'),
-    ...l([[42,463,68],[137,540,96],[200,549,100],[270,580,101],[350,609,103],[425,641,104],[472,656,101],[580,741,88],[640,767,76],[702,747,72]],'b'),['m',S(122,497,95)],['g1',S(136,574,96)],['g2',S(200,573,99)],['d1',S(112,449,62)]]),f=[];Object.assign(p,fim);
+    ...l([[42,463,68],[137,540,96],[200,549,100],[270,580,101],[350,609,103],[425,641,104],[472,656,101],[580,741,88],[640,767,76],[702,747,72]],'b'),['m',S(122,497,95)],['g1',S(136,574,96)],['g2',S(200,573,99)],['d1',S(112,449,62)]]),f=[];acerta(p,fim,acerto);
   for(let i=0;i<9;i++){f.push(['t'+i,'t'+(i+1),'k'+(i+1),'k'+i]);if(i)f.push(['k'+i,'k'+(i+1),'b'+(i+1),'b'+i])}f.push(['k0','k1','m','b0'],['k1','b1','m'],['b1','b2','g2','g1'],['t0','d1','t1'],...(p.n0?[['t0','k0','b0','n0']]:[]));
-  return casco({pontos:p,faces:f,vincos:[[seq('k',0,8),1.8],[['b1','b2','b3'],1.2]],cantos:{t0:9,b0:9,n0:9,k0:1.5,m:1.6,b1:2,b8:2,t9:9,b9:9,g1:9,g2:2,d1:9},nivel:3,aba:3,fio:.6,fora:()=>[0,.3,1]});
+  return casco({pontos:p,faces:f,vincos:[[seq('k',0,8),1.8],[['b1','b2','b3'],1.2]],cantos:{t0:9,b0:9,n0:9,k0:1.5,m:fim.m?9:1.6,b1:fim.m?9:2,b8:2,t9:9,b9:9,g1:9,g2:2,d1:9},nivel:3,aba:fim.m?.5:3,fio:fim.m?.3:.6,fora:()=>[0,.3,1]});
 }
-export function tampaRabeta(fim={}){
-  const p=Object.fromEntries([['a0',[40,447,0]],['a1',[41,448,64]],['b0',[72,443,0]],['b1',[74,445,66]],['c0',[118,446,0]],['c1',[118,449,60]],['e0',[41,461,0]],['e1',[42,462,64]]].map(([k,q])=>[k,S(...q)]));Object.assign(p,fim);
-  return casco({pontos:p,faces:[['a0','a1','b1','b0'],['b0','b1','c1','c0'],['a0','a1','e1','e0']],espelha:true,nivel:3,aba:3,fora:()=>[-.3,1,0],cantos:{a1:3,e1:3,c1:9,b1:1},vincos:[[['a0','a1'],2.5],[['b0','b1'],1]]});
+export function tampaRabeta(fim={},acerto){
+  const p=Object.fromEntries([['a0',[40,447,0]],['a1',[41,448,64]],['b0',[72,443,0]],['b1',[74,445,66]],['c0',[118,446,0]],['c1',[118,449,60]],['e0',[41,461,0]],['e1',[42,462,64]]].map(([k,q])=>[k,S(...q)]));acerta(p,fim,acerto);
+  return casco({pontos:p,faces:[['a0','a1','b1','b0'],['b0','b1','c1','c0'],['a0','a1','e1','e0']],espelha:true,nivel:3,aba:fim.b1?.5:3,fio:fim.b1?.3:.9,fora:()=>[-.3,1,0],cantos:{a1:9,e1:9,c1:9,b1:fim.b1?9:1},vincos:[[['a0','a1'],2.5],[['b0','b1'],1]]});
 }
 /* ---------- Banco, com o degrau entre piloto e garupa e o gancho preto embaixo do bico; alça de tubo com quinas ---------- */
 export function banco(){
@@ -132,7 +134,7 @@ export function banco(){
 /* Bandeja preta embaixo do banco: fecha a fresta entre o banco e a rabeta */
 export function fundoBanco(){
   const y=curva([[-222,783],[-190,781],[-98,757],[-16,731],[62,703],[124,679],[215,650]]),w=curva([[-222,50],[-200,70],[-170,90],[-98,117],[0,128],[100,131],[215,132]]);
-  return grade((s,t)=>{const x=mix(-222,215,s),q=2*t-1,a=Math.abs(q),k=lim(a/.8),z=Math.sign(q)*w(x);return a<.8?[x,y(x)-26,z*k*.96]:[x,y(x)-26+34*(a-.8)/.2,z*mix(.96,1,(a-.8)/.2)]},40,20);
+  return grade((s,t)=>{const x=mix(-222,215,s),q=2*t-1,a=Math.abs(q),k=lim(a/.8),z=Math.sign(q)*w(x),sobe=34*lim((x+222)/40);/* a ponta fica escondida debaixo do banco */return a<.8?[x,y(x)-26,z*k*.96]:[x,y(x)-26+sobe*(a-.8)/.2,z*mix(.96,1,(a-.8)/.2)]},40,20);
 }
 export function ganchoBanco(){
   const l=[[560,646],[596,656,1],[606,648],[603,628],[592,617],[570,615],[562,628]];return J(placa(l,-56,56,{passo:12,ch:4}),...LD.flatMap(s=>[0,1,2,3].map(i=>tubo([[567+i*10,646+i*2,57*s],[565+i*10,632,59*s],[569+i*9,619,57*s]],3,{lados:8,passo:5}))));
