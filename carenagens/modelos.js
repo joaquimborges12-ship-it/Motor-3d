@@ -646,7 +646,7 @@ window.MODELOS=[
   {id:'vermelha',nome:'Vermelha, 2016 a 2024',bola:'#d3101b',pintura:'#cf0c18',pintura2:'#cf0c18',banco:ASSENTO,visor110:'#0d0e0f'},
   {id:'preta',nome:'Preta, 2016 a 2024',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1},
   {id:'branca-2025',nome:'Branca, 2025',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f',novo:1,nome25:'#55575a',seta25:'#d2160f',risco25:'#121315',es25:'#f3f3f3',visorBorda:'#d2160f',visorMeio:'#f1f1ef'},
-  {id:'vermelha-2025',nome:'Vermelha, 2025',bola:'#d3101b',pintura:'#d9220e',pintura2:'#d9220e',banco:ASSENTO,visor110:'#0d0e0f',novo:1,nome25:'#17181a',seta25:'#f3f3f3',risco25:'#121315',es25:'#17181a',visorBorda:'#f1f1ef',visorMeio:'#d9220e'},
+  {id:'vermelha-2025',nome:'Vermelha, 2025',bola:'#d3101b',pintura:'#e62d08',pintura2:'#e62d08',banco:ASSENTO,visor110:'#0d0e0f',novo:1,nome25:'#17181a',seta25:'#f3f3f3',risco25:'#121315',es25:'#17181a',visorBorda:'#f1f1ef',visorMeio:'#e62d08'},
   {id:'preta-2025',nome:'Preta, 2025',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1,novo:1,nome25:'#4b4e52',seta25:'#4b4e52',risco25:'#2b2d30',es25:'#e0401c',visorBorda:'#b9bbbf',visorMeio:'#5a5d61'}],
  codigos:{
   lateral:lados('61405','61406',[['2016 a 2024','K62-B00'],['2025','K62-BC0']]),visor:um(['2016 a 2024','61300-K62-BA0ZA']),rabeta:lados('80110','80120',[['2016 a 2025','K62-B00']]),rabeta_central:um(['2016 a 2025','80115-K62-B00'])}},
