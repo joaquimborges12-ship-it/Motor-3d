@@ -27,7 +27,7 @@ export function queixo(){
     x0 1112,693,0; x1 1110,692,34; x2 1108,687,60; x3 1116,703,75; y0 1080,680,0; y1 1080,681,34; y2 1080,680,62; y3 1086,688,88; z0 1034,659,0; z1 1034,660,34; z2 1034,663,66; z3 1033,662,97; k0 985,641,0; k1 978,641,34; k2 978,643,66; k3 977,633,99`);
   const f=[],l=['u','v','w','x','y','z','k'];for(let i=0;i<6;i++)for(let j=0;j<3;j++)f.push([l[i]+j,l[i]+(j+1),l[i+1]+(j+1),l[i+1]+j]);
   const corpo=casco({pontos:p,faces:f,espelha:true,nivel:3,aba:3,fora:()=>[1,.3,0],cantos:{},vincos:[[seq('v',0,3),1.8],[seq('w',0,3),2.4]]});
-  const aba=placa(contorno([[1034,662,1],[978,633],[922,601,1],[901,575],[903,566],[912,552],[938,540],[950,541],[966,558],[1000,592],[1034,634,1]],4),88,94,{ch:1});
+  const aba=placa(contorno([[1034,662,1],[978,633],[946,616],[940,606],[950,596],[975,588],[1003,600],[1034,634,1]],4),88,94,{ch:1});
   return J(corpo,aba,aba.espelhada());
 }
 /* ---------- Farol: lados encostados na borda das laterais, quina na ponta delas e base larga e redonda. Medido em B, L e R já corrigidas e na foto de frente ---------- */
@@ -43,11 +43,11 @@ export function farol(poe){
   poe('farol_refletor','visor_farol110',espelho(V.na,{y,raio:[53,82],funda:46,cols:[-1,-.86,-.74,-.63,-.53,-.44,-.35,-.26,-.17,-.06,.06,.17,.26,.35,.44,.53,.63,.74,.86,1],uv:p=>[(p[2]+110)/220,(p[1]-690)/190]}),42);
   /* contorno oval do refletor e borracha preta em volta da lente */
   const ov=Array.from({length:97},(_,i)=>{const g=i/96*TAU,yy=y+52*Math.sin(g),zz=80*Math.cos(g);let s=0,m=1e9;for(let k=0;k<=60;k++){const p=V.na(k/60,0);if(Math.abs(p[1]-yy)<m){m=Math.abs(p[1]-yy);s=k/60}}const w=V.na(s,1)[2],p=V.na(s,lim(zz/w,-.97,.97));return [p[0]-3.5,yy,p[2]]});
-  poe('farol_borda','friso_vidro',tubo(ov,1.5,{lados:8,passo:6}),60);
+  poe('farol_borda','prata',tubo(ov,.8,{lados:8,passo:6}),60);
   const bd=[...e.map(p=>p),[1157.5,713.5,0]],volta=[...bd,...bd.slice(0,-1).reverse().map(p=>[p[0],p[1],-p[2]])];
   poe('farol_guarnicao','preto',J(tubo(volta.map(p=>[p[0]-2,p[1]-(p[1]<735?2:0),p[2]*1.008]),1.7,{lados:10,passo:5}),tubo([e[0],[1078,849,72],[1098,845,38],[1106,844,0],[1098,845,-38],[1078,849,-72],[e[0][0],e[0][1],-e[0][2]]].map(p=>[p[0]-4,p[1]-4,p[2]]),1.8,{lados:10,passo:6})),36);
   /* lâmpada de vidro com a base de metal */
-  poe('farol_lampada','friso_vidro',torno([x-20,y,0],[1,0,0],[[7,-6],[7.5,2],[8,12],[7.4,18],[5,23],[0,25]],32),40);poe('farol_soquete','prata',torno([x-20,y,0],[1,0,0],[[15,-6],[14,-1],[10,1],[4,1],[3,14],[0,15]],36),40);
+  poe('farol_lampada','prata',torno([x-20,y,0],[1,0,0],[[8.6,-4],[9.6,4],[9.8,11],[8.6,16],[5.4,19.4],[0,20.6]],40),40);poe('farol_soquete','inox',torno([x-20,y,0],[1,0,0],[[21,-10],[20.4,0],[18.6,2.2],[16.6,1.2],[15.4,-2],[11,-3],[0,-3]],48),40);
 }
 /* ---------- Setas: carcaça preta e lente de dois planos com friso. T, M e B são as linhas de cima, do meio (a quina) e de baixo; b é a altura da quina ---------- */
 const adensa=(l,k)=>l.flatMap((p,i)=>{const q=l[(i+1)%l.length];return Array.from({length:k},(_,j)=>[0,1,2].map(e=>mix(p[e],q[e],j/k)))});

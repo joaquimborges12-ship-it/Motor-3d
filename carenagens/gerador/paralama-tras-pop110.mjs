@@ -29,11 +29,11 @@ export function paralamaTras(poe){
   const rampa=(a,b,x)=>lim((x-a)/(b-a),0,1),larg=curva([[440,6],[474,6],[497,21],[530,35],[556,45],[600,47],[640,47]]),
     relevo=(y,z)=>{const a=Math.abs(z),w=ze(y),chapa=6*Math.min(rampa(561+.56*a-1.5,561+.56*a+1.5,y),rampa(52,48,a-(y>590?(y-590)*.06:0))),
       seta=y<561+.56*a?3.4*rampa(521+.86*a,561+.56*a,y)*rampa(46,34,a):0,
-      ombro=6.5*rampa(larg(y)-2,larg(y)+5,a+(y<474?(474-y)*.0:0))*(1-suave(.62,.93,a/w))*suave(462,500,y)*(1-suave(556,592,y));
+      ombro=8*rampa(larg(y)-3,larg(y)+7,a)*(1-suave(.62,.93,a/w))*suave(462,500,y)*(1-suave(556,592,y));
       return Math.max(chapa,seta,ombro)};
-  const v=grade((s,t)=>{const y=mix(446,619,s),z=mix(-1,1,t)*ze(y)*.95,b=Math.min(s,1-s,t,1-t)/.03,h=relevo(y,z)+mix(-1.2,.35,Math.min(1,b));return [alto(y,z)-h*.866,y+h*.5,z]},150,150);
+  const v=grade((s,t)=>{const y0=mix(446,619,s),z=mix(-1,1,t)*ze(y0)*.95,y=y0+.56*Math.min(56,Math.abs(z))*(y0<561?(y0-446)/115:(619-y0)/58),b=Math.min(s,1-s,t,1-t)/.1,h=relevo(y,z)+mix(-.9,.15,Math.min(1,b));return [alto(y,z)-h*.866,y+h*.5,z]},150,150);
   /* bordas do rebaixo dentro do V */
-    ap=J(...[1,-1].flatMap(k=>[grade((s,t)=>{const y=mix(562,622,t),q=Math.min(1,Math.min(s,1-s)/.12),z=k*mix(52,78,s),fd=face(y,z),alt=mix(fd+4,curva([[562,-199],[586,-206],[604,-207],[618,-203],[622,-196]])(y),q);return [alt,y,z]},24,14),torno([-206.6,603,k*65],[-1,0,0],[[6,-1],[6,1.4],[2.8,1.6],[2.8,-3],[0,-3]],24)])),
+    const ap=J(...[1,-1].flatMap(k=>[grade((s,t)=>{const y=mix(562,622,t),q=Math.min(1,Math.min(s,1-s)/.12),z=k*mix(52,78,s),fd=face(y,z),alt=mix(fd+4,curva([[562,-199],[586,-206],[604,-207],[618,-203],[622,-196]])(y),q);return [alt,y,z]},24,14),torno([-206.6,603,k*65],[-1,0,0],[[6,-1],[6,1.4],[2.8,1.6],[2.8,-3],[0,-3]],24)])),
     ab=J(...[1,-1].map(k=>placa([[-256,505,1],[-270,505,1],[-269,481],[-260,476,1],[-250,495,1]],-1.6,1.6,{passo:6,ch:.5}).move(([x,y,z])=>[x,y,k*43+z])));
   /* suporte do refletor: caixa com a face em pé */
   const sup=casco({pontos:Object.fromEntries([['a',-303,466,47],['b',-303,430,45],['c',-270,474,50],['d',-300,424,50],['a0',-303,466,0],['b0',-303,430,0],['c0',-274,474,0],['d0',-298,424,0]].map(([n,...q])=>[n,q])),faces:[l('a0 a b b0'),l('c0 c a a0'),l('b0 b d d0'),l('a c d b')],espelha:true,nivel:3,aba:1,fio:.3,fora:()=>[-1,.3,.2],uv:()=>[0,0],vincos:[[l('a0 a b b0'),2.4],[l('a c'),1.6],[l('b d'),1.6]],cantos:{a:1,b:1,c:9,d:9}});

@@ -20,7 +20,7 @@ const FACES=(()=>{const f=[];for(let i=0;i<8;i++)f.push(['c'+i,'c'+(i+1),'k'+(i+
 const seq=(l,a,b)=>Array.from({length:b-a+1},(_,i)=>l+(a+i));
 /* na 100 o vinco nasce na aba e some antes do meio */
 export const vincosPop=q=>q==='p110'?VINCOS:[[seq('m',0,2),1.8],[['m2','m3'],1.4],[['m3','m4'],.8],[seq('m',4,6),.3],[['m2','e2'],3],[['m3','e3'],2]];
-export const VINCOS=[[seq('m',0,2),2.2],[['m2','m3'],1.8],[seq('m',3,8),2.2],[['m2','e2'],3],[['m3','e3'],2.4]],CANTOS={m0:1.4,m2:1.4,m3:1,e0:1.6,e1:1.6,e2:2,e3:1.2,m8:2.4,e8:1};
+export const VINCOS=[[seq('m',0,2),2],[['m2','m3'],1.4],[['m3','m4'],.6],[['m7','m8'],.8],[['m2','e2'],3],[['m3','e3'],2.4]],CANTOS={m0:1.4,m2:1.4,m3:1,e0:1.6,e1:1.6,e2:2,e3:1.2,m8:2.4,e8:1};
 /* Canto da textura sem desenho */
 const LISO=[1395,390];
 /* Pele de dentro, com 2 mm de parede: a peça é da mesma cor dos dois lados */

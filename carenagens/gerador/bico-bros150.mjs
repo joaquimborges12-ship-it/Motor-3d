@@ -40,9 +40,9 @@ export const tampaLateral03=uv=>justa(G.tampa03,{nivel:4,aba:4,dobra:[0,0,-1],fi
 /* Carenagem do farol de 2009 a 2012: cúpula cheia que emenda nas pernas numa curva só, fresta fina de cada lado e a aba de baixo da perna, com a ponta para trás */
 export function bico09(){
   const p=le(G.bico09.p);
-  const m=justa(G.bico09,{espelha:true,nivel:4,aba:5,fio:.8,fora:()=>[1,.2,.25],uv:q=>q.slice(0,2),
-    vincos:[v('N d1 d2 K',2),v('c1 c2',.5),v('c2 c3 K',1)],
-    cantos:{T:1,S:1,N:3,A:1.6,Q3:1.4,ft:2.4,fi:1.3,fo:1.3,p42:.6,M:.6,K:1}},4,['K','K4','I3','p42','M','T']);
+  const m=justa(G.bico09,{espelha:true,nivel:4,aba:1.4,fio:.8,fora:()=>[1,.2,.25],uv:q=>q.slice(0,2),
+    vincos:[v('N d1 d2 K',2),v('c0 c1',1.3),v('c1 c2 c3',2),v('c3 K',1.2)],
+    cantos:{T:1,S:1,N:3,A:1.6,Q3:1.4,p40:1,ft:3,fi:2.2,fo:2.2,p42:.8,M:.6,K:1}},4,['K','K4','I3','p42','M','T']);
   return m;
 }
 /* Vidro de 2009: fileiras de cima para baixo, com a beira acompanhando a perna por dentro */
