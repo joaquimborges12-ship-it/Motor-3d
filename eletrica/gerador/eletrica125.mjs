@@ -37,9 +37,9 @@ export function eletrica125(){
   {const R=regulador('regulador_retificador',[1000,736,97],[.55,.1,.83],Yc);add('c_regulador_retificador__suporte','preto',placa([[974,704],[992,704],[1006,772],[980,772]],69,73,{ch:1}),36);
     con('con_regulador',R([-4,-46,0]),[0,1,0],{cima:Zc,mat:'leitoso',h:[1000,664,74]});tronco('con_regulador.h','F1')}
   /* chave: o miolo sai no protetor de pernas, do lado direito */
-  {const K=[898,812,104],d=uni([-.8,.3,.45]),c=soma(K,d,-26),e=eixos(d),f=leva(c,e);
-    add('c_interruptor_ignicao','preto_fosco',torno(c,d,[[0,-46],[13,-46],[16,-44],[16,-6],[18,-4],[18,16],[15,22]],28),36);add('c_interruptor_ignicao__chave','zinco',J(torno(c,d,[[14.6,20],[14.6,24],[0,24]],28),caixa([40,0,0],[32,2.4,14],.8).move(f)),36);
-    con('con_ignicao',[1000,786,36],[-.5,.8,.2],{cima:Zc,mat:'leitoso',h:[1000,752,40],c:[978,796,42]});tronco('con_ignicao.h','F0');ch.no('CH',f([-66,0,0]));ch.liga('con_ignicao.c','CH',[[968,800,52],[960,800,58]]);
+  {const K=[906.5,813.8,84],d=uni([-.82,-.47,.33]),c=soma(K,d,-26),e=eixos(d),f=leva(c,e);
+    add('c_interruptor_ignicao','preto_fosco',torno(c,d,[[0,-46],[13,-46],[16,-44],[16,-6],[18,-4],[18,16],[0,16]],28),36);pega('chave','interruptor_ignicao__miolo','zinco',.15);add('c_interruptor_ignicao__chave','zinco',J(caixa([40,0,0],[32,2.4,14],.8).move(f)),36);
+    con('con_ignicao',[1000,786,36],[-.5,.8,.2],{cima:Zc,mat:'leitoso',h:[1000,752,40],c:[978,796,42]});tronco('con_ignicao.h','F0');ch.no('CH',f([-60,0,0]));ch.liga('con_ignicao.c','CH',[[984,826,46]]);
     [['bat1',4,4],['vo1',4,-4],['bat2',-4,4],['vo2',-4,-4]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,f([-46,u,s]),'CH',[f([-56,u,s])]))}
   {const c=[1032,814,2],g=fusivel('fusivel_secundario',c,'fusivel2',Yc,[1,0,0]);add('c_fusivel_secundario__suporte','preto_fosco',caixa([1019,808,2],[10,26,22],1.5));ch.no('FS',[1026,776,36]);tronco('FS','F0');pn('fusivel_secundario.entrada',g(1),'FS',[[1034,786,8]]);pn('fusivel_secundario.saida',g(-1),'FS',[[1034,785,0]])}
   {const f=buzina([1046,648,104],uni([.75,-.05,.66]));add('c_buzina__suporte','preto',J(tubo([f([-18,0,0]),f([-30,10,0]),[1006,690,80]],4,{lados:8})),36);ch.no('BZ',[996,668,98]);tronco('BZ','F1');pn('buzina.mais',f([-14,31,9]),'BZ',[f([-18,40,8])]);pn('buzina.menos',f([-14,31,-9]),'BZ',[f([-18,40,-6])])}
