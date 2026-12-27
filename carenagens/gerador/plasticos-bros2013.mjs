@@ -49,14 +49,19 @@ const MEIO=[
   [[1243,817,0],[1239,817,22],[1216,860,53],[1186,825,83],[1222,798,82]],
   [[1296,817,0],[1289,818,17],[1262,856,48],[1248,823,80],[1258,797,86]],
   [[1318,846,0],[1314,847,24],[1300,849,42],[1289,820,79],[1288,797,93]]];
+/* Metade da frente: um teto só, largo e liso, que cai redondo nas beiradas. Cada linha: x e y do meio, x, y e z da beirada, cheio do teto */
+const TETO=[[1365,834,1348,787,95,2.1],[1428,811,1410,769,88.5,2.3],[1489,779,1470,747,77.5,2.4],[1533,753,1503,731,69,2.4]];
+const teto=([x,y,xe,ye,ze,n])=>[0,.27,.54,.8,1].map(t=>[mix(x,xe,t**2),ye+(y-ye)*(1-t**n)**(1/n),ze*t]);
+/* ponta cortada em três retas: a da frente e um chanfro de cada lado */
+const PONTA=[[1574,720,0],[1574,720,11],[1571,720,22],[1551,718,42],[1531,714,60]];
 export function paralama13({simples}={}){
-  const b=FORMA[2013],F=[...b.slice(0,6),...MEIO,...b.slice(11,15).map(l=>l.map(([x,y,z],j)=>[x+(j>2?1:0),y+(j<3?3:0),z+(j>2?2.5:0)])),[[1580,729,0],[1572,729,16],[1563,729,30],[1554,727,44],[1546,723,56]]],n=F.length;
+  const b=FORMA[2013],F=[...b.slice(0,6),...MEIO,...TETO.map(teto),PONTA],n=F.length;
   const nome=(i,j)=>'cgkme'[j]+i,pontos=Object.fromEntries(F.flatMap((l,i)=>l.map((q,j)=>[nome(i,j),q]))),faces=[];
   for(let i=0;i<n-1;i++)for(let j=0;j<4;j++)faces.push([nome(i,j),nome(i+1,j),nome(i+1,j+1),nome(i,j+1)]);
   const longo=(j,a,z)=>Array.from({length:z-a+1},(_,i)=>nome(a+i,j)),corte=(i,a,z)=>Array.from({length:z-a+1},(_,j)=>nome(i,a+j));
   const o={espelha:true,nivel:3,fio:.8,fora:()=>[.3,1,0],
-    vincos:[[longo(2,0,4),1.6],[longo(2,7,9),1.8],[longo(2,9,12),.4],[longo(1,6,10),.9],[longo(3,7,9),1.8],[longo(3,9,11),.8],[longo(3,11,15),.4],[corte(4,0,2),2],[corte(5,0,2),1.6],[corte(6,2,4),2],[corte(7,2,4),3],[corte(10,0,1),1.4],[corte(11,0,1),.8],[longo(1,5,6),1.6]],
-    cantos:{e0:1.4,k7:2.4,m7:1.6,e7:2.4,[nome(n-1,0)]:1.6,[nome(n-1,4)]:2.4}};
+    vincos:[[longo(2,0,4),1.6],[longo(2,7,9),1.8],[longo(2,9,11),.5],[longo(1,6,10),.9],[longo(3,7,9),1.8],[longo(3,9,10),.7],[corte(4,0,2),2],[corte(5,0,2),1.6],[corte(6,2,4),2],[corte(7,2,4),3],[corte(10,0,1),1.4],[corte(11,0,1),.8],[longo(1,5,6),1.6]],
+    cantos:{e0:1.4,k7:2.4,m7:1.6,e7:2.4,[nome(n-1,2)]:1.2,[nome(n-1,4)]:2.4}};
   const m=casco({pontos,faces,...o,aba:simples?0:2.4});if(simples)return m;
   const t=new Malha().junta(m).junta(pele(casco({pontos,faces,...o,aba:0})));
   /* os quatro furos da mesa, com o ressalto em volta */
@@ -66,7 +71,7 @@ export function paralama13({simples}={}){
 }
 
 /* Tampa lateral de trás: a mesma peça da 2009, com a quina do meio mais viva, como nas fotos da peça solta */
-export const tampa13=P=>tampaTras09((p,f,k,c,o)=>P(p.replace(/c1 208,222,121/,'c1 208,222,123.5').replace(/c2 235,238.5,132/,'c2 235,238.5,136').replace(/c3 265,257,140/,'c3 265,257,145').replace(/c4 295,274.5,143/,'c4 295,274.5,146.5'),f,[v('c1 c2 c3 c4',2.8)],c,o));
+export const tampa13=P=>tampaTras09((p,f,k,c,o)=>P(p.replace(/c1 208,222,121/,'c1 208,222,122.5').replace(/c2 235,238.5,132/,'c2 236,239,133.5').replace(/c3 265,257,140/,'c3 265,256,140.5').replace(/c4 295,274.5,143/,'c4 296,273.5,142.4').replace(/s2 253,233,123/,'s2 253,233,126').replace(/s1 240,222.5,119/,'s1 240,222.5,120'),f,[v('c1 c2 c3 c4',1.2),v('c4 a8',1),v('a1 c1',.6)],c,o));
 /* Furo fundo com o parafuso lá dentro: [aro da cor da peça, fundo escuro, parafuso] */
 export const furo13=(o,d,r=7.5)=>[torno(o,d,[[r*1.35,-3],[r*1.32,.5],[r*1.12,1.5],[r,.9],[r*.96,-.6],[r*.9,-3]],36),torno(o,d,[[r*.98,-.5],[r*.7,-.1],[0,-.1]],28),torno(o,d,[[r*.66,-.2],[r*.64,.35],[r*.5,.7],[r*.32,.7],[r*.3,.1],[0,.1]],24)];
 /* ---------- Traseira: lanterna, para-lama traseiro e placa, em px da foto lateral oficial da 2009, que tem as mesmas peças ---------- */
