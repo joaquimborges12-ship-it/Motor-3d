@@ -8,7 +8,7 @@ const pts=s=>Object.fromEntries(s.trim().split(/\s*;\s*/).map(x=>{const [n,...q]
 export const fina=(v,faces,vincos=[],cantos={},o={})=>casco({pontos:pts(v),faces:L(faces),vincos,cantos,nivel:4,aba:4,fora:()=>[.1,.1,1],uv,...o});
 
 /* Em volta do pisca a aba do painel entra reta na peça, senão as pontas finas aparecem por cima do bico */
-const abaReta=(m,onde,d,h0)=>{const n=m.base.length;for(let k=n;k<m.v.length;k++){const p=m.v[k];if(!onde(p))continue;let b=null;for(const q of m.base){const e=(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2;if(!b||e<b[0])b=[e,q]}const h=typeof h0==='function'?h0(b[1]):h0,s=p[2]<0?-1:1;m.v[k]=[b[1][0]-d[0]*h,b[1][1]-d[1]*h,b[1][2]-d[2]*h*s]}return m};
+export const abaReta=(m,onde,d,h0)=>{const n=m.base.length;for(let k=n;k<m.v.length;k++){const p=m.v[k];if(!onde(p))continue;let b=null;for(const q of m.base){const e=(q[0]-p[0])**2+(q[1]-p[1])**2+(q[2]-p[2])**2;if(!b||e<b[0])b=[e,q]}const h=typeof h0==='function'?h0(b[1]):h0,s=p[2]<0?-1:1;m.v[k]=[b[1][0]-d[0]*h,b[1][1]-d[1]*h,b[1][2]-d[2]*h*s]}return m};
 /* Painel: i borda do protetor, p dobra viva que desce até o pé, c dobra do arco da roda, s borda do pisca, v fundo do vale, g e f emendas de baixo */
 const PAINEL=`i0 863.4,902.1,174.9;i1 903.5,855.5,195.7;i2 939.9,819.4,207.5;i3 959.5,790.2,211.1;i4 959.4,760.3,202.1;i5 943.7,730,185.5;i6 907.1,688.1,178;i7 871.6,635,182;i8 847,590.3,176.7;i9 818.6,565.9,130.9;i10 775.4,537.5,84;
   i11 716.7,505.5,69.9;i12 637.9,518,89.7;p0 864.5,902.9,171.9;pa 924.6,854.5,209.8;m2 971.4,811.4,221.9;m3 987.6,772.5,220.2;m4 961.9,733.4,214.2;p1 925.1,696.5,201.8;p2 883,644.9,194.5;p3 850.7,587.2,185.3;p4 851,523,191.4;
@@ -34,9 +34,9 @@ export const bico=()=>abaReta(abaReta(fina(BICO,`F0 F1 R1 R0,F1 F2 R2 R1,F2 F3 R
 
 /* ---------- Pisca comprido da frente: a borda de cima encosta no bico e a de baixo no painel ----------
    u corre da ponta de trás (0) até a ponta da frente (1); v vai do bico (0) ao painel (1); c afunda na peça. */
-const linha=(l,cortes=[])=>{const s=[0];l.slice(1).forEach((p,i)=>s.push(s[i]+norma(sub(p,l[i]))));const f=[0,1,2].map(k=>curva(l.map((p,i)=>[s[i]/s.at(-1),p[k]])));return t=>f.map(g=>g(lim(t)))};
-const PONTO=(m,nomes,quais)=>quais.split(' ').map(n=>m.base[nomes.indexOf(n)]);
-const nomesDe=s=>s.trim().split(/\s*;\s*/).map(x=>x.split(/[\s,]+/)[0]);
+export const linha=(l,cortes=[])=>{const s=[0];l.slice(1).forEach((p,i)=>s.push(s[i]+norma(sub(p,l[i]))));const f=[0,1,2].map(k=>curva(l.map((p,i)=>[s[i]/s.at(-1),p[k]])));return t=>f.map(g=>g(lim(t)))};
+export const PONTO=(m,nomes,quais)=>quais.split(' ').map(n=>m.base[nomes.indexOf(n)]);
+export const nomesDe=s=>s.trim().split(/\s*;\s*/).map(x=>x.split(/[\s,]+/)[0]);
 const DENTRO=uni([-.45,-.5,-.75]);
 let BEIRAS;
 function beiras(){if(BEIRAS)return BEIRAS;
