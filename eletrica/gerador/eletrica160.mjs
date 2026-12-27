@@ -37,7 +37,7 @@ export function eletrica160(){
   const grosso=(a,b,via)=>{ch.no(a,via[0]).no(b,via[via.length-1]).liga(a,b,via.slice(1,-1))};
   const bm=B(1),bn=B(-1);
   grosso('G1','G2',[[326,676,-34],[312,650,-24],[300,598,-14],[300,556,-24]]);pn('bateria.mais',bm,'G1');pn('rele_partida.bateria',rp([-31,4,10]),'G2');
-  grosso('G3','G4',[[284,548,-70],[300,534,-66],[340,536,-58],[400,530,-58],[455,518,-60],[510,530,-54],[560,540,-46],[610,542,-34],[640,542,-20]]);pn('rele_partida.motor',rp([-31,4,-10]),'G3');pn('motor_partida.mais',[655,524,-10],'G4');
+  grosso('G3','G4',[[284,548,-70],[300,534,-66],[340,536,-58],[400,530,-58],[455,518,-60],[510,530,-54],[560,540,-46],[610,542,-34],[640,540,-18]]);pn('rele_partida.motor',rp([-31,4,-10]),'G3');pn('motor_partida.mais',[663.5,523,-10],'G4');add('c_motor_partida__terminal','metal',J(torno([669,508,-10],uni([-.35,1,0]),[[7,0],[7,5],[3,5],[3,16],[0,16]],18)));
   grosso('G5','G6',[[432,668,-62],[442,650,-54],[442,610,-52],[442,552,-52],[474,530,-46],[530,546,-36],[600,556,-14],[650,552,20],[686,540,44]]);pn('bateria.menos',bn,'G5');
   {const f=terra('terra_motor',[700,500,52],Zc,Yc,1,[.5],placa([[688,488],[712,488],[712,512],[688,512]],46,51,{ch:2}));pn('terra_motor.cabo',f(0),'G6',[f(0,10)])}
   /* ================= Debaixo do tanque ================= */
@@ -59,8 +59,8 @@ export function eletrica160(){
   con('con_marcha',[618,634,-54],[.1,-1,0],{cima:Zc,L:20,h:[624,664,-58],c:[622,604,-60]});con('con_alternador',[643,640,-64],[.1,-1,0],{cima:Zc,L:20,h:[644,666,-66],c:[646,612,-70]});con('con_ckp',[668,640,-68],[.1,-1,0],{cima:Zc,L:20,h:[666,666,-70],c:[668,612,-76]});con('con_freio_tras',[646,664,-46],[.1,-1,0],{cima:Zc,L:20,h:[650,688,-52],c:[640,634,-42]});
   for(const k of ['con_marcha','con_alternador','con_ckp','con_freio_tras'])tronco(k+'.h','CB');
   ch.no('AL',[646,512,-104]);ch.liga('con_alternador.c','AL',[[644,560,-90]]);ch.liga('con_ckp.c','AL',[[660,575,-92]]);
-  pn('alternador.carga',[682,470,-106],'AL',[[664,492,-107]]);pn('alternador.terra',[682,466,-103],'AL',[[662,488,-104]]);pn('sensor_ckp.sinal_a',[716,466,-98],'AL',[[694,484,-101],[668,499,-103]]);pn('sensor_ckp.sinal_b',[716,463,-95],'AL',[[694,481,-98],[668,496,-100]]);
-  ch.no('NE',[626,356,-96]);ch.liga('con_marcha.c','NE',[[610,560,-80],[602,520,-90],[596,460,-97],[602,400,-99]]);['m1','m2','m3','m4','m5','neutro'].forEach((n,i)=>{const g=i/6*2*Math.PI;pn('interruptor_marcha.'+n,[656+8*Math.cos(g),346+8*Math.sin(g),-62],'NE',[[646+5*Math.cos(g),348+5*Math.sin(g),-78]])});
+  pn('alternador.carga',[703,442,-96],'AL',[[686,460,-103],[664,488,-107]]);pn('alternador.terra',[700,439,-93],'AL',[[683,456,-100],[661,484,-104]]);pn('sensor_ckp.sinal_a',[716,466,-98],'AL',[[694,484,-101],[668,499,-103]]);pn('sensor_ckp.sinal_b',[716,463,-95],'AL',[[694,481,-98],[668,496,-100]]);
+  ch.no('NE',[673,376,-71]);ch.liga('con_marcha.c','NE',[[610,560,-80],[632,545,-92],[656,512,-93],[673,482,-82],[673,420,-72]]);['m1','m2','m3','m4','m5','neutro'].forEach((n,i)=>{const g=i/6*2*Math.PI;pn('interruptor_marcha.'+n,[656+8*Math.cos(g),346+8*Math.sin(g),-62],'NE',[[665+3*Math.cos(g),357+4*Math.sin(g),-68]])});
   con('con_eot',[678,590,-68],[1,0,.1],{cima:Yc,L:20,h:[654,592,-84]});ch.liga('con_eot.h','CB',[[640,612,-92],[642,650,-92]]);
   con('con_vs',[592,506,38],[0,-1,0],{cima:Xc,L:18,h:[600,530,24]});ch.liga('con_vs.h','CB',[[622,562,-10],[634,600,-30],[640,640,-26],[640,680,-34],[646,692,-60]]);
   /* ---------- Corpo do acelerador ---------- */
@@ -79,39 +79,41 @@ export function eletrica160(){
   tronco('con_guidao_esq.h','S2');tronco('con_buzina_punho.h','con_guidao_esq.h');tronco('con_seta_diant_esq.h','con_buzina_punho.h');
   con('con_farol',[1118,934,0],Xc,{cima:Yc,L:20,h:[1096,940,-4],c:[1138,938,0]});tronco('con_farol.h','F0');
   /* painel digital: uma peça só, com o conector de 24 vias atrás */
-  pega('r_painel','painel','preto_fosco');pega('r_visor_painel','painel__visor','visor');
+  pega('painel','painel','preto_fosco');pega('visor_painel','painel__visor','visor');pega('visor_friso','painel__friso','preto_brilho');pega('painel_botoes','painel__botoes','borracha');
   {const f=leva([1023,1094,0],eixos(uni([-.66,.75,0]),[.75,.66,0]));con('con_painel',f([-62,6,-4]),[-.66,.75,0],{cima:[.75,.66,0],passo:3.6,L:22,h:f([-92,-4,-10])});ch.liga('con_painel.h','F0',[[1108,996,-14]])}
   {const D=[-.66,.75,0],p=[1028,1092,-100];add('c_carregador_usb','preto_fosco',torno(p,uni(D),[[0,-14],[11,-14],[11,6],[15,8],[15,12],[0,12]],28),36);add('c_carregador_usb__tampa','borracha',torno(soma(p,uni(D),12),uni(D),[[0,0],[13,0],[13,3],[0,4]],28),36);con('con_usb',soma(p,uni(D),-28),D,{cima:[.75,.66,0],L:16,h:soma(p,uni(D),-56)});ch.liga('con_usb.h','S2',[[1086,1026,-76],[1096,990,-44]])}
   /* chave, no centro */
-  {const d=uni([.47,-.88,0]),f=leva([968,1026,0],eixos(d,Zc));add('c_interruptor_ignicao','preto_fosco',torno(f([0,0,0]),d,[[0,0],[16,0],[16,24],[13,26],[13,38],[0,38]],28),36);pega('r_chave','interruptor_ignicao__miolo','zinco');
-    ch.no('CH',[984,984,-26]);ch.liga('CH','con_ignicao.c',[[1010,984,-50],[1050,996,-50],[1078,1012,-26],[1084,1020,0]]);[['bat1',4,4],['vo1',4,-4],['bat2',-4,4],['vo2',-4,-4]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,f([39,s,u]),'CH',[f([46,s-3,u])]))}
+  {const d=uni([.4,-.92,0]),f=leva([996,1034,0],eixos(d,Zc));add('c_interruptor_ignicao','preto_fosco',torno(f([0,0,0]),d,[[0,0],[16,0],[16,24],[13,26],[13,38],[0,38]],28),36);pega('r_chave_corpo','interruptor_ignicao__capa','preto_fosco');pega('r_chave_miolo','interruptor_ignicao__miolo','zinco');pega('r_chave','interruptor_ignicao__chave','zinco');
+    ch.no('CH',[1012,1008,-38]);ch.liga('CH','con_ignicao.c',[[1040,1008,-48],[1066,1012,-38],[1082,1020,-6]]);[['bat1',4,4],['vo1',4,-4],['bat2',-4,4],['vo2',-4,-4]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,f([26+u,-16,s]),'CH',[f([26+u,-25,s])]))}
   /* sobe de cada lado e vai por baixo do guidão até os punhos */
-  for(const s of LD){const l=s>0?'D':'E',z=p=>[p[0],p[1],p[2]*s];nos({['H1'+l]:z([1096,1024,80]),['H2'+l]:z(s>0?[1052,1050,102]:[1050,1040,108]),['H3'+l]:z([885,1094,186]),['H4'+l]:z([846,1086,226])});
-    ch.liga('H2'+l,'H3'+l,[[990,1068,110],[946,1068,118],[918,1078,140],[902,1086,160]].map(z));tronco('H1'+l,'H2'+l);tronco('H3'+l,'H4'+l);tronco(s>0?'con_guidao_dir.c':'con_guidao_esq.c','H1'+l)}
+  for(const s of LD){const l=s>0?'D':'E',z=p=>[p[0],p[1],p[2]*s];nos({['H1'+l]:z([1092,998,84]),['H2'+l]:z([1050,1004,120]),['H3'+l]:z([885,1094,186]),['H4'+l]:z([846,1086,226])});
+    ch.liga('H2'+l,'H3'+l,[[1010,1026,134],[976,1048,140],[946,1064,146],[920,1077,156],[902,1086,168]].map(z));tronco('H1'+l,'H2'+l);tronco('H3'+l,'H4'+l);tronco(s>0?'con_guidao_dir.c':'con_guidao_esq.c','H1'+l)}
   tronco('con_buzina_punho.c','H1E');
   /* punhos */
   pega('r_comando1','interruptor_partida__corpo','preto_fosco');pega('r_botoes21','interruptor_partida','ambar');pega('r_botoes1','interruptor_motor','vermelho');
   pega('r_comando-1','interruptor_setas__corpo','preto_fosco');pega('r_botoes-1','comutador_farol','prata');pega('r_botoes2-1','interruptor_setas','prata',.3,'bros160-2025',y=>y>1109.5);pega('r_botoes2-1','interruptor_buzina','ambar',.3,'bros160-2025',y=>y<=1109.5);
   const punho=(id,p,l,via)=>pn(id,p,'H4'+l,[via]);
-  punho('interruptor_partida.st',[836,1088,250],'D',[840,1080,240]);punho('interruptor_partida.ig',[842,1088,250],'D',[846,1080,240]);punho('interruptor_motor.batt1',[850,1088,250],'D',[852,1080,240]);punho('interruptor_motor.ig',[856,1088,250],'D',[857,1080,240]);
+  punho('interruptor_partida.st',[836,1094,250],'D',[840,1080,240]);punho('interruptor_partida.ig',[842,1094,250],'D',[846,1080,240]);punho('interruptor_motor.batt1',[850,1094,250],'D',[852,1080,240]);punho('interruptor_motor.ig',[856,1094,250],'D',[857,1080,240]);
   emenda('H4D',[['e_ptaz_p',[848,1077,234]]]);
-  [['comutador_farol.lo',830],['comutador_farol.hi',835],['comutador_farol.hl',840],['interruptor_setas.l',845],['interruptor_setas.w',850],['interruptor_setas.r',855],['interruptor_buzina.ho',860],['interruptor_buzina.bat',865]].forEach(([id,x],i)=>punho(id,[x,1088,-250+(i%2)*5],'E',[x*.7+846*.3,1080,-240]));
+  [['comutador_farol.lo',830],['comutador_farol.hi',835],['comutador_farol.hl',840],['interruptor_setas.l',845],['interruptor_setas.w',850],['interruptor_setas.r',855],['interruptor_buzina.ho',860],['interruptor_buzina.bat',865]].forEach(([id,x],i)=>punho(id,[853+(x-847.5)*.75,1094,-250+(i%2)*5],'E',[x*.5+850*.5,1080,-240]));
   add('c_interruptor_embreagem','preto_fosco',J(caixa([892,1098,-206],[26,10,14],1.6),cil([905,1098,-206],[911,1098,-207],2.4,8)),36);pn('interruptor_embreagem.terra',[878,1097,-203],'H3E',[[872,1092,-198]]);pn('interruptor_embreagem.sinal',[878,1097,-209],'H3E',[[872,1090,-202]]);
   add('c_interruptor_freio_diant','preto_fosco',J(caixa([892,1096,206],[26,10,14],1.6),cil([905,1096,206],[911,1096,207],2.4,8)),36);pn('interruptor_freio_diant.entrada',[878,1095,203],'H3D',[[872,1090,198]]);pn('interruptor_freio_diant.saida',[878,1095,209],'H3D',[[872,1088,202]]);
   /* farol e setas da frente */
-  pega('farol_lente','farol__lente','vidro',.4);pega('farol_refletor','farol__refletor','cromado',.5);pega('farol_preto','farol','preto_fosco',.4);pega('farol_lampada','farol__led','vidro');
-  ch.no('FA',[1144,938,0]);tronco('con_farol.c','FA');[['led_mais',5,5],['led_menos',5,-5],['comutador',-5,5],['alto',-5,-5]].forEach(([n,y,z])=>pn('farol.'+n,[1156,940+y,z],'FA'));
+  pega('farol_lente','farol__lente','vidro',.15);pega('farol_refletor','farol__refletor','cromado',.15);pega('farol_preto','farol','preto_fosco',.12);add('c_farol__modulo','preto_fosco',J(caixa([1174,942,0],[40,40,58],3),caixa([1153,940,0],[8,18,20],1)),36);pega('farol_lampada','farol__led','vidro');
+  ch.no('FA',[1141,938,0]);tronco('con_farol.c','FA');[['led_mais',5,5],['led_menos',5,-5],['comutador',-5,5],['alto',-5,-5]].forEach(([n,y,z])=>pn('farol.'+n,[1149,940+y,z],'FA'));
   for(const s of LD){const l=s>0?'dir':'esq',k=s>0?'1':'-1';
     for(const [q,m] of [['f','diant'],['t','tras']]){pega(`r_pisca_lente_${q}${k}`,`seta_${m}_${l}`,'vidro');pega(`r_pisca_fundo_${q}${k}`,`seta_${m}_${l}__refletor`,'cromado');pega(`r_pisca_haste_${q}${k}`,`seta_${m}_${l}__haste`,'preto_fosco');pega(`r_pisca_lampada_${q}${k}`,`seta_${m}_${l}__lampada`,'ambar')}
     ch.no('SD'+l,[1086,1040,122*s]);tronco(`con_seta_diant_${l}.c`,'SD'+l);
     for(const [n,v] of [['mais',2.4],['terra',-2.4]])pn(`seta_diant_${l}.${n}`,[1070,1084+v,212*s],'SD'+l,[[1062,1062+v,200*s],[1066,1050+v,160*s]])}
   /* ================= Rabeta ================= */
   con('con_lanterna',[-116,914,-14],[-1,.15,0],{cima:Yc,L:20,h:[-94,908,-18],c:[-142,920,-10]});tronco('con_lanterna.h','T2');con('con_setas_tras',[-114,900,22],[-1,.1,.1],{cima:Yc,forma:0,L:16,h:[-92,898,12],c:[-140,902,26]});tronco('con_setas_tras.h','T2');con('con_placa',[-116,890,-26],[-1,-.1,0],{cima:Yc,L:18,h:[-94,892,-28],c:[-142,888,-24]});tronco('con_placa.h','T2');
-  pega('lanterna_lente','lanterna','lente');pega('lanterna_fundo','lanterna__fundo','preto_fosco',.4);ch.no('LA',[-190,928,-4]);tronco('con_lanterna.c','LA');[['lanterna',5],['terra',0],['freio',-5]].forEach(([n,z])=>pn('lanterna.'+n,[-218,932,z],'LA'));
+  pega('lanterna_lente','lanterna','lente');pega('lanterna_fundo','lanterna__fundo','preto_fosco',.4);add('c_lanterna__soquete','preto_fosco',torno([-215,945,0],[-1,0,0],[[0,0],[9,0],[11,6],[11,34],[0,34]],20),36);ch.no('LA',[-188,938,-4]);tronco('con_lanterna.c','LA');[['lanterna',5],['terra',0],['freio',-5]].forEach(([n,z])=>pn('lanterna.'+n,[-214,945,z],'LA'));
   pega('luz_placa','luz_placa','vidro');ch.no('PL',[-226,866,-8]);tronco('con_placa.c','PL');pn('luz_placa.mais',[-250,842,3],'PL');pn('luz_placa.terra',[-250,842,-3],'PL');
   for(const s of LD){const l=s>0?'dir':'esq';ch.no('ST'+l,[-150,914,60*s]);ch.liga('con_setas_tras.c','ST'+l,s>0?[]:[[-152,906,10]]);for(const [n,v] of [['mais',2.4],['terra',-2.4]])pn(`seta_tras_${l}.${n}`,[-168,928+v,208*s],'ST'+l,[[-156,922+v,180*s],[-152,918+v,110*s]])}
   /* ================= Peças que já existem no modelo do motor ================= */
-  const mot=motor({estator:['c_alternador','cobre'],sensor_pulso:['c_sensor_ckp','preto'],placa_chicote:['c_alternador__saida','borracha'],motor_partida:['c_motor_partida','fundido'],vela:['c_vela','leitoso'],cachimbo:['c_vela__cachimbo','borracha'],sensor_oxigenio:['c_sensor_oxigenio','aco'],sensor_temperatura:['c_sensor_eot','aco'],interruptor_marcha:['c_interruptor_marcha','preto'],sensor_velocidade:['c_sensor_vs','preto'],corpo_acelerador:['f_corpo_acelerador','fundido']});
+  const mot=motor({estator:['c_alternador','cobre'],sensor_pulso:['c_sensor_ckp','preto'],motor_partida:['c_motor_partida','fundido'],vela:['c_vela','leitoso'],cachimbo:['c_vela__cachimbo','borracha'],sensor_oxigenio:['c_sensor_oxigenio','aco'],sensor_temperatura:['c_sensor_eot','aco'],interruptor_marcha:['c_interruptor_marcha','preto'],sensor_velocidade:['c_sensor_vs','preto'],corpo_acelerador:['f_corpo_acelerador','fundido']});
+  /* o estator do 3D traz os fios colados, saindo por outro lugar: fica só o que está em volta do virabrequim */
+  for(const p of mot)if(p.id==='c_alternador'){const longe=i=>Math.hypot(p.pos[3*i]-735,p.pos[3*i+1]-408)>49||p.pos[3*i+2]<-106,ix=[];for(let i=0;i<p.idx.length;i+=3)if(![0,1,2].some(k=>longe(p.idx[i+k])))ix.push(p.idx[i],p.idx[i+1],p.idx[i+2]);p.idx=ix}
   const gr=new Set(dados.fios.filter(f=>f.grosso).map(f=>f.id));
   return fecha(mot,f=>f.id==='f_cabo_vela'?3.5:gr.has(f.id)?3.1:1.1);
 }
