@@ -21,7 +21,7 @@ export function tanque09(){
     l:[[453,684,104],[490,686,111],[538,693,113],[592,700,116],[645,698,118],[702,678,120],[763,656,118],[815,641,113],[869,648,106],[919,666,97],[959,686,81],[986,711,57]]};
   const g=linhas(L),corpo=casco({...g,vincos:[[seq('v',2,4),2.1],[['v1','v2'],1],[['v4','v5'],1.4],[['v5','v6'],.8],[['v6','v7'],.5],[['v7','v8'],.3],[seq('b',0,11),2]],cantos:{b11:2},nivel:4,espelha:true,aba:5,fio:0,fora:p=>[p[0]-740,p[1]-760,p[2]]});
   /* bico de enchimento: colarinho em volta da tampa e degrau raso que desce para a frente */
-  const O=[784,0];corpo.v=corpo.v.map(p=>{if(p[1]<830)return p;const dx=p[0]-O[0],z=Math.abs(p[2]),r=Math.hypot(dx,z),d=Math.min(Math.max(0,r-55),dx>0&&dx<95?Math.max(0,z-mix(50,36,dx/95)):1e3);return [p[0],p[1]+4.4*(1-suave(0,15,d)),p[2]]});
+  const O=[784,0];corpo.v=corpo.v.map(p=>{if(p[1]<830)return p;const dx=p[0]-O[0],z=Math.abs(p[2]),r=Math.hypot(dx,z),d=Math.min(Math.max(0,r-55),dx>0&&dx<95?Math.max(0,z-mix(50,36,dx/95)):1e3);return [p[0],p[1]+3.8*(1-suave(0,24,d)),p[2]]});
   /* costura de baixo: lábio estreito que contorna a borda e sobe pela boca da frente */
   const nomes=Object.keys(g.pontos),bd=[...seq('l',0,11),...['b','k','m','u','v','h','p','c'].map(k=>k+'11')].map(k=>corpo.base[nomes.indexOf(k)]),n=bd.length-1;
   const cv=[0,1,2].map(c=>curva([...bd.map((p,i)=>[i/n,p[c]]),[1+1/n,bd[n-1][c]*(c===2?-1:1)]])),em=t=>cv.map(f=>f(t));

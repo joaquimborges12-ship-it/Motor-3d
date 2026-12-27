@@ -628,7 +628,7 @@ window.MODELOS=[
   {id:'rabeta_central',grupo:'Traseira',nome:'Tampa central da rabeta',outros:'tampa traseira central',masc:1,cor:1,malhas:['rabeta_central'],texto:'Tampa pequena atrás do banco, entre os dois lados da rabeta e em cima da lanterna.'},
   {id:'tanque',grupo:'Tanque',nome:'Tanque de combustível',outros:'',masc:1,cor:1,malhas:['tanque','aro_tanque','tampa_tanque'],texto:'Tanque de aço de 15,1 litros, sem aba, com tampa cromada redonda.'}],
  cores:[
-  {id:'azul',nome:'Azul',bola:'#1b2fc4',pintura:'#1226b8',pintura2:'#0a0a0c',bico:'#1226b8',rabeta:'#1226b8',lateral:'#17181a',lateralPintada:1,tanque:'#1226b8',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
+  {id:'azul',nome:'Azul',bola:'#1230b8',pintura:'#0b2eb8',pintura2:'#0a0a0c',bico:'#0b2eb8',rabeta:'#0b2eb8',lateral:'#17181a',lateralPintada:1,metal:.55,tanque:'#0b2eb8',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
   {id:'vermelha',nome:'Vermelha',bola:'#c4161c',pintura:'#c30d14',pintura2:'#c30d14',bico:'#c30d14',rabeta:'#c30d14',lateral:'#17181a',lateralPintada:1,tanque:'#c30d14',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}},
   {id:'preta',nome:'Preta',bola:'#141416',pintura:'#0a0a0c',pintura2:'#0a0a0c',bico:'#0a0a0c',rabeta:'#0a0a0c',lateral:'#17181a',lateralPintada:1,tanque:'#0a0a0c',alca:'#2c2e30',banco:ASSENTO,balanca:'preta',escape:'cromado',logo09:{claro:'#e9ebec',versao:'ES'}}],
  codigos:{tampa_lateral:lados('83520','83620',[['2009, KS','KWG-600ZA']])}},
