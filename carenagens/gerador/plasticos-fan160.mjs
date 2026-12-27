@@ -8,7 +8,7 @@ const J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},fora=p=>
 
 /* ---------- Tanque ---------- */
 /* alto: a linha do meio de cima, achada pelo contorno do tanque em duas fotos tiradas de um ponto mais alto (I e CG) */
-export function tanqueFan(alto=false){
+export function tanqueFan(alto=false,aba22=true){
   const g=linhas({
     c:[[440,815,0],[488,858,0],[540,906,0],[600,940,0],[660,960,0],[722,964,0],[795,956,0],[850,938,0],[884,893,0],[920,855,0]],
     p:[[446,814,44],[490,852,64],[542,898,76],[600,933,80],[660,953,80],[724,956,75],[795,948,74],[846,934,70],[886,890,52],[926,853,48]],
@@ -19,6 +19,7 @@ export function tanqueFan(alto=false){
     l:[[402,673,120],[461,662,146],[508,679,147],[556,698,141],[600,716,141],[650,734,137],[712,718,136],[770,706,126],[840,705,120],[905,705,90]],
     u:[[404,668,84],[461,656,96],[508,670,100],[556,689,104],[600,707,104],[650,725,104],[712,710,102],[770,700,98],[840,698,84],[900,698,70]]});
   if(alto){[0,6,8,9,12,11,8,3,2,0].forEach((d,i)=>{g.pontos['c'+i][1]+=d;g.pontos['p'+i][1]+=d*.45});}
+  if(!aba22)[[720,886,164],[790,874,166],[850,850,165],[905,815,148],[945,790,108]].forEach((p,i)=>g.pontos['s'+(i+5)]=p); /* na de 2016 a aba entra por cima do tanque, sem a prateleira larga */
   const corpo=casco({...g,vincos:[[seq('k',0,8),2.4],[seq('l',0,9),2],[seq('p',3,8),3.4],[seq('h',3,8),4],[seq('s',3,9),4],[['c7','p7','h7'],2]],nivel:3,espelha:true,aba:4,fio:0,fora:p=>[p[0]-670,p[1]-800,p[2]]});
   return {corpo,tampa:bocal(alto?[784,962,0]:[790,954,0],uni([.14,1,0]))};
 }
@@ -141,9 +142,9 @@ export function bolhaFan(){
   const m=casco({...g,vincos:[[seq('d',0,4),1.6]],cantos:{c0:1,c5:3,e0:9,e5:9,d0:2,b0:3},nivel:5,espelha:true,meio:1,aba:5,fora:()=>[1,1,0]});
   /* desenho da chapa, em fração da largura (w) e da altura (v: 0 na borda de cima, 1 na de baixo): escudo largo que afina embaixo, degrau dos lados e o rebaixo em V no meio */
   const alto=curva([[0,1063],[38,1061],[58,1049],[94,1028],[104,1008]]),pe=curva([[0,917],[20,920],[40,930],[78,945],[105,952]]),n=uni([.66,.75,0]),ra=lim;
-  const E=curva([[0,.52],[.2,.55],[.34,.55],[.47,.5],[.6,.41],[.68,.33],[.74,.22],[.765,.1],[.775,0]]),B=curva([[0,2.5],[.25,4],[.5,10],[.68,8],[.8,5]]),D=curva([[.5,.64],[.7,.5],[.86,.38],[1,.3]]),S=curva([[.4,.34],[.5,.29],[.62,.275],[.75,.25],[.85,.23]]);
+  const E=curva([[0,.52],[.2,.55],[.34,.55],[.47,.5],[.6,.41],[.68,.33],[.74,.22],[.765,.1],[.775,0]]),B=curva([[0,4],[.25,5.5],[.5,10],[.68,8],[.8,5]]),D=curva([[.5,.64],[.7,.5],[.86,.38],[1,.3]]),S=curva([[.4,.34],[.5,.29],[.62,.275],[.75,.25],[.85,.23]]);
   return recua(naFrenteDoVidro(recua(m.move(p=>{const z=Math.abs(p[2]),w=z/106,v=lim((alto(Math.min(z,104))-p[1])/(alto(Math.min(z,104))-pe(Math.min(z,105))));
-    const g=Math.hypot(1,(E(Math.min(.775,v+.004))-E(Math.max(0,Math.min(.767,v-.004))))/.008*106/125),e=ra((((v>.775?-(v-.775)*g*1.18:E(v))-w)*106/g+B(v)*.5)/B(v)),l=ra(((w<.5?.66:D(w))-v)/.075)*.5,c=.435-.1*w,f=ra((v-c)/.06)*ra((S(Math.max(.4,v))-w)*106/5.5)*ra((.8-v)/.06);
+    const g=Math.hypot(1,(E(Math.min(.775,v+.004))-E(Math.max(0,Math.min(.767,v-.004))))/.008*106/125),e=ra((((v>.775?-(v-.775)*g*1.18:E(v))-w)*106/g+B(v)*.5)/B(v)),l=ra(((w<.5?.66:D(w))-v)/.075)*.5,c=.435-.1*w,f=ra((v-c)/.075)*ra((S(Math.max(.4,v))-w)*106/5.5)*ra((.8-v)/.06);
     return soma(p,n,Math.max(6*e,6*l)-f*mix(5,4,lim((v-.5)/.25)))}),-1),2,()=>.96),1);
 }
 /* Plástico preto de dentro: fecha o recorte de trás da lateral pintada e desce até o queixo, por baixo da lente */
@@ -221,5 +222,5 @@ export function plasticosFan160({poe,par}){
   par('tampa_lateral','lateral',tampaFan(),16);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),14);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
-  par('lateral_farol','bico',lateralFarolFan(),27);poe('bolha','fosco',J(bolhaFan(),vedaFarol()),17);poe('aranha','fosco',J(aranhaFan(),fundoFarol()),36);
+  par('lateral_farol','bico',lateralFarolFan(),27);poe('bolha','lateral',J(bolhaFan(),vedaFarol()),17);poe('aranha','fosco',J(aranhaFan(),fundoFarol()),36);
 }

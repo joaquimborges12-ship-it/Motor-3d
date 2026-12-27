@@ -181,7 +181,7 @@ const naLente=(()=>{const n=LENTE.e.length,I=[...Array(n).keys()],f=I.map(i=>[0,
 const ESP=[1140,848],RE=[84,83],COLS=[-104,-76,-56,-37,-18,18,37,56,76,104],TOMBO=[.12,-.2,.16,-.12,0,.12,-.16,.2,-.12];
 const meiaLente=curva([...LENTE.e].reverse().map(p=>[p[1],p[2]])),noVidro=(y,q)=>{let a=0,b=1;for(let i=0;i<16;i++){const m=(a+b)/2;if(naLente(m,q)[1]>y)a=m;else b=m}return naLente((a+b)/2,q)};
 /* empurra para a frente o que ficaria atrás do vidro: `sobe` é o quanto o vidro da moto está mais alto que LENTE, `larg(y)` o quanto está mais largo */
-export const naFrenteDoVidro=(m,subiu,larg,folga=2.5)=>m.move(p=>{const y=p[1]-subiu,w=meiaLente(lim(y,774,945))*larg(p[1]),q=p[2]/w;if(Math.abs(q)>1.04||y>990||p[0]<1080)return p;const x=noVidro(Math.min(y,936),lim(q,-1,1))[0]+folga-Math.max(0,y-936)*1.35;return p[0]<x?[x,p[1],p[2]]:p});
+export const naFrenteDoVidro=(m,subiu,larg,folga=2.5)=>m.move(p=>{const y=p[1]-subiu,w=meiaLente(lim(y,774,945))*larg(p[1]),q=p[2]/w;if(Math.abs(q)>1.04||y>990||p[0]<1080)return p;const x=noVidro(Math.min(y,936),lim(q,-1,1))[0]+folga-Math.max(0,y-936)*1.35,k=lim((1.04-Math.abs(q))/.16);return p[0]<x?[mix(p[0],x,k*k*(3-2*k)),p[1],p[2]]:p});
 export function refletor(){
   const zs=[],ys=[];for(let i=0;i<COLS.length-1;i++)for(let k=0;k<=15;k++)zs.push([mix(COLS[i]+(k?0:.05),COLS[i+1]-(k===15?.05:0),k/15),i]);for(let y=950;y>=762;y-=1.1)ys.push(y);
   const m=grade((a,b)=>{const y0=ys[Math.round(a*(ys.length-1))],[z0,i]=zs[Math.round(b*(zs.length-1))],w=meiaLente(lim(y0,774,945)),q=lim(z0/w,-1,1),p=noVidro(y0,q),y=p[1],z=p[2],r=Math.hypot((y-ESP[1])/RE[0],z/RE[1]),beira=lim(Math.min((1-Math.abs(q))*w,y-naLente(1,q)[1],naLente(0,q)[1]-y)/5);

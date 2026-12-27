@@ -43,7 +43,9 @@ export function bolha16(){
   const h=linhas({i:[[984,1000,96],[1004,996,100],[1047,991,102],[1090,983,95],[1112,981,78],[1133,978,49],[1144,975,0]],o:[[981,1002,116],[1002,997,119],[1045,988,121],[1088,973,118],[1118,957,112],[1156,950,60],[1198,940,0]],
     u:[[983,994,128],[1004,989,128],[1046,979,128],[1090,964,124],[1121,946,118],[1176,937,62],[1210,922,0]],v:[[985,987,124],[1005,981,124],[1047,971,124],[1090,956,120],[1118,938,113],[1168,929,60],[1202,913,0]]});
   const baixo=casco({...h,vincos:[[seq('o',0,6),1.8],[seq('u',0,6),2.4]],cantos:{u4:2.4,o4:1.6,i0:9,o0:3,u0:3,v0:9,v6:1,u6:1},nivel:4,espelha:true,meio:1.6,aba:4,fora:()=>[.4,1,0]});
-  return J(alto,naFrenteDoVidro(baixo,11,y=>{const t=lim((y-868)/80);return 1+.13*t*t*(3-2*t)}));
+  const frente=naFrenteDoVidro(baixo,11,y=>{const t=lim((y-868)/80);return 1+.13*t*t*(3-2*t)});
+  /* a beira de cima da faixa entra embaixo da bolha, sem fresta */
+  return J(alto,frente.move(p=>{const k=lim((p[1]-952)/20)*lim((p[0]-1010)/50);return [p[0]-7*k,p[1]+7*k,p[2]]}));
 }
 
 /* Queixo e a tira preta entre a lateral pintada e o vidro */
@@ -76,7 +78,7 @@ export function aba16(tq){
     ['c0','m1','c1'],['m1','m2','c2','c1'],['m2','c3','c2'],['m2','m3','c4','c3'],['m3','m4','n','c4'],['m4','m5','l1','n'],['m5','m6','l2','l1'],['m6','m7','l3','l2'],
     ['e0','c0','c1','e1'],['e1','c1','c2','e2'],['e2','c2','c3','e3'],['e3','c3','c4','e4'],['e4','c4','n','e5'],
     ['n','l1','g1'],['n','g1','z0'],['g1','l1','b1','b0'],['z0','g1','b0'],['l1','l2','b2','b1'],['l2','l3','b2'],['l3','k9','b2']];
-  return casco({pontos:P,faces:F_,vincos:[[['k1','k2','k3','k4','k5'],2.6],[['k5','k6','k7','k8','k9'],3.4],[['c0','c1','c2','c3','c4','n'],1.6],[['n','l1','l2','l3','k9'],2.6],[['n','g1'],1]],cantos:{s0:9,e0:9,e5:9,z0:9,k9:9,b0:3,b1:4,s8:2,n:1},nivel:4,aba:6,fora,uv:uvLado},2);
+  return casco({pontos:P,faces:F_,vincos:[[['s0','k0','k1','k2','k3','k4','k5','k6','k7','k8','k9'],5],[['c0','c1','c2','c3','c4','n'],4],[['n','l1','l2','l3','k9'],5],[['n','g1'],3]],cantos:{s0:9,e0:9,e5:9,z0:9,k9:9,b0:3,b1:4,s8:2,n:1},nivel:4,aba:6,fora,uv:uvLado},2);
 }
 /* Parte preta de dentro: painel da frente, que vai da aba até o quadro, e o fundo embaixo dela até a tampa lateral */
 export function abaInterna16(){
@@ -109,12 +111,12 @@ export function caixa16(){
 }
 
 export function plasticosFan16({poe,par}){
-  const tq=tanqueFan(true);poe('tanque','tanque',tq.corpo,80);poe('aro_tanque','metal',tq.tampa.aro,34);poe('tampa_tanque','grafite',tq.tampa.tampa,34);
+  const tq=tanqueFan(true,false);poe('tanque','tanque',tq.corpo,80);poe('aro_tanque','metal',tq.tampa.aro,34);poe('tampa_tanque','grafite',tq.tampa.tampa,34);
   const av=avisoTanque(tq.corpo);poe('r_aviso_tanque','placa',av.papel,30);poe('r_aviso_linhas','preto',av.linhas,30);
-  par('aba','pintura',aba16(tq.corpo),46);par('aba_interna','fosco',abaInterna16(),34);
+  par('aba','pintura',aba16(tq.corpo),16);par('aba_interna','fosco',abaInterna16(),34);
   par('tampa_lateral','lateral',tampaFan(true),16);par('tampa_moldura_a1617','fosco',molduraTampa(true),16);par('tampa_moldura_a1821','lateral',molduraTampa(),16);par('paraf_lateral','inox',allen([454,438,163],[0,0,1],7));
   par('rabeta','rabeta',rabetaFan(),14);poe('rabeta_central','fosco',rabetaCentralFan(),44);
   const pl=paralama();pl.uv=pl.v.map(uvPara);poe('paralama_dianteiro','pintura2',pl,46);
   par('lateral_farol','bico',lateralFarol16(),38);
-  poe('bolha','fosco',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);
+  poe('bolha','lateral',J(bolha16(),fundoFarol16()),22);poe('aranha','fosco',aranha16(),36);
 }
