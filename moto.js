@@ -193,7 +193,9 @@ const MOTOS={
 const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.search)||[])[1];
 const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null,
   versoes=id&&MOTOS[id].versoes||{},versao=Object.keys(versoes).find(v=>new RegExp('[?&]versao='+v+'(&|$)').test(location.search))||'',M=id&&{...MOTOS[id],...versoes[versao]},endereco=(k,v)=>'?moto='+k+(v?'&versao='+v:'');
-window.MOTO=Object.assign({id,versao},M);
+window.MOTO=Object.assign({id,versao,
+  // O celular na tela Ligar o motor (os mesmos de comandos.css)
+  EM_PE:'(max-width:759px) and (orientation:portrait)',DEITADO:'(max-height:480px) and (orientation:landscape)'},M);
 // O arquivo de uma foto de início: a versão que tem foto própria usa o nome dela na frente (ks-inicio-func.webp).
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 

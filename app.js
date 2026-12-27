@@ -401,7 +401,8 @@ function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b
   const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*.8,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
   poeCamera(suave,(de||deOnde(VISTAS.dentro.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 function enquadra(suave,de){
-  if(S.tela==='func'){const c=$('por-cima');if(comFogo){enquadraFogo(suave,de,c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto:c.offsetTop+c.offsetHeight,baixo:$('bloco-lento').offsetHeight+16,lados:0,cheio:tela.clientWidth<700?.84:.93},120);return}
+  if(S.tela==='func'){const c=$('por-cima'),[alto,baixo]=matchMedia(MOTO.DEITADO).matches?[8,8]:[c.offsetTop+c.offsetHeight,$('bloco-lento').offsetHeight+16];   // deitado, os botões ficam dos lados do motor
+    if(comFogo){enquadraFogo(suave,de,alto,baixo);return}enquadraLivre(suave,de||deOnde(VISTAS[F.vista].de),{alto,baixo,lados:0,cheio:tela.clientWidth<700?.96:.93},120);return}
   if(S.tela==='injecao'){const v=INJ.vista();v.pronto(()=>INJ.mira(...enquadraLivre(suave,deOnde(v.de),INJ.livre())));return}
   if(EX[S.tela]&&EX[S.tela].enquadra){const v=EX[S.tela].enquadra();if(v)poeCamera(suave,v.d,v.c,v.dist,v.min,v.max,v.y);return}   // a tela faz a própria conta
   // alto e baixo = quanto o texto por cima do 3D toma em cima e embaixo, em px
@@ -618,6 +619,7 @@ function abreTela(t){guardaLugar();const ex=EX[t],antes=EX[S.tela];S.tela=t;if(a
   if(ex&&ex.mesmaCena){const c=ex.mesmaCena();if(!c)enquadra(false)}else enquadra(false);if(t!=='injecao')INJ.nomes();orb.autoRotate=t==='pecas'&&!parado;orb.autoRotateSpeed=1.5;
   if(t==='tempos'){faseAtual=-1;mostraTempos()}else if(t==='func')mostraFunc()}
 $('ir-inicio').onclick=e=>{e.preventDefault();abreTela('inicio')};
+$('menu').querySelector('.areas a').onclick=e=>{e.preventDefault();$('menu').close();abreTela('inicio')};
 // Peças sempre abre na escolha das partes, com a busca limpa.
 for(const x of window.TELAS_EXTRA||[]){
   const ex=EX[x.id]=x.cria({T,P,S,MOTO,ITENS,itemDe,CASCA,CAMBIO,NO_MOTOR,VISTAS,cam,orb,render,cena,num,limita,limpo,cria,foto,parado,REAL,mostra:mostraPecas,vistaDe:vistaPeca,enquadra,tamanho,poeMotor,poeCambio,abrePeca,
@@ -632,9 +634,9 @@ function segueEndereco(){const [a,id,...mais]=location.hash.split('/'),t=Object.
 // O menu: os cartões da página inicial (#funcoes) valem também para a lista ao lado (computador) e para a janela do botão "Tudo que dá para fazer" (celular).
 const MENU=[...$('funcoes').children],COPIAS=[$('lado'),$('menu').querySelector('.funcoes')].map(c=>MENU.map(b=>{const n=b.cloneNode(true),i=n.querySelector('img');if(c===$('lado')&&i.dataset.mini)i.src=MOTO.fotos+(MOTO.nomeFoto?MOTO.nomeFoto(i.dataset.mini):i.dataset.mini)+'.webp';c.append(n);return n}));
 for(const b of [MENU,...COPIAS].flat())b.onclick=()=>{$('menu').close();vai(b.dataset.tela)};
-$('tudo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
+$('tudo').onclick=$('tudo-topo').onclick=()=>$('menu').showModal();$('menu-fecha').onclick=()=>$('menu').close();$('menu').onclick=e=>{if(e.target===$('menu'))$('menu').close()};
 const PE=[...document.querySelectorAll('#pe [data-tela]')];for(const b of PE)b.onclick=()=>vai(b.dataset.tela);
-function marcaMenu(t){$('lado').hidden=$('pe').hidden=t==='inicio';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
+function marcaMenu(t){$('lado').hidden=$('pe').hidden=$('tudo-topo').hidden=t==='inicio';for(const b of [...COPIAS.flat(),...PE])b.setAttribute('aria-current',b.dataset.tela===t?'page':'false');
   $('tudo').setAttribute('aria-current',PE.some(b=>b.dataset.tela===t)?'false':'page')}
 MOTO.procura=()=>{const t=$('i-busca').value;$('i-busca').value='';vai('pecas');$('p-busca').value=t;filtra();$('p-busca').focus()};
 $('recentrar').onclick=()=>enquadra(true);
