@@ -1,9 +1,9 @@
 // Peças próprias da CG 160 Start de 2022 a 2024: tanque sem abas, tampa lateral, caixa do filtro e as rodas raiadas com freio a tambor.
 // Medidas em mm, do cruzamento de três fotos da Honda (X, Y e Z em fotocg.mjs). O lado esquerdo do cubo da frente e as larguras de dentro são estimados.
-import {tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,curva,soma,sub,uni} from './geo.mjs';
+import {campo,painel,tubo,cil,torno,placa,caixa,grade,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,curva,soma,sub,uni} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {linhas,seq,uvLado,cunha,naChapa} from './plasticos-titan160.mjs';
-import {aranhaFan,bocal,bolhaFan,fundoFarol,lateralFarolFan,vedaFarol} from './plasticos-fan160.mjs';
+import {aranhaFan,bocal,bolhaFan,fundoFarol,lateralFarolFan,serra,vedaFarol} from './plasticos-fan160.mjs';
 import {EIXO_T,EIXO_D} from './resto-cg.mjs';
 import {naFoto} from './fotocg.mjs';
 const Zd=[0,0,1],TAU=2*Math.PI,J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m},fora=p=>[p[0]*0,0,p[2]];
@@ -42,32 +42,25 @@ export function tanqueStart(){
 export function tampaStart(){
   const T={t0:[236,691,130],t1:[310,683,138],t2:[386,668,144],t3:[446,660,145],t4:[485,671,145],t5:[530,693,144],t6:[590,724,145],i1:[322,664,145],i2:[385,647,154],i3:[440,631,161],i4:[488,616,168],
     G0:[483,414,167],G1:[491,469,174],G2:[496,496,176],G3:[505,537,176],G4:[514,572,176],G5:[525,598,173],G6:[547,618,168],G7:[584,652,160],G8:[649,716,143],R6:[590,731,145],R7:[640,733,147],O8:[664,721,143],tm:[634,722,144],
-    k0:[249,648,140],n0:[296,612,149],k1:[342,580,156],k2:[406,540,167],k3:[462,500,173],K0:[249,646,135],N0:[295,609,144],K1:[341,576,151],J2:[358,540,156],J3:[374,501,159],J4:[398,443,162],q:[478,545,174],j2:[360,541,161],j3:[376,502,164],j4:[400,444,167],r2:[415,505,169],r3:[428,470,171],r4:[458,462,173],e2:[440,430,168],f1:[462,421,168],
+    k0:[249,648,140],n0:[296,612,149],k1:[342,580,156],k2:[406,540,168.6],k3:[462,500,173],K0:[249,645,134],N0:[295,606,142],K1:[340,573,147.5],J2:[355,539,150.5],J3:[371,500,153],J4:[396,442,158],q:[478,545,174],j2:[360,541,161],j3:[376,502,164],j4:[400,444,167],r2:[415,505,169],r3:[428,470,171],r4:[458,462,173],e2:[440,430,168],f1:[462,421,168],
     m0:[251,611,135],m1:[267,583,138],mm:[290,555,142],m2:[314,528,145],m3:[345,490,152],m4:[392,445,161]};
   const F=[['t0','t1','i1'],['t1','t2','i2','i1'],['t2','t3','i3','i2'],['t3','t4','i4','i3'],['t4','G6','G5','i4'],['t4','t5','G7','G6'],['t5','t6','tm','G7'],['tm','G8','G7'],['t5','R6','t6'],['t6','R6','R7','tm'],['tm','R7','O8','G8'],
     ['t0','i1','n0','k0'],['i1','i2','k1','n0'],['i2','i3','k2','k1'],['i3','i4','q','k2'],['i4','G5','G4','q'],['q','G4','G3','k3'],['k2','q','k3'],['k3','G3','G2'],['k1','k2','r2','j2'],['k2','k3','r2'],['r2','k3','r4','r3'],['k3','G2','G1','r4'],['j2','r2','r3','j3'],['j3','r3','e2','j4'],['r3','r4','f1','e2'],['r4','G1','G0','f1'],
-    ['k0','n0','N0','K0'],['n0','k1','K1','N0'],['k1','j2','J2','K1'],['j2','j3','J3','J2'],['j3','j4','J4','J3'],['K0','N0','m1','m0'],['N0','K1','mm','m1'],['K1','J2','m2','mm'],['J2','J3','m3','m2'],['J3','J4','m4','m3']];
-  const face=casco({pontos:T,faces:F,vincos:[[['t0','i1','i2','i3','i4','G5'],1.1],[seq('G',0,8).concat('tm','t6','t5'),3],[['k0','n0','k1','j2','j3','j4'],2.4],[['K0','N0','K1','J2','J3','J4'],2.4]],cantos:{t0:9,G8:2,O8:9,R7:1.6,tm:2,j4:9,J4:9,k1:1,G0:9,k0:3,m0:3,m4:4},nivel:4,aba:5,fora,uv:uvLado});
-  const base=new Malha().junta(face);
+    ['k0','n0','N0','K0'],['n0','k1','K1','N0'],['k1','j2','J2','K1'],['j2','j3','J3','J2'],['j3','j4','J4','J3']];
+  const face=casco({pontos:T,faces:F,vincos:[[['t0','i1','i2','i3','i4','G5'],1.1],[seq('G',0,8).concat('tm','t6','t5'),3],[['k0','n0','k1','j2','j3','j4'],4.5],[['k1','k2','k3'],2.2],[['K0','N0','K1','J2','J3','J4'],4.5]],cantos:{t0:9,G8:2,O8:9,R7:1.6,tm:2,j4:9,J4:9,k1:1,G0:9,k0:3},nivel:4,aba:5,fora,uv:uvLado});
   /* parede da frente: a beirada estreita acompanha a curva, contorna a ponta e entra até o quadro */
   const G=[...[0,1,2,3,4,5,6,7,8].map(i=>T['G'+i])],O=[[496,415,118],[508,473,118],[513,501,118],[518,539,118],[524,570,118],[536,591,119],[557,608,124],[592,643,126],[652,700,127]];
   const quina=casco({...linhas({a:G,b:G.map((p,i)=>[mix(p[0],O[i][0],.4),mix(p[1],O[i][1],.4),mix(p[2],O[i][2],.22)]),c:O,d:O.map(p=>[p[0]-14,p[1]-9,p[2]-16])}),
     ...(q=>({pontos:{...q.pontos,ta:T.G8,tc:T.O8,td:[641,709,121]},faces:[...q.faces,['a8','ta','tc','b8'],['b8','tc','c8'],['c8','tc','td','d8']]}))(linhas({a:G.map((p,i)=>i===8?[p[0]-.5,p[1]-.5,p[2]]:p),b:G.map((p,i)=>[mix(p[0],O[i][0],.4),mix(p[1],O[i][1],.4),mix(p[2],O[i][2],.22)]),c:O,d:O.map(p=>[p[0]-14,p[1]-9,p[2]-16])})),
     vincos:[[seq('b',0,8),1],[seq('c',0,8).concat('tc'),2.2]],cantos:{a0:9,ta:9,tc:9,d0:9,td:9},nivel:3,aba:3,fora:()=>[1,-.2,.4],uv:uvLado});
   face.junta(quina);
-  /* linha da emenda, em sulco preto fino, e os dois rasgos em cunha */
-  const pt=l=>{const X=curva(l.map((p,i)=>[i,p[0]])),Y=curva(l.map((p,i)=>[i,p[1]]));return s=>[X(s*(l.length-1)),Y(s*(l.length-1))]};
-  const fio=(l,w,afina=0)=>{const f=pt(l);return grade((s,t)=>{const p=f(s),q=f(Math.min(1,s+.01)),o=f(Math.max(0,s-.01)),d=[q[0]-o[0],q[1]-o[1]],h=Math.hypot(...d),k=(t-.5)*w*(afina?1-afina*s:1),r=[p[0]-d[1]/h*k,p[1]+d[0]/h*k];return [...r,naChapa(base,r)+.35]},60,1)};
-  const chapinha=l=>{const m=new Malha();l.forEach(p=>m.ponto([p[0],p[1],naChapa(base,p)+.45]));for(let i=1;i<l.length-1;i++)m.t.push([0,i,i+1]);const [a,b,c]=l;if((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0])<0)m.t=m.t.map(([x,y,z])=>[x,z,y]);return m};
-  const r1=[[278,583],[342,560],[347,548]],r2=[[323,528],[363,514],[366,504]];
-  const sulco=J(fio([[249,648],[296,612],[342,580],[406,540],[462,501]],2.2,.75),chapinha(r1),chapinha(r2));
-  /* os dois frisos em cunha, salientes, no painel de trás */
-  const lado=([a,b,c],h,d=0)=>[a,b,naChapa(base,[a,b])+h+d];
-  for(const [p,q,r] of [r1,r2]){face.junta(tubo([lado(p,.2),lado([mix(p[0],q[0],.5),mix(p[1],q[1],.5)],1.6),lado(q,2.6)],s=>mix(.9,2.2,s),{lados:8,passo:4}));face.junta(tubo([lado(p,.2),lado([mix(p[0],r[0],.5),mix(p[1],r[1],.5)],1.4),lado(r,2.2)],s=>mix(.9,2.4,s),{lados:8,passo:4}))}
+  /* rebaixo de trás, com os dois rasgos em dente de serra: rentes na ponta de fora e fundos na quina */
+  {const v=k=>[T[k][0],T[k][1],1],l=k=>[T[k][0],T[k][1]],{L,z}=serra(campo(['K0','N0','K1','J2','J3','J4','m0','m1','mm','m2','m3','m4'].map(k=>T[k]),.02),[[[276,586],[308,575],[343,561]],[[320,531],[345,522],[367,509]]],{fundo:7,rampa:6,volta:24});
+    face.junta(painel({borda:[v('K0'),l('N0'),v('K1'),l('J2'),l('J3'),v('J4'),v('m4'),l('m3'),l('m2'),l('mm'),l('m1'),v('m0')],P:(x,y)=>[x,y,z(x,y)],h:2.4,dobra:.5,mm:1,aba:4,uv:(x,y)=>uvLado([x,y]),linhas:L.map(l=>[l,1.5])}))}
   /* aba preta de trás, separada da face por uma dobra funda */
   const M=['m0','m1','mm','m2','m3','m4'].map(k=>T[k]);
   const tras=casco({...linhas({a:M.map(p=>[p[0],p[1],p[2]-1]),b:M.map(p=>[p[0]-3,p[1]-3,p[2]-7]),c:[[240,622,126],[246,574,128],[266,540,131],[298,504,136],[334,474,142],[388,443,153]],d:[[229,618,115],[217,583,114],[229,555,118],[262,515,124],[322,468,134],[384,441,148]],e:[[232,618,95],[222,583,94],[234,552,98],[268,511,104],[326,464,114],[386,438,128]]}),vincos:[[seq('b',0,5),2],[seq('d',0,5),1.6]],cantos:{a0:9,a5:9,d0:3,d5:3,e0:9,e5:9},nivel:3,aba:4,fora,uv:uvLado});
-  return {face,sulco,tras};
+  return {face,tras};
 }
 
 /* Caixa preta na frente da tampa: facetas retas, com um chanfro em volta da face */
