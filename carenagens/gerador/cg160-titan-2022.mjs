@@ -3,7 +3,14 @@
 import {nova,grava} from './base.mjs';
 import {restoCG} from './resto-cg.mjs';
 import {plasticosTitan160,restoTitan160} from './plasticos-titan160.mjs';
+import {aranha22,bolha22,copoPisca22,lateralFarol22,noFarol22,painelFarol22} from './plasticos-titan2022.mjs';
 const {pecas,poe,par,solta}=nova();
-plasticosTitan160({poe,par});
-pecas.push(...restoCG({poe:solta}),...restoTitan160(solta));
+/* as peças refeitas entram no lugar das antigas */
+const NOVAS=/^(bolha|lateral_farol|aranha)$/,menos=f=>(id,...r)=>NOVAS.test(id)||f(id,...r);
+plasticosTitan160({poe:menos(poe),par:menos(par)});
+poe('bolha','fosco',bolha22(),20);par('lateral_farol','bico',lateralFarol22(),18);poe('aranha','fosco',aranha22(),25);
+/* o farol e os piscas da frente seguem a carenagem nova */
+const frente=restoTitan160((id,mat,m,a)=>/^r_farol_/.test(id)?solta(id,id==='r_farol_refletor'?'visor_refletor_fan':mat,noFarol22(m),a):/^r_pisca.*_diant/.test(id)?solta(id,mat,m.move(p=>[p[0]+4,p[1]-1,p[2]-Math.sign(p[2])*32]),a):solta(id,mat,m,a));
+for(const s of [1,-1]){const e=m=>s>0?m:m.espelhada();frente.push(solta('r_copo_pisca'+s,'preto',e(copoPisca22()),40),solta('r_painel_farol'+s,'plastico',e(painelFarol22()),30))}
+pecas.push(...restoCG({poe:solta}),...frente);
 await grava('cg160-titan-2022',pecas,/^aba_[de]$|^tampa_lateral_[de]$/,true); // true: normais em 16 bits, para o brilho não sair serrilhado nas chapas lisas
