@@ -6,6 +6,7 @@ import {curva,Malha,mix,norma,placa,sub,tubo} from './geo.mjs';
 import {linhas,naChapa,seq,uvLado} from './plasticos-titan160.mjs';
 import * as V from './plasticos-titan160-2025.mjs';
 import * as G from './gaiolas-cg25.mjs';
+import {tampaLateralA,tampaLateralB} from './tampa-lateral-cg25.mjs';
 import * as T25 from './traseira-cg25.mjs';
 import {gaiola,pontos} from './monta-gaiola.mjs';
 import {farol,lateralFarol,piscasFrente,visor} from './frente-cg25.mjs';
@@ -57,17 +58,19 @@ export function gradeAba(add){
 }
 /* Troca as peças antigas pelas novas e deixa passar as que continuam */
 export function plasticosCG25({poe,par}){
-  const velhas=/^(capa_tanque|capa_central|aba|aba_boca|aba_interna|lateral_farol|bolha|rabeta|rabeta_central)$/,so=f=>(id,...r)=>velhas.test(id)?null:f(id,...r);
+  const velhas=/^(capa_tanque|capa_central|aba|aba_boca|aba_interna|lateral_farol|bolha|tampa_lateral|tampa_lateral_b|rabeta|rabeta_central)$/,so=f=>(id,...r)=>velhas.test(id)?null:f(id,...r);
   V.plasticosTitan2025({poe:so(poe),par:so(par)});
   par('capa_tanque','tanque',capaTanque(),40);poe('capa_central','fosco',capaCentral(),40);
   par('aba','pintura',abaExterna(),40);par('aba_interna','fosco',abaInterna(),50);par('aba_boca','fosco',bocaAba(),30);
   par('lateral_farol','bico',lateralFarol(),27);poe('bolha','fosco',visor(),20);
+  par('tampa_lateral','lateral',tampaLateralA(),16);par('tampa_lateral_b','textura_cg',tampaLateralB(),16);
   par('rabeta','rabeta',T25.rabeta(),34);poe('rabeta_central','fosco',T25.rabetaCentral(),34);par('fundo_bolso','fosco',T25.fundoBolso(),34);
 }
 /* O que não se toca na tela, em cima do que já vinha pronto */
 export function restoCG25(solta,fan){
   const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a));
   gradeAba(add);
-  return [...V.restoTitan2025(solta,fan,{frente:farol,visor:visor(),setas:a=>{piscasFrente(a);T25.piscasTras(a)},
-    rabeira:a=>{V.traseira((id,...r)=>{if(!/^(lanterna_|moldura_lanterna|luz_placa_vidro)/.test(id))a(id,...r)},true);T25.lanterna(a);T25.suportePlaca(a)},alca:T25.alca,ponta:T25.pontaBanco}),...o];
+  const semRasgo=(id,...r)=>/rasgo_lateral/.test(id)?null:solta(id,...r); // o rasgo agora é fundo de verdade na própria tampa
+  return [...V.restoTitan2025(semRasgo,fan,{frente:farol,visor:visor(),setas:a=>{piscasFrente(a);T25.piscasTras(a)},
+    rabeira:a=>{V.traseira((id,...r)=>{if(!/^(lanterna_|moldura_lanterna|luz_placa_vidro)/.test(id))a(id,...r)},true);T25.lanterna(a);T25.suportePlaca(a)},alca:T25.alca,ponta:T25.pontaBanco}).filter(Boolean),...o];
 }

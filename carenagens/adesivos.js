@@ -42,6 +42,14 @@ const grad=(x,a,b,...cs)=>{const g=x.createLinearGradient(...a,...b);cs.forEach(
 /* Selo do CG: contorno de seis cantos com as letras dentro */
 const selo=(x,u,v,ang,l,cor,esq,fundo)=>{x.save();x.translate(u,v);x.rotate(ang);const p=[[l*.1,0],[l*.02,-l*.13],[l*.14,-l*.27],[l*.92,-l*.27],[l*.99,-l*.14],[l*.87,0]];area(x,fundo,p);fio(x,cor,l*.04,[...p,p[0],p[1]]);letreiro(x,'CG',l*.2,-l*.06,0,l*.15,l*.68,cor,esq,.34,.5,.8);x.restore()};
 /* Tanque: v = 500 no meio de cima. `lados` desenha a mesma coisa dos dois lados; `noMeio` dá o v de um ponto a z mm do meio */
+/* Emblema dos 50 anos: anel de oito cantos, CG em cima, 50 grande, ANOS e o escudinho embaixo. c = {anel, fundo, borda, linha, num, escudo, letra}; 100 de largura */
+function selo50(x,u,v,ang,esc,c,esq){x.save();x.translate(u,v);x.rotate(ang);x.scale(esc,esc);
+  const oito=(l,a,b,k)=>[[-l+k,a],[l-k,a],[l,a+k],[l,b-k],[l-k,b],[-l+k,b],[-l,b-k],[-l,a+k]],escudo=g=>[[-22-g,21-g],[22+g,21-g],[22+g,34],[13+g*.6,42+g],[-13-g*.6,42+g],[-22-g,34]];
+  if(c.borda)area(x,c.borda,oito(52,-29,31,13));area(x,c.anel,oito(50,-27,29,12));if(c.borda){area(x,c.borda,oito(43,-22,24,10));area(x,c.linha,oito(41.5,-20.5,22.5,9.5))}area(x,c.fundo,oito(39,-18,20,8.5));
+  if(c.borda){area(x,c.borda,escudo(4));area(x,c.linha,escudo(2.4))}area(x,c.escudo,escudo(0));
+  const L=(t,a,b,alt,larg,cor,gr,inc,jun)=>{if(c.borda&&cor!==c.letra)letreiro(x,t,a,b,0,alt,larg,c.borda,esq,gr+5/alt,inc,jun);letreiro(x,t,a,b,0,alt,larg,cor,esq,gr,inc,jun)};
+  L('CG',-21,-20,9.5,48,c.linha,.38,.5,.74);L('50',-31,12,22,66,c.num,.4,.12,.78);L('ANOS',-27,19.5,5.6,58,c.linha,.38,.3,.72);
+  x.fillStyle=c.letra;x.font='900 7.8px Arial,Helvetica,sans-serif';x.textAlign='center';x.fillText('BRASIL',0,31.5,36);x.fillText('1976',0,40,22);x.restore()}
 const lados=(x,fn)=>{fn(false);x.save();x.transform(1,0,0,-1,0,1000);fn(true);x.restore()};
 const TOPO=[[480,850],[500,868],[540,899],[580,919],[620,935],[660,952],[700,966],[740,972],[780,966],[820,955],[860,934],[900,900],[950,860]],altura=u=>{for(let i=1;i<TOPO.length;i++)if(u<=TOPO[i][0]){const [a,b]=TOPO[i-1],[c,d]=TOPO[i];return b+(d-b)*(u-a)/(c-a)}return 860},noMeio=(u,z)=>[u,500+200*Math.atan2(z,altura(u)-720)];
 const tira=(x,cor,za,zb,u0,u1)=>{const n=16,a=[],b=[];for(let i=0;i<=n;i++){const u=u0+(u1-u0)*i/n;a.push(noMeio(u,za));b.push(noMeio(u,zb))}area(x,cor,[...a,...b.reverse()])};
@@ -407,11 +415,14 @@ seloFreio(x,1218,657.5,.165,c.cb,c.cf,esq)})}},
    /* a tira de cima: preta, branca e bronze, fina atrás e larga na frente */
    area(x,'#1b1a1a',[[548,584],[650,578],[764,606],[826,634],[868,676],[862,694],[817,667],[760,630],[652,601]]);
    area(x,t.bronze,[[552,588],[652,603],[760,632],[817,669],[862,700],[852,722],[806,690],[748,656],[650,622]]);fio(x,t.friso,5,[[552,588],[652,602],[760,632],[817,669],[862,700]]);
-   letreiro(x,'50',778,712,.35,15,34,'rgba(20,8,8,.42)',esq,.26,.1,.8)}}},
+   /* do lado de baixo do bronze, na ponta: preto e branco; por cima, 50 ANOS no preto interrompe o friso */
+   area(x,'#1b1a1a',[[800,686],[828,703],[854,722],[852,727],[826,708]]);area(x,t.friso,[[801,688.5],[826,707],[852,726],[850,730.5],[824,711.5]]);
+   fio(x,'#1b1a1a',9,[[664,605],[748,627]]);const no=(txt,a,l)=>letreiro(x,txt,a,606+(a-667)*.26,.25,7,l,t.bronze,esq,.34,.3,.76);no('50',esq?717:667,20);no('ANOS',esq?666:692,46);
+   const T='#8c121a';selo50(x,785,704,.24,.6,{anel:T,fundo:c.tanque,escudo:T,linha:T,num:T,letra:c.tanque},esq)}}},
  paralama_dianteiro:{mat:'pintura2',area:[1130,120,1520,880],escala:3,desenha(x,c){const p=c.para;if(!p)return;
   lados(x,esq=>{x.save();x.translate(1211,668);x.scale(1,1.46);letreiro(x,'ABS',0,0,1.045,10,46,p.abs,esq,.27,.35,.76);x.restore()});
   if(p.bronze){const T=(cor,a,b)=>area(x,cor,[[1190,500-a],[1392,500-b],[1398,500-b*.6],[1398,500+b*.6],[1392,500+b],[1190,500+a]]);T(p.friso,34,14);T('#1b1a1a',28,10.5);T(p.bronze,23.5,7.6);
-   area(x,p.friso,[[1226,484],[1236,476],[1266,476],[1276,484],[1276,516],[1266,524],[1236,524],[1226,516]]);area(x,'#a00f18',[[1228,485],[1237,478],[1265,478],[1274,485],[1274,515],[1265,522],[1237,522],[1228,515]]);x.save();x.translate(1246,500);x.rotate(-Math.PI/2);letreiro(x,'50',-14,7,0,13,28,'#c9c4bd',false,.24,.1,.8);x.restore()}}}},
+   selo50(x,1252,500,-Math.PI/2,.8,{anel:'#ae1a24',fundo:'#1b1a1a',borda:'#141314',linha:'#eceae6',num:'#8d7b6a',escudo:'#ae1a24',letra:'#141314'},false)}}}},
 'cg160-titan-2022':{
  tampa_lateral:{mat:'lateral',area:[225,355,822,645],escala:5,desenha(x,c,esq){const p=l=>l.map(([a,b])=>[a,1100-b]);
   area(x,c.faixa1,p([[483,667],[640,735],[652,737],[822,702],[822,682],[652,717],[640,715],[514,667]]));risco(x,c.faixa2,4.6,p([[512,661],[528,667.5],[641,711],[652,712.5],[822,678]]));
