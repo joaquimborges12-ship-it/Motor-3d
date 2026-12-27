@@ -12,7 +12,8 @@ export const vinco=(linha,amp,larg)=>(u,v)=>{const [d,s]=distancia([u,v],linha,f
 /* Meia peça vista de frente, com z positivo ou negativo, vira a peça inteira. */
 export const esp=l=>[...l,...[...l].reverse().filter(p=>Math.abs(p[0])>.01).map(p=>[-p[0],...p.slice(1)])];
 export async function grava(nome,pecas,comAdesivo=/^aba|^tampa_lateral|^bico/,fina=false){
-const fora=/lente|visor_painel|espelho([-1]|_[de]$)/,tem=l=>l.filter(v=>pecas.some(p=>p.id.endsWith('_'+v))),freios=tem(['es','ex']),protetores=tem(['pa','pb']),
+/* nas Pops, a seta e a placa não gravam sombra: viravam mancha escura na peça vista sozinha */
+const fora=/^pop/.test(nome)?/lente|visor_painel|espelho([-1]|_[de]$)|pisca|r_placa/:/lente|visor_painel|espelho([-1]|_[de]$)/,tem=l=>l.filter(v=>pecas.some(p=>p.id.endsWith('_'+v))),freios=tem(['es','ex']),protetores=tem(['pa','pb']),
   /* cada versão da moto é a lista dos finais que ela NÃO usa: _es/_ex pelo freio, _pa/_pb pelo protetor de pernas */
   V=(freios.length>1?freios:['']).flatMap(a=>(protetores.length>1?protetores:['']).map(b=>[...freios.filter(x=>a&&x!==a),...protetores.filter(x=>b&&x!==b)]));let ao,chao;
 if(V.length>1){ /* duas versões na mesma moto: cada uma recebe só a sombra das suas peças; nas peças comuns vale o lado mais claro */

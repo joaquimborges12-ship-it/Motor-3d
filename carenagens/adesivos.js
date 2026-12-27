@@ -152,13 +152,11 @@ const traco100=i=>TRACO100[i].map(l=>l.map(([x,y])=>[846+(x-833.6)*.8,446+(y-447
 const POP100=(u,v,w,h,g)=>POP.map(l=>l.map(([x,y])=>{const a=(x-814)/176,b=(y-(433+a*18))/22,X=a*w-b*h*.35,Y=b*h;return [u+X*Math.cos(g)-Y*Math.sin(g),v+X*Math.sin(g)+Y*Math.cos(g)]}));
 /* Nome da Biz de 2018 a 2024, traçado na foto oficial de trás: B com os dois furos, i, z e os dois riscos */
 const BIZ18=[[[[-16,427.6],[15.2,430.3],[21.6,428.1],[37.6,421.8],[94.8,438.2],[98.9,440.5],[95.7,443],[88.4,444.2],[79.5,443.4],[77.1,443.1],[85.2,446],[84.4,448.1],[77.9,449.3],[69.1,449.2],[23.2,439.1],[-7.2,430.1]],[[44.8,431],[50.5,430.2],[79.5,438.2],[74.7,439.7],[69.8,439.4],[47.3,433]],[[33.6,436.8],[37.7,435.7],[68.2,442.9],[63.4,444.4],[58.6,444.2]],[[83.6,451.6],[97.3,445.1],[102.1,444.6],[116.7,448.8],[110.3,450],[98.2,456.2],[93.3,457],[87.7,456.1],[74.7,452.5]],[[113.5,451.7],[121.6,450.8],[168.8,462.7],[171.2,464.4],[167.2,466.5],[157.4,467.4],[131.4,465.6],[160.7,473],[187.7,484.3],[168.9,480.5],[123.3,467.8],[103.9,461.6],[100.6,459.6],[104.6,456.7],[111.9,456.2],[137.1,459.5],[141.9,459.4]]],[[[102.9,442.2],[111.8,442],[167.1,458.9],[186.7,464],[173.7,465.7],[170.4,462.3],[136.2,453.3]],[[-16,430.3],[31.3,440.3],[109.6,466.4],[112,467.7],[108,470.6],[15.3,443.4],[5.6,439.5]]]];
-/* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na peça solta e posta no lugar pela foto de estúdio. Pontos em px da foto da peça */
-const PX_ASA=[.4017,-.0131,.0658,.3442,727,328]; /* px da foto da peça direita (canto do recorte no zero) para o plano da lateral */
-const ASA=[[[350,250],[410,275],[465,325],[497,372],[508,412],[502,448],[476,484],[398,541],[250,536],[300,506],[400,500],[430,455],[454,428],[452,418],[405,364],[411,380],[295,292]],
- [[250,309],[190,354],[310,415],[306,398],[428,452],[446,430],[340,366],[352,385]],
- [[140,384],[0,472],[262,504],[330,470],[160,395]]];
-const asa100=(x,c,esq)=>{x.save();x.transform(...PX_ASA);x.fillStyle=c.asa;caminho(x,ASA);x.fill();x.restore();
- letreiro100(x,{u:840,v:477,ang:.2,k:1,larg:1.08,cor:c.asaNome,borda:c.asaFundo,grosso:2.6,cem:1,esq})};
+/* Pop 100 de 2011 e 2012: a asa com dois cortes e o nome dentro, traçada na foto da peça solta e levada para o plano da moto pela câmera da foto. Coordenadas em mm: [x, 1100 - y] */
+const ASA=[[[930.9,332.8],[974.2,354.3],[1002.7,372.7],[1015,384],[1018.5,393],[1017,402],[1000.6,420],[976.6,438],[964.1,441.6],[899.7,445.3],[922.8,432],[786.8,428.8],[854.4,391.2],[959.3,416.8],[968.8,413.6],[995.5,400.6],[993.5,395.1],[963,383.2],[971.5,379.5],[907.6,353.3]],
+ [[898.5,360.6],[988.2,395.7],[988.8,399.7],[964.6,409.8],[915.3,396.5],[925.8,394.1],[868.4,382.3]]];
+const asa100=(x,c,esq)=>{x.fillStyle=c.asa;caminho(x,ASA);x.fill();
+ letreiro100(x,{u:906,v:411,ang:.21,k:1,larg:1.08,cor:c.asaNome,borda:c.asaFundo,grosso:2.6,cem:1,esq})};
 /* Nome da Pop 100: letras quadradas, inclinadas, com a perna do P descendo e o 100 pequeno embaixo do último P.
    u, v no meio da palavra. Sem miolo é letra cheia (com borda opcional); com miolo é letra só de contorno, como no banco */
 const letreiro100=(x,{u,v,ang=0,k=1,larg=1,cor,borda,grosso=2,miolo,traco=6.4,cem,esq})=>{x.save();x.translate(u,v);x.rotate(ang);if(esq)x.scale(-1,1);x.scale(k,k);x.transform(1,0,-.36,1,0,0);x.lineJoin='miter';x.lineCap='butt';x.miterLimit=3;
@@ -219,10 +217,11 @@ window.ADESIVOS={
   x.transform(1,0.3079,-.3,1,13.8,417.5);x.fillStyle=c.pingo||c.letra;x.font='italic 900 10px Arial,sans-serif';x.textBaseline='alphabetic';const t='125 '+c.versao.toUpperCase(),w=91.6/x.measureText(t).width;x.scale(w,.62);x.fillText(t,0,0);x.strokeStyle=x.fillStyle;x.lineWidth=.55;x.strokeText(t,0,0);x.restore()}}},
 'pop100-2013':{
  lateral:{mat:'pintura',area:[560,180,1160,620],escala:4,desenha(x,c,esq){if(!c.traco1)return;
+  x.save();x.translate(868,455);x.scale(1.2,1.14);x.translate(-868,-455);
   x.fillStyle=c.traco1;caminho(x,traco100(0));x.fill();x.fillStyle=c.traco2;caminho(x,traco100(1));x.fill();
-  letreiro100(x,{u:926,v:412,ang:.2,k:.72,larg:.86,cor:c.nome100,traco:6.6,esq})}},
+  letreiro100(x,{u:915,v:419,ang:.2,k:.72,larg:.86,cor:c.nome100,traco:6.6,esq});x.restore()}},
  /* nome no banco: o lado direito à esquerda da textura e o esquerdo à direita (ver uvBanco) */
- r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;for(const [u,v,g] of [[5,360,.21],[395,357,-.21]])letreiro100(x,{u,v,ang:g,k:1.02,larg:1.65,cor:c.nomeBanco,miolo:'#141516',traco:8.4,cem:1})}},
+ r_banco:{mat:'banco',area:[-140,250,540,440],escala:4,desenha(x,c){if(!c.nomeBanco)return;for(const [u,v,g] of [[5,360,.21],[395,357,-.21]])letreiro100(x,{u,v,ang:g,k:1.2,larg:1.6,cor:c.nomeBanco,traco:9.6,cem:1})}},
  r_painel_etiqueta:{mat:'leitoso',area:[0,0,58,14],escala:14,desenha(x){x.fillStyle='#efe6d2';x.fillRect(0,0,58,14);x.strokeStyle='#b5362c';x.lineWidth=.35;x.strokeRect(.8,.8,56.4,12.4);x.fillStyle='#a92f26';x.textAlign='center';x.textBaseline='middle';x.font='600 3.3px Inter,Arial';
   ['Para sua segurança, pilote','sempre equipado com capacete.','Leia o manual do proprietário.'].forEach((t,i)=>x.fillText(t,29,3.6+i*3.5))}},
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
@@ -238,7 +237,7 @@ window.ADESIVOS={
   for(const s of [1,-1]){x.beginPath();x.moveTo(40+s*1.3,-26.6);x.lineTo(40+s*4,-26.6);x.lineTo(40+s*4,-28.6);x.lineTo(40+s*7.4,-25);x.lineTo(40+s*4,-21.4);x.lineTo(40+s*4,-23.4);x.lineTo(40+s*1.3,-23.4);x.closePath();x.stroke()}
   x.strokeStyle='#9fb0d8';x.beginPath();x.arc(41,17,3.2,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(33.6,14.4+i*1.75);x.lineTo(39,14.4+i*1.75);x.stroke()}}}},
 'pop100-2007':{
- lateral:{mat:'pintura',area:[720,370,1020,520],escala:8,desenha(x,c,esq){if(!c.asa)return;asa100(x,c,esq)}}
+ lateral:{mat:'pintura',area:[776,322,1030,456],escala:8,desenha(x,c,esq){if(!c.asa)return;asa100(x,c,esq)}}
 },
 'pop110-2016':{
  /* mostrador, em mm: u para a direita, v para baixo, com o meio da lente no zero */
