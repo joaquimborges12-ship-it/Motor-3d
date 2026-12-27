@@ -70,6 +70,8 @@ export function plasticosCG25({poe,par}){
 export function restoCG25(solta,fan){
   const o=[],add=(id,mat,q,a)=>o.push(solta('r_'+id,mat,q,a));
   gradeAba(add);
+  /* fecha o vão entre o bico do banco e o tanque, que deixava ver o outro lado */
+  add('fundo_banco','preto_fosco',placa([[374,692],[458,800],[486,806],[500,780],[420,680]],-44,44,{passo:14,ch:6}),40);
   const semRasgo=(id,...r)=>/rasgo_lateral/.test(id)?null:solta(id,...r); // o rasgo agora é fundo de verdade na própria tampa
   return [...V.restoTitan2025(semRasgo,fan,{frente:farol,visor:visor(),setas:a=>{piscasFrente(a);T25.piscasTras(a)},
     rabeira:a=>{V.traseira((id,...r)=>{if(!/^(lanterna_|moldura_lanterna|luz_placa_vidro)/.test(id))a(id,...r)},true);T25.lanterna(a);T25.suportePlaca(a)},alca:T25.alca,ponta:T25.pontaBanco}).filter(Boolean),...o];
