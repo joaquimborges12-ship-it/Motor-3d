@@ -33,7 +33,7 @@ export function abreKit(dados,ladoPeca=[]){
   /* Fusível de lâmina no porta-fusível. Devolve onde ficam os dois terminais */
   const fusivel=(id,p,cor,d=Yc,u=[1,0,0])=>{const f=leva(p,eixos(d,u));
     add('c_'+id,'preto_fosco',J(caixa([0,0,0],[26,15,20],1.6),caixa([-15,0,0],[8,11,16],1.4),caixa([2,-9,0],[18,4,10],1)).move(f),36);
-    add('c_'+id+'__fusivel',cor,J(caixa([19,0,0],[8,6,17],.8),caixa([24,0,0],[3,7,18],.6)).move(f),36);return s=>f([-20,0,3.4*s])};
+    add('c_'+id+'__fusivel',cor,J(caixa([17.6,0,0],[10.8,6,17],.8),caixa([24,0,0],[3,7,18],.6)).move(f),36);return s=>f([-20,0,3.4*s])};
   /* Bateria em pé: c centro, [comprimento em X, altura, largura em Z]; os polos ficam na frente (fr=1) ou atrás (-1); positivo do lado `mais` */
   /* gira: deitada de lado, com os polos na borda de fora (fr=1: esquerda) e um em cada ponta; mais=-1: positivo atrás. gira pode ser uma função que leva cada ponto ao lugar dele */
   const bateria=(c,[lx,h,lz],fr,mais,gira=false)=>{const add=(id,mat,m,a)=>out.push([id,mat,gira?m.move(vira):m,a]),vira=typeof gira==='function'?gira:q=>[c[0]+q[2]-c[2],q[1],c[2]-q[0]+c[0]],y=c[1]+h/2,x=c[0]+fr*(lx/2-10);

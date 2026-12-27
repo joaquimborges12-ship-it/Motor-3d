@@ -7,10 +7,12 @@ const T=window.THREE,V=T.Vector3,menosMovimento=matchMedia('(prefers-reduced-mot
 const render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});
 render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,60),moto=new T.Group();cena.add(moto);
-cena.environment=(()=>{const c=new T.Scene(),luz=(l,a,x,y,z,f)=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(f,f,f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
+const fazLuz=()=>{const c=new T.Scene(),luz=(l,a,x,y,z,f)=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(f,f,f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
   c.add(new T.Mesh(new T.SphereGeometry(24,32,16),new T.MeshBasicMaterial({color:new T.Color(.6,.6,.6),side:T.BackSide})));
   luz(11,4,0,8,0,8);luz(13,1.5,0,5,8.5,7);luz(13,1.5,0,5,-8.5,7);luz(3,7,10,3,3,3.5);luz(3,7,-10,3,-3,3.5);
-  return new T.PMREMGenerator(render).fromScene(c,.01).texture})();
+  return new T.PMREMGenerator(render).fromScene(c,.01).texture};cena.environment=fazLuz();
+/* O celular descarta o 3D para poupar memória, por exemplo ao trocar de aplicativo. Na volta, a biblioteca reenvia as peças, e a luz é refeita aqui */
+tela.addEventListener('webglcontextrestored',()=>{cena.environment=fazLuz();pede=true});
 const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor=.09;orb.minDistance=.12;orb.maxDistance=9;orb.maxPolarAngle=2.2;orb.zoomToCursor=true;orb.screenSpacePanning=true;
 
 /* ---------- Cores dos fios e materiais ---------- */

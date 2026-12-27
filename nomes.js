@@ -23,7 +23,8 @@ function diz(t){dito=t;$('aviso').textContent=t&&!estreito()?t:titulo;tocado.tex
 // Os números do celular são os da lista de peças. No caminho da gasolina, que tem os números dos passos, eles não aparecem.
 const daVez=()=>{const e=estado();if(e.aba==='caminho'&&estreito())return[];return L.filter(n=>{const sel=e.item===n.item;n.a=(sel||n.modos.includes(e.modo))&&(n.mira&&n.mira.r.alvo>.01?n.mira:n.ancoras.find(a=>a.r.alvo>.01));return n.a})};
 const larguraDe=l=>{let w=0;for(const n of l){n.b.hidden=false;w=Math.max(w,n.b.offsetWidth)}return w};
-const alturas=()=>({alto:$('aviso').offsetTop+$('aviso').offsetHeight+(estreito()?8:16),baixo:estreito()?66:76});
+const cel=()=>matchMedia(MOTO.EM_PE).matches||matchMedia(MOTO.DEITADO).matches;
+const alturas=()=>cel()?{alto:10,baixo:42}:({alto:$('aviso').offsetTop+$('aviso').offsetHeight+(estreito()?8:16),baixo:estreito()?66:76});
 /* Espaço que sobra para o conjunto. app.js usa para afastar a câmera. */
 function livre(){tamanho();return{...alturas(),lados:estreito()?20:BORDA+larguraDe(daVez())+44,cheio:.96}}
 function tamanho(){const e=estreito();if(e===foi)return;foi=e;caixa.classList.toggle('estreito',e);$('i-lista').classList.toggle('numerada',e);for(const n of L){n.novo=true;n.lado=0}diz(dito)}
