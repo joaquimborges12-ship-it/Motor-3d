@@ -382,7 +382,8 @@ function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja e
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
 /* Ligar o motor e injeção: o que está à vista cabe no espaço livre do palco, com o centro no meio desse espaço.
    Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. livre = quanto fica ocupado em cada borda, em px. */
-let desvio=0;const poeDesvio=y=>{desvio=y;if(y)cam.setViewOffset(tela.clientWidth,tela.clientHeight,0,-y,tela.clientWidth,tela.clientHeight);else cam.clearViewOffset()};
+// Em Mostrar ao cliente cada peça tem metade da largura.
+let desvio=0;const poeDesvio=y=>{desvio=y;const l=tela.clientWidth/(EX[S.tela]&&EX[S.tela].fatias||1),h=tela.clientHeight;if(y)cam.setViewOffset(l,h,0,-y,l,h);else cam.clearViewOffset()};
 const pontosDe=g=>g.userData.pontos||(g.userData.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(g.attributes.position));
 function enquadraLivre(suave,de,{alto,baixo,lados,cheio},min){
   const l=tela.clientWidth,h=tela.clientHeight,ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*(l-lados*2)/l*cheio,kl=ky*(h-alto-baixo)/h*cheio,f=de.normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
@@ -420,7 +421,7 @@ function enquadra(suave,de){
   if(cel()&&(v.c===VISTAS.fechado.c||v===VISTAS.tempos)){enquadraLivre(suave,deOnde(v.de),{alto,baixo,lados:0,cheio:.96},120);return}   // o motor inteiro
   const fv=Math.atan(ty*(1-(alto+baixo)/tela.clientHeight)),fh=Math.atan(ty*a),dist=so?Math.max(2,cel()&&S.tela!=='treino'?distGirando(v,alto,baixo):Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600,(alto-baixo)/2)}
+  poeCamera(suave,d,c,dist,so?v.r*.6:Math.min(120,v.r*2),so?dist*3:2600,(alto-baixo)/2)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}
