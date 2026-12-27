@@ -20,6 +20,11 @@
 .areas a{display:flex;align-items:center;position:relative;padding:0;font:500 16px/1 var(--titulo);letter-spacing:0;text-transform:none;color:#a9adb2}
 .topo h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}   /* só para o leitor de tela */
 .trocar{display:flex;align-items:center;gap:8px;flex:none;background:none;margin:0 0 0 auto;min-height:44px;padding:0 0 0 16px;border:0;font:600 16px/1 var(--titulo)}
+/* Celular: Tudo no topo, só com ele deitado (comandos.css); as áreas também no alto da janela Tudo */
+#tudo-topo{display:none}
+#menu .areas{align-self:auto;height:44px;margin:-8px 0 14px;border-bottom:1px solid var(--linha)}
+#menu .areas a{color:var(--tinta2);text-decoration:none}
+#menu .areas a[aria-current]{color:var(--tinta);font-weight:600}
 /* Abrir e fechar (details): sempre a seta fina à direita, que gira ao abrir */
 summary{display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer}
 summary::-webkit-details-marker{display:none}
