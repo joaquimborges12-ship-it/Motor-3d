@@ -150,7 +150,7 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={},suporte=null}
     add('capa_corrente','preto',J(placa([[-20,412],[60,422],[200,428],[380,432],[470,440],[470,416],[380,404],[200,400],[90,398],[30,390],[-20,384]],-84,-46,{passo:12,ch:5})),36)}
 
   /* ---------- Motor da 160 com as tampas escuras ---------- */
-  out.push(...motor(659,370).map(p=>/tampa_(dir|esq|lateral)$|tampao|tampa_pinhao/.test(p.id)?{...p,mat:'motor_escuro'}:p));
+  out.push(...motor(659,370,undefined,/^medidor_oleo$/).map(p=>/medidor_oleo/.test(p.id)?{...p,mat:'borracha'}:/tampa_(dir|esq|lateral)$|tampao|tampa_pinhao/.test(p.id)?{...p,mat:'motor_escuro'}:p));
   add('cachimbo_vela','borracha',J(tubo([...plano('T',[[1762,1500],[1765,1465],[1758,1420]],84).map(p=>[...p,84]),[728,612,74],[745,660,50]],q=>q<.5?10:q<.6?7:3.6,{lados:14,passo:6})),60);
   add('corpo_injecao','preto_fosco',J(torno([590,560,34],Zd,[[30,-34],[30,14],[26,22],[0,22]],36),cil([540,552,10],[640,560,8],25,28),caixa([586,516,24],[50,40,52],6)),36);
   { /* caixa do filtro: chapas planas com quina viva, dois rasgos com degrau e a janelinha do parafuso */

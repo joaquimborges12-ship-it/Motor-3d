@@ -28,8 +28,8 @@ export function topoMotor([cx,cy],{inclina=9.7,avanco=8}={}){
   {const m=[corpo([[219,49,56,62,47,3.6],[222,51,58,65,50,3.6],[227,51,58,65,50,3.6],[230,48,55,61,46,3.4],[246,46,53,57,42,3.2],[254,42,49,52,37,3],[259,33,40,43,28,2.8],[261,20,26,28,16,2.6]])];
    for(let i=0;i<7;i++){const z=-42+i*13,k=1-((z+7)/75)**2;m.push(placa(contorno([[222,-44*k],[250,-40*k],[261,-26*k],[264.5,-6],[264.5,14],[261,32*k],[250,46*k],[222,50*k]],5),-1.3,1.3,{passo:12,ch:.6}).move(q=>P(q[0],q[1],z+q[2])))}
    add('motor_tampa_cabecote','fundido',J(...m),34)}
-  /* tampa redonda do comando, preta, do lado esquerdo */
-  add('motor_tampa_comando','preto_fosco',torno(P(203,6,-63.5),[0,0,-1],[[25,0],[25,5.5],[23.6,7],[0,7]],48),34);
+  /* tampa redonda do comando, do lado esquerdo: estimada, nenhuma foto de 2025 mostra esse lado do cabeçote */
+  add('motor_tampa_comando','fundido_liso',torno(P(203,6,-63.5),[0,0,-1],[[25,0],[25,5.5],[23.6,7],[0,7]],48),34);
   /* as duas tampas redondas de regular as válvulas, cada uma com dois parafusos */
   {const m=[],pf=[];for(const [o,d,a] of [[P(212,55,12),uni(D(.28,1,.24)),.5],[P(224,-46,33),uni(D(.42,-.72,.62)),.2]]){m.push(torno(o,d,[[30,-14],[30,3],[31.5,3.6],[31.5,8],[30,9.4],[24,9.8],[23,11],[0,11.6]],56));
      const e=uni([d[1],-d[0],0]),f=[d[1]*e[2]-d[2]*e[1],d[2]*e[0]-d[0]*e[2],d[0]*e[1]-d[1]*e[0]];for(const g of [a,a+Math.PI])pf.push(parafuso(soma(soma(soma(o,d,9),e,25*Math.cos(g)),f,25*Math.sin(g)),d,4.6,6))}
