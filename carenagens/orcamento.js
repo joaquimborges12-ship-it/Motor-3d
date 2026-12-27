@@ -178,10 +178,14 @@ const vai=id=>{history.replaceState(null,'','?moto='+id+location.hash);carenagen
 function abre(o){orc=o;detalhe=null;todos=[o,...todos.filter(x=>x!==o&&(x.itens.length||x.cliente))];guarda();pinta();$('aside').scrollTop=0;const id=o.itens.find(i=>i.moto)?.moto;
   if(id&&!o.itens.some(i=>i.moto===carenagens.id))vai(id);else marcas()}
 const aberto=()=>location.hash==='#orcamento';
-function tela(){const o=aberto();$('#orcamento').hidden=!o;$('#painel-pecas').hidden=o;document.body.classList.toggle('orcando',o);$('#aba-orc').setAttribute('aria-pressed',o);$('#aba-pecas').setAttribute('aria-pressed',!o);
-  if(o){pinta();if(carenagens.est.sel)carenagens.escolhe(null);pintaMoto(carenagens.id);marcas()}else{lista();acao();marcas()}$('aside').scrollTop=0}
+const celular=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
+function tela(){const o=aberto(),era=document.body.classList.contains('orcando');$('#orcamento').hidden=!o;$('#painel-pecas').hidden=o;document.body.classList.toggle('orcando',o);$('#aba-orc').setAttribute('aria-pressed',o);$('#aba-pecas').setAttribute('aria-pressed',!o);
+  if(o){pinta();if(carenagens.est.sel)carenagens.escolhe(null);pintaMoto(carenagens.id);marcas()}else{lista();acao();marcas()}$('aside').scrollTop=0;
+  /* no celular a página toda rola: o orçamento abre do começo, com a moto em cima */
+  if(o&&!era&&celular.matches)scrollTo(0,$('main').offsetTop)}
 function fecha(){history.pushState(null,'',location.pathname+location.search);tela()}
-$('#aba-orc').onclick=()=>{if(!aberto())location.hash='orcamento'};$('#aba-pecas').onclick=()=>{if(aberto())fecha();else carenagens.escolhe(null)};
+/* sem location.hash=, que faria o navegador rolar até o meio do painel */
+$('#aba-orc').onclick=()=>{if(!aberto()){history.pushState(null,'',location.pathname+location.search+'#orcamento');tela()}};$('#aba-pecas').onclick=()=>{if(aberto())fecha();else carenagens.escolhe(null)};
 addEventListener('hashchange',tela);addEventListener('popstate',tela);
 /* carenagens.js vem depois deste arquivo: a primeira tela espera a moto */
 addEventListener('DOMContentLoaded',()=>carenagens.pronta.then(tela));

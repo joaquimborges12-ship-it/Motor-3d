@@ -69,7 +69,7 @@ aside .modo{display:none}
   .nome+.nome{padding-left:12px}
   .nome strong{font-size:17px}
   .nome small{font-size:14px}
-  .palcos{height:210px}
+  .palcos{height:max(210px,30svh)}
   .lado{font-size:15px}
   .barra{padding:0 16px;border-bottom:1px solid var(--linha);font-size:15px}
   .barra .vistas{flex:1;justify-content:space-between;gap:16px}
@@ -79,4 +79,31 @@ aside .modo{display:none}
   aside .modo{display:flex;gap:22px;margin:4px 0 -6px}
   aside .modo button{min-height:44px}
 }
-@media (max-height:480px) and (max-width:860px){.duplo{position:static}}
+/* Celular em pé: uma moto em cima da outra, cada uma na largura toda, com o nome escrito no canto. comparar3d.js usa a mesma medida */
+@media (max-width:559px){
+  .palcos{grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr);height:54svh;min-height:320px}
+  .nomes{position:absolute;z-index:1;left:0;top:0;grid-template:27svh auto/auto;pointer-events:none}
+  @media (max-height:592px){.nomes{grid-template-rows:160px auto}}
+  .nomes>*+*{border:0}
+  .lado+.lado{border:0;border-top:1px solid #d9dcde}
+  .nome,.nome+.nome{justify-self:start;align-self:start;min-height:44px;padding:8px 12px 6px 16px;pointer-events:auto}
+  aside{min-height:calc(46svh - 45px)}
+}
+/* Celular deitado: as motos à esquerda e o painel à direita, rolando sozinho */
+@media (max-height:480px) and (min-width:560px) and (orientation:landscape){
+  html,body{height:100%}
+  body{display:grid;grid-template-rows:48px minmax(0,1fr);height:100svh}
+  .tela{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+  .duplo{position:static;display:grid}
+  .palcos{height:auto}
+  .nome,.nome+.nome{padding:8px 12px 4px max(16px,env(safe-area-inset-left))}
+  .nome strong{font-size:16px}
+  .nome small{font-size:13px}
+  .barra{padding:0 16px}
+  .barra button{min-height:44px;font-size:14px}
+  .barra .modo{display:none}
+  .barra .vistas{flex:1;justify-content:space-between}
+  aside{min-height:0;overflow:auto;padding:14px 16px 24px;border-left:1px solid var(--linha)}
+  aside .modo{display:flex;gap:22px}
+  aside .modo button{min-height:44px}
+}
