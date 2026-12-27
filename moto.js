@@ -26,7 +26,7 @@ const MOTOS={
   cambio4:{garfos:{engate_m:[0,0,3.6,0,-3.6],engate_c:[0,3.6,0,-3.6,0]},deslizam:{desliza_motora3:'engate_m',desliza_movida2:'engate_c'},
     livres:{1:'movida',2:'motora',3:'movida',4:'motora'},
     kick:12/22,engata:2.1},
-  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
+  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo parafusos_suporte_cabo tampa_val_adm tampa_val_esc oring_val_adm oring_val_esc base_estator parafusos_base oring_base retentor_vira tampa_lateral oring_lateral tampa_lateral_dir junta_lateral_dir parafusos_lat_dir parafuso_longo parafuso_lat1 tubo_pair junta_pair parafusos_pair tampao_borracha pino_dir1 pino_dir2',
   fica:'',cambio:'',
   aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
   textos:{
@@ -49,7 +49,7 @@ const MOTOS={
   cambio4:{garfos:{engate_m:[0,0,3.6,-3.6,0],engate_c:[0,-3.6,0,0,3.6]},deslizam:{desliza_motora4:'engate_m',desliza_movida3:'engate_c'},
     livres:{1:'movida',2:'motora',3:'motora',4:'movida'},
     kick:13/23,engata:-2.1},
-  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo tampa_pinhao parafusos_pinhao tampao_30 oring_30 tampao_14 oring_14 parafuso_tampa1 borracha_tampa1 parafuso_tampa2 borracha_tampa2 parafuso_lat1 parafuso_lat2 abracadeira_eot protetor_eot paraf_protetor_eot arruela_eot protetor_o2 paraf_protetor_o2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',
+  casca:'parafusos_carcaca parafusos_tampa_dir parafusos_tampa_esq medidor_oleo oring_medidor suporte_cabo parafusos_suporte_cabo tampa_pinhao parafusos_pinhao tampao_30 oring_30 tampao_14 oring_14 parafuso_tampa1 borracha_tampa1 parafuso_tampa2 borracha_tampa2 parafuso_lat1 parafuso_lat2 abracadeira_eot protetor_eot paraf_protetor_eot arruela_eot protetor_o2 paraf_protetor_o2 pino_dir1 pino_dir2 pino_esq1 pino_esq2',
   fica:'',cambio:'',
   aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador e bico'},
   textos:{
@@ -100,7 +100,7 @@ const MOTOS={
   fotos:'fotos/',
   vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
   // Peças de fora e do câmbio que ficam depois da lista antiga do modelo.
-  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 parafuso_tampa_lateral arruela_tampa_lateral',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca parafuso_carcaca_dir tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 parafuso_tampa_lateral arruela_tampa_lateral',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
   resumo:'Explore em 3D um motor de moto de 150 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o corpo do acelerador com os sensores e o bico e cada peça com o nome. Motor de 2009 a 2011, com injeção eletrônica. A Bros 150 até 2008 usa carburador.',
@@ -125,7 +125,7 @@ const MOTOS={
   fotos:'fotos160/',
   vistas:{tempos:{c:[0,-6,106],r:200},motor:{c:[0,-12,71],r:252},cambio:{c:[-10,48,8],r:165}},
   // Peças que só existem na 160: as de fora, as que ficam com o virabrequim e as do câmbio.
-  casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao tampa_lateral oring_lateral parafuso_tampa parafuso_tampa_lat suporte_cabo pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
+  casca:'medidor_oleo oring_medidor parafusos_carcaca parafuso_carcaca_dir tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao tampa_lateral oring_lateral parafuso_tampa parafuso_tampa_lat suporte_cabo pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2',
   fica:'contrapeso_a contrapeso_b arruela_bal_esq porca_bal_esq',
   cambio:'guia_pinhao mola_seletor pino_seletor receptor_embreagem arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador interruptor_marcha contato_marcha porca_embreagem',
   textos:{   // troca os textos do index.html, que são os da 150
@@ -193,7 +193,9 @@ const MOTOS={
 const $=id=>document.getElementById(id),pedida=(/[?&]moto=(\d+)/.exec(location.search)||[])[1];
 const id=MOTOS[pedida]?pedida:/^#[a-z]/.test(location.hash)?'150':null,
   versoes=id&&MOTOS[id].versoes||{},versao=Object.keys(versoes).find(v=>new RegExp('[?&]versao='+v+'(&|$)').test(location.search))||'',M=id&&{...MOTOS[id],...versoes[versao]},endereco=(k,v)=>'?moto='+k+(v?'&versao='+v:'');
-window.MOTO=Object.assign({id,versao},M);
+window.MOTO=Object.assign({id,versao,
+  // O celular na tela Ligar o motor (os mesmos de comandos.css)
+  EM_PE:'(max-width:759px) and (orientation:portrait)',DEITADO:'(max-height:480px) and (orientation:landscape)'},M);
 // O arquivo de uma foto de início: a versão que tem foto própria usa o nome dela na frente (ks-inicio-func.webp).
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
@@ -239,11 +241,13 @@ else{
   const toque=e=>{const b=e.target.closest('button');if(!b)return;MOTO.toque=b.dataset.tela;for(const x of funcoes.children)x.classList.toggle('esperando',x===b);if(falhou)mostraFalha()};
   funcoes.addEventListener('click',toque);
   MOTO.falha=t=>{if(pronto||falhou)return;falhou=t||'O motor não abriu. Confira a internet.';if(MOTO.toque||!aviso.hidden)mostraFalha()};
-  MOTO.pronto=()=>{pronto=true;aviso.hidden=true;funcoes.removeEventListener('click',toque);for(const x of funcoes.children)x.classList.remove('esperando')};
+  MOTO.pronto=()=>{pronto=true;denovo();aviso.hidden=true;funcoes.removeEventListener('click',toque);for(const x of funcoes.children)x.classList.remove('esperando')};
   // A busca da página das funções leva à busca das peças. O que foi escrito antes da hora vai junto.
   const busca=$('i-busca'),procura=()=>{if(pronto)MOTO.procura();else MOTO.toque='pecas'};
   busca.onclick=procura;busca.oninput=e=>{if(!e.isComposing)procura()};busca.addEventListener('compositionend',procura);
-  addEventListener('error',e=>{if(e.error||e.target.tagName==='SCRIPT')MOTO.falha()},true);
+  // Um arquivo que não chegou, comum no sinal do celular: tenta mais uma vez sozinho, antes de avisar.
+  const denovo=v=>{try{const a=sessionStorage['motor3d-denovo'];if(v)sessionStorage['motor3d-denovo']=1;else delete sessionStorage['motor3d-denovo'];return a}catch(e){return 1}};
+  addEventListener('error',e=>{const falta=e.target.tagName==='SCRIPT';if(falta&&!pronto&&navigator.onLine&&!denovo(1))location.reload();else if(e.error||falta)MOTO.falha()},true);
   const janela=$('troca');$('trocar').hidden=false;
   $('trocar').onclick=()=>{cartoes(janela.querySelector('.motores'),location.hash.split('/').slice(0,/^#cliente/.test(location.hash)?2:1).join('/'));janela.showModal()};
   $('troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela)janela.close()}}

@@ -4,7 +4,7 @@ import {alturaPop} from './paralama-pop.mjs';
 
 import Delaunator from 'delaunator';
 import {tubo,cil,torno,placa,caixa,grade,painel,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,suave,curva,soma,sub,uni,cruz,dentro} from './geo.mjs';
-import {fundo110} from '../../eletrica/gerador/fundo110.mjs';
+import {fundo110} from './fundo-pop.mjs';
 import {S} from './foto-pop110.mjs';
 import {casco} from './casco.mjs';
 import {topoMotor} from './motor-pop.mjs';

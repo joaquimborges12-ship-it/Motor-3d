@@ -7,10 +7,12 @@ const T=window.THREE,V=T.Vector3,menosMovimento=matchMedia('(prefers-reduced-mot
 const render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});
 render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.toneMapping=T.NeutralToneMapping;
 const cena=new T.Scene(),cam=new T.PerspectiveCamera(26,1,.05,60),moto=new T.Group();cena.add(moto);
-cena.environment=(()=>{const c=new T.Scene(),luz=(l,a,x,y,z,f)=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(f,f,f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
+const fazLuz=()=>{const c=new T.Scene(),luz=(l,a,x,y,z,f)=>{const m=new T.Mesh(new T.PlaneGeometry(l,a),new T.MeshBasicMaterial({color:new T.Color(f,f,f),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);c.add(m)};
   c.add(new T.Mesh(new T.SphereGeometry(24,32,16),new T.MeshBasicMaterial({color:new T.Color(.6,.6,.6),side:T.BackSide})));
   luz(11,4,0,8,0,8);luz(13,1.5,0,5,8.5,7);luz(13,1.5,0,5,-8.5,7);luz(3,7,10,3,3,3.5);luz(3,7,-10,3,-3,3.5);
-  return new T.PMREMGenerator(render).fromScene(c,.01).texture})();
+  return new T.PMREMGenerator(render).fromScene(c,.01).texture};cena.environment=fazLuz();
+/* O celular descarta o 3D para poupar memória, por exemplo ao trocar de aplicativo. Na volta, a biblioteca reenvia as peças, e a luz é refeita aqui */
+tela.addEventListener('webglcontextrestored',()=>{cena.environment=fazLuz();pede=true});
 const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor=.09;orb.minDistance=.12;orb.maxDistance=9;orb.maxPolarAngle=2.2;orb.zoomToCursor=true;orb.screenSpacePanning=true;
 
 /* ---------- Cores dos fios e materiais ---------- */
@@ -23,7 +25,7 @@ const material=n=>{const [cor,roughness,metalness,opacity=1]=MAT[n]||MAT.plastic
 const vidro=(forca,cor='#5f6a72',meio='.05',beira='.6')=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{f:{value:forca},c:{value:new T.Color(cor)}},
   vertexShader:'varying vec3 n,v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}',
   fragmentShader:'uniform float f;uniform vec3 c;varying vec3 n,v;void main(){float k=1.-abs(dot(normalize(n),normalize(v)));gl_FragColor=vec4(c,f*('+meio+'+'+beira+'*k*k*k));\n#include <colorspace_fragment>\n}'});
-let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55});
+let forcaFundo=.5;const FUNDO=vidro(.5),APAGADA=new T.MeshPhysicalMaterial({color:'#c4c9ce',roughness:.8,transparent:true,opacity:.55,side:T.DoubleSide});
 /* Contornos e vincos da moto: linhas finas; as do lado de lá ficam mais claras, para não embaralhar */
 const linhaMoto=forca=>new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{f:FUNDO.uniforms.f,c:{value:new T.Color('#46515a')}},
   vertexShader:'varying float a;void main(){a=mix(.3,1.,smoothstep(-.09,.03,position.z*normalize(cameraPosition).z+.02));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',

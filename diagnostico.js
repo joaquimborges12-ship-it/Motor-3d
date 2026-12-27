@@ -58,13 +58,15 @@ desenha();
 /* ---------- 3D: laranja forte no teste da vez, laranja apagado nas outras suspeitas, o resto quase transparente ---------- */
 const suspeitas=()=>new Set((ehLuz()&&!codigo?CODIGOS:roteiro().testes).flatMap(x=>[...x.acende]));
 function daVez(){if(ehLuz()&&!codigo)return suspeitas();const x=roteiro().testes[passo];return x?x.acende:new Set()}
-function alvos(){if(!atual)return;const vez=daVez(),todas=suspeitas();app.mostra({fracas:CASCA,acesas:vez,cor:'#ff7a00',opaco:.07,frente:true});
+function alvos(){if(!atual)return;const vez=daVez(),todas=suspeitas();if(!vez.size){app.mostra({solidas:new Set(Object.keys(P).filter(id=>(!P[id].inj||app.NO_MOTOR.has(id))&&id!=='tb_tampa')),real:true});return}   // nada para destacar: o motor inteiro
+  app.mostra({fracas:CASCA,acesas:vez,cor:'#ff7a00',opaco:.13,frente:true});
   const dentro=[...vez].some(id=>!CASCA.has(id));
   for(const id of todas)if(!vez.has(id)){P[id].alvo=CASCA.has(id)?.06:.13;P[id].mat.emissive.set('#ff9500');P[id].mat.emissiveIntensity=.11}
   if(dentro)for(const id of vez)if(CASCA.has(id))P[id].alvo=.3}   // o cilindro aceso não pode tapar o pistão
 // Olha do lado em que a peça está e puxa o centro da tela para ela.
 function vista(){const m=MOTO.vistas.motor,vez=daVez(),b=new T.Box3();for(const id of vez)b.expandByObject(P[id].o);
-  if(b.isEmpty()||ehLuz()&&!codigo)return{de:[.8,-1,.45],...m};
+  if(b.isEmpty()||ehLuz()&&!codigo)return{...app.VISTAS.fechado,de:[.8,-1,.45]};
+  if(matchMedia(MOTO.EM_PE).matches||matchMedia(MOTO.DEITADO).matches)return{...app.VISTAS.fechado,de:[b.min.x+b.max.x<-24?-1:.8,-1,.45]};   // no celular, o motor inteiro enche a tela
   // Leva o centro para perto da peça e se afasta só se ela for sair da tela.
   const c=b.getCenter(new T.Vector3()),q=[c.x,-c.z,c.y],meio=m.c.map((v,i)=>v+(q[i]-v)*.4),longe=Math.hypot(...meio.map((v,i)=>v-q[i]))+b.getSize(new T.Vector3()).length()/2;
   return{de:[q[0]<-12?-1:.8,-1,.45],c:meio,r:Math.min(m.r*1.15,Math.max(m.r,longe))}}

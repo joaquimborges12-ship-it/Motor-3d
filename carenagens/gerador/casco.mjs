@@ -11,7 +11,8 @@ function mesmaVolta(faces){
   for(let s=0;s<f.length;s++){if(feita[s])continue;grupos++;feita[s]=1;const fila=[s];while(fila.length){const q=fila.pop();f[q].forEach((a,i)=>{const b=f[q][(i+1)%f[q].length];for(const r of mapa.get(a<b?a+'|'+b:b+'|'+a))if(!feita[r]){if(tem(f[r],a,b))f[r].reverse();feita[r]=1;fila.push(r)}})}}
   if(grupos>1)console.warn('casco com',grupos,'pedaços soltos');return f;
 }
-export function casco({pontos,faces,vincos=[],cantos={},nivel=3,espelha=false,meio=0,aba=6,fio=.9,fora,uv}){
+/* dobra: direção em que a borda vira para dentro; sem ela, a borda segue a face de cada lugar */
+export function casco({pontos,faces,vincos=[],cantos={},nivel=3,espelha=false,meio=0,aba=6,fio=.9,fora,uv,dobra}){
   faces=mesmaVolta(faces);let P=[],F=[],S=new Map(),C=[];const id={};const K=(a,b)=>a<b?a+'_'+b:b+'_'+a;
   const poe=(n,p)=>{id[n]=P.length;P.push(p);C.push(cantos[n]||0)};
   for(const n in pontos)poe(n,pontos[n].slice(0,3));const N0=P.length,esp={};
@@ -44,7 +45,7 @@ export function casco({pontos,faces,vincos=[],cantos={},nivel=3,espelha=false,me
   const bordas=[...cont.values()].filter(Boolean),naB=new Set(bordas.flat());
   const m=new Malha(),U=uv||(()=>[0,0]);P.forEach((p,i)=>m.ponto(naB.has(i)?soma(p,nn[i],-fio):p,U(p)));
   for(const f of F){const [a,b,c,d]=inv?[...f].reverse():f;m.t.push([a,b,c],[a,c,d])}
-  const fundo=new Map();for(const i of naB)fundo.set(i,m.ponto(soma(P[i],nn[i],-fio-(aba.call?aba(P[i]):aba)),U(P[i])));
+  const fundo=new Map();for(const i of naB)fundo.set(i,m.ponto(dobra?soma(P[i],dobra,aba):soma(P[i],nn[i],-fio-(aba.call?aba(P[i]):aba)),U(P[i])));
   for(const [a,b] of bordas){const A=fundo.get(a),B=fundo.get(b);m.t.push(...(inv?[[a,b,B],[a,B,A]]:[[b,a,A],[b,A,B]]))}
   m.base=P;return m;
 }
