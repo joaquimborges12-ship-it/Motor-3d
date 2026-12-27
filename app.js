@@ -382,7 +382,8 @@ function vistaPeca(ids=L.item.mostra){ // enquadra só a peça escolhida, seja e
   const c=b.getCenter(new T.Vector3());const t=b.getSize(new T.Vector3()),lado=Math.hypot(t.x,t.z)/2;return{de:[c.x<-25?-.8:.8,-1,.45],mundo:c,r:Math.max(2,t.length()/2*1.12),lado,alto:t.y/2*.95+lado*.33}}
 /* Ligar o motor e injeção: o que está à vista cabe no espaço livre do palco, com o centro no meio desse espaço.
    Cada peça entra com alguns pontos da própria malha. de = de onde se olha, nas medidas da cena. livre = quanto fica ocupado em cada borda, em px. */
-let desvio=0;const poeDesvio=y=>{desvio=y;if(y)cam.setViewOffset(tela.clientWidth,tela.clientHeight,0,-y,tela.clientWidth,tela.clientHeight);else cam.clearViewOffset()};
+// Em Mostrar ao cliente cada peça tem metade da largura.
+let desvio=0;const poeDesvio=y=>{desvio=y;const l=tela.clientWidth/(EX[S.tela]&&EX[S.tela].fatias||1),h=tela.clientHeight;if(y)cam.setViewOffset(l,h,0,-y,l,h);else cam.clearViewOffset()};
 const pontosDe=g=>g.userData.pontos||(g.userData.pontos=(a=>{const l=[],n=Math.max(1,Math.floor(a.count/250));for(let i=0;i<a.count;i+=n)l.push(new T.Vector3().fromBufferAttribute(a,i));return l})(g.attributes.position));
 function enquadraLivre(suave,de,{alto,baixo,lados,cheio},min){
   const l=tela.clientWidth,h=tela.clientHeight,ky=Math.tan(cam.fov*GR/2),kx=ky*l/h*(l-lados*2)/l*cheio,kl=ky*(h-alto-baixo)/h*cheio,f=de.normalize(),x=new T.Vector3().crossVectors(cam.up,f).normalize(),y=new T.Vector3().crossVectors(f,x);
@@ -402,8 +403,9 @@ function enquadraFogo(suave,de,alto,baixo){motor.updateMatrixWorld(true);const b
   const h=tela.clientHeight,fv=cam.fov*GR/2,fh=Math.atan(Math.tan(fv)*tela.clientWidth/h),r=b.getSize(new T.Vector3()).length()/2*.8,c=b.getCenter(new T.Vector3()),dist=r/Math.sin(Math.min(Math.atan(Math.tan(fv)*(h-alto-baixo)/h),fh));
   poeCamera(suave,(de||deOnde(VISTAS.dentro.de)).normalize().multiplyScalar(dist).add(c),c,dist,90,2600,(alto-baixo)/2)}
 // O que está escrito por cima do 3D, no celular: o motor e a peça enchem o resto. Os botões do canto direito não contam.
+const fimDoTexto=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect().bottom-palco3d.getBoundingClientRect().top};   // Boa e Gasta: a caixa vai até o pé, a palavra não
 function sobrando(){const mede=(s,f)=>s.reduce((m,q)=>{for(const e of palco3d.querySelectorAll(q))if(e.getClientRects().length)m=Math.max(m,f(e));return m},8);
-  return{alto:mede(['.volta-topo','.nome-cima','.treino-pede'],e=>e.offsetTop+e.offsetHeight),baixo:mede(['.dica','.peca-modo','.c-modo'],e=>palco3d.clientHeight-e.offsetTop+2)}}
+  return{alto:mede(['.volta-topo','.nome-cima','.treino-pede','.c-faixa strong'],e=>e.localName==='strong'?fimDoTexto(e)+4:e.offsetTop+e.offsetHeight),baixo:mede(['.dica','.peca-modo','.c-modo'],e=>palco3d.clientHeight-e.offsetTop+2)}}
 // A peça sozinha gira na tela: a distância em que ela cabe em toda a volta. Em Mostrar ao cliente ela só balança para os lados.
 function distGirando(v,alto,baixo){const kl=Math.tan(cam.fov*GR/2)*.94,ky=kl*(1-(alto+baixo)/tela.clientHeight),kx=kl*cam.aspect,d0=deOnde(v.de).normalize(),f=new T.Vector3(),x=new T.Vector3(),y=new T.Vector3(),p=new T.Vector3(),voltas=S.tela==='pecas'?[0,1,2,3,4,5,6,7].map(i=>i*Math.PI/4):[-.38,0,.38];let m=0;
   for(const g of voltas){f.copy(d0).applyAxisAngle(cam.up,g);x.crossVectors(cam.up,f).normalize();y.crossVectors(f,x);
@@ -420,7 +422,7 @@ function enquadra(suave,de){
   if(cel()&&(v.c===VISTAS.fechado.c||v===VISTAS.tempos)){enquadraLivre(suave,deOnde(v.de),{alto,baixo,lados:0,cheio:.96},120);return}   // o motor inteiro
   const fv=Math.atan(ty*(1-(alto+baixo)/tela.clientHeight)),fh=Math.atan(ty*a),dist=so?Math.max(2,cel()&&S.tela!=='treino'?distGirando(v,alto,baixo):Math.max(v.alto/Math.tan(fv),v.lado/Math.tan(fh))*1.08+v.lado*.6):v.r/Math.sin(Math.min(fv,fh*1.12));
   if(so)raioPeca=v.r;const c=v.mundo||new T.Vector3(v.c[0],v.c[2],-v.c[1]),d=new T.Vector3(v.de[0],v.de[2],-v.de[1]).normalize().multiplyScalar(dist).add(c);
-  poeCamera(suave,d,c,dist,so?v.r*.6:120,so?dist*3:2600,(alto-baixo)/2)}
+  poeCamera(suave,d,c,dist,so?v.r*.6:Math.min(120,v.r*2),so?dist*3:2600,(alto-baixo)/2)}
 orb.addEventListener('start',()=>{viagem=null;orb.autoRotate=false;if(girou){$('dica').hidden=true;return}
   // Quem já girou uma vez não precisa mais da dica neste aparelho.
   girou=true;try{localStorage.setItem('motor3d-girou','1')}catch(e){}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=fa2bf402"><link rel="stylesheet" href="eletrica.css?v=0b64cfaf"><script>
+<link rel="stylesheet" href="../topo.css?v=c7c6771b"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como em Motor e em Carenagens.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=eletrica')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -20,9 +20,13 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <svg id="ponta-preta" class="ponta" viewBox="0 0 28 84" aria-hidden="true" hidden><path d="M14 84V58" stroke="#5d6166" stroke-width="3"/><path d="M9 58h10l3-38a8 8 0 0 0-16 0z" fill="#17181a" stroke="#fff" stroke-width="2"/><path d="M10 26h8" stroke="#fff" stroke-width="3"/></svg>
   <svg id="ponta-vermelha" class="ponta" viewBox="0 0 28 84" aria-hidden="true" hidden><path d="M14 84V58" stroke="#5d6166" stroke-width="3"/><path d="M9 58h10l3-38a8 8 0 0 0-16 0z" fill="#d8201a" stroke="#fff" stroke-width="2"/><path d="M10 26h8M14 22v8" stroke="#fff" stroke-width="3"/></svg>
   <div class="abas" id="fundo" role="group" aria-label="O que mostrar"><button type="button" data-fundo="1" aria-pressed="true">Moto toda</button><button type="button" data-fundo="0" aria-pressed="false">Só a elétrica</button></div>
-  <button type="button" class="recentrar" id="recentrar">Recentrar</button>
+  <button type="button" class="recentrar" id="recentrar" aria-label="Recentrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Recentrar</span></button>
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="motos.js?v=cf548c40"></script><script src="cena.js?v=10ba9d53"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=28f57745"></script>
+<script src="motos.js?v=6a56c662"></script><script>
+// O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
+{const m=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['dados',m.vd]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
+</script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=44cd16d7"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=2fea51c8"></script>
 </body></html>
