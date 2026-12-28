@@ -1,6 +1,6 @@
 /* Tela "Passo a passo": desmontar e montar em 3D, com ferramentas e apertos.
    Usa o espaço das telas a mais de app.js. Os textos e a ordem ficam em passos-100.js, passos-110.js,
-   passos-125.js, passos-150.js e passos-160.js, um arquivo por moto. O formato está explicado em passos-150.js.
+   passos-125.js, passos-150.js, passos-160.js e outros, um arquivo por moto. O formato está explicado em passos-150.js.
    Endereço: #passo, #passo/embreagem ou #passo/embreagem/montar/3 */
 (function(){
 'use strict';
@@ -10,7 +10,7 @@ const {T,P,cria,foto,itemDe,MOTO,num,parado}=app,COR='#d9433a',A={se:null,modo:'
 const NOME_MODO={desmontar:'Desmontar',montar:'Montar',ajustar:'Ajustar'};
 const inc=(window.MOTOR.tabelas.dim.TILT||15)*Math.PI/180;
 // Para onde a peça sai, nas medidas do modelo: D lado direito, E lado esquerdo, C ao longo do cilindro, B baixo, A alto, T trás, F frente.
-const RUMO={D:[-1,0,0],E:[1,0,0],C:[0,-Math.sin(inc),Math.cos(inc)],B:[0,0,-1],A:[0,0,1],T:[0,1,0],F:[0,-1,0],V:D.eixoVela};
+const RUMO={D:[-1,0,0],E:[1,0,0],C:[0,-Math.sin(inc),Math.cos(inc)],B:[0,0,-1],A:[0,0,1],T:[0,1,0],F:[0,-1,0],V:D.eixoVela,S:window.MOTOR.grupos.abre_adm.e.map(v=>-v)};
 const OLHA={G:[.8,.8,.55],D:[-1,-.62,.42],E:[1,-.62,.42],C:inc>1?[.62,-1,.34]:[.72,-.85,.75],B:[.55,-.75,-.75],I:[-.45,.95,-.6],R:inc>1?[-.7,-1,.34]:[-.75,-.85,.7],T:inc>1?[-.7,.9,1.1]:[-.8,1,.65]};
 
 /* ---------- Dados ---------- */
@@ -21,7 +21,7 @@ function lista(t){return (t||'').split(/\s+/).filter(Boolean).flatMap(x=>{if(x[0
   if(!existe(x)){(window.__passoFalta=window.__passoFalta||new Set()).add(x);return []}return [x]})}
 const visivel=id=>!P[id].inj||app.NO_MOTOR.has(id), escondidas=()=>new Set(A.se?lista(A.se.esconde):[]);   // esconde = o que só atrapalha a vista neste serviço
 // "D>@porca | arruela" vira os grupos, na ordem em que saem. @ marca porca ou parafuso, que gira ao sair.
-function grupos(t,padrao){return (t||'').split('|').map(g=>{let r=padrao;g=g.trim().replace(/^([DECBATFV])>/,(_,a)=>{r=a;return ''}).trim();
+function grupos(t,padrao){return (t||'').split('|').map(g=>{let r=padrao;g=g.trim().replace(/^([DECBATFVS])>/,(_,a)=>{r=a;return ''}).trim();
   const gira=g.includes('@');return{ids:lista(g.replace(/@/g,'')),r,gira}}).filter(g=>g.ids.length)}
 function monta(se,modo){ // lista de passos já na ordem do modo escolhido
   if(se.passos){let l=[];   // na montagem, cuidado, ferramentas e medidas não passam da desmontagem: cada m diz as suas
@@ -57,7 +57,7 @@ let anda=null;   // {g:[{ids,dir,dist,ini,dur,gira,eixo}],t,fim,poe}
 function planeja(p){ // distância de cada grupo para as peças ficarem em fila, sem se encostar
   const poe=p.poe!=null,gs=p.g.map(g=>{const d=new T.Vector3(...RUMO[g.r||'D']).normalize(),b=caixa(g.ids),c=b.getCenter(new T.Vector3()),m=b.getSize(new T.Vector3());
     const meio=c.dot(d),h=(Math.abs(m.x*d.x)+Math.abs(m.y*d.y)+Math.abs(m.z*d.z))/2;return{...g,d,b,lo:meio-h,hi:meio+h}});
-  for(let i=gs.length-1;i>=0;i--){const g=gs[i],dentro=gs.slice(i+1).filter(o=>o.r===g.r).at(0);let x=p.a||42;if(dentro)x=Math.max(dentro.dist+10,dentro.hi+dentro.dist+9-g.lo);g.dist=Math.min(x,p.max||230)}
+  for(let i=gs.length-1;i>=0;i--){const g=gs[i],dentro=gs.slice(i+1).filter(o=>o.r===g.r).at(0);let x=p.a||42;if(dentro)x=Math.max(dentro.dist+10,dentro.hi+dentro.dist+9-g.lo);g.dist=i===0&&p.longe||Math.min(x,p.max||230)}
   const n=gs.length,vao=Math.min(.55,2.6/Math.max(1,n));gs.forEach((g,i)=>{g.dur=g.gira?1.25:.95;g.ini=.45+(poe?n-1-i:i)*vao});
   return{g:gs,t:0,fim:Math.max(0,...gs.map(g=>g.ini+g.dur)),poe}}
 const suave=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
@@ -74,14 +74,22 @@ function caixinha(x,y,z){const g=new T.BufferGeometry(),v=[],i=[];
   for(const [a,b,c] of [[0,1,2],[1,2,0],[2,0,1]])for(const s of [1,-1]){const n=v.length/3,m=[x/2,y/2,z/2];for(const [p,q] of [[-1,-1],[1,-1],[1,1],[-1,1]]){const t=[0,0,0];t[a]=p*m[a]*s;t[b]=q*m[b];t[c]=s*m[c];v.push(...t)}i.push(n,n+1,n+2,n,n+2,n+3)}
   g.setAttribute('position',new T.BufferAttribute(new Float32Array(v),3));g.setIndex(i);g.computeVertexNormals();return g}
 // Lâmina do calibre de folga, encostada na ponta da haste da válvula.
-const lamina=['adm','esc'].map((q,i)=>{const m=new T.Mesh(caixinha(12,62,.7),new T.MeshStandardMaterial({color:i?'#d8573b':'#2a78d6',metalness:.3,roughness:.4,emissive:i?'#d8573b':'#2a78d6',emissiveIntensity:.35}));m.visible=false;
+const novaLamina=esc=>{const m=new T.Mesh(caixinha(12,62,.7),new T.MeshStandardMaterial({color:esc?'#d8573b':'#2a78d6',metalness:.3,roughness:.4,emissive:esc?'#d8573b':'#2a78d6',emissiveIntensity:.35}));m.visible=false;m.matrixAutoUpdate=false;return m};
+const lamina=MOTO.cilindros?[]:['adm','esc'].map((q,i)=>{const m=novaLamina(i);
   const o=P['valvula_'+q].o,pos=o.geometry.attributes.position,C=new T.Vector3(...RUMO.C),M=o.matrix;let melhor=-1e9,ponta=new T.Vector3(),meio=new T.Vector3();
   for(let k=0;k<pos.count;k++){_v.fromBufferAttribute(pos,k).applyMatrix4(M);meio.add(_v);const h=_v.dot(C);if(h>melhor){melhor=h;ponta.copy(_v)}}
   meio.multiplyScalar(1/pos.count);const ei=ponta.clone().sub(meio);ei.x=0;ei.normalize();ponta.x=meio.x;
   const fora_=new T.Vector3().crossVectors(new T.Vector3(1,0,0),ei).normalize();if(fora_.dot(ponta.clone().sub(new T.Vector3(0,C.y*ponta.dot(C),C.z*ponta.dot(C))))<0)fora_.negate();
-  const x=new T.Vector3().crossVectors(fora_,ei).normalize();m.matrixAutoUpdate=false;m.userData={ponta,fora:fora_,rot:new T.Matrix4().makeBasis(x,fora_,ei)};motor.add(m);return m});
+  const x=new T.Vector3().crossVectors(fora_,ei).normalize();m.userData={ponta,fora:fora_,rot:new T.Matrix4().makeBasis(x,fora_,ei)};motor.add(m);return m});
+// Na Africa Twin a lâmina entra entre o comando e o tucho (admissão) ou o rolete (escape). O passo diz as peças, e cada uma ganha a sua lâmina.
+function laminaNoComando(id){const esc=id.startsWith('rolete'),m=novaLamina(esc),o=P[id].o,pos=o.geometry.attributes.position,eixo=window.MOTOR.grupos.giro_comando.o;
+  motor.updateMatrixWorld(true);const M=new T.Matrix4().copy(motor.matrixWorld).invert().multiply(o.matrixWorld),c=o.geometry.boundingBox?o.geometry.boundingBox.getCenter(new T.Vector3()):(o.geometry.computeBoundingBox(),o.geometry.boundingBox.getCenter(new T.Vector3()));c.applyMatrix4(M);
+  const ei=new T.Vector3(0,eixo[1]-c.y,eixo[2]-c.z).normalize(),fora_=new T.Vector3().crossVectors(new T.Vector3(1,0,0),ei).normalize();if(fora_.y*(esc?-1:1)<0)fora_.negate();
+  let h=-1e9;for(let k=0;k<pos.count;k++)h=Math.max(h,_v.fromBufferAttribute(pos,k).applyMatrix4(M).sub(c).dot(ei));
+  m.userData={id,ponta:c.addScaledVector(ei,h+.2),fora:fora_,rot:new T.Matrix4().makeBasis(new T.Vector3().crossVectors(fora_,ei),fora_,ei)};motor.add(m);return m}
 let relogio=0;
-function calibre(p){lamina.forEach((m,i)=>{m.visible=!!(p&&p.calibre);if(!m.visible)return;const u=m.userData,k=24+(parado?0:7*Math.sin(relogio*2.4+i*1.6));
+function calibre(p){const quais=p&&typeof p.calibre==='string'?lista(p.calibre):null;if(quais)for(const id of quais)if(!lamina.some(m=>m.userData.id===id))lamina.push(laminaNoComando(id));
+  lamina.forEach((m,i)=>{m.visible=quais?quais.includes(m.userData.id):!!(p&&p.calibre);if(!m.visible)return;const u=m.userData,k=24+(parado?0:7*Math.sin(relogio*2.4+i*1.6));
   m.matrix.copy(u.rot).setPosition(_v.copy(u.ponta).addScaledVector(u.fora,k));m.matrixWorldNeedsUpdate=true})}
 
 // Peça do passo em vermelho: a cor de estudo dela, puxada para o vermelho do site. Volta ao normal em destinge().
@@ -98,12 +106,12 @@ function alvos(){guarda();destinge();for(const id in P)if(!anda||!anda.g.some(g=
   for(const id of ac)tinge(id);
   for(const id of fr)app.REAL.veste(P[id],false);
   for(const id in P)P[id].op=P[id].alvo;gira(p);calibre(p)}
-function gira(p){let g=360;if(p&&p.gira&&anda){const e=suave((anda.t-.4)/2.6);g=p.gira[0]+(p.gira[1]-p.gira[0])*e}app.poeMotor(g)}
+function gira(p){let g=p&&p.em||A.se&&A.se.em||360;if(p&&p.gira)g=p.gira[1];if(p&&p.gira&&anda){const e=suave((anda.t-.4)/2.6);g=p.gira[0]+(p.gira[1]-p.gira[0])*e}app.poeMotor(g)}
 
 function vista(){const p=passoAtual()||A.se||{};guarda();
   const [q,...f]=(p.v||'E').split(/\s+/),ids=f.length?lista(f.join(' ')):p.g&&p.g.length?p.g.flatMap(g=>g.ids):null;
   if(!ids||!ids.length)return{...app.VISTAS.fechado,de:OLHA[q]};
-  if(p.banca==='vela'){const o=P.vela.o;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);folgaVela(_v).z+=8;_v.applyMatrix4(o.matrixWorld);return{de:OLHA[q],c:[_v.x,-_v.z,_v.y],r:19}}   // a ponta, de perto
+  if(p.banca==='vela'){const o=P.vela.o;if(!o.geometry.boundingBox)o.geometry.computeBoundingBox();o.updateWorldMatrix(true,false);folgaVela(_v,8).applyMatrix4(o.matrixWorld);return{de:OLHA[q],c:[_v.x,-_v.z,_v.y],r:19}}   // a ponta, de perto
   const b=caixa(ids);if(anda)for(const g of anda.g){b.union(_b.copy(g.b));b.union(_b.copy(g.b).translate(_v.copy(g.d).multiplyScalar(g.dist*(anda.poe?.35:1))))}   // na montagem a peça termina no lugar, por isso o quadro fica mais perto
   const c=b.getCenter(new T.Vector3()),t=b.getSize(new T.Vector3());return{de:OLHA[q],c:[c.x,c.y,c.z],r:Math.max(62,t.length()/2*(p.z||.86))}}
 
@@ -112,7 +120,10 @@ const tocada=cria('div',palco,null,'passo-tocada');tocada.hidden=true;
 const rot=cria('div',palco,null,'rotulos passo-rot');let marcas=[];
 function poeMarcas(p){rot.textContent='';marcas=[];if(!p)return;for(const q of p.q||[]){if(!q[2])continue;const ids=lista(q[2]);if(!ids.length)continue;const fio=cria('i',rot),e=cria('span',rot,q[0]);marcas.push({e,fio,id:ids[0]})}}
 // Onde a medida é feita: na vela, a folga entre os eletrodos; nas outras, o meio da peça.
-const folgaVela=v=>v.set(0,0,P.vela.o.geometry.boundingBox.min.z+2);
+// A folga dos eletrodos: 2 mm acima da ponta da vela, e mais um tanto se pedir. Nos motores de dois cilindros a vela já vem inclinada no modelo.
+const folgaVela=(v,mais=0)=>{const g=P.vela.o.geometry;if(!MOTO.cilindros)return v.set(0,0,g.boundingBox.min.z+2+mais);
+  const e=new T.Vector3(...RUMO.V).normalize(),p=g.attributes.position,q=new T.Vector3();let m=1e9;for(let i=0;i<p.count;i++)m=Math.min(m,q.fromBufferAttribute(p,i).dot(e));
+  g.boundingBox.getCenter(v);return v.addScaledVector(e,m-v.dot(e)+2+mais)};
 // A etiqueta fica ao lado, com um traço até o ponto, para não cobrir o que se mede.
 function andaMarcas(){if(!marcas.length)return;const l=palco.clientWidth,h=palco.clientHeight,postas=[];for(const m of marcas){const o=P[m.id].o,g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
   o.updateWorldMatrix(true,false);const ponta=m.id==='vela'&&passoAtual()&&passoAtual().banca==='vela';   // na ponta da vela, embaixo dela
