@@ -13,11 +13,12 @@ window.DIAG_NUM={
 150:{oleo:'20W-50',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,12 mm (± 0,02)',compressao:'1.402 kPa (203 psi) a 1.000 rpm',disco:'2,6 mm no disco A',bomba:'Pressão em marcha lenta: 294 kPa (43 psi). Na Mix: 299,8 kPa.',eot:'A 20 °C, o certo é de 2,5 a 2,8 kΩ.',iat:'A 20 °C, a resistência é de 1 a 4 kΩ.',injetor:'9 a 12 Ω'},
 160:{oleo:'10W-30',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,24 mm (± 0,02)',compressao:'1.400 kPa (203 psi) a 650 rpm',disco:'2,7 mm',bomba:'Pressão em marcha lenta: de 288 a 300 kPa.',injetor:'11 a 13 Ω'},
 2008:{oleo:'20W-50',vela:'DPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'0,08 mm nas duas (± 0,02)',compressao:'1.294 kPa (188 psi) a 450 rpm',disco:'2,6 mm'},
-2009:{oleo:'20W-50',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,12 mm (± 0,02)',compressao:'1.402 kPa (203 psi) a 500 rpm',disco:'2,6 mm'}};
+2009:{oleo:'20W-50',vela:'CPR8EA-9 (NGK), folga de 0,8 a 0,9 mm',valvulas:'admissão 0,08 mm e escape 0,12 mm (± 0,02)',compressao:'1.402 kPa (203 psi) a 500 rpm',disco:'2,6 mm'},
+1000:{oleo:'10W-30',vela:'SILMAR8A9S (NGK), folga de 0,8 a 0,9 mm. São 4, trocadas juntas',valvulas:'admissão 0,16 mm (± 0,03) e escape 0,23 mm (± 0,02)',compressao:'1.245 kPa (181 psi) a 500 rpm, em cada cilindro',disco:'3,0 mm',bomba:'Pressão em marcha lenta: de 324 a 367 kPa.',injetor:'11 a 13 Ω'}};
 
 (function(){
 // Testes que aparecem em mais de um sintoma.
-const INJ='110 125 150 160', CARB='100 ks 2008 2009', MANETE='100 110 150 ks 160 2008 2009', ELETRICA='125 150 160 2009';
+const INJ='110 125 150 160 1000', CARB='100 ks 2008 2009', MANETE='100 110 150 ks 160 2008 2009 1000', ELETRICA='125 150 160 2009 1000';
 const vela={n:'Vela de ignição',ids:'vela',t:'Tire a vela e olhe a ponta. Confira a folga. Vela certa: {vela}.',r:'Vela gasta, suja, com folga errada ou de outro tipo.'};
 const faisca={n:'Faísca',ids:'vela cachimbo cabo_vela gerador_pulsos sensor_pulso rotor',t:'Encoste a vela no cabeçote, dê partida e veja se a faísca sai forte. Faça isso longe de gasolina.',r:'Cabo ou cachimbo da vela, bobina, conector solto, sensor de pulso do virabrequim ou módulo.'};
 const faisca100={...faisca,ids:'vela cachimbo cabo_vela gerador_pulsos estator rotor',so:'100',r:'Cabo ou cachimbo da vela, bobina de ignição, gerador de pulsos, bobina de excitação do estator ou módulo (ICM).'};
@@ -26,17 +27,17 @@ const torneira={n:'Torneira do tanque',so:'ks 2008 2009',fora:true,ids:'',t:'Vej
 const bomba={n:'Bomba de combustível',so:INJ,fora:true,ids:'injetor bi_corpo',t:'Ligue a chave e escute a bomba trabalhar por uns 2 segundos. Depois meça. {bomba}',r:'Tanque vazio, filtro entupido, mangueira dobrada, fusível queimado ou bomba fraca.'};
 const luz={n:'Luz da injeção',so:INJ,ids:'injetor bi_corpo tb_sensores unidade_sensores sensor_tp sensor_temperatura',t:'Veja se a luz da injeção pisca. Se piscar, conte e abra o sintoma “Luz da injeção”.',r:'O código diz qual circuito está com defeito.'};
 const compressao={n:'Compressão',ids:'valvula_adm valvula_esc anel1 pistao cilindro junta_cabecote',t:'Meça com o acelerador todo aberto. O certo é {compressao}. Se vier baixa, pingue um pouco de óleo no cilindro e meça de novo.',r:'Subiu com o óleo: anéis, pistão ou cilindro. Não subiu: válvulas ou junta do cabeçote.'};
-const regula={n:'Folga das válvulas',ids:'regulagem_adm porca_reg_adm balancim_adm balancim_esc valvula_adm valvula_esc',t:'Com o motor frio, meça com o calibre de lâminas: {valvulas}.',r:'Folga pequena deixa a válvula aberta e tira a compressão. Folga grande faz barulho.'};
+const regula={n:'Folga das válvulas',ids:'regulagem_adm porca_reg_adm balancim_adm balancim_esc tucho_adm calco_adm regulagem_esc valvula_adm valvula_esc',t:'Com o motor frio, meça com o calibre de lâminas: {valvulas}.',r:'Folga pequena deixa a válvula aberta e tira a compressão. Folga grande faz barulho.'};
 const ponto2008={n:'Ponto do comando',so:'2008',ids:'coroa pinhao comando',t:'Com a tampa esquerda e o volante fora, veja se as marcas de punção das duas engrenagens ficam frente a frente.',r:'Comando montado um dente fora.'};
-const ponto={n:'Ponto do comando',so:'100 110 125 150 ks 160 2009',ids:'coroa pinhao corrente comando',t:'Confira se as marcas da engrenagem do comando batem com o ponto alto do pistão.',r:'Engrenagem montada fora do ponto ou corrente que pulou dente.'};
-const arFalso={n:'Entrada falsa de ar',ids:'isolador oring_carburador coletor oring_coletor oring_isolador junta_carburador bracadeira abracadeira oring_corpo',t:'Olhe trincas e apertos entre o cabeçote e o {admissao}.',r:'Isolador, coletor ou anel de vedação solto ou estragado.'};
+const ponto={n:'Ponto do comando',so:'100 110 125 150 ks 160 2009 1000',ids:'coroa pinhao corrente comando',t:'Confira se as marcas da engrenagem do comando batem com o ponto alto do pistão.',r:'Engrenagem montada fora do ponto ou corrente que pulou dente.'};
+const arFalso={n:'Entrada falsa de ar',ids:'isolador oring_carburador coletor abracadeiras oring_coletor oring_isolador junta_carburador bracadeira abracadeira oring_corpo',t:'Olhe trincas e apertos entre o cabeçote e o {admissao}.',r:'Isolador, coletor ou anel de vedação solto ou estragado.'};
 const carbSujo={n:'Carburador sujo',so:CARB,ids:'carburador gicleur_principal gicleur_lenta agulha_carb',t:'Desmonte e olhe se os giclês e as passagens estão livres.',r:'Sujeira que passou pelo filtro de ar ou falta de limpeza.'};
 const filtroAr={n:'Filtro de ar',fora:true,ids:'',t:'Tire o filtro e olhe contra a luz.',r:'Filtro entupido deixa a mistura rica e tira força.'};
-const oleo={n:'Óleo do motor',ids:'medidor_oleo tela_oleo bujao_dreno',t:'Confira o nível, a cor e se é o óleo certo para moto.',r:'Nível alto ou baixo, óleo velho ou com aditivo.'};
-const ajusteManete={n:'Folga da manete',so:MANETE,ids:'braco_embreagem suporte_cabo',t:'Meça a folga na ponta da manete. O certo é de 10 a 20 mm.',r:'Cabo desregulado, dobrado ou sujo.'};
+const oleo={n:'Óleo do motor',ids:'medidor_oleo vareta_oleo tela_oleo filtro_oleo bujao_dreno',t:'Confira o nível, a cor e se é o óleo certo para moto.',r:'Nível alto ou baixo, óleo velho ou com aditivo.'};
+const ajusteManete={n:'Folga da manete',so:MANETE,ids:'braco_embreagem came_embreagem suporte_cabo',t:'Meça a folga na ponta da manete. O certo é de 10 a 20 mm.',r:'Cabo desregulado, dobrado ou sujo.'};
 const ajusteBiz={n:'Regulagem da embreagem',so:'125',ids:'parafuso_ajuste porca_ajuste alavanca_embreagem',t:'Solte a contraporca, gire o parafuso uma volta para a direita e volte até sentir resistência. Daí, gire 1/8 de volta para a direita e aperte a contraporca com 12 N·m.',r:'Embreagem desregulada.'};
 const discos={n:'Discos e separadores',ids:'disco1 separador1',t:'Meça a espessura dos discos. Mínimo: {disco}. Veja se os separadores estão retos.',r:'Discos gastos ou separadores empenados ou queimados.'};
-const garfos={n:'Garfos',ids:'garfo_c4 garfo_c5 garfo_m3 garfo_primario garfo_secundario varao_a eixo_garfos',t:'Com o motor aberto, veja se os garfos estão retos e sem desgaste na ponta e no pino.',r:'Garfo torto ou gasto, ou eixo dos garfos empenado.'};
+const garfos={n:'Garfos',ids:'garfo_c4 garfo_c5 garfo_m3 garfo_primario garfo_secundario garfo_m garfo_c6 varao_a eixo_garfos',t:'Com o motor aberto, veja se os garfos estão retos e sem desgaste na ponta e no pino.',r:'Garfo torto ou gasto, ou eixo dos garfos empenado.'};
 const tambor={n:'Tambor seletor',ids:'tambor',t:'Olhe se as ranhuras do tambor estão lisas e sem marcas.',r:'Ranhura gasta: o garfo não vai até o fim.'};
 const posicionador={n:'Posicionador de marchas',ids:'estrela braco_posicionador mola_posicionador parafuso_estrela',t:'Tire a tampa direita e veja o rolete, a mola e o parafuso do posicionador.',r:'Mola fraca, braço gasto ou parafuso solto.'};
 const seletor={n:'Eixo do pedal de câmbio',ids:'eixo_pedal mola_seletor garra_mudanca pedal',t:'Veja se o pedal volta sozinho e se o eixo está reto.',r:'Eixo empenado ou mola de retorno fraca ou quebrada.'};
@@ -52,17 +53,17 @@ window.DIAG=[
   {n:'Álcool com tempo frio',so:'160',fora:true,ids:'',t:'Com muito álcool no tanque e menos de 15 °C, o indicador de etanol pisca ao ligar a chave.',r:'Ponha 3 litros de gasolina e deixe 2 minutos em marcha lenta.'},
   compressao,regula,arFalso]},
 {id:'partida-nao-gira',g:'Partida',so:ELETRICA,n:'O motor de partida não gira',foto:'motor_partida',t:'Aperta o botão e nada acontece, ou só faz um clique.',testes:[
-  {n:'Fusível',fora:true,ids:'',t:'Olhe o fusível principal, de 15 A, e os secundários.',r:'Fusível queimado. Procure o curto antes de trocar.'},
+  {n:'Fusível',fora:true,ids:'',t:'Olhe o fusível principal, de '+(window.MOTO.id==='1000'?30:15)+' A, e os secundários.',r:'Fusível queimado. Procure o curto antes de trocar.'},
   {n:'Bateria e cabos',fora:true,ids:'',t:'Meça a bateria. Carregada, ela marca cerca de 13 V. Veja se os cabos estão limpos e apertados.',r:'Bateria descarregada ou cabo com mau contato.'},
-  {n:'Neutro e embreagem',so:'150 160 2009',ids:'interruptor_neutro interruptor_marcha contato_marcha',t:'Tente em neutro e depois com a manete apertada.',r:'Interruptor de neutro, interruptor da manete ou diodo com defeito.'},
+  {n:'Neutro e embreagem',so:'150 160 2009 1000',ids:'interruptor_neutro interruptor_marcha contato_marcha',t:'Tente em neutro e depois com a manete apertada.',r:'Interruptor de neutro, interruptor da manete ou diodo com defeito.'},
   {n:'Relé de partida',fora:true,ids:'',t:'Aperte o botão e escute o clique do relé.',r:'Sem clique: botão, fio ou relé. Com clique: siga para o próximo teste.'},
   {n:'Motor de partida',ids:'motor_partida',t:'Tire o cabo do motor de partida e ligue nele, por um instante, o positivo da bateria com um cabo grosso. A moto precisa estar em neutro.',r:'Se girar, o defeito é o relé ou o cabo. Se não girar, é o motor de partida.'}]},
 {id:'partida-gira-falso',g:'Partida',so:ELETRICA,n:'A partida gira, mas o motor não',foto:'roda_livre',t:'O motor de partida faz barulho, mas o motor da moto fica parado.',testes:[
-  {n:'Embreagem de partida',ids:'roda_livre roletes_livre rolete_livre molas_livre mola_livre',t:'Tire a tampa esquerda. A engrenagem da partida deve girar livre para um lado e travar para o outro.',r:'Roletes ou molas gastos: a embreagem de partida patina.'},
+  {n:'Embreagem de partida',ids:'roda_livre roletes_livre rolete_livre molas_livre mola_livre',t:'Tire a tampa '+(window.MOTO.id==='1000'?'do alternador':'esquerda')+'. A engrenagem da partida deve girar livre para um lado e travar para o outro.',r:'Roletes ou molas gastos: a embreagem de partida patina.'},
   {n:'Engrenagens da partida',ids:'partida_movida partida_intermediaria partida_redutora pinhao_partida pinhao_arranque',t:'Olhe os dentes das engrenagens, uma por uma.',r:'Dente quebrado ou gasto.'},
   {n:'Montagem do motor de partida',ids:'motor_partida',t:'Se ele foi aberto há pouco tempo, confira a posição da carcaça e dos fios.',r:'Montado errado, ele gira ao contrário.'}]},
 
-{id:'lenta-ruim',g:'Funcionamento',n:'Morre ou falha na marcha lenta',foto:'inicio-injecao',t:'A marcha lenta certa é de '+(window.MOTO.id==='2008'?'1.500':'1.400')+' rpm, com 100 para mais ou para menos.',testes:[
+{id:'lenta-ruim',g:'Funcionamento',n:'Morre ou falha na marcha lenta',foto:'inicio-injecao',t:'A marcha lenta certa é de '+({2008:'1.500',1000:'1.200'}[window.MOTO.id]||'1.400')+' rpm, com 100 para mais ou para menos.',testes:[
   arFalso,
   {n:'Parafuso de mistura e marcha lenta',so:CARB,ids:'parafuso_mistura parafuso_lenta gicleur_lenta',t:'Com o motor quente, acerte a marcha lenta e o parafuso de mistura.',r:'Desregulado ou giclê de lenta entupido.'},
   {n:'Ajuste da marcha lenta',so:'125',ids:'parafuso_ar_lenta',t:'Com o motor quente, acerte o parafuso de ar da marcha lenta, no corpo do acelerador.',r:'Parafuso desregulado ou passagem suja.'},
@@ -83,7 +84,10 @@ window.DIAG=[
 {id:'esquenta',g:'Funcionamento',n:'Esquenta demais ou bate pino',foto:'cilindro',t:'Bater pino é aquele som metálico ao acelerar com carga.',testes:[
   oleo,
   {n:'Combustível',fora:true,ids:'',t:'Pergunte onde o cliente abasteceu e troque o combustível se tiver dúvida.',r:'Combustível ruim ou de tipo errado.'},
-  {n:'Aletas limpas',pratica:true,ids:'cilindro cabecote',t:'Veja se há barro ou óleo entre as aletas do cilindro.',r:'Com as aletas cobertas, o motor não solta o calor.'},
+  {n:'Líquido de arrefecimento',so:'1000',ids:'corpo_bomba_agua dreno_agua',t:'Com o motor frio, confira o nível no reservatório e procure vazamento nas mangueiras. Escute se as ventoinhas dos radiadores ligam.',r:'Falta de líquido, ar no sistema ou ventoinha parada.'},
+  {n:'Termostato',so:'1000',ids:'termostato oring_termostato',t:'Esquente o termostato em água. Ele começa a abrir de 80 a 84 °C.',r:'Preso fechado, o líquido não circula.'},
+  {n:'Bomba d’água',so:'1000',ids:'corpo_bomba_agua eixo_bomba_agua',t:'Olhe o furo embaixo da bomba. Líquido escorrendo é selo gasto.',r:'A bomba troca inteira.'},
+  {n:'Aletas limpas',pratica:true,so:'100 110 125 150 ks 160 2008 2009',ids:'cilindro cabecote',t:'Veja se há barro ou óleo entre as aletas do cilindro.',r:'Com as aletas cobertas, o motor não solta o calor.'},
   {n:'Embreagem patinando',ids:'disco1 separador1 mola_emb1',t:'Veja se o motor sobe de giro sem a moto acompanhar.',r:'A embreagem patinando esquenta o motor.'},
   {n:'Mistura pobre',so:'ks',ids:'gicleur_principal valvula_boia boia isolador bracadeira',t:'Veja se os giclês estão livres, se a boia não prende e se não entra ar pelo isolador. O nível certo da boia desta moto não está confirmado.',r:'Pouca gasolina para o ar que entra.'},
   {n:'Mistura pobre',so:'2009',ids:'gicleur_principal valvula_boia boia isolador bracadeira oring_isolador',t:'Confira os giclês, o nível da boia (13,8 mm) e a entrada falsa de ar.',r:'Pouca gasolina para o ar que entra.'},
@@ -115,39 +119,40 @@ window.DIAG=[
 
 {id:'barulho-em-cima',g:'Barulho',n:'Barulho na parte de cima',foto:'corrente balancim_adm',t:'Encoste o estetoscópio no cabeçote para localizar.',testes:[
   regula,
-  {n:'Corrente e tensor',so:'100 110 125 150 ks 160 2009',ids:'corrente tensor acionador_tensor rolete_tensor braco_tensor haste_tensor mola_tensor embolo_tensor guia guia_corrente rolete_guia',t:'Veja se a corrente de comando está frouxa e se o tensor empurra.',r:'Corrente alongada, tensor travado ou guia gasta.'},
+  {n:'Corrente e tensor',so:'100 110 125 150 ks 160 2009 1000',ids:'corrente tensor acionador_tensor rolete_tensor braco_tensor haste_tensor mola_tensor embolo_tensor guia guia_corrente rolete_guia',t:'Veja se a corrente de comando está frouxa e se o tensor empurra.',r:'Corrente alongada, tensor travado ou guia gasta.'},
   {n:'Varetas e braços',so:'2008',ids:'haste_adm haste_esc braco_osc_adm braco_osc_esc eixo_osc',t:'Role as varetas em uma mesa plana. Olhe as pontas e a pista dos braços.',r:'Vareta torta, ponta gasta ou braço marcado.'},
   {n:'Balancins e eixos',ids:'balancim_adm balancim_esc eixo_bal_adm eixo_bal_esc rolete_adm',t:'Procure folga e marcas nos balancins.',r:'Balancim ou eixo gasto.'},
-  {n:'Comando e engrenagem',so:'100 110 125 150 ks 160 2009',ids:'comando coroa rol_cam0 rol_cam1',t:'Olhe os ressaltos do comando, os rolamentos e os dentes da engrenagem.',r:'Comando, rolamento ou engrenagem gasto.'},
+  {n:'Comando e engrenagem',so:'100 110 125 150 ks 160 2009 1000',ids:'comando coroa mancal_comando_a rol_cam0 rol_cam1',t:'Olhe os ressaltos do comando, os rolamentos e os dentes da engrenagem.',r:'Comando, rolamento ou engrenagem gasto.'},
   {n:'Comando e engrenagem',so:'2008',ids:'comando coroa eixo_comando',t:'Olhe o ressalto do comando, o furo dele, o eixo e os dentes das engrenagens. Neste motor o comando gira direto no eixo, sem rolamento.',r:'Ressalto, eixo ou engrenagem gasto.'},
   {n:'Válvulas e molas',ids:'valvula_adm valvula_esc mola_adm1',t:'Veja se alguma válvula prende ou se há mola quebrada.',r:'Válvula presa, mola quebrada ou sede gasta.'},
   {n:'Pistão e pino',ids:'pistao pino anel1 cilindro',t:'Se o som vem do meio do cilindro, meça o pistão, o pino e o cilindro.',r:'Pistão, pino ou cilindro com folga.'}]},
 {id:'barulho-embaixo',g:'Barulho',n:'Barulho na parte de baixo',foto:'virabrequim',t:'Encoste o estetoscópio na carcaça e compare os dois lados.',testes:[
-  {n:'Nível do óleo',ids:'medidor_oleo tela_oleo',t:'Antes de abrir o motor, confira o nível e a cor do óleo.',r:'Pouco óleo faz barulho e gasta tudo.',pratica:true},
-  {n:'Biela',ids:'biela',t:'Meça a folga da biela no virabrequim e no pino do pistão.',r:'Rolamento da biela gasto. Costuma bater mais forte ao acelerar.'},
-  {n:'Rolamentos do virabrequim',ids:'rol_vira0 rol_vira1 virabrequim',t:'Gire o virabrequim com a mão e sinta se arranha ou tem folga.',r:'Rolamento gasto.'},
-  {n:'Rolamentos do balanceiro',so:'150 ks 160',ids:'rol_bal0 rol_bal1 balanceiro',t:'Gire o eixo do balanceiro com a mão e sinta se arranha.',r:'Rolamento do balanceiro gasto.'},
+  {n:'Nível do óleo',ids:'medidor_oleo vareta_oleo tela_oleo',t:'Antes de abrir o motor, confira o nível e a cor do óleo.',r:'Pouco óleo faz barulho e gasta tudo.',pratica:true},
+  {n:'Biela',ids:'biela',t:'Meça a folga da biela no virabrequim e no pino do pistão.',r:(window.MOTO.id==='1000'?'Bronzina':'Rolamento')+' da biela gast'+(window.MOTO.id==='1000'?'a':'o')+'. Costuma bater mais forte ao acelerar.'},
+  {n:'Bronzinas',so:'1000',ids:'bronzina1 bronzina_biela virabrequim',t:'Meça a pressão do óleo: 614 kPa a 5.000 rpm, com o óleo a 80 °C.',r:'Pressão baixa e batida forte apontam para bronzina gasta.'},
+  {n:'Rolamentos do virabrequim',so:'100 110 125 150 ks 160 2008 2009',ids:'rol_vira0 rol_vira1 virabrequim',t:'Gire o virabrequim com a mão e sinta se arranha ou tem folga.',r:'Rolamento gasto.'},
+  {n:'Rolamentos do balanceiro',so:'150 ks 160 1000',ids:'rol_bal0 rol_bal1 balanceiro balanceiro_tras rol_bal_tras',t:'Gire o eixo do balanceiro com a mão e sinta se arranha.',r:'Rolamento do balanceiro gasto.'},
   {n:'Câmbio',ids:'rol_prim_d rol_prim_e rol_sec_d rol_sec_e eixo_primario eixo_secundario',t:'Veja se o som muda de uma marcha para outra. Procure dentes marcados.',r:'Engrenagem ou rolamento do câmbio gasto.'}]},
 
 {id:'embreagem-patina',g:'Embreagem e câmbio',n:'Embreagem patina',foto:'disco1',t:'O motor sobe de giro e a moto não acompanha.',testes:[
   ajusteManete,ajusteBiz,
-  {n:'Óleo certo',ids:'medidor_oleo bujao_dreno',t:'Veja se o óleo tem aditivo ou é óleo de carro.',r:'Óleo com aditivo, molibdênio ou grafite faz os discos escorregarem.'},
-  {n:'Acionamento preso',so:MANETE,ids:'braco_embreagem haste_acionador receptor_embreagem placa_acionador',t:'Solte a manete e veja se o braço da embreagem volta todo.',r:'Acionamento travado: a embreagem não fecha.'},
+  {n:'Óleo certo',ids:'medidor_oleo vareta_oleo bujao_dreno',t:'Veja se o óleo tem aditivo ou é óleo de carro.',r:'Óleo com aditivo, molibdênio ou grafite faz os discos escorregarem.'},
+  {n:'Acionamento preso',so:MANETE,ids:'braco_embreagem haste_acionador came_embreagem receptor_embreagem placa_acionador',t:'Solte a manete e veja se o braço da embreagem volta todo.',r:'Acionamento travado: a embreagem não fecha.'},
   {n:'Embreagem centrífuga',so:'125',ids:'contrapesos molas_centrifuga carcaca_centrifuga campana',t:'Meça a lona dos contrapesos. Mínimo: 1,0 mm. Veja também a carcaça onde eles encostam.',r:'Lona ou carcaça gasta. Troque os contrapesos em conjunto.'},
   discos,
   {n:'Molas da embreagem',ids:'mola_emb1',t:'Meça o comprimento das molas soltas.',r:'Mola fraca aperta pouco os discos.'}]},
 {id:'embreagem-nao-solta',g:'Embreagem e câmbio',n:'Embreagem não solta',foto:'plato',t:'A moto quer andar parada, ou a marcha arranha ao entrar.',testes:[
   ajusteManete,ajusteBiz,
-  {n:'Nível do óleo',ids:'medidor_oleo',t:'Confira se o óleo não passou do nível e se é o do manual: {oleo}.',r:'Óleo demais ou grosso faz os discos arrastarem.'},
+  {n:'Nível do óleo',ids:'medidor_oleo vareta_oleo',t:'Confira se o óleo não passou do nível e se é o do manual: {oleo}.',r:'Óleo demais ou grosso faz os discos arrastarem.'},
   {n:'Contrapesos e molas',so:'125',ids:'contrapesos molas_centrifuga',t:'Com o motor em marcha lenta, os contrapesos precisam estar soltos.',r:'Mola dos contrapesos fraca ou contrapeso com defeito.'},
   {n:'Acionamento',ids:'placa_acionador haste_acionador receptor_embreagem braco_embreagem rol_6003 rol_embreagem acionador_esferas placa_came',t:'Veja se o acionamento empurra o platô por igual.',r:'Acionador ou rolamento com defeito.'},
   {n:'Separadores',ids:'separador1',t:'Apoie os separadores em uma mesa plana e veja se estão retos.',r:'Separador empenado.'},
   {n:'Porca do cubo',so:'160',ids:'porca_embreagem cubo_embreagem',t:'Confira se a porca do cubo está apertada.',r:'Porca frouxa.'}]},
 {id:'marcha-dura',g:'Embreagem e câmbio',n:'Marcha dura de entrar',foto:'pedal',t:'O pedal fica pesado ou a marcha demora para entrar.',testes:[
   ajusteManete,ajusteBiz,
-  {n:'Óleo do motor',ids:'medidor_oleo',t:'Confira se o óleo é o do manual desta moto: {oleo}.',r:'Óleo grosso demais.'},
+  {n:'Óleo do motor',ids:'medidor_oleo vareta_oleo',t:'Confira se o óleo é o do manual desta moto: {oleo}.',r:'Óleo grosso demais.'},
   seletor,posicionador,garfos,tambor]},
-{id:'marcha-escapa',g:'Embreagem e câmbio',n:'Marcha escapa',foto:'garfo_c4 garfo_primario',t:'A marcha entra e pula para fora sozinha, mais com carga.',testes:[
+{id:'marcha-escapa',g:'Embreagem e câmbio',n:'Marcha escapa',foto:'garfo_c4 garfo_primario garfo_m',t:'A marcha entra e pula para fora sozinha, mais com carga.',testes:[
   posicionador,{...seletor,so:'160'},
   {n:'Encaixes das engrenagens',ids:'motora3 movida4 movida5 movida2 motora4 movida3',t:'Com o motor aberto, olhe os dentes de encaixe na lateral das engrenagens que deslizam.',r:'Cantos arredondados: a marcha não segura.'},
   garfos,tambor]},
@@ -161,6 +166,18 @@ const modulo={n:'Módulo (ECM)',fora:true,t:'Só pense no módulo depois que tod
 const c=(num,so,n,ids,e,q,peca)=>({num,so,n,ids,e,testes:[conector(q),fio,peca,modulo]});
 const UNI='tb_sensores unidade_sensores', NORMAL='O motor funciona normalmente.', TROCA='Sensor com defeito. Ele faz parte da unidade de sensores, que troca inteira.';
 window.DIAG_CODIGOS=[
+ c(1,'1000','Sensor MAP, pressão do ar','sensor_map',NORMAL,'do sensor MAP',{n:'Sensor MAP',t:'Se a fiação está boa, teste com outro sensor.',r:'Sensor com defeito.'}),
+ c(2,'1000','Sensor MAP, leitura parada','sensor_map',NORMAL,'do sensor MAP',{n:'Mangueira do sensor',t:'Veja se a mangueira do sensor está solta, dobrada ou furada.',r:'Mangueira solta ou sensor com defeito.'}),
+ c(7,'1000','Sensor de temperatura do líquido (ECT)','sensor_temperatura','Custa a pegar com o motor frio.','do sensor',{n:'Sensor ECT',t:'Meça a resistência. A 40 °C, o certo é de 1,0 a 1,3 kΩ.',r:'Sensor com defeito.'}),
+ c(8,'1000','Sensor TP, posição do acelerador','corpo_acelerador borboleta','A aceleração fica fraca.','do sensor TP',{n:'Sensor TP',t:'Abra o acelerador devagar. A tensão do sinal deve subir sem saltos.',r:'Sensor com defeito. Ele fica no corpo do acelerador.'}),
+ c(9,'1000','Sensor IAT, temperatura do ar','',NORMAL,'do sensor',{n:'Sensor IAT',fora:true,t:'Meça a resistência. A 40 °C, o certo é de 1,0 a 1,3 kΩ.',r:'Sensor com defeito.'}),
+ c(11,'1000','Sensor de velocidade (VS)','sensor_velocidade',NORMAL,'do sensor',{n:'Sensor de velocidade',t:'Se a fiação está boa, teste com outro sensor.',r:'Sensor com defeito.'}),
+ c(12,'1000','Bico do cilindro 1, da esquerda','injetor','O motor não pega: o módulo desliga os bicos, a bomba e as bobinas.','do bico da esquerda',{n:'Bico injetor',t:'Meça a resistência do bico: {injetor}.',r:'Bico com a bobina queimada.'}),
+ c(13,'1000','Bico do cilindro 2, da direita','injetor_2','O motor não pega: o módulo desliga os bicos, a bomba e as bobinas.','do bico da direita',{n:'Bico injetor',t:'Meça a resistência do bico: {injetor}.',r:'Bico com a bobina queimada.'}),
+ c(21,'1000','Sensor de oxigênio','',NORMAL,'do sensor',{n:'Sensor de oxigênio',fora:true,t:'Se a fiação está boa, teste com outro sensor, apague o código e ande com a moto.',r:'Sensor com defeito.'}),
+ c(23,'1000','Aquecedor do sensor de oxigênio','',NORMAL,'do sensor',{n:'Sensor de oxigênio',fora:true,t:'O aquecedor fica dentro do sensor. Meça a resistência: de 6,7 a 10,5 Ω.',r:'Aquecedor queimado: troca o sensor.'}),
+ c(29,'1000','IACV, o ar da marcha lenta','','Morre, custa a pegar e a marcha lenta oscila.','da IACV',{n:'IACV',fora:true,t:'Só existe até 2018 no Brasil. Meça a resistência das bobinas. A 25 °C, o certo é de 99 a 121 Ω.',r:'IACV presa ou queimada.'}),
+ c(54,'1000','Sensor de inclinação da moto','',NORMAL,'do sensor de inclinação',{n:'Sensor de inclinação',fora:true,t:'Ele fica no chassi e desliga o motor se a moto cair. Confira se está bem preso.',r:'Sensor solto ou com defeito.'}),
  c(1,'125 150 160','Sensor MAP, pressão do ar',UNI,NORMAL,'da unidade de sensores',{n:'Sensor MAP',t:'Confira a alimentação da unidade: de 4,75 a 5,25 V.',r:TROCA}),
  c(7,'110 125 150 160','Sensor de temperatura do óleo (EOT)','sensor_temperatura','Custa a pegar com o motor frio.','do sensor',{n:'Sensor EOT',t:'Com o motor frio, solte o conector e meça a resistência. {eot}',r:'Sensor com defeito.'}),
  c(8,'125 150 160','Sensor TP, posição do acelerador',UNI,'A aceleração fica fraca.','da unidade de sensores',{n:'Sensor TP',t:'Abra o acelerador devagar. A tensão do sinal deve subir sem saltos.',r:TROCA}),
@@ -176,5 +193,5 @@ window.DIAG_CODIGOS=[
  c(88,'160','Válvula de purga (EVAP)','',NORMAL,'da válvula de purga',{n:'Válvula de purga',fora:true,t:'Ela leva o vapor do tanque para o motor. Se a fiação está boa, teste com outra válvula.',r:'Válvula com defeito.'}),
  c(91,'160','Bobina de ignição','vela','O motor não pega: o módulo desliga o bico e a bobina.','da bobina',{n:'Bobina de ignição',fora:true,t:'Dê partida e meça o pico de tensão no primário da bobina: 100 V no mínimo.',r:'Bobina com defeito.'})];
 // O que o manual diz só de uma moto.
-window.DIAG_NOTAS={'150/23':'Este código só existe na Bros 150 Mix.','125/54':'No manual da Biz, este defeito pode desligar o bico, a bomba e a bobina.','160/54':'A função que desliga o motor na queda deixa de trabalhar.'};
+window.DIAG_NOTAS={'150/23':'Este código só existe na Bros 150 Mix.','125/54':'No manual da Biz, este defeito pode desligar o bico, a bomba e a bobina.','160/54':'A função que desliga o motor na queda deixa de trabalhar.','1000/54':'A função que desliga o motor na queda deixa de trabalhar.'};
 })();

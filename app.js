@@ -3,7 +3,7 @@
    topo.css        = cores, letra e barra de cima, com as da área Carenagens
    estilo.css      = o visual das telas do motor
    app.js          = este arquivo: movimento do motor e controles
-   moto.js         = a escolha entre Pop 100, Pop 110i, Biz 125, Bros 150 e Bros 160 e os números de cada uma
+   moto.js         = a escolha da moto e os números de cada uma
    som.js          = o som do motor, calculado na hora
    comandos.js     = a barra da tela Ligar o motor (ligar, marcha e acelerador), com comandos.css
    diagnostico.js, textos-diagnostico.js e diagnostico.css = a tela Diagnóstico, com os testes de cada sintoma
@@ -35,10 +35,13 @@ const FASES=[
  {nome:'Escape',cor:'#6a737c',titulo:'4º tempo: escape',texto:'A válvula de escape está aberta e o pistão sobe, empurrando para fora os gases queimados. Depois o ciclo recomeça.'}];
 const MARCHAS=MOTO.marchas;
 // Câmbio de 4 marchas das Pop e da Biz (na Bros são 5). Nele o tambor vai em ordem: N, 1, 2, 3, 4.
-const QUATRO=MOTO.cambio4;if(QUATRO)document.querySelector('#marchas [data-m="5"]').remove();
+const QUATRO=MOTO.cambio4;
 // Biz: não tem manete. A embreagem centrífuga pega sozinha com a rotação e o pedal de câmbio solta a outra.
 const AUTO=MOTO.centrifuga;
-const PECAS_MARCHA={1:['eixo_primario','movida1'],2:['motora2','movida2'],3:['motora3','movida3'],4:['motora4','movida4'],5:['motora5','movida5']};
+const PECAS_MARCHA={1:['eixo_primario','movida1'],2:['motora2','movida2'],3:['motora3','movida3'],4:['motora4','movida4'],5:['motora5','movida5'],...MOTO.pecasMarcha};
+for(const b of [...document.querySelectorAll('#marchas button')])if(+b.dataset.m&&!MARCHAS[b.dataset.m])b.remove();
+// Motor de dois cilindros: onde fica cada um (x) e em que ângulo do primeiro o ciclo dele começa.
+const CILINDROS=MOTO.cilindros||[{x:0,atraso:0}],DOIS=CILINDROS[1];
 
 /* ---------- Movimento: contas do motor ---------- */
 // Lê uma tabela de 0 a 720 graus, com um valor a cada 3 graus.
@@ -97,6 +100,8 @@ function aperta(n,s){ // comprime a mola ao longo do próprio eixo, com a base p
 
 const ACAB={a:[.55,.48],s:[.8,.36],p:[0,.55],b:[0,.85]};  // [metal, aspereza]: alumínio, aço, plástico, borracha
 const corteX=new T.Plane(new T.Vector3(-1,0,0),-.005), semCorte=[], comCorte=[corteX];
+// Uma peça pode ter outro plano de corte (corte, em mm): na Africa Twin o cabeçote é cortado no meio das válvulas, que ficam fora do meio do cilindro.
+const planoDe={},corteDe=p=>p.corte?planoDe[p.corte]||(planoDe[p.corte]=[new T.Plane(new T.Vector3(-1,0,0),p.corte-.005)]):comCorte;
 // No corte dos 4 tempos some o que está do lado esquerdo do plano. Estas ficam inteiras: na Fan 2008 o comando e as varetas trabalham fora do plano.
 const INTEIRAS=new Set((MOTO.inteiras||'').split(' '));
 const P={};
@@ -106,10 +111,10 @@ for(const p of pecas){
   const mat=new T.MeshStandardMaterial({color:f.c>=0?0xffffff:cores[p.c],vertexColors:f.c>=0,metalness:me,roughness:ro});
   const o=new T.Mesh(geos[p.f],mat);o.matrixAutoUpdate=false;o.matrix.fromArray(p.m);o.userData.peca=p;G[p.g].add(o);
   const r={p,o,mat,op:1,alvo:1,face:null};P[p.id]=r;
-  geos[p.f].computeBoundingBox();const b=geos[p.f].boundingBox.clone().applyMatrix4(o.matrix);r.fora=b.min.x>=-.02&&!INTEIRAS.has(p.id);
+  geos[p.f].computeBoundingBox();const b=geos[p.f].boundingBox.clone().applyMatrix4(o.matrix);r.fora=b.min.x>=(p.corte||0)-.02&&!INTEIRAS.has(p.id);
   if(p.k){ // face plana do corte
-    const q=abre(bruto,p.k.p,p.k.v,2,2,Int16Array),v=new Float32Array(p.k.v*3),n=new Float32Array(p.k.v*3);
-    for(let i=0;i<p.k.v;i++){v[i*3+1]=q[i*2]/100;v[i*3+2]=q[i*2+1]/100;n[i*3]=1}
+    const q=abre(bruto,p.k.p,p.k.v,2,2,Int16Array),v=new Float32Array(p.k.v*3),n=new Float32Array(p.k.v*3),e=p.k.e||100;   // e = partes de milímetro
+    for(let i=0;i<p.k.v;i++){v[i*3]=p.corte||0;v[i*3+1]=q[i*2]/e;v[i*3+2]=q[i*2+1]/e;n[i*3]=1}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setAttribute('normal',new T.BufferAttribute(n,3));g.setIndex(new T.BufferAttribute(abre(bruto,p.k.i,p.k.t,1,2,Uint16Array),1));
     r.face=new T.Mesh(g,new T.MeshStandardMaterial({color:new T.Color(cores[p.c]).multiplyScalar(.92),metalness:0,roughness:.9,side:T.DoubleSide}));r.face.userData.peca=p;G[p.g].add(r.face)}
 }
@@ -164,12 +169,12 @@ if(P.corrente)P.corrente.o.frustumCulled=false;
 
 /* ---------- Queima (queima.js) e borboleta ---------- */
 const ct=DIM.TILT?Math.cos(DIM.TILT*GR):.9659258,st=DIM.TILT?Math.sin(DIM.TILT*GR):.2588190;   // inclinação do cilindro
-const QUEIMA=window.criaQueima({T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st});
+const QUEIMAS=CILINDROS.map(c=>window.criaQueima({T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st},c.x)),QUEIMA=QUEIMAS[0];
 const cortado=()=>S.tela==='tempos';   // tela com o motor aberto ao meio
 // Em Ligar o motor a queima aparece por dentro do motor transparente, com o clarão no pistão e nas válvulas.
 const mostraFogo=()=>S.tela==='func'&&F.vista==='dentro'&&F.ligado;let comFogo=false;   // comFogo: como a câmera está arrumada
 // Com o motor ligado, o que fica entre o olho e o cilindro também fica quase transparente, e o caminho do ar também.
-const NA_FRENTE=/^(coxim|prisioneiro|junta_c|pino_guia|tensor$|guia$|guia_corrente|corrente$|coroa$|cabo|cachimbo|rolete_guia|pino_rolete|arruela_cab|porca_cab|parafuso_lat|isolador|bracadeira|oring_isolador|coletor|oring_coletor|parafusos_coletor|junta_acionador|acionador_tensor|sensor_temperatura|arruela_eot|tb_corpo|tb_conexao|tb_suporte|corpo_carb|carburador)/;
+const NA_FRENTE=DOIS?/^(junta_c|pino_guia|parafusos_cabecote|arruelas_cabecote|tensor$|guia$|placa_guia|corrente$|coroa$|cachimbo|vela|tubos_vela|coletor|abracadeiras$|corpo_acelerador|placa_corpo|unidade_tbw|sensor_map|vedacao_corpo|parafusos_corpo|linha_combustivel|parafusos_injetor|injetor|oring_injetor|junta_acionador|acionador_tensor|parafusos_acionador|termostato|tampa_termostato|parafusos_termostato|oring_termostato|sensor_temperatura|mangueira_agua|junta_agua|abracadeiras_agua|motor_partida)/:/^(coxim|prisioneiro|junta_c|pino_guia|tensor$|guia$|guia_corrente|corrente$|coroa$|cabo|cachimbo|rolete_guia|pino_rolete|arruela_cab|porca_cab|parafuso_lat|isolador|bracadeira|oring_isolador|coletor|oring_coletor|parafusos_coletor|junta_acionador|acionador_tensor|sensor_temperatura|arruela_eot|tb_corpo|tb_conexao|tb_suporte|corpo_carb|carburador)/;
 // A borboleta acompanha o acelerador, de 0 a 1. Nas de carburador quem abre é o pistonete: ele sobe com a agulha e aperta a mola contra a tampa. O da Bros 150 KS e o das Fan são inclinados.
 const abreBorboleta=(()=>{let partes=null,mola,meio,topo,alto,aberta=0;const volta=new T.Matrix4(),gira=new T.Matrix4(),SOBE=MOTO.carbInclinado?19:9,INC=MOTO.carbInclinado?17.25*GR:0,eixo=[0,-Math.sin(INC),Math.cos(INC)];
   const solta=l=>l.flatMap(r=>[r.o,r.face]).filter(Boolean).map(o=>{if(o.matrixAutoUpdate){o.updateMatrix();o.matrixAutoUpdate=false}return{o,m:o.matrix.clone()}}),anda=l=>{for(const {o,m} of l){o.matrix.multiplyMatrices(gira,m);o.matrixWorldNeedsUpdate=true}};
@@ -199,14 +204,18 @@ function poeMotor(g){
   desliza('abre_adm',a);desliza('abre_esc',e);
   gira('gira_balancim_adm',le('RA',g));gira('gira_balancim_esc',le('RE',g));
   aperta('mola_adm',1-a/MOTO.molaValvula);aperta('mola_esc',1-e/MOTO.molaValvula);
+  if(DOIS){const h=g-DOIS.atraso,a2=le('LA',h),e2=le('LE',h);   // os dois moentes estão a 270 graus um do outro
+    gira('giro_2',h);gira('cabeca_biela_2',-Math.asin(DIM.R*Math.sin(h*GR)/DIM.L)/GR-h);desliza('curso_pistao_2',alturaPino(h)-z0);
+    desliza('abre_adm_2',a2);desliza('abre_esc_2',e2);gira('gira_balancim_esc_2',le('RE',h));aperta('mola_adm_2',1-a2/MOTO.molaValvula);aperta('mola_esc_2',1-e2/MOTO.molaValvula)}
+  if(G.giro_balanceiro_tras)gira('giro_balanceiro_tras',-g);
   if(G.giro_balanceiro)gira('giro_balanceiro',-g);if(!AUTO)gira('giro_campana',-g*K1);
   gira('giro_bomba',MOTO.bomba*g);gira('giro_rotor_ext',MOTO.rotorBomba*g);
   corrente(g)}
 
 /* ---------- Câmbio e embreagem ---------- */
-// Posições do tambor seletor: 0 = 1ª, 1 = neutro, 2 a 5 = 2ª a 5ª.
+// Posições do tambor seletor: 0 = 1ª, 1 = neutro, 2 em diante = 2ª à última. tambor: quanto ele gira em cada uma, a partir do neutro.
 // GARFOS: quanto cada garfo anda. LEVA: a engrenagem que vai junto com ele. SOLTAS: as que giram livres no eixo até a vizinha encaixar.
-const {garfos:GARFOS,leva:LEVA,soltas:SOLTAS}=MOTO.cambio5||{garfos:{m3:[0,0,0,0,-4,4],c4:[-4,0,0,4,0,0],c5:[0,0,4,0,0,0]},leva:{m3:'motora3',c4:'movida4',c5:'movida5'},soltas:{movida:[1,2,3],motora:[4,5]}};
+const {garfos:GARFOS,leva:LEVA,soltas:SOLTAS,tambor:TAMBOR}=MOTO.cambio5||MOTO.cambio6||{garfos:{m3:[0,0,0,0,-4,4],c4:[-4,0,0,4,0,0],c5:[0,0,4,0,0,0]},leva:{m3:'motora3',c4:'movida4',c5:'movida5'},soltas:{movida:[1,2,3],motora:[4,5]}};
 // Partida a pedal na campana: dentes da campana, da intermediária e do pinhão do pedal, e onde a mola de retorno começa e termina (x).
 const KICK=MOTO.pedalKS&&(MOTO.kick||{dentes:[24,29,24],mola:[-73.1,-80.6]});
 const rel=m=>MARCHAS[m][1]/MARCHAS[m][0];
@@ -227,16 +236,16 @@ function poeCambio(s){
   if(QUATRO){poeCambio4(s);return}
   gira('primario',s.prim);gira('saida',s.saida);
   desliza('embreagem',1.6*s.emb);desliza('empurra_haste',1.6*s.emb);gira('gira_braco',18*s.emb);
-  const i=Math.min(4,Math.floor(s.pos)),f=s.pos-i;
+  const i=Math.min(Object.keys(MARCHAS).length-1,Math.floor(s.pos)),f=s.pos-i;
   for(const k in GARFOS)desliza('engate_'+k,GARFOS[k][i]+(GARFOS[k][i+1]-GARFOS[k][i])*f);
   const v=k=>GARFOS[k][i]+(GARFOS[k][i+1]-GARFOS[k][i])*f;
   for(const k in LEVA)desliza('desliza_'+LEVA[k],v(k));
   for(const m of SOLTAS.movida)gira('giro_movida'+m,-s.prim*MARCHAS[m][0]/MARCHAS[m][1]);
   for(const m of SOLTAS.motora)gira('giro_motora'+m,-s.saida*MARCHAS[m][1]/MARCHAS[m][0]);
-  gira('tambor_gira',60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
+  gira('tambor_gira',TAMBOR?TAMBOR[i]+(TAMBOR[i+1]-TAMBOR[i])*f:60*(s.pos-1));gira('detente',11*Math.abs(Math.sin(3*s.pos*60*GR)));
   if(MOTO.pedalKS){ // Bros 150 KS e Fan 2008: o pedal gira a campana direto, pela engrenagem intermediária
     gira('kick_eixo',s.part);torce('mola_kick','kick_eixo',s.part||0,...KICK.mola);desliza('kick_engate',-3*s.engk);desliza('kick_mola',-1.5*s.engk);gira('kick_pinhao',anguloKick(s));gira('kick_inter',-anguloKick(s)*KICK.dentes[2]/KICK.dentes[1])}
-  else{gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part)}
+  else{gira('partida',s.part);gira('partida_int',MOTO.partida[0]*s.part);gira('partida_motor',MOTO.partida[1]*s.part);if(G.partida_int2)gira('partida_int2',MOTO.partida[2]*s.part)}
   gira('pedal_gira',s.pedal||0)}
 
 /* ---------- Estado ---------- */
@@ -281,7 +290,7 @@ function andaFunc(dt){
   F.ritmo=puxando?Math.min(F.ritmo+dt/.3,Math.max(F.ritmo-dt,380/F.rot)):limita(F.ritmo+(F.ligado?dt/.6:-dt/.8),0,1);
   const p=F.passo,trocando=p&&p.t!=='solta';
   // O motor leva um instante para mudar de rotação. Em marcha alta ele demora mais, como na moto.
-  F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7][F.marcha])));
+  F.rot+=((trocando?F.sinc||F.rpm*.8:F.rpm)-F.rot)*(1-Math.exp(-dt/(trocando?.13:F.emb>.5?.18:[.18,.4,.65,.95,1.3,1.7,2.1][F.marcha])));
   const pisada=F.pe?pedalPartida(dt):0,w=pe?pisada:F.rot*6/(F.real?1:F.lento)*F.ritmo;F.w=w;F.giro+=w*dt;if(puxando){if(!NO_PE)F.part+=w*dt;else if(!pe)F.arranque+=w*dt}
   const eixo=AUTO?centrifuga(w,pe,dt):w;   // giro que chega ao câmbio
   // Troca de marcha: aperta a embreagem, gira o tambor passo a passo e solta.
@@ -364,12 +373,12 @@ function alvos(rapido){
     r.alvo=pc?(L.item&&(L.noMotor?L.item.todas:L.item.mostra).includes(id)?1:L.noMotor&&CASCA.has(id)?.1:0):r.inj?(!NO_MOTOR.has(id)||v==='cambio'&&!t?0:TAMPA_TAMBOR.has(id)&&(t||v!=='fechado')?.0:1):t?1:v==='fechado'?1:v==='cambio'?(CAMBIO.has(id)?1:0):CASCA.has(id)?.12:1;
     if(!pc&&!t&&mostraFogo()&&r.alvo===1&&NA_FRENTE.test(id))r.alvo=id==='corrente'||id==='coroa'?.35:.2;
     if(rapido)r.op=r.alvo;
-    r.mat.clippingPlanes=t&&!INTEIRAS.has(id)?comCorte:semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
+    r.mat.clippingPlanes=t&&!INTEIRAS.has(id)?corteDe(r.p):semCorte;r.mat.side=t?T.DoubleSide:T.FrontSide;r.mat.needsUpdate=true;
     if(r.face)r.face.visible=t&&r.alvo>0&&!INTEIRAS.has(id);
     const aceso=!t&&!pc&&F.marcha&&PECAS_MARCHA[F.marcha].includes(id);r.mat.emissive.set(aceso?cores[r.p.c]:0);r.mat.emissiveIntensity=aceso?.45:0;
     if(pc&&L.noMotor&&r.alvo===1){r.mat.emissive.set('#ff9500');r.mat.emissiveIntensity=.85}}
   INJ.arruma();if(real)for(const id of L.item.mostra)REAL.veste(P[id],true);if(fora)for(const id in P)if(id!=='corrente')REAL.veste(P[id],true);aplicaOp()}
-function aplicaOp(dt){const corta=cortado();QUEIMA.grupo.visible=corta;QUEIMA.vol.visible=mostraFogo();for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
+function aplicaOp(dt){const corta=cortado();QUEIMA.grupo.visible=corta;for(const q of QUEIMAS)q.vol.visible=mostraFogo();for(const id in P){const r=P[id];if(dt)r.op+=limita(r.alvo-r.op,-dt*2.2,dt*2.2);
   const tr=r.op<.995;if(r.mat.transparent!==(tr||!!r.frente)){r.mat.transparent=tr||!!r.frente;r.mat.needsUpdate=true}r.mat.depthWrite=!tr;
   r.mat.opacity=r.op;r.o.renderOrder=r.frente?3:tr?2:0;r.o.visible=r.op>.01&&!(corta&&r.fora)}}
 
@@ -453,7 +462,7 @@ function mostraTempos(){
   $('t-giro').value=g;$('t-ang').textContent=num(g)+'°';
   $('l-adm').textContent=num(le('LA',g),1)+' mm';$('l-esc').textContent=num(le('LE',g),1)+' mm';
   $('l-pis').textContent=num(z0-alturaPino(g),1)+' mm';$('l-pre').textContent=num(le('PR',g),1)+' bar';
-  gValv.cursor(g);gPres.cursor(g);
+  gValv.cursor(g);gPres.cursor(g);if(gCil)gCil(g);
   if(f!==faseAtual){faseAtual=f;const x=FASES[f];$('fase-titulo').textContent=x.titulo;$('fase-texto').textContent=x.texto;$('aviso').textContent=x.nome;document.documentElement.style.setProperty('--fase',x.cor);
     for(const b of $('fases').children)b.setAttribute('aria-pressed',b.dataset.fase==f)}}
 const botaoPlay=()=>{$('t-play').textContent=Q.roda?'Pausar':'Girar'};
@@ -483,6 +492,16 @@ function grafico(caixa,series,max,marcas,casas,unidade){
   return{cursor(g){lin.setAttribute('x1',X(g));lin.setAttribute('x2',X(g));series.forEach((q,i)=>{bol[i].setAttribute('cx',X(g));bol[i].setAttribute('cy',Y(le(q.t,g)))})}}}
 const gValv=grafico($('g-valv'),[{nome:'Admissão',t:'LA',cor:'#2a78d6',rot:[215,6.2,'start']},{nome:'Escape',t:'LE',cor:'#d8573b',rot:[508,6.2,'end']}],MOTO.escalaValvula,[0,MOTO.escalaValvula/2,MOTO.escalaValvula],1,'mm');
 const gPres=grafico($('g-pres'),[{nome:'Pressão',t:'PR',cor:'#d9631e'}],50,[0,25,50],1,'bar');
+// Dois cilindros: uma faixa com os tempos de cada um. O corte mostra o primeiro, da esquerda.
+const gCil=DOIS&&(()=>{$('f-cilindros').hidden=false;const L=352,x0=26,x1=L-6,X=g=>x0+(x1-x0)*g/720,s=el('svg',{viewBox:`0 0 ${L} 92`,role:'img','aria-label':'O tempo de cada cilindro ao longo de 720 graus do virabrequim'},$('g-cil'));
+  CILINDROS.forEach((c,i)=>{const y=10+i*32;el('text',{x:x0-6,y:y+16,'text-anchor':'end'},s,i+1);
+    for(let k=-4;k<4;k++){const a=Math.max(0,k*180+c.atraso),b=Math.min(720,k*180+180+c.atraso);if(a>=b)continue;const f=FASES[mod(k,4)];el('rect',{x:X(a)+.5,y,width:X(b)-X(a)-1,height:24,fill:f.cor},s);
+      if(b-a>=180)el('text',{x:X((a+b)/2),y:y+16,'text-anchor':'middle',style:'fill:#fff;font-weight:600'},s,f.nome)}});
+  for(let g=0;g<=720;g+=180)el('text',{x:X(g),y:88,'text-anchor':g===0?'start':g===720?'end':'middle'},s,g+'°');
+  const lin=el('line',{y1:6,y2:70,stroke:'#16191d','stroke-width':2},s);
+  s.addEventListener('click',e=>{const r=s.getBoundingClientRect();Q.giro=limita(((e.clientX-r.left)/r.width*L-x0)/(x1-x0)*720,0,720);Q.roda=false;botaoPlay();mostraTempos()});
+  return g=>{lin.setAttribute('x1',X(g));lin.setAttribute('x2',X(g));const h=mod(g-DOIS.atraso,720);
+    $('l-cil').textContent=`O corte mostra o cilindro 1, da esquerda. Agora o cilindro 2, da direita, está em ${FASES[Math.min(3,Math.floor(h/180))].nome.toLowerCase()}, com o pistão ${num(z0-alturaPino(h),1)} mm abaixo do ponto alto. As faíscas saem com 270° e depois 450° de intervalo.`}})();
 {const t=$('tabela'),lin=(a,tag)=>{const r=t.insertRow();for(const x of a){const c=document.createElement(tag);c.textContent=x;r.append(c)}};
  lin(['Ângulo','Admissão (mm)','Escape (mm)','Pressão (bar)'],'th');for(let g=0;g<=720;g+=60){const i=g/3;lin([g+'°',num(TAB.LA[i],1),num(TAB.LE[i],1),num(TAB.PR[i],1)],'td')}}
 
@@ -550,7 +569,7 @@ $('p-arquivo').onchange=async e=>{const f=e.target.files[0];e.target.value='';if
 /* ---------- Som (feito na hora pelo som.js, sem gravação) ---------- */
 let som=null;
 function ligaSom(on){
-  if(on&&!som)som=window.__motor.som=window.SomMotor.cria(TAB);if(som){som.ligado=on;on?som.c.resume():som.c.suspend()}}
+  if(on&&!som)som=window.__motor.som=window.SomMotor.cria(TAB,CILINDROS.map(c=>c.atraso));if(som){som.ligado=on;on?som.c.resume():som.c.suspend()}}
 // O som segue sempre a rotação real, mesmo com a imagem em câmera lenta.
 function poeSom(){if(!som||!som.ligado)return;const puxando=F.pe?F.pe!=='volta':F.arr>LIGACAO,solto=F.passo&&F.passo.t!=='solta';
   som.poe(F.rot*F.ritmo,S.tela!=='func'?0:puxando?.12:!F.ligado?.3*F.ritmo:solto?.6:1)}
@@ -668,14 +687,13 @@ tela.addEventListener('keydown',e=>{if(S.tela==='func'&&tela.dataset.mouse)retur
 function poeCarga(dt){const alvo=$('f-acel').value/100;F.carga+=(alvo-F.carga)*(1-Math.exp(-dt/.12));if(Math.abs(alvo-F.carga)<(alvo?.004:.04))F.carga=alvo;abreBorboleta(F.carga);
   // Ao ligar e desligar, a câmera chega perto e volta sem mudar de lado.
   if(mostraFogo()!==comFogo){comFogo=!comFogo;alvos();enquadra(true,cam.position.clone().sub(orb.target))}
-  const luz=comFogo?QUEIMA.poeDentro(F.giro,{rpm:F.rot*F.ritmo,carga:F.carga,corrido:F.w>1400,ligado:F.ligado,tempo:tempoFogo+=dt}):0;
-  ilumina(luz)}
+  tempoFogo+=dt;CILINDROS.forEach((c,i)=>ilumina(comFogo?QUEIMAS[i].poeDentro(F.giro-c.atraso,{rpm:F.rot*F.ritmo,carga:F.carga,corrido:F.w>1400,ligado:F.ligado,tempo:tempoFogo+i*3.7}):0,i))}
 // A chama clareia as peças em volta dela. A peça tocada fica com a cor de selecionada.
-function ilumina(luz){if(luz||luzAntes)for(const id of ILUMINA){if(marcada&&marcada.id===id)continue;const m=P[id].mat;m.emissive.set(luz?'#ff6a10':0);m.emissiveIntensity=luz*(BRILHO[id]||.7)}luzAntes=luz}
+function ilumina(luz,i){if(luz||luzAntes[i])for(const id of ILUMINA[i]){if(marcada&&marcada.id===id)continue;const m=P[id].mat;m.emissive.set(luz?'#ff6a10':0);m.emissiveIntensity=luz*(BRILHO[id.replace('_2','')]||.7)}luzAntes[i]=luz}
 const BRILHO={pistao:.16,vela:.15};
-let tempoFogo=0,luzAntes=0;const ILUMINA=['pistao','anel1','anel2','valvula_adm','valvula_esc','vela'].filter(id=>P[id]);
+let tempoFogo=0,luzAntes=[0,0];const ILUMINA=[['pistao','anel1','anel2','valvula_adm','valvula_esc','vela','valvula_adm_b','valvula_esc_b'],['pistao_2','anel1_2','anel2_2','valvula_adm_2','valvula_esc_2','vela_2','valvula_adm_2b','valvula_esc_2b']].map(l=>l.filter(id=>P[id]));
 function passo(dt,semDesenho){let de=null;
-  if(S.tela!=='func')luzAntes=0;   // ao trocar de tela, alvos() já devolve a cor das peças
+  if(S.tela!=='func')luzAntes=[0,0];   // ao trocar de tela, alvos() já devolve a cor das peças
   if(S.tela==='inicio'||document.body.classList.contains('partes')){poeSom();return}
   if(S.tela==='tempos'){if(Q.roda){Q.giro=mod(Q.giro+Q.vel*dt,720);mostraTempos()}poeMotor(Q.giro);abreBorboleta(.5);QUEIMA.poe(Q.giro,{rpm:4000,carga:.5})}
   else if(S.tela==='pecas')poeMotor(0);

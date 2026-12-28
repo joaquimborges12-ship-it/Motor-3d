@@ -2,9 +2,10 @@
    Em Ver os 4 tempos ela é desenhada no plano do corte (grupo, poe). Em Ligar o motor ela tem volume e acontece dentro do motor transparente (vol, poeDentro).
    Tudo sai só do ângulo do virabrequim (0 a 720): serve parado, em câmera lenta e de trás para a frente.
    Os números de cada moto ficam no bloco "queima" de moto.js: avanço da faísca na lenta (manual), ponta da vela, bico ou saída da gasolina,
-   e os caminhos do ar e dos gases, em [y, z] do motor. */
-window.criaQueima=function(app){
-'use strict';
+   e os caminhos do ar e dos gases, em [y, z] do motor.
+   No motor de dois cilindros há uma queima para cada um: x0 é a distância dele até o primeiro. */
+window.criaQueima=function(app,x0){
+'use strict';x0=x0||0;
 const {T,motor,MOTO,DIM,le,limita,mod,alturaPino,ct,st}=app,C=MOTO.queima;
 const grupo=new T.Group();motor.add(grupo);grupo.visible=false;
 const suave=(a,b,x)=>{x=limita((x-a)/(b-a),0,1);return x*x*(3-2*x)},mistura=(p,q,e)=>[p[0]+(q[0]-p[0])*e,p[1]+(q[1]-p[1])*e];
@@ -148,7 +149,7 @@ function poe(giro,{rpm,carga}){
 /* ---------- Dentro do motor em 3D, em Ligar o motor ----------
    A mesma queima, agora com volume: a chama enche a câmara entre o pistão e o cabeçote e pode ser vista de qualquer lado.
    Em cada ponto da tela o desenho anda pela câmara, de fora para dentro, somando chama, mistura e fumaça. */
-const TETO=DIM.ZS+DIM.RS,vol=new T.Group();vol.visible=false;motor.add(vol);
+const TETO=DIM.ZS+DIM.RS,vol=new T.Group();vol.visible=false;vol.position.x=x0;motor.add(vol);
 const W={olho:{value:new T.Vector3()},vela:{value:new T.Vector3(C.vela[0],...noCilindro(VELA))},cam:{value:new T.Vector3(RAIO,DIM.DECK,DIM.ZS)},rs:{value:DIM.RS},coroa:{value:0},ceu:{value:TETO}};
 for(const k of ['raio','calor','mist','fum','t','real'])W[k]={value:0};
 const LADOS=40,caixa=new T.BufferGeometry(),cx=[],ci=[];

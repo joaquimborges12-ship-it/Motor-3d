@@ -27,6 +27,7 @@ const M={
   papelao:['#55585a',.1,.75,.7,0],
   friccao:['#574839',0,.92,1,0],
   pintado:['#3b3e41',.35,.42,.35,0],
+  bronzeado:['#957c66',.45,.42,.35,0],     // alumínio pintado de bronze, da Africa Twin
   preto:['#232527',.15,.5,.7,0],           // alumínio pintado de preto
   viton:['#5c3027',0,.6,.1,0],
   verde:['#2f9e6b',0,.45,0,0],branco:['#e6e8e4',0,.42,0,0]};
@@ -49,6 +50,12 @@ const REGRAS=[
   ...(window.MOTO.id==='2008'?[[/^isolador$/,'plastico'],[/^(porcas?_|arruelas?_cab|arruela_paraf|placa_limit|prisioneiros?_)/,'zincado'],[/^(suporte_(balancins|retentor)|tampa_pinhao)/,'fundido'],[/^tubo_ar/,'chapa'],[/^(pinos_coroa|pino_guia_ar)/,'aco'],[/^anel_coroa/,'mola'],[/^(haste_|eixo_osc|eixo_comando)/,'aco'],[/^braco_osc/,'forjado'],[/^cabo_estator/,'borracha'],[/^tampao/,'fundido']]:[]),
   ...(/^(150|2009)$/.test(window.MOTO.id)?[[/^(duto_oleo|espacador_par)/,'fundido'],[/^arruela_tampa_lateral/,'cobre'],[/^parafuso_(tampa_lateral|carcaca)/,'zincado']]:[]),
   ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola']]:[]),
+  // Africa Twin: motor arrefecido a água, com tampas pintadas e mancais lisos
+  ...(window.MOTO.id==='1000'?[[/^(tampa_(dir|esq)$)/,'bronzeado'],[/^(suporte_eixo_pedal|capa_traseira|tampa_(cabecote$|pinhao|virabrequim|ponto|fiacao|pair))/,'preto'],
+    [/^(carcaca_inf|cilindro|cabecote|carter|corpo_|tampa_termostato|mancal_|suporte_balanceiro|junta_agua|cotovelo_agua)/,'fundido'],[/^(motor_partida|filtro_oleo)/,'preto'],
+    [/^(mangueira|coletor|vedacao_|borrachas_|oring_|cachimbo|retentor_(saida|pedal))/,'borracha'],[/^(tubos_vela|prisioneiros|conexoes_|pinos?_|guias_|injetor_oleo|parafuso_filtro|calco_|tucho_)/,'aco'],[/^(parafusos?_|paraf_|porca_reg|abracadeiras|terminal_|sensor_(temp|press))/,'zincado'],
+    [/^(bronzina|borboleta|termostato)/,'latao'],[/^(suporte_(cabo|fiacao)|placa_|palhetas|defletoras|espacador_c34|anel_rol)/,'chapa'],[/^(injetor$|injetor_2|sensor_(map|velocidade|pulso)|contato_|vareta|unidade_tbw|linha_comb|tampa_abast)/,'plastico'],[/^(induzido|escovas)/,'cobre'],[/^aneis_apoio/,'nylon'],[/^(junta_(tampa|acion))/,'borracha'],
+    [/^(eng_bomba|engrenagem_bomba|rotor_(int|ext))/,'engrenagem'],[/^(cubo|plato|valvula_alivio|bujao)/,'usinado'],[/^(rol_|agulhas_)/,'aco'],[/^(mola|assento_judder)/,'mola'],[/^contrapeso|^capa_biela|^came_|^pedal/,'forjado']]:[]),
   // Carburador da Bros 150 KS e das Fan
   ...(window.MOTO.carbInclinado?[[/^(carburador|cuba|tampa_carb|tampa_ar)$/,'fundido'],[/^pistonete/,'usinado'],[/^(gicleur|agulha_carb|retentor_agulha|valvula_boia|parafuso_(lenta|mistura)|pulverizador)/,'latao'],[/^boia/,'nylon'],
     [/^(junta_cuba|anel_tampa|diafragma_ar|oring_)/,'borracha'],[/^alavanca_afogador/,'plastico'],[/^(afogador|placa_afogador)/,'chapa']]:[]),
