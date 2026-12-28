@@ -127,5 +127,10 @@ tampa_virabrequim:{"a":[["Tampa de 30 mm","8 N.m (0,8 kgf.m)"]],"o":["Graxa na r
 tampa_ponto:{"a":[["Tampa de 14 mm","6 N.m (0,6 kgf.m)"]],"o":["Graxa na rosca e anel novo."]},
 retentor_haste:{"m":[["Profundidade","0,3 a 0,8 mm",""]]},
 agulhas_alavanca:{"m":[["Profundidade","6,5 a 7,5 mm",""]]},
-parafusos_contato:{"a":[["Parafusos do interruptor","10 N.m (1,0 kgf.m)"]]}
+parafusos_contato:{"a":[["Parafuso do sensor","12 N.m (1,2 kgf.m)"]]},
+oring_contato:{"o":["Sempre novo, com óleo de motor."]},
+oring_saida_bomba:{"o":["Sempre novo, com óleo de motor."]},
+interruptor_neutro:{"a":[["Interruptor na carcaça","12 N.m (1,2 kgf.m)"]],"o":["Óleo de motor na rosca e no assento.","Arruela sempre nova."]},
+interruptor_eixo:{"a":[["Interruptor na carcaça","12 N.m (1,2 kgf.m)"]],"o":["Óleo de motor na rosca e no assento.","Arruela sempre nova."]},
+porcas_interruptores:{"a":[["Porca do fio","1,7 N.m (0,2 kgf.m)"]]}
 }};

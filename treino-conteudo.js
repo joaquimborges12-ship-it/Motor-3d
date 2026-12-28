@@ -14,10 +14,10 @@ const V={
  160:{adm:'0,08',esc:'0,24',oleo:'1,0',desm:'1,2',sae:'10W-30',vela:'CPR8EA-9',eletrodo:'0,8 a 0,9',dreno:30,taxa:'9,5',disco:'2,70'},
  2008:{adm:'0,08',esc:'0,08',oleo:'0,9',desm:'1,1',sae:'20W-50',vela:'DPR8EA-9',eletrodo:'0,8 a 0,9',dreno:15,taxa:'9,5',disco:'2,6'},
  2009:{adm:'0,08',esc:'0,12',oleo:'1,0',desm:'1,2',sae:'20W-50',vela:'CPR8EA-9',eletrodo:'0,8 a 0,9',dreno:30,taxa:'9,2',disco:'2,6'},
- 1000:{adm:'0,16',esc:'0,23',oleo:'3,9',desm:'4,9',sae:'10W-30',vela:'SILMAR8A9S',eletrodo:'0,8 a 0,9',dreno:30,taxa:'10',disco:'3,0'}}[id],FAN=id==='2008';
+ 1000:{adm:'0,16',esc:'0,23',oleo:'3,9',desm:'4,8',sae:'10W-30',vela:'SILMAR8A9S',eletrodo:'0,8 a 0,9',dreno:30,taxa:'10',disco:'3,0'}}[id],FAN=id==='2008';
 // Monta as respostas de um valor: a certa e três erradas da lista.
 const op=(certa,lista,un='')=>[certa,...lista.filter(x=>x!==certa).slice(0,3)].map(x=>x+un);
-const NOME=M.nome||'',LITRO=id==='1000'?' litros':' litro',LENTA=FAN?'1.500':id==='1000'?'1.200':'1.400';
+const NOME=M.nome||'',LITRO=id==='1000'?' litros':' litro',LENTA=FAN?'1.500':id==='1000'?'1.250':'1.400';
 const DO_MANUAL=KS?' (manuais da Bros 150 e da CG 150 Titan, motores de mesma medida).':FAN?' (suplemento da CG 125 Fan 2006, mesmo motor).':' (manual de serviço da '+(M.manual||NOME)+').';
 
 window.TREINO_MOTOS=[['','Pop 100','Pop 110i','Biz 125','Bros 150','Bros 160','CG 125 Fan 2008','CG 125 Fan 2009','Africa Twin'],

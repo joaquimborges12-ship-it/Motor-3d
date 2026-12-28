@@ -57,7 +57,7 @@ let anda=null;   // {g:[{ids,dir,dist,ini,dur,gira,eixo}],t,fim,poe}
 function planeja(p){ // distância de cada grupo para as peças ficarem em fila, sem se encostar
   const poe=p.poe!=null,gs=p.g.map(g=>{const d=new T.Vector3(...RUMO[g.r||'D']).normalize(),b=caixa(g.ids),c=b.getCenter(new T.Vector3()),m=b.getSize(new T.Vector3());
     const meio=c.dot(d),h=(Math.abs(m.x*d.x)+Math.abs(m.y*d.y)+Math.abs(m.z*d.z))/2;return{...g,d,b,lo:meio-h,hi:meio+h}});
-  for(let i=gs.length-1;i>=0;i--){const g=gs[i],dentro=gs.slice(i+1).filter(o=>o.r===g.r).at(0);let x=p.a||42;if(dentro)x=Math.max(dentro.dist+10,dentro.hi+dentro.dist+9-g.lo);g.dist=Math.min(x,p.max||230)}
+  for(let i=gs.length-1;i>=0;i--){const g=gs[i],dentro=gs.slice(i+1).filter(o=>o.r===g.r).at(0);let x=p.a||42;if(dentro)x=Math.max(dentro.dist+10,dentro.hi+dentro.dist+9-g.lo);g.dist=i===0&&p.longe||Math.min(x,p.max||230)}
   const n=gs.length,vao=Math.min(.55,2.6/Math.max(1,n));gs.forEach((g,i)=>{g.dur=g.gira?1.25:.95;g.ini=.45+(poe?n-1-i:i)*vao});
   return{g:gs,t:0,fim:Math.max(0,...gs.map(g=>g.ini+g.dur)),poe}}
 const suave=x=>x<=0?0:x>=1?1:x*x*(3-2*x);

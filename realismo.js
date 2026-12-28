@@ -51,7 +51,7 @@ const REGRAS=[
   ...(/^(150|2009)$/.test(window.MOTO.id)?[[/^(duto_oleo|espacador_par)/,'fundido'],[/^arruela_tampa_lateral/,'cobre'],[/^parafuso_(tampa_lateral|carcaca)/,'zincado']]:[]),
   ...(window.MOTO.id==='2009'?[[/^tubo_ar/,'chapa'],[/^mola_agulha/,'mola']]:[]),
   // Africa Twin: motor arrefecido a água, com tampas pintadas e mancais lisos
-  ...(window.MOTO.id==='1000'?[[/^(tampa_(dir|esq)$)/,'bronzeado'],[/^(suporte_eixo_pedal|capa_traseira|tampa_(cabecote$|pinhao|virabrequim|ponto|fiacao|pair))/,'preto'],
+  ...(window.MOTO.id==='1000'?[[/^(tampa_(dir|esq)$)/,'bronzeado'],[/^(interruptor_|porcas_interruptores)/,'zincado'],[/^capa_sensor/,'chapa'],[/^bucha_bal/,'aco'],[/^tela_oleo/,'plastico'],[/^(suporte_eixo_pedal|capa_traseira|tampa_(cabecote$|pinhao|virabrequim|ponto|fiacao|pair))/,'preto'],
     [/^(carcaca_inf|cilindro|cabecote|carter|corpo_|tampa_termostato|mancal_|suporte_balanceiro|junta_agua|cotovelo_agua)/,'fundido'],[/^(motor_partida|filtro_oleo)/,'preto'],
     [/^(mangueira|coletor|vedacao_|borrachas_|oring_|cachimbo|retentor_(saida|pedal))/,'borracha'],[/^(tubos_vela|prisioneiros|conexoes_|pinos?_|guias_|injetor_oleo|parafuso_filtro|calco_|tucho_)/,'aco'],[/^(parafusos?_|paraf_|porca_reg|abracadeiras|terminal_|sensor_(temp|press))/,'zincado'],
     [/^(bronzina|borboleta|termostato)/,'latao'],[/^(suporte_(cabo|fiacao)|placa_|palhetas|defletoras|espacador_c34|anel_rol)/,'chapa'],[/^(injetor$|injetor_2|sensor_(map|velocidade|pulso)|contato_|vareta|unidade_tbw|linha_comb|tampa_abast)/,'plastico'],[/^(induzido|escovas)/,'cobre'],[/^aneis_apoio/,'nylon'],[/^(junta_(tampa|acion))/,'borracha'],
