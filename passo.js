@@ -124,13 +124,31 @@ function poeMarcas(p){rot.textContent='';marcas=[];if(!p)return;for(const q of p
 const folgaVela=(v,mais=0)=>{const g=P.vela.o.geometry;if(!MOTO.cilindros)return v.set(0,0,g.boundingBox.min.z+2+mais);
   const e=new T.Vector3(...RUMO.V).normalize(),p=g.attributes.position,q=new T.Vector3();let m=1e9;for(let i=0;i<p.count;i++)m=Math.min(m,q.fromBufferAttribute(p,i).dot(e));
   g.boundingBox.getCenter(v);return v.addScaledVector(e,m-v.dot(e)+2+mais)};
+// Peça que é um grupo de parafusos: a etiqueta aponta para a cabeça de um deles, o que estiver mais perto de quem olha, e não para o meio do grupo.
+const GRUPO=/^(tb_)?(paraf|porca|bujao_dreno|abracadeira|prisioneiro)/,cabecas=new Map();
+function cabecasDe(id){if(cabecas.has(id))return cabecas.get(id);
+  const g=P[id].o.geometry,p=g.attributes.position,n=p.count,pai=new Int32Array(n).map((_,i)=>i),acha=i=>{while(pai[i]!==i)i=pai[i]=pai[pai[i]];return i},une=(a,b)=>{pai[acha(a)]=acha(b)};
+  const igual=new Map();for(let i=0;i<n;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(2)).join();if(igual.has(k))une(i,igual.get(k));else igual.set(k,i)}
+  const ix=g.index,t=ix?ix.count:n,v=i=>ix?ix.getX(i):i;for(let i=0;i+2<t;i+=3){une(v(i),v(i+1));une(v(i),v(i+2))}
+  let l=new Map();for(let i=0;i<n;i++){const r=acha(i);if(!l.has(r))l.set(r,{b:new T.Box3(),v:[]});const q=new T.Vector3().fromBufferAttribute(p,i),c=l.get(r);c.b.expandByPoint(q);c.v.push(q)}
+  l=[...l.values()];for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++)if(l[i].b.intersectsBox(l[j].b)){l[i].b.union(l[j].b);l[i].v.push(...l[j].v);l.splice(j,1);j=i}   // pedaços do mesmo parafuso
+  const r=l.map(({b,v})=>{const c=b.getCenter(new T.Vector3());let m=v[0];for(const q of v)if(q.distanceToSquared(c)>m.distanceToSquared(c))m=q;
+    const L=m.distanceTo(c),e=m.clone().sub(c).normalize(),raio=s=>Math.max(0,...v.filter(q=>q.clone().sub(c).dot(e)*s>L*.6).map(q=>{const d=q.clone().sub(c);return d.addScaledVector(e,-d.dot(e)).length()}));
+    return /porca/.test(id)?c:c.addScaledVector(e,L*.85*(raio(1)>=raio(-1)?1:-1))});
+  cabecas.set(id,r);return r}
+function pontoDaMarca(m,o){const g=o.geometry;if(!GRUPO.test(m.id))return g.boundingBox.getCenter(_v);
+  const l=cabecasDe(m.id),fundo=MOTO.cilindros&&m.id==='parafusos_cabecote'?-1:1,   // esses ficam dentro da caixa do cabeçote: a parede da frente esconde os mais perto
+    longe=q=>fundo*_v.copy(q).applyMatrix4(o.matrixWorld).distanceTo(app.cam.position);let k=0;l.forEach((q,i)=>{if(longe(q)<longe(l[k]))k=i});
+  if(m.k==null||longe(l[k])<longe(l[m.k])-15)m.k=k;return _v.copy(l[m.k])}
 // A etiqueta fica ao lado, com um traço até o ponto, para não cobrir o que se mede.
 function andaMarcas(){if(!marcas.length)return;const l=palco.clientWidth,h=palco.clientHeight,postas=[];for(const m of marcas){const o=P[m.id].o,g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();
   o.updateWorldMatrix(true,false);const ponta=m.id==='vela'&&passoAtual()&&passoAtual().banca==='vela';   // na ponta da vela, embaixo dela
-  (ponta?folgaVela(_v):g.boundingBox.getCenter(_v)).applyMatrix4(o.matrixWorld).project(app.cam);
+  (ponta?folgaVela(_v):pontoDaMarca(m,o)).applyMatrix4(o.matrixWorld).project(app.cam);
   const w=m.e.offsetWidth,a=m.e.offsetHeight,x=(_v.x+1)/2*l,y=(1-_v.y)/2*h,longe=Math.min(90,l*.16),dir=ponta||x+longe+w+8<=l||x<l/2;
   const ex=Math.min(l-w-8,Math.max(8,ponta?x:dir?x+longe:x-longe-w));let ey=ponta?Math.min(h-a-8,y+48):Math.min(h-a-34,Math.max(52,y-a/2-longe*.45));
-  for(const q of postas)if(ex<q.x+q.w&&q.x<ex+w&&Math.abs(ey-q.y)<a+6)ey=Math.min(h-a-8,q.y+a+6);postas.push({x:ex,y:ey,w});
+  for(const q of postas)if(ex<q.x+q.w&&q.x<ex+w&&Math.abs(ey-q.y)<a+6)ey=Math.min(h-a-8,q.y+a+6);
+  for(const q of postas)if(ex-6<q.px&&q.px<ex+w+6&&ey-6<q.py&&q.py<ey+a+6)ey=Math.min(h-a-8,q.py+10);   // não cobre o parafuso da outra etiqueta
+  postas.push({x:ex,y:ey,w,px:x,py:y});
   m.e.style.transform=`translate(${ex.toFixed(1)}px,${ey.toFixed(1)}px)`;
   const fx=ponta?ex+16:dir?ex:ex+w,fy=ponta?ey:ey+a/2,d=Math.hypot(fx-x,fy-y);m.fio.style.width=d.toFixed(1)+'px';m.fio.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${Math.atan2(fy-y,fx-x).toFixed(4)}rad)`}}
 
