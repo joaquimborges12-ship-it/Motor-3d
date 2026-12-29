@@ -39,7 +39,7 @@ const k0=()=>e.aperta;
 const buraco=t=>t<.9?Math.sin(t/.9*Math.PI/2)**2:Math.exp(-(t-.9)*2.1)*Math.cos((t-.9)*3.1);
 function poe(){if(!f)return;const G=mv.grupos,r=e.giro,sobe=e.sobe,trecho=(a,b)=>{const t=Math.min(1,Math.max(0,(e.aperta-a)/(b-a)));return t*t*(3-2*t)},
     /* primeiro o comando, depois o fluido corre, e por fim as pastilhas fecham. Apertadas, elas só encostam no disco */
-    mao=trecho(0,.35),k=trecho(.62,1);
+    mao=trecho(0,.35),/* o comando que não mexe neste freio */nada=f.nada?.includes(e.qual||e.qual0),k=nada?0:trecho(.62,1);
   let U=null,bal=null,tras=null,am=null;
   if(mv.bengala){const u=new V(...mv.bengala.eixo,0).normalize();U={u,v:u.clone().multiplyScalar(sobe*mv.bengala.mostra/1000)}}
   if(mv.balanca){bal=giraEm(ponto(mv.balanca.pivo),Z,-sobe*mv.balanca.graus*Math.PI/180);const a=mv.amortecedor;if(a){const c=ponto(a.cima),b=ponto(a.baixo),b2=b.clone().applyMatrix4(bal),de=b.clone().sub(c),para=b2.clone().sub(c),L=de.length(),L2=para.length(),d=de.clone().normalize(),q=new M().makeRotationFromQuaternion(new Q().setFromUnitVectors(d,para.clone().normalize())),gira=anda(c).multiply(q).multiply(anda(c.clone().negate()));
@@ -53,17 +53,18 @@ function poe(){if(!f)return;const G=mv.grupos,r=e.giro,sobe=e.sobe,trecho=(a,b)=
     /* direção: guidão, mesas, bengalas e roda viram juntos; as esferas rolam entre as duas pistas e andam a metade */
     if(f.tipo==='direcao'&&mv.direcao){const d=mv.direcao,k=esta(d.gira,n)?1:esta(d.esferas,n)?.5:0;if(k&&e.vira){const a=ponto(d.eixo[0]);x.premultiply(giraEm(a,ponto(d.eixo[1]).sub(a).normalize(),-e.vira*k*d.graus*Math.PI/180))}}
     /* freio a tambor: tudo é puxado por cabo ou vareta, sem fluido. Comando, came e sapatas andam juntos. exagero = quanto a folga parada das sapatas aumenta, para dar para ver; o braço não, porque está preso no cabo */
-    if(f.tambor){const t=f.tambor,q=e.qual||e.qual0,c=mv.comando?.[q],k=trecho(0,1),gira=(o,x=0)=>giraEm(ponto(o.pivo),new V(...o.eixo),(o.graus*k+o.graus*x*(k-1))*Math.PI/180);
+    if(f.tambor){const t=f.tambor,q=e.qual||e.qual0,c=mv.comando?.[q],/* dois tempos no pedal do freio combinado */d2=c?.dois,k=d2&&c.ate>1?trecho(0,.5):trecho(0,1),k2=d2&&c.ate>1?trecho(.5,.8):0,gira=(o,x=0)=>giraEm(ponto(o.pivo),new V(...o.eixo),(o.graus*k+o.graus*x*(k-1))*Math.PI/180);
       if(esta(t.came.malhas,n))x.multiply(gira(t.came));const s=t.sapatas.find(s=>esta(s.malhas,n));if(s)x.premultiply(gira(s,t.exagero));
+      if(d2){const d=c.dois.find(d=>d.malhas.includes(n)),vai=(a,b)=>a*k+(b-a)*k2;if(d){if(d.anda)x.premultiply(anda(vetor(d.anda[0].map((v,i)=>vai(v,d.anda[1][i])))));if(d.graus)x.multiply(giraEm(ponto(d.pivo),new V(...d.eixo),vai(...d.graus)*Math.PI/180))}}
       if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*k*Math.PI/180));else if(c?.extra?.malhas.includes(n)){const {pino,apoio,anda:ate}=c.extra,o=c.extra.came;if(!pino)x.premultiply(anda(vetor(ate).multiplyScalar(k)));else{const p=ponto(pino),a=ponto(apoio),b=p.clone().applyMatrix4(giraEm(ponto(o.pivo),new V(...o.eixo),o.graus*k*Math.PI/180)),q=new Q().setFromUnitVectors(p.clone().sub(a).normalize(),b.clone().sub(a).normalize());x.premultiply(anda(b).multiply(new M().makeRotationFromQuaternion(q)).multiply(anda(p.negate())))}}}
     else if(f.tipo==='freio'){const {fora,folga}=f;/* a pastilha de fora vem do lado dos êmbolos; a pinça corre e puxa a de dentro */
-      /* êmbolo sem fluido acompanha a pinça */const parado=f.empurra&&/^r_embolo_pinca\d/.test(n)&&!f.empurra[e.qual||e.qual0].includes(n);if(esta(f.pastilha_fora,n)&&!parado)x.premultiply(anda(new V(0,0,fora*(folga*(1-k)-f.curso*k)/1000)));if(esta(f.puxada,n)||parado)x.premultiply(anda(new V(0,0,-fora*(folga*(1-k)-f.curso*k)/1000)));
+      /* êmbolo sem fluido acompanha a pinça */const parado=f.empurra&&/^r_embolo_pinca\d/.test(n)&&!f.empurra[e.qual||e.qual0]?.includes(n);if(esta(f.pastilha_fora,n)&&!parado)x.premultiply(anda(new V(0,0,fora*(folga*(1-k)-f.curso*k)/1000)));if(esta(f.puxada,n)||parado)x.premultiply(anda(new V(0,0,-fora*(folga*(1-k)-f.curso*k)/1000)));
       const q=e.qual||e.qual0,c=mv.comando?.[q];if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*mao*Math.PI/180));else if(c?.extra?.malhas.includes(n))x.premultiply(anda(vetor(c.extra.anda).multiplyScalar(mao)))}
     m.matrix.copy(b).multiply(x);m.matrixWorldNeedsUpdate=true}
   corr?.forEach(c=>{const R=mv.corrente.passo/2/Math.sin(Math.PI/mv.coroa.dentes)/1000;c.poe((r*R)%c.passo)});
   if(f.tambor)fluido?.encosta?.(k0()>.97);
-  if(f.tambor)fluido?.tinge(f.tambor.puxa?.[e.qual||e.qual0]||[],e.aperta>.03);else if(fluido&&f.tipo==='freio')fluido.cheio(trecho(.12,.66),e.qual||e.qual0,-f.fora*(f.folga*(1-k)-f.curso*k))}
-function comanda(qual){if(!f)return;if(f.tipo==='freio'){if(e.qual===qual){e.qual0=qual;e.qual=null;e.alvo=0}else{e.qual=e.qual0=qual;e.alvo=1}e.quer=e.alvo?0:1}else if(f.tipo==='buraco'){e.t=0}else e.quer=e.quer?0:1;return e}
+  if(f.tambor)fluido?.tinge(f.tambor.puxa?.[e.qual||e.qual0]||[],e.aperta>.03);if(f.tambor?f.fluido:fluido&&f.tipo==='freio')fluido.cheio(f.tambor?(mv.comando[e.qual||e.qual0]?.ate>1?trecho(.6,1):0):nada?0:trecho(.12,.66),e.qual||e.qual0,f.tambor?0:-f.fora*(f.folga*(1-k)-f.curso*k))}
+function comanda(qual){if(!f)return;if(f.tipo==='freio'){if(e.qual===qual){e.qual0=qual;e.qual=null;e.alvo=0}else{e.qual=e.qual0=qual;e.alvo=1}e.quer=e.alvo&&!f.nada?.includes(qual)?0:1}else if(f.tipo==='buraco'){e.t=0}else e.quer=e.quer?0:1;return e}
 /* Devolve se alguma coisa ainda se mexe */
 function passo(dt,calmo){if(!f)return false;let mexe=false;
   if(calmo){/* quem pede menos movimento vê só o antes e o depois */if(f.tipo==='freio'&&e.aperta!==e.alvo){e.aperta=e.alvo;mexe=true}if(f.tipo==='buraco'&&e.t===0){e.sobe=e.sobe?0:1;e.t=null;mexe=true}if(e.vira!==e.viraAlvo){e.vira=e.viraAlvo;mexe=true}if(mexe)poe();return mexe}
