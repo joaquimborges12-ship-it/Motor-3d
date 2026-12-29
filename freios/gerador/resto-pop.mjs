@@ -51,7 +51,7 @@ export function restoPop(c){
     ad('paraf_fundo_bengala','zinco',torno(em(T1+306),fd,[[0,-24],[3.4,-24],[3.4,1],[6.4,1],[6.4,7.4],[5.8,8.2],[3.6,8.2],[3.6,3],[0,3]],24));
     ad('arruela_fundo_bengala','polido',anel(em(T1+306.5),fd,3.6,6.8,-.6,.6,.2,28))}
   /* ================= Direção: sem mesa superior, esferas soltas e um guarda-pó só, embaixo ================= */
-  const Lq=112,oq=COL(128),dir=direcao({o:oq,cima,frente:fn,L:Lq,esferas:[23,29],rp:[17.9,22.4],rb:2.38,mesaCima:null,mesaBaixo:-Lq-13,fim:-Lq-52,topo:62,po:[0,1],batente:c.batente||42,colunaBaixo:17,anel:c.anel===undefined?33:c.anel,matQuadro:'preto_brilho'});
+  const Lq=c.tuboDir||112,oq=COL(Lq+16),dir=direcao({o:oq,cima,frente:fn,L:Lq,esferas:[23,29],rp:[17.9,22.4],rb:2.38,mesaCima:null,mesaBaixo:-Lq-13,fim:-Lq-52,topo:62,po:[0,1],batente:c.batente||42,colunaBaixo:17,anel:c.anel===undefined?33:c.anel,matQuadro:'preto_brilho'});
   for(const p of dir.pecas)out.push(p);
   /* mesa de baixo com a coluna: centro alto, braços que descem até as duas luvas, orelhas do para-lama e parafusos */
   {const h0=-13+16,L=(u,h,z)=>{const p=COL(h);return [p[0]+fn[0]*u,p[1]+fn[1]*u,z]},ub=(F(0)[0]-COL(0)[0])*fn[0]+(F(0)[1]-COL(0)[1])*fn[1],hb=(F(0)[0]-COL(0)[0])*cima[0]+(F(0)[1]-COL(0)[1])*cima[1],m=J();
@@ -89,7 +89,7 @@ export function restoPop(c){
     E('haste_amortecedor','cromado',cil(soma(a,d,34),soma(a,d,L-96),5,26),34);
     E('batente_amortecedor','borracha',torno(a,d,[[5.2,40],[11,40],[12.6,43],[12.6,50],[10,53],[12,57],[11,64],[8,70],[5.2,70]],32),34);
     {const p=[],n=15.5;for(let i=0;i<=n*22;i++){const k=i/(n*22),g=k*n*TAU,u=k<.5?k*.62:.31+(k-.5)*1.38;p.push(soma(soma(soma(a,d,mix(39,c.fimMola||L-92,u)),x,21.4*Math.cos(g)),yy,21.4*Math.sin(g)))}E('mola_amortecedor',c.corMola||'mola_amarela',tubo(p,3.9,{lados:10,passo:30}),50)}
-    E('corpo_amortecedor','cromado',J(torno(a,d,[[14.4,c.boca||L-190],[15.4,(c.boca||L-190)+.6],[15.4,L-90],[25.4,L-88],[26,L-86],[26,L-78],[19,L-74],[18.4,L-70],[18.4,L-26],[17,L-21],[11,L-17],[0,L-16]],48),torno(a,d,[[5.4,c.boca||L-190],[14.4,c.boca||L-190]],40),olh(b,d.map(q=>-q))),38);
+    E('corpo_amortecedor',c.corCorpo||'cromado',J(torno(a,d,[[14.4,c.boca||L-190],[15.4,(c.boca||L-190)+.6],[15.4,L-90],[25.4,L-88],[26,L-86],[26,L-78],[19,L-74],[18.4,L-70],[18.4,L-26],[17,L-21],[11,L-17],[0,L-16]],48),torno(a,d,[[5.4,c.boca||L-190],[14.4,c.boca||L-190]],40),olh(b,d.map(q=>-q))),38);
     E('bucha_amortecedor','borracha',J(bu(a),bu(b)),36);E('tubo_bucha_amortecedor','zinco',J(tb(a),tb(b)),36);
     add('paraf_amort_cima'+l,'zinco',J(cil(soma(a,Zd,-30*s),soma(a,Zd,16*s),5.2,18),parafuso(soma(a,Zd,14*s),[0,0,s],9,9)),34);
     add('paraf_amort_baixo'+l,'zinco',J(torno(soma(b,Zd,13.8*s),[0,0,s],[[5.4,0],[12,0],[12,2],[5.4,2]],28),torno(soma(b,Zd,15.8*s),[0,0,s],[[0,12],[5,11],[8,8.6],[9,7],[9,0]],6)),34)}
