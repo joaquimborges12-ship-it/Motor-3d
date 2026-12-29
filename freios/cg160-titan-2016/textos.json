@@ -384,10 +384,17 @@
   "suspensao-traseira/amortecedor": "52490-KVS-F01 (2016 e 2017)",
   "suspensao-traseira/esticadores": "40543-KRM-840",
   "roda-dianteira/eixo": "44301-KVS-F00",
-  "roda-dianteira/rolamentos": "H0618-KGA-900",
   "roda-dianteira/roda": "44650-KVS-M30 (2020)",
-  "roda-traseira/rolamentos": "H0619-KRM-900",
   "roda-traseira/roda": "42650-KVS-J20 (2016 e 2017, 2020 e 2021)",
-  "roda-traseira/coxins": "41241-KRM-860"
+  "roda-traseira/coxins": "41241-KRM-860",
+  "roda-dianteira/rolamento-d": "91055-KVS-F02 (2018 a 2021)",
+  "roda-dianteira/rolamento-e": "91055-KVS-F02 (2018 a 2021)"
+ },
+ "kits": {
+  "roda-dianteira/rolamento-d": "H0618-KGA-900, com os dois da frente",
+  "roda-dianteira/rolamento-e": "H0618-KGA-900, com os dois da frente",
+  "roda-traseira/rolamento-d": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
+  "roda-traseira/rolamento-d2": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
+  "roda-traseira/rolamento-e": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004"
  }
 }

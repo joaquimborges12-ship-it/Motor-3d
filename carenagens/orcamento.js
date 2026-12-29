@@ -47,7 +47,9 @@ function codigo(codigos,id,ano){const freio=orc.motos[id]?.freio,l=linhas(codigo
 /* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
 const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.lado||c.lado===lado);
 /* Freios, relação, suspensão e rodas: "X" vale de 2018 a 2021; "X (2018 e 2019); Y (2020 e 2021)" muda com o ano */
-function codigoMec(i){if(!i.codigo)return {};const a=anoDe(i.moto);if(!a)return {ano:true};if(!anosDe(i.anos||'2018 a 2021').includes(a))return {};const c=i.codigo.split('; ').map(t=>{const m=t.match(/^(.*) \((\d{4}[^)]*)\)$/);return m?{c:m[1],anos:anosDe(m[2])}:{c:t}}).filter(x=>!x.anos||x.anos.includes(a));return c.length?{cods:c.map(x=>x.c).join(' e ')}:{}}
+/* sem código da peça avulsa naquele ano, vale o do kit que traz ela */
+function codigoMec(i){const r=codigoAvulso(i),a=anoDe(i.moto);return r.cods||r.ano||!i.kit||!anosDe(i.anos||'').includes(a)?r:{cods:'kit '+i.kit}}
+function codigoAvulso(i){if(!i.codigo)return i.kit&&!anoDe(i.moto)?{ano:true}:{};const a=anoDe(i.moto);if(!a)return {ano:true};if(!anosDe(i.anos||'2018 a 2021').includes(a))return {};const c=i.codigo.split('; ').map(t=>{const m=t.match(/^(.*) \((\d{4}[^)]*)\)$/);return m?{c:m[1],anos:anosDe(m[2])}:{c:t}}).filter(x=>!x.anos||x.anos.includes(a));return c.length?{cods:c.map(x=>x.c).join(' ou ')}:{}}
 /* No par são dois códigos, um de cada lado */
 function doItem(i){if(!i.moto)return {cods:i.fixo};/* peça da área Freios e rodas */if(i.avulsa)return {};if(i.mec)return codigoMec(i);const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));if(l.length<2)return l[0];if(l.some(c=>c.ano))return {ano:true};
   /* Com o código de um lado só, ele aparece, e o outro fica como não conferido */

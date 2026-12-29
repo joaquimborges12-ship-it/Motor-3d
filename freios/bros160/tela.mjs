@@ -3,7 +3,7 @@
    sai = para onde vai, em mm. Pode ser poe:{s,y}: o lugar na tela, s para a direita e y de altura, no plano r (o lado direito de quem olha) a partir de o.
    solta = distância a mais de uma das peças reunidas, para ela aparecer separada. */
 const L=(k,q)=>z=>[Math.round(k*Math.abs(z)),Math.round(q*Math.abs(z)),z],frente=L(-.42,.26),tras=L(.44,.17);
-const eixo=z=>[0,0,z];
+import {eixo,fila,rolamentos} from '../roda.mjs';
 export default {
 partes:[
 {id:'freio-dianteiro',resumo:'Disco, pastilhas, pinça e manete',de:'freio_dianteiro',vista:[1.05,.52,-1.4],r:[-.8,-.6],o:[1356,-54],pecas:[
@@ -47,8 +47,8 @@ partes:[
 {id:'suspensao-traseira',resumo:'Balança e amortecedor',de:'suspensao_traseira',pecas:[
   {id:'amortecedor',de:['amortecedor']},{id:'parafusos-amortecedor',de:['paraf_cima','paraf_baixo']},{id:'rolamento-amortecedor',de:['bucha_amortecedor']},{id:'balanca',de:['balanca']},{id:'eixo-balanca',de:['eixo_balanca']},{id:'porca-balanca',de:['porca_balanca']},{id:'bucha-balanca',de:['bucha_balanca']},{id:'rolamentos-balanca',de:['rolamento_balanca']},{id:'vedadores-balanca',de:['vedador_balanca']},{id:'esticadores',de:['esticador','tampa_balanca']}]},
 ...[['roda-dianteira','roda_dianteira',[1.25,.36,.85],-1],['roda-traseira','roda_traseira',[-1.25,.36,-.85],1]].map(([id,de,vista,q])=>({id,resumo:'Pneu, aro, raios e rolamentos',de,vista,pecas:[
-  {id:'pneu',numero:'borda',de:['pneu'],sai:eixo(520*q)},{id:'camara',de:['camara'],sai:eixo(375*q)},{id:'fita',de:['fita'],sai:eixo(255*q)},{id:'aro',de:['aro'],sai:eixo(140*q)},{id:'raios',de:['raios'],sai:[0,0,0]},{id:'cubo',de:['cubo'],sai:eixo(-140*q)},
-  {id:'espacador',de:['espacador'],sai:eixo(-215*q)},{id:'rolamentos',de:['rolamento'],sai:eixo(-275*q)},{id:'retentores',de:['retentor'],sai:eixo(-335*q)},/* o eixo sai por um lado e a porca pelo outro, depois do pneu: a cabeça dele não passa pelo cubo */{id:'buchas',de:['bucha'],sai:q<0?{r_bucha_diant_d:eixo(385),r_bucha_diant_e:eixo(-680)}:{r_colar_tras_d:eixo(680),r_colar_tras_e:eixo(-385)},dela:1},{id:'eixo',de:['eixo'],sai:eixo(-550*q)},{id:'porca',de:['porca'],sai:eixo(770*q)}]}))],
+  ...fila(q,q<0?290:320),{id:'cubo',de:['cubo'],sai:[0,0,0]},
+  {id:'espacador',de:['espacador'],sai:eixo(-125*q)},...q<0?rolamentos(['d',180],['e',-115]):rolamentos(['d',130],['e',-190]),{id:'retentores',de:['retentor'],sai:q<0?{r_retentor_diant_d:eixo(240),r_retentor_diant_e:eixo(-170)}:{r_retentor_tras_d:eixo(190),r_retentor_tras_e:eixo(-255)},dela:1},/* o eixo sai por um lado e a porca pelo outro, depois do pneu: a cabeça dele não passa pelo cubo */{id:'buchas',de:['bucha'],sai:q<0?{r_bucha_diant_d:eixo(300),r_bucha_diant_e:eixo(-960)}:{r_colar_tras_d:eixo(990),r_colar_tras_e:eixo(-320)},dela:1},{id:'eixo',de:['eixo'],sai:eixo(-480*q)},{id:'porca',de:['porca'],sai:eixo(1060*q)}]}))],
 /* A aba Funcionando. folga = distância entre pastilha e disco com o freio solto, aumentada para dar para ver */
 funciona:{
  'freio-dianteiro':{tipo:'freio',vista:[-1,.5,-1.2],vistaPerto:[-1,.16,.22],/* o pé do disco também cabe */ate:[[1356,201,-54]],r:[-.77,.64],o:[1356,-54],comandos:['manete','pedal'],grupo:'dianteiro',fora:-1,folga:6,/* manete e cilindro mestre andam e viram juntos, como na moto */lugar:{'cilindro-mestre':{s:45,y:590,vira:129},manete:{com:'cilindro-mestre'}},mangueiras:{mangueira:{puxa:[[-110,30,90],[-62,34,-100]]},'mangueira-cbs':{comeco:{p:[1105,560,-170]},puxa:[[-10,-120,0],[-70,35,-45]]}},fluido:{manete:'mangueira',pedal:'mangueira-cbs'},fantasma:['r_cubo_diant','r_canela_e'],
