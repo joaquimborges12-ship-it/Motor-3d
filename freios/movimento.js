@@ -35,6 +35,7 @@ function sai(){if(!f)return;for(const n of [...f.malhas,...(f.fantasma||[])]){co
 
 /* ---------- Um instante ---------- */
 /* Passar no buraco: sobe depressa, volta devagar e passa um pouco do ponto */
+const k0=()=>e.aperta;
 const buraco=t=>t<.9?Math.sin(t/.9*Math.PI/2)**2:Math.exp(-(t-.9)*2.1)*Math.cos((t-.9)*3.1);
 function poe(){if(!f)return;const G=mv.grupos,r=e.giro,sobe=e.sobe,trecho=(a,b)=>{const t=Math.min(1,Math.max(0,(e.aperta-a)/(b-a)));return t*t*(3-2*t)},
     /* primeiro o comando, depois o fluido corre, e por fim as pastilhas fecham. Apertadas, elas só encostam no disco */
@@ -60,6 +61,7 @@ function poe(){if(!f)return;const G=mv.grupos,r=e.giro,sobe=e.sobe,trecho=(a,b)=
       const q=e.qual||e.qual0,c=mv.comando?.[q];if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*mao*Math.PI/180));else if(c?.extra?.malhas.includes(n))x.premultiply(anda(vetor(c.extra.anda).multiplyScalar(mao)))}
     m.matrix.copy(b).multiply(x);m.matrixWorldNeedsUpdate=true}
   corr?.forEach(c=>{const R=mv.corrente.passo/2/Math.sin(Math.PI/mv.coroa.dentes)/1000;c.poe((r*R)%c.passo)});
+  if(f.tambor)fluido?.encosta?.(k0()>.97);
   if(f.tambor)fluido?.tinge(f.tambor.puxa?.[e.qual||e.qual0]||[],e.aperta>.03);else if(fluido&&f.tipo==='freio')fluido.cheio(trecho(.12,.66),e.qual||e.qual0,-f.fora*(f.folga*(1-k)-f.curso*k))}
 function comanda(qual){if(!f)return;if(f.tipo==='freio'){if(e.qual===qual){e.qual0=qual;e.qual=null;e.alvo=0}else{e.qual=e.qual0=qual;e.alvo=1}e.quer=e.alvo?0:1}else if(f.tipo==='buraco'){e.t=0}else e.quer=e.quer?0:1;return e}
 /* Devolve se alguma coisa ainda se mexe */

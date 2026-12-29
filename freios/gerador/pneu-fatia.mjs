@@ -3,15 +3,15 @@
 import {contorno,Malha,mix,uni,dentro} from '../../carenagens/gerador/geo.mjs';
 import Delaunator from '../../carenagens/gerador/node_modules/delaunator/index.js';
 import {CD,CT} from './comum.mjs';
-const FUNDO=-7,ALTO=7,BARRA=3,GROSSO=8,COMP=60,LARGO=9; // alturas a partir da linha R-7 do pneu inteiro
+const COMP=60; // alturas a partir da linha R-7 do pneu inteiro
 const RODAS={diant:{c:CD,R:321.5,w:46,aro:247,passo:34},tras:{c:CT,R:315,w:56,aro:222,passo:38}};
 /* corta um polígono (a,l) em a>=x (s=1) ou a<=x (s=-1) */
 const corta=(l,x,s)=>{const r=[];l.forEach((p,i)=>{const q=l[(i+1)%l.length],dp=(p[0]-x)*s,dq=(q[0]-x)*s;if(dp>=0)r.push(p);if(dp*dq<0){const t=dp/(dp-dq);r.push([x,mix(p[1],q[1],t)])}});return r};
 const dens=(l,d)=>l.flatMap((a,i)=>{const b=l[(i+1)%l.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/d));return Array.from({length:n},(_,k)=>[mix(a[0],b[0],k/n),mix(a[1],b[1],k/n)])});
-export function fatia(nome,gasta){
-  const {c,R,w,aro,passo}=RODAS[nome],h=R-aro;
-  const pf=contorno([[0,R-7],[w*.3,R-8.5],[w*.62,R-14.5],[w*.86,R-25],[w*.97,R-38],[w,aro+h*.5]],1.5,false),ac=[0];for(let i=1;i<pf.length;i++)ac.push(ac[i-1]+Math.hypot(pf[i][0]-pf[i-1][0],pf[i][1]-pf[i-1][1]));
-  const L=ac[pf.findIndex(p=>p[1]<R-(nome==='diant'?33:41))];
+export function fatia(nome,gasta,medidas){
+  const {c,R,w,aro,passo,k:K=1,largo:LARGO=9,fundo:FUNDO=-7,alto:ALTO=7,barra:BARRA=3,grosso:GROSSO=8}=medidas||RODAS[nome],h=R-aro;
+  const pf=contorno([[0,R-7],[w*.3,R-8.5],[w*.62,R-7-7.5*K],[w*.86,R-7-18*K],[w*.97,R-7-31*K],[w,aro+h*.5]],1.5,false),ac=[0];for(let i=1;i<pf.length;i++)ac.push(ac[i-1]+Math.hypot(pf[i][0]-pf[i-1][0],pf[i][1]-pf[i-1][1]));
+  const L=ac[pf.findIndex(p=>p[1]<R-7-(nome==='diant'?26:34)*K)];
   const em=(l,alt)=>{const s=Math.sign(l)||1,q=Math.abs(l);let i=0;while(i<ac.length-2&&ac[i+1]<q)i++;const t=(q-ac[i])/(ac[i+1]-ac[i]),a=pf[i],b=pf[i+1],n=uni([a[1]-b[1],b[0]-a[0],0]).map(x=>-x),k=n[1]<0?-1:1;return [s*(mix(a[0],b[0],t)+k*n[0]*alt),mix(a[1],b[1],t)+k*n[1]*alt]};
   const P=(a,l,alt)=>{const [z,r]=em(l,alt),g=a/R;return [c[0]-r*Math.sin(g),c[1]+r*Math.cos(g),z]};
   /* altura da borracha: na gasta o meio desce até a barrinha e o ombro gasta menos */
