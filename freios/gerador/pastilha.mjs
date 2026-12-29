@@ -24,6 +24,8 @@ export const MODELOS={
 MODELOS.k21_garfo={...MODELOS.cbs_garfo,...K21,marca:[[-56,-20,5.4],[-16,-14,5.4]]};MODELOS.k21_ponta={...MODELOS.cbs_ponta,...K21,marca:[[56,-20,5.4],[16,-14,5.4]]};
 /* CG 150 Titan 2015 com freio combinado: a mesma chapa da CG 160 de 2016, com a lona inteira, sem sulcos (foto da Fabreck 787) */
 MODELOS.f15_garfo={...MODELOS.k21_garfo,vao:undefined,f:[]};MODELOS.f15_ponta={...MODELOS.k21_ponta,vao:undefined,f:[]};
+/* nomes que a pinça de dois êmbolos usa */
+MODELOS.sem_garfo=MODELOS.sem_a;MODELOS.sem_ponta=MODELOS.sem_b;
 /* CG 160 Titan 2025 e 2026. Frente: contorno da foto da peça original 06455-KPP-N02. Trás: desenho com medidas da 06435-K07-902, sulcos pela foto */
 const N1=l=>l.map(([x,y])=>[(y-94)/5.66,(x-381)/5.66]),N2=l=>l.map(([x,y])=>[-(y-101)/5.66,-(x-68.5)/5.66]),K1=l=>l.map(([x,y])=>[(x-193)/11.67,(265-y)/10.83]),K2=l=>l.map(([x,y])=>[(x-1226)/12.8,(789-y)/13.3]);
 Object.assign(MODELOS,{

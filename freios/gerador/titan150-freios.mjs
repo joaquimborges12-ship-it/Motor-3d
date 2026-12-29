@@ -5,10 +5,10 @@ import {J,Zd,dg,olhal,anel} from './comum.mjs';
 import {freiosTitan,ZD} from './titan-freios.mjs';
 import {pinca,quadro} from './titan25-freios.mjs';
 const FRENTE=/^r_(pinca_diant|sangrador2?|tampa_sangrador2?|embolo_pinca\d|vedador_embolo\d|guarda_po_embolo\d|mola_pastilha|pino_pastilha|anel_pino_pastilha|coifa_pinca|pastilha_(chapa|massa)\d(__gasta)?|paraf_oco_diant|arruela_oco_diant|suporte_pinca|paraf_pinca_diant|flexivel_diant|flexivel_ponta|presilha_mangueira)$/;
-export function freiosTitan150({D,T,F,fixa}){
+export function freiosTitan150({D,T,F,fixa,ang=169,emb=[[104,-15.5,12.7],[104,14.5,12.7]],forma='kpp',lona=6.9,chapaP=3}){
   const base=freiosTitan({D,T,F,fixa,cbs:false}),out=base.pecas.filter(p=>!FRENTE.test(p[0])),add=(id,mat,m,a=34)=>out.push(['r_'+id,mat,m,a]),r1=p=>p.map(x=>Math.round(x*10)/10);
-  const A=quadro(D,169*Math.PI/180,ZD),{K,V,na}=A,pin=[117,45],g2=[116,-53],g1=[74,-1],emb=[[104,-15.5,12.7],[104,14.5,12.7]];
-  const c=pinca(A,{cor:'aluminio_cubo',emb,pin,g1,g2,rd:120,lona:6.9,chapa:3,fundo:38,forma:'kpp',saida:[.8,0,.6],banjo:[126,-3,27],dSang:[.86,-.45,.24],sang:[133,-34,27],coifa:[[g1,19,42],[g2,18.6,21]],barril:[g2,21,60]});
+  const A=quadro(D,ang*Math.PI/180,ZD),{K,V,na}=A,pin=[117,45],g2=[116,-53],g1=[74,-1];
+  const c=pinca(A,{cor:'aluminio_cubo',emb,pin,g1,g2,rd:120,lona,chapa:chapaP,fundo:38,forma,saida:[.8,0,.6],banjo:[126,-3,27],dSang:[.86,-.45,.24],sang:[133,-34,27],coifa:[[g1,19,42],[g2,18.6,21]],barril:[g2,21,60]});
   const nome={pinca:'pinca_diant',embolo1:'embolo_pinca1',embolo2:'embolo_pinca2',vedador1:'vedador_embolo1',vedador2:'vedador_embolo2',guarda_po1:'guarda_po_embolo1',guarda_po2:'guarda_po_embolo2',mola:'mola_pastilha',pino:'pino_pastilha',anel_pino:'anel_pino_pastilha',coifa:'coifa_pinca',sangrador:'sangrador',tampa_sangrador:'tampa_sangrador',paraf_oco:'paraf_oco_diant',arruela_oco:'arruela_oco_diant'};
   for(const [id,mat,m,a] of c.P)add(nome[id]||'pastilha_'+id,mat,m,a);
   /* suporte preto em chapa, com os dois pinos-guia */
