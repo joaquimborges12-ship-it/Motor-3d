@@ -1,9 +1,9 @@
 /* As motos da área Freios e rodas. Cada uma tem uma pasta com modelo.js (o 3D) e pecas.js (peças, textos e medidas). carenagem = o id dela na área Carenagens; sem isso, a moto só existe aqui. previa:1 = ainda em conferência: abre só em localhost e não aparece na escolha. v e vp são escritos por ferramentas/junta.mjs. */
 window.MOTOS_FREIOS=[
-  {id:'cg125-titan-2000',nome:'CG 125 Titan',versao:'ES',anos:'2000 a 2004',v:'4e60a69d',vp:'74768c77',vm:'685f6e39'},
-  {id:'cg125-titan-2000-ks',nome:'CG 125 Titan',versao:'KS',anos:'2000 a 2004',v:'6cece30b',vp:'dff66179'},
-  {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',anos:'2004 a 2010',v:'242b5729',vp:'8bdd629b',vm:'ac5540c7'},
-  {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',anos:'2004 a 2010',v:'f8851cf3',vp:'d46cc3ee'},
+  {id:'cg125-titan-2000',nome:'CG 125 Titan',versao:'ES',frente:'disco',anos:'2000 a 2004',v:'4e60a69d',vp:'74768c77',vm:'685f6e39'},
+  {id:'cg125-titan-2000-ks',nome:'CG 125 Titan',versao:'KS',frente:'tambor',anos:'2000 a 2004',v:'6cece30b',vp:'dff66179'},
+  {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',frente:'disco',anos:'2004 a 2010',v:'242b5729',vp:'8bdd629b',vm:'ac5540c7'},
+  {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',frente:'tambor',anos:'2004 a 2010',v:'f8851cf3',vp:'d46cc3ee'},
   {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'4e35bf6b',vp:'c7fd46c3',vm:'90acd185'},
   {id:'cg150-titan-2015',nome:'CG 150 Titan',anos:'2015',v:'cda41c52',vp:'fb2591f6',vm:'5166b60b'},
   {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'07bd4fcd',vp:'c6f69fc2',vm:'02dad9f0'},
@@ -20,6 +20,8 @@ window.freiosEmOrdem=()=>{const LINHAS=['CG','Bros','Pop','Biz'],VERSOES=['Titan
   chave=m=>{const [linha,cc,versao]=m.nome.split(' ');return [lugar(LINHAS,linha),parseInt(cc),lugar(VERSOES,versao),parseInt(m.anos)]};
   return MOTOS_FREIOS.map(m=>[chave(m),m]).sort(([a],[b])=>{const i=a.findIndex((v,k)=>v!==b[k]);return i<0?0:a[i]-b[i]}).map(([,m])=>m)};
 /* versao = quando duas motos têm o mesmo nome e os mesmos anos, e muda o freio */
+/* frente = o freio da frente, dito no quadro quando duas motos do mesmo modelo têm os mesmos anos */
 window.nomeDosFreios=m=>m.nome+(m.versao?' '+m.versao:'');
-/* Os cartões com foto, na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; atual = a moto aberta */
-window.cartoesDosFreios=(caixa,{raiz='',atual}={})=>{caixa.innerHTML=freiosEmOrdem().map(m=>`<a href="${raiz}index.html?moto=${m.id}"${m===atual?' aria-current="true"':''}><span class="foto"><img src="${raiz}fotos/${m.id}.webp" alt=""${atual?' loading="lazy"':''}></span><strong>${nomeDosFreios(m)}</strong><small>${m.anos}${m===atual?'<i>Aberta agora</i>':''}</small></a>`).join('')};
+/* Os cartões com foto, por modelo (../escolha.js), na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; atual = a moto aberta */
+window.cartoesDosFreios=(caixa,{raiz='',atual}={})=>{const modelo=m=>/^Pop /.test(m.nome)?'Pop':m.nome,lista=freiosEmOrdem(),igual=m=>lista.some(o=>o!==m&&o.nome===m.nome&&o.anos===m.anos);
+  escolhaPorModelo(caixa,{lista,modelo,atual,quadro:m=>[m.anos,modelo(m)!==m.nome?m.nome:igual(m)&&m.versao?m.versao+(m.frente?', '+m.frente+' na frente':''):''],endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'})};

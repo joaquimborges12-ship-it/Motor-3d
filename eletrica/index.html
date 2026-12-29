@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=000b1961"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
+<link rel="stylesheet" href="../topo.css?v=b843ded4"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como em Motor e em Carenagens.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=eletrica')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -24,9 +24,9 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="motos.js?v=ec34a72b"></script><script>
+<script src="../escolha.js?v=7219bf2b"></script><script src="motos.js?v=6a7c1f70"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['dados',m.vd]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=d5f90923"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=c647f057"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=d5f90923"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=245f40fb"></script>
 </body></html>
