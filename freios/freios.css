@@ -33,7 +33,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .comandos>*{pointer-events:auto}
 .comandos span{font-size:15px;color:var(--tinta2)}
 .comandos.perto span{display:none}
-/* de perto, a peça pode passar por baixo dos nomes */.comandos.perto button{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff}
 .comandos .principal{min-width:210px;min-height:48px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
 .vistas{display:flex;gap:26px}
 :is(.vistas,.comandos)>button:not(.principal){position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
@@ -61,6 +60,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .modelo .outros{margin:2px 0 0}
 .modelo dl{margin-top:12px}
 .lados svg{position:absolute;inset:0;width:100%;height:100%}
+.lados polyline{fill:none;stroke:var(--destaque);stroke-width:1.5}
+.lados text{fill:var(--destaque);font:600 15px var(--titulo)}
 .lados line{stroke:var(--destaque);stroke-width:1.5}
 .lados circle{fill:none;stroke:var(--destaque);stroke-width:1.5}
 .lados b{position:absolute;left:52%;right:2%;top:64px;margin:0 auto;width:fit-content;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance;color:var(--destaque);padding:3px 8px;background:#fff}
@@ -115,7 +116,10 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
   body{display:block;height:auto}
   #palco{position:sticky;top:0;z-index:5;height:56svh;min-height:300px}
   #painel{overflow:visible;padding:20px 16px 40px}
-  #painel:has(>.volta){padding-top:4px}
+  #painel:has(>.volta){padding-top:0}
+  /* a volta fica presa logo abaixo do 3D; a linha fina só aparece com a lista rolada */
+  #painel>.volta{position:sticky;z-index:4;top:max(56svh,300px);width:calc(100% + 32px);margin:0 -16px -4px;padding:0 8px;background:#fff;border-bottom:1px solid transparent}
+  .rolou #painel>.volta{border-color:var(--linha)}
   .recentrar{background:none;box-shadow:none;right:4px;top:4px;display:grid;place-items:center;width:44px;padding:0}
   /* contorno claro: o desenho aparece também por cima do pneu */.recentrar svg{display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
   .recentrar span{display:none}

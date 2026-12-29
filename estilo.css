@@ -419,3 +419,10 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .funcoes button:nth-child(-n+2) strong{font-size:15.5px;font-stretch:100%}
   .painel .fases>button{font-size:14px}
 }
+/* Celular estreito: as quatro áreas cabem na primeira vista */
+@media (max-width:379px){
+  #entrada .duas{grid-auto-rows:clamp(108px,calc((100svh - 188px)/4),170px)}
+  #entrada .duas a>span{flex-basis:60%;padding-left:14px}
+  #entrada .duas small{min-height:0;font-size:13px;line-height:1.3}
+  #entrada .duas img,#entrada .duas a:nth-child(2) img{left:62%;width:calc(38% - 6px)}
+}

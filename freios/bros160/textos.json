@@ -250,6 +250,24 @@
     527,
     0
    ]
+  },
+  "suspensao-dianteira/Bengala": {
+   "regua": {
+    "de": [
+     984,
+     1011,
+     95
+    ],
+    "ate": [
+     1240,
+     495,
+     95
+    ],
+    "textos": [
+     "Nova 607,1 mm",
+     "Limite 595,0 mm"
+    ]
+   }
   }
  },
  "dos_codigos": "Código do catálogo Honda, visto em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi."
