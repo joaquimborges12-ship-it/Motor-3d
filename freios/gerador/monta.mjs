@@ -29,7 +29,7 @@ for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0]
   /* orelhas do lado do disco um pouco menores, para não encostar na pastilha; flange da coroa em estrela de seis pontas, como no cubo original */
   if(p[0]==='r_cubo_tras')p[2]=p[2].move(([x,y,z])=>{const r=Math.hypot(x,y-310),k=z>27&&r>70?70/r:1;return [x*k,310+(y-310)*k,z]}).junta(chapa(contorno(Array.from({length:6},(_,i)=>[[-.13,78],[0,81],[.13,78],[.3,62],[TAU/12,57],[TAU/6-.3,62]].map(([a,r])=>{const g=.35+i/6*TAU+a;return [r*Math.cos(g),310+r*Math.sin(g)]})).flat(),2.5),[circulo(0,310,30,48),...Array.from({length:6},(_,i)=>circulo(70*Math.cos(.35+i/6*TAU),310+70*Math.sin(.35+i/6*TAU),4.1,14))],-56.5,-50));
   novas.push(p)}
-await gravaPastilhas(antigo.chao);
+if(!process.env.SO_FICHAS)await gravaPastilhas(antigo.chao);
 const FORA_BASE=/^r_motor_(eixo_primario|junta|retentor|bujao|arruela|oring|tb_|bi_|isolador|sensor_tem|pressao|medidor)|^r_(bateria|caixa_bat|cinta|paraf_cinta|rele|borracha_rele|fusivel|cabo_(positivo|partida|terra)|capa_terminal|chicote|regulador|paraf_reg|modulo|bobina|paraf_bob|cachimbo|caixa_fus|sensor_inc|miolo|duto_ar|flexivel|capa_manete_d|faixa_pneu|pneu|pinca|sangrador|pinos_pinca|suporte_pinca|paraf_pinca|pastilha|disco|miolo_disco|rebites_disco|paraf_disco|pinhao|placa_pinhao|coroa|paraf_coroa|corrente|emenda|cilindro_mestre|tampa_mestre|paraf_mestre)|^(placa$|lanterna_fundo|farol_lamp|farol_refl)/;
 const pneus=antigo.pecas.filter(p=>/^r_(faixa_)?pneu/.test(p.id));
 /* Pneu gasto: os gomos baixam até sobrar 1,5 mm e a banda fica reta no meio */
