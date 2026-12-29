@@ -6,6 +6,7 @@ import {direcao} from './direcao.mjs';
 import {certo,giro} from './tambor.mjs';
 import {fatia} from './pneu-fatia.mjs';
 import {doisAmortecedores} from './resto-pop.mjs';
+import {rodasRaio} from './rodas-raio.mjs';
 import {face,dens,ANG} from './corte.mjs';
 export const D=[1315,306,0],T=[0,303,0];
 /* garfo: t desce pela bengala a partir da mesa de cima, o vai para a frente */
@@ -170,5 +171,6 @@ export function restoTitan(c){
     ad('pneu','borracha',[...fo,...de,...neg([...de].reverse()).slice(1),...neg([...fo].reverse()).slice(0,-1)]);ad('aro','polido',ARO(l));ad('cubo','aluminio_cubo',CUB[n]);
     if(n==='tras'){if(!c.disco2)ad('tambor','aco_escovado',[[65,-4],[69.4,-5],[69.4,33],[67,34.4],[65,33]]);ad('suporte','aluminio_cubo',SUP)}
     for(const g of [false,true]){const f=fatia(n,g,{c:o,...PN[n]}),x=g?'_gasta':'';add('pneu_'+n+'__fatia'+x,'pneu',f.pneu);add('twi_'+n+'__fatia'+x,'borracha',f.barra);if(g)aponta[n]=f.aponta}}
+  if(c.rodasRaio)out.push(...rodasRaio({D,T,PN,l:[27,c.lT||34]}));
   return {pecas:out,dir,rel,aponta,v:{PIN,CZ,pivo,amort,Lam:Math.hypot(...sub(amort[1],amort[0])),DC,DP,ELOS}};
 }

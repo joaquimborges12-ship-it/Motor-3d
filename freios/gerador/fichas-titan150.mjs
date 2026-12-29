@@ -7,7 +7,7 @@ const TIRA=/Suplemento Honda CG 160|proprietário Honda CG 160/;
 /* apaga número e fonte que vieram do manual da CG 160 */
 const limpa=x=>{if(!TIRA.test(x.fonte||''))return;for(const k of ['medida','aperto','limite','fonte','dado'])delete x[k]};
 const de2015={moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015],disco:'3,5 mm de espessura, gravado no disco (MIN. TH.).',n21:'',sff:'',de:'',dc:43,dp:16,
- aviso:'Só a Titan de 2015 tem freio combinado: a de 2014 é outra no freio. A roda daqui é a de liga, da versão EX. A ESD tem roda de raios.',
+ aviso:'Só a Titan de 2015 tem freio combinado: a de 2014 é outra no freio. A EX tem roda de liga e a ESD tem roda de raios: escolha na roda.',
  pastilhas:[{id:'f15',parte:'freio_dianteiro',nome:'Dianteira, freio combinado',versao:'Titan 150 de 2015, pinça de três êmbolos',anos:'2015',codigos:[],medida:'',diferenca:'A chapa parece a da CG 160 de 2016. Na foto de reposição a lona é inteira, sem sulcos. Uma termina em garfo e a outra em ponta. A de 2014, da pinça de dois êmbolos, não serve. Confira pelo chassi antes de vender.',fonte:'Forma: foto da peça de reposição Fabreck 787',montada:true,malhas:par('f15',['f15_garfo',1],['f15_ponta',1])}].map(m=>({...m,malhas:Object.fromEntries(Object.entries(m.malhas).map(([k,q])=>[k,{...q,forma:q.forma[0],espelha:true}]))})),
  partes(partes,{p,v,z,X,Y,f,C}){
   for(const q of partes)for(const x of q.pecas)limpa(x);
@@ -44,12 +44,26 @@ const de2015={moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015],disco:'3,5 
    if(k==='Corrente'){t.limite='Folga certa de 15 a 25 mm. Com 50 mm ou mais ela pode soltar. Se o esticador chegou no fim e ainda tem folga, troque.';t.fonte=P13+'6-13'+N13}
    if(k==='Bengala')Object.assign(t,{boa:R('mola_bengala_d'),limite:'Vazamento de óleo, tubo riscado ou torto, ou folga entre o tubo e a canela.',medir:'Aperte o freio da frente e force o guidão para baixo algumas vezes: a frente tem de descer e voltar macia, sem barulho.',junto:['Retentor de óleo','Guarda-pó','Anéis de vedação','Óleo, com a mesma quantidade nos dois lados'],fonte:B+'2-31'});
    if(TIRA.test(t.fonte))throw new Error('fonte da 160 em '+k)}}};
-inclui('cg150-titan-2015',de2015);
+/* Rodas de raio da ESD: a lista completa de cada roda, com o que é igual ao da roda de liga repetido. cubo: código do cubo da frente */
+const comRaios=(M,cubo)=>({...M,partes(partes,a){M.partes(partes,a);const {p,z}=a;
+  for(const eh of [true,false]){const s=eh?'diant':'tras',k=eh?-1:-1,L=partes.find(x=>x.id==='roda_'+(eh?'dianteira':'traseira')),n=x=>`${x}_${s}_raios`,q=x=>z(x*k),N=JSON.parse(JSON.stringify(L));
+   N.id+='_raios';N.versao='Raios (ESD)';N.resumo=eh?'Pneu, câmara, aro, raios, cubo e rolamentos':'Pneu, câmara, aro, raios, cubo, coroa e rolamentos';L.versao='Liga leve (EX)';
+   N.pecas=N.pecas.filter(x=>x.id!=='roda'&&x.id!=='valvula');const pn=N.pecas.find(x=>x.id==='pneu'),i=N.pecas.indexOf(pn);pn.sai=q(1150);pn.texto='Olhe o indicador no fundo dos sulcos, no meio da banda. Nesta roda ele leva câmara. Trocou o pneu, troque a câmara.';
+   N.pecas.splice(i+1,0,p('camara','Câmara de ar',n('camara')+' '+n('valvula'),q(860),20,{qtd:1,texto:'Segura o ar. Câmara velha não deve ir em pneu novo.'}),
+    p('fita','Fita do aro',n('fita'),q(690),21,{qtd:1,texto:'Protege a câmara das pontas dos raios.'}),
+    p('aro','Aro',n('aro'),q(530),22,{qtd:1,codigo:eh?'H4470-KRM-850':'H4270-KRM-860',dado:'18 pol.',limite:'Trinca, amassado ou empeno',texto:'Só o aro, sem raios e sem cubo.',...M.aro}),
+    p('raios','Raios e niples',['raios_fora','raios_dentro','niples'].map(n).join(' '),q(380),23,{qtd:36,texto:'Raio solto ou torto deixa a roda balançando.',...M.raios}));
+   N.pecas.push(eh?p('cubo','Cubo da roda',n('cubo'),z(0),24,{qtd:1,codigo:cubo,texto:'No meio da roda. Os raios prendem nele, e o disco de freio no lado direito.'})
+    :p('cubo','Cubo com tambor',n('cubo')+' tambor_tras',z(0),24,{qtd:1,codigo:'H4260-KRM-860',limite:'Trinca',texto:'No meio da roda. O tambor de freio fica no lado direito. No esquerdo entram os coxins e o suporte da coroa.'}));
+   partes.push(N)}
+  for(const y of partes)for(const x of y.pecas)for(const k in x)if(x[k]===undefined)delete x[k]},
+ troca(l,R){M.troca?.(l,R);for(const t of l.filter(t=>t.nome==='Pneu'))l.push({...t,parte:t.parte+'_raios',junto:['Câmara de ar']})}});
+inclui('cg150-titan-2015',comRaios(de2015));
 /* ================= 2011 a 2014: sem freio combinado, pinça de alumínio de dois êmbolos, roda EX de seis raios ================= */
 const P0='Manual do proprietário Honda CG 150 Titan 2013',N0=', de 2013. Confira o do ano da moto.',RECUSA=/cbs|equalizador|mola_retardo/;
 const espelhada=m=>({...m,malhas:Object.fromEntries(Object.entries(m.malhas).map(([k,q])=>[k,{...q,forma:q.forma[0],espelha:true}]))});
-inclui('cg150-titan-2011',{...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014',anos:[2011,2014],disco:GR,
- aviso:'O desenho mostra a moto de 2011 a 2013. A de 2014 tem carenagem nova, painel digital sem cabo na roda, e a roda de liga dela tem cinco raios duplos. A ESD tem roda de raios. Até 2014 o pedal só freia a roda de trás: freio combinado é da 2015.',
+inclui('cg150-titan-2011',comRaios({...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014',anos:[2011,2014],disco:GR,
+ aviso:'O desenho mostra a moto de 2011 a 2013. A de 2014 tem carenagem nova, painel digital sem cabo na roda, e a roda de liga dela tem cinco raios duplos. A EX tem roda de liga e a ESD tem roda de raios: escolha na roda. Até 2014 o pedal só freia a roda de trás: freio combinado é da 2015.',
  pastilhas:[{id:'kpp',parte:'freio_dianteiro',nome:'Dianteira',versao:'Titan 150 com disco, pinça de dois êmbolos',anos:'2009 a 2014',codigos:[{codigo:'H0645-KPP-902',anos:'2009 a 2014'}],medida:'',diferenca:'É comprida e tem três sulcos. As duas do jogo são diferentes: uma termina em garfo e a outra em ponta reta. A de 2004 a 2008 é quadrada, com dois furos. A de 2015, do freio combinado, também é outra.',fonte:'Código: Moto Clube Honda. Forma: fotos da peça',montada:true,malhas:par('kpp','kpp_garfo','kpp_ponta')}],
  partes(partes,a){de2015.partes(partes,a);const {p,v,z,X}=a;
   for(const q of partes)q.pecas=q.pecas.filter(x=>!RECUSA.test(x.id));
@@ -78,4 +92,4 @@ inclui('cg150-titan-2011',{...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014
     p('retentor_veloc','Retentor da engrenagem','retentor_veloc',z(-150),10,{qtd:1,fonte:MI,texto:'As linguetas dele entram no cubo. É por elas que a roda gira a engrenagem.'}),
     p('cabo_veloc','Cabo do velocímetro','cabo_veloc',z(0),11,{qtd:1,mostra:'montado',fonte:MI,texto:'Sobe da caixa até o painel. Cabo partido ou solto deixa o velocímetro parado.'}))}
   for(const r of ['roda_dianteira','roda_traseira']){const x=q(r).pecas.find(y=>y.id==='roda');x.texto=x.texto.replace(/ Os cinco braços.*$/,' Os seis raios são largos, e é a roda da versão EX de 2009 a 2013. A EX de 2014 tem cinco raios duplos, e a ESD tem roda de raios finos.')}
-  for(const y of partes)for(const x of y.pecas)for(const k in x)if(x[k]===undefined)delete x[k]}});
+  for(const y of partes)for(const x of y.pecas)for(const k in x)if(x[k]===undefined)delete x[k]}},'H4460-KRM-860 (2011 a 2013)'));

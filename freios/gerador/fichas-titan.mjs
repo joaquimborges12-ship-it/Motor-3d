@@ -198,7 +198,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
   if(falta.length)console.log('CONFERIR',falta.join(' | '));
   /* ================= Movimento ================= */
   const L=q=>[...tem].filter(k=>q.test(k)&&!/__/.test(k)),f1=q=>r1(q),x4=l=>l.map(x=>+x.toFixed(4)),r2=l=>l.map(f1);
-  const girD=L(/^r_retentor_veloc$|^r_(pneu|roda|valvula|rolamento(_tampa)?|espacador|retentor|disco|miolo_disco|paraf_disco)_diant(_[de])?$|^r_faixa_pneu_diant/),girT=L(/^r_(pneu|roda|valvula|tambor|rolamento(_tampa)?|espacador|retentor)_tras(_[de]2?)?$|^r_faixa_pneu_tras|^r_(coroa|prisioneiro_coroa|porca_coroa|suporte_coroa|coxim_coroa|espacador_suporte)$/);
+  const girD=L(/^r_retentor_veloc$|^r_(aro|raios_fora|raios_dentro|niples|cubo|camara|fita|valvula)_diant_raios$|^r_(pneu|roda|valvula|rolamento(_tampa)?|espacador|retentor|disco|miolo_disco|paraf_disco)_diant(_[de])?$|^r_faixa_pneu_diant/),girT=L(/^r_(aro|raios_fora|raios_dentro|niples|cubo|camara|fita|valvula)_tras_raios$|^r_(pneu|roda|valvula|tambor|rolamento(_tampa)?|espacador|retentor)_tras(_[de]2?)?$|^r_faixa_pneu_tras|^r_(coroa|prisioneiro_coroa|porca_coroa|suporte_coroa|coxim_coroa|espacador_suporte)$/);
   const pinca=/^r_(pinca_diant|sangrador2?|tampa_sangrador2?|coifa_pinca|pino_pastilha|anel_pino_pastilha|mola_pastilha|vedador_embolo\d|guarda_po_embolo\d|paraf_oco_diant|arruela_oco_diant)$/,pinF=[...L(pinca),...L(/^r_(suporte_pinca|paraf_pinca_diant|embolo_pinca\d|pastilha_(chapa|massa)\d)$/)];
   const freT=L(/^r_(sapata\d|lona\d|molas_sapata|came|espelho_freio|feltro|placa_indicadora|braco_freio|paraf_braco_freio)_tras$/);
   const baixoD=L(/^r_(canela|guarda_po|retentor|trava_retentor|arruela_retentor|bucha_guia|pistao_bengala|anel_pistao_bengala|mola_retorno|trava_oleo|paraf_fundo_bengala|arruela_fundo_bengala)_[de]$|^r_(eixo_diant|porca_eixo_diant|bucha_diant_[de]|caixa_veloc)$/),cimaD=L(/^r_(tubo_bengala|bujao_bengala|anel_bujao|mola_bengala|bucha_deslizante)_[de]$/);
@@ -218,7 +218,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
     fluido:{manete:[r2(L3(Q.c1))],...(cbs?{pedal:[r2(L3(Q.pedal[0]))],reservatorio:[r2(L3([...Q.alim].reverse()))]}:{})}},
    direcao:{eixo:re.dir.eixo,graus:re.dir.graus,esferas:R('esferas_cima esfera_marca_cima esferas_baixo esfera_marca_baixo'),corte:[...tem].filter(k=>/^r_(caixa_quadro|pista_quadro_|guarda_po_direcao_).*__corte$/.test(k)),
     gira:[...new Set(['base_gira',...L(/^r_(mesa_cima|mesa_baixo|paraf_mesa_baixo|coluna_direcao|porca_ajuste|porca_coluna|arruela_coluna|pista_coluna_(cima|baixo)|guarda_po_direcao_baixo)$/),...cimaD,...girD,...baixoD,...pinF,...manual,...L(/^r_cabo_veloc$/)])]},
-   corte:{angulos:ANG,corta:L(/^r_(pneu|roda|tambor|rolamento|rolamento_tampa|espacador|retentor)_(diant|tras)(_[de]2?)?$|^r_faixa_pneu|^r_suporte_coroa$/),faces:[...tem].filter(k=>/_(diant|tras)__corte$/.test(k))}};
+   corte:{angulos:ANG,corta:L(/^r_(aro|cubo|camara|fita)_(diant|tras)_raios$|^r_(pneu|roda|tambor|rolamento|rolamento_tampa|espacador|retentor)_(diant|tras)(_[de]2?)?$|^r_faixa_pneu|^r_suporte_coroa$/),faces:[...tem].filter(k=>/_(diant|tras)(_raios)?__corte$/.test(k))}};
   writeFileSync(new URL(`../${id}/pecas.json`,import.meta.url),JSON.stringify({moto:M.moto,...(M.aviso?{aviso_anos:M.aviso}:{}),partes,movimento,troca,pastilhas:limpa(listaPastilhas(id))},null,1));
   console.log('fichas',partes.map(q=>q.id+' '+q.pecas.length).join(', '));
 }
