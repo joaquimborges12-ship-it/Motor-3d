@@ -4,7 +4,7 @@
 (()=>{
 const $=s=>document.querySelector(s),id=new URLSearchParams(location.search).get('moto'),moto=MOTOS_FREIOS.find(m=>m.id===id);
 if(!moto)return location.replace('../index.html?area=freios');
-const painel=$('#painel'),palco=$('#palco'),regua=$('#regua'),puxa=regua.querySelector('input'),numeros=$('#numeros'),riscos=numeros.querySelector('svg'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
+const painel=$('#painel'),volta=$('#volta'),palco=$('#palco'),regua=$('#regua'),puxa=regua.querySelector('input'),numeros=$('#numeros'),riscos=numeros.querySelector('svg'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#nome-moto').textContent='Freios e rodas da '+moto.nome+', '+moto.anos;document.title='Freios e rodas da '+moto.nome;
 {const e=$('#moto-aberta'),n=document.createElement('span'),v=document.createElement('i'),a=document.createElement('small');v.textContent=', ';a.textContent=moto.anos;n.append(moto.nome,v,a);e.append(n)}
@@ -16,29 +16,44 @@ function vai(h){if('#'+h===location.hash)return;/* escolher outra peça da mesma
 
 /* ---------- O painel ---------- */
 const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
-const FATOS=[['medida','Medida'],['limite','Limite'],['aperto','Aperto'],['qtd','Quantidade'],['codigo','Código Honda']];
+const FATOS=[['medida','Medida'],['limite','Limite'],['aperto','Aperto'],['fluido','Fluido'],['qtd','Quantidade'],['codigo','Código Honda']];
 /* Valor com * no fim: só existe no manual de outro ano. A nota fica embaixo do último número marcado */
-const ficha=x=>{const l=FATOS.filter(([k])=>x[k]&&!(k==='qtd'&&x[k]<2)),ult=l.findLast(([k])=>/\*$/.test(x[k]));return `<div class="ficha">${x.texto?`<p>${esc(x.texto)}</p>`:''}${l.length?`<dl>${l.map(f=>`<dt>${f[1]}</dt><dd>${esc(x[f[0]]).replace(/\*$/,'')}${f===ult?`<small>${esc(D.nota)}</small>`:''}</dd>`).join('')}</dl>`:''}</div>`};
+const ficha=x=>{const l=FATOS.filter(([k])=>x[k]&&!(k==='qtd'&&x[k]<2)),ult=l.findLast(([k])=>/\*$/.test(x[k]));return `<div class="ficha">${x.texto?`<p>${esc(x.texto)}</p>`:''}${l.length?`<dl>${l.map(f=>`<dt>${f[1]}</dt><dd>${esc(x[f[0]]).replace(/\*$/,'')}${f===ult?`<small>${esc(D.nota)}</small>`:''}</dd>`).join('')}</dl>`:''}${orcar(x)}</div>`};
+/* ---------- Orçamento: o mesmo da área Carenagens, guardado só neste aparelho. Lá ele é aberto, com os preços e as mensagens ---------- */
+const GUARDA='motor3d-orcamentos',todos=()=>{try{const l=JSON.parse(localStorage.getItem(GUARDA));if(Array.isArray(l)&&l.length)return l}catch(e){}return [{id:Date.now(),cliente:'',prazo:'',tipo:'original',motos:{},itens:[]}]};
+/* As duas pastilhas são um jogo só: venda é o nome com que a peça entra */
+const venda=(x,p=parteDe(alvo()[0]))=>({mec:x.jogo?p.id+'/'+x.jogo:p.id+'/'+x.id,peca:x.venda||x.nome+', '+p.nome.toLowerCase()});
+const noOrc=x=>todos()[0].itens.find(i=>i.moto===moto.carenagem&&i.mec===venda(x).mec);
+function orcar(x){return noOrc(x)?`<p class="colocada"><strong>Está no orçamento</strong><a href="../carenagens/index.html?moto=${moto.carenagem}#orcamento">Abrir</a><button type="button" data-orc="tira">Tirar</button></p>`:`<button type="button" class="principal" data-orc="poe">Colocar no orçamento</button>`}
+function mudaOrc(x,poe){const l=todos(),o=l[0],v=venda(x);if(poe){(o.motos||={})[moto.carenagem]||={ano:'',cor:''};o.itens.push({moto:moto.carenagem,...v,tipo:o.tipo||'original',...(/^freio/.test(v.mec)&&D.confirmar?{aviso:D.confirmar}:{}),q:1,preco:''});delete o.pedido;delete o.enviado}else o.itens=o.itens.filter(i=>!(i.moto===moto.carenagem&&i.mec===v.mec));
+  try{localStorage.setItem(GUARDA,JSON.stringify(l))}catch(e){}tela()}
 const versao=abre=>!D.versao?'':abre&&D.outras?`<details class="versao"><summary>${esc(D.versao)}</summary>${D.outras.map(t=>`<p>${esc(t)}</p>`).join('')}</details>`:`<p class="versao">${esc(D.versao)}</p>`;
 function telaMoto(){painel.innerHTML=`<h2>Freios e rodas da ${esc(moto.nome)}</h2>${versao()}<p>Escolha uma parte, ou toque nela na moto.</p><nav class="partes" aria-label="Partes">${D.partes.map(p=>`<a href="#${p.id}" class="seta-vai"><span><strong>${esc(p.nome)}</strong><small>${esc(p.resumo)}</small></span></a>`).join('')}</nav>`}
-function telaParte(p,peca){painel.innerHTML=`<button type="button" class="volta">${SETA}Moto inteira</button><h2>${esc(p.nome)}</h2>${/^freio/.test(p.id)?versao(true):''}<ol class="pecas">${p.pecas.map((x,i)=>{const este=x.id===peca;return `<li${este?' class="este"':''}><button type="button" data-peca="${x.id}" aria-expanded="${este}"><i>${i+1}</i><strong>${esc(x.nome)}</strong>${x.dado?`<small>${esc(x.dado)}</small>`:''}</button>${este?ficha(x):''}</li>`}).join('')}</ol>${/^freio/.test(p.id)&&D.seguranca?`<p class="seguranca">${esc(D.seguranca)}</p>`:''}`}
+function telaParte(p,peca){painel.innerHTML=`<button type="button" class="volta">${SETA}Moto inteira</button><h2>${esc(p.nome)}</h2>${/^freio/.test(p.id)?versao(true):''}<ol class="pecas">${p.pecas.map((x,i)=>{const este=x.id===peca;return `${x.grupo&&x.grupo!==p.pecas[i-1]?.grupo?`<li class="grupo">${esc(x.grupo)}</li>`:''}<li${este?' class="este"':''}><button type="button" data-peca="${x.id}" aria-expanded="${este}"><i>${i+1}</i><strong>${esc(x.nome)}</strong>${x.dado?`<small>${esc(x.dado)}</small>`:''}</button>${este?ficha(x):''}</li>`}).join('')}</ol>${/^freio/.test(p.id)&&D.seguranca?`<p class="seguranca">${esc(D.seguranca)}</p>`:''}`}
 
-/* ---------- Números em cima das peças ---------- */
+/* ---------- Números ---------- */
+/* Peça grande leva o número em cima dela. Na pequena ele cobriria a peça: fica ao lado, com uma linha curta, onde não tapa nenhuma outra */
+const R=12;
+function lugares(l,W,H){const cabe=(x,y)=>x>R+4&&x<W-R-4&&y>R+4&&y<H-60&&!(pequena.matches&&y<62&&(x<150||x>W-62)),postos=[],bate=(n,x,y)=>{let c=cabe(x,y)?0:60;for(const p of postos)c+=Math.max(0,2*R+5-Math.hypot(p.X-x,p.Y-y))*3;for(const o of l){let k=0;for(const q of o.pts)if(Math.abs(q.x-x)<R+3&&Math.abs(q.y-y)<R+3)k++;c+=Math.min(6,k)*(o===n?.5:1)}return c};
+  const grande=n=>Math.min(n.x1-n.x0,n.y1-n.y0)>=48;
+  for(const n of [...l].sort((a,b)=>grande(b)-grande(a))){if(grande(n)&&!postos.some(p=>Math.hypot(p.X-n.meio.x,p.Y-n.meio.y)<2*R+3)){n.x=n.X=n.meio.x;n.y=n.Y=n.meio.y}
+    else if(n.entre){n.x=n.X=(n.x0+n.x1)/2;n.y=n.Y=(n.y0+n.y1)/2}
+    else{const ponta=(k,s)=>n.pts.reduce((a,b)=>s*b[k]>s*a[k]?b:a),op=[];for(const d of [20,30,44])for(const [k,s,dx,dy] of [['y',-1,0,-d],['y',1,0,d],['x',1,d,0],['x',-1,-d,0],['y',-1,d*.7,-d*.7],['y',-1,-d*.7,-d*.7],['y',1,d*.7,d*.7],['y',1,-d*.7,d*.7]]){const p=ponta(k,s);op.push({x:p.x,y:p.y,X:p.x+dx,Y:p.y+dy,c:bate(n,p.x+dx,p.y+dy)+d*.08+(k==='x'?1:0)})}
+      Object.assign(n,op.reduce((a,b)=>b.c<a.c?b:a))}
+    postos.push(n)}return l}
 function poeNumeros(){const parte=D&&parteDe(alvo()[0]);riscos.innerHTML='';numeros.querySelectorAll('button').forEach(b=>b.remove());if(!parte||cena.est.abre<.98)return numeros.classList.add('some');
-  const W=palco.clientWidth,H=palco.clientHeight,l=cena.numeros().map(n=>({...n,X:n.x,Y:n.y})),D0=29;
-  /* dois números não se cobrem: os que estão perto demais se afastam, e uma linha fina leva até a peça */
-  for(let k=0;k<60;k++){let mexeu=false;for(let i=0;i<l.length;i++)for(let j=i+1;j<l.length;j++){const a=l[i],b=l[j];let dx=b.X-a.X,dy=b.Y-a.Y,d=Math.hypot(dx,dy);if(d>=D0)continue;if(d<.5){dx=0;dy=1;d=1}const f=(D0-d)/2+.2;a.X-=dx/d*f;a.Y-=dy/d*f;b.X+=dx/d*f;b.Y+=dy/d*f;mexeu=true}for(const n of l){n.X=Math.min(W-18,Math.max(18,n.X));n.Y=Math.min(H-64,Math.max(18,n.Y))}if(!mexeu)break}
-  riscos.innerHTML=l.filter(n=>Math.hypot(n.X-n.x,n.Y-n.y)>13).map(n=>`<line x1="${n.x}" y1="${n.y}" x2="${n.X}" y2="${n.Y}"/>`).join('');
-  for(const n of l){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=parte.pecas.findIndex(p=>p.id===n.id)+1;b.style.transform=`translate(${n.X-12}px,${n.Y-12}px)`;b.className=n.id===alvo()[1]?'forte':'';b.onclick=()=>vai(parte.id+(alvo()[1]===n.id?'':'/'+n.id));numeros.append(b)}
+  const l=lugares(cena.numeros(),palco.clientWidth,palco.clientHeight);
+  riscos.innerHTML=l.filter(n=>Math.hypot(n.X-n.x,n.Y-n.y)>R).map(n=>`<line x1="${n.x}" y1="${n.y}" x2="${n.X}" y2="${n.Y}"/>`).join('');
+  for(const n of l){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.textContent=parte.pecas.findIndex(p=>p.id===n.id)+1;b.style.transform=`translate(${n.X-R}px,${n.Y-R}px)`;b.className=n.id===alvo()[1]?'forte':'';b.onclick=()=>vai(parte.id+(alvo()[1]===n.id?'':'/'+n.id));numeros.append(b)}
   numeros.classList.remove('some')}
 
 /* ---------- Telas ---------- */
 /* O que fica por cima do 3D: cima, direita, baixo, esquerda */
-const margens=parte=>pequena.matches?[parte?28:20,24,parte?64:14,24]:[parte?64:36,56,parte?92:40,56];
+const margens=parte=>pequena.matches?[parte?46:20,20,parte?56:14,20]:[parte?64:36,56,parte?92:40,56];
 let lugar=0;
 function tela(){const [a,b]=alvo(),p=parteDe(a),peca=p?.pecas.some(x=>x.id===b)?b:null,nova=anterior!==(p?.id||'');
   if(nova&&anterior==='')lugar=pequena.matches?scrollY:painel.scrollTop;const foco=document.activeElement?.closest?.('[data-peca]')?.dataset.peca;
-  p?telaParte(p,peca):telaMoto();regua.hidden=!p;cena.mostra(p?.id||null,peca);
+  p?telaParte(p,peca):telaMoto();regua.hidden=volta.hidden=!p;cena.mostra(p?.id||null,peca);
   if(foco)painel.querySelector(`[data-peca="${foco}"]`)?.focus({preventScroll:true});
   if(nova){const primeira=anterior===null;anterior=p?.id||'';const y=p?0:lugar;painel.scrollTop=y;if(pequena.matches&&!primeira)scrollTo(0,y);
     cena.enquadra({rapido:primeira||!!p,margens:margens(p)});if(p){puxa.value=0;cena.abre(1);segue()}}
@@ -48,9 +63,10 @@ function aVista(){const e=painel.querySelector('.este');if(!e)return;const r=e.g
 /* A bolinha da régua acompanha a parte enquanto ela abre sozinha */
 function segue(){puxa.value=cena.est.abre*1000;if(cena.est.abre!==cena.est.alvo)requestAnimationFrame(segue)}
 puxa.oninput=()=>cena.abre(puxa.value/1000,true);
-painel.onclick=e=>{if(e.target.closest('.volta'))return vai('');const b=e.target.closest('[data-peca]');if(b){const [p,q]=alvo();return vai(p+(q===b.dataset.peca?'':'/'+b.dataset.peca))}
+painel.onclick=e=>{if(e.target.closest('.volta'))return vai('');const o=e.target.closest('[data-orc]');if(o){const [p,q]=alvo();return mudaOrc(parteDe(p).pecas.find(x=>x.id===q),o.dataset.orc==='poe')}const b=e.target.closest('[data-peca]');if(b){const [p,q]=alvo();return vai(p+(q===b.dataset.peca?'':'/'+b.dataset.peca))}
   const a=e.target.closest('.partes a');if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();vai(a.hash.slice(1))}};
 if(matchMedia('(hover:hover)').matches){painel.onpointerover=e=>{if(!alvo()[0])cena.realca(e.target.closest('.partes a')?.hash.slice(1)||null)};painel.onpointerleave=()=>cena.realca(null)}
+volta.onclick=()=>vai('');
 $('#recentrar').onclick=()=>cena.enquadra({margens:margens(parteDe(alvo()[0]))});
 addEventListener('popstate',tela);addEventListener('hashchange',tela);
 let largura=0;new ResizeObserver(()=>{if(D&&largura&&Math.abs(palco.clientWidth-largura)>2)cena.enquadra({rapido:true,margens:margens(parteDe(alvo()[0]))});largura=palco.clientWidth}).observe(palco);

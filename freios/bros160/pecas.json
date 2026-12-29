@@ -1,63 +1,1530 @@
-{"partes":[
-{"id":"freio-dianteiro","nome":"Freio dianteiro","resumo":"Disco, pastilhas, pinça e manete","vista":[1.05,0.52,-1.4],"malhas":["r_disco_diant","r_miolo_disco_diant","r_rebites_disco","r_paraf_disco_diant","r_pinca_diant","r_sangrador","r_pinos_pinca","r_suporte_pinca","r_paraf_pinca_diant","r_pastilha_chapa1","r_pastilha_massa1","r_pastilha_chapa2","r_pastilha_massa2","r_flexivel_diant","r_flexivel_ponta","r_cilindro_mestre","r_tampa_mestre","r_paraf_mestre","r_manete_freio","r_pivo_manete_d","r_capa_manete_d"],"pecas":[
-  {"id":"disco","nome":"Disco","malhas":["r_disco_diant","r_miolo_disco_diant","r_rebites_disco"],"sai":[0,0,0]},
-  {"id":"parafusos-disco","nome":"Parafusos do disco","malhas":["r_paraf_disco_diant"],"sai":[0,0,-120],"qtd":4},
-  {"id":"pastilha-dentro","nome":"Pastilha de dentro","malhas":["r_pastilha_chapa2","r_pastilha_massa2"],"sai":[-30,20,-70]},
-  {"id":"pastilha-fora","nome":"Pastilha de fora","malhas":["r_pastilha_chapa1","r_pastilha_massa1"],"sai":[-50,30,-120]},
-  {"id":"suporte-pinca","nome":"Suporte da pinça","malhas":["r_suporte_pinca","r_paraf_pinca_diant"],"sai":{"r_suporte_pinca":[-80,50,-190],"r_paraf_pinca_diant":[-60,50,-250]}},
-  {"id":"pinca","nome":"Pinça","malhas":["r_pinca_diant","r_sangrador"],"sai":[-120,80,-270]},
-  {"id":"pinos-pinca","nome":"Pinos da pinça","malhas":["r_pinos_pinca"],"sai":[-130,80,-360],"qtd":2}]},
-{"id":"freio-traseiro","nome":"Freio traseiro","resumo":"Disco, pastilhas, pinça e pedal","vista":[-1.05,0.52,1.4],"malhas":["r_disco_tras","r_miolo_disco_tras","r_paraf_disco_tras","r_suporte_pinca_tras","r_pinca_tras","r_pinos_pinca_tras","r_sangrador_tras","r_pastilha_tras_chapa1","r_pastilha_tras_massa1","r_pastilha_tras_chapa2","r_pastilha_tras_massa2","r_flexivel_tras","r_flexivel_tras_ponta","r_presilha_tras","r_mestre_tras","r_fole_mestre_tras","r_paraf_mestre_tras","r_haste_mestre_tras","r_reservatorio_tras","r_tampa_reservatorio_tras","r_paraf_reservatorio_tras","r_mangueira_reservatorio","r_abracadeira_mangueira","r_pedal_freio"],"pecas":[
-  {"id":"disco","nome":"Disco","malhas":["r_disco_tras","r_miolo_disco_tras"],"sai":[0,0,0]},
-  {"id":"parafusos-disco","nome":"Parafusos do disco","malhas":["r_paraf_disco_tras"],"sai":[0,0,120],"qtd":4},
-  {"id":"pastilha-dentro","nome":"Pastilha de dentro","malhas":["r_pastilha_tras_chapa2","r_pastilha_tras_massa2"],"sai":[30,20,90]},
-  {"id":"pastilha-fora","nome":"Pastilha de fora","malhas":["r_pastilha_tras_chapa1","r_pastilha_tras_massa1"],"sai":[60,30,150]},
-  {"id":"suporte-pinca","nome":"Suporte da pinça","malhas":["r_suporte_pinca_tras"],"sai":[90,50,215]},
-  {"id":"pinca","nome":"Pinça","malhas":["r_pinca_tras","r_sangrador_tras"],"sai":[150,60,320]},
-  {"id":"pinos-pinca","nome":"Pinos da pinça","malhas":["r_pinos_pinca_tras"],"sai":[170,70,430],"qtd":2}]},
-{"id":"relacao","nome":"Relação","resumo":"Corrente, coroa e pinhão","vista":[0.45,0.44,-1],"malhas":["r_pinhao","r_placa_pinhao","r_coroa","r_paraf_coroa","r_corrente","r_emenda_corrente"],"pecas":[
-  {"id":"corrente","nome":"Corrente","malhas":["r_corrente"],"sai":[0,0,30]},
-  {"id":"emenda","nome":"Emenda da corrente","malhas":["r_emenda_corrente"],"sai":[0,0,0]},
-  {"id":"pinhao","nome":"Pinhão","malhas":["r_pinhao"],"sai":[0,0,-100]},
-  {"id":"trava-pinhao","nome":"Trava do pinhão","malhas":["r_placa_pinhao"],"sai":[0,0,-200]},
-  {"id":"coroa","nome":"Coroa","malhas":["r_coroa"],"sai":[0,0,-120]},
-  {"id":"parafusos-coroa","nome":"Parafusos da coroa","malhas":["r_paraf_coroa"],"sai":[0,0,-260],"qtd":6}]},
-{"id":"suspensao-dianteira","nome":"Suspensão dianteira","resumo":"Bengalas, molas e mesas","vista":[0.75,0.18,-1],"malhas":["r_tubo_bengala_d","r_bujao_bengala_d","r_mola_bengala_d","r_canela_d","r_guarda_po_d","r_retentor_d","r_tubo_bengala_e","r_bujao_bengala_e","r_mola_bengala_e","r_canela_e","r_guarda_po_e","r_retentor_e","r_mesa_cima","r_mesa_baixo","r_coluna_direcao","r_rolamento_coluna","r_rolamento_coluna2"],"pecas":[
-  {"id":"bujao","nome":"Bujão","malhas":["r_bujao_bengala_e"],"sai":[330,0,-150]},
-  {"id":"mola","nome":"Mola","malhas":["r_mola_bengala_e"],"sai":[330,0,-150]},
-  {"id":"tubo","nome":"Tubo interno","malhas":["r_tubo_bengala_e"],"sai":[165,0,-75]},
-  {"id":"guarda-po","nome":"Guarda-pó","malhas":["r_guarda_po_e"],"sai":[-26,54,0]},
-  {"id":"retentor","nome":"Retentor de óleo","malhas":["r_retentor_e"],"sai":[-11,23,0]},
-  {"id":"canela","nome":"Canela","malhas":["r_canela_e"],"sai":[26,-54,0]},
-  {"id":"mesa-cima","nome":"Mesa de cima","malhas":["r_mesa_cima"],"sai":[-39,81,0]},
-  {"id":"mesa-baixo","nome":"Mesa de baixo","malhas":["r_mesa_baixo","r_coluna_direcao"],"sai":[0,0,0]}]},
-{"id":"suspensao-traseira","nome":"Suspensão traseira","resumo":"Balança e amortecedor","vista":[-0.8,0.5,-1],"malhas":["r_balanca","r_balanca_rasgo","r_eixo_balanca","r_porca_balanca","r_bucha_balanca","r_rolamento_balanca_d","r_rolamento_balanca_e","r_vedador_balanca_d","r_vedador_balanca_e","r_amortecedor","r_amortecedor_corpo","r_mola","r_coxim_amortecedor","r_rolamento_amortecedor","r_vedador_amortecedor1","r_vedador_amortecedor2","r_paraf_amort_baixo","r_paraf_amort_cima"],"pecas":[
-  {"id":"balanca","nome":"Balança","malhas":["r_balanca","r_balanca_rasgo"],"sai":[0,0,0]},
-  {"id":"eixo-balanca","nome":"Eixo da balança","malhas":["r_eixo_balanca"],"sai":[0,0,-260]},
-  {"id":"porca-balanca","nome":"Porca do eixo","malhas":["r_porca_balanca"],"sai":[0,0,150]},
-  {"id":"rolamentos-balanca","nome":"Rolamentos da balança","malhas":["r_rolamento_balanca_d","r_rolamento_balanca_e"],"sai":{"r_rolamento_balanca_d":[0,0,75],"r_rolamento_balanca_e":[0,0,-75]},"qtd":2},
-  {"id":"vedadores-balanca","nome":"Vedadores da balança","malhas":["r_vedador_balanca_d","r_vedador_balanca_e"],"sai":{"r_vedador_balanca_d":[0,0,100],"r_vedador_balanca_e":[0,0,-110]},"qtd":2},
-  {"id":"amortecedor","nome":"Amortecedor","malhas":["r_amortecedor","r_amortecedor_corpo","r_rolamento_amortecedor","r_vedador_amortecedor1","r_vedador_amortecedor2","r_coxim_amortecedor"],"sai":[60,190,0]},
-  {"id":"mola","nome":"Mola","malhas":["r_mola"],"sai":[-110,240,0]},
-  {"id":"parafusos-amortecedor","nome":"Parafusos do amortecedor","malhas":["r_paraf_amort_baixo","r_paraf_amort_cima"],"sai":[60,190,-120],"qtd":2}]},
-{"id":"roda-dianteira","nome":"Roda dianteira","resumo":"Pneu, aro, raios e rolamentos","vista":[0.9,0.35,1],"malhas":["r_pneu_diant","r_faixa_pneu_diant_d","r_faixa_pneu_diant_e","r_aro_diant","r_raios_fora","r_raios_dentro","r_niples_fora","r_niples_dentro","r_cubo_diant","r_rolamento_diant_d","r_rolamento_diant_e","r_rolamento_tampa_d","r_rolamento_tampa_e","r_retentor_diant_d","r_retentor_diant_e","r_bucha_diant_d","r_bucha_diant_e","r_espacador_diant","r_eixo_diant","r_porca_eixo","r_camara_diant","r_valvula_tampa","r_fita_diant"],"pecas":[
-  {"id":"pneu","nome":"Pneu","malhas":["r_pneu_diant","r_faixa_pneu_diant_d","r_faixa_pneu_diant_e"],"sai":[0,0,-520]},
-  {"id":"camara","nome":"Câmara de ar","malhas":["r_camara_diant","r_valvula_tampa"],"sai":[0,0,-330]},
-  {"id":"fita","nome":"Fita do aro","malhas":["r_fita_diant"],"sai":[0,0,-190]},
-  {"id":"aro","nome":"Aro, raios e cubo","malhas":["r_aro_diant","r_raios_fora","r_raios_dentro","r_niples_fora","r_niples_dentro","r_cubo_diant"],"sai":[0,0,0]},
-  {"id":"rolamentos","nome":"Rolamentos","malhas":["r_rolamento_diant_d","r_rolamento_diant_e","r_rolamento_tampa_d","r_rolamento_tampa_e"],"sai":[0,0,170],"qtd":2},
-  {"id":"retentores","nome":"Retentores","malhas":["r_retentor_diant_d","r_retentor_diant_e"],"sai":[0,0,250],"qtd":2},
-  {"id":"buchas","nome":"Buchas do eixo","malhas":["r_bucha_diant_d","r_bucha_diant_e"],"sai":[0,0,330],"qtd":2},
-  {"id":"eixo","nome":"Eixo","malhas":["r_eixo_diant"],"sai":[0,0,560]},
-  {"id":"porca","nome":"Porca do eixo","malhas":["r_porca_eixo"],"sai":[0,0,860]}]},
-{"id":"roda-traseira","nome":"Roda traseira","resumo":"Pneu, aro, raios e rolamentos","vista":[-0.9,0.35,-1],"malhas":["r_pneu_tras","r_faixa_pneu_tras_d","r_faixa_pneu_tras_e","r_aro_tras","r_raios_tras","r_niples_tras","r_cubo_tras","r_rolamento_tras_d","r_rolamento_tras_e","r_rolamento_tras_tampa_d","r_rolamento_tras_tampa_e","r_retentor_tras_d","r_retentor_tras_e","r_colar_tras_d","r_colar_tras_e","r_espacador_tras","r_eixo_tras","r_porca_eixo_tras","r_arruela_eixo_tras","r_camara_tras","r_valvula_tampa_tras","r_fita_tras"],"pecas":[
-  {"id":"pneu","nome":"Pneu","malhas":["r_pneu_tras","r_faixa_pneu_tras_d","r_faixa_pneu_tras_e"],"sai":[0,0,520]},
-  {"id":"camara","nome":"Câmara de ar","malhas":["r_camara_tras","r_valvula_tampa_tras"],"sai":[0,0,330]},
-  {"id":"fita","nome":"Fita do aro","malhas":["r_fita_tras"],"sai":[0,0,190]},
-  {"id":"aro","nome":"Aro, raios e cubo","malhas":["r_aro_tras","r_raios_tras","r_niples_tras","r_cubo_tras"],"sai":[0,0,0]},
-  {"id":"rolamentos","nome":"Rolamentos","malhas":["r_rolamento_tras_d","r_rolamento_tras_e","r_rolamento_tras_tampa_d","r_rolamento_tras_tampa_e"],"sai":[0,0,-170],"qtd":2},
-  {"id":"retentores","nome":"Retentores","malhas":["r_retentor_tras_d","r_retentor_tras_e"],"sai":[0,0,-250],"qtd":2},
-  {"id":"buchas","nome":"Buchas do eixo","malhas":["r_colar_tras_d","r_colar_tras_e"],"sai":[0,0,-330],"qtd":2},
-  {"id":"eixo","nome":"Eixo","malhas":["r_eixo_tras"],"sai":[0,0,-560]},
-  {"id":"porca","nome":"Porca e arruela do eixo","malhas":["r_porca_eixo_tras","r_arruela_eixo_tras"],"sai":[0,0,-860]}]}
-]}
+{
+ "partes": [
+  {
+   "id": "freio-dianteiro",
+   "nome": "Freio dianteiro",
+   "resumo": "Disco, pastilhas, pinça e manete",
+   "vista": [
+    1.05,
+    0.52,
+    -1.4
+   ],
+   "malhas": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_rebites_disco",
+    "r_paraf_disco_diant",
+    "r_pinca_diant",
+    "r_sangrador",
+    "r_pinos_pinca",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_flexivel_diant",
+    "r_flexivel_ponta",
+    "r_cilindro_mestre",
+    "r_tampa_mestre",
+    "r_paraf_mestre",
+    "r_manete_freio",
+    "r_pivo_manete_d",
+    "r_capa_manete_d"
+   ],
+   "pecas": [
+    {
+     "id": "manete",
+     "nome": "Manete",
+     "malhas": [
+      "r_manete_freio",
+      "r_pivo_manete_d",
+      "r_capa_manete_d"
+     ],
+     "sai": [
+      499,
+      -530,
+      -346
+     ],
+     "vira": 53,
+     "grupo": "No guidão",
+     "fileira": 2
+    },
+    {
+     "id": "cilindro-mestre",
+     "nome": "Cilindro mestre",
+     "malhas": [
+      "r_cilindro_mestre",
+      "r_tampa_mestre",
+      "r_paraf_mestre"
+     ],
+     "sai": [
+      358,
+      -545,
+      -358
+     ],
+     "grupo": "No guidão",
+     "fileira": 2
+    },
+    {
+     "id": "mangueira",
+     "nome": "Mangueira",
+     "malhas": [
+      "r_flexivel_diant",
+      "r_flexivel_ponta"
+     ],
+     "raio": 4.6,
+     "caminho": [
+      [
+       881,
+       1133,
+       182
+      ],
+      [
+       925,
+       1160,
+       167
+      ],
+      [
+       961,
+       1184,
+       127
+      ],
+      [
+       985,
+       1204,
+       78
+      ],
+      [
+       1000,
+       1214,
+       20
+      ],
+      [
+       1006,
+       1205,
+       -34
+      ],
+      [
+       1006,
+       1177,
+       -80
+      ],
+      [
+       1006,
+       1127,
+       -108
+      ],
+      [
+       1002,
+       1068,
+       -123
+      ],
+      [
+       993,
+       1007,
+       -127
+      ],
+      [
+       994,
+       948,
+       -129
+      ],
+      [
+       1010,
+       894,
+       -130
+      ],
+      [
+       1032,
+       836,
+       -130
+      ],
+      [
+       1056,
+       782,
+       -130
+      ],
+      [
+       1082,
+       724,
+       -128
+      ],
+      [
+       1110,
+       666,
+       -126
+      ],
+      [
+       1136,
+       611,
+       -122
+      ],
+      [
+       1163,
+       554,
+       -118
+      ],
+      [
+       1185,
+       500,
+       -112
+      ],
+      [
+       1202,
+       434,
+       -102
+      ],
+      [
+       1212,
+       376,
+       -90
+      ],
+      [
+       1215,
+       327,
+       -85
+      ]
+     ],
+     "aberto": [
+      [
+       1248,
+       590,
+       -178
+      ],
+      [
+       1227,
+       595,
+       -194
+      ],
+      [
+       1208,
+       599,
+       -209
+      ],
+      [
+       1190,
+       602,
+       -225
+      ],
+      [
+       1174,
+       604,
+       -239
+      ],
+      [
+       1159,
+       604,
+       -254
+      ],
+      [
+       1145,
+       603,
+       -268
+      ],
+      [
+       1133,
+       601,
+       -281
+      ],
+      [
+       1122,
+       598,
+       -293
+      ],
+      [
+       1112,
+       593,
+       -305
+      ],
+      [
+       1104,
+       586,
+       -315
+      ],
+      [
+       1097,
+       578,
+       -325
+      ],
+      [
+       1091,
+       568,
+       -334
+      ],
+      [
+       1087,
+       557,
+       -342
+      ],
+      [
+       1084,
+       544,
+       -348
+      ],
+      [
+       1082,
+       529,
+       -353
+      ],
+      [
+       1081,
+       513,
+       -357
+      ],
+      [
+       1081,
+       495,
+       -360
+      ],
+      [
+       1083,
+       474,
+       -361
+      ],
+      [
+       1086,
+       452,
+       -361
+      ],
+      [
+       1090,
+       428,
+       -359
+      ],
+      [
+       1095,
+       402,
+       -356
+      ]
+     ],
+     "grupo": "No guidão",
+     "fileira": 2
+    },
+    {
+     "id": "disco",
+     "nome": "Disco",
+     "malhas": [
+      "r_disco_diant",
+      "r_miolo_disco_diant",
+      "r_rebites_disco"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "parafusos-disco",
+     "nome": "Parafusos do disco",
+     "malhas": [
+      "r_paraf_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -120
+     ],
+     "qtd": 4,
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha-dentro",
+     "nome": "Pastilha de dentro",
+     "malhas": [
+      "r_pastilha_chapa2",
+      "r_pastilha_massa2"
+     ],
+     "sai": [
+      -30,
+      20,
+      -70
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha-fora",
+     "nome": "Pastilha de fora",
+     "malhas": [
+      "r_pastilha_chapa1",
+      "r_pastilha_massa1"
+     ],
+     "sai": [
+      -50,
+      30,
+      -120
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "suporte-pinca",
+     "nome": "Suporte da pinça",
+     "malhas": [
+      "r_suporte_pinca",
+      "r_paraf_pinca_diant"
+     ],
+     "sai": {
+      "r_suporte_pinca": [
+       -80,
+       50,
+       -190
+      ],
+      "r_paraf_pinca_diant": [
+       -60,
+       50,
+       -250
+      ]
+     },
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinca",
+     "nome": "Pinça",
+     "malhas": [
+      "r_pinca_diant",
+      "r_sangrador"
+     ],
+     "sai": [
+      -120,
+      80,
+      -270
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinos-pinca",
+     "nome": "Pinos da pinça",
+     "malhas": [
+      "r_pinos_pinca"
+     ],
+     "sai": [
+      -130,
+      80,
+      -360
+     ],
+     "qtd": 2,
+     "grupo": "Na roda",
+     "numero": "entre"
+    }
+   ]
+  },
+  {
+   "id": "freio-traseiro",
+   "nome": "Freio traseiro",
+   "resumo": "Disco, pastilhas, pinça e pedal",
+   "vista": [
+    -1.05,
+    0.52,
+    1.4
+   ],
+   "malhas": [
+    "r_disco_tras",
+    "r_miolo_disco_tras",
+    "r_paraf_disco_tras",
+    "r_suporte_pinca_tras",
+    "r_pinca_tras",
+    "r_pinos_pinca_tras",
+    "r_sangrador_tras",
+    "r_pastilha_tras_chapa1",
+    "r_pastilha_tras_massa1",
+    "r_pastilha_tras_chapa2",
+    "r_pastilha_tras_massa2",
+    "r_flexivel_tras",
+    "r_flexivel_tras_ponta",
+    "r_presilha_tras",
+    "r_mestre_tras",
+    "r_fole_mestre_tras",
+    "r_paraf_mestre_tras",
+    "r_haste_mestre_tras",
+    "r_reservatorio_tras",
+    "r_tampa_reservatorio_tras",
+    "r_paraf_reservatorio_tras",
+    "r_mangueira_reservatorio",
+    "r_abracadeira_mangueira",
+    "r_pedal_freio"
+   ],
+   "pecas": [
+    {
+     "id": "pedal",
+     "nome": "Pedal",
+     "malhas": [
+      "r_pedal_freio"
+     ],
+     "sai": [
+      -552,
+      250,
+      -28
+     ],
+     "grupo": "No pedal",
+     "fileira": 2
+    },
+    {
+     "id": "cilindro-mestre",
+     "nome": "Cilindro mestre",
+     "malhas": [
+      "r_mestre_tras",
+      "r_fole_mestre_tras",
+      "r_paraf_mestre_tras",
+      "r_haste_mestre_tras"
+     ],
+     "sai": [
+      -222,
+      214,
+      108
+     ],
+     "grupo": "No pedal",
+     "fileira": 2
+    },
+    {
+     "id": "reservatorio",
+     "nome": "Reservatório",
+     "malhas": [
+      "r_reservatorio_tras",
+      "r_tampa_reservatorio_tras",
+      "r_paraf_reservatorio_tras",
+      "r_mangueira_reservatorio",
+      "r_abracadeira_mangueira"
+     ],
+     "sai": [
+      -5,
+      175,
+      195
+     ],
+     "grupo": "No pedal",
+     "fileira": 2
+    },
+    {
+     "id": "mangueira",
+     "nome": "Mangueira",
+     "malhas": [
+      "r_flexivel_tras",
+      "r_flexivel_tras_ponta",
+      "r_presilha_tras"
+     ],
+     "raio": 4.6,
+     "caminho": [
+      [
+       424,
+       473,
+       107
+      ],
+      [
+       420,
+       464,
+       103
+      ],
+      [
+       412,
+       452,
+       101
+      ],
+      [
+       402,
+       441,
+       100
+      ],
+      [
+       389,
+       430,
+       100
+      ],
+      [
+       374,
+       424,
+       100
+      ],
+      [
+       359,
+       418,
+       100
+      ],
+      [
+       342,
+       413,
+       101
+      ],
+      [
+       324,
+       409,
+       101
+      ],
+      [
+       307,
+       405,
+       102
+      ],
+      [
+       290,
+       401,
+       103
+      ],
+      [
+       272,
+       397,
+       103
+      ],
+      [
+       257,
+       392,
+       104
+      ],
+      [
+       242,
+       389,
+       104
+      ],
+      [
+       227,
+       385,
+       103
+      ],
+      [
+       211,
+       381,
+       103
+      ],
+      [
+       195,
+       379,
+       102
+      ],
+      [
+       180,
+       378,
+       99
+      ],
+      [
+       162,
+       380,
+       96
+      ],
+      [
+       145,
+       385,
+       92
+      ],
+      [
+       129,
+       388,
+       89
+      ],
+      [
+       115,
+       390,
+       86
+      ]
+     ],
+     "aberto": [
+      [
+       210,
+       684,
+       216
+      ],
+      [
+       214,
+       691,
+       220
+      ],
+      [
+       218,
+       696,
+       225
+      ],
+      [
+       222,
+       698,
+       233
+      ],
+      [
+       226,
+       698,
+       241
+      ],
+      [
+       230,
+       695,
+       251
+      ],
+      [
+       234,
+       690,
+       262
+      ],
+      [
+       237,
+       684,
+       274
+      ],
+      [
+       240,
+       675,
+       286
+      ],
+      [
+       243,
+       665,
+       299
+      ],
+      [
+       246,
+       653,
+       312
+      ],
+      [
+       249,
+       639,
+       324
+      ],
+      [
+       252,
+       625,
+       337
+      ],
+      [
+       254,
+       609,
+       349
+      ],
+      [
+       256,
+       591,
+       360
+      ],
+      [
+       258,
+       573,
+       371
+      ],
+      [
+       259,
+       554,
+       381
+      ],
+      [
+       261,
+       535,
+       389
+      ],
+      [
+       262,
+       514,
+       396
+      ],
+      [
+       262,
+       493,
+       401
+      ],
+      [
+       263,
+       472,
+       404
+      ],
+      [
+       263,
+       451,
+       405
+      ]
+     ],
+     "grupo": "No pedal",
+     "fileira": 2
+    },
+    {
+     "id": "disco",
+     "nome": "Disco",
+     "malhas": [
+      "r_disco_tras",
+      "r_miolo_disco_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "parafusos-disco",
+     "nome": "Parafusos do disco",
+     "malhas": [
+      "r_paraf_disco_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      120
+     ],
+     "qtd": 4,
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha-dentro",
+     "nome": "Pastilha de dentro",
+     "malhas": [
+      "r_pastilha_tras_chapa2",
+      "r_pastilha_tras_massa2"
+     ],
+     "sai": [
+      30,
+      20,
+      90
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha-fora",
+     "nome": "Pastilha de fora",
+     "malhas": [
+      "r_pastilha_tras_chapa1",
+      "r_pastilha_tras_massa1"
+     ],
+     "sai": [
+      60,
+      30,
+      150
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "suporte-pinca",
+     "nome": "Suporte da pinça",
+     "malhas": [
+      "r_suporte_pinca_tras"
+     ],
+     "sai": [
+      90,
+      50,
+      215
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinca",
+     "nome": "Pinça",
+     "malhas": [
+      "r_pinca_tras",
+      "r_sangrador_tras"
+     ],
+     "sai": [
+      150,
+      60,
+      320
+     ],
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinos-pinca",
+     "nome": "Pinos da pinça",
+     "malhas": [
+      "r_pinos_pinca_tras"
+     ],
+     "sai": [
+      170,
+      70,
+      430
+     ],
+     "qtd": 2,
+     "grupo": "Na roda",
+     "numero": "entre"
+    }
+   ]
+  },
+  {
+   "id": "relacao",
+   "nome": "Relação",
+   "resumo": "Corrente, coroa e pinhão",
+   "vista": [
+    0.45,
+    0.44,
+    -1
+   ],
+   "malhas": [
+    "r_pinhao",
+    "r_placa_pinhao",
+    "r_coroa",
+    "r_paraf_coroa",
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "pecas": [
+    {
+     "id": "corrente",
+     "nome": "Corrente",
+     "malhas": [
+      "r_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      30
+     ]
+    },
+    {
+     "id": "emenda",
+     "nome": "Emenda da corrente",
+     "malhas": [
+      "r_emenda_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "pinhao",
+     "nome": "Pinhão",
+     "malhas": [
+      "r_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -100
+     ]
+    },
+    {
+     "id": "trava-pinhao",
+     "nome": "Trava do pinhão",
+     "malhas": [
+      "r_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -200
+     ]
+    },
+    {
+     "id": "coroa",
+     "nome": "Coroa",
+     "malhas": [
+      "r_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -120
+     ]
+    },
+    {
+     "id": "parafusos-coroa",
+     "nome": "Parafusos da coroa",
+     "malhas": [
+      "r_paraf_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -260
+     ],
+     "qtd": 6
+    }
+   ]
+  },
+  {
+   "id": "suspensao-dianteira",
+   "nome": "Suspensão dianteira",
+   "resumo": "Bengalas, molas e mesas",
+   "vista": [
+    0.75,
+    0.18,
+    -1
+   ],
+   "malhas": [
+    "r_tubo_bengala_d",
+    "r_bujao_bengala_d",
+    "r_mola_bengala_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_retentor_d",
+    "r_tubo_bengala_e",
+    "r_bujao_bengala_e",
+    "r_mola_bengala_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_retentor_e",
+    "r_mesa_cima",
+    "r_mesa_baixo",
+    "r_coluna_direcao",
+    "r_rolamento_coluna",
+    "r_rolamento_coluna2"
+   ],
+   "pecas": [
+    {
+     "id": "bujao",
+     "nome": "Bujão",
+     "malhas": [
+      "r_bujao_bengala_e"
+     ],
+     "sai": [
+      330,
+      0,
+      -150
+     ]
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola_bengala_e"
+     ],
+     "sai": [
+      330,
+      0,
+      -150
+     ]
+    },
+    {
+     "id": "tubo",
+     "nome": "Tubo interno",
+     "malhas": [
+      "r_tubo_bengala_e"
+     ],
+     "sai": [
+      165,
+      0,
+      -75
+     ]
+    },
+    {
+     "id": "guarda-po",
+     "nome": "Guarda-pó",
+     "malhas": [
+      "r_guarda_po_e"
+     ],
+     "sai": [
+      -26,
+      54,
+      0
+     ]
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de óleo",
+     "malhas": [
+      "r_retentor_e"
+     ],
+     "sai": [
+      -11,
+      23,
+      0
+     ]
+    },
+    {
+     "id": "canela",
+     "nome": "Canela",
+     "malhas": [
+      "r_canela_e"
+     ],
+     "sai": [
+      26,
+      -54,
+      0
+     ]
+    },
+    {
+     "id": "mesa-cima",
+     "nome": "Mesa de cima",
+     "malhas": [
+      "r_mesa_cima"
+     ],
+     "sai": [
+      -39,
+      81,
+      0
+     ]
+    },
+    {
+     "id": "mesa-baixo",
+     "nome": "Mesa de baixo",
+     "malhas": [
+      "r_mesa_baixo",
+      "r_coluna_direcao"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "id": "suspensao-traseira",
+   "nome": "Suspensão traseira",
+   "resumo": "Balança e amortecedor",
+   "vista": [
+    -0.8,
+    0.5,
+    -1
+   ],
+   "malhas": [
+    "r_balanca",
+    "r_balanca_rasgo",
+    "r_eixo_balanca",
+    "r_porca_balanca",
+    "r_bucha_balanca",
+    "r_rolamento_balanca_d",
+    "r_rolamento_balanca_e",
+    "r_vedador_balanca_d",
+    "r_vedador_balanca_e",
+    "r_amortecedor",
+    "r_amortecedor_corpo",
+    "r_mola",
+    "r_coxim_amortecedor",
+    "r_rolamento_amortecedor",
+    "r_vedador_amortecedor1",
+    "r_vedador_amortecedor2",
+    "r_paraf_amort_baixo",
+    "r_paraf_amort_cima"
+   ],
+   "pecas": [
+    {
+     "id": "balanca",
+     "nome": "Balança",
+     "malhas": [
+      "r_balanca",
+      "r_balanca_rasgo"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "eixo-balanca",
+     "nome": "Eixo da balança",
+     "malhas": [
+      "r_eixo_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      -260
+     ]
+    },
+    {
+     "id": "porca-balanca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      150
+     ]
+    },
+    {
+     "id": "rolamentos-balanca",
+     "nome": "Rolamentos da balança",
+     "malhas": [
+      "r_rolamento_balanca_d",
+      "r_rolamento_balanca_e"
+     ],
+     "sai": {
+      "r_rolamento_balanca_d": [
+       0,
+       0,
+       75
+      ],
+      "r_rolamento_balanca_e": [
+       0,
+       0,
+       -75
+      ]
+     },
+     "qtd": 2
+    },
+    {
+     "id": "vedadores-balanca",
+     "nome": "Vedadores da balança",
+     "malhas": [
+      "r_vedador_balanca_d",
+      "r_vedador_balanca_e"
+     ],
+     "sai": {
+      "r_vedador_balanca_d": [
+       0,
+       0,
+       100
+      ],
+      "r_vedador_balanca_e": [
+       0,
+       0,
+       -110
+      ]
+     },
+     "qtd": 2
+    },
+    {
+     "id": "amortecedor",
+     "nome": "Amortecedor",
+     "malhas": [
+      "r_amortecedor",
+      "r_amortecedor_corpo",
+      "r_rolamento_amortecedor",
+      "r_vedador_amortecedor1",
+      "r_vedador_amortecedor2",
+      "r_coxim_amortecedor"
+     ],
+     "sai": [
+      60,
+      190,
+      0
+     ]
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola"
+     ],
+     "sai": [
+      -110,
+      240,
+      0
+     ]
+    },
+    {
+     "id": "parafusos-amortecedor",
+     "nome": "Parafusos do amortecedor",
+     "malhas": [
+      "r_paraf_amort_baixo",
+      "r_paraf_amort_cima"
+     ],
+     "sai": [
+      60,
+      190,
+      -120
+     ],
+     "qtd": 2
+    }
+   ]
+  },
+  {
+   "id": "roda-dianteira",
+   "nome": "Roda dianteira",
+   "resumo": "Pneu, aro, raios e rolamentos",
+   "vista": [
+    0.9,
+    0.35,
+    1
+   ],
+   "malhas": [
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_aro_diant",
+    "r_raios_fora",
+    "r_raios_dentro",
+    "r_niples_fora",
+    "r_niples_dentro",
+    "r_cubo_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_d",
+    "r_rolamento_tampa_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_espacador_diant",
+    "r_eixo_diant",
+    "r_porca_eixo",
+    "r_camara_diant",
+    "r_valvula_tampa",
+    "r_fita_diant"
+   ],
+   "pecas": [
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_diant",
+      "r_faixa_pneu_diant_d",
+      "r_faixa_pneu_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -520
+     ]
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_diant",
+      "r_valvula_tampa"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ]
+    },
+    {
+     "id": "fita",
+     "nome": "Fita do aro",
+     "malhas": [
+      "r_fita_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -190
+     ]
+    },
+    {
+     "id": "aro",
+     "nome": "Aro, raios e cubo",
+     "malhas": [
+      "r_aro_diant",
+      "r_raios_fora",
+      "r_raios_dentro",
+      "r_niples_fora",
+      "r_niples_dentro",
+      "r_cubo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "rolamentos",
+     "nome": "Rolamentos",
+     "malhas": [
+      "r_rolamento_diant_d",
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_d",
+      "r_rolamento_tampa_e"
+     ],
+     "sai": [
+      0,
+      0,
+      170
+     ],
+     "qtd": 2
+    },
+    {
+     "id": "retentores",
+     "nome": "Retentores",
+     "malhas": [
+      "r_retentor_diant_d",
+      "r_retentor_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      250
+     ],
+     "qtd": 2
+    },
+    {
+     "id": "buchas",
+     "nome": "Buchas do eixo",
+     "malhas": [
+      "r_bucha_diant_d",
+      "r_bucha_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "qtd": 2
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo",
+     "malhas": [
+      "r_eixo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ]
+    },
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo"
+     ],
+     "sai": [
+      0,
+      0,
+      860
+     ]
+    }
+   ]
+  },
+  {
+   "id": "roda-traseira",
+   "nome": "Roda traseira",
+   "resumo": "Pneu, aro, raios e rolamentos",
+   "vista": [
+    -0.9,
+    0.35,
+    -1
+   ],
+   "malhas": [
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_aro_tras",
+    "r_raios_tras",
+    "r_niples_tras",
+    "r_cubo_tras",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_tampa_e",
+    "r_retentor_tras_d",
+    "r_retentor_tras_e",
+    "r_colar_tras_d",
+    "r_colar_tras_e",
+    "r_espacador_tras",
+    "r_eixo_tras",
+    "r_porca_eixo_tras",
+    "r_arruela_eixo_tras",
+    "r_camara_tras",
+    "r_valvula_tampa_tras",
+    "r_fita_tras"
+   ],
+   "pecas": [
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_tras",
+      "r_faixa_pneu_tras_d",
+      "r_faixa_pneu_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      520
+     ]
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_tras",
+      "r_valvula_tampa_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ]
+    },
+    {
+     "id": "fita",
+     "nome": "Fita do aro",
+     "malhas": [
+      "r_fita_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      190
+     ]
+    },
+    {
+     "id": "aro",
+     "nome": "Aro, raios e cubo",
+     "malhas": [
+      "r_aro_tras",
+      "r_raios_tras",
+      "r_niples_tras",
+      "r_cubo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "id": "rolamentos",
+     "nome": "Rolamentos",
+     "malhas": [
+      "r_rolamento_tras_d",
+      "r_rolamento_tras_e",
+      "r_rolamento_tras_tampa_d",
+      "r_rolamento_tras_tampa_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -170
+     ],
+     "qtd": 2
+    },
+    {
+     "id": "retentores",
+     "nome": "Retentores",
+     "malhas": [
+      "r_retentor_tras_d",
+      "r_retentor_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -250
+     ],
+     "qtd": 2
+    },
+    {
+     "id": "buchas",
+     "nome": "Buchas do eixo",
+     "malhas": [
+      "r_colar_tras_d",
+      "r_colar_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "qtd": 2
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo",
+     "malhas": [
+      "r_eixo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -560
+     ]
+    },
+    {
+     "id": "porca",
+     "nome": "Porca e arruela do eixo",
+     "malhas": [
+      "r_porca_eixo_tras",
+      "r_arruela_eixo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -860
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -43,10 +43,23 @@ function monta(modelo,dados){
     const m=new T.Mesh(g,/^base/.test(d.id)?BRANCO:material(d.mat));m.name=d.id;
     if(/^faixa_/.test(d.mat)){const k=/tras$/.test(d.mat)?'tras':'diant';m.material=veste(new T.MeshPhysicalMaterial({map:faixa(pneus[k]||''),roughness:.8,side:T.DoubleSide}))}
     m.userData={cor:m.material,gasta:/__gasta$/.test(d.id)};m.visible=!m.userData.gasta;moto.add(m);if(/^base/.test(d.id))base.push(m);else malhas.set(d.id,m)}
-  partes=dados.partes;for(const p of partes)for(const n of p.malhas)if(!deQuem.has(n))deQuem.set(n,p.id);
+  partes=dados.partes;
+  /* Mangueira: com a parte montada vale a malha do modelo; ao abrir, um tubo que vai do caminho de verdade até a curva entre as duas fileiras */
+  for(const p of partes)for(const x of p.pecas)if(x.caminho){const n='tubo_'+p.id+'_'+x.id,m=new T.Mesh(new T.BufferGeometry(),material('borracha'));m.name=n;m.userData={cor:m.material,tubo:x};m.visible=false;poeTubo(m,1);moto.add(m);malhas.set(n,m);x.malhas.push(n);p.malhas.push(n)}
+  for(const p of partes)for(const n of p.malhas)if(!deQuem.has(n))deQuem.set(n,p.id);
   /* o que não é de nenhuma parte também é resto da moto */
   for(const [n,m] of malhas)if(!deQuem.has(n)&&!m.userData.gasta){m.userData.cor=BRANCO;base.push(m);malhas.delete(n)}
   if(modelo.chao)poeChao(modelo.chao,le);moto.updateMatrixWorld(true)}
+/* t: 0 = no lugar, 1 = aberta */
+const LADOS=10;
+function poeTubo(m,t){const {caminho:a,aberto:b,raio:R}=m.userData.tubo,C=a.map((p,i)=>new V((p[0]+(b[i][0]-p[0])*t-678)/1000,(p[1]+(b[i][1]-p[1])*t)/1000,(p[2]+(b[i][2]-p[2])*t)/1000));
+  /* curva suave pelos pontos */
+  const L=[];for(let i=0;i<C.length-1;i++){const p0=C[i-1]||C[i],p1=C[i],p2=C[i+1],p3=C[i+2]||p2;for(let k=0;k<4;k++){const u=k/4,f=(q,w,e,r)=>.5*(2*w+(e-q)*u+(2*q-5*w+4*e-r)*u*u+(3*w-q-3*e+r)*u**3);L.push(new V(f(p0.x,p1.x,p2.x,p3.x),f(p0.y,p1.y,p2.y,p3.y),f(p0.z,p1.z,p2.z,p3.z)))}}L.push(C.at(-1));
+  const n=L.length,pos=new Float32Array(n*LADOS*3),nor=new Float32Array(n*LADOS*3),luz=new Float32Array(n*LADOS).fill(1),x=new V(),y=new V(),d=new V();let lado=null;
+  L.forEach((p,i)=>{d.copy(L[Math.min(n-1,i+1)]).sub(L[Math.max(0,i-1)]).normalize();if(!lado)lado=new V(d.y,-d.x,.01).normalize();x.copy(lado).addScaledVector(d,-lado.dot(d)).normalize();lado.copy(x);y.crossVectors(d,x);const r=R/1000*(i<3||i>n-4?1.5:1);
+    for(let k=0;k<LADOS;k++){const a=k/LADOS*Math.PI*2,c=Math.cos(a),s=Math.sin(a),o=(i*LADOS+k)*3;for(const [e,q] of [[0,'x'],[1,'y'],[2,'z']]){nor[o+e]=x[q]*c+y[q]*s;pos[o+e]=p[q]+nor[o+e]*r}}});
+  const g=m.geometry;if(!g.index){const I=[];for(let i=0;i<n-1;i++)for(let k=0;k<LADOS;k++){const a=i*LADOS+k,b=i*LADOS+(k+1)%LADOS;I.push(a,b,a+LADOS,b,b+LADOS,a+LADOS)}g.setIndex(I);g.setAttribute('luz',new T.BufferAttribute(luz,1))}
+  g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.computeBoundingBox();g.computeBoundingSphere()}
 let chao=null;
 /* Sombra da moto no chão, já calculada */
 function poeChao(c,le){const s=le(c.d,c.w*c.h,1,Uint8Array),d=new Uint8Array(s.length*4);for(let i=0;i<s.length;i++)d[i*4+3]=s[i];const t=new T.DataTexture(d,c.w,c.h);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;
@@ -57,12 +70,15 @@ function poeChao(c,le){const s=le(c.d,c.w*c.h,1,Uint8Array),d=new Uint8Array(s.l
 const est={parte:null,peca:null,realce:null,abre:0,alvo:0};let pede=true,anda=null,quieto=0;
 const parteDe=id=>partes.find(p=>p.id===id),zero=new V();
 const saiDe=(p,n)=>{const s=Array.isArray(p.sai)?p.sai:p.sai?.[n];return s?new V(...s).divideScalar(1000):zero};
+/* A peça que ficaria de ponta para quem olha vira um pouco ao abrir: vira = graus em volta da vertical, no meio da primeira malha dela */
+const eixoY=new V(0,1,0),centro=p=>p.centro||(p.centro=malhas.get(p.malhas[0]).geometry.boundingBox.getCenter(new V()));
+const virada=(p,q,k)=>{const c=centro(p);return q.clone().sub(c).applyAxisAngle(eixoY,p.vira*k*Math.PI/180).add(c)};
 /* Cada peça sai na sua vez: a de ordem maior começa um pouco depois */
 const quanto=(p,parte,t)=>{const o=parte.pecas.map(x=>x.ordem||1),max=Math.max(...o),atraso=max>1?.35*((p.ordem||1)-1)/(max-1):0,k=Math.min(1,Math.max(0,(t-atraso)/(max>1?.65:1)));return k*k*(3-2*k)};
 function poe(){const parte=parteDe(est.parte);
   for(const m of base){m.visible=!parte;m.material=BRANCO}if(chao)chao.visible=!parte;SOLTA.value=parte?Math.min(1,.55+est.abre):0;
-  for(const [n,m] of malhas){m.position.set(0,0,0);m.visible=!m.userData.gasta&&!parte;m.material=est.realce&&!parteDe(est.realce).malhas.includes(n)?BRANCO:m.userData.cor}
-  if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);m.position.copy(saiDe(p,n)).multiplyScalar(quanto(p,parte,est.abre));m.material=est.peca===p.id?VERMELHO:m.userData.cor}
+  for(const [n,m] of malhas){m.position.set(0,0,0);m.rotation.y=0;m.visible=!m.userData.gasta&&!m.userData.tubo&&!parte;m.material=est.realce&&!parteDe(est.realce).malhas.includes(n)?BRANCO:m.userData.cor}
+  if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id?VERMELHO:m.userData.cor}
   moto.updateMatrixWorld(true);pede=true}
 const mostra=(parte,peca=null)=>{if(est.parte!==parte){est.parte=parte;est.abre=est.alvo=0;est.realce=null}est.peca=peca;poe()};
 const abre=(t,ja)=>{est.alvo=t;if(ja||menosMovimento.matches){est.abre=t;poe()}pede=true};
@@ -72,8 +88,8 @@ const realca=id=>{if(est.realce!==id){est.realce=id;poe()}};
 /* Alguns pontos de cada malha bastam para saber o que cabe na tela */
 const amostra=m=>{if(!m.userData.pts){const a=m.geometry.attributes.position,n=a.count,q=Math.max(1,Math.floor(n/60)),b=m.geometry.boundingBox,l=[];for(let i=0;i<n;i+=q)l.push(new V().fromBufferAttribute(a,i));for(let e=0;e<3;e++)for(const s of ['min','max']){let mel=0,d=1e9;for(let i=0;i<n;i++){const k=Math.abs(a.getComponent(i,e)-b[s].getComponent(e));if(k<d){d=k;mel=i}}l.push(new V().fromBufferAttribute(a,mel))}m.userData.pts=l}return m.userData.pts};
 /* Pontos do que vai ficar à vista com a parte toda aberta (ou a moto inteira) */
-const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...malhas.values()].filter(m=>!m.userData.gasta).flatMap(amostra);
-  return parte.pecas.flatMap(p=>p.malhas.flatMap(n=>{const m=malhas.get(n);if(!m)return [];const s=saiDe(p,n);return [...amostra(m),...amostra(m).map(q=>q.clone().add(s))]}))};
+const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...malhas.values()].filter(m=>!m.userData.gasta&&!m.userData.tubo).flatMap(amostra);
+  return parte.pecas.flatMap(p=>p.malhas.flatMap(n=>{const m=malhas.get(n);if(!m||p.caminho&&!m.userData.tubo)return [];const s=saiDe(p,n);/* a fileira de cima vem de longe: vale só o lugar em que ela para */return [...(p.fileira?[]:amostra(m)),...amostra(m).map(q=>(p.vira?virada(p,q,1):q.clone()).add(s))]}))};
 /* margens: o que o palco tem por cima do 3D, em pontos da tela */
 function enquadra({rapido=false,margens=[24,24,24,24],dir}={}){
   const parte=parteDe(est.parte),W=palco.clientWidth,H=palco.clientHeight,P=pontos(),d=new V(...(dir||parte?.vista||VISTA)).normalize();if(!P.length||!W)return;
@@ -86,14 +102,17 @@ function enquadra({rapido=false,margens=[24,24,24,24],dir}={}){
   if(rapido||menosMovimento.matches){cam.position.copy(para);orb.target.copy(alvo);orb.update();anda=null}else anda={t:0,de:cam.position.clone(),para,a:orb.target.clone(),alvo};pede=true}
 const VISTA=[2.4,.82,-3];
 
-/* ---------- Números: um ponto da peça que se vê, o mais perto possível do meio dela ---------- */
+/* ---------- Números: onde cada peça está na tela ---------- */
 const raio=new T.Raycaster(),tmp=new V();raio.firstHitOnly=true;
 const visiveis=()=>[...malhas.values()].filter(m=>m.visible);
+/* pts = alguns pontos da peça na tela; meio = um ponto dela que se vê, o mais perto possível do centro */
 function numeros(){const parte=parteDe(est.parte);if(!parte)return [];const W=palco.clientWidth,H=palco.clientHeight,V2=new T.Vector2(),vis=visiveis();
-  return parte.pecas.map(p=>{const ms=p.malhas.map(n=>malhas.get(n)).filter(m=>m?.visible);if(!ms.length)return null;const c=new T.Box3();ms.forEach(m=>c.expandByObject(m));const meio=c.getCenter(new V()).project(cam);
-    const l=ms.flatMap(m=>amostra(m).map(q=>{const w=q.clone().applyMatrix4(m.matrixWorld),s=w.clone().project(cam);return {m,s,d:Math.hypot((s.x-meio.x)*W,(s.y-meio.y)*H)+(s.y<meio.y?120:0)}})).sort((a,b)=>a.d-b.d);let o=l[0];
-    for(const k of l.slice(0,24)){raio.setFromCamera(V2.set(k.s.x,k.s.y),cam);const h=raio.intersectObjects(vis,false)[0];if(!h||ms.includes(h.object)){o=k;break}}
-    return {id:p.id,x:(o.s.x+1)/2*W,y:(1-o.s.y)/2*H}}).filter(Boolean)}
+  return parte.pecas.map(p=>{const ms=p.malhas.map(n=>malhas.get(n)).filter(m=>m?.visible);if(!ms.length)return null;
+    const pts=ms.flatMap(m=>amostra(m).map(q=>{const s=q.clone().applyMatrix4(m.matrixWorld).project(cam);return {x:(s.x+1)/2*W,y:(1-s.y)/2*H,s,m}})),xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2;
+    /* na peça em forma de anel, melhor o lado de cima */
+    const l=[...pts].sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)+(a.y>cy?120:0)-Math.hypot(b.x-cx,b.y-cy)-(b.y>cy?120:0));let o=l[0];
+    if(Math.min(x1-x0,y1-y0)>=48)for(const k of l.slice(0,24)){raio.setFromCamera(V2.set(k.s.x,k.s.y),cam);const h=raio.intersectObjects(vis,false)[0];if(!h||ms.includes(h.object)){o=k;break}}
+    return {id:p.id,entre:p.numero==='entre',pts,x0,x1,y0,y1,meio:o}}).filter(Boolean)}
 
 /* ---------- Toque ---------- */
 function acerta(px,py){const r=tela.getBoundingClientRect(),W=r.width,H=r.height,v=new T.Vector2(),parte=parteDe(est.parte),lista=[...visiveis(),...(parte?[]:base)];
