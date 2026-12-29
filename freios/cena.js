@@ -137,6 +137,8 @@ function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;for(const
   for(const n of parte?.fundo||(parte?[]:['r_caixa_quadro'])){const m=malhas.get(n);if(m){m.visible=true;m.material=especial(BRANCO,'fantasma')}}
   if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id?VERMELHO:m.userData.cor}
   moto.updateMatrixWorld(true);pede=true}
+/* duas rodas para a mesma moto: a que não foi escolhida sai da lista de malhas, e volta quando for */
+const guardadas=new Map(),versao=fora=>{mov.sai();for(const [n,m] of guardadas)malhas.set(n,m);guardadas.clear();for(const n of fora){const m=malhas.get(n);if(m){m.visible=false;malhas.delete(n);guardadas.set(n,m)}}};
 const mostra=(parte,peca=null,modo='pecas',qual=null)=>{if(est.parte!==parte||est.modo!==modo||par!==qual){par=qual;mov.sai();est.parte=parte;est.modo=modo;est.abre=est.alvo=0;est.realce=null;if(modo==='funciona')mov.entra(parteDe(parte),movimento)}est.peca=peca;poe()};
 const abre=(t,ja)=>{est.alvo=t;if(ja||menosMovimento.matches){est.abre=t;poe()}pede=true};
 const realca=id=>{if(est.realce!==id){est.realce=id;poe()}};
@@ -199,4 +201,4 @@ function passo(agora){requestAnimationFrame(passo);const dt=Math.min(.05,(agora-
   if(orb.update())mexe=true;if(vivo)pede=true;
   if(mexe||pede){pede=false;quieto=0;cam.updateMatrixWorld();desenha();aoMexer(false)}else if(quieto<4&&++quieto===4)aoMexer(true)}
 new ResizeObserver(()=>{tamanho()}).observe(palco);tamanho();requestAnimationFrame(passo);
-return {get longe(){return longe},get calmo(){return menosMovimento.matches},get solto(){return !anda},mov,aponta,medida,trena,monta,montaModelos,get temModelos(){return extras.size>0},mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};
+return {get longe(){return longe},get calmo(){return menosMovimento.matches},get solto(){return !anda},mov,aponta,medida,trena,monta,montaModelos,get temModelos(){return extras.size>0},mostra,versao,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};

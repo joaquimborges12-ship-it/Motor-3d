@@ -109,6 +109,10 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}
 dt{color:var(--tinta2)}
 dd{font-weight:600;text-align:right}
 dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--tinta2)}
+/* Liga leve ou raios, embaixo do nome da roda */
+.rodas{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:-8px}
+.rodas button{min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:15px;font-weight:500}
+.rodas button[aria-pressed=true]{color:var(--tinta);font-weight:600;background:linear-gradient(var(--destaque),var(--destaque)) 0 calc(100% - 8px)/100% 2px no-repeat}
 .versao{margin-top:-6px;font-size:14.5px;color:var(--tinta2)}
 .versao summary{display:inline-block;padding:8px 0;margin:-8px 0;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:4px}
 .versao summary::-webkit-details-marker{display:none}
