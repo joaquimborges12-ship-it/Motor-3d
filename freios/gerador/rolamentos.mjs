@@ -46,6 +46,7 @@ DADOS['cg150-titan-2004']=DADOS['cg150-titan-2004-ks']=t150(K53+' (2009 e 2010)'
 DADOS['cg150-titan-2011']=t150(K53,K14+' (2011 a 2013)');DADOS['cg150-titan-2015']=t150(K53,KT);
 DADOS['cg160-titan-2016']=tit(K55+' (2018 a 2021)',KT,RIF,RIF);DADOS['cg160-titan-2022']=tit(K55,KT,RIF,RIF);
 DADOS['cg160-titan-2025']=tit(K55,KT,RIF,RIF,'Confira pelo chassi');
+for(const i of ['fan-2016-semcbs','fan-2016','fan-2022','fan-2025','start-2016-semcbs','start-2016','start-2022','start-2025'])DADOS['cg160-'+i]=tit(undefined,undefined,RIF,RIF);
 /* Titan 150 e 160, atrás: direito do cubo, esquerdo do cubo e do suporte da coroa. bocas(): abre os alojamentos do contorno do cubo para esses tamanhos */
 export const ROLT=[6302,6202,6004];
 export const bocas=(pf,[d,e]=ROLT)=>pf.map(([r,z])=>{const gd=TAM[d][1]>20;if(r===18.6)return z>-15?[TAM[d][1]+.1,z===2&&gd?2.8:z]:[TAM[e][1]+.1,z];if(gd){if(r===11&&z===1)return [11,1.8];if(r===22&&z===17)return [24.4,17];if(r===25&&z===14)return [27.4,14];if(r===27&&z===-6)return [29,-6]}return [r,z]});

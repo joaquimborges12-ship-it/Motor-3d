@@ -65,7 +65,7 @@ inclui('cg150-titan-2015',comRaios(de2015));
 /* ================= 2011 a 2014: sem freio combinado, pinça de alumínio de dois êmbolos, roda EX de seis raios ================= */
 const P0='Manual do proprietário Honda CG 150 Titan 2013',N0=', de 2013. Confira o do ano da moto.',RECUSA=/cbs|equalizador|mola_retardo/;
 const espelhada=m=>({...m,malhas:Object.fromEntries(Object.entries(m.malhas).map(([k,q])=>[k,{...q,forma:q.forma[0],espelha:true}]))});
-const de2011={...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014',anos:[2011,2014],disco:GR,
+export const de2011={...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014',anos:[2011,2014],disco:GR,
  aviso:'O desenho mostra a moto de 2011 a 2013. A de 2014 tem carenagem nova, painel digital sem cabo na roda, e a roda de liga dela tem cinco raios duplos. A EX tem roda de liga e a ESD tem roda de raios: escolha na roda. Até 2014 o pedal só freia a roda de trás: freio combinado é da 2015.',
  pastilhas:[{id:'kpp',parte:'freio_dianteiro',nome:'Dianteira',versao:'Titan 150 com disco, pinça de dois êmbolos',anos:'2009 a 2014',codigos:[{codigo:'H0645-KPP-902',anos:'2009 a 2014'}],medida:'',diferenca:'É comprida e tem três sulcos. As duas do jogo são diferentes: uma termina em garfo e a outra em ponta reta. A de 2004 a 2008 é quadrada, com dois furos. A de 2015, do freio combinado, também é outra.',fonte:'Código: Moto Clube Honda. Forma: fotos da peça',montada:true,malhas:par('kpp','kpp_garfo','kpp_ponta')}],
  partes(partes,a){de2015.partes(partes,a);const {p,v,z,X}=a;
