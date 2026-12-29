@@ -32,9 +32,9 @@ function espelho(cam,anc,F0,topo,wp,marca,{semVeloc,dois}={}){
   {const u=[Math.cos(marca),Math.sin(marca)],n=[-u[1],u[0]];m.junta(placa([[21.6,0],[26.4,-3],[26.4,3]].map(([k,q])=>[cam[0]+u[0]*k+n[0]*q,cam[1]+u[1]*k+n[1]*q,1]),48,56.2,{ch:.4}))}
   return m}
 /* maos: {pivo do manete, entra: ponto onde o cabo entra no suporte, sai: direção de saída}; caminho: por onde o cabo sobe, da orelha do espelho ao guidão */
-export function freiosTitanKS({D,T,F,fixa,maos,caminho,veloc,chapa125=false,des=0,pino,bat,semVeloc=false,dois}){
+export function freiosTitanKS({D,T,F,fixa,maos,caminho,veloc,chapa125=false,des=0,pino,bat,semVeloc=false,dois,equaliza=false}){
   if(pino)PINO=pino;if(bat)BAT=bat;/* des: quanto o conjunto chega mais para fora, em mm (Biz: negativo, porque a bengala é mais para dentro) */
-  const base=freiosTitan({D,T,F,fixa,cbs:false,c125:chapa125}),out=base.pecas.filter(p=>!FRENTE.test(p[0])),r1=p=>p.map(x=>Math.round(x*10)/10);
+  const base=freiosTitan({D,T,F,fixa,cbs:equaliza?'cabo':false,c125:chapa125}),out=base.pecas.filter(p=>!FRENTE.test(p[0])),r1=p=>p.map(x=>Math.round(x*10)/10);
   const P=([x,y,w])=>[D[0]+x,D[1]+y,-w-des],add=(id,mat,m,a=34)=>out.push(['r_'+id,mat,m,a]),addW=(id,mat,m,a)=>{m.move(P);m.t=m.t.map(([p,q,r])=>[p,r,q]);add(id,mat,m,a)};
   const SETA=80,GR=-10.2,td=tambor({centro:[0,0,0],s:-1,id:'diant',a:CAMG,hw:52.4,wCentro:57.6,garfo:-9,pino:PINO.map(x=>x/K),graus:GR,retorno:true,seta:SETA,frente:true,encaixe:116,veloc:[[-20,20,45],[-46,14,50]],batenteCabo:[-36,-74]}),poe=p=>[D[0]+p[0]*K,D[1]+p[1]*K,p[2]-DW-des];
   for(const [id,mat,m,a] of td.pecas)if(id!=='r_espelho_freio_diant')out.push([id,mat,m.move(poe),a]);

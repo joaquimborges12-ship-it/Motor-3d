@@ -16,9 +16,9 @@ export function barra(pts,larg,esp){const l=linhaDoMeio(pts,46),m=new Malha(),n=
 export const LIMITA=[19.7,-92.9];/* furo da orelha do espelho da 125, a partir do eixo */
 export const ZD=56;/* meio do disco */
 const CBSX=/cbs|equalizador|mola_retardo/;
-/* cbs:false = o pedal só puxa a vareta do tambor, sem equalizador nem cilindro */
+/* cbs:'cabo' = o equalizador puxa um cabo em vez de empurrar o cilindro (Start de 2018 a 2024). cbs:false = o pedal só puxa a vareta do tambor, sem equalizador nem cilindro */
 export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true,c125=false}){
-  const out=[],add=(id,mat,m,a)=>{if(cbs||!CBSX.test(id))out.push(['r_'+id,mat,m,a])};
+  const out=[],add=(id,mat,m,a)=>{if(cbs===true||!CBSX.test(id)||(cbs==='cabo'&&/equalizador|mola_retardo|cabo_cbs/.test(id)))out.push(['r_'+id,mat,m,a])};
   /* ---------- Pinça: da posição da Bros (esquerda) para a da Titan (direita) ---------- */
   const e1=[Math.cos(ap),Math.sin(ap),0],e2=[-e1[1],e1[0],0],K=(r,q,z)=>[D[0]+e1[0]*r+e2[0]*q,D[1]+e1[1]*r+e2[1]*q,ZD-54-z],X=p=>{const x=p[0]-CB[0],y=p[1]-CB[1];return K(x*er[0]+y*er[1],x*es[0]+y*es[1],p[2])},naK=m=>vira(m.move(p=>K(...p))),V=(r,q,z)=>uni(sub(K(r,q,z),K(0,0,0)));
   const B=freioDianteiro({forma,meio:menor}),M0=lm([0,0,0]),OFF=sub([886,1055,184],M0),G=p=>soma(p,OFF,1);
@@ -67,6 +67,11 @@ export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true,c125=
     const g=nx(R0,S),Lq=Math.hypot(S[0]-R0[0],S[1]-R0[1]);add('equalizador','zinco',certo(chapa(contorno([[-8.6,0],[-6,-6.6],[2,-8.6],[Lq*.5,-10.6],[Lq-2,-8.6],[Lq+6,-6.6],[Lq+8.6,0],[Lq+6,6.6],[Lq-2,8.6],[Lq*.5,10.6],[2,8.6],[-6,6.6]],3).map(g),[circulo(...E,5.3,22),circulo(...S,4.1,18),circulo(...R0,4.1,18)],ze-2.6,ze+2.6)),34);
     add('cupilha_equalizador','zinco',cupilha([...E,ze+5.6],[0,1,0],11),60);
     add('mola_retardo','mola_aco',J(mola([346,410,ze+6],[412,403,ze+6],5.4,1.3,13),tubo([[412,403,ze+6],[420,402,ze+6],[428,402,ze+5],[432,402,ze+4]],1.3,{lados:7}),tubo([[346,410,ze+6],[337,411,ze+6],[332,415,ze+5]],1.3,{lados:7})),60)}
+  if(cbs==='cabo'){/* ponta do cabo do freio combinado: olhal no pino de cima do equalizador, puxado para trás; a capa apoia numa aba do suporte do pedal (suplemento 2018, 7-28) */
+    const a=[S[0],S[1],ze-7],b=[352,407,ze-7],x=uni(sub(a,b));add('ponta_cabo_cbs_pedal','aco_escovado',J(certo(torno([...S,ze-10.4],Zd,[[4.2,0],[8,0],[8,5.6],[4.2,5.6],[4.2,0]],28)),cil([...S,ze-11],[...S,ze+6],4,18),cil(soma(a,x,-7),soma(a,x,-30),3,16),cil(soma(a,x,-30),soma(b,x,-12),1.3,10)),40);
+    add('cupilha_cabo_cbs','zinco',cupilha([...S,ze-9],[0,1,0],10),60);
+    add('apoio_cabo_cbs','fundido_liso',J(certo(torno(soma(b,x,-8),x,[[5.6,0],[9.4,0],[9.4,9],[5.6,9],[5.6,0]],32)),placa(contorno([[b[0]-10,b[1]+6],[b[0]+3,b[1]+6],[b[0]+4,b[1]+16],[b[0]-11,b[1]+16]],3),b[2]-5,b[2]+5,{ch:1.6}),placa(contorno([[b[0]-11,b[1]+13],[b[0]+4,b[1]+13],[b[0]+6,b[1]+25],[b[0]-13,b[1]+25]],3),b[2]-5,b[2]+30,{ch:1.6})),34);
+    add('terminal_cabo_cbs_pedal','zinco',torno(soma(b,x,10),x.map(q=>-q),[[1.6,0],[5,0],[5.4,.6],[5.4,20],[7.4,20.6],[7.4,26],[5.8,27],[5.8,44],[1.6,44],[1.6,0]],28),34)}
   /* vareta: rosca e porca atrás, ponta dobrada presa no equalizador */
   const pr=[T[0]+PINO[0],T[1]+PINO[1],tt.wp],fr=[...R0,ze-7],d=uni(sub(fr,pr));
   add('vareta','zinco',J(cil(soma(pr,d,-32),soma(fr,d,-12),3.1,16),...Array.from({length:14},(_,i)=>torno(soma(pr,d,-32+i*1.8),d,[[2.9,0],[3.5,.9],[2.9,1.8]],14)),torno(soma(pr,d,92),d,[[3.1,0],[5.4,.4],[5.4,2],[3.1,2.4]],20),tubo([soma(fr,d,-14),soma(fr,d,-6),[fr[0]-1,fr[1],fr[2]+2],[...R0,fr[2]+7],[...R0,ze+12]],3.5,{lados:16,passo:2})),40);
@@ -108,5 +113,5 @@ export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true,c125=
     pedal:{malhas:['r_pedal_freio','r_trava_pedal'],pivo:r1([...Vp,zp]),eixo:[0,0,1],graus:+(-Math.asin(meio/Lp)*180/Math.PI).toFixed(1),
       haste:{malhas:['r_vareta','r_mola_vareta','r_porca_regulagem_tras','r_cupilha_vareta','r_pino_conexao_tras'],anda:f2x([anda*d[0],anda*d[1],0])},...(cbs?{
       equalizador:{malhas:['r_equalizador','r_cupilha_equalizador'],pivo:r1([...E,ze]),eixo:[0,0,1],graus:+(Math.asin((anda-sobe)/Math.hypot(S[0]-R0[0],S[1]-R0[1]))*180/Math.PI).toFixed(1),anda:f2x([meio,0,0])},
-      mestre:{malhas:['r_haste_mestre_cbs','r_embolo_mestre_cbs','r_copo_mestre_cbs'],anda:f2x(u.map(x=>x*sobe))}}:{})}};
+      ...(cbs==='cabo'?{cabo:{malhas:['r_ponta_cabo_cbs_pedal','r_cupilha_cabo_cbs'],anda:[sobe,0,0]}}:{mestre:{malhas:['r_haste_mestre_cbs','r_embolo_mestre_cbs','r_copo_mestre_cbs'],anda:f2x(u.map(x=>x*sobe))}})}:{})}};
 }

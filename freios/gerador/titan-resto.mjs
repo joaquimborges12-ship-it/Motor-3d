@@ -88,7 +88,7 @@ export function restoTitan(c){
   /* ================= Garfo ================= */
   const ACHA=p=>{const d=[p[0]-fa[0],p[1]-fa[1]];return [d[0]*fd[0]+d[1]*fd[1],d[0]*fn[0]+d[1]*fn[1]]},[ta,oa]=ACHA(D),rt=c.rt||15.5,re=rt+5;
   const nav=(pts,z,a,b,ch=1.4,passo=3)=>placa(contorno(pts,passo),Math.min(a,b),Math.max(a,b),{ch}).move(p=>{const u=F(p[0],p[1]);return [u[0],u[1],z+p[2]]});
-  for(const q of LD){const z=ZG*q,l=q>0?'_d':'_e',em=t=>F(t,0,z),ad=(id,mat,m,a)=>add(id+l,mat,m,a),mec=q<0||!c.sff;/* SFF, 2018 em diante: na moto com disco a mola fica na esquerda e a direita, da pinça, só tem óleo e ar (suplemento 7-7 e 7-17, e catálogo) */
+  for(const q of LD){const z=ZG*q,l=q>0?'_d':'_e',em=t=>F(t,0,z),ad=(id,mat,m,a)=>add(id+l,mat,m,a),mec=!c.sff||(c.sff==='d'?q>0:q<0);/* SFF, 2018 em diante: na moto com disco a mola fica na esquerda e a direita, da pinça, só tem óleo e ar (suplemento 7-7 e 7-17, e catálogo) */
     ad('tubo_bengala','cromado',torno(em(-9),fd,[[rt-2.6,0],[rt-.5,0],[rt,.6],[rt,608],[rt-.9,610],[rt-2.6,610],[rt-2.6,0]],44),30);
     ad('bujao_bengala','zinco',J(torno(em(-9),cima,[[0,-15],[rt-3,-15],[rt-3,-8],[rt-4,-7.6],[rt-4,-5],[rt-2.8,-4.6],[rt-2.8,2],[6,2],[6,6]],36),torno(em(-15.5),cima,[[6,0],[13,0],[13,1.8],[10.6,2.4]],32),torno(em(-17.5),cima,[[10.4,0],[10.4,6.6],[9.4,7.6],[0,7.6]],6)));
     ad('anel_bujao','borracha',oring(em(-2.7),cima,rt-3.5,1,40));

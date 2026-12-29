@@ -44,15 +44,29 @@ MOTOS['cg150-titan-2004-ks']={...MOTOS['cg150-titan-2004'],corpo:()=>import('./c
  const ks=MOTOS['cg125-titan-2000-ks'],{pneuD,...r9}=ks.resto;
  MOTOS['cg125-fan-2008']={...ks,fichas:'./fichas-fan125.mjs',corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpoFan_2008())};
  MOTOS['cg125-fan-2009']={...ks,fichas:'./fichas-fan125.mjs',raioPneu:undefined,pneus:{tras:45/51},corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpoFan_2009()),resto:{...r9,f09:true,ks:'pedal',DC:43,PIN:[549,369.4]}};}
+/* CG 160 Fan e Start: a moto branca é a das Carenagens da mesma geração (casa); ano escolhe as peças que mudaram dentro dela */
+{const T16=MOTOS['cg160-titan-2016'],T22=MOTOS['cg160-titan-2022'],fino={pneus:{tras:46/51}},r90={lT:31,pneuT:{w:46}},d=[raiosDuplos(56),raiosDuplos(98)],fichas='./fichas-fan-start.mjs';
+ const cinco={raios:(o,g,r0,z,frente)=>d[frente?0:1](o,g,r0),giros:[60.2,60.2],valvula:-2.09};
+ MOTOS['cg160-fan-2016-semcbs']={casa:'cg160-fan-2016',ano:2016,fichas,...fino,freios:freiosTitan150,resto:{...CBS,...r90,...cinco,sff:false}};
+ MOTOS['cg160-fan-2016']={...T16,casa:'cg160-fan-2016',ano:2020,fichas,...fino,resto:{...T16.resto,...r90}};
+ MOTOS['cg160-fan-2022']={...T22,casa:'cg160-fan-2022',ano:2022,fichas,...fino,resto:{...T22.resto,...r90}};
+ /* Start: tambor na frente e rodas de raio; de 2018 em diante, o pedal puxa também um segundo cabo */
+ const {veloc:_,...cabo}=MOTOS['cg150-titan-2004-ks'].freio,ks={fichas,...fino,freios:freiosTitanKS,manetes:true},rs={...CBS,...r90,rodasRaio:'so',tamborD:true,semOrelhas:true};
+ const dois=[[1214,206,-65],[1164,228,-76],[1118,304,-94],[1092,410,-104],[1078,520,-104],[1060,610,-96],[1020,664,-70],[950,690,-30],[860,680,20],[760,664,66],[640,660,92],[520,640,108],[410,600,116],[326,540,118],[276,474,116],[272,424,114],[300,404,114],[316,405,114]];
+ MOTOS['cg160-start-2016-semcbs']={...ks,casa:'cg160-start-2016',ano:2016,freio:{...cabo,semVeloc:true},resto:{...rs,sff:false}};
+ MOTOS['cg160-start-2016']={...ks,casa:'cg160-start-2016',ano:2020,freio:{...cabo,semVeloc:true,dois,equaliza:true},resto:{...rs,sff:'d'}};
+ MOTOS['cg160-start-2022']={...MOTOS['cg160-start-2016'],casa:'cg160-start-2022',ano:2022,resto:{...rs,sff:'d',am:{corCorpo:'preto'}}}}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
-const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':id}.js`,import.meta.url)),corpo=await M.corpo?.();
+const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':M.casa||id}.js`,import.meta.url)),corpo=await M.corpo?.();
 const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];
+if(M.ano)antigo.pecas=antigo.pecas.filter(p=>{const m=p.id.match(/_a(\d\d)(\d\d)(?=_|$)/);if(!m)return true;p.id=p.id.replace(m[0],'');return M.ano%100>=+m[1]&&M.ano%100<=+m[2]});
 /* manete e suporte do lado direito, espelho dos da esquerda */
-if(M.manetes)for(const [de,para] of [['r_suporte_manete-1','r_suporte_manete_d'],['r_manete-1','r_manete_d']]){const p=corpo.vira.find(p=>p.id===de),idx=Array.from(p.idx);for(let i=0;i<idx.length;i+=3)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];M.manetes===true&&(M.manetes=[]);M.manetes.push({...p,id:para,pos:Array.from(p.pos,(x,i)=>i%3===2?-x:x),nor:Array.from(p.nor,(x,i)=>i%3===2?-x:x),idx})}
+if(M.manetes)for(const [de,para] of [['r_suporte_manete-1','r_suporte_manete_d'],['r_manete-1','r_manete_d']]){const p=(corpo?.vira||antigo.pecas).find(p=>p.id===de),idx=Array.from(p.idx);for(let i=0;i<idx.length;i+=3)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];M.manetes===true&&(M.manetes=[]);M.manetes.push({...p,id:para,pos:Array.from(p.pos,(x,i)=>i%3===2?-x:x),nor:Array.from(p.nor,(x,i)=>i%3===2?-x:x),idx})}
 const SAI=/^r_(roda_|valvula_|cubo_|disco_|miolo_disco|paraf_disco|pinca|suporte_pinca|paraf_pinca|bengala|canela|guarda_po|paraf_garfo|eixo_|refletor_garfo|mesa_|coluna|porca_coluna|suporte_manete1$|manete1$|mangueira|presilha_mangueira|balanca|mola-?1|amortecedor|haste_amort|topo_amort|paraf_amort|espelho_freio|braco_freio|coroa|corrente|motor_pinhao_saida|motor_placa_pinhao|pedal_freio)/;
 const FICA=/^r_(pneu_|faixa_pneu_|capa_corrente)/;
+const SAI2=/^r_(aro_(diant|tras)|raios_|niples_|furos_cubo|espelho_diant|cabo_freio|guia_cabo)/;/* o que as Fan e Start têm a mais */
 const VIRA=/^(paralama_dianteiro|aranha|bolha|lateral_farol)|^r_(guidao|fixa_guidao|paraf_guidao|manopla|comando|botoes|suporte_manete|manete|haste-?1|espelho|chave|miolo_chave|fenda_chave|farol|painel|visor_painel|rebaixo_botao|botao_painel|placa_painel|pisca_(fundo_|lente_|lamp_)?diant|copo_pisca|paraf_paralama)/;
-const fica=antigo.pecas.filter(p=>FICA.test(p.id)),resto=antigo.pecas.filter(p=>!SAI.test(p.id)&&!M.sai?.test(p.id)&&!FICA.test(p.id));
+const fica=antigo.pecas.filter(p=>FICA.test(p.id)),resto=antigo.pecas.filter(p=>!SAI.test(p.id)&&!(M.casa&&SAI2.test(p.id))&&!M.sai?.test(p.id)&&!FICA.test(p.id));
 for(const p of fica)for(const l in M.pneus||{})if(new RegExp('^r_(faixa_)?pneu_'+l).test(p.id)){p.pos=Array.from(p.pos).map((x,i)=>i%3===2?x*M.pneus[l]:x);p.nor=Array.from(p.nor)}
 /* pneu da frente mais baixo: encolhe só da borda do aro para fora e vai para o eixo desta moto */
 for(const p of fica)for(const l in M.raioPneu||{})if(new RegExp('^r_(faixa_)?pneu_'+l).test(p.id)){const c=[1315,306],r1=M.raioPneu[l],P=p.pos;for(let i=0;i<P.length;i+=3){const x=P[i]-c[0],y=P[i+1]-c[1],r=Math.hypot(x,y),k=r>240?(240+(r-240)*(r1-240)/(c[1]-240))/r:1;P[i]=D[0]+x*k;P[i+1]=D[1]+y*k}}
