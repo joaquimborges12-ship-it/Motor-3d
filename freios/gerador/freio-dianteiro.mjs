@@ -92,7 +92,7 @@ export function freioDianteiro({forma='cbs',meio=1}={}){
   {const l=[];for(let i=0;i<=140;i++){const k=i/140,g=k*6*TAU,r=mix(4.6,3.3,k),x=uni([dg[2],0,-dg[0]]);l.push(soma(soma(soma(em(mix(-19,-7,k)),x,r*Math.cos(g)),[0,1,0],r*Math.sin(g)),dg,0))}add('mola_mestre','mola_aco',tubo(l,.55,{lados:6,passo:60}),60)}
   add('trava_mestre','aco_escuro',torno(em(0),dg,[[4.3,26.2],[5.9,26.2],[5.9,27.2],[4.3,27.2],[4.3,26.2]],28));
   add('coifa_mestre','borracha',torno(em(0),dg,[[5.8,27.6],[8.4,27.6],[8.6,29],[6.6,30],[7.4,31.4],[5.4,32.4],[6,33.4],[4.1,34]],28));
-  return {pecas:out,cam1:[o1,...cam1,mz],cam2:[o2,...cam2],o1,o2,mz,em};
+  return {pecas:out,EIXO,cam1:[o1,...cam1,mz],cam2:[o2,...cam2],o1,o2,mz,em};
 }
 /* os parafusos ocos saem para trás e para fora */
 const EIXO=uni([er[0]*.72,er[1]*.72,-.7]);

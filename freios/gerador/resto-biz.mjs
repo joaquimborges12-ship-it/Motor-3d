@@ -47,7 +47,7 @@ export function restoBiz(c){
     cn.junta(nav([[ta-104,12],[ta-86,17],[ta-14,oa+13],[ta+4,oa+15],[ta+15,oa+4],[ta+22,8]],z-9,z+9,2.4)).junta(nav([[ta-17,6],[ta-14,oa+6],[ta+14,oa+6],[ta+20,6]],z-14,z+14,3));
     {const fo=contorno([[ta-100,11],[ta-84,16.4],[ta-12,oa+12.4],[ta+2,oa+11],[ta+12,8]],3),fu=contorno([[ta-74,14],[ta-26,oa+4],[ta-22,oa-4],[ta-30,14]],3);cn.junta(chapa(fo,[fu],z-13,z+13).move(p=>{const u=F(p[0],p[1]);return [u[0],u[1],p[2]]}))}
     if(q<0&&disco){/* orelhas da pinça, atrás: a de baixo é comprida */
-      for(const [t,b,larg] of c.orelhas){cn.junta(torno([...F(t,b).slice(0,2),0],Zd,[[4.3,-LZ+3],[9,-LZ+3],[9.6,-LZ+4],[9.6,-LZ+19],[9,-LZ+20],[4.3,-LZ+20],[4.3,-LZ+3]],28)).junta(nav([[t-7,b+2],[t-larg,-13],[t+larg,-13],[t+7,b+2]],-LZ+5,-LZ+18,2.2))}}
+      for(const [t,b,larg,des] of c.orelhas){cn.junta(torno([...F(t,b).slice(0,2),0],Zd,[[4.3,-LZ+3],[9,-LZ+3],[9.6,-LZ+4],[9.6,-LZ+19],[9,-LZ+20],[4.3,-LZ+20],[4.3,-LZ+3]],28)).junta(des?(()=>{/* 2018: orelha comprida em triângulo, com um rebaixo no meio */const fo=contorno([[t+des-larg,-13],[t+des+larg,-13],[t+8,b+4],[t-8,b+2]],3),fu=contorno([[t+des-larg+9,-20],[t+des+larg-8,-20],[t+5,b+19],[t-3,b+18]],2.4);return J(chapa(fo,[fu],-LZ+5,-LZ+18),placa(fo,-LZ+9,-LZ+13,{ch:.4})).move(p=>{const u=F(p[0],p[1]);return [u[0],u[1],p[2]]})})():nav([[t-7,b+2],[t-larg,-13],[t+larg,-13],[t+7,b+2]],-LZ+5,-LZ+18,2.2))}}
     else if(q<0){/* encaixe do espelho, por dentro, e as duas orelhas da guia do cabo, atrás */
       const e=[D[0]+54*Math.cos(116*TAU/360),D[1]+54*Math.sin(116*TAU/360)],[te,oe]=ACHA(e);cn.junta(nav([[te-7,oe-7],[te+7,oe-7],[te+7,oe+7],[te-7,oe+7]],-66,-52,1.4));
       for(const t of [T1+62,T1+104])cn.junta(torno(F(t,-27,z),Zd,[[3,-4],[7,-4],[7.4,-3.4],[7.4,3.4],[7,4],[3,4],[3,-4]],24)).junta(nav([[t-6,-22],[t-9,-12],[t+9,-12],[t+6,-22]],z-3.4,z+3.4,1))}
@@ -111,6 +111,7 @@ export function restoBiz(c){
   add('espacador_diant','zinco',giro(D,oco(6.3,disco?-21:5.8,24,9),30),34);
   add('bucha_diant_d','zinco',giro(D,[[6.3,36.4],[10,36.4],[10,46],[13,46],[13,LZ-19.4],[6.3,LZ-19.4],[6.3,36.4]],36),34);if(disco)add('bucha_diant_e','zinco',giro(D,[[6.3,-33.4],[10,-33.4],[10,-44],[13,-44],[13,19.4-LZ],[6.3,19.4-LZ],[6.3,-33.4]],36),34);
   add('eixo_diant','zinco',J(cil([D[0],D[1],-LZ-20],[D[0],D[1],LZ+34],6,24),parafuso([D[0],D[1],-LZ-19.4],Ze,10,8)),34);add('porca_eixo_diant','zinco',J(torno([D[0],D[1],LZ+19.4],Zd,[[6.1,0],[13,0],[13,1.6],[10,2.2]],28),torno([D[0],D[1],LZ+19.4],Zd,[[10,1.6],[10,10],[8.8,11.2],[6.1,11.2]],6)),34);
+  if(c.porcaEsq)for(const p of out)if(/^r_(porca_)?eixo_diant$/.test(p[0])){p[2].move(([x,y,z])=>[x,y,-z]);p[2].t=p[2].t.map(([a,b,k])=>[a,k,b])}
   /* roda de trás: dois 6301 no cubo e o 6203 no suporte da coroa, que empurra o cubo pelos coxins */
   rolamento(add,'tras_d',T,6301,15.6,1);rolamento(add,'tras_d2',T,6301,-30,-1);rolamento(add,'tras_e',T,6203,-66,-1);
   add('espacador_tras','zinco',giro(T,oco(6.3,-18,3.6,9),30),34);

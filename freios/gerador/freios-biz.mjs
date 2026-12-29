@@ -6,6 +6,8 @@ import {freiosPop} from './freios-pop.mjs';
 import {freiosTitanKS} from './tambor-dianteiro-titan.mjs';
 import {freiosTitan150} from './titan150-freios.mjs';
 import {LZ} from './resto-biz.mjs';
+import {freioDianteiro,GUIA1,GUIA2} from './freio-dianteiro.mjs';
+import {CD as CB,er,es} from './comum.mjs';
 const r1=p=>p.map(x=>Math.round(x*10)/10),G=Math.PI/180,polar=(D,r,q,a)=>[D[0]+Math.cos(a)*r-Math.sin(a)*q,D[1]+Math.sin(a)*r+Math.cos(a)*q];
 /* pedal: alavanca de aço que passa por baixo do motor, com a sapata ranhurada na frente do estribo direito */
 const PED=[457,140],ZV=100,pedal={pivo:PED,ponta:z=>[tubo([[457,140,z+20],[500,137,z+24],[600,137,z+34],[672,138,z+40],[694,144,z+42],[702,160,z+42],[708,200,z+42]],7.5,{lados:18,passo:6}),placa(contorno([[690,204],[694,212],[735,216],[738,208],[720,198],[698,198]],4),z+20,z+76,{ch:2.5}),...Array.from({length:4},(_,i)=>placa([[698+i*9,211.6+i*.9,1],[702+i*9,212+i*.9,1],[702+i*9,216+i*.9,1],[698+i*9,215.6+i*.9,1]],z+24,z+72,{ch:.6}))]};
@@ -59,3 +61,24 @@ export function freiosBizDisco({D,T,DG=[-12,-55,8],alto=46,corManete='preto_bril
   add('presilha_mangueira','borracha',J([1,3].map(i=>{const d=uni([0,1,2].map(q=>c1[i+1][q]-c1[i-1][q]));return cil(soma(c1[i],d,-9),soma(c1[i],d,9),8,18)})),40);
   const manda=l=>l.map(b=>({...b,pontos:b.pontos.map(p=>r1(V(p)))}));
   return {...f,pecas:[...out,...t.pecas],tt:t.tt,mz,ex,linhas:{c1:[mz,...[...c1].reverse(),ob]},dentroPinca:manda(f.dentroPinca),K:(r,q,z)=>V(f.K(r,q,z)),DG,pinosG:{...f.pinos,pivo:r1(soma(f.pinos.pivo,DG))},freio:t.freio,freioT:t.freio.traseiro,pedal:t.freio.pedal,tamborD:false}}
+
+/* 2018 a 2024: freio combinado. A pinça de três êmbolos é da família da Bros 160 e já nasce na esquerda. Orelhas da canela medidas na foto da canela solta de 2018 a 2020; ângulo, na foto da Honda de 2023.
+   As duas mangueiras entram por trás. A do pedal some dentro da carenagem: não há foto do cilindro dela, então ele não foi desenhado */
+export const BOLTC=[[-124.7,73],[-53.7,-40]];
+export function freiosBizCBS({D,T,DG,alto=66}){
+  const d=freiosBizDisco({D,T,DG,alto}),a=184*G,e1=[Math.cos(a),Math.sin(a),0],e2=[-e1[1],e1[0],0],Dp=soma(D,e1,-10),dz=15,out=[],add=(id,mat,m,x=34)=>out.push(['r_'+id,mat,m,x]),
+    K=(r,q,z)=>[Dp[0]+e1[0]*r+e2[0]*q,Dp[1]+e1[1]*r+e2[1]*q,z+dz],X=p=>{const x=p[0]-CB[0],y=p[1]-CB[1];return K(x*er[0]+y*er[1],x*es[0]+y*es[1],p[2])},dir=v=>{const r=v[0]*er[0]+v[1]*er[1],q=v[0]*es[0]+v[1]*es[1];return uni([e1[0]*r+e2[0]*q,e1[1]*r+e2[1]*q,v[2]])},naK=m=>m.move(p=>K(...p));
+  const B=freioDianteiro({forma:'cbs'}),PIN=/^r_(pinca_diant|sangrador2?|tampa_sangrador2?|embolo_pinca\d|vedador_embolo\d|guarda_po_embolo\d|mola_pastilha|pino_pastilha|anel_pino_pastilha|coifa_pinca|pastilha_.*|paraf_oco_diant|arruela_oco_diant|suporte_pinca|paraf_pinca_diant)$/,FORA=/^r_(flexivel_diant|flexivel_ponta|presilha_mangueira)$/;
+  for(const p of d.pecas)if(!PIN.test(p[0])&&!FORA.test(p[0]))out.push(p);
+  for(const [id,mat,m,x] of B.pecas)if(PIN.test(id)&&!/suporte_pinca|paraf_pinca/.test(id))out.push([id,mat,m.move(X),x]);
+  const [f1,f2]=BOLTC.map(([x,y])=>{const v=[D[0]+x-Dp[0],D[1]+y-Dp[1]];return [v[0]*e1[0]+v[1]*e1[1],v[0]*e2[0]+v[1]*e2[1]]}),c=([x,y],l)=>l.map(([a,b])=>[x+a,y+b]);
+  add('suporte_pinca','fundido_liso',J(naK(chapa(contorno([...c(f1,[[-10,-6],[-2,-11],[8,-8],[11,2]]),[135,-62],[132,-51],[126,-45],[112,-46],[96,-44],[86,-36],[80,-20],[78,6],[78,26],...c(f2,[[9,6],[3,11],[-6,10],[-11,2],[-9,-8]]),[59,8],[63,-14],[73,-38],[92,-58]],4),[circulo(...f1,4.3,20),circulo(...f2,4.3,20)],-72,-66)),
+    naK(torno([...GUIA2,0],[0,0,-1],[[2.6,41],[2.6,39.4],[5,39.4],[5.8,40.2],[5.8,66],[0,66]],32)),...[[GUIA1,91],[GUIA2,99]].map(([p,z])=>naK(torno([...p,0],[0,0,-1],[[7,64],[7,66],[7,73],[4,74],[4,z],[3,z+1],[0,z+1]],24)))),36);
+  add('paraf_pinca_diant','zinco',J([f1,f2].map(([r,q])=>J(parafuso(K(r,q,-92.6),[0,0,-1],6.5,7),cil(K(r,q,-93),K(r,q,-62),4,16)))),34);
+  /* mangueiras: saem para trás e sobem juntas por trás da bengala */
+  const ex=dir(B.EIXO),o1=X(B.o1),o2=X(B.o2),mz=d.mz,so=k=>{const u=[-.55+k,1,.12],q=u.reduce((s,x,i)=>s+x*ex[i],0);return uni(soma(u,ex,-q))},s1=so(0),s2=so(-.12),
+    c1=[soma(o1,s1,34),[1078,420,-82],[1050,500,-76],[1022,600,-66],[986,706,-50],[950,800,-24],[926,868,20],[924,910,70],[916,938,104],soma(mz,[11,-20,0],1)],c2=[soma(o2,s2,34),[1062,412,-80],[1033,500,-75],[1003,600,-64],[966,690,-48],[930,752,-36],[896,800,-28]];
+  add('flexivel_diant','borracha',tubo(c1,5,{lados:12}),70);add('flexivel_ponta','zinco',J(olhal(o1,ex,s1,24),olhal(mz,dg.map(x=>-x),[.55,-1,0],20)));
+  add('flexivel_cbs','borracha',tubo(c2,5,{lados:12}),70);add('flexivel_cbs_ponta','zinco',olhal(o2,ex,s2,24));
+  add('presilha_mangueira','borracha',J([1,2].map(i=>J([c1,c2].map(l=>{const u=uni([0,1,2].map(q=>l[i+1][q]-l[i-1][q]));return cil(soma(l[i],u,-8),soma(l[i],u,8),8,18)}),cil(c1[i],c2[i],5,12)))),40);
+  return {...d,pecas:out,mz,ex,K:(r,q,z)=>K(r,q,-39-dz-10),linhas:{c1:[mz,...[...c1].reverse(),o1],c2:[...[...c2].reverse(),o2]},dentroPinca:[],cbs:true}}

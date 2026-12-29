@@ -15,7 +15,7 @@ const lista=(id,...l)=>{LISTAS[id]=l.map((m,i)=>({...m,montada:!i}));return ()=>
 /* o: moto, aviso, cod, nota (texto que vai depois da fonte do manual de 2009), disco, ligaTxt, soAte2010 */
 export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m('4-23'),folgaM=o.folgaM||m('4-22'),X10=!S;
  return {moto:o.moto,aviso:o.aviso,cod:C,tipo:'titan',raioD:61.4,dc:34,dp:14,elos:106,relacao:'2,428',coroaN:'27 N.m nas porcas; prisioneiros 20 N.m',folga:o.folga||'25 a 35 mm',folgaMax:'50 mm ou mais pode soltar a corrente.',corrente41:true,fCor:o.fCor||m('4-16 e 4-18'),
-  mola:X10?['326,5 mm','320,0 mm']:['',''],oleo:X10?'55 ± 1 cm³':'',nivel:'106 mm',fGarfo:m('13-4 e 13-28 a 13-32'),ajuste:'25 N.m, soltar, 2,5 N.m e voltar 15°',fDir:m('13-33 a 13-36'),raiosN:'2,5 N.m',raiosT:'3,7 N.m',sulco:X10?'0,8 mm de sulco':undefined,fPneu:m('4-26 e 13-4'),fRodaD:m('13-4 e 13-19'),fRodaT:m('14-4 e 14-9'),fBal:m('14-4'),fAm:m('14-2'),capa:'Capa da corrente',arruelaTxt:'',corMola:'',
+  mola:X10?['326,5 mm','320,0 mm']:['',''],oleo:X10?'55 ± 1 cm³':'',nivel:'106 mm',fGarfo:m('13-4 e 13-28 a 13-32'),ajuste:'25 N.m, soltar, 2,5 N.m e voltar 15°',fDir:m('13-33 a 13-36'),raiosN:'2,5 N.m',raiosT:'3,7 N.m',sulco:X10?'0,8 mm de sulco':undefined,fPneu:o.fPneu||m('4-26 e 13-4'),fRodaD:m('13-4 e 13-19'),fRodaT:m('14-4 e 14-9'),fBal:m('14-4'),fAm:m('14-2'),capa:'Capa da corrente',arruelaTxt:'',corMola:'',
   folgaManete:'De 10 a 20 mm na ponta do manete',folgaPedal:'De 20 a 30 mm na ponta do pedal',fFolga:[folgaM,folgaP],pg:{seta:[m('4-21'),m('4-21')],tambor:[m('15-4'),m('15-4')],feltro:[m('15-9'),m('15-12')],fraco:[m('15-9'),m('15-12')],pedal:m('15-13')},bracoLim:o.lim?'22 N.m':undefined,fLim:o.lim,espec:m('4-19, 13-4, 14-4 e 15-5'),txtFeltro:'Leva óleo na montagem, é novo, e não deixa a poeira entrar no came.',
   ajusta(partes,c){const {p,v,z,X,Y,cima}=c,q=k=>partes.find(x=>x.id===k),põe=(a,id,y)=>{const x=q(a).pecas.find(e=>e.id===id);if(!x)throw new Error(a+' '+id);Object.assign(x,y);for(const k in x)if(x[k]===undefined)delete x[k];return x},põeDepois=(a,id,...n)=>{const l=q(a).pecas;l.splice(l.findIndex(x=>x.id===id)+1,0,...n)},tira=(a,...ids)=>{const Q=q(a);Q.pecas=Q.pecas.filter(x=>!ids.includes(x.id))};
    const FD='freio_dianteiro',FT='freio_traseiro',SD='suspensao_dianteira',ST='suspensao_traseira',RD='roda_dianteira',RT='roda_traseira';
@@ -28,7 +28,7 @@ export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m
    for(const k of ['cima','baixo'])põe('direcao','esferas_'+k,{texto:q('direcao').pecas.find(x=>x.id==='esferas_'+k).texto.replace('3 g de graxa','3 g de graxa em cada pista')});
    if(!C.arruela)põe('direcao','porca',{texto:'Prende a coluna, com uma arruela embaixo.'});
    if(o.disco){const w=q(SD).pecas.find(y=>y.id==='canela');w.texto=w.texto.replace('o encaixe do espelho do freio','as orelhas da pinça do freio')}
-   if(o.liga)tira(FT,'cubo');
+   if(o.liga!==undefined)tira(FT,'cubo');
    /* bengala: tampa sem rosca, presa por um anel */
    const e=k=>v([cima,k]),bj=q(SD).pecas.find(x=>x.id==='bujao');
    Object.assign(bj,{nome:'Tampa de cima',outros:'bujão da bengala',aperto:undefined,fonte:m('13-28 a 13-32'),texto:'Fecha o tubo em cima e aperta a mola. Não tem rosca: para tirar, empurre para baixo e solte o anel trava. Leva um anel de vedação, que é novo na montagem.'});delete bj.aperto;
@@ -52,8 +52,8 @@ export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m
    {const rl=q(RT).pecas.find(y=>y.id==='rolamento');rl.sai={r_rolamento_tras_d:z(160),r_rolamento_tampa_tras_d:z(160),r_rolamento_tras_d2:z(-140),r_rolamento_tampa_tras_d2:z(-140),r_rolamento_tras_e:z(-240),r_rolamento_tampa_tras_e:z(-240)}}
    const psi={d:'Pressão, pneu frio: 175 kPa (25 psi)',t:'Pressão, pneu frio: 225 kPa (33 psi) sozinho e 280 kPa (41 psi) com garupa'};
    for(const [r,s] of [[RD,'d'],[RT,'t']]){põe(r,'camara',o.psi===false?{medida:undefined,fonte:undefined,texto:'Segura o ar. Câmara velha não deve ir em pneu novo. A pressão certa está na etiqueta da moto.'}:{medida:psi[s],fonte:o.fPsi||MS+'4-26'})}
-   if(o.liga)for(const [r,s,k] of [[RD,'diant',-1],[RT,'tras',-1]]){tira(r,'fita','aro','raios');const Q=q(r);Q.resumo='Roda de liga, pneu, câmara e rolamentos';
-     const x=Q.pecas.find(y=>y.id==='cubo');Object.assign(x,{id:'roda',nome:r===RT?'Roda de liga leve com tambor':'Roda de liga leve',malhas:RL(r===RT?'roda_tras tambor_tras':'roda_diant'),limite:'Trinca, amassado ou empeno de 2,0 mm',fonte:m(r===RT?'14-4':'13-4'),texto:'Uma peça só: aro, braços e cubo juntos, sem raios. '+(r===RT?'O tambor de freio vem dentro dela, no lado direito.':'O disco de freio prende no lado esquerdo.')+' '+o.liga});if(r===RD&&C.rodaD)x.codigo=C.rodaD;
+   if(o.liga!==undefined)for(const [r,s,k] of [[RD,'diant',-1],[RT,'tras',-1]]){tira(r,'fita','aro','raios');const Q=q(r);Q.resumo='Roda de liga, pneu, câmara e rolamentos';
+     const x=Q.pecas.find(y=>y.id==='cubo');Object.assign(x,{id:'roda',nome:r===RT?'Roda de liga leve com tambor':'Roda de liga leve',malhas:RL(r===RT?'roda_tras tambor_tras':'roda_diant'),limite:'Trinca, amassado ou empeno de 2,0 mm',fonte:m(r===RT?'14-4':'13-4'),texto:('Uma peça só: aro, braços e cubo juntos, sem raios. '+(r===RT?'O tambor de freio vem dentro dela, no lado direito.':'O disco de freio prende no lado esquerdo.')+' '+o.liga).trim()});if(r===RD&&C.rodaD)x.codigo=C.rodaD;
      const g=Q.pecas.find(y=>y.id==='camara');g.sai=z(-820);Q.pecas.find(y=>y.id==='pneu').sai=z(-560);g.sai={[`r_camara_${s}`]:z(-300),[`r_valvula_${s}`]:v([Y,-90])}}
    else põe(RT,'cubo',{texto:'No meio da roda. O tambor de freio fica no lado direito. No esquerdo entram os coxins e o suporte da coroa.'});
    põe(RD,'pneu',{medida:'60/100-17M/C 33L'});põe(RT,'pneu',{medida:'80/100-14M/C 49L'});
@@ -63,6 +63,7 @@ export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m
      põeDepois(RD,'retentor',p('cabo_veloc','Cabo do velocímetro','cabo_veloc',z(0),4.5,{qtd:1,mostra:'montado',texto:'Sai do espelho do freio e sobe até o painel. Cabo partido ou solto deixa o velocímetro parado.'}))}
    if(o.sapataSoTras&&!C.sapataT)põe(FT,'sapatas',{codigo:undefined});
    o.depois?.(partes,{...c,põe,q,tira,põeDepois,m});
+   if(S)for(const a of partes)for(const x of a.pecas)if(x.fonte&&!x.medida&&!x.aperto&&!x.dado&&(!x.limite||/^(Seta|Ranhura|Dente)/.test(x.limite)))x.fonte=x.fonte.replace(S,'');
    for(const a of partes)for(const x of a.pecas)for(const k in x)if(x[k]===undefined||x[k]==='')delete x[k]},
   troca(l,c){const {R,r1,D,re}=c;
    for(const t of l){if(t.parte==='freio_dianteiro'&&t.nome==='Tambor de freio')t.limite='131,0 mm por dentro (novo, de 130,0 a 130,3 mm).';
@@ -72,6 +73,7 @@ export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m
     l.unshift({parte:'freio_dianteiro',nome:'Pastilhas',boa:R('pastilha_chapa1 pastilha_massa1'),gasta:R('pastilha_chapa1 pastilha_massa1__gasta'),aponta:(()=>{const p=c.fr.K(104,0,-54-5);return r1(p)})(),olha:[.25,.25,1],limite:'Ranhura de desgaste: gastou até ela, troque.',medir:'Olhe a ranhura na lona, pela pinça. Se uma pastilha chegou nela, troque as duas.',cliente:'O fluido baixa no reservatório, ou o freio chia.',junto:['As duas pastilhas','Parafusos da pinça, que são novos na montagem'],fonte:o.fPast||m('4-21')},
      {parte:'freio_dianteiro',nome:'Disco de freio',boa:R('disco_diant miolo_disco_diant'),gasta:R('disco_diant__gasta miolo_disco_diant'),aponta:r1([D[0]+107*Math.cos(.6),D[1]+107*Math.sin(.6),zd-2]),olha:[.6,.2,-.75],limite:o.limDisco||'3,5 mm de espessura (novo, de 3,8 a 4,2 mm) e 0,10 mm de empeno. Também com trinca ou risco fundo.',medir:'Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.',cliente:'O manete pulsa, ou a roda fica pesada com o freio solto.',junto:['Parafusos do disco, que são novos na montagem'],fonte:o.limDisco?undefined:m('15-4')});
     for(const t of l)for(const k in t)if(t[k]===undefined)delete t[k]}
+   if(S)for(const t of l)if(t.fonte?.includes(S)){const k=t.fonte.split(S).join('');t.fonte=/\d mm|\d N/.test(t.limite)?k+S:k}
    o.troca?.(l,c)},
   movimento(x,c){const {R,L,fr,z}=c;x.nota=x.nota.replace('mm na bengala','mm na bengala');if(!o.capaPara)x.coroa.dentes=o.semDentes?undefined:34;
    if(o.disco){const s=.3,P=/^r_(pinca_diant|vedador_embolo\d|guarda_po_embolo\d|mola_pastilha|pino_pastilha|anel_pino_pastilha|coifa_pinca|sangrador2?|tampa_sangrador2?|paraf_oco_diant|arruela_oco_diant)$/,corpo=L(P),pd=R('pastilha_chapa2 pastilha_massa2'),pf=R('pastilha_chapa1 pastilha_massa1'),em=L(/^r_embolo_pinca\d$/);
@@ -101,3 +103,10 @@ inclui('biz125-2006-ks',biz({moto:'Biz 125 KS e ES, de 2006 a 2010',aviso:'A KS 
  cod:{...COMUM,...RKS,sapataD:T06,manete:'53175-KSS-900',cabo:'45450-KSS-B30 (2006 a 2009)',veloc:'44806-KFM-901',retentor:'51490-GCE-901 (jogo)'}}));rol('biz125-2006-ks');
 inclui('biz125-2006',{...biz({moto:'Biz 125 +, de 2006 a 2010',aviso:'A Biz 125 + tem disco na frente e roda de liga. A KS e a ES têm tambor na frente e roda de raios: veja a outra caixa.',disco:true,liga:'A roda era prata na moto de 2006 e preta na de 2010.',lim:P10+'. Valor do manual de 2010; confira o do ano da moto.',fluido:['Fluido DOT 3 ou DOT 4 até 2009; DOT 4 em 2010',MS+'15-4; '+P10],
  cod:{...COMUM,pastilha:'06455-KSS-952 (jogo)',mestre:'45510-KSS-951',manete:'53175-KET-921',retentor:'51490-GCE-901 (jogo)'}}),pastilhas:lista('biz125-2006',PAD.kss952,PAD.kssj31)});rol('biz125-2006');
+
+/* ---------- 2011 a 2017: sem manual de serviços próprio. O que vem do de 2009 leva a nota ---------- */
+const N11=o=>({nota:NOTA,fEixo:MS+'4-19; Manual do proprietário Honda Biz 125 2018',...o}),C11={...COMUM,amortecedor:'52400-KSS-C01',retentor:'51490-KVG-901 (jogo)',mesa:'53200-KSS-C00',eixoT:'42301-KSS-900'};
+inclui('biz125-2011-ks',biz(N11({moto:'Biz 125 KS e ES, de 2011 a 2015',aviso:'A KS foi feita só até 2012. A KS e a ES têm tambor na frente e roda de raios. A EX tem disco na frente e roda de liga: veja a outra caixa.',lim:P11+'6-26',folgaM:P11+'6-16',folgaP:P11+'6-18',fCor:P11+'6-12; '+MS+'4-18'+NOTA,fPsi:P11+'6-21',fPneu:P11+'6-21',
+ cod:{...C11,...RKS,sapataD:T06,manete:'53175-KSS-900',veloc:'44806-KFM-901 (2011 a 2013)'}})));rol('biz125-2011-ks',NOTA);
+inclui('biz125-2011',{...biz(N11({moto:'Biz 125 EX, de 2011 a 2017',aviso:'Em 2016 e 2017 ela se chama só Biz 125. Tem disco na frente e roda de liga. A KS e a ES têm tambor na frente e roda de raios: veja a outra caixa.',disco:true,liga:'',lim:P11+'6-26; '+P17.replace('Manual do proprietário Honda ','')+'6-23',folgaP:P11+'6-18',fCor:P11+'6-12; '+P17+'6-11; '+MS+'4-18'+NOTA,fPsi:P11+'6-21; '+P17+'6-19',fPneu:P17+'6-19',fluido:['Fluido DOT 4 até 2015; DOT 3 ou DOT 4 em 2016 e 2017',P11.replace(', página ','')+'; '+P17+'6-15'],
+ cod:{...C11,pastilha:'06455-KSS-952 (jogo)',mestre:'45510-KSS-951',manete:'53175-KET-921',disco:'45351-KSS-950 (2014 a 2016)'}})),pastilhas:lista('biz125-2011',PAD.kss952,PAD.kssj31)});rol('biz125-2011',NOTA);
