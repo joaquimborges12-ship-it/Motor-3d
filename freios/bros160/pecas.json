@@ -4378,21 +4378,22 @@
    "parte": "roda_dianteira",
    "nome": "Pneu",
    "boa": [
-    "r_pneu_diant"
+    "r_pneu_diant__fatia",
+    "r_twi_diant__fatia"
    ],
    "gasta": [
-    "r_pneu_diant__gasta",
-    "r_twi_diant__gasta"
+    "r_pneu_diant__fatia_gasta",
+    "r_twi_diant__fatia_gasta"
    ],
    "aponta": [
-    1661,
-    403,
-    0
+    1356,
+    630.3,
+    -0.2
    ],
    "olha": [
     1,
-    0.25,
-    0.5
+    0.42,
+    0.22
    ],
    "limite": "Indicador de desgaste (TWI) aparecendo.",
    "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
@@ -4406,21 +4407,22 @@
    "parte": "roda_traseira",
    "nome": "Pneu",
    "boa": [
-    "r_pneu_tras"
+    "r_pneu_tras__fatia",
+    "r_twi_tras__fatia"
    ],
    "gasta": [
-    "r_pneu_tras__gasta",
-    "r_twi_tras__gasta"
+    "r_pneu_tras__fatia_gasta",
+    "r_twi_tras__fatia_gasta"
    ],
    "aponta": [
-    -298,
-    390,
-    0
+    0,
+    612.8,
+    -0.2
    ],
    "olha": [
-    -1,
-    0.25,
-    0.5
+    1,
+    0.42,
+    0.22
    ],
    "limite": "Indicador de desgaste (TWI) aparecendo.",
    "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
