@@ -8,6 +8,9 @@
    },
    "tambor": {
     "dado": "130 mm por dentro"
+   },
+   "placa-indicadora": {
+    "nome": "Placa indicadora de desgaste"
    }
   },
   "freio-traseiro": {
@@ -183,7 +186,12 @@
  "sinais": {
   "relacao/Coroa": {
    "sinal": "Dente fino e torto",
-   "perto": 60
+   "perto": 60,
+   "aponta": [
+    -38,
+    405,
+    -60
+   ]
   },
   "relacao/Pinhão": {
    "sinal": "Dente fino e torto"

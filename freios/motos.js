@@ -2,10 +2,10 @@
 window.MOTOS_FREIOS=[
   {id:'cg125-titan-2000',nome:'CG 125 Titan',versao:'ES',frente:'disco',anos:'2000 a 2004',v:'4e60a69d',vp:'74768c77',vm:'685f6e39'},
   {id:'cg125-titan-2000-ks',nome:'CG 125 Titan',versao:'KS',frente:'tambor',anos:'2000 a 2004',v:'6cece30b',vp:'bad3fb3a'},
-  {id:'cg125-fan-2008',nome:'CG 125 Fan',anos:'2008',carenagem:'cg125-fan-2008',previa:1,v:'e7712081',vp:'6957d8a3'},
-  {id:'cg125-fan-2009',nome:'CG 125 Fan',anos:'2009',carenagem:'cg125-fan-2009',previa:1,v:'50a766dc',vp:'36380d1b'},
-  {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',frente:'disco',anos:'2004 a 2010',v:'242b5729',vp:'5b7f3ca0',vm:'ac5540c7'},
-  {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',frente:'tambor',anos:'2004 a 2010',v:'f8851cf3',vp:'91c5938d'},
+  {id:'cg125-fan-2008',nome:'CG 125 Fan',anos:'2008',carenagem:'cg125-fan-2008',previa:1,v:'e7712081',vp:'498deaf6'},
+  {id:'cg125-fan-2009',nome:'CG 125 Fan',anos:'2009',carenagem:'cg125-fan-2009',previa:1,v:'50a766dc',vp:'03b2c89d'},
+  {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',frente:'disco',anos:'2004 a 2010',v:'242b5729',vp:'26e77283',vm:'ac5540c7'},
+  {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',frente:'tambor',anos:'2004 a 2010',v:'f8851cf3',vp:'79313dd2'},
   {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'4e35bf6b',vp:'c7fd46c3',vm:'90acd185'},
   {id:'cg150-titan-2015',nome:'CG 150 Titan',anos:'2015',v:'cda41c52',vp:'fb2591f6',vm:'5166b60b'},
   {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'07bd4fcd',vp:'c6f69fc2',vm:'02dad9f0'},
@@ -21,12 +21,12 @@ window.MOTOS_FREIOS=[
   {id:'pop110-2016',nome:'Pop 110i',anos:'2016 a 2025',carenagem:'pop110-2016',v:'f256f4b9',vp:'d7e17693'},
   {id:'pop100-2013',nome:'Pop 100',anos:'2013 a 2015',carenagem:'pop100-2013',v:'285ef0a4',vp:'c12a6143'},
   {id:'pop100-2007',nome:'Pop 100',anos:'2007 a 2012',carenagem:'pop100-2007',v:'cd4d3b8e',vp:'62228012'},
-  {id:'bros150-2003',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2003 a 2008',carenagem:'bros150-2003',previa:1,v:'2d6c1f52',vp:'f060ba5c',vm:'6ed1ac09'},
-  {id:'bros150-2003-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2006 a 2008',carenagem:'bros150-2003',previa:1,v:'9f8808ff',vp:'8ec7de32'},
-  {id:'bros150-2009',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2009 a 2012',carenagem:'bros150-2009',previa:1,v:'36612886',vp:'63b1846b',vm:'aec30351'},
-  {id:'bros150-2009-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2009 a 2012',carenagem:'bros150-2009',previa:1,v:'e9c006ec',vp:'69ad4fd7'},
-  {id:'bros150-2013',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2013 e 2014',carenagem:'bros150-2013',previa:1,v:'cdbdd0c0',vp:'4968fe4a',vm:'67116c02'},
-  {id:'bros150-2013-es',nome:'Bros 150',versao:'ES',frente:'tambor',anos:'2013 e 2014',carenagem:'bros150-2013',previa:1,v:'26e7fea7',vp:'a06d2c09'},
+  {id:'bros150-2003',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2003 a 2008',carenagem:'bros150-2003',v:'2d6c1f52',vp:'2d881afd',vm:'6ed1ac09'},
+  {id:'bros150-2003-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2006 a 2008',carenagem:'bros150-2003',v:'9f8808ff',vp:'18718929'},
+  {id:'bros150-2009',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2009 a 2012',carenagem:'bros150-2009',v:'36612886',vp:'c7bf8fba',vm:'aec30351'},
+  {id:'bros150-2009-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2009 a 2012',carenagem:'bros150-2009',v:'e9c006ec',vp:'8fcb9e43'},
+  {id:'bros150-2013',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2013 e 2014',carenagem:'bros150-2013',v:'cdbdd0c0',vp:'feabf22a',vm:'67116c02'},
+  {id:'bros150-2013-es',nome:'Bros 150',versao:'ES',frente:'tambor',anos:'2013 e 2014',carenagem:'bros150-2013',v:'26e7fea7',vp:'cf648df9'},
   {id:'bros160',nome:'Bros 160',anos:'2015 a 2021',carenagem:'bros160-2015',v:'0f3cffda',vp:'eb422fa7',vm:'f513afc3'}];
 /* a que ainda está em conferência só abre no computador de quem programa */
 if(location.hostname!=='localhost')MOTOS_FREIOS=MOTOS_FREIOS.filter(m=>!m.previa);

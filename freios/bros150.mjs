@@ -11,7 +11,7 @@ export default ({disco:D})=>({
 partes:[
 D?poe(com(parte(bros,'freio-dianteiro'),{'mangueira-cbs':0}),'mangueira',{id:'presilha',grupo:'No guidão',fileira:2,de:['presilha_mangueira'],poe:{s:330,y:500},...lado})
  :com(parte(pop,'freio-dianteiro'),{},{o:[1356,0]}),
-com(parte(pop,'freio-traseiro'),{cubo:0,'braco-limitador':0}),
+com(parte(pop,'freio-traseiro'),{cubo:0,'braco-limitador':0,'porca-regulagem':{sai:[-10,57,365],...lado}}),
 com(parte(bros,'relacao'),{'parafusos-coroa':lado}),parte(bros,'direcao'),parte(bros,'suspensao-dianteira'),parte(bros,'suspensao-traseira'),
 /* o eixo da frente entra pela direita, com a porca na esquerda, como na Bros 160 */
 D?poe(com(parte(bros,'roda-dianteira'),{'rolamento-e':para,retentores:{sai:eixo(-170),dela:undefined},buchas:{sai:eixo(-1110),dela:undefined}},{resumo}),'retentores',{id:'retentor-veloc',de:['retentor_veloc'],sai:eixo(240)},{id:'caixa-veloc',de:['caixa_veloc'],sai:eixo(300)},{id:'cabo-veloc',de:['cabo_veloc'],junto:'caixa-veloc',raio:3.4,passa:1,caminho:CABO_D})

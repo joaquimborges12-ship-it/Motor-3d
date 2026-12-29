@@ -217,7 +217,12 @@
   },
   "relacao/Coroa": {
    "sinal": "Dente fino e torto",
-   "perto": 60
+   "perto": 60,
+   "aponta": [
+    -38,
+    405,
+    -60
+   ]
   },
   "relacao/Pinhão": {
    "sinal": "Dente fino e torto"
@@ -353,7 +358,7 @@
  "confirmar": "",
  "versao": "De 2003 a 2005 o kit de relação é outro",
  "outras": [
-  "O número de dentes e de elos daqui é de 2006 a 2008. Veja o ano da moto antes de pedir o kit."
+  "O desenho tem os dentes do kit de 2006 a 2008. Veja o ano da moto antes de pedir o kit."
  ],
  "nota_se": "confira o do ano da moto",
  "anos_codigos": "2003 a 2008"

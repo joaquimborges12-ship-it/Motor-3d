@@ -120,6 +120,9 @@
    },
    "tambor": {
     "dado": "130 mm por dentro"
+   },
+   "placa-indicadora": {
+    "nome": "Placa indicadora de desgaste"
    }
   }
  },
@@ -174,7 +177,7 @@
    "passos": [
     "O eixo fica parado, preso na balança.",
     "Os rolamentos deixam a roda girar em volta dele.",
-    "A coroa gira o cubo, preso nela por quatro prisioneiros.",
+    "A coroa, presa por quatro prisioneiros, gira o cubo.",
     "Os raios seguram o aro no cubo.",
     "A câmara, dentro do pneu, segura o ar."
    ]

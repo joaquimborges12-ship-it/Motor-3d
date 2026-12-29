@@ -130,6 +130,9 @@
    },
    "tambor": {
     "dado": "130 mm por dentro"
+   },
+   "placa-indicadora": {
+    "nome": "Placa indicadora de desgaste"
    }
   }
  },
