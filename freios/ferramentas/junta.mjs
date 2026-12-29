@@ -21,7 +21,7 @@ const curva=(a,p,q,e,n)=>Array.from({length:n},(_,i)=>{const t=i/(n-1),u=1-t,b=s
 /* ---------- As partes ---------- */
 const NM=t=>typeof t==='string'?t.replace(/N\.m/g,'N·m'):t,CAMPOS=['nome','texto','outros','dado','medida','limite','aperto','qtd','codigo'];
 const partes=TELA.map(t=>{const o=P.partes.find(p=>p.id===t.de),acha=x=>o.pecas.find(p=>p.id===x)||(()=>{throw Error(t.id+': não há '+x)})();
-  const pecas=t.pecas.map(x=>{const l=x.de.map(acha),a=l[0],r={id:x.id};for(const k of CAMPOS)if(a[k])r[k]=NM(a[k]);if(/2025/.test(a.fonte||''))for(const k of ['medida','limite','aperto'])if(r[k])r[k]+='*';
+  const pecas=t.pecas.map(x=>{const l=x.de.map(acha),a=l[0],r={id:x.id};for(const k of CAMPOS)if(a[k])r[k]=NM(a[k]);/* na corrente, o manual de 2025 só deu o número de elos: a folga e o limite são dos manuais do proprietário */if(/2025/.test(a.fonte||'')&&!/Número de elos: Manual/.test(a.fonte))for(const k of ['medida','limite','aperto'])if(r[k])r[k]+='*';
     Object.assign(r,TX[t.id]?.[x.id]);if(!r.texto)console.log('sem texto:',t.id,x.id);
     for(const k of ['grupo','fileira','vira','numero'])if(x[k])r[k]=x[k];r.malhas=l.flatMap(p=>p.malhas);if(l.length>1)r.dela=a.malhas.length;
     const s0=x.poe?lugar(t,x.poe,a.malhas[0]):x.sai;
