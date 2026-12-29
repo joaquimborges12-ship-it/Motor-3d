@@ -9,9 +9,9 @@ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 $('#nome-moto').textContent='Freios e rodas da '+moto.nome+', '+moto.anos;document.title='Freios e rodas da '+moto.nome;
 {const e=$('#moto-aberta'),n=document.createElement('span'),v=document.createElement('i'),a=document.createElement('small');v.textContent=', ';a.textContent=moto.anos;n.append(moto.nome,v,a);
 /* Com mais de uma moto, o nome em cima vira o botão de troca, como nas outras áreas */
-if(MOTOS_FREIOS.length<2)e.append(n);else{const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.append(n);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome+', '+moto.anos);e.replaceWith(b);cartoesDosFreios($('#troca .fila'),{atual:moto});
+if(freiosEmOrdem().length<2)e.append(n);else{const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.append(n);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome+', '+moto.anos);e.replaceWith(b);cartoesDosFreios($('#troca .fila'),{atual:moto});
   b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}}
-const cena=criaCena({tela:$('#tela'),palco,aoTocar:k=>{const [p,q]=alvo();if(!k||cena.est.modo!=='pecas')return;vai(p?p+(q===k?'':'/'+k):k)},aoMexer:parou=>{poeSinal();parou?poeNumeros():numeros.classList.add('some')}});
+const cena=criaCena({tela:$('#tela'),palco,aoTocar:k=>{const [p,q]=alvo();if(!k||cena.est.modo!=='pecas')return;vai(p?p+(q===k?'':'/'+k):k)},aoMexer:parou=>{poeSinal();if(cena.mov.est?.mostra!=null){const g=comandos.querySelector('.guidao input');if(g)g.value=cena.mov.est.vira*1000}parou?poeNumeros():numeros.classList.add('some')}});
 window.freios=cena;
 let D=null,anterior=null,daFicha=false;
 const alvo=()=>decodeURIComponent(location.hash.slice(1)).split('/'),parteDe=k=>D.partes.find(p=>p.id===k);
@@ -83,7 +83,7 @@ function poeNumeros(){const parte=D&&parteDe(alvo()[0]);riscos.innerHTML='';nume
 
 /* ---------- Telas ---------- */
 /* O que fica por cima do 3D: cima, direita, baixo, esquerda */
-const margens=parte=>cena.est.modo==='modelos'?[24,16,70,16]:pequena.matches&&!comandos.hidden&&comandos.querySelector('.principal')?[20,20,76,20]:!lados.hidden&&!lados.classList.contains('uma')?(pequena.matches?[92,14,44,14]:[110,30,60,30]):pequena.matches?[parte?28:20,20,parte?56:14,20]:[parte?64:36,56,parte?92:40,56];
+const margens=parte=>cena.est.modo==='modelos'?[24,16,70,16]:pequena.matches&&!comandos.hidden&&(comandos.querySelector('.principal,.guidao')||parte?.funciona?.tambor)?[20,20,76,20]:!lados.hidden&&!lados.classList.contains('uma')?(pequena.matches?[92,14,44,14]:[110,30,60,30]):pequena.matches?[parte?28:20,20,parte?56:14,20]:[parte?64:36,56,parte?92:40,56];
 let lugar=0;
 function tela(){const [a,b,c]=alvo(),p=parteDe(a),troca=p&&b==='quando-trocar'?trocas(p).find(t=>apelido(t)===c)||trocas(p)[0]:null,peca=p?.pecas.some(x=>x.id===b)?b:null,modo=p&&b==='funcionando'&&p.funciona?'funciona':troca?'troca':p&&b==='pastilhas'&&modelosDe(p).length?'modelos':'pecas',chave=p?p.id+modo+(troca?troca.nome:''):'',nova=anterior!==chave;
   if(nova&&anterior==='')lugar=pequena.matches?scrollY:painel.scrollTop;const foco=document.activeElement?.closest?.('[data-peca]')?.dataset.peca;
@@ -91,7 +91,8 @@ function tela(){const [a,b,c]=alvo(),p=parteDe(a),troca=p&&b==='quando-trocar'?t
   if(modo==='modelos'&&!cena.temModelos){buscaModelos().then(tela,()=>{painel.querySelector('h3').insertAdjacentHTML('afterend','<p class="seguranca">O desenho não carregou. Confira a internet e abra outra vez.</p>')});return}poeComandos(modo==='funciona'?p:null);
   if(foco)painel.querySelector(`[data-peca="${foco}"]`)?.focus({preventScroll:true});
   if(nova){const primeira=anterior===null,antes=anterior;anterior=chave;const y=p?0:lugar,mesma=troca&&/troca/.test(antes||'');if(!mesma){painel.scrollTop=y;if(pequena.matches&&!primeira)scrollTo(0,y)}
-    cena.enquadra({rapido:primeira||!!p,margens:margens(p)});if(p&&modo==='pecas'){puxa.value=0;cena.abre(1);segue()}}
+    /* a Direção começa de longe, vira uma vez para cada lado e depois chega perto da caixa */const gira=modo==='funciona'&&p?.funciona?.tipo==='direcao'&&!cena.calmo;
+    cena.enquadra({rapido:primeira||!!p,margens:margens(p),tudo:gira});if(gira)cena.mov.mostra(()=>{if(!cena.mov.est.viraAlvo)comandos.querySelector('input').value=0;cena.enquadra({margens:margens(p)})});if(p&&modo==='pecas'){puxa.value=0;cena.abre(1);segue()}}
   if(peca)aVista();poeNumeros()}
 /* A peça escolhida fica à vista, sem passar por baixo do 3D, que no celular fica preso no alto */
 function aVista(){const e=painel.querySelector('.este');if(!e)return;const r=e.getBoundingClientRect(),cel=pequena.matches,alto=(cel?palco.offsetHeight+44:painel.getBoundingClientRect().top)+8,baixo=cel?innerHeight:painel.getBoundingClientRect().bottom,anda=r.top<alto?r.top-alto:Math.max(0,Math.min(r.top-alto,r.bottom+12-baixo));if(anda)(cel?window:painel).scrollBy(0,anda)}
@@ -102,9 +103,10 @@ painel.onclick=e=>{const v=e.target.closest('.volta');if(v){const f=v.dataset.fi
   const a=e.target.closest('.partes a');if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();vai(a.hash.slice(1))}};
 if(matchMedia('(hover:hover)').matches){painel.onpointerover=e=>{if(!alvo()[0])cena.realca(e.target.closest('.partes a')?.hash.slice(1)||null)};painel.onpointerleave=()=>cena.realca(null)}
 addEventListener('scroll',()=>document.body.classList.toggle('rolou',scrollY>56),{passive:true});
-$('#recentrar').onclick=()=>cena.enquadra({margens:margens(parteDe(alvo()[0]))});
+/* na Direção, volta para a vista de longe; outro toque chega perto da caixa */
+$('#recentrar').onclick=()=>{const p=parteDe(alvo()[0]);cena.enquadra({margens:margens(p),tudo:cena.est.modo==='funciona'&&p?.funciona?.tipo==='direcao'&&!cena.longe})};
 addEventListener('popstate',tela);addEventListener('hashchange',tela);
-let largura=0;new ResizeObserver(()=>{if(D&&largura&&Math.abs(palco.clientWidth-largura)>2)cena.enquadra({rapido:true,margens:margens(parteDe(alvo()[0]))});largura=palco.clientWidth}).observe(palco);
+let largura=0;new ResizeObserver(()=>{if(D&&largura&&Math.abs(palco.clientWidth-largura)>2)cena.enquadra({rapido:true,margens:margens(parteDe(alvo()[0])),tudo:cena.longe});largura=palco.clientWidth}).observe(palco);
 
 /* ---------- Carga ---------- */
 const pega=(f,v)=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=`${moto.id}/${f}.js?v=${v}`;s.onload=ok;s.onerror=erro;document.head.append(s)});

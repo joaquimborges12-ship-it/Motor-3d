@@ -19,7 +19,7 @@ tela.addEventListener('webglcontextrestored',()=>{cena.environment=fazLuz();pede
 const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor=.09;orb.enablePan=false;orb.minDistance=.15;orb.maxDistance=9;orb.maxPolarAngle=1.9;
 
 /* ---------- Materiais: [cor, aspereza, metal, outros]; os nomes são os mesmos de carenagens.js ---------- */
-const MAT={borracha:['#1b1c1d',.7,0],pneu:['#28292a',.8,0],camara:['#303234',.6,0],preto:['#1d1f21',.42,0],preto_fosco:['#1f2022',.56,0],preto_brilho:['#121314',.24,0],plastico:['#1f2123',.46,0],metal:['#c3c6c9',.22,1],inox:['#cfd3d6',.22,1],disco:['#c4c4c2',.3,1],polido:['#dcdfe1',.17,1],aco_escovado:['#c9cbcc',.36,1],aco_escuro:['#77736e',.42,.9],zinco:['#c9c6b8',.28,1],zinco_amarelo:['#c9b04a',.45,.5],fundido:['#b9bbbc',.47,.9],fundido_liso:['#c2c5c7',.38,.9],mesa:['#2f3133',.42,.3],balanca:['#b9bcbe',.4,.9],cromado:['#e6e9eb',.06,1],prata:['#c6c9cb',.33,.85],pastilha:['#66615c',.9,0],mola_aco:['#a9adb0',.3,1],mola:['#2a2c2e',.3,.2],leitoso:['#e9e6d8',.35,0]};
+const MAT={borracha:['#1b1c1d',.7,0],pneu:['#28292a',.8,0],camara:['#303234',.6,0],preto:['#1d1f21',.42,0],preto_fosco:['#1f2022',.56,0],preto_brilho:['#121314',.24,0],plastico:['#1f2123',.46,0],metal:['#c3c6c9',.22,1],inox:['#cfd3d6',.22,1],disco:['#c4c4c2',.3,1],lona:['#5b4a42',.92,0],plastico_claro:['#d9d6c8',.5,0],polido:['#dcdfe1',.17,1],aco_escovado:['#c9cbcc',.36,1],aco_escuro:['#77736e',.42,.9],zinco:['#c9c6b8',.28,1],zinco_amarelo:['#c9b04a',.45,.5],fundido:['#b9bbbc',.47,.9],fundido_liso:['#c2c5c7',.38,.9],mesa:['#2f3133',.42,.3],balanca:['#b9bcbe',.4,.9],cromado:['#e6e9eb',.06,1],prata:['#c6c9cb',.33,.85],pastilha:['#66615c',.9,0],mola_aco:['#a9adb0',.3,1],mola:['#2a2c2e',.3,.2],leitoso:['#e9e6d8',.35,0]};
 /* luz = quanto cada ponto recebe com a moto montada (calculado no gerador); solta = 1 quando a peça está longe das vizinhas que faziam sombra nela */
 const SOLTA={value:0};
 const veste=m=>{m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLuz=luz;');
@@ -129,10 +129,12 @@ const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...ma
   if(est.modo==='troca'){const l=[...new Set([...par.boa,...(par.gasta||[])])].flatMap(n=>{const m=malhas.get(n);if(!par.perto)return amostra(m);const a=m.geometry.attributes.position,c=new V((par.aponta[0]-678)/1000,par.aponta[1]/1000,par.aponta[2]/1000),o=[],q=Math.max(1,Math.floor(a.count/4000)),v=new V();for(let i=0;i<a.count;i+=q)if(v.fromBufferAttribute(a,i).distanceTo(c)<par.perto/1000)o.push(v.clone());return o});return l}
   if(est.modo==='modelos')return par.modelos.flatMap(c=>c.flatMap((l,i)=>l.flatMap(n=>amostra(extras.get(n)).map(q=>q.clone().setY(q.y+(i?-1:1)*AFASTA/1000)))));
   /* foco: a câmera chega perto só destas, e o resto pode passar da tela */
-  if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible&&(!parte.funciona.foco||parte.funciona.foco.includes(m.name))&&(parte.funciona.tipo==='buraco'||!parte.funciona.fantasma?.includes(m.name))).flatMap(m=>{if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
+  if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible&&(longe||!parte.funciona.foco||parte.funciona.foco.includes(m.name))&&(longe||parte.funciona.tipo==='buraco'||!parte.funciona.fantasma?.includes(m.name))).flatMap(m=>{if(longe&&movimento.direcao?.gira.includes(m.name)){/* tudo cabe com o guidão virado para os dois lados */const D=movimento.direcao,[a,b]=D.eixo.map(p=>new V((p[0]-678)/1000,p[1]/1000,p[2]/1000)),e=b.clone().sub(a).normalize();return amostra(m).flatMap(q=>[-1,0,1].map(k=>q.clone().sub(a).applyAxisAngle(e,k*D.graus*Math.PI/180).add(a)))}if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
   return parte.pecas.flatMap(p=>p.malhas.flatMap(n=>{const m=malhas.get(n);if(!m||p.caminho&&!m.userData.tubo)return [];const s=saiDe(p,n);/* a fileira de cima vem de longe: vale só o lugar em que ela para */return [...(p.fileira?[]:amostra(m)),...amostra(m).map(q=>(p.vira?virada(p,q,1):q.clone()).add(s))]}))};
 /* margens: o que o palco tem por cima do 3D, em pontos da tela */
-function enquadra({rapido=false,margens=[24,24,24,24],dir,so,ate}={}){
+/* longe: na Direção, a vista que mostra o guidão e a roda; de perto, só a caixa */
+let longe=false;
+function enquadra({rapido=false,margens=[24,24,24,24],dir,so,ate,tudo=false}={}){longe=tudo;
   const parte=parteDe(est.parte),W=palco.clientWidth/colunas(),H=palco.clientHeight,P=so?[...so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))),/* pontos a mais que têm de caber */...(ate||[]).map(([x,y,z])=>new V((x-678)/1000,y/1000,z/1000))]:pontos(),d=new V(...(dir||((est.modo==='troca'||est.modo==='modelos')&&par.olha)||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
   const [cima,lado1,baixo,lado2]=margens,z=d.clone(),x=new V(0,1,0).cross(z).normalize(),y=z.clone().cross(x),tv=Math.tan(cam.fov*Math.PI/360),th=tv*W/H;
   /* a área livre, em -1..1 */
@@ -162,7 +164,7 @@ function acerta(px,py){const r=tela.getBoundingClientRect(),W=r.width,H=r.height
     return parte?parte.pecas.find(p=>p.malhas.includes(h.object.name))?.id:deQuem.get(h.object.name)}return null}
 let toca=null;tela.addEventListener('pointerdown',e=>{toca={x:e.clientX,y:e.clientY,id:e.pointerId}});
 tela.addEventListener('pointerup',e=>{if(!toca||toca.id!==e.pointerId||Math.hypot(e.clientX-toca.x,e.clientY-toca.y)>6)return;toca=null;aoTocar(acerta(e.clientX,e.clientY))});
-orb.addEventListener('change',()=>{pede=true});orb.addEventListener('start',()=>{anda=null});
+orb.addEventListener('change',()=>{pede=true});orb.addEventListener('start',()=>{anda=null;if(mov.est)mov.est.fim=null});
 
 /* ---------- Quadro a quadro: só desenha quando algo muda ---------- */
 let antes=0;
@@ -172,8 +174,9 @@ function desenha(){const W=palco.clientWidth,H=palco.clientHeight,n=colunas(),q=
 function passo(agora){requestAnimationFrame(passo);const dt=Math.min(.05,(agora-antes)/1000||0);antes=agora;let mexe=false;
   if(est.abre!==est.alvo){const v=dt/1.4;est.abre=Math.abs(est.alvo-est.abre)<=v?est.alvo:est.abre+Math.sign(est.alvo-est.abre)*v;poe();mexe=true}
   if(anda){if(anda.espera>0){anda.espera-=dt;mexe=true}else anda.t=Math.min(1,anda.t+dt/(anda.tempo||.7));const k=1-(1-anda.t)**3;cam.position.lerpVectors(anda.de,anda.para,k);orb.target.lerpVectors(anda.a,anda.alvo,k);if(anda.t===1)anda=null;mexe=true}
+  /* o resto da moto fica mais claro quando a câmera chega perto */if(est.modo==='funciona'&&parteDe(est.parte)?.funciona.tipo==='direcao'){const m=especial(BRANCO,'fantasma_leve'),q=longe?.26:.08,d=q-m.opacity;if(Math.abs(d)>.002){m.opacity=menosMovimento.matches?q:m.opacity+d*Math.min(1,dt*4);pede=true}}
   const vivo=mov.passo(dt,menosMovimento.matches);
   if(orb.update())mexe=true;if(vivo)pede=true;
   if(mexe||pede){pede=false;quieto=0;cam.updateMatrixWorld();desenha();aoMexer(false)}else if(quieto<4&&++quieto===4)aoMexer(true)}
 new ResizeObserver(()=>{tamanho()}).observe(palco);tamanho();requestAnimationFrame(passo);
-return {mov,aponta,medida,monta,montaModelos,get temModelos(){return extras.size>0},mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};
+return {get longe(){return longe},get calmo(){return menosMovimento.matches},get solto(){return !anda},mov,aponta,medida,monta,montaModelos,get temModelos(){return extras.size>0},mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};

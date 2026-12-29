@@ -23,9 +23,9 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </main>
 <aside id="painel" aria-live="polite"></aside>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila eletricas"></div></dialog>
-<script src="motos.js?v=fc194c19"></script><script>
+<script src="motos.js?v=7dd2a191"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=94325e41"></script><script src="cena.js?v=0fd056e2"></script><script src="freios.js?v=ff29dd2e"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=ac20eb6c"></script><script src="cena.js?v=c4ddfbba"></script><script src="freios.js?v=72b23b38"></script>
 </body></html>

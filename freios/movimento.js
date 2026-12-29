@@ -51,10 +51,10 @@ function poe(){if(!f)return;const G=mv.grupos,r=e.giro,sobe=e.sobe,trecho=(a,b)=
     for(const [g,c,v] of [['gira_diant',mv.rodas.diant,1],['gira_tras',mv.rodas.tras,1],['gira_pinhao',mv.pinhao?.centro,mv.coroa?mv.coroa.dentes/mv.pinhao.dentes:1]])if(c&&esta(G[g],n))x.multiply(giraEm(ponto(c),Z,-r*v));
     /* direção: guidão, mesas, bengalas e roda viram juntos; as esferas rolam entre as duas pistas e andam a metade */
     if(f.tipo==='direcao'&&mv.direcao){const d=mv.direcao,k=esta(d.gira,n)?1:esta(d.esferas,n)?.5:0;if(k&&e.vira){const a=ponto(d.eixo[0]);x.premultiply(giraEm(a,ponto(d.eixo[1]).sub(a).normalize(),-e.vira*k*d.graus*Math.PI/180))}}
-    /* freio a tambor: tudo é puxado por cabo ou vareta, sem fluido. Comando, came e sapatas andam juntos. exagero = quanto a folga parada aumenta, para dar para ver */
-    if(f.tambor){const t=f.tambor,q=e.qual||e.qual0,c=mv.comando?.[q],k=trecho(0,1),gira=o=>giraEm(ponto(o.pivo),new V(...o.eixo),o.graus*(t.exagero||1)*(k-1)*Math.PI/180+o.graus*k*Math.PI/180);
-      if(esta(t.came.malhas,n))x.multiply(gira({...t.came}));const s=t.sapatas.find(s=>esta(s.malhas,n));if(s)x.premultiply(gira(s));
-      if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*k*Math.PI/180));else if(c?.extra?.malhas.includes(n))x.premultiply(anda(vetor(c.extra.anda).multiplyScalar(k)))}
+    /* freio a tambor: tudo é puxado por cabo ou vareta, sem fluido. Comando, came e sapatas andam juntos. exagero = quanto a folga parada das sapatas aumenta, para dar para ver; o braço não, porque está preso no cabo */
+    if(f.tambor){const t=f.tambor,q=e.qual||e.qual0,c=mv.comando?.[q],k=trecho(0,1),gira=(o,x=0)=>giraEm(ponto(o.pivo),new V(...o.eixo),(o.graus*k+o.graus*x*(k-1))*Math.PI/180);
+      if(esta(t.came.malhas,n))x.multiply(gira(t.came));const s=t.sapatas.find(s=>esta(s.malhas,n));if(s)x.premultiply(gira(s,t.exagero));
+      if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*k*Math.PI/180));else if(c?.extra?.malhas.includes(n)){const {pino,apoio,anda:ate}=c.extra,o=c.extra.came;if(!pino)x.premultiply(anda(vetor(ate).multiplyScalar(k)));else{const p=ponto(pino),a=ponto(apoio),b=p.clone().applyMatrix4(giraEm(ponto(o.pivo),new V(...o.eixo),o.graus*k*Math.PI/180)),q=new Q().setFromUnitVectors(p.clone().sub(a).normalize(),b.clone().sub(a).normalize());x.premultiply(anda(b).multiply(new M().makeRotationFromQuaternion(q)).multiply(anda(p.negate())))}}}
     else if(f.tipo==='freio'){const {fora,folga}=f;/* a pastilha de fora vem do lado dos êmbolos; a pinça corre e puxa a de dentro */
       /* êmbolo sem fluido acompanha a pinça */const parado=f.empurra&&/^r_embolo_pinca\d/.test(n)&&!f.empurra[e.qual||e.qual0].includes(n);if(esta(f.pastilha_fora,n)&&!parado)x.premultiply(anda(new V(0,0,fora*(folga*(1-k)-f.curso*k)/1000)));if(esta(f.puxada,n)||parado)x.premultiply(anda(new V(0,0,-fora*(folga*(1-k)-f.curso*k)/1000)));
       const q=e.qual||e.qual0,c=mv.comando?.[q];if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*mao*Math.PI/180));else if(c?.extra?.malhas.includes(n))x.premultiply(anda(vetor(c.extra.anda).multiplyScalar(mao)))}
@@ -68,8 +68,10 @@ function passo(dt,calmo){if(!f)return false;let mexe=false;
   if(e.aperta!==e.alvo){const v=dt/(e.alvo?3.2:.9);e.aperta=Math.abs(e.alvo-e.aperta)<=v?e.alvo:e.aperta+Math.sign(e.alvo-e.aperta)*v;mexe=true}
   /* a roda só começa a parar quando a pastilha encosta */
   const quer=f.tipo==='freio'&&e.alvo&&e.aperta<.95?1:e.quer,av=dt/(quer?.9:1.3);if(e.vel!==quer)e.vel=Math.abs(quer-e.vel)<=av?quer:e.vel+Math.sign(quer-e.vel)*av;
+  /* a Direção abre mostrando o guidão virar uma vez para cada lado */
+  if(e.mostra!=null){e.mostra+=dt;const t=e.mostra-.5;e.vira=e.viraAlvo=t>0?Math.sin(Math.min(1,t/4)*Math.PI*2):0;mexe=true;if(t>=4){e.vira=e.viraAlvo=0;const a=e.fim;e.mostra=null;a?.()}}
   if(e.vira!==e.viraAlvo){const v=dt*2.6;e.vira=Math.abs(e.viraAlvo-e.vira)<=v?e.viraAlvo:e.vira+Math.sign(e.viraAlvo-e.vira)*v;mexe=true}
   if(e.vel>0){e.giro+=dt*e.vel*(f.veloz||1.1);mexe=true}
   if(e.t!==null){e.t+=dt;e.sobe=buraco(e.t);if(e.t>3.4){e.sobe=0;e.t=null}mexe=true}
   if(mexe)poe();return mexe}
-return {vira(k){if(f)e.viraAlvo=k},entra,sai,passo,poe,comanda,get est(){return e},get ligado(){return !!f}}};
+return {vira(k){if(!f)return;const a=e.mostra!=null&&e.fim;e.mostra=null;e.viraAlvo=k;if(a)a()},mostra(fim){e.mostra=0;e.fim=fim},entra,sai,passo,poe,comanda,get est(){return e},get ligado(){return !!f}}};

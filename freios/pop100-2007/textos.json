@@ -1,0 +1,48 @@
+{
+ "versao": "",
+ "seguranca": "Depois de mexer no freio, regule a folga, gire a roda para ver se ela roda livre e teste antes de sair.",
+ "nota": "",
+ "confirmar": "",
+ "anos_codigos": "2007 a 2012",
+ "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2007 a 2012. Confira no balcão pelo chassi.",
+ "codigos": {
+  "freio-dianteiro/sapatas": "H0643-GCE-900",
+  "freio-traseiro/sapatas": "H0643-GCE-900",
+  "freio-traseiro/pedal": "46500-GFP-B20 (2011 e 2012)"
+ },
+ "pecas": {},
+ "funcionando": {
+  "freio-dianteiro": {
+   "passos": [
+    "O manete puxa o cabo.",
+    "O cabo puxa o braço do freio, e o came gira.",
+    "O came abre as duas sapatas, que giram no pino do outro lado.",
+    "A lona encosta no tambor, e a roda para."
+   ],
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  },
+  "freio-traseiro": {
+   "passos": [
+    "O pedal puxa a vareta.",
+    "A vareta puxa o braço do freio, e o came gira.",
+    "O came abre as duas sapatas, que giram no pino do outro lado.",
+    "A lona encosta no tambor, e a roda para."
+   ],
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  }
+ },
+ "sinais": {
+  "freio-dianteiro/Sapatas de freio": {
+   "sinal": "Lona fina"
+  },
+  "freio-dianteiro/Seta do desgaste": {
+   "sinal": "Seta na marca"
+  },
+  "freio-traseiro/Sapatas de freio": {
+   "sinal": "Lona fina"
+  },
+  "freio-traseiro/Seta do desgaste": {
+   "sinal": "Seta na marca"
+  }
+ }
+}
