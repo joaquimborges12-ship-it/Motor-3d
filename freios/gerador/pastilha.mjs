@@ -22,6 +22,8 @@ export const MODELOS={
  sem_a:{t:3.8,e:3.7,furo:3.05,larg:94,c:mm(SC,[89,151],1/6),l:mm(SL,[89,151],1/6),f:[.3,.55,.82],marca:[[29,-13,5.5],[62,-13,5.5]]},
  sem_b:{t:3.8,e:3.7,furo:3.05,larg:94,c:mm(SC,[89,151],1/6,-1),l:mm(SL,[89,151],1/6,-1),f:[.18,.45,.7],marca:[[-29,-13,5.5],[-62,-13,5.5]]}};
 MODELOS.k21_garfo={...MODELOS.cbs_garfo,...K21,marca:[[-56,-20,5.4],[-16,-14,5.4]]};MODELOS.k21_ponta={...MODELOS.cbs_ponta,...K21,marca:[[56,-20,5.4],[16,-14,5.4]]};
+/* CG 150 Titan 2015 com freio combinado: a mesma chapa da CG 160 de 2016, com a lona inteira, sem sulcos (foto da Fabreck 787) */
+MODELOS.f15_garfo={...MODELOS.k21_garfo,vao:undefined,f:[]};MODELOS.f15_ponta={...MODELOS.k21_ponta,vao:undefined,f:[]};
 /* CG 160 Titan 2025 e 2026. Frente: contorno da foto da peça original 06455-KPP-N02. Trás: desenho com medidas da 06435-K07-902, sulcos pela foto */
 const N1=l=>l.map(([x,y])=>[(y-94)/5.66,(x-381)/5.66]),N2=l=>l.map(([x,y])=>[-(y-101)/5.66,-(x-68.5)/5.66]),K1=l=>l.map(([x,y])=>[(x-193)/11.67,(265-y)/10.83]),K2=l=>l.map(([x,y])=>[(x-1226)/12.8,(789-y)/13.3]);
 Object.assign(MODELOS,{
@@ -35,5 +37,5 @@ function faixa(l,a,b){const corta=(l,x,s)=>{const r=[];l.forEach((p,i)=>{const q
 /* espelha = a mesma forma vista no espelho: as da CG 160 em relação às da Bros 160 */
 export function pastilha(id,espelha){if(espelha){const p=pastilha(id),e=m=>{m=m.move(([x,y,z])=>[-x,y,z]);m.t=m.t.map(([a,b,c])=>[a,c,b]);return m};return {...p,c:p.c.map(([x,y])=>[-x,y]),chapa:e(p.chapa),lona:e(p.lona),gasta:e(p.gasta)}}
   const m=MODELOS[id],f=circulo(0,0,m.furo,24),c=contorno(m.c,1.2),l=contorno(m.l,1.2),xs=l.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),X=[x0-1,...m.f.map(k=>x0+(x1-x0)*k),x1+1],g=.6,fundo=1.1,G=i=>m.vao&&m.vao[0]===i?m.vao[1]:g;/* vao = sulco mais largo que os outros */
-  const base=chapa(l,[],m.t-.2,m.t+fundo),bl=[];for(let i=0;i<X.length-1;i++)bl.push(placa(faixa(l,X[i]+(i?G(i):0),X[i+1]-(i<X.length-2?G(i+1):0)),m.t+fundo-.1,m.t+m.e,{ch:.45}));
-  return {...m,chapa:J(chapa(c,[f],.5,m.t),chapa(c,[f,...m.marca.map(q=>circulo(...q,32))],0,.5),...m.marca.map(q=>chapa(circulo(q[0],q[1],q[2]-.55,32),[],.12,.55))),lona:J(base,bl),gasta:chapa(l,[],m.t-.2,m.t+fundo)}}
+  /* no vão largo a lona não tem fundo: aparece a chapa preta */const K=m.vao?X[m.vao[0]]:0,base=m.vao?J(...[[x0-1,K-m.vao[1]],[K+m.vao[1],x1+1]].map(([a,b])=>chapa(faixa(l,a,b),[],m.t-.2,m.t+fundo))):chapa(l,[],m.t-.2,m.t+fundo),bl=[];for(let i=0;i<X.length-1;i++)bl.push(placa(faixa(l,X[i]+(i?G(i):0),X[i+1]-(i<X.length-2?G(i+1):0)),m.t+fundo-.1,m.t+m.e,{ch:.45}));
+  return {...m,chapa:J(chapa(c,[f],.5,m.t),chapa(c,[f,...m.marca.map(q=>circulo(...q,32))],0,.5),...m.marca.map(q=>chapa(circulo(q[0],q[1],q[2]-.55,32),[],.12,.55))),lona:J(base,bl),gasta:base}}

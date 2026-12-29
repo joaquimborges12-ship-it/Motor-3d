@@ -1,0 +1,46 @@
+// Fichas da CG 150 Titan 2015, com freio combinado. As peças do freio são as mesmas da CG 160 de 2016; os números, não: aqui só entra o que tem fonte para a 150 (dados-titan.md).
+import {grava,listaPastilhas,inclui} from './fichas-titan.mjs';
+import {par} from './pastilhas-soltas.mjs';
+export {grava,listaPastilhas};
+const B='Manual de Serviços Básico Honda (2017), página ',NO='Honda, linha 2015 (Motonline)',P13='Manual do proprietário Honda CG 150 Titan 2013, página ',N13='. Valor do manual de 2013; confira o do ano da moto.',GR='O mínimo vem gravado no disco (MIN. TH.).',KIT='Loja Moto Clube Honda, kit de 2009 a 2015';
+const TIRA=/Suplemento Honda CG 160|proprietário Honda CG 160/;
+/* apaga número e fonte que vieram do manual da CG 160 */
+const limpa=x=>{if(!TIRA.test(x.fonte||''))return;for(const k of ['medida','aperto','limite','fonte','dado'])delete x[k]};
+inclui('cg150-titan-2015',{moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015],disco:GR,n21:'',sff:'',de:'',dc:43,dp:16,
+ aviso:'Só a Titan de 2015 tem freio combinado: a de 2014 é outra no freio. A roda daqui é a de liga, da versão EX. A ESD tem roda de raios.',
+ pastilhas:[{id:'f15',parte:'freio_dianteiro',nome:'Dianteira, freio combinado',versao:'Titan 150 de 2015, pinça de três êmbolos',anos:'2015',codigos:[],medida:'',diferenca:'A chapa parece a da CG 160 de 2016. Na foto de reposição a lona é inteira, sem sulcos. Uma termina em garfo e a outra em ponta. A de 2014, da pinça de dois êmbolos, não serve. Confira pelo chassi antes de vender.',fonte:'Forma: foto da peça de reposição Fabreck 787',montada:true,malhas:par('f15',['f15_garfo',1],['f15_ponta',1])}].map(m=>({...m,malhas:Object.fromEntries(Object.entries(m.malhas).map(([k,q])=>[k,{...q,forma:q.forma[0],espelha:true}]))})),
+ partes(partes,{p,v,z,X,Y,f,C}){
+  for(const q of partes)for(const x of q.pecas)limpa(x);
+  const P=Object.fromEntries(partes.map(q=>[q.id,Object.fromEntries(q.pecas.map(x=>[x.id,x]))])),põe=(parte,id,o)=>{const x=P[parte][id];if(!x)throw new Error(parte+' '+id);Object.assign(x,o)};
+  const FD='freio_dianteiro',FT='freio_traseiro',IND={limite:'Indicador de desgaste',fonte:B+'2-24'};
+  põe(FD,'mestre',{texto:'O manete empurra o êmbolo aqui dentro e o fluido vai para a pinça. O visor mostra o nível. Use o fluido escrito na tampa.'});
+  põe(FD,'disco',{fonte:NO});põe(FD,'pastilha_dentro',{...IND,texto:'Termina em garfo, que encaixa no pino do suporte. Quem aperta esta é o corpo da pinça. Vem no jogo com a de fora.'});põe(FD,'pastilha_fora',{...IND,texto:'Termina em ponta, sem garfo. Fica do lado dos êmbolos, que empurram ela direto. Vem no jogo com a de dentro.'});
+  põe(FD,'embolo',{fonte:B+'4-52',texto:'O manete empurra os dois das pontas. O pedal, quando você pisa mais forte, empurra o do meio, que é menor.'});
+  põe(FT,'pedal',{fonte:B+'4-52 e 4-53'});põe(FT,'mestre_cbs',{fonte:B+'4-52',texto:'Manda fluido para o êmbolo do meio da pinça da frente. É separado do cilindro do manete e tem reservatório próprio.'});
+  põe(FT,'reservatorio_cbs',{fonte:B+'4-52',texto:'Guarda o fluido do pedal. A moto tem dois reservatórios: confira o nível deste e o do guidão. Use o fluido escrito na tampa.'});
+  põe(FT,'sapatas',{limite:'Seta do braço na marca do espelho, com o freio apertado',fonte:B+'2-25 e 4-33'});põe(FT,'placa_indicadora',{fonte:B+'2-25'});põe(FT,'tambor',{fonte:NO});
+  põe('relacao','corrente',{dado:'428, 118 elos',medida:'Passo 428; folga de 15 a 25 mm',limite:'Com 50 mm ou mais ela pode soltar',fonte:P13+'6-13'+N13});
+  põe('relacao','pinhao',{dado:'16 dentes',medida:'16 dentes',limite:'Dente gasto ou quebrado',fonte:KIT});põe('relacao','coroa',{dado:'43 dentes',medida:'43 dentes; relação final 2,687',limite:'Dente gasto ou quebrado',fonte:P13+'10-3'+N13});
+  partes.find(q=>q.id==='relacao').resumo='Corrente, coroa de 43 e pinhão de 16 dentes';
+  for(const k of ['cima','baixo'])põe('direcao','esferas_'+k,{qtd:18,dado:'18 esferas',fonte:'Manual de serviços Honda CG 150 2009 a 2010, página 13-35. O jogo da caixa de direção é o mesmo de 2004 a 2015.'});
+  const S=partes.find(q=>q.id==='suspensao_dianteira');S.resumo='Bengalas por dentro, molas e retentores';S.pecas=[
+   p('bujao','Parafuso de cima','bujao_bengala_d anel_bujao_d',{bujao_bengala_d:f(90,75),anel_bujao_d:f(90,48)},1,{qtd:2,outros:'bujão da bengala',texto:'Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem.'}),
+   p('mola','Mola','mola_bengala_d',f(250),2,{qtd:2,texto:'Segura o peso e devolve a frente. Vai uma em cada bengala. As espiras mais juntas ficam para baixo. Troque as duas.'}),
+   p('tubo','Tubo interno','tubo_bengala_d',f(90),7,{qtd:2,codigo:C.tubo,outros:'cilindro interno, cromado',texto:'A barra cromada que corre dentro da canela. Risco no cromado corta o retentor, e batida entorta ele.'}),
+   p('pistao','Haste com pistão','pistao_bengala_d anel_pistao_bengala_d',{pistao_bengala_d:f(170),anel_pistao_bengala_d:f(170,28)},6,{qtd:2,texto:'Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola.'}),
+   p('mola_retorno','Mola de retorno','mola_retorno_d',f(170,-185),5,{qtd:2,texto:'Amortece o fim do curso quando a roda desce de uma vez.'}),
+   p('trava_oleo','Trava do óleo','trava_oleo_d',f(170,-110),12,{qtd:2,texto:'No fim do curso ela prende um pouco de óleo, e a bengala não bate seco.'}),
+   p('guarda_po','Guarda-pó da bengala','guarda_po_d',f(0,185),3,{qtd:2,outros:'retentor de pó',texto:'Não deixa a poeira chegar no retentor da bengala.'}),
+   p('trava','Anel trava','trava_retentor_d',f(0,156),4,{qtd:2,texto:'Prende o retentor no lugar.'}),
+   p('retentor','Retentor de óleo','retentor_d',f(0,128),8,{qtd:2,texto:'Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Desmontou, monte novo.'}),
+   p('arruela','Arruela de apoio','arruela_retentor_d',f(0,98),9,{qtd:2,texto:'Fica embaixo do retentor e apoia ele por igual.'}),
+   p('bucha','Bucha guia','bucha_guia_d',f(0,58),10,{qtd:2,texto:'Luva onde o tubo corre. Com folga, a frente bate.'}),
+   p('canela','Canela','canela_d',f(0),13,{qtd:2,dado:'135 mm na roda',medida:'Curso da roda de 135 mm',fonte:NO,outros:'cilindro externo, copo',texto:'A parte de baixo, onde vai o eixo da roda. A pinça do freio prende na da direita, então os dois lados são diferentes.'}),
+   p('paraf_fundo','Parafuso do fundo','paraf_fundo_bengala_d arruela_fundo_bengala_d',{paraf_fundo_bengala_d:f(0,-80),arruela_fundo_bengala_d:f(0,-42)},11,{qtd:2,texto:'Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem.'})];
+  põe('suspensao_traseira','amortecedor',{dado:'106 mm na roda',medida:'Curso da roda de 106 mm',fonte:NO,texto:'É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro. Se vazar óleo ou a traseira ficar balançando, troque os dois.'});
+  põe('roda_dianteira','pneu',{dado:'80/100-18',medida:'80/100-18',limite:'Indicador de desgaste aparecendo',fonte:P13+'10-3'+N13});põe('roda_traseira','pneu',{dado:'90/90-18',medida:'90/90-18',limite:'Indicador de desgaste aparecendo',fonte:P13+'10-3'+N13});
+  for(const r of ['roda_dianteira','roda_traseira'])P[r].roda.texto+=' Os cinco braços são duplos. É a da versão EX; a ESD tem raios.'},
+ troca(troca,R){for(const t of troca){const k=t.nome,b={Pastilhas:'2-24','Sapatas de freio':'2-25 e 4-33','Seta do desgaste':'2-25',Pneu:'2-30'}[k];if(b)t.fonte=B+b;
+   if(k==='Corrente'){t.limite='Folga certa de 15 a 25 mm. Com 50 mm ou mais ela pode soltar. Se o esticador chegou no fim e ainda tem folga, troque.';t.fonte=P13+'6-13'+N13}
+   if(k==='Bengala')Object.assign(t,{boa:R('mola_bengala_d'),limite:'Vazamento de óleo, tubo riscado ou torto, ou folga entre o tubo e a canela.',medir:'Aperte o freio da frente e force o guidão para baixo algumas vezes: a frente tem de descer e voltar macia, sem barulho.',junto:['Retentor de óleo','Guarda-pó','Anéis de vedação','Óleo, com a mesma quantidade nos dois lados'],fonte:B+'2-31'});
+   if(TIRA.test(t.fonte))throw new Error('fonte da 160 em '+k)}}});

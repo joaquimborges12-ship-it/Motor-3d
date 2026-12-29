@@ -6,7 +6,7 @@ import {pastilha} from './pastilha.mjs';
 /* Lugar do pino, do pino-guia de cima e dos êmbolos: saem do contorno real das pastilhas (garfo no guia, olhal no pino) */
 export const EMB=[[102.6,-26.7],[106.2,0],[102.6,26.7]],PINO=[124.4,24.5],GUIA1=[67,20],GUIA2=[120.6,-51.3],FIXA=[[89.6,-72],[59.6,43]];
 const men=es.map(x=>-x);
-export function freioDianteiro(){
+export function freioDianteiro({forma='cbs',meio=1}={}){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]),polar=(r,g)=>[CD[0]+r*Math.cos(g),CD[1]+r*Math.sin(g)];
   /* ---------- Disco: cinco parafusos e dez braços, como na foto do suplemento ---------- */
   const furos=(n=10)=>{const l=[];for(let i=0;i<n;i++)for(const [r,o] of [[113,0],[103,.3],[92.5,.62]])l.push(circulo(...polar(r,(i+o)/n*TAU),3.4,14));return l};
@@ -41,13 +41,14 @@ export function freioDianteiro(){
     const dedo=[[133,-37],[138,-30],[138.6,0],[138,33],[132,43],[122,46],[106,45],[90,41],[86,39]];
     for(const [i,[r,q]] of [...EMB].reverse().entries()){for(let k=0;k<=10;k++){const g=mix(TAU/4,-TAU/4,k/10);dedo.push([r+2+10.2*Math.cos(g),q+10.2*Math.sin(g)])}const p=r-13;dedo.push(...(i<2?[[p,q-11.6],[p-1,q-13.4],[p,q-15.2]]:[[p,q-12.4]]))}
     dedo.push([88,-41],[104,-44],[122,-42]);m.junta(naQ(chapa(contorno(dedo,2.5),[pf],-43.2,-34.8))).junta(naQ(placa(contorno([[112.5,-34],[122,-37],[134,-34],[136.6,-20],[137,18],[134.6,34],[122,41],[113,38],[118,24],[121,0],[118,-22]],3),-36,-32.6,{ch:1.6})));
+    if(meio<1){const [r,q]=EMB[1];m.junta(naQ(torno([r,q,0],Ze,[[12.1*meio,87.9],[12.1*meio,67.5],[12.4,67.5],[12.4,87.9],[12.1*meio,87.9]],40)))}/* na Titan 150 o êmbolo do meio é menor */
     add('pinca_diant','fundido',m,34)}
   const sg=[['',Q(102.5,-49.5,-91),men],['2',soma(Q(121,(BANJO[0]+BANJO[1])/2,-88),EIXO,12),EIXO]];
   for(const [n,o,d] of sg){add('sangrador'+n,'zinco',sangrador(o,d));add('tampa_sangrador'+n,'borracha',tampaSangrador(o,d))}
-  EMB.forEach(([r,q],i)=>{const o=Q(r,q,0),n=i+1;
-    add('embolo_pinca'+n,'inox',torno(o,Ze,[[8.6,65],[8.6,83],[0,83],[0,86.6],[10.6,86.6],[11.31,85.8],[11.31,64.5],[10.8,63.9],[9,63.9],[8.6,65]],48),30);
-    add('vedador_embolo'+n,'borracha',torno(o,Ze,[[11.35,78.6],[13,78.6],[13,80.8],[11.35,80.8],[11.35,78.6]],48));
-    add('guarda_po_embolo'+n,'borracha',torno(o,Ze,[[11.35,69.4],[13,69.4],[13,71.6],[12.3,71.6],[12,70.6],[11.35,70.6],[11.35,69.4]],48))});
+  EMB.forEach(([r,q],i)=>{const o=Q(r,q,0),n=i+1,k=i===1?meio:1,torno1=(o,d,p,l)=>torno(o,d,p.map(([a,b])=>[a*k,b]),l);
+    add('embolo_pinca'+n,'inox',torno1(o,Ze,[[8.6,65],[8.6,83],[0,83],[0,86.6],[10.6,86.6],[11.31,85.8],[11.31,64.5],[10.8,63.9],[9,63.9],[8.6,65]],48),30);
+    add('vedador_embolo'+n,'borracha',torno1(o,Ze,[[11.35,78.6],[13,78.6],[13,80.8],[11.35,80.8],[11.35,78.6]],48));
+    add('guarda_po_embolo'+n,'borracha',torno1(o,Ze,[[11.35,69.4],[13,69.4],[13,71.6],[12.3,71.6],[12,70.6],[11.35,70.6],[11.35,69.4]],48))});
   /* Mola das pastilhas: chapinha dobrada debaixo da ponte */
   add('mola_pastilha','inox',J(naQ(placa(contorno([[-24,-68],[24,-68],[24,-58],[10,-56],[10,-52],[24,-50],[24,-40],[-24,-40],[-24,-50],[-10,-52],[-10,-56],[-24,-58]],3).map(p=>[...p]),0,.7,{ch:.2}).move(([q,z,h])=>[126-h-.004*q*q,q*.72-3,z]))),30);
   add('pino_pastilha','inox',J(naQ(torno([...PINO,0],Ze,[[0,31],[2.4,31],[3.2,33],[3.2,84],[4.2,85],[4.2,94],[5,94],[5,95]],20)),naQ(torno([...PINO,0],Ze,[[6,95],[6,100],[5,101],[0,101]],6))),34);
@@ -58,7 +59,7 @@ export function freioDianteiro(){
     naQ(torno([...GUIA2,0],Ze,[[2.6,41],[2.6,39.4],[5,39.4],[5.8,40.2],[5.8,66],[0,66]],32)),...[[GUIA1,91],[GUIA2,99]].map(([p,z])=>naQ(torno([...p,0],Ze,[[7,64],[7,66],[7,73],[4,74],[4,z],[3,z+1],[0,z+1]],24)))),36);
   add('paraf_pinca_diant','zinco',J(FIXA.map(([r,q])=>J(parafuso(Q(r,q,-91),Ze,6.5,7),cil(Q(r,q,-91),Q(r,q,-62),4,16)))),34);
   /* Pastilhas: as duas são diferentes. A de fora termina em ponta, a de dentro em garfo, que abraça o guia de cima */
-  for(const [n,id,f] of [['1','cbs_ponta',([x,y,z])=>Q(PINO[0]+y,PINO[1]-x,-63.9+z)],['2','cbs_garfo',([x,y,z])=>Q(PINO[0]+y,PINO[1]+x,-44.1-z)]]){const p=pastilha(id);
+  for(const [n,id,f] of [['1',forma+'_ponta',([x,y,z])=>Q(PINO[0]+y,PINO[1]-x,-63.9+z)],['2',forma+'_garfo',([x,y,z])=>Q(PINO[0]+y,PINO[1]+x,-44.1-z)]]){const p=pastilha(id);
     add('pastilha_chapa'+n,'preto',p.chapa.move(f),30);add('pastilha_massa'+n,'pastilha',p.lona.move(f),30);add('pastilha_massa'+n+'__gasta','pastilha',p.gasta.move(f),30)}
   /* ---------- Mangueiras: a do manete e a do pedal (CBS) ---------- */
   const o1=soma(Q(121,BANJO[0],-86),EIXO,16.4),o2=soma(Q(121,BANJO[1],-86),EIXO,16.4),sobe=uni(soma(soma([0,0,0],men,.85),[er[0]*.7,er[1]*.7,.72],.5)),s2=uni(soma(soma([0,0,0],men,.7),[er[0]*.7,er[1]*.7,.72],.7));

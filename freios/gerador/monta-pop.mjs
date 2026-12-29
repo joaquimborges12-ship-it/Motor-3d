@@ -31,6 +31,7 @@ const VIRA=/^(visor|farol|paralama_dianteiro|bico)|^r_(guidao|manopla|comando|bo
 const fica=antigo.pecas.filter(p=>FICA.test(p.id)||id==='pop110-2016'&&p.id==='r_capa_corrente'),resto=antigo.pecas.filter(p=>!SAI.test(p.id)&&!FICA.test(p.id));
 const bases=[junta('base',resto.filter(p=>!VIRA.test(p.id))),junta('base_gira',resto.filter(p=>VIRA.test(p.id)))];
 const feitas=[...novas.map(([id,mat,m,a])=>({id,mat,...acabamento(m,a)})),...fica];
+for(const p of feitas)if(!p.idx?.length||Array.from(p.pos).some(x=>!isFinite(x)))console.log('CONFERIR peça vazia ou com ponto inválido:',p.id);
 mkdirSync(new URL(`../${id}/`,import.meta.url),{recursive:true});
 if(!process.env.SO_FICHAS){const ao=await luz(feitas,bases),aoB=bases.map(B=>{const a=B.ao.map(x=>Math.max(x,120));delete B.ao;return a});
   empacota(id+'-freios',[...feitas,...bases],[...ao,...aoB],antigo.chao,/^nunca$/,/^nunca$/,new URL(`../${id}/modelo.js`,import.meta.url))}

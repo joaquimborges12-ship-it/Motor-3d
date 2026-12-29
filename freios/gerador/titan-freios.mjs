@@ -14,11 +14,11 @@ export function barra(pts,larg,esp){const l=linhaDoMeio(pts,46),m=new Malha(),n=
     for(const [a,b] of [[-h+k,-e],[h-k,-e],[h,-e+k],[h,e-k],[h-k,e],[-h+k,e],[-h,e-k],[-h,-e+k]])m.ponto(soma(soma(p,c,a),lado,b))});
   for(let i=0;i<l.length-1;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;m.t.push([a,b,b+n],[a,b+n,a+n])}for(const [o,s] of [[0,1],[(l.length-1)*n,-1]])for(let j=1;j<n-1;j++)m.t.push(s>0?[o,o+j+1,o+j]:[o,o+j,o+j+1]);return certo(m)}
 export const ZD=56;/* meio do disco */
-export function freiosTitan({D,T,F,ap=2.845,fixa}){
+export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor}){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
   /* ---------- Pinça: da posição da Bros (esquerda) para a da Titan (direita) ---------- */
   const e1=[Math.cos(ap),Math.sin(ap),0],e2=[-e1[1],e1[0],0],K=(r,q,z)=>[D[0]+e1[0]*r+e2[0]*q,D[1]+e1[1]*r+e2[1]*q,ZD-54-z],X=p=>{const x=p[0]-CB[0],y=p[1]-CB[1];return K(x*er[0]+y*er[1],x*es[0]+y*es[1],p[2])},naK=m=>vira(m.move(p=>K(...p))),V=(r,q,z)=>uni(sub(K(r,q,z),K(0,0,0)));
-  const B=freioDianteiro(),M0=lm([0,0,0]),OFF=sub([886,1055,184],M0),G=p=>soma(p,OFF,1);
+  const B=freioDianteiro({forma,meio:menor}),M0=lm([0,0,0]),OFF=sub([886,1055,184],M0),G=p=>soma(p,OFF,1);
   for(const [id,mat,m,a] of B.pecas){
     if(/^r_(pinca_diant|sangrador2?|tampa_sangrador2?|embolo_pinca\d|vedador_embolo\d|guarda_po_embolo\d|mola_pastilha|pino_pastilha|anel_pino_pastilha|coifa_pinca|pastilha_(chapa|massa)\d(__gasta)?|paraf_oco_diant|arruela_oco_diant)$/.test(id))out.push([id,id==='r_pinca_diant'?'preto':mat,vira(m.move(X)),a]);
     else if(/_mestre$/.test(id))out.push([id,mat,m.move(G),a])}
