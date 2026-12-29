@@ -1,0 +1,3795 @@
+{
+ "moto": "Biz 125 +, de 2006 a 2010",
+ "aviso_anos": "A Biz 125 + tem disco na frente e roda de liga. A KS e a ES têm tambor na frente e roda de raios: veja a outra caixa.",
+ "partes": [
+  {
+   "id": "freio_dianteiro",
+   "nome": "Freio dianteiro",
+   "resumo": "Disco, pastilhas, pinça de dois êmbolos e cilindro mestre",
+   "olha": [
+    0.55,
+    0.28,
+    -0.75
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "manete",
+     "nome": "Manete do freio",
+     "malhas": [
+      "r_manete_freio",
+      "r_pivo_manete_d"
+     ],
+     "sai": {
+      "r_manete_freio": [
+       475,
+       -420,
+       130
+      ],
+      "r_pivo_manete_d": [
+       475,
+       -375,
+       130
+      ]
+     },
+     "ordem": 21,
+     "qtd": 1,
+     "texto": "Aciona só o freio da frente. Gira no pivô e empurra o êmbolo do cilindro mestre.",
+     "grupo": "No guidão",
+     "codigo": "53175-KET-921"
+    },
+    {
+     "id": "mestre",
+     "nome": "Cilindro mestre",
+     "malhas": [
+      "r_cilindro_mestre",
+      "r_visor_mestre"
+     ],
+     "sai": [
+      400,
+      -420,
+      130
+     ],
+     "ordem": 30,
+     "qtd": 1,
+     "outros": "burrinho",
+     "texto": "O manete empurra o êmbolo aqui dentro, e o fluido vai para a pinça. O reservatório sai pela capa do guidão, ao lado do espelho, e o visor mostra o nível.",
+     "grupo": "No guidão",
+     "codigo": "45510-KSS-951",
+     "medida": "Fluido DOT 3 ou DOT 4 até 2009; DOT 4 em 2010",
+     "limite": "Trocar o fluido a cada 2 anos",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4; Manual do proprietário Honda Biz 125 2010"
+    },
+    {
+     "id": "tampa_mestre",
+     "nome": "Tampa do reservatório",
+     "malhas": [
+      "r_tampa_mestre",
+      "r_paraf_mestre"
+     ],
+     "sai": {
+      "r_tampa_mestre": [
+       400,
+       -335,
+       130
+      ],
+      "r_paraf_mestre": [
+       400,
+       -295,
+       130
+      ]
+     },
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "Fecha o reservatório do fluido. Não deixe o fluido cair na pintura.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "diafragma",
+     "nome": "Diafragma e placa",
+     "malhas": [
+      "r_placa_diafragma_mestre",
+      "r_diafragma_mestre"
+     ],
+     "sai": {
+      "r_placa_diafragma_mestre": [
+       400,
+       -358,
+       130
+      ],
+      "r_diafragma_mestre": [
+       400,
+       -382,
+       130
+      ]
+     },
+     "ordem": 23,
+     "qtd": 1,
+     "texto": "A borracha desce junto com o fluido e não deixa entrar ar nem umidade. A placa segura ela no lugar.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "suporte_mestre",
+     "nome": "Suporte do cilindro mestre",
+     "malhas": [
+      "r_suporte_mestre",
+      "r_paraf_suporte_mestre"
+     ],
+     "sai": {
+      "r_suporte_mestre": [
+       345,
+       -420,
+       130
+      ],
+      "r_paraf_suporte_mestre": [
+       310,
+       -420,
+       130
+      ]
+     },
+     "ordem": 24,
+     "qtd": 1,
+     "texto": "Abraça o guidão e prende o cilindro mestre, com dois parafusos.",
+     "grupo": "No guidão",
+     "aperto": "12 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "coifa_mestre",
+     "nome": "Coifa do êmbolo",
+     "malhas": [
+      "r_coifa_mestre"
+     ],
+     "sai": [
+      354.8,
+      -429.5,
+      272.7
+     ],
+     "ordem": 25,
+     "qtd": 1,
+     "texto": "Borracha da ponta. Não deixa entrar sujeira no cilindro.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "trava_mestre",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_mestre"
+     ],
+     "sai": [
+      361.4,
+      -428.1,
+      251.8
+     ],
+     "ordem": 26,
+     "qtd": 1,
+     "texto": "Segura o êmbolo dentro do cilindro.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "embolo_mestre",
+     "nome": "Êmbolo do cilindro mestre",
+     "malhas": [
+      "r_embolo_mestre",
+      "r_copo_mestre"
+     ],
+     "sai": [
+      373.5,
+      -425.6,
+      213.7
+     ],
+     "ordem": 27,
+     "qtd": 1,
+     "texto": "Com duas gaxetas de borracha. Quando elas gastam, o manete fica borrachudo ou desce até o fim.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "mola_mestre",
+     "nome": "Mola do êmbolo",
+     "malhas": [
+      "r_mola_mestre"
+     ],
+     "sai": [
+      381.3,
+      -423.9,
+      189
+     ],
+     "ordem": 28,
+     "qtd": 1,
+     "texto": "Devolve o êmbolo e o manete quando você solta o freio.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "paraf_oco_mestre",
+     "nome": "Parafuso de óleo do cilindro",
+     "malhas": [
+      "r_paraf_oco_mestre",
+      "r_arruela_oco_mestre"
+     ],
+     "sai": {
+      "r_paraf_oco_mestre": [
+       400,
+       -420,
+       55
+      ],
+      "r_arruela_oco_mestre": [
+       400,
+       -420,
+       90
+      ]
+     },
+     "ordem": 29,
+     "qtd": 1,
+     "outros": "parafuso banjo, parafuso oco",
+     "texto": "Prende a mangueira no cilindro mestre, com duas arruelas novas.",
+     "grupo": "No guidão",
+     "aperto": "34 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "flexivel",
+     "nome": "Mangueira do manete",
+     "malhas": [
+      "r_flexivel_diant",
+      "r_flexivel_ponta"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "mostra": "montado",
+     "outros": "flexível do freio",
+     "texto": "Leva o fluido do cilindro mestre até a pinça. Trocou, monte arruelas novas e faça a sangria.",
+     "grupo": "No guidão",
+     "raio": 5,
+     "liga": [
+      "mestre",
+      "pinca"
+     ],
+     "caminho": [
+      [
+       919.9,
+       998.2,
+       129.2
+      ],
+      [
+       927.9,
+       967.9,
+       124.1
+      ],
+      [
+       916.3,
+       939.7,
+       105.4
+      ],
+      [
+       922.1,
+       917,
+       78.9
+      ],
+      [
+       924.1,
+       895.3,
+       50.6
+      ],
+      [
+       925.1,
+       872,
+       23.6
+      ],
+      [
+       933.6,
+       844.9,
+       1.8
+      ],
+      [
+       945.3,
+       816.2,
+       -16.2
+      ],
+      [
+       958,
+       785.5,
+       -29.6
+      ],
+      [
+       971.6,
+       753.8,
+       -39.2
+      ],
+      [
+       985.4,
+       721.6,
+       -46.7
+      ],
+      [
+       999.1,
+       689.2,
+       -53.3
+      ],
+      [
+       1012.7,
+       656.4,
+       -58.4
+      ],
+      [
+       1026.3,
+       623.6,
+       -62.9
+      ],
+      [
+       1039.8,
+       590.7,
+       -67.3
+      ],
+      [
+       1053.1,
+       557.7,
+       -71.5
+      ],
+      [
+       1066.3,
+       524.6,
+       -75.4
+      ],
+      [
+       1079.4,
+       491.4,
+       -78.9
+      ],
+      [
+       1093.1,
+       458.5,
+       -82.5
+      ],
+      [
+       1105.7,
+       425,
+       -84.1
+      ],
+      [
+       1115.9,
+       390.8,
+       -81.7
+      ],
+      [
+       1124.8,
+       356.4,
+       -77
+      ],
+      [
+       1132.5,
+       321.7,
+       -72.6
+      ],
+      [
+       1132.9,
+       286.5,
+       -75.8
+      ]
+     ]
+    },
+    {
+     "id": "presilha_mangueira",
+     "nome": "Presilhas da mangueira",
+     "malhas": [
+      "r_presilha_mangueira"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 31,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Seguram a mangueira longe da roda e do guidão.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "paraf_disco",
+     "nome": "Parafusos do disco",
+     "malhas": [
+      "r_paraf_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -70
+     ],
+     "ordem": 1,
+     "qtd": 5,
+     "texto": "Prendem o disco na roda. São novos a cada montagem.",
+     "grupo": "Na roda",
+     "aperto": "20 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "disco",
+     "nome": "Disco de freio",
+     "malhas": [
+      "r_disco_diant",
+      "r_miolo_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 20,
+     "qtd": 1,
+     "texto": "Fica no lado esquerdo e gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.",
+     "grupo": "Na roda",
+     "medida": "De 3,8 a 4,2 mm de espessura",
+     "limite": "3,5 mm de espessura; empeno de 0,10 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4"
+    },
+    {
+     "id": "pastilha_dentro",
+     "nome": "Pastilha de dentro",
+     "malhas": [
+      "r_pastilha_chapa2",
+      "r_pastilha_massa2"
+     ],
+     "sai": [
+      0,
+      0,
+      260
+     ],
+     "ordem": 19,
+     "qtd": 1,
+     "texto": "Fica do lado da roda. Quem aperta esta é o corpo da pinça. O código é do jogo com as duas: gastou uma, troque as duas.",
+     "grupo": "Na roda",
+     "codigo": "06455-KSS-952 (jogo)",
+     "limite": "Ranhura de desgaste",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
+    },
+    {
+     "id": "pastilha_fora",
+     "nome": "Pastilha de fora",
+     "malhas": [
+      "r_pastilha_chapa1",
+      "r_pastilha_massa1"
+     ],
+     "sai": [
+      0,
+      0,
+      -175
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "texto": "Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.",
+     "grupo": "Na roda",
+     "codigo": "06455-KSS-952 (jogo)",
+     "limite": "Ranhura de desgaste",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
+    },
+    {
+     "id": "mola_pastilha",
+     "nome": "Mola das pastilhas",
+     "malhas": [
+      "r_mola_pastilha"
+     ],
+     "sai": [
+      0,
+      70,
+      -150
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "texto": "Chapinha que segura as pastilhas no lugar e não deixa elas baterem.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "suporte_pinca",
+     "nome": "Suporte da pinça",
+     "malhas": [
+      "r_suporte_pinca"
+     ],
+     "sai": [
+      0,
+      0,
+      -235
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "Fica preso na bengala esquerda. Tem dois pinos, e a pinça corre neles, com graxa.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_pinca",
+     "nome": "Parafusos da pinça",
+     "malhas": [
+      "r_paraf_pinca_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -275
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Prendem a pinça na bengala esquerda. São novos a cada montagem.",
+     "grupo": "Na roda",
+     "aperto": "30 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "embolo",
+     "nome": "Êmbolos da pinça",
+     "malhas": [
+      "r_embolo_pinca1",
+      "r_embolo_pinca2"
+     ],
+     "sai": [
+      0,
+      0,
+      -300
+     ],
+     "ordem": 15,
+     "qtd": 2,
+     "outros": "pistões",
+     "texto": "O manete empurra os dois ao mesmo tempo.",
+     "grupo": "Na roda",
+     "medida": "De 26,918 a 26,968 mm",
+     "limite": "26,91 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4"
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_guarda_po_embolo1",
+      "r_guarda_po_embolo2"
+     ],
+     "sai": [
+      0,
+      0,
+      -335
+     ],
+     "ordem": 14,
+     "qtd": 2,
+     "texto": "O anel da boca do cilindro. Não deixa barro e água chegarem no êmbolo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "vedador",
+     "nome": "Retentores do êmbolo",
+     "malhas": [
+      "r_vedador_embolo1",
+      "r_vedador_embolo2"
+     ],
+     "sai": [
+      0,
+      0,
+      -370
+     ],
+     "ordem": 13,
+     "qtd": 2,
+     "texto": "O anel de dentro do cilindro. Segura a pressão do fluido e puxa o êmbolo de volta quando você solta o freio. Desmontou, monte novos.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinca",
+     "nome": "Pinça",
+     "malhas": [
+      "r_pinca_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -430
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "caliper, cáliper",
+     "texto": "O corpo de alumínio com os dois cilindros. É deslizante: os êmbolos ficam de um lado só e ela corre para apertar a outra pastilha.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "coifa_pinca",
+     "nome": "Coifas dos pinos",
+     "malhas": [
+      "r_coifa_pinca"
+     ],
+     "sai": [
+      0,
+      0,
+      -505
+     ],
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Borrachas que guardam a graxa dos pinos. Rasgou, entra barro e a pinça trava.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_pastilha",
+     "nome": "Pino das pastilhas",
+     "malhas": [
+      "r_pino_pastilha"
+     ],
+     "sai": [
+      0,
+      0,
+      -550
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa a pinça e segura as duas pastilhas. É só tirar ele para trocar as pastilhas.",
+     "grupo": "Na roda",
+     "aperto": "17,2 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "anel_pino",
+     "nome": "Anel do pino",
+     "malhas": [
+      "r_anel_pino_pastilha"
+     ],
+     "sai": [
+      0,
+      0,
+      -482
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "texto": "Anel de borracha que veda o pino das pastilhas. Na troca, monte um novo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sangrador",
+     "nome": "Sangrador",
+     "malhas": [
+      "r_sangrador"
+     ],
+     "sai": [
+      -26.2,
+      20.4,
+      -436.8
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Por ele sai o ar do sistema.",
+     "grupo": "Na roda",
+     "aperto": "5,4 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "tampa_sangrador",
+     "nome": "Tampa do sangrador",
+     "malhas": [
+      "r_tampa_sangrador"
+     ],
+     "sai": [
+      -47.7,
+      37.2,
+      -442.4
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "texto": "Não deixa o barro entupir o sangrador.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_oco",
+     "nome": "Parafuso de óleo da pinça",
+     "malhas": [
+      "r_paraf_oco_diant"
+     ],
+     "sai": [
+      -58.9,
+      11.4,
+      -475
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "outros": "parafuso banjo, parafuso oco",
+     "texto": "É furado por dentro: segura a mangueira e o fluido passa por ele.",
+     "grupo": "Na roda",
+     "aperto": "34 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-5"
+    },
+    {
+     "id": "arruela_oco",
+     "nome": "Arruelas de vedação",
+     "malhas": [
+      "r_arruela_oco_diant"
+     ],
+     "sai": [
+      -35.3,
+      6.9,
+      -457
+     ],
+     "ordem": 7,
+     "qtd": 2,
+     "texto": "Uma de cada lado da ponta da mangueira. Use novas sempre.",
+     "grupo": "Na roda"
+    }
+   ]
+  },
+  {
+   "id": "freio_traseiro",
+   "nome": "Freio traseiro",
+   "resumo": "Tambor, sapatas, came e vareta",
+   "olha": [
+    -0.75,
+    0.28,
+    0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "pedal",
+     "nome": "Pedal do freio",
+     "malhas": [
+      "r_pedal_freio"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 23,
+     "qtd": 1,
+     "dado": "20 a 30 mm",
+     "medida": "Folga: de 20 a 30 mm na ponta do pedal",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-23",
+     "texto": "Puxa a vareta do freio de trás. Não freia a roda da frente.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "trava_pedal",
+     "nome": "Arruela e cupilha do pedal",
+     "malhas": [
+      "r_trava_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      620
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-13",
+     "texto": "Prendem o pedal no eixo. A cupilha é nova a cada montagem.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_pedal",
+     "nome": "Mola do pedal",
+     "malhas": [
+      "r_mola_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Puxa o pedal de volta para cima.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "eixo_pedal",
+     "nome": "Eixo do pedal",
+     "malhas": [
+      "r_eixo_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 24,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Faz parte do suporte do pedal. Leva graxa antes de montar.",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-13",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "vareta",
+     "nome": "Vareta do freio",
+     "malhas": [
+      "r_vareta"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "tirante do freio",
+     "texto": "Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "cupilha_vareta",
+     "nome": "Cupilha da vareta",
+     "malhas": [
+      "r_cupilha_vareta"
+     ],
+     "sai": [
+      0,
+      0,
+      600
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-13",
+     "texto": "Prende a vareta no pedal. É nova a cada montagem.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_vareta",
+     "nome": "Mola da vareta",
+     "malhas": [
+      "r_mola_vareta"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Empurra o braço de volta quando você solta o pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "porca_regulagem",
+     "nome": "Porca de regulagem",
+     "malhas": [
+      "r_porca_regulagem_tras"
+     ],
+     "sai": [
+      -55,
+      0,
+      560
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-23",
+     "texto": "Regula a folga do pedal. Apertar diminui a folga. Depois, gire a roda: ela tem de rodar livre.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_conexao",
+     "nome": "Pino do braço",
+     "malhas": [
+      "r_pino_conexao_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Fica na ponta do braço. A vareta passa por dentro dele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sapatas",
+     "nome": "Sapatas de freio",
+     "malhas": [
+      "r_sapata1_tras",
+      "r_lona1_tras",
+      "r_sapata2_tras",
+      "r_lona2_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      170
+     ],
+     "ordem": 20,
+     "qtd": 2,
+     "outros": "patins, lonas de freio",
+     "limite": "Seta do braço na marca do espelho, com o freio apertado",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21",
+     "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. Troque sempre as duas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "molas_sapata",
+     "nome": "Molas das sapatas",
+     "malhas": [
+      "r_molas_sapata_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      215
+     ],
+     "ordem": 19,
+     "qtd": 2,
+     "texto": "Fecham as sapatas quando você solta o freio. Mola fraca deixa a lona raspando no tambor.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "came",
+     "nome": "Came do freio",
+     "malhas": [
+      "r_came_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      265
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "outros": "excêntrico, eixo do came",
+     "texto": "Eixo de ponta achatada. Quando o braço gira, ele abre as duas sapatas. Leva pouca graxa: se sobrar, ela suja a lona.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "espelho",
+     "nome": "Espelho do freio",
+     "malhas": [
+      "r_espelho_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "outros": "flange, prato do freio",
+     "texto": "Tampa que segura as sapatas e o came. Não gira: o braço limitador prende ela na balança.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "feltro",
+     "nome": "Vedação de feltro",
+     "malhas": [
+      "r_feltro_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      372
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-12",
+     "texto": "Leva óleo na montagem, é novo, e não deixa a poeira entrar no came.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "placa_indicadora",
+     "nome": "Placa indicadora de desgaste",
+     "malhas": [
+      "r_placa_indicadora_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      414
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "outros": "seta do desgaste",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21",
+     "texto": "Gira junto com o came. A seta dela mostra por fora quanto a lona já gastou, sem abrir o freio.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "braco",
+     "nome": "Braço do freio",
+     "malhas": [
+      "r_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      440
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "A vareta puxa a ponta dele, e ele gira o came. Encaixa no came pelas marcas: montado fora, o freio fica fraco.",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-12",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_braco",
+     "nome": "Parafuso do braço",
+     "malhas": [
+      "r_paraf_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      478
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "aperto": "10 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "texto": "Aperta o braço no came, com uma porca do outro lado.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "tambor",
+     "nome": "Tambor de freio",
+     "malhas": [
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      85
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "dado": "110 mm",
+     "medida": "De 110,0 a 110,2 mm por dentro",
+     "limite": "111,0 mm por dentro",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4",
+     "texto": "O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "braco_limitador",
+     "nome": "Braço limitador",
+     "malhas": [
+      "r_braco_limitador",
+      "r_borracha_limitador"
+     ],
+     "sai": {
+      "r_braco_limitador": [
+       0,
+       -45,
+       410
+      ],
+      "r_borracha_limitador": [
+       0,
+       -45,
+       372
+      ]
+     },
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Prende o espelho na balança e não deixa ele girar junto com a roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_limitador",
+     "nome": "Parafuso do braço limitador",
+     "malhas": [
+      "r_paraf_limitador",
+      "r_cupilha_limitador"
+     ],
+     "sai": {
+      "r_paraf_limitador": [
+       0,
+       -45,
+       470
+      ],
+      "r_cupilha_limitador": [
+       0,
+       -45,
+       510
+      ]
+     },
+     "ordem": 6,
+     "qtd": 1,
+     "aperto": "22 N.m",
+     "fonte": "Manual do proprietário Honda Biz 125 2010. Valor do manual de 2010; confira o do ano da moto.",
+     "texto": "A porca leva uma cupilha, que é nova a cada montagem. Sem ela, a porca pode soltar.",
+     "grupo": "Na roda"
+    }
+   ]
+  },
+  {
+   "id": "relacao",
+   "nome": "Relação",
+   "resumo": "Corrente, coroa de 34 e pinhão de 14 dentes",
+   "olha": [
+    -0.42,
+    0.2,
+    -1
+   ],
+   "pecas": [
+    {
+     "id": "corrente",
+     "nome": "Corrente",
+     "malhas": [
+      "r_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "428, 106 elos",
+     "codigo": "H0640-KSS-901 (kit)",
+     "medida": "Passo 428; folga de 25 a 35 mm",
+     "limite": "518 mm em 41 pinos esticados (nova, 508 mm). Folga de 50 mm ou mais pode soltar a corrente.",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 e 4-18",
+     "texto": "Leva a força do motor para a roda. O código é do kit com corrente, coroa e pinhão."
+    },
+    {
+     "id": "emenda",
+     "nome": "Emenda da corrente",
+     "malhas": [
+      "r_emenda_corrente"
+     ],
+     "sai": [
+      0,
+      55,
+      -70
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "elo mestre, engate",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 e 4-18",
+     "texto": "O elo que abre a corrente. A trava fica com a abertura virada para trás, contra o sentido em que a corrente anda. Ao contrário, ela pode soltar."
+    },
+    {
+     "id": "pinhao",
+     "nome": "Pinhão",
+     "malhas": [
+      "r_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "14 dentes",
+     "codigo": "H0640-KSS-901 (kit)",
+     "medida": "14 dentes",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "limite": "Dente gasto ou quebrado",
+     "texto": "Gira no eixo do câmbio e puxa a corrente. Corrente nova em pinhão gasto acaba logo."
+    },
+    {
+     "id": "placa_pinhao",
+     "nome": "Trava do pinhão",
+     "malhas": [
+      "r_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -165
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Encaixa no eixo estriado e não deixa o pinhão sair."
+    },
+    {
+     "id": "paraf_placa",
+     "nome": "Parafusos da trava",
+     "malhas": [
+      "r_paraf_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -205
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "aperto": "10 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "texto": "Prendem a trava no pinhão."
+    },
+    {
+     "id": "coroa",
+     "nome": "Coroa",
+     "malhas": [
+      "r_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "dado": "34 dentes",
+     "codigo": "H0640-KSS-901 (kit)",
+     "medida": "34 dentes; relação final 2,428",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "limite": "Dente gasto ou quebrado",
+     "texto": "Presa no suporte, que encaixa nos coxins do cubo. Troque junto com a corrente e o pinhão."
+    },
+    {
+     "id": "porca_coroa",
+     "nome": "Porcas da coroa",
+     "malhas": [
+      "r_porca_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -190
+     ],
+     "ordem": 2,
+     "qtd": 4,
+     "aperto": "27 N.m nas porcas; prisioneiros 20 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "texto": "Prendem a coroa nos quatro prisioneiros do suporte."
+    },
+    {
+     "id": "prisioneiro",
+     "nome": "Prisioneiros da coroa",
+     "malhas": [
+      "r_prisioneiro_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -45
+     ],
+     "ordem": 9,
+     "qtd": 4,
+     "texto": "Pinos com rosca, presos no suporte da coroa."
+    },
+    {
+     "id": "capa",
+     "nome": "Capa da corrente",
+     "malhas": [
+      "r_capa_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Cobre a corrente por cima. Não deixa ela pegar na perna nem jogar graxa."
+    }
+   ]
+  },
+  {
+   "id": "direcao",
+   "nome": "Direção",
+   "resumo": "Caixa de direção, guarda-pó e mesa",
+   "olha": [
+    0.55,
+    0.2,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "anel",
+     "nome": "Anel de vedação",
+     "malhas": [
+      "r_anel_coluna"
+     ],
+     "sai": [
+      -147.3,
+      295.3,
+      0
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Anel de borracha em volta da coluna, acima da porca. Não deixa a água descer.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "porca",
+     "nome": "Porca da coluna",
+     "malhas": [
+      "r_porca_coluna",
+      "r_arruela_coluna"
+     ],
+     "sai": {
+      "r_porca_coluna": [
+       -127.2,
+       255,
+       0
+      ],
+      "r_arruela_coluna": [
+       -109.3,
+       219.3,
+       0
+      ]
+     },
+     "ordem": 2,
+     "qtd": 1,
+     "aperto": "74 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Prende a coluna, com uma arruela embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "porca_ajuste",
+     "nome": "Porca de ajuste",
+     "malhas": [
+      "r_porca_ajuste"
+     ],
+     "sai": [
+      -84.8,
+      170,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "outros": "contraporca da coluna",
+     "aperto": "25 N.m, soltar, 2,5 N.m e voltar 15°",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Regula a folga da caixa de direção. Depois do primeiro aperto, vire o guidão de batente a batente várias vezes. Apertada demais, a direção fica dura.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_coluna_cima",
+     "nome": "Pista da coluna, de cima",
+     "malhas": [
+      "r_pista_coluna_cima"
+     ],
+     "sai": [
+      -60.3,
+      120.8,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "outros": "pista interna superior",
+     "codigo": "H5321-KSS-900 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Gira junto com a coluna, apoiada nas esferas. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "esferas_cima",
+     "nome": "Esferas de cima",
+     "malhas": [
+      "r_esferas_cima",
+      "r_esfera_marca_cima"
+     ],
+     "sai": [
+      -43.7,
+      87.7,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 23,
+     "dado": "23 esferas",
+     "outros": "bolinhas",
+     "codigo": "H5321-KSS-900 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam 3 g de graxa em cada pista. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_quadro_cima",
+     "nome": "Pista do quadro, de cima",
+     "malhas": [
+      "r_pista_quadro_cima"
+     ],
+     "sai": [
+      -26.8,
+      53.7,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "pista externa superior",
+     "codigo": "H5321-KSS-900 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Fica presa na boca do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "caixa_quadro",
+     "nome": "Tubo da direção",
+     "malhas": [
+      "r_caixa_quadro"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Faz parte do quadro. As duas pistas de fora entram nele, uma em cada boca.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_quadro_baixo",
+     "nome": "Pista do quadro, de baixo",
+     "malhas": [
+      "r_pista_quadro_baixo"
+     ],
+     "sai": [
+      22.3,
+      -44.7,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "pista externa inferior",
+     "codigo": "H5321-KSS-900 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "esferas_baixo",
+     "nome": "Esferas de baixo",
+     "malhas": [
+      "r_esferas_baixo",
+      "r_esfera_marca_baixo"
+     ],
+     "sai": [
+      38.4,
+      -77,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 29,
+     "dado": "29 esferas",
+     "outros": "bolinhas",
+     "codigo": "H5321-KSS-900 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam 3 g de graxa em cada pista. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "pista_coluna_baixo",
+     "nome": "Pista da coluna, de baixo",
+     "malhas": [
+      "r_pista_coluna_baixo"
+     ],
+     "sai": [
+      52.7,
+      -105.6,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "outros": "pista interna inferior",
+     "codigo": "H5321-KSS-900 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Entra prensada na coluna e gira com ela. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "guarda_po_baixo",
+     "nome": "Guarda-pó da direção",
+     "malhas": [
+      "r_guarda_po_direcao_baixo"
+     ],
+     "sai": [
+      66.1,
+      -132.4,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "outros": "retentor de pó",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36",
+     "texto": "Só existe embaixo, entre a pista e a mesa, onde a roda joga água e barro. É novo na montagem.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "mesa_baixo",
+     "nome": "Mesa com a coluna",
+     "malhas": [
+      "r_mesa_baixo",
+      "r_coluna_direcao",
+      "r_paraf_mesa_baixo"
+     ],
+     "sai": {
+      "r_mesa_baixo": [
+       120.5,
+       -241.6,
+       0
+      ],
+      "r_coluna_direcao": [
+       120.5,
+       -241.6,
+       0
+      ],
+      "r_paraf_mesa_baixo": [
+       80.2,
+       -261.7,
+       0
+      ]
+     },
+     "ordem": 12,
+     "qtd": 1,
+     "aperto": "54 N.m nos parafusos das bengalas",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "texto": "Uma peça só. Esta moto não tem mesa superior: as bengalas ficam presas só aqui, e o guidão prende no alto da coluna. Em batida de frente, confira se entortou.",
+     "grupo": "Embaixo"
+    }
+   ]
+  },
+  {
+   "id": "suspensao_dianteira",
+   "nome": "Suspensão dianteira",
+   "resumo": "Bengalas por dentro, molas e retentores",
+   "olha": [
+    -0.5,
+    0.14,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "bujao",
+     "nome": "Tampa de cima",
+     "malhas": [
+      "r_bujao_bengala_d",
+      "r_anel_bujao_d"
+     ],
+     "sai": {
+      "r_bujao_bengala_d": [
+       47.1,
+       107.3,
+       0
+      ],
+      "r_anel_bujao_d": [
+       59.1,
+       83.1,
+       0
+      ]
+     },
+     "ordem": 1,
+     "qtd": 2,
+     "outros": "bujão da bengala",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-28 a 13-32",
+     "texto": "Fecha o tubo em cima e aperta a mola. Não tem rosca: para tirar, empurre para baixo e solte o anel trava. Leva um anel de vedação, que é novo na montagem."
+    },
+    {
+     "id": "trava_bujao",
+     "nome": "Anel trava da tampa",
+     "malhas": [
+      "r_trava_bujao_d"
+     ],
+     "sai": [
+      27,
+      147.6,
+      0
+     ],
+     "ordem": 0.5,
+     "qtd": 2,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-28 a 13-32",
+     "texto": "Entra na ranhura do tubo e segura a tampa. A mola empurra a tampa contra ele: na desmontagem, segure a tampa para ela não pular."
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola_bengala_d"
+     ],
+     "sai": [
+      223.7,
+      111.6,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "dado": "326,5 mm",
+     "medida": "Comprimento livre de 326,5 mm",
+     "limite": "320,0 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-28 a 13-32",
+     "texto": "Segura o peso e devolve a frente. A ponta cônica fica para baixo. Troque as duas."
+    },
+    {
+     "id": "tubo",
+     "nome": "Tubo interno",
+     "malhas": [
+      "r_tubo_bengala_d"
+     ],
+     "sai": [
+      80.5,
+      40.2,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 2,
+     "outros": "cilindro interno, cromado",
+     "limite": "Empeno de 0,20 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-28 a 13-32",
+     "texto": "A barra cromada que corre dentro da canela. Risco no cromado corta o retentor."
+    },
+    {
+     "id": "pistao",
+     "nome": "Haste com pistão",
+     "malhas": [
+      "r_pistao_bengala_d",
+      "r_anel_pistao_bengala_d"
+     ],
+     "sai": {
+      "r_pistao_bengala_d": [
+       152.1,
+       75.9,
+       0
+      ],
+      "r_anel_pistao_bengala_d": [
+       139.6,
+       100.9,
+       0
+      ]
+     },
+     "ordem": 6,
+     "qtd": 2,
+     "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola."
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno",
+     "malhas": [
+      "r_mola_retorno_d"
+     ],
+     "sai": [
+      234.7,
+      -89.7,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Amortece o fim do curso quando a roda desce de uma vez."
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Guarda-pó da bengala",
+     "malhas": [
+      "r_guarda_po_d"
+     ],
+     "sai": [
+      -66.9,
+      134.2,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "codigo": "51490-GCE-901 (jogo)",
+     "outros": "retentor de pó",
+     "texto": "Cone de borracha que não deixa a poeira chegar no retentor. O código é do jogo com o retentor."
+    },
+    {
+     "id": "trava",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_retentor_d"
+     ],
+     "sai": [
+      -54.4,
+      109.2,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 2,
+     "outros": "anel de retenção",
+     "texto": "Prende o retentor no lugar."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de óleo",
+     "malhas": [
+      "r_retentor_d"
+     ],
+     "sai": [
+      -41.1,
+      82.3,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 2,
+     "codigo": "51490-GCE-901 (jogo)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-28 a 13-32",
+     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando."
+    },
+    {
+     "id": "arruela",
+     "nome": "Anel de apoio",
+     "malhas": [
+      "r_arruela_retentor_d"
+     ],
+     "sai": [
+      -27.7,
+      55.5,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 2,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-28 a 13-32",
+     "texto": "Fica embaixo do retentor e apoia ele por igual."
+    },
+    {
+     "id": "canela",
+     "nome": "Canela",
+     "malhas": [
+      "r_canela_d"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 2,
+     "outros": "cilindro externo, copo",
+     "dado": "55 ± 1 cm³",
+     "medida": "Óleo: 55 ± 1 cm³ em cada lado, nível de 106 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-28 a 13-32",
+     "texto": "A parte de baixo, onde vai o eixo da roda. A da esquerda é diferente: tem as orelhas da pinça do freio. A outra bengala é igual por dentro e fica montada, para comparar."
+    },
+    {
+     "id": "paraf_fundo",
+     "nome": "Parafuso do fundo",
+     "malhas": [
+      "r_paraf_fundo_bengala_d",
+      "r_arruela_fundo_bengala_d"
+     ],
+     "sai": {
+      "r_paraf_fundo_bengala_d": [
+       35.7,
+       -71.6,
+       0
+      ],
+      "r_arruela_fundo_bengala_d": [
+       18.7,
+       -37.6,
+       0
+      ]
+     },
+     "ordem": 10,
+     "qtd": 2,
+     "aperto": "20 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5",
+     "texto": "Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem."
+    }
+   ]
+  },
+  {
+   "id": "suspensao_traseira",
+   "nome": "Suspensão traseira",
+   "resumo": "Balança e os dois amortecedores",
+   "olha": [
+    -0.6,
+    0.3,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "amortecedor",
+     "nome": "Amortecedor",
+     "malhas": [
+      "r_amortecedor_d",
+      "r_corpo_amortecedor_d"
+     ],
+     "sai": {
+      "r_amortecedor_d": [
+       24.2,
+       91.8,
+       171.8
+      ],
+      "r_corpo_amortecedor_d": [
+       -38.2,
+       -145,
+       167.2
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro, e o outro fica montado. Se vazar óleo ou a traseira ficar balançando, troque os dois.",
+     "dado": "86 mm na roda",
+     "medida": "Curso da roda de 86 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 1-5"
+    },
+    {
+     "id": "mola",
+     "nome": "Mola do amortecedor",
+     "malhas": [
+      "r_mola_amortecedor_d"
+     ],
+     "sai": [
+      -5.1,
+      -19.3,
+      169.6
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Segura o peso e devolve a traseira."
+    },
+    {
+     "id": "haste",
+     "nome": "Haste e batente",
+     "malhas": [
+      "r_haste_amortecedor_d",
+      "r_batente_amortecedor_d"
+     ],
+     "sai": {
+      "r_haste_amortecedor_d": [
+       24.2,
+       91.8,
+       171.8
+      ],
+      "r_batente_amortecedor_d": [
+       17.8,
+       67.7,
+       171.3
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "A haste corre dentro do corpo com óleo. O batente de borracha segura a pancada no fim do curso."
+    },
+    {
+     "id": "bucha_amortecedor",
+     "nome": "Buchas do amortecedor",
+     "malhas": [
+      "r_bucha_amortecedor_d",
+      "r_tubo_bucha_amortecedor_d"
+     ],
+     "sai": {
+      "r_bucha_amortecedor_d": [
+       0,
+       0,
+       225
+      ],
+      "r_tubo_bucha_amortecedor_d": [
+       0,
+       0,
+       262
+      ]
+     },
+     "ordem": 6,
+     "qtd": 4,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-2",
+     "texto": "Borrachas dos dois olhais. Com folga, a traseira bate. O código é o da borracha de cima.",
+     "codigo": "52489-399-601"
+    },
+    {
+     "id": "paraf_cima",
+     "nome": "Parafuso de cima",
+     "malhas": [
+      "r_paraf_amort_cima_d"
+     ],
+     "sai": [
+      0,
+      0,
+      300
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "aperto": "24 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-2",
+     "texto": "Prende o amortecedor no quadro."
+    },
+    {
+     "id": "paraf_baixo",
+     "nome": "Porca de baixo",
+     "malhas": [
+      "r_paraf_amort_baixo_d"
+     ],
+     "sai": [
+      0,
+      0,
+      320
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "outros": "porca-cega",
+     "aperto": "24 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-2",
+     "texto": "Prende o amortecedor no pino da balança, com uma arruela."
+    },
+    {
+     "id": "porca_balanca",
+     "nome": "Porca do eixo da balança",
+     "malhas": [
+      "r_porca_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      210
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "aperto": "39 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-4",
+     "texto": "Aperta o eixo onde a balança gira."
+    },
+    {
+     "id": "eixo_balanca",
+     "nome": "Eixo da balança",
+     "malhas": [
+      "r_eixo_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "texto": "Atravessa o quadro e a balança, que sobe e desce girando nele."
+    },
+    {
+     "id": "bucha_balanca",
+     "nome": "Buchas da balança",
+     "malhas": [
+      "r_bucha_balanca_d",
+      "r_bucha_balanca_e",
+      "r_tubo_bucha_balanca_d",
+      "r_tubo_bucha_balanca_e"
+     ],
+     "sai": {
+      "r_bucha_balanca_d": [
+       0,
+       0,
+       90
+      ],
+      "r_bucha_balanca_e": [
+       0,
+       0,
+       -90
+      ],
+      "r_tubo_bucha_balanca_d": [
+       0,
+       0,
+       140
+      ],
+      "r_tubo_bucha_balanca_e": [
+       0,
+       0,
+       -140
+      ]
+     },
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "Borracha com um tubo de aço por dentro. Com folga, a traseira balança nas curvas."
+    },
+    {
+     "id": "esticador",
+     "nome": "Esticadores da corrente",
+     "malhas": [
+      "r_esticador_d",
+      "r_esticador_e",
+      "r_porca_esticador_d",
+      "r_porca_esticador_e"
+     ],
+     "sai": {
+      "r_esticador_d": [
+       -125,
+       0,
+       0
+      ],
+      "r_esticador_e": [
+       -125,
+       0,
+       0
+      ],
+      "r_porca_esticador_d": [
+       -200,
+       0,
+       0
+      ],
+      "r_porca_esticador_e": [
+       -200,
+       0,
+       0
+      ]
+     },
+     "ordem": 10,
+     "qtd": 2,
+     "outros": "ajustador",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 e 4-18",
+     "texto": "Puxam o eixo para trás e regulam a folga da corrente. Deixe os dois lados na mesma marca."
+    },
+    {
+     "id": "paraf_limitador",
+     "nome": "Parafuso do braço limitador",
+     "malhas": [
+      "r_paraf_limitador_frente"
+     ],
+     "sai": [
+      0,
+      0,
+      130
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "aperto": "22 N.m",
+     "fonte": "Manual do proprietário Honda Biz 125 2010. Valor do manual de 2010; confira o do ano da moto.",
+     "texto": "Prende na balança a ponta da frente do braço que segura o espelho do freio."
+    },
+    {
+     "id": "balanca",
+     "nome": "Balança",
+     "malhas": [
+      "r_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "braço oscilante, garfo traseiro",
+     "texto": "O braço que segura a roda de trás. Em batida, confira se a roda ficou alinhada."
+    }
+   ]
+  },
+  {
+   "id": "roda_dianteira",
+   "nome": "Roda dianteira",
+   "resumo": "Roda de liga, pneu, câmara e rolamentos",
+   "olha": [
+    0.8,
+    0.2,
+    0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "dado": "49 N.m",
+     "aperto": "49 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19",
+     "texto": "No lado direito. O eixo entra pela esquerda."
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_diant"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "limite": "Empeno de 0,20 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-19",
+     "texto": "Atravessa as duas bengalas e o cubo."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_bucha_diant_d",
+      "r_bucha_diant_e"
+     ],
+     "sai": {
+      "r_bucha_diant_d": [
+       0,
+       0,
+       200
+      ],
+      "r_bucha_diant_e": [
+       0,
+       0,
+       -200
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado do cubo."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_retentor_diant_d",
+      "r_retentor_diant_e"
+     ],
+     "sai": {
+      "r_retentor_diant_d": [
+       0,
+       0,
+       155
+      ],
+      "r_retentor_diant_e": [
+       0,
+       0,
+       -155
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-19",
+     "texto": "Um de cada lado. Não deixam água e barro entrarem no rolamento. São novos na montagem, com graxa no lábio."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
+     "malhas": [
+      "r_rolamento_diant_d",
+      "r_rolamento_tampa_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      125
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "6301",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-19",
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só."
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6301",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-19",
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só."
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_diant"
+     ],
+     "sai": [
+      0,
+      130,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -560
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "60/100-17",
+     "medida": "60/100-17M/C 33L",
+     "limite": "Sulco de 0,8 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-26 e 13-4",
+     "texto": "Meça no meio da banda. Trocou o pneu, troque a câmara."
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_diant",
+      "r_valvula_diant"
+     ],
+     "sai": {
+      "r_camara_diant": [
+       0,
+       0,
+       -300
+      ],
+      "r_valvula_diant": [
+       0,
+       -90,
+       0
+      ]
+     },
+     "ordem": 8,
+     "qtd": 1,
+     "medida": "Pressão, pneu frio: 175 kPa (25 psi)",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-26",
+     "texto": "Segura o ar. Câmara velha não deve ir em pneu novo."
+    },
+    {
+     "id": "roda",
+     "nome": "Roda de liga leve",
+     "malhas": [
+      "r_roda_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios. O disco de freio prende no lado esquerdo. A roda era prata na moto de 2006 e preta na de 2010.",
+     "limite": "Trinca, amassado ou empeno de 2,0 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4"
+    }
+   ]
+  },
+  {
+   "id": "roda_traseira",
+   "nome": "Roda traseira",
+   "resumo": "Roda de liga, pneu, câmara e rolamentos",
+   "olha": [
+    -0.8,
+    0.2,
+    -0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "dado": "49 N.m",
+     "aperto": "49 N.m",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19",
+     "texto": "No lado direito. Solte ela antes de regular a corrente."
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_tras"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "limite": "Empeno de 0,20 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-4 e 14-9",
+     "texto": "Atravessa a balança, os esticadores e o cubo."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_colar_tras_d",
+      "r_colar_tras_e"
+     ],
+     "sai": {
+      "r_colar_tras_d": [
+       0,
+       0,
+       230
+      ],
+      "r_colar_tras_e": [
+       0,
+       0,
+       -330
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de pó",
+     "malhas": [
+      "r_retentor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -290
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-4 e 14-9",
+     "texto": "No lado da coroa, na boca do suporte. Não deixa água e barro entrarem no rolamento. É novo na montagem, com graxa no lábio."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito",
+     "malhas": [
+      "r_rolamento_tras_d",
+      "r_rolamento_tampa_tras_d"
+     ],
+     "sai": [
+      0,
+      0,
+      165
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "6301",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-9",
+     "texto": "No lado direito do cubo, perto do tambor de freio. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só."
+    },
+    {
+     "id": "rolamento_d2",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
+      "r_rolamento_tras_d2",
+      "r_rolamento_tampa_tras_d2"
+     ],
+     "sai": [
+      0,
+      0,
+      -150
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6301",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-9",
+     "texto": "No lado esquerdo do cubo, atrás dos coxins da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só."
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento do suporte da coroa",
+     "malhas": [
+      "r_rolamento_tras_e",
+      "r_rolamento_tampa_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -250
+     ],
+     "ordem": 5.2,
+     "qtd": 1,
+     "dado": "6203",
+     "medida": "6203, 17 x 40 x 12 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-9",
+     "texto": "Dentro do suporte da coroa. Não fica no cubo da roda. Com a coroa fora, gire a pista de dentro com o dedo: tem de girar macio e sem barulho. Se prender ou tiver folga, troque."
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçadores internos",
+     "malhas": [
+      "r_espacador_tras",
+      "r_bucha_suporte_coroa"
+     ],
+     "sai": {
+      "r_espacador_tras": [
+       0,
+       130,
+       0
+      ],
+      "r_bucha_suporte_coroa": [
+       0,
+       130,
+       -70
+      ]
+     },
+     "ordem": 6,
+     "qtd": 2,
+     "outros": "bucha central",
+     "texto": "O comprido fica entre os rolamentos do cubo, e o curto entra no suporte da coroa. Sem eles, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "suporte_coroa",
+     "nome": "Suporte da coroa com a coroa",
+     "malhas": [
+      "r_suporte_coroa",
+      "r_coroa",
+      "r_prisioneiro_coroa",
+      "r_porca_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -420
+     ],
+     "ordem": 6.4,
+     "qtd": 1,
+     "outros": "flange da coroa",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-9",
+     "texto": "Encaixa nos coxins do cubo e leva a força da coroa para a roda. Tem um rolamento só dele."
+    },
+    {
+     "id": "coxim",
+     "nome": "Coxins da coroa",
+     "malhas": [
+      "r_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -105
+     ],
+     "ordem": 6.6,
+     "qtd": 4,
+     "codigo": "41241-KSS-900 (jogo)",
+     "outros": "borrachas do cubo, amortecedor de transmissão",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-9",
+     "texto": "Borrachas que tiram o tranco da corrente. Com folga, a moto dá soco ao acelerar."
+    },
+    {
+     "id": "anel_cubo",
+     "nome": "Anel de vedação do cubo",
+     "malhas": [
+      "r_anel_cubo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -190
+     ],
+     "ordem": 6.5,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-9",
+     "texto": "Anel de borracha entre o cubo e o suporte da coroa. Não deixa água chegar nos coxins. É novo na montagem, com graxa."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -560
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "80/100-14",
+     "medida": "80/100-14M/C 49L",
+     "limite": "Sulco de 0,8 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-26 e 13-4",
+     "texto": "Meça no meio da banda. Trocou o pneu, troque a câmara."
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_tras",
+      "r_valvula_tras"
+     ],
+     "sai": {
+      "r_camara_tras": [
+       0,
+       0,
+       -300
+      ],
+      "r_valvula_tras": [
+       0,
+       -90,
+       0
+      ]
+     },
+     "ordem": 8,
+     "qtd": 1,
+     "medida": "Pressão, pneu frio: 225 kPa (33 psi) sozinho e 280 kPa (41 psi) com garupa",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-26",
+     "texto": "Segura o ar. Câmara velha não deve ir em pneu novo."
+    },
+    {
+     "id": "roda",
+     "nome": "Roda de liga leve com tambor",
+     "malhas": [
+      "r_roda_tras",
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios. O tambor de freio vem dentro dela, no lado direito. A roda era prata na moto de 2006 e preta na de 2010.",
+     "limite": "Trinca, amassado ou empeno de 2,0 mm",
+     "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-4"
+    }
+   ]
+  }
+ ],
+ "movimento": {
+  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos do manete, do pedal, dos êmbolos, da vareta e dos amortecedores são aproximados: não escrever número na tela. curso_tela = quanto mexer sem uma peça entrar na outra (mm na bengala, graus na balança). sentido -1 = em volta de z, no sentido do relógio visto do lado direito. A vareta, o braço limitador e as peças do freio de trás vão junto com a balança. Disco e pinça no lado ESQUERDO: os sinais de z dos êmbolos e pastilhas são o contrário da Titan.",
+  "rodas": {
+   "d": [
+    1261.5,
+    274.5
+   ],
+   "t": [
+    0,
+    257.5
+   ]
+  },
+  "pinhao": {
+   "centro": [
+    517,
+    266
+   ],
+   "dentes": 14
+  },
+  "coroa": {
+   "centro": [
+    0,
+    257.5
+   ],
+   "dentes": 34
+  },
+  "corrente": {
+   "passo": 12.7,
+   "elos": 106,
+   "z": -60
+  },
+  "grupos": {
+   "gira_diant": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_camara_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_pneu_diant",
+    "r_roda_diant",
+    "r_valvula_diant"
+   ],
+   "gira_tras": [
+    "r_coroa",
+    "r_prisioneiro_coroa",
+    "r_porca_coroa",
+    "r_camara_tras",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_espacador_tras",
+    "r_bucha_suporte_coroa",
+    "r_anel_cubo_tras",
+    "r_retentor_tras",
+    "r_suporte_coroa",
+    "r_coxim_coroa",
+    "r_pneu_tras",
+    "r_tambor_tras",
+    "r_roda_tras",
+    "r_valvula_tras"
+   ],
+   "gira_pinhao": [
+    "r_pinhao",
+    "r_placa_pinhao",
+    "r_paraf_placa_pinhao"
+   ],
+   "sobe_diant": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_camara_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_pneu_diant",
+    "r_roda_diant",
+    "r_valvula_diant",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_eixo_diant",
+    "r_porca_eixo_diant",
+    "r_pinca_diant",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_embolo_pinca1",
+    "r_embolo_pinca2",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant"
+   ],
+   "sobe_tras": [
+    "r_coroa",
+    "r_prisioneiro_coroa",
+    "r_porca_coroa",
+    "r_camara_tras",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_espacador_tras",
+    "r_bucha_suporte_coroa",
+    "r_anel_cubo_tras",
+    "r_retentor_tras",
+    "r_suporte_coroa",
+    "r_coxim_coroa",
+    "r_pneu_tras",
+    "r_tambor_tras",
+    "r_roda_tras",
+    "r_valvula_tras",
+    "r_sapata1_tras",
+    "r_lona1_tras",
+    "r_sapata2_tras",
+    "r_lona2_tras",
+    "r_molas_sapata_tras",
+    "r_came_tras",
+    "r_feltro_tras",
+    "r_placa_indicadora_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_espelho_freio_tras",
+    "r_braco_limitador",
+    "r_paraf_limitador",
+    "r_borracha_limitador",
+    "r_cupilha_limitador",
+    "r_balanca",
+    "r_paraf_limitador_frente",
+    "r_bucha_balanca_d",
+    "r_tubo_bucha_balanca_d",
+    "r_bucha_balanca_e",
+    "r_tubo_bucha_balanca_e",
+    "r_esticador_d",
+    "r_porca_esticador_d",
+    "r_esticador_e",
+    "r_porca_esticador_e",
+    "r_paraf_amort_baixo_d",
+    "r_paraf_amort_baixo_e",
+    "r_colar_tras_e",
+    "r_colar_tras_d",
+    "r_eixo_tras",
+    "r_porca_eixo_tras",
+    "r_capa_corrente"
+   ],
+   "amortecedor_baixo": [
+    "r_corpo_amortecedor_d",
+    "r_corpo_amortecedor_e"
+   ],
+   "amortecedor_cima": [
+    "r_amortecedor_d",
+    "r_haste_amortecedor_d",
+    "r_batente_amortecedor_d",
+    "r_amortecedor_e",
+    "r_haste_amortecedor_e",
+    "r_batente_amortecedor_e"
+   ],
+   "pastilha_dentro": [
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2"
+   ],
+   "pastilha_fora": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1"
+   ],
+   "embolos": [
+    "r_embolo_pinca1",
+    "r_embolo_pinca2"
+   ],
+   "corpo_pinca": [
+    "r_pinca_diant",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant"
+   ]
+  },
+  "bengala": {
+   "eixo": [
+    -0.4463,
+    0.8949,
+    0
+   ],
+   "curso": 89,
+   "curso_tela": 40,
+   "mola": {
+    "malhas": [
+     "r_mola_bengala_d",
+     "r_mola_bengala_e"
+    ],
+    "fixa": [
+     1032.8,
+     657.4,
+     0
+    ],
+    "movel": [
+     1173.8,
+     374.6,
+     0
+    ]
+   }
+  },
+  "balanca": {
+   "pivo": [
+    433,
+    264
+   ],
+   "curso": 11,
+   "curso_tela": 6,
+   "sentido": -1
+  },
+  "amortecedor": {
+   "cima": [
+    88,
+    578
+   ],
+   "baixo": [
+    20,
+    320
+   ],
+   "lados": {
+    "d": {
+     "cima": [
+      88,
+      578,
+      112
+     ],
+     "baixo": [
+      20,
+      320,
+      107
+     ]
+    },
+    "e": {
+     "cima": [
+      88,
+      578,
+      -112
+     ],
+     "baixo": [
+      20,
+      320,
+      -107
+     ]
+    }
+   },
+   "mola": {
+    "malhas": [
+     "r_mola_amortecedor_d",
+     "r_mola_amortecedor_e"
+    ],
+    "de": 92,
+    "ate": 227.9
+   }
+  },
+  "freio": {
+   "dianteiro": {
+    "embolo": [
+     0,
+     0,
+     0.3
+    ],
+    "pastilha_fora": [
+     0,
+     0,
+     0.3
+    ],
+    "corpo_pinca": [
+     0,
+     0,
+     -0.3
+    ],
+    "pastilha_dentro": [
+     0,
+     0,
+     -0.3
+    ],
+    "empurra": {
+     "manete": [
+      "r_embolo_pinca1",
+      "r_embolo_pinca2"
+     ]
+    },
+    "banho": [
+     {
+      "so": "manete",
+      "raio": 12.9,
+      "pontos": [
+       [
+        1168.8,
+        296.5,
+        -69
+       ],
+       [
+        1168.8,
+        296.5,
+        -64
+       ],
+       [
+        1168.8,
+        296.5,
+        -59
+       ],
+       [
+        1168.8,
+        296.5,
+        -55
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 12.9,
+      "pontos": [
+       [
+        1166.7,
+        266.6,
+        -69
+       ],
+       [
+        1166.7,
+        266.6,
+        -64
+       ],
+       [
+        1166.7,
+        266.6,
+        -59
+       ],
+       [
+        1166.7,
+        266.6,
+        -55
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 3.2,
+      "pontos": [
+       [
+        1146,
+        285.6,
+        -66
+       ],
+       [
+        1154.2,
+        288,
+        -69
+       ],
+       [
+        1162.6,
+        293.4,
+        -70
+       ],
+       [
+        1168.8,
+        296.5,
+        -67
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 3.2,
+      "pontos": [
+       [
+        1168.8,
+        296.5,
+        -70
+       ],
+       [
+        1168.1,
+        286,
+        -70
+       ],
+       [
+        1167.4,
+        276.1,
+        -70
+       ],
+       [
+        1166.7,
+        266.6,
+        -70
+       ]
+      ]
+     }
+    ]
+   },
+   "traseiro": {
+    "tipo": "tambor",
+    "came": {
+     "malhas": [
+      "r_came_tras",
+      "r_placa_indicadora_tras",
+      "r_braco_freio_tras",
+      "r_paraf_braco_freio_tras"
+     ],
+     "pivo": [
+      -37.2,
+      274.8,
+      0
+     ],
+     "eixo": [
+      0,
+      0,
+      1
+     ],
+     "graus": 10.2
+    },
+    "sapatas": [
+     {
+      "malhas": [
+       "r_sapata1_tras",
+       "r_lona1_tras"
+      ],
+      "pivo": [
+       38.1,
+       239.8,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": -0.92
+     },
+     {
+      "malhas": [
+       "r_sapata2_tras",
+       "r_lona2_tras"
+      ],
+      "pivo": [
+       38.1,
+       239.8,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": 0.92
+     }
+    ]
+   },
+   "exagero": 4,
+   "manete": {
+    "malhas": [
+     "r_manete_freio"
+    ],
+    "pivo": [
+     912.8,
+     990.7,
+     195.8
+    ],
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": -9,
+    "embolo": {
+     "malhas": [
+      "r_embolo_mestre",
+      "r_copo_mestre",
+      "r_coifa_mestre"
+     ],
+     "anda": [
+      2.41,
+      0.51,
+      -7.61
+     ]
+    }
+   },
+   "pedal": {
+    "malhas": [
+     "r_pedal_freio"
+    ],
+    "pivo": [
+     457,
+     140,
+     52
+    ],
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": -18,
+    "haste": {
+     "malhas": [
+      "r_vareta",
+      "r_mola_vareta",
+      "r_porca_regulagem_tras",
+      "r_cupilha_vareta",
+      "r_pino_conexao_tras"
+     ],
+     "anda": [
+      13.42,
+      -0.5,
+      0
+     ]
+    }
+   },
+   "aciona": {
+    "manete": [
+     "dianteiro"
+    ],
+    "pedal": [
+     "traseiro"
+    ]
+   },
+   "vidro": [
+    "r_pinca_diant",
+    "r_cilindro_mestre",
+    "r_espelho_freio_tras"
+   ],
+   "fluido": {
+    "manete": [
+     [
+      [
+       919.9,
+       998.2,
+       129.2
+      ],
+      [
+       930.9,
+       978.2,
+       129.2
+      ],
+      [
+       916,
+       938,
+       104
+      ],
+      [
+       924,
+       910,
+       70
+      ],
+      [
+       926,
+       868,
+       20
+      ],
+      [
+       952,
+       800,
+       -24
+      ],
+      [
+       992,
+       706,
+       -50
+      ],
+      [
+       1036,
+       600,
+       -66
+      ],
+      [
+       1076,
+       500,
+       -78
+      ],
+      [
+       1108,
+       418,
+       -84
+      ],
+      [
+       1132.8,
+       320.3,
+       -72.5
+      ],
+      [
+       1132.9,
+       286.5,
+       -75.8
+      ]
+     ]
+    ]
+   }
+  },
+  "direcao": {
+   "eixo": [
+    [
+     991.5,
+     679.7,
+     0
+    ],
+    [
+     941.5,
+     779.9,
+     0
+    ]
+   ],
+   "graus": 42,
+   "esferas": [
+    "r_esferas_cima",
+    "r_esfera_marca_cima",
+    "r_esferas_baixo",
+    "r_esfera_marca_baixo"
+   ],
+   "corte": [
+    "r_pista_quadro_cima__corte",
+    "r_pista_quadro_baixo__corte",
+    "r_guarda_po_direcao_baixo__corte",
+    "r_caixa_quadro__corte"
+   ],
+   "gira": [
+    "base_gira",
+    "r_pista_coluna_cima",
+    "r_pista_coluna_baixo",
+    "r_guarda_po_direcao_baixo",
+    "r_coluna_direcao",
+    "r_porca_ajuste",
+    "r_arruela_coluna",
+    "r_porca_coluna",
+    "r_anel_coluna",
+    "r_mesa_baixo",
+    "r_paraf_mesa_baixo",
+    "r_tubo_bengala_d",
+    "r_bujao_bengala_d",
+    "r_anel_bujao_d",
+    "r_trava_bujao_d",
+    "r_mola_bengala_d",
+    "r_tubo_bengala_e",
+    "r_bujao_bengala_e",
+    "r_anel_bujao_e",
+    "r_trava_bujao_e",
+    "r_mola_bengala_e",
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_camara_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_pneu_diant",
+    "r_roda_diant",
+    "r_valvula_diant",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_eixo_diant",
+    "r_porca_eixo_diant",
+    "r_pinca_diant",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_embolo_pinca1",
+    "r_embolo_pinca2",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant",
+    "r_embolo_mestre",
+    "r_copo_mestre",
+    "r_mola_mestre",
+    "r_trava_mestre",
+    "r_coifa_mestre",
+    "r_manete_freio",
+    "r_pivo_manete_d",
+    "r_cilindro_mestre",
+    "r_arruela_oco_mestre",
+    "r_paraf_oco_mestre",
+    "r_visor_mestre",
+    "r_diafragma_mestre",
+    "r_placa_diafragma_mestre",
+    "r_tampa_mestre",
+    "r_paraf_mestre",
+    "r_suporte_mestre",
+    "r_paraf_suporte_mestre",
+    "r_flexivel_diant",
+    "r_flexivel_ponta",
+    "r_presilha_mangueira"
+   ]
+  },
+  "corte": {
+   "angulos": [
+    0.5654866776461628,
+    1.7278759594743864
+   ],
+   "corta": [
+    "r_camara_diant",
+    "r_camara_tras",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_espacador_tras",
+    "r_bucha_suporte_coroa",
+    "r_anel_cubo_tras",
+    "r_retentor_tras",
+    "r_suporte_coroa",
+    "r_coxim_coroa",
+    "r_pneu_diant",
+    "r_pneu_tras",
+    "r_tambor_tras",
+    "r_roda_diant",
+    "r_roda_tras"
+   ],
+   "faces": [
+    "r_pneu_diant__corte",
+    "r_camara_diant__corte",
+    "r_aro_diant__corte",
+    "r_cubo_diant__corte",
+    "r_pneu_tras__corte",
+    "r_camara_tras__corte",
+    "r_aro_tras__corte",
+    "r_cubo_tras__corte",
+    "r_tambor_tras__corte"
+   ]
+  }
+ },
+ "troca": [
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Pastilhas",
+   "boa": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1"
+   ],
+   "gasta": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1__gasta"
+   ],
+   "aponta": [
+    1167.7,
+    281.1,
+    -44
+   ],
+   "olha": [
+    0.25,
+    0.25,
+    1
+   ],
+   "limite": "Ranhura de desgaste: gastou até ela, troque.",
+   "medir": "Olhe a ranhura na lona, pela pinça. Se uma pastilha chegou nela, troque as duas.",
+   "cliente": "O fluido baixa no reservatório, ou o freio chia.",
+   "junto": [
+    "As duas pastilhas",
+    "Parafusos da pinça, que são novos na montagem"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Disco de freio",
+   "boa": [
+    "r_disco_diant",
+    "r_miolo_disco_diant"
+   ],
+   "gasta": [
+    "r_disco_diant__gasta",
+    "r_miolo_disco_diant"
+   ],
+   "aponta": [
+    1349.8,
+    334.9,
+    -41
+   ],
+   "olha": [
+    0.6,
+    0.2,
+    -0.75
+   ],
+   "limite": "3,5 mm de espessura (novo, de 3,8 a 4,2 mm) e 0,10 mm de empeno. Também com trinca ou risco fundo.",
+   "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
+   "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
+   "junto": [
+    "Parafusos do disco, que são novos na montagem"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Sapatas de freio",
+   "boa": [
+    "r_sapata1_tras",
+    "r_lona1_tras"
+   ],
+   "gasta": [
+    "r_sapata1_tras",
+    "r_lona1_tras__gasta"
+   ],
+   "aponta": [
+    22,
+    304.6,
+    24.7
+   ],
+   "olha": [
+    0.3,
+    0.45,
+    1
+   ],
+   "limite": "Seta do braço na marca do espelho. O manual não dá espessura em milímetros.",
+   "medir": "Aperte o pedal até o fim e olhe a seta por fora. Chegou na marca, abra o freio e meça o tambor. Se ele estiver no limite de uso, troque só as duas sapatas.",
+   "cliente": "Freio fraco, mesmo regulado.",
+   "junto": [
+    "As duas sapatas da mesma roda",
+    "Molas das sapatas, se estiverem fracas"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-12"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Seta do desgaste",
+   "boa": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_placa_indicadora_tras"
+   ],
+   "gasta": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras__gasta",
+    "r_paraf_braco_freio_tras__gasta",
+    "r_placa_indicadora_tras__gasta"
+   ],
+   "aponta": [
+    -36.3,
+    298.8,
+    55
+   ],
+   "olha": [
+    -0.15,
+    0.25,
+    1
+   ],
+   "limite": "Seta alinhada com a marca do espelho, com o freio apertado.",
+   "medir": "Peça para alguém segurar o pedal apertado e compare a seta com a marca em relevo.",
+   "cliente": "O pedal fica cada vez mais longo.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Tambor de freio",
+   "boa": [
+    "r_tambor_tras"
+   ],
+   "gasta": [
+    "r_tambor_tras__gasta"
+   ],
+   "aponta": null,
+   "olha": [
+    0.35,
+    0.25,
+    1
+   ],
+   "limite": "111,0 mm por dentro (novo, 110,0 mm).",
+   "medir": "Paquímetro por dentro, em mais de um lugar. Se ainda está no limite, troque só as sapatas.",
+   "cliente": "Freio fraco, mesmo com sapata nova.",
+   "junto": [
+    "Sapatas de freio",
+    "Cubo da roda, porque o tambor não sai dele"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Coroa",
+   "boa": [
+    "r_coroa"
+   ],
+   "gasta": [
+    "r_coroa__gasta"
+   ],
+   "aponta": [
+    -23.5,
+    326.3,
+    -63
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Compare o formato do dente com o de uma coroa nova. O gasto fica fino, pontudo e torto para um lado.",
+   "cliente": "Barulho, trancos e a corrente que não aceita mais regulagem.",
+   "junto": [
+    "Corrente",
+    "Pinhão"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 a 4-18"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Pinhão",
+   "boa": [
+    "r_pinhao"
+   ],
+   "gasta": [
+    "r_pinhao__gasta"
+   ],
+   "aponta": [
+    506.6,
+    296.6,
+    -63
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Tire a tampa do pinhão e compare o formato do dente.",
+   "cliente": "Barulho e trancos ao acelerar.",
+   "junto": [
+    "Corrente",
+    "Coroa"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 a 4-18"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Corrente",
+   "boa": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "gasta": [
+    "r_corrente__gasta"
+   ],
+   "aponta": [
+    280,
+    189.2,
+    -60
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "518 mm em 41 pinos, com a corrente esticada (nova, 508 mm). Folga certa de 25 a 35 mm; 50 mm ou mais pode soltar a corrente.",
+   "medir": "Tire a corrente, estique e meça 41 pinos, que são 40 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
+   "cliente": "Barulho, movimento travado e folga que volta logo depois de regular.",
+   "junto": [
+    "Coroa",
+    "Pinhão"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 e 4-18"
+  },
+  {
+   "parte": "roda_dianteira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_diant__fatia",
+    "r_twi_diant__fatia"
+   ],
+   "gasta": [
+    "r_pneu_diant__fatia_gasta",
+    "r_twi_diant__fatia_gasta"
+   ],
+   "aponta": [
+    1261.5,
+    539.3,
+    -0.4
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "0,8 mm de sulco, no meio da banda.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e no barro.",
+   "junto": [
+    "Câmara de ar"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-26 e 13-4"
+  },
+  {
+   "parte": "roda_traseira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_tras__fatia",
+    "r_twi_tras__fatia"
+   ],
+   "gasta": [
+    "r_pneu_tras__fatia_gasta",
+    "r_twi_tras__fatia_gasta"
+   ],
+   "aponta": [
+    0,
+    504.9,
+    -0.2
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "0,8 mm de sulco, no meio da banda.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e no barro.",
+   "junto": [
+    "Câmara de ar"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-26 e 13-4"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Caixa de direção",
+   "boa": [
+    "r_pista_quadro_baixo"
+   ],
+   "gasta": [
+    "r_pista_quadro_baixo__gasta"
+   ],
+   "aponta": [
+    1003.5,
+    681.9,
+    22.1
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Marcas das esferas na pista. O manual não dá limite em milímetros.",
+   "medir": "Com a roda da frente no ar, vire o guidão devagar: tem de andar livre, sem prender. Depois segure as bengalas embaixo e puxe para a frente e para trás: não pode ter folga. Antes, veja se nenhum cabo atrapalha.",
+   "cliente": "Direção dura, que prende ou anda irregular, ou moto puxando para um lado.",
+   "junto": [
+    "Pistas e esferas, em cima e embaixo",
+    "O guarda-pó de baixo"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Guarda-pó da direção",
+   "boa": [
+    "r_guarda_po_direcao_baixo"
+   ],
+   "gasta": [
+    "r_guarda_po_direcao_baixo__gasta"
+   ],
+   "aponta": [
+    1002,
+    681.2,
+    30.2
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Rachado ou ressecado. Quando a direção é desmontada, ele é sempre novo.",
+   "medir": "Olhe entre a mesa e o tubo do quadro.",
+   "cliente": "Não dá sinal sozinho. Sem ele, a água entra na caixa de direção e estraga as esferas.",
+   "junto": [
+    "Graxa nova nas esferas"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36"
+  },
+  {
+   "parte": "suspensao_dianteira",
+   "nome": "Bengala",
+   "boa": [
+    "r_mola_bengala_d"
+   ],
+   "olha": [
+    0.5,
+    0.14,
+    1
+   ],
+   "limite": "Mola: 320,0 mm de comprimento livre (nova, 326,5 mm).",
+   "medir": "Meça a mola fora da bengala, deitada e sem carga.",
+   "cliente": "Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.",
+   "junto": [
+    "Retentor de óleo",
+    "Guarda-pó",
+    "Anéis de vedação",
+    "Óleo, com a mesma quantidade nos dois lados"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-4 e 13-28 a 13-32"
+  },
+  {
+   "parte": "suspensao_traseira",
+   "nome": "Amortecedor",
+   "boa": [
+    "r_amortecedor_d",
+    "r_haste_amortecedor_d",
+    "r_batente_amortecedor_d",
+    "r_corpo_amortecedor_d",
+    "r_mola_amortecedor_d",
+    "r_bucha_amortecedor_d",
+    "r_tubo_bucha_amortecedor_d"
+   ],
+   "olha": [
+    0.4,
+    0.3,
+    1
+   ],
+   "limite": "O manual não dá limite em milímetros.",
+   "medir": "Procure vazamento de óleo, haste torta e buchas gastas. Aperte a traseira e veja se ela volta devagar.",
+   "cliente": "Traseira muito mole, balançando ou batendo.",
+   "junto": [
+    "Os dois amortecedores"
+   ],
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-2"
+  }
+ ],
+ "pastilhas": [
+  {
+   "id": "kss952",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira",
+   "versao": "Biz 125 com disco, pinça de dois êmbolos",
+   "anos": "2006 a 2017",
+   "codigos": [
+    {
+     "codigo": "06455-KSS-952",
+     "anos": "2006 a 2017"
+    }
+   ],
+   "medida": "94 x 34 mm. Espessura nova de 7,5 mm",
+   "diferenca": "As duas do jogo são espelhadas e a ponta é uma lingueta reta, sem garfo. A de 2018 em diante, do freio combinado, tem garfo e não serve.",
+   "paralelas": "Cobreq N-917",
+   "fonte": "Código: loja Endomoto. Forma e medida: desenho da loja Havanna e fotos da peça",
+   "malhas": {
+    "dentro": {
+     "lona": "r_kss952_dentro_lona",
+     "chapa": "r_kss952_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_kss952_fora_lona",
+     "chapa": "r_kss952_fora_chapa"
+    }
+   },
+   "montada": true
+  },
+  {
+   "id": "kssj31",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira, freio combinado",
+   "versao": "Biz 125 com CBS, pinça de três êmbolos",
+   "anos": "2018 a 2024",
+   "codigos": [
+    {
+     "codigo": "06455-KSS-J31",
+     "anos": "2018 a 2024"
+    }
+   ],
+   "medida": "",
+   "diferenca": "As duas do jogo são diferentes: uma termina em garfo e a outra em ponta. A de 2006 a 2017 não tem garfo e não serve.",
+   "paralelas": "Cobreq N-1886, Diafrag DFP-20905",
+   "fonte": "Código: loja Moto Clube Honda. Forma: fotos da peça original",
+   "malhas": {
+    "dentro": {
+     "lona": "r_kssj31_dentro_lona",
+     "chapa": "r_kssj31_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_kssj31_fora_lona",
+     "chapa": "r_kssj31_fora_chapa"
+    }
+   },
+   "montada": false
+  }
+ ]
+}
