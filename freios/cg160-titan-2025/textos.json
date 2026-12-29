@@ -312,6 +312,28 @@
   },
   "direcao/Guarda-pó da direção": {
    "sinal": "Rachado"
+  },
+  "suspensao-dianteira/Bengala": {
+   "boa": [
+    "r_bujao_bengala_d",
+    "r_tubo_bengala_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_bucha_guia_d",
+    "r_paraf_fundo_bengala_d"
+   ],
+   "vidro": [
+    "r_canela_d",
+    "r_guarda_po_d"
+   ],
+   "olha": [
+    0.9,
+    0.16,
+    1
+   ]
   }
  },
  "codigos": {

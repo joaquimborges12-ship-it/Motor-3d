@@ -129,6 +129,7 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
   .recentrar{background:none;box-shadow:none;right:4px;top:4px;display:grid;place-items:center;width:44px;padding:0}
   /* contorno claro: o desenho aparece também por cima do pneu */.recentrar svg{display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
   .recentrar span{display:none}
+  :has(>.comandos.perto:not([hidden]))>.recentrar{background:rgba(255,255,255,.9)}
   .comandos .cede{display:none}
   .lados span{bottom:8px;font-size:15px}
   .lados b{top:52px;font-size:14px}
