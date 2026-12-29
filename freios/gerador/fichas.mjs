@@ -4,7 +4,7 @@
 import {fatia} from './pneu-fatia.mjs';
 import {readFileSync,writeFileSync} from 'fs';
 import vm from 'vm';
-import {linhaDoMeio,CD,CT,PIN,PASSO,ELOS,DC,DP,F,fd,fn,cima,T1,Q,er,es,lm,dg,DZ,CZ} from './comum.mjs';
+import {TAU,linhaDoMeio,CD,CT,PIN,PASSO,ELOS,DC,DP,F,fd,fn,cima,T1,Q,er,es,lm,dg,DZ,CZ} from './comum.mjs';
 import {AM,AMC} from './suspensao.mjs';
 import {PINO_HASTE} from './freio-traseiro.mjs';
 import {LISTA} from './pastilhas-soltas.mjs';
@@ -12,13 +12,13 @@ import {ANG} from './corte.mjs';
 import {G} from '../../carenagens/gerador/resto.mjs';
 const w={};vm.runInNewContext(readFileSync(new URL('../../carenagens/modelos.js',import.meta.url),'utf8'),{window:w,document:{}});
 const COD=w.MODELOS.find(m=>m.id==='bros160-2015').codigos;
-function codigo(k,lado){const l=COD[k];if(!l)throw new Error('sem código '+k);const r=[];
+function codigo(k,lado){const l=COD[k];if(!l)return;/* só ficam em modelos.js os códigos conferidos */ const r=[];
   for(const c of l){if(lado&&c.lado&&c.lado!==lado)continue;const n=c.anos.match(/\d{4}/g).map(Number),a=Math.max(2018,n[0]),b=Math.min(2021,/ a | e /.test(c.anos)?n.at(-1):n[0]);if(b<a)continue;const t=c.codigo.replace(/<br>/g,' ou ')+(c.lado&&!lado?(c.lado==='d'?' (direita)':' (esquerda)'):'');r.push([t,a,b])}
   if(!r.length)return;return r.map(([t,a,b])=>a===2018&&b===2021?t:t+(a===b?` (${a})`:b-a===1?` (${a} e ${b})`:` (${a} a ${b})`)).join('; ')}
 const S18='Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página ',M25=p=>'Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página '+p+'. Valor do manual de 2025; confira o do ano da moto.',CAT='catálogo de peças Honda';
 export const SEGURO='Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.';
 const v=(...l)=>l.reduce((a,[d,k])=>a.map((x,i)=>x+d[i]*k),[0,0,0]).map(x=>Math.round(x*10)/10),z=k=>[0,0,k],R=l=>l.split(' ').map(x=>'r_'+x);
-const p=(id,nome,malhas,sai,ordem,o={})=>{const {cod,lado,...r}=o;const c=cod&&[].concat(cod).map(k=>codigo(k,lado)).filter(Boolean).join('; ');return {id,nome,malhas:R(malhas),sai:sai&&!Array.isArray(sai)?Object.fromEntries(Object.entries(sai).map(([k,x])=>['r_'+k,x])):sai,ordem,...r,...(c?{codigo:c}:{})}};
+const p=(id,nome,malhas,sai,ordem,o={})=>{const {cod,lado,codigoFixo,...r}=o;const c=codigoFixo||cod&&[].concat(cod).map(k=>codigo(k,lado)).filter(Boolean).join('; ');return {id,nome,malhas:R(malhas),sai:sai&&!Array.isArray(sai)?Object.fromEntries(Object.entries(sai).map(([k,x])=>['r_'+k,x])):sai,ordem,...r,...(c?{codigo:c}:{})}};
 const EIXO=(()=>{const a=[er[0]*.72,er[1]*.72,-.7],n=Math.hypot(...a);return a.map(x=>x/n)})(),men=es.map(x=>-x),X=[1,0,0],Y=[0,1,0];
 
 /* ================= Freio dianteiro ================= */
@@ -106,25 +106,40 @@ const relacao={id:'relacao',nome:'Relação',resumo:'Corrente, coroa de 48 e pin
  p('rolete','Rolete da corrente','rolete paraf_rolete',{rolete:v([Y,-95],[z(1),-40]),paraf_rolete:v([Y,-95],[z(1),-95])},5,{qtd:1,cod:'rolete',texto:'Rodinha que apoia a corrente quando a suspensão trabalha.'}),
 ]};
 
+/* ================= Direção ================= */
+const e=(k,q=0)=>v([cima,k],[z(1),q]),M23='Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23',M23N=M23+'. Valor do manual de 2025; confira o do ano da moto.',CX='Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.',CDX='H5321-KRE-B00 (jogo)';
+const dirP={id:'direcao',nome:'Direção',resumo:'Caixa de direção, guarda-pós e mesas',olha:[.55,.2,1],pecas:[
+ p('bujao','Bujão da coluna','bujao_coluna',e(330),1,{grupo:'Em cima',qtd:1,fonte:M23,texto:'Tampa de plástico que fecha a coluna em cima.'}),
+ p('porca','Porca da coluna','porca_coluna arruela_coluna',{porca_coluna:e(295),arruela_coluna:e(270)},2,{grupo:'Em cima',qtd:1,aperto:'103 N.m, depois de montar as bengalas',fonte:M23N,texto:'Prende a mesa superior na coluna, com uma arruela embaixo.'}),
+ p('mesa_cima','Mesa superior','mesa_cima paraf_mesa_cima',{mesa_cima:e(225),paraf_mesa_cima:v([cima,225],[fn,45])},3,{grupo:'Em cima',qtd:1,cod:'mesa_superior',aperto:'22 N.m nos parafusos das bengalas',fonte:S18+'22-44',texto:'Segura as bengalas em cima, o guidão e a chave de ignição.'}),
+ p('porca_ajuste','Porca de ajuste','porca_ajuste',e(185),4,{grupo:'Em cima',qtd:1,outros:'contraporca da coluna',aperto:'27 N.m, soltar, 2,5 N.m e voltar cerca de 45°',fonte:M23N,texto:'Regula a folga da caixa de direção. Entre um aperto e outro, vire a coluna de batente a batente várias vezes para assentar as esferas. Apertada demais, a direção fica dura.'}),
+ p('guarda_po_cima','Guarda-pó da direção, de cima','guarda_po_direcao_cima chapa_po_direcao_cima',e(155),5,{grupo:'Em cima',qtd:1,outros:'retentor de pó',fonte:M23,texto:'Não deixa a água e a poeira chegarem nas esferas. É novo na montagem, com graxa no lábio.'}),
+ p('pista_coluna_cima','Pista da coluna, de cima','pista_coluna_cima',e(128),6,{grupo:'Em cima',qtd:1,outros:'pista cônica superior',codigoFixo:CDX,fonte:M23,texto:'Gira junto com a coluna, apoiada nas esferas. '+CX}),
+ p('esferas_cima','Esferas de cima','esferas_cima esfera_marca_cima gaiola_direcao_cima',e(98),7,{grupo:'Em cima',outros:'bolinhas, gaiola de esferas',codigoFixo:CDX,fonte:M23,texto:'Ficam presas numa gaiola e rolam entre as duas pistas, para a direção virar macia. Levam de 3 a 5 g de graxa. '+CX}),
+ p('pista_quadro_cima','Pista do quadro, de cima','pista_quadro_cima',e(62),8,{grupo:'Em cima',qtd:1,outros:'pista externa superior',codigoFixo:CDX,fonte:M23,texto:'Fica presa na boca do tubo do quadro e não gira. '+CX}),
+ p('caixa_quadro','Tubo da direção','caixa_quadro',z(0),9,{grupo:'Em cima',qtd:1,mostra:'montado',texto:'Faz parte do quadro. As duas pistas de fora entram nele, uma em cada boca. A chapa da frente é o batente, que limita o quanto o guidão vira.'}),
+ p('pista_quadro_baixo','Pista do quadro, de baixo','pista_quadro_baixo',e(-50),10,{grupo:'Embaixo',qtd:1,outros:'pista externa inferior',codigoFixo:CDX,fonte:M23,texto:'Fica presa na boca de baixo do tubo do quadro e não gira. '+CX}),
+ p('esferas_baixo','Esferas de baixo','esferas_baixo esfera_marca_baixo gaiola_direcao_baixo',e(-84),11,{grupo:'Embaixo',outros:'bolinhas, gaiola de esferas',codigoFixo:CDX,fonte:M23,texto:'Ficam presas numa gaiola e aguentam o peso da frente e as pancadas da roda. Levam de 3 a 5 g de graxa. '+CX}),
+ p('pista_coluna_baixo','Pista da coluna, de baixo','pista_coluna_baixo',e(-112),12,{grupo:'Embaixo',qtd:1,outros:'pista cônica inferior',codigoFixo:CDX,fonte:M23,texto:'Entra prensada na coluna e gira com ela. '+CX}),
+ p('guarda_po_baixo','Guarda-pó da direção, de baixo','guarda_po_direcao_baixo chapa_po_direcao_baixo',e(-138),13,{codigoFixo:'53214-KA4-701',grupo:'Embaixo',qtd:1,outros:'retentor de pó',fonte:M23,texto:'Fica entre a pista e a mesa de baixo, onde a roda joga água e barro. É novo na montagem, com graxa no lábio.'}),
+ p('mesa_baixo','Mesa inferior com a coluna','mesa_baixo coluna_direcao paraf_mesa_baixo',{mesa_baixo:e(-250),coluna_direcao:e(-250),paraf_mesa_baixo:v([cima,-250],[fn,45])},14,{grupo:'Embaixo',qtd:1,cod:'mesa_inferior',aperto:'32 N.m nos parafusos das bengalas',fonte:S18+'22-44',texto:'A coluna gira dentro do tubo do quadro. Em batida de frente, confira se entortou.'}),
+]};
+
 /* ================= Suspensão dianteira ================= */
 const f=(o,k=0,q=0)=>v([fn,o],[cima,k],[z(1),q]),OL='A outra bengala é igual e fica montada, para comparar.';
-const suspD={id:'suspensao_dianteira',nome:'Suspensão dianteira',resumo:'Bengalas por dentro, mesas e coluna de direção',olha:[-.5,.14,1],pecas:[
+const suspD={id:'suspensao_dianteira',nome:'Suspensão dianteira',resumo:'Bengalas por dentro, molas e retentores',olha:[-.5,.14,1],pecas:[
  p('bujao','Bujão de cima','bujao_bengala_d anel_bujao_d',{bujao_bengala_d:f(110,75),anel_bujao_d:f(110,45)},1,{qtd:2,aperto:'22 N.m',fonte:M25('1-15'),texto:'Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem.'}),
  p('mola','Mola','mola_bengala_d',f(310,0),2,{qtd:2,dado:'607,1 mm',lado:'d',cod:'mola_bengala',medida:'Comprimento livre de 607,1 mm',limite:'595,0 mm',fonte:S18+'22-7',texto:'Segura o peso e devolve a frente. Mola cansada deixa a frente baixa e mole. Troque as duas.'}),
  p('tubo','Tubo interno','tubo_bengala_d',f(110,0),8,{qtd:2,cod:'tubo_bengala',outros:'cilindro interno, cromado',texto:'A barra cromada que corre dentro da canela. Risco no cromado corta o retentor, e batida entorta ela.'}),
  p('pistao','Haste com pistão','pistao_bengala_d anel_pistao_bengala_d',{pistao_bengala_d:f(210,0),anel_pistao_bengala_d:f(210,32)},7,{qtd:2,texto:'Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola.'}),
  p('mola_retorno','Mola de retorno','mola_retorno_d',f(210,-260),6,{qtd:2,texto:'Amortece o fim do curso quando a roda desce de uma vez.'}),
  p('trava_oleo','Trava do óleo','trava_oleo_d',f(210,-150),9,{qtd:2,texto:'No fim do curso ela prende um pouco de óleo, e a bengala não bate seco.'}),
- p('guarda_po','Guarda-pó','guarda_po_d',f(0,185),3,{qtd:2,cod:'guarda_po',outros:'retentor de pó',texto:'Não deixa a poeira chegar no retentor. O código é do jogo com o retentor.'}),
+ p('guarda_po','Guarda-pó da bengala','guarda_po_d',f(0,185),3,{qtd:2,cod:'guarda_po',outros:'retentor de pó',texto:'Não deixa a poeira chegar no retentor da bengala. O código é do jogo com o retentor.'}),
  p('trava','Anel trava','trava_retentor_d',f(0,150),4,{qtd:2,texto:'Prende o retentor no lugar.'}),
  p('retentor','Retentor de óleo','retentor_d',f(0,115),5,{qtd:2,cod:'retentor_bengala',texto:'Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando.'}),
  p('arruela','Arruela de apoio','arruela_retentor_d',f(0,80),10,{qtd:2,texto:'Fica embaixo do retentor e apoia ele por igual.'}),
  p('canela','Canela','canela_d',f(0,0),12,{qtd:2,lado:'d',cod:'canela',outros:'cilindro externo, copo',dado:'180 ± 2,5 cm³',medida:'Óleo: 180 ± 2,5 cm³ em cada lado, nível de 182 mm',limite:'Trocar o óleo a cada 18.000 km',fonte:S18+'22-7 e 22-20',texto:'A parte de baixo, onde vai o eixo da roda. O código é da direita. '+OL}),
  p('paraf_fundo','Parafuso do fundo','paraf_fundo_bengala_d arruela_fundo_bengala_d',{paraf_fundo_bengala_d:f(0,-85),arruela_fundo_bengala_d:f(0,-45)},11,{qtd:2,aperto:'20 N.m, com trava química',fonte:M25('1-15'),texto:'Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem.'}),
- p('mesa_cima','Mesa superior','mesa_cima paraf_mesa_cima',{mesa_cima:f(0,95),paraf_mesa_cima:f(0,140)},13,{qtd:1,cod:'mesa_superior',aperto:'22 N.m nos parafusos das bengalas',fonte:S18+'22-44',texto:'Segura as bengalas em cima, o guidão e a chave de ignição.'}),
- p('rolamento_coluna','Rolamentos da direção','rolamento_coluna rolamento_coluna2',{rolamento_coluna:f(0,45),rolamento_coluna2:f(0,18)},14,{qtd:2,cod:'rolamento_coluna',outros:'caixa de direção',texto:'Um em cima e um embaixo do tubo do chassi. Gastos, a direção fica dura ou com folga.'}),
- p('mesa_baixo','Mesa inferior com a coluna','mesa_baixo coluna_direcao paraf_mesa_baixo',z(0),15,{qtd:1,cod:'mesa_inferior',aperto:'32 N.m nos parafusos das bengalas',fonte:S18+'22-44',texto:'A coluna gira dentro do chassi. Em batida de frente, confira se entortou.'}),
- p('outra','Bengala esquerda, montada','tubo_bengala_e bujao_bengala_e anel_bujao_e mola_bengala_e pistao_bengala_e anel_pistao_bengala_e mola_retorno_e trava_oleo_e canela_e guarda_po_e trava_retentor_e retentor_e arruela_retentor_e paraf_fundo_bengala_e arruela_fundo_bengala_e',z(0),16,{qtd:1,texto:'Por dentro é igual à direita. A canela esquerda tem as duas orelhas onde a pinça do freio prende.'}),
 ]};
 
 /* ================= Suspensão traseira ================= */
@@ -171,13 +186,16 @@ const B='Manual de serviços Honda, parte Básico, página ',troca=[
  {parte:'relacao',nome:'Pinhão',boa:R('pinhao'),gasta:R('pinhao__gasta'),aponta:(l=>l.map(x=>Math.round(x*10)/10))([PIN[0]+36*Math.cos(1.97),PIN[1]+36*Math.sin(1.97),CZ-3]),olha:[-.2,.1,-1],limite:'Dente gasto ou quebrado. O manual não dá limite em milímetros.',medir:'Tire a tampa do pinhão e compare o formato do dente.',cliente:'Barulho e trancos ao acelerar.',junto:['Corrente','Coroa'],fonte:B+'2-19; manual do proprietário 2020, página 48'},
  {parte:'relacao',nome:'Corrente',boa:R('corrente emenda_corrente'),gasta:R('corrente__gasta'),aponta:[320,264,-60],olha:[-.2,.1,-1],limite:'Folga certa de 20 a 30 mm. Não rode acima de 60 mm. Se o esticador chegou no fim e ainda tem folga, troque.',medir:'Moto no cavalete lateral, em neutro. Meça no meio do trecho de baixo, em vários pontos da corrente.',cliente:'Barulho, movimento travado e folga que volta logo depois de regular.',junto:['Coroa','Pinhão'],fonte:'Manual do proprietário 2020, páginas 48, 64 e 66'},
  ...[['roda_dianteira','diant'],['roda_traseira','tras']].map(([parte,s])=>({parte,nome:'Pneu',boa:R('pneu_'+s+'__fatia twi_'+s+'__fatia'),gasta:R('pneu_'+s+'__fatia_gasta twi_'+s+'__fatia_gasta'),aponta:fatia(s,true).aponta.map(x=>Math.round(x*10)/10),olha:[1,.42,.22],limite:PNEU+'.',medir:'Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.',cliente:'A moto escorrega mais no molhado e no barro.',junto:['Câmara de ar'],fonte:'Manual do proprietário 2020, página 51'})),
+ {parte:'direcao',nome:'Caixa de direção',boa:R('pista_quadro_baixo'),gasta:R('pista_quadro_baixo__gasta'),aponta:null,olha:null,limite:'Marcas das esferas na pista. O manual não dá limite em milímetros.',medir:'Com a roda da frente no ar, vire o guidão devagar: tem de andar livre, sem prender. Depois segure as bengalas embaixo e puxe para a frente e para trás: não pode ter folga. Antes, veja se nenhum cabo atrapalha.',cliente:'Direção dura, que prende ou anda irregular, ou moto puxando para um lado.',junto:['Pistas e esferas, em cima e embaixo','Os dois guarda-pós da direção'],fonte:B+'2-32, 4-4 e 4-27'},
+ {parte:'direcao',nome:'Guarda-pó da direção',boa:R('guarda_po_direcao_baixo chapa_po_direcao_baixo'),gasta:R('guarda_po_direcao_baixo__gasta chapa_po_direcao_baixo'),aponta:null,olha:null,limite:'Rachado ou ressecado. Quando a direção é desmontada, ele é sempre novo.',medir:'Olhe entre a mesa de baixo e o tubo do quadro.',cliente:'Não dá sinal sozinho. Sem ele, a água entra na caixa de direção e estraga as esferas.',junto:['Graxa nova nas esferas'],fonte:M23},
  {parte:'suspensao_dianteira',nome:'Bengala',boa:R('mola_bengala_d'),olha:[.5,.14,1],limite:'Mola: 595,0 mm de comprimento livre (nova, 607,1 mm). Óleo: trocar a cada 18.000 km.',medir:'Meça a mola fora da bengala, deitada e sem carga.',cliente:'Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.',junto:['Retentor de óleo','Guarda-pó','Anéis de vedação','Óleo, com a mesma quantidade nos dois lados'],fonte:S18+'22-7 e 22-20; '+B+'4-4'},
  {parte:'suspensao_traseira',nome:'Amortecedor',boa:R('amortecedor haste_amortecedor amortecedor_corpo mola coxim_amortecedor'),olha:[.4,.3,1],limite:'O manual não dá limite em milímetros.',medir:'Procure vazamento de óleo, haste torta e buchas gastas. Aperte a traseira e veja se ela volta devagar.',cliente:'Traseira muito mole, balançando ou batendo.',junto:[],fonte:B+'2-30 e 4-33'},
 ];
 
 const PV=G(798,998,113);
-export function grava(tem,{fd:D,ft:T},feitas){
-  const partes=[freioD,freioT,relacao,suspD,suspT,rodaD,rodaT],falta=[],usadas=new Set();
+export function grava(tem,{fd:D,ft:T,dir:Di},feitas){
+  { /* setas de Quando trocar da direção: numa marca da pista e numa trinca, vistas um pouco de baixo */const n1=x=>x.map(k=>Math.round(k*10)/10),[a,b]=troca.filter(t=>t.parte==='direcao'),g=TAU*4/18;a.aponta=n1(Di.P(21.4,g,-100.6));a.olha=b.olha=[.35,-.75,.8];b.aponta=n1(Di.P(28,1.25,-101))}
+  const partes=[freioD,freioT,relacao,dirP,suspD,suspT,rodaD,rodaT],falta=[],usadas=new Set();
   for(const q of partes)for(const x of q.pecas)for(const k of x.malhas){usadas.add(k);if(!tem.has(k))falta.push(q.id+': '+k);if(x.sai&&!Array.isArray(x.sai)&&!x.sai[k])falta.push(q.id+': sai de '+k)}
   for(const x of troca)for(const k of [...x.boa,...(x.gasta||[])])if(!tem.has(k))falta.push('troca: '+k);
   for(const k of tem)if(!usadas.has(k)&&!/__/.test(k))falta.push('sem ficha: '+k);
@@ -185,7 +203,7 @@ export function grava(tem,{fd:D,ft:T},feitas){
   /* mangueiras: a linha do meio, do cilindro mestre até a pinça, e as peças onde as duas pontas ficam presas */
   const res=G(636,850,104);for(const [q,id,c,raio,liga] of [[freioD,'flexivel',[...D.cam1].reverse(),5.2,['mestre','pinca']],[freioD,'flexivel_cbs',[...D.cam2].reverse(),5.2,[null,'pinca']],[freioT,'flexivel',T.camPC,5,['pcv','pinca']],[freioT,'flexivel_mestre',T.camMP,5,['mestre','pcv']],[freioT,'tubo_cbs',T.camTubo,2.6,['pcv',null]],
     [freioT,'mangueira_reservatorio',[[res[0]+13,res[1]-27,104],...[[653,884,104],[676,893,103],[704,896,102],[722,903,102],[729,921,103],[731,936,106],[739,942,108]].map(p=>G(...p))],6.6,['reservatorio','mestre']]])Object.assign(q.pecas.find(x=>x.id===id),{caminho:linhaDoMeio(c),raio,liga});
-  const L=re=>[...tem].filter(k=>re.test(k)&&!/__/.test(k)),r2=l=>l.map(q=>q.map(x=>Math.round(x*10)/10)),pc=/^r_(pinca_diant|sangrador2?$|tampa_sangrador2?$|coifa_pinca|pino_pastilha$|anel_pino|mola_pastilha$|vedador_embolo\d|guarda_po_embolo\d|paraf_oco_diant|arruela_oco_diant)/,pt=/^r_(pinca_tras|sangrador_tras|tampa_sangrador_tras|pinos_pinca_tras|pino_pastilha_tras|tampao_pino|mola_pastilha_tras|vedador_embolo_tras|guarda_po_embolo_tras|paraf_oco_pinca_tras|arruela_oco_pinca_tras)/;
+  const L2=re=>[...tem].filter(k=>re.test(k)),L=re=>[...tem].filter(k=>re.test(k)&&!/__/.test(k)),r2=l=>l.map(q=>q.map(x=>Math.round(x*10)/10)),pc=/^r_(pinca_diant|sangrador2?$|tampa_sangrador2?$|coifa_pinca|pino_pastilha$|anel_pino|mola_pastilha$|vedador_embolo\d|guarda_po_embolo\d|paraf_oco_diant|arruela_oco_diant)/,pt=/^r_(pinca_tras|sangrador_tras|tampa_sangrador_tras|pinos_pinca_tras|pino_pastilha_tras|tampao_pino|mola_pastilha_tras|vedador_embolo_tras|guarda_po_embolo_tras|paraf_oco_pinca_tras|arruela_oco_pinca_tras)/;
   const girD=L(/^r_((aro|raios|niples|cubo|camara|fita|pneu|faixa_pneu|disco|miolo_disco|paraf_disco|retentor|rolamento|espacador)_(diant|fora|dentro)|rolamento_tampa|valvula_tampa$)/).filter(k=>k!=='r_eixo_diant'),girT=L(/^r_((aro|raios|niples|cubo|camara|fita|pneu|faixa_pneu|disco|miolo_disco|paraf_disco|retentor|rolamento|espacador)_tras|valvula_tampa_tras|(paraf_|porca_)?coroa)/);
   const pinF=/^r_(pinca_diant|sangrador2?$|tampa_sangrador2?$|coifa_pinca|suporte_pinca$|paraf_pinca_diant|embolo_pinca\d|vedador_embolo\d|guarda_po_embolo\d|pastilha_(chapa|massa)|pino_pastilha$|anel_pino|mola_pastilha$|paraf_oco_diant|arruela_oco_diant)/;
   const movimento={
@@ -204,7 +222,9 @@ export function grava(tem,{fd:D,ft:T},feitas){
     pedal:{malhas:R('pedal_freio'),pivo:PV.map(x=>+x.toFixed(1)),eixo:[0,0,1],graus:-7,haste:{malhas:R('haste_mestre_tras pino_haste_tras embolo_mestre_tras copo_mestre_tras copo2_mestre_tras'),anda:[0,+((PV[0]-PINO_HASTE[0])*Math.sin(7*Math.PI/180)).toFixed(2),0]}},
     aciona:{manete:['dianteiro'],pedal:['traseiro','dianteiro']},vidro:R('pinca_diant pinca_tras cilindro_mestre mestre_tras'),
     fluido:{manete:[r2([...D.cam1].reverse())],pedal:[r2(T.camMP),r2(T.camPC),r2([...T.camTubo,...[...D.cam2].reverse()])]}},
-   corte:{angulos:ANG,corta:L(/^r_((pneu|faixa_pneu|aro|camara|fita|cubo|rolamento|retentor|espacador)_(diant|tras)|rolamento_tampa)/),faces:[...tem].filter(k=>/__corte$/.test(k))}};
+   direcao:{eixo:Di.eixo,graus:Di.graus,esferas:R('esferas_cima esfera_marca_cima gaiola_direcao_cima esferas_baixo esfera_marca_baixo gaiola_direcao_baixo'),corte:L2(/^r_(caixa_quadro|pista_quadro_|guarda_po_direcao_|chapa_po_direcao_).*__corte$/),
+    gira:[...new Set(['base_gira',...L(/^r_(mesa|paraf_mesa|coluna_direcao|porca_ajuste|porca_coluna|arruela_coluna|bujao_coluna|pista_coluna|guarda_po_direcao|chapa_po_direcao)/),...suspD.pecas.flatMap(q=>q.malhas),...L(/^r_(tubo_bengala|bujao_bengala|anel_bujao|mola_bengala)/),...girD,...L(/^r_(canela|guarda_po_[de]$|retentor_[de]$|trava_retentor|arruela_retentor|pistao_bengala|anel_pistao|mola_retorno|trava_oleo|paraf_fundo|arruela_fundo|eixo_diant|porca_eixo$|bucha_diant)/),...L(pinF),...freioD.pecas.filter(q=>!/flexivel/.test(q.id)).flatMap(q=>q.malhas)])]},
+   corte:{angulos:ANG,corta:L(/^r_((pneu|faixa_pneu|aro|camara|fita|cubo|rolamento|retentor|espacador)_(diant|tras)|rolamento_tampa)/),faces:[...tem].filter(k=>/_(diant|tras)__corte$/.test(k))}};
   writeFileSync(new URL('../bros160/pecas.json',import.meta.url),JSON.stringify({moto:'Bros 160 ESDD com CBS, de 2018 em diante',aviso_anos:'De 2015 a 2017 não havia CBS: as pastilhas da frente são outras e a pinça pode ser outra. A versão ESD tem tambor atrás. Confira sempre no balcão.',partes,movimento,troca,pastilhas:LISTA},null,1));
   console.log('fichas',partes.map(q=>q.id+' '+q.pecas.length).join(', '));
 }
