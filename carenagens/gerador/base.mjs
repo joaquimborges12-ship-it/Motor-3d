@@ -23,13 +23,16 @@ else{ /* Peça com final _v16 ou _v25 (ou _a1618, _a1921: anos) só aparece em p
   if(pecas.some(p=>N.test(p.id))){const l=pecas.filter(p=>!/_v16$|_a16\d\d(_[de])?$/.test(p.id)),o=await ocluir(l,fora,N),q=[...ao];ao=[];for(const p of pecas)ao.push(N.test(p.id)?o.ao[l.indexOf(p)]:q.shift())}}
 /* Para-lama da frente numa peça só: a sombra das vizinhas fica mais leve, senão vira mancha quando a peça aparece sozinha */
 if(/^pop|^bros150|^biz125-20(06|11)/.test(nome))pecas.forEach((p,j)=>{if(p.id==='paralama_dianteiro')ao[j]=Array.from(ao[j],x=>x<228?Math.round(x+(228-x)*.65):x)});
+empacota(nome,pecas,ao,chao,comAdesivo,fina)}
+/* Grava as malhas já com a luz pronta. `arquivo` muda o lugar. */
+export function empacota(nome,pecas,ao,chao,comAdesivo=/^aba|^tampa_lateral|^bico/,fina=false,arquivo=new URL('../'+nome+'.js',import.meta.url)){
 /* Posições em passos de 0,05 mm, guardadas como diferença para o ponto anterior, tudo num bloco só comprimido. */
 const blocos=[];let onde=0,tri=0;
 const guarda=(lista,n,Tipo)=>{const q=lista.length/n,o=new Tipo(lista.length);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){const x=lista[i*n+k];o[k*q+i]=x-a;a=x}}
   const b=new Uint8Array(o.buffer),L=o.BYTES_PER_ELEMENT,r=Buffer.alloc(b.length);for(let i=0;i<o.length;i++)for(let k=0;k<L;k++)r[k*o.length+i]=b[i*L+k];blocos.push(r);const e=onde;onde+=r.length;return e};
 const saida=pecas.map((p,j)=>{tri+=p.idx.length/3;const n=p.pos.length/3,w=n<65536?2:4;return {id:p.id,mat:p.mat,n,t:p.idx.length,w,p:guarda(p.pos.map((x,i)=>Math.round((x-(i%3===0?660:i%3===1?560:0))*20)),3,Int16Array),q:guarda(p.nor.map(x=>Math.round(x*(fina?16000:127))),3,fina?Int16Array:Int8Array),...(fina?{nf:1}:{}),a:guarda(ao[j],1,Uint8Array),...(comAdesivo.test(p.id)?{u:guarda(p.uv.map(x=>Math.round(x*20)),2,Int16Array)}:/faixa_|visor/.test(p.mat)?{u:guarda(p.uv.map(x=>Math.round(x*4000)),2,Int16Array),eu:4000}:{}),i:guarda(p.idx,1,w===2?Uint16Array:Uint32Array)}});
 const cg={...chao,d:guarda(chao.d,1,Uint8Array)};
-writeFileSync(new URL('../'+nome+'.js',import.meta.url),'(window.CARENAGENS=window.CARENAGENS||{})['+JSON.stringify(nome)+']='+JSON.stringify({pecas:saida,chao:cg,bin:deflateRawSync(Buffer.concat(blocos),{level:9}).toString('base64')})+';\n');
+writeFileSync(arquivo,'(window.CARENAGENS=window.CARENAGENS||{})['+JSON.stringify(nome)+']='+JSON.stringify({pecas:saida,chao:cg,bin:deflateRawSync(Buffer.concat(blocos),{level:9}).toString('base64')})+';\n');
 console.log(nome,pecas.length,'peças',tri,'triângulos');
 }
 /* Tanque: `perfil` diz a largura (0 a 1) em cada altura, do topo (0) até embaixo (1). Curvas em função de u. */
