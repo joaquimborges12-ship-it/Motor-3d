@@ -566,8 +566,8 @@
      "qtd": 1,
      "dado": "240 mm",
      "medida": "240 mm de diâmetro",
-     "limite": "Trinca, risco fundo ou empeno",
-     "fonte": "Manual de Serviços Básico Honda (2017), página 4-45",
+     "limite": "O mínimo vem gravado no disco (MIN. TH.).",
+     "fonte": "Gravação na própria peça; Manual de Serviços Básico Honda (2017), página 4-43",
      "texto": "Gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.",
      "grupo": "Na roda"
     },
@@ -893,7 +893,7 @@
      "codigo": "46500-KVS-J20",
      "dado": "20 a 30 mm",
      "medida": "Folga: de 20 a 30 mm na ponta do pedal",
-     "fonte": "Manual do proprietário Honda CG 160 2019, página 64; Manual do proprietário Honda CG 160 Titan S 2021, página 64; Manual de Serviços Básico Honda (2017), página 4-52 e 4-53",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 4-52 e 4-53; Manual do proprietário Honda CG 160 2019, página 64; Manual do proprietário Honda CG 160 Titan S 2021, página 64",
      "texto": "Pisando de leve, freia só a roda de trás. Pisando mais forte, ele também aciona o freio da frente.",
      "grupo": "No pedal"
     },
@@ -2294,7 +2294,7 @@
   {
    "id": "suspensao_dianteira",
    "nome": "Suspensão dianteira",
-   "resumo": "Bengala direita com mola, esquerda só com óleo",
+   "resumo": "Bengala esquerda com mola, direita só com óleo e ar",
    "olha": [
     -0.5,
     0.14,
@@ -2310,13 +2310,13 @@
      ],
      "sai": {
       "r_bujao_bengala_d": [
-       36.6,
-       103.4,
+       45.5,
+       108,
        0
       ],
       "r_anel_bujao_d": [
-       50.4,
-       76.7,
+       59.3,
+       81.3,
        0
       ]
      },
@@ -2324,28 +2324,8 @@
      "qtd": 1,
      "outros": "bujão da bengala",
      "aperto": "22 N.m",
-     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-24. Valor do manual de 2018; confira o do ano da moto.",
-     "texto": "Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem.",
-     "grupo": "Direita"
-    },
-    {
-     "id": "mola",
-     "nome": "Mola",
-     "malhas": [
-      "r_mola_bengala_d"
-     ],
-     "sai": [
-      195.4,
-      101.1,
-      0
-     ],
-     "ordem": 2,
-     "qtd": 1,
-     "dado": "466,0 mm",
-     "medida": "Comprimento livre de 466,0 mm, de 2018 em diante",
-     "limite": "456,7 mm",
-     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7. Valor do manual de 2018; confira o do ano da moto.",
-     "texto": "Segura o peso e devolve a frente. Só existe na bengala direita. De 2018 em diante. Em 2016 e 2017 as duas bengalas têm mola.",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-24 e 7-25. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "Fecha o tubo em cima, com um anel de vedação novo.",
      "grupo": "Direita"
     },
     {
@@ -2355,72 +2335,32 @@
       "r_tubo_bengala_d"
      ],
      "sai": [
-      71.1,
-      36.8,
+      79.9,
+      41.4,
       0
      ],
-     "ordem": 7,
+     "ordem": 2,
      "qtd": 1,
      "codigo": "06514-KVS-306 (com retentor e guarda-pó, 2016 e 2017)",
      "dado": "31 mm",
      "outros": "cilindro interno, cromado",
-     "texto": "A barra cromada que corre dentro da canela. Risco no cromado corta o retentor, e batida entorta ela.",
+     "texto": "Deste lado o tubo não tem mola: só óleo e ar. De 2018 em diante. Em 2016 e 2017 as duas bengalas têm mola. Risco no cromado corta o retentor, e batida entorta ele.",
      "grupo": "Direita"
     },
     {
-     "id": "pistao",
-     "nome": "Haste com pistão",
+     "id": "bucha_desl",
+     "nome": "Bucha do tubo",
      "malhas": [
-      "r_pistao_bengala_d",
-      "r_anel_pistao_bengala_d"
-     ],
-     "sai": {
-      "r_pistao_bengala_d": [
-       133.2,
-       68.9,
-       0
-      ],
-      "r_anel_pistao_bengala_d": [
-       118.5,
-       97.4,
-       0
-      ]
-     },
-     "ordem": 6,
-     "qtd": 1,
-     "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola.",
-     "grupo": "Direita"
-    },
-    {
-     "id": "mola_retorno",
-     "nome": "Mola de retorno",
-     "malhas": [
-      "r_mola_retorno_d"
+      "r_bucha_deslizante_d"
      ],
      "sai": [
-      252.7,
-      -162,
+      217.8,
+      -225.1,
       0
      ],
-     "ordem": 5,
+     "ordem": 3,
      "qtd": 1,
-     "texto": "Amortece o fim do curso quando a roda desce de uma vez.",
-     "grupo": "Direita"
-    },
-    {
-     "id": "trava_oleo",
-     "nome": "Trava do óleo",
-     "malhas": [
-      "r_trava_oleo_d"
-     ],
-     "sai": [
-      202.2,
-      -64.3,
-      0
-     ],
-     "ordem": 9,
-     "qtd": 1,
-     "texto": "No fim do curso ela prende um pouco de óleo, e a bengala não bate seco.",
+     "texto": "Fica na ponta de baixo do tubo e guia ele dentro da canela.",
      "grupo": "Direita"
     },
     {
@@ -2434,11 +2374,11 @@
       164.3,
       0
      ],
-     "ordem": 3,
+     "ordem": 4,
      "qtd": 1,
      "codigo": "51490-KRM-852 (jogo)",
      "outros": "retentor de pó",
-     "texto": "Não deixa a poeira chegar no retentor da bengala. O código é do jogo com o retentor.",
+     "texto": "Não deixa a poeira chegar no retentor da bengala. É igual dos dois lados. O código é do jogo com o retentor.",
      "grupo": "Direita"
     },
     {
@@ -2452,7 +2392,7 @@
       138.6,
       0
      ],
-     "ordem": 4,
+     "ordem": 5,
      "qtd": 1,
      "texto": "Prende o retentor no lugar.",
      "grupo": "Direita"
@@ -2468,10 +2408,10 @@
       113.7,
       0
      ],
-     "ordem": 8,
+     "ordem": 6,
      "qtd": 1,
      "codigo": "51490-KRM-852 (jogo)",
-     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando.",
+     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Desmontou, monte novo.",
      "grupo": "Direita"
     },
     {
@@ -2485,7 +2425,7 @@
       87,
       0
      ],
-     "ordem": 10,
+     "ordem": 7,
      "qtd": 1,
      "texto": "Fica embaixo do retentor e apoia ele por igual.",
      "grupo": "Direita"
@@ -2501,7 +2441,7 @@
       51.5,
       0
      ],
-     "ordem": 13,
+     "ordem": 8,
      "qtd": 1,
      "texto": "Luva onde o tubo corre. Com folga, a frente bate.",
      "grupo": "Direita"
@@ -2517,39 +2457,13 @@
       0,
       0
      ],
-     "ordem": 12,
+     "ordem": 9,
      "qtd": 1,
      "outros": "cilindro externo, copo",
      "dado": "250 ± 2,5 cm³",
      "medida": "Óleo: 250 ± 2,5 cm³, nível de 65 mm, de 2018 em diante",
-     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7. Valor do manual de 2018; confira o do ano da moto.",
-     "texto": "A parte de baixo, onde vai o eixo da roda. A pinça do freio prende nesta. O óleo é diferente do lado esquerdo: não misture as medidas.",
-     "grupo": "Direita"
-    },
-    {
-     "id": "paraf_fundo",
-     "nome": "Parafuso do fundo",
-     "malhas": [
-      "r_paraf_fundo_bengala_d",
-      "r_arruela_fundo_bengala_d"
-     ],
-     "sai": {
-      "r_paraf_fundo_bengala_d": [
-       39.1,
-       -75.5,
-       0
-      ],
-      "r_arruela_fundo_bengala_d": [
-       20.7,
-       -40,
-       0
-      ]
-     },
-     "ordem": 11,
-     "qtd": 1,
-     "aperto": "20 N.m",
-     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-24. Valor do manual de 2018; confira o do ano da moto.",
-     "texto": "Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem.",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7 e 7-17. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "A parte de baixo, onde vai o eixo da roda. A pinça do freio prende nesta. Leva quase o dobro do óleo da esquerda: não troque as medidas.",
      "grupo": "Direita"
     },
     {
@@ -2561,22 +2475,42 @@
      ],
      "sai": {
       "r_bujao_bengala_e": [
-       400.7,
-       291.8,
+       240.9,
+       209.1,
        0
       ],
       "r_anel_bujao_e": [
-       414.5,
-       265.1,
+       254.6,
+       182.4,
        0
       ]
      },
-     "ordem": 14,
+     "ordem": 10,
      "qtd": 1,
      "outros": "bujão da bengala",
      "aperto": "22 N.m",
-     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-25. Valor do manual de 2018; confira o do ano da moto.",
-     "texto": "Fecha o tubo em cima, com um anel de vedação novo.",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-24 e 7-25. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem.",
+     "grupo": "Esquerda"
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola_bengala_e"
+     ],
+     "sai": [
+      399.7,
+      206.8,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "dado": "466,0 mm",
+     "medida": "Comprimento livre de 466,0 mm, de 2018 em diante",
+     "limite": "456,7 mm",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7 e 7-24. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "Segura o peso e devolve a frente. Só existe na bengala esquerda. As espiras mais juntas ficam para baixo. De 2018 em diante. Em 2016 e 2017 as duas bengalas têm mola.",
      "grupo": "Esquerda"
     },
     {
@@ -2586,32 +2520,72 @@
       "r_tubo_bengala_e"
      ],
      "sai": [
-      435.2,
-      225.2,
+      275.3,
+      142.5,
       0
      ],
-     "ordem": 16,
+     "ordem": 12,
      "qtd": 1,
      "codigo": "06514-KVS-306 (com retentor e guarda-pó, 2016 e 2017)",
      "dado": "31 mm",
      "outros": "cilindro interno, cromado",
-     "texto": "Deste lado o tubo não tem mola: só óleo e ar. De 2018 em diante. Em 2016 e 2017 as duas bengalas têm mola.",
+     "texto": "A barra cromada que corre dentro da canela. Deste lado ela leva a mola e a haste com pistão.",
      "grupo": "Esquerda"
     },
     {
-     "id": "bucha_desl_e",
-     "nome": "Bucha do tubo",
+     "id": "pistao",
+     "nome": "Haste com pistão",
      "malhas": [
-      "r_bucha_deslizante_e"
+      "r_pistao_bengala_e",
+      "r_anel_pistao_bengala_e"
+     ],
+     "sai": {
+      "r_pistao_bengala_e": [
+       337.5,
+       174.6,
+       0
+      ],
+      "r_anel_pistao_bengala_e": [
+       322.8,
+       203,
+       0
+      ]
+     },
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola.",
+     "grupo": "Esquerda"
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno",
+     "malhas": [
+      "r_mola_retorno_e"
      ],
      "sai": [
-      573.1,
-      -41.3,
+      457,
+      -56.3,
       0
      ],
-     "ordem": 17,
+     "ordem": 14,
      "qtd": 1,
-     "texto": "Fica na ponta de baixo do tubo e guia ele dentro da canela.",
+     "texto": "Amortece o fim do curso quando a roda desce de uma vez.",
+     "grupo": "Esquerda"
+    },
+    {
+     "id": "trava_oleo",
+     "nome": "Trava do óleo",
+     "malhas": [
+      "r_trava_oleo_e"
+     ],
+     "sai": [
+      406.4,
+      41.4,
+      0
+     ],
+     "ordem": 15,
+     "qtd": 1,
+     "texto": "No fim do curso ela prende um pouco de óleo, e a bengala não bate seco.",
      "grupo": "Esquerda"
     },
     {
@@ -2621,62 +2595,80 @@
       "r_guarda_po_e"
      ],
      "sai": [
-      270.2,
-      348.1,
+      119.3,
+      270,
       0
      ],
-     "ordem": 15,
+     "ordem": 16,
      "qtd": 1,
      "codigo": "51490-KRM-852 (jogo)",
      "outros": "retentor de pó",
-     "texto": "Igual ao da direita. O código é do jogo com o retentor.",
+     "texto": "Não deixa a poeira chegar no retentor da bengala. É igual dos dois lados. O código é do jogo com o retentor.",
+     "grupo": "Esquerda"
+    },
+    {
+     "id": "trava_e",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_retentor_e"
+     ],
+     "sai": [
+      132.6,
+      244.2,
+      0
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "texto": "Prende o retentor no lugar.",
      "grupo": "Esquerda"
     },
     {
      "id": "retentor_e",
      "nome": "Retentor de óleo",
      "malhas": [
-      "r_trava_retentor_e",
-      "r_retentor_e",
-      "r_arruela_retentor_e"
+      "r_retentor_e"
      ],
-     "sai": {
-      "r_trava_retentor_e": [
-       283.6,
-       322.4,
-       0
-      ],
-      "r_retentor_e": [
-       296.4,
-       297.5,
-       0
-      ],
-      "r_arruela_retentor_e": [
-       310.2,
-       270.9,
-       0
-      ]
-     },
+     "sai": [
+      145.5,
+      219.4,
+      0
+     ],
      "ordem": 18,
      "qtd": 1,
      "codigo": "51490-KRM-852 (jogo)",
-     "texto": "Com o anel trava em cima e a arruela de apoio embaixo, como na direita.",
+     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Desmontou, monte novo.",
      "grupo": "Esquerda"
     },
     {
-     "id": "bucha_guia_e",
+     "id": "arruela_e",
+     "nome": "Arruela de apoio",
+     "malhas": [
+      "r_arruela_retentor_e"
+     ],
+     "sai": [
+      159.2,
+      192.7,
+      0
+     ],
+     "ordem": 19,
+     "qtd": 1,
+     "texto": "Fica embaixo do retentor e apoia ele por igual.",
+     "grupo": "Esquerda"
+    },
+    {
+     "id": "bucha_e",
      "nome": "Bucha guia",
      "malhas": [
       "r_bucha_guia_e"
      ],
      "sai": [
-      328.6,
-      235.3,
+      177.6,
+      157.2,
       0
      ],
-     "ordem": 19,
+     "ordem": 20,
      "qtd": 1,
-     "texto": "Luva onde o tubo corre.",
+     "texto": "Luva onde o tubo corre. Com folga, a frente bate.",
      "grupo": "Esquerda"
     },
     {
@@ -2686,17 +2678,43 @@
       "r_canela_e"
      ],
      "sai": [
-      355.3,
-      183.8,
+      204.3,
+      105.7,
       0
      ],
-     "ordem": 20,
+     "ordem": 21,
      "qtd": 1,
      "outros": "cilindro externo, copo",
      "dado": "133 ± 2,5 cm³",
      "medida": "Óleo: 133 ± 2,5 cm³, nível de 195 mm, de 2018 em diante",
-     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7. Valor do manual de 2018; confira o do ano da moto.",
-     "texto": "Leva quase a metade do óleo da direita.",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7 e 7-17. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "Leva menos óleo que a direita, porque a mola e a haste ficam aqui dentro.",
+     "grupo": "Esquerda"
+    },
+    {
+     "id": "paraf_fundo",
+     "nome": "Parafuso do fundo",
+     "malhas": [
+      "r_paraf_fundo_bengala_e",
+      "r_arruela_fundo_bengala_e"
+     ],
+     "sai": {
+      "r_paraf_fundo_bengala_e": [
+       243.3,
+       30.2,
+       0
+      ],
+      "r_arruela_fundo_bengala_e": [
+       225,
+       65.7,
+       0
+      ]
+     },
+     "ordem": 22,
+     "qtd": 1,
+     "aperto": "20 N.m",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-24 e 7-25. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem.",
      "grupo": "Esquerda"
     }
    ]
@@ -3494,18 +3512,18 @@
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e",
-    "r_pistao_bengala_d",
-    "r_anel_pistao_bengala_d",
-    "r_mola_retorno_d",
-    "r_trava_oleo_d",
-    "r_paraf_fundo_bengala_d",
-    "r_arruela_fundo_bengala_d",
     "r_bucha_guia_d",
     "r_canela_d",
     "r_guarda_po_d",
     "r_trava_retentor_d",
     "r_retentor_d",
     "r_arruela_retentor_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
     "r_bucha_guia_e",
     "r_canela_e",
     "r_guarda_po_e",
@@ -3647,7 +3665,7 @@
    "curso_tela": 60,
    "mola": {
     "malhas": [
-     "r_mola_bengala_d"
+     "r_mola_bengala_e"
     ],
     "fixa": [
      988.7,
@@ -4490,11 +4508,11 @@
     "r_tubo_bengala_d",
     "r_bujao_bengala_d",
     "r_anel_bujao_d",
-    "r_mola_bengala_d",
+    "r_bucha_deslizante_d",
     "r_tubo_bengala_e",
     "r_bujao_bengala_e",
     "r_anel_bujao_e",
-    "r_bucha_deslizante_e",
+    "r_mola_bengala_e",
     "r_disco_diant",
     "r_miolo_disco_diant",
     "r_paraf_disco_diant",
@@ -4510,18 +4528,18 @@
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e",
-    "r_pistao_bengala_d",
-    "r_anel_pistao_bengala_d",
-    "r_mola_retorno_d",
-    "r_trava_oleo_d",
-    "r_paraf_fundo_bengala_d",
-    "r_arruela_fundo_bengala_d",
     "r_bucha_guia_d",
     "r_canela_d",
     "r_guarda_po_d",
     "r_trava_retentor_d",
     "r_retentor_d",
     "r_arruela_retentor_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
     "r_bucha_guia_e",
     "r_canela_e",
     "r_guarda_po_e",
@@ -4673,13 +4691,13 @@
     0.2,
     0.75
    ],
-   "limite": "Trinca, risco fundo ou empeno. A espessura mínima é a do manual do ano da moto.",
+   "limite": "O mínimo vem gravado no disco (MIN. TH.). Também com trinca, risco fundo ou empeno.",
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
    "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
     "Parafusos do disco"
    ],
-   "fonte": "Manual de Serviços Básico Honda (2017), página 4-45"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 4-43"
   },
   {
    "parte": "freio_traseiro",
@@ -4970,14 +4988,14 @@
    "parte": "suspensao_dianteira",
    "nome": "Bengala",
    "boa": [
-    "r_mola_bengala_d"
+    "r_mola_bengala_e"
    ],
    "olha": [
     0.5,
     0.14,
     1
    ],
-   "limite": "Mola da direita: 456,7 mm de comprimento livre (nova, 466,0 mm), de 2018 em diante.",
+   "limite": "Mola da esquerda: 456,7 mm de comprimento livre (nova, 466,0 mm), de 2018 em diante.",
    "medir": "Meça a mola fora da bengala, deitada e sem carga.",
    "cliente": "Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.",
    "junto": [
@@ -4986,7 +5004,7 @@
     "Anéis de vedação",
     "Óleo, com a medida certa de cada lado"
    ],
-   "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7. Valor do manual de 2018; confira o do ano da moto."
+   "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-7 e 7-17. Valor do manual de 2018; confira o do ano da moto."
   },
   {
    "parte": "suspensao_traseira",
