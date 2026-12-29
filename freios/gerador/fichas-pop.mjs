@@ -1,7 +1,7 @@
 // Fichas das Pop: nomes, para onde cada peça sai, medidas, apertos e códigos. Dados: dados-pop.md e codigos-pop-e-titan.md, do mecânico.
 import {separaRodas} from './rolamentos.mjs';
 import {writeFileSync} from 'fs';
-import {SEGURO} from './fichas.mjs';
+import {TAMBOR} from './fichas.mjs';
 import {ANG} from './corte.mjs';
 import {cima,fn} from './resto-pop.mjs';
 import {fatia} from './pneu-fatia.mjs';
@@ -38,7 +38,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
    p('tambor','Tambor de freio',`tambor_${s}`,k(85),21,{qtd:1,dado:'110 mm',medida:'De 110,0 a 110,2 mm por dentro',limite:'111,0 mm por dentro',fonte:M.pg.tambor[d?0:1],texto:'O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver.'}),
    p('cubo','Cubo da roda',`cubo_${s}`,z(0),22,{qtd:1,texto:`O meio da roda ${onde}. O tambor vem preso dentro dele, e os raios prendem nas duas abas.`})]};
   const MD=[430,-560,-500],m=(...l)=>v([MD,1],...l),PZ=560;
-  const freioD={id:'freio_dianteiro',nome:'Freio dianteiro',resumo:'Tambor, sapatas, came e cabo',olha:[.75,.28,-.65],aviso:SEGURO,pecas:[
+  const freioD={id:'freio_dianteiro',nome:'Freio dianteiro',resumo:'Tambor, sapatas, came e cabo',olha:[.75,.28,-.65],aviso:TAMBOR,pecas:[
    ...[p('manete','Manete do freio','manete_d',m([X,75]),23,{qtd:1,codigo:C.manete,dado:M.folgaManete.match(/\d+ a \d+ mm/)[0],medida:'Folga: '+M.folgaManete.replace(/^D/,'d'),fonte:M.fFolga[0],texto:'Puxa o cabo do freio da frente. Não freia a roda de trás.'}),
     p('suporte_manete','Suporte do manete','suporte_manete_d',m(),24,{qtd:1,texto:'Abraça o guidão. O manete gira num parafuso preso nele.'}),
     p('cabo','Cabo do freio','cabo_diant terminal_cabo_diant terminal_cabo_manete ponta_cabo_diant',z(0),2,{qtd:1,codigo:C.cabo,mostra:'montado',texto:'Vai do manete até o braço do freio. Cabo desfiado, dobrado ou duro para correr tem de ser trocado.'})].map(q=>({...q,grupo:'No guidão'})),
@@ -48,7 +48,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
     ...comuns('diant',-1),
     p('engrenagem_veloc','Engrenagem do velocímetro','engrenagem_veloc arruela_veloc',{engrenagem_veloc:z(-275),arruela_veloc:z(-250)},11,{qtd:1,texto:'O cubo gira ela, e ela gira o cabo do velocímetro. Leva graxa na montagem.'}),
     p('retentor_espelho','Retentor de pó do espelho','retentor_espelho',z(-225),10,{qtd:1,texto:'Não deixa água e barro entrarem na engrenagem. É novo na montagem, com graxa no lábio.'})].map(q=>({...q,grupo:'Na roda'}))]};
-  const freioT={id:'freio_traseiro',nome:'Freio traseiro',resumo:'Tambor, sapatas, came e vareta',olha:[-.75,.28,.65],aviso:SEGURO,pecas:[
+  const freioT={id:'freio_traseiro',nome:'Freio traseiro',resumo:'Tambor, sapatas, came e vareta',olha:[-.75,.28,.65],aviso:TAMBOR,pecas:[
    ...[p('pedal','Pedal do freio','pedal_freio',z(PZ),23,{qtd:1,codigo:C.pedal,dado:M.folgaPedal.match(/\d+ a \d+ mm/)[0],medida:'Folga: '+M.folgaPedal.replace(/^D/,'d'),fonte:M.fFolga[1],texto:M.txtPedal||'Puxa a vareta do freio de trás. Não freia a roda da frente.'}),
     p('trava_pedal','Arruela e cupilha do pedal','trava_pedal',z(PZ+60),1,{qtd:1,fonte:M.pg.pedal,texto:'Prendem o pedal no eixo. A cupilha é nova a cada montagem.'}),
     p('mola_pedal','Mola do pedal','mola_pedal',z(0),9,{qtd:1,mostra:'montado',texto:'Puxa o pedal de volta para cima.'}),

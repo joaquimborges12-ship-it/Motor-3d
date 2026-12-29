@@ -2,6 +2,7 @@
 // Parte das fichas da Bros 160 (mesmo tipo de moto) e, no freio a tambor, das da Titan 150; todo número, código e fonte dessas é apagado e entra só o da Bros 150.
 import {readFileSync,writeFileSync} from 'fs';
 import {CD,CT,linhaDoMeio} from './comum.mjs';
+import {TAMBOR,MISTO} from './fichas.mjs';
 import {par,limpa} from './pastilhas-soltas.mjs';
 import {separaRodas,DADOS,TAM} from './rolamentos.mjs';
 import {viraD} from './freios-bros150.mjs';
@@ -9,7 +10,7 @@ import {ANG} from './corte.mjs';
 import {CZ,DC,DP,ELOS} from './traseira-bros150.mjs';
 const TAU=Math.PI*2,R=l=>l.split(' ').map(x=>'r_'+x),z=k=>[0,0,k],r1=q=>q.map(x=>+(+x).toFixed(1));
 const MOTOS={'bros150-2003':['Bros 150 ESD, disco na frente',2003,2008],'bros150-2003-ks':['Bros 150 KS e ES, tambor na frente',2006,2008],'bros150-2009':['Bros 150 ESD, disco na frente',2009,2012],'bros150-2009-ks':['Bros 150 KS e ES, tambor na frente',2009,2012],'bros150-2013':['Bros 150 ESD, disco na frente',2013,2014],'bros150-2013-es':['Bros 150 ES, tambor na frente',2013,2014]};
-const MS='Manual de serviços Honda NXR150 Bros (2009 a 2011), página ',BAS='Manual de serviços Honda, parte Básico, ',SEGURO=d=>'Depois de mexer no freio, aperte o '+(d?'manete':'pedal')+' até ficar firme e teste antes de sair.';
+const MS='Manual de serviços Honda NXR150 Bros (2009 a 2011), página ',BAS='Manual de serviços Honda, parte Básico, ';
 const PAD={id:'kha942',parte:'freio_dianteiro',nome:'Dianteira',versao:'Bros 150 ESD, pinça de dois êmbolos',anos:'2009 a 2014',codigos:[{codigo:'06455-KHA-942',anos:'2009 a 2014'}],medida:'94 x 34 mm. Espessura nova de 7,5 mm',diferenca:'É a mesma da Bros 160 sem CBS: não tem garfo e a ponta é uma lingueta reta. A da moto com CBS não serve.',paralelas:'Cobreq N-917, Diafrag DFP-20801',fonte:'Desenho com medidas da loja Havanna Moto Parts. Código: loja Moto Clube Honda',malhas:par('kha942','sem_b','sem_a')};
 export const listaPastilhas=id=>{if(/-(ks|es)$/.test(id))return [];const v=MOTOS[id][1]===2003;return [{...PAD,montada:true,...(v?{anos:'2003 a 2008',codigos:[],fonte:'Desenho com medidas da loja Havanna Moto Parts'}:{})}]};
 const le=id=>JSON.parse(readFileSync(new URL(`../${id}/pecas.json`,import.meta.url)));
@@ -22,7 +23,7 @@ export async function grava(id,tem,{fr,tr,dir,feitas}){
   const B=le('bros160'),K=le('cg150-titan-2004-ks'),D4=le('cg150-titan-2004'),P=(J,q)=>{const x=J.partes.find(y=>y.id===q);return {id:x.id,nome:x.nome,resumo:x.resumo,olha:x.olha,...(x.aviso?{aviso:x.aviso}:{}),pecas:x.pecas.map(limpo)}};
   const freioD=P(tambor?K:B,'freio_dianteiro'),freioT=P(K,'freio_traseiro'),relacao=P(B,'relacao'),direcao=P(B,'direcao'),suspD=P(B,'suspensao_dianteira'),suspT=P(B,'suspensao_traseira'),rodaD=P(B,'roda_dianteira'),rodaT=P(B,'roda_traseira'),partes=[freioD,freioT,relacao,direcao,suspD,suspT,rodaD,rodaT];
   const q=(Q,i)=>{const x=Q.pecas.find(e=>e.id===i);if(!x)throw new Error(Q.id+' '+i);return x},põe=(Q,i,y)=>{const x=q(Q,i);Object.assign(x,y);for(const k in x)if(x[k]===undefined)delete x[k];return x},tira=(Q,...i)=>{Q.pecas=Q.pecas.filter(x=>!i.includes(x.id))},depois=(Q,i,...n)=>Q.pecas.splice(Q.pecas.findIndex(x=>x.id===i)+1,0,...n),p=(id,nome,malhas,sai,ordem,o)=>({id,nome,malhas:R(malhas),sai:Array.isArray(sai)?sai:Object.fromEntries(Object.entries(sai).map(([k,v])=>['r_'+k,v])),ordem,qtd:1,...o});
-  freioD.aviso=SEGURO(true);freioT.aviso=SEGURO(false);
+  freioD.aviso=freioT.aviso=tambor?TAMBOR:MISTO;
   const psi=[m('4-24'),prop('4-24',27,'6-22')],fEixo=e=>prop(e?'13-19':'14-11',27,'6-22');
   /* ---------- Freio da frente ---------- */
   if(tambor){

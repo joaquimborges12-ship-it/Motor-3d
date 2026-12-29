@@ -11,7 +11,7 @@
     0.28,
     -0.75
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
    "pecas": [
     {
      "id": "manete",
@@ -885,7 +885,7 @@
     0.28,
     0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
    "pecas": [
     {
      "id": "pedal",
@@ -4013,7 +4013,8 @@
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
    "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
-    "Parafusos do disco, que são novos na montagem"
+    "Parafusos do disco, que são novos na montagem",
+    "As duas pastilhas"
    ]
   },
   {

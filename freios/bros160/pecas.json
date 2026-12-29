@@ -4535,7 +4535,8 @@
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
    "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
-    "Parafusos do disco"
+    "Parafusos do disco",
+    "As duas pastilhas"
    ],
    "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-11. Valor do manual de 2025; confira o do ano da moto. Como medir: Manual de serviços Honda, parte Básico, página 4-45"
   },
@@ -4593,7 +4594,8 @@
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador.",
    "cliente": "O pedal pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
-    "Parafusos do disco"
+    "Parafusos do disco",
+    "As duas pastilhas"
    ],
    "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-11. Valor do manual de 2025; confira o do ano da moto. Como medir: Manual de serviços Honda, parte Básico, página 4-45"
   },

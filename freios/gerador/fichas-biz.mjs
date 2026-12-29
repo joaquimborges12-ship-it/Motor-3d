@@ -1,4 +1,5 @@
 // Fichas da Biz 125. Dados e códigos: dados-biz.md e codigos-biz.md, do mecânico. Parte das fichas da Pop (mesmo tipo de moto) e troca tudo o que é da Biz.
+import {TAMBOR,MISTO} from './fichas.mjs';
 import {readFileSync} from 'fs';
 import {grava,inclui} from './fichas-pop.mjs';
 import {DADOS,TAM} from './rolamentos.mjs';
@@ -32,6 +33,7 @@ export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m
    if(!C.arruela)põe('direcao','porca',{texto:'Prende a coluna, com uma arruela embaixo.'});
    if(o.disco){const w=q(SD).pecas.find(y=>y.id==='canela');w.texto=w.texto.replace('o encaixe do espelho do freio','as orelhas da pinça do freio')}
    if(o.liga!==undefined)tira(FT,'cubo');
+   for(const k of [FD,FT])q(k).aviso=o.disco?MISTO:TAMBOR;
    /* bengala: tampa sem rosca, presa por um anel */
    const e=k=>v([cima,k]),bj=q(SD).pecas.find(x=>x.id==='bujao');
    Object.assign(bj,{nome:'Tampa de cima',outros:'bujão da bengala',aperto:undefined,fonte:m('13-28 a 13-32'),texto:'Fecha o tubo em cima e aperta a mola. Não tem rosca: para tirar, empurre para baixo e solte o anel trava. Leva um anel de vedação, que é novo na montagem.'});delete bj.aperto;
@@ -76,7 +78,7 @@ export function biz(o){const S=o.nota||'',m=p=>MS+p+S,C=o.cod,folgaP=o.folgaP||m
     if(t.nome==='Amortecedor')t.fonte=m('14-2');if(t.nome==='Bengala'&&!X10)Object.assign(t,{limite:'Vazamento de óleo, tubo riscado ou torto, ou folga entre o tubo e a canela.',medir:'Aperte o freio da frente e force o guidão para baixo algumas vezes: a frente tem de descer e voltar macia, sem barulho.',fonte:undefined});for(const k in t)if(t[k]===undefined)delete t[k]}
    if(o.disco){for(let i=l.length;i--;)if(l[i].parte==='freio_dianteiro')l.splice(i,1);const zd=-39;
     l.unshift({parte:'freio_dianteiro',nome:'Pastilhas',boa:R('pastilha_chapa1 pastilha_massa1'),gasta:R('pastilha_chapa1 pastilha_massa1__gasta'),aponta:(()=>{const p=c.fr.K(104,0,-54-5);return r1(p)})(),olha:[.25,.25,1],limite:'Ranhura de desgaste: gastou até ela, troque.',medir:'Olhe a ranhura na lona, pela pinça. Se uma pastilha chegou nela, troque as duas.',cliente:'O fluido baixa no reservatório, ou o freio chia.',junto:['As duas pastilhas','Parafusos da pinça, que são novos na montagem'],fonte:o.fPast||m('4-21')},
-     {parte:'freio_dianteiro',nome:'Disco de freio',boa:R('disco_diant miolo_disco_diant'),gasta:R('disco_diant__gasta miolo_disco_diant'),aponta:r1([D[0]+107*Math.cos(.6),D[1]+107*Math.sin(.6),zd-2]),olha:[.6,.2,-.75],limite:o.limDisco||'3,5 mm de espessura (novo, de 3,8 a 4,2 mm) e 0,10 mm de empeno. Também com trinca ou risco fundo.',medir:'Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.',cliente:'O manete pulsa, ou a roda fica pesada com o freio solto.',junto:['Parafusos do disco, que são novos na montagem'],fonte:o.limDisco?undefined:m('15-4')});
+     {parte:'freio_dianteiro',nome:'Disco de freio',boa:R('disco_diant miolo_disco_diant'),gasta:R('disco_diant__gasta miolo_disco_diant'),aponta:r1([D[0]+107*Math.cos(.6),D[1]+107*Math.sin(.6),zd-2]),olha:[.6,.2,-.75],limite:o.limDisco||'3,5 mm de espessura (novo, de 3,8 a 4,2 mm) e 0,10 mm de empeno. Também com trinca ou risco fundo.',medir:'Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.',cliente:'O manete pulsa, ou a roda fica pesada com o freio solto.',junto:['Parafusos do disco, que são novos na montagem','As duas pastilhas'],fonte:o.limDisco?undefined:m('15-4')});
     for(const t of l)for(const k in t)if(t[k]===undefined)delete t[k]}
    if(S)for(const t of l)if(t.fonte?.includes(S)){const k=t.fonte.split(S).join('');t.fonte=/\d mm|\d N/.test(t.limite)?k+S:k}
    o.troca?.(l,c)},
@@ -168,7 +170,7 @@ const so25=(ex)=>({cod:{},psi:false,nota:NOTA,fPast:P25+'68',fluido:['',''],
    põeDepois(FD,'mola_cabo',...[p('cabo_cbs','Cabo do furo de baixo','cabo_cbs_diant terminal_cabo_cbs_diant ponta_cabo_cbs_diant',z(0),2,{qtd:1,mostra:'montado',texto:'Prende no furo de baixo do braço do freio. Um cabo vem do manete direito e o outro do esquerdo; confira na moto qual é qual. Aqui aparece até entrar na carenagem.'}),
     p('porca_regulagem_cbs','Porca de regulagem do cabo de baixo','porca_regulagem_cbs_diant',v([X,70],[Y,-75],[z(1),-440]),3,{qtd:1,texto:'Regula a folga do cabo de baixo.'}),p('pino_conexao_cbs','Pino do furo de baixo','pino_conexao_cbs_diant',v([Y,-100],[z(1),-440]),4,{qtd:1,texto:'Fica no furo de baixo do braço. A ponta do cabo passa por dentro dele.'}),p('mola_cabo_cbs','Mola do cabo de baixo','mola_cabo_cbs_diant',v([Y,-95],[z(1),-440]),5,{qtd:1,texto:'Deixa o cabo de baixo sempre esticado.'})].map(x=>({...x,grupo:'Na roda'})));
    Object.assign(q(FD).pecas.find(x=>x.id==='cabo_cbs'),{caminho:fr.caminho2,raio:4.2,liga:[null,'braco']})}
-  for(const k of [FD,FT])q(k).aviso='Depois de mexer no freio, aperte os dois manetes até ficarem firmes e teste antes de sair.';
+  for(const k of [FD,FT])q(k).aviso=ex?'Depois de mexer no freio, aperte os dois manetes até ficarem firmes e teste antes de sair.':TAMBOR;
   /* relação: a corrente passou para 420; dentes e elos não têm fonte */
   q('relacao').resumo='Corrente 420, coroa e pinhão';põe('relacao','corrente',{dado:'Tipo 420',medida:'Tipo 420',limite:undefined,fonte:H25,texto:'Leva a força do motor para a roda. É mais estreita que a 428 das Biz até 2024: o kit das outras não serve.'});
   /* direção e suspensão */
