@@ -28,5 +28,5 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['dados',m.vd]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=d5f90923"></script><script src="nomes.js?v=3e6ab800"></script><script src="eletrica.js?v=4a5c42c3"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=d5f90923"></script><script src="nomes.js?v=0f159139"></script><script src="eletrica.js?v=4a5c42c3"></script>
 </body></html>

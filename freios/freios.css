@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .vistas{display:flex;gap:26px}
 :is(.vistas,.comandos)>button:not(.principal){position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
 :is(.vistas,.comandos)>button[aria-pressed=true]:not(.principal){color:var(--tinta);font-weight:600}
+.comandos :is(i,b){font:inherit}
 .comandos>button:not(.principal){min-width:64px;color:var(--tinta);font-weight:600}
 :is(.vistas,.comandos)>button:not(.principal)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
 .comandos>button:not(.principal)::after{background:#a3a9ae;transform:none}
@@ -137,7 +138,7 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
   .de-perto .recentrar{background:#f3f5f6e6}
   .de-perto .regua{left:6px;right:6px;padding:0 10px}
   :has(>.comandos.perto:not([hidden]))>.recentrar{background:rgba(255,255,255,.9)}
-  .comandos .cede{display:none}
+  .comandos .cede{display:none}.comandos b{display:inline-block;text-transform:capitalize}
   .lados span{bottom:8px;font-size:15px}
   .lados b{top:52px;font-size:14px}
   .regua{left:16px;right:16px;bottom:4px;gap:14px}

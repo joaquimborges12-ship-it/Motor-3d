@@ -1,0 +1,301 @@
+{
+ "outras": [],
+ "seguranca": "Depois de mexer no freio, aperte os dois manetes até ficarem firmes, confira a folga e teste antes de sair.",
+ "nota": "",
+ "confirmar": "",
+ "anos_codigos": "2025 e 2026",
+ "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2025 e 2026. Confira no balcão pelo chassi.",
+ "codigos": {
+  "freio-traseiro/manete-esquerdo": "53178-K1H-B50",
+  "suspensao-dianteira/tubo": "51410-K1H-B51 (2025)"
+ },
+ "pecas": {
+  "freio-dianteiro": {
+   "manete": {
+    "nome": "Manete direito",
+    "dado": "folga 10 a 20 mm"
+   },
+   "tambor": {
+    "dado": "130 mm por dentro"
+   }
+  },
+  "freio-traseiro": {
+   "manete-esquerdo": {
+    "nome": "Manete esquerdo",
+    "dado": "folga 10 a 20 mm"
+   },
+   "cabo-esquerdo": {},
+   "tambor": {
+    "dado": "130 mm por dentro"
+   }
+  },
+  "relacao": {
+   "corrente": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "dado": "420",
+    "medida": "Tipo 420",
+    "texto": "Leva a força do motor para a roda. É mais estreita que a 428 das Biz até 2024: o kit das outras não serve. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
+   },
+   "coroa": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Presa no suporte da coroa, e não direto na roda. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
+   },
+   "pinhao": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Gira no eixo do câmbio e puxa a corrente. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
+   }
+  },
+  "direcao": {
+   "pista-coluna-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Gira junto com a coluna, apoiada nas esferas. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "esferas-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "pista-quadro-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "pista-quadro-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "esferas-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "pista-coluna-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Entra prensada na coluna e gira com ela. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "porca": {
+    "texto": "Prende a coluna, com uma arruela embaixo."
+   },
+   "arruela": {
+    "nome": "Arruela da coluna",
+    "texto": "Fica embaixo da porca da coluna."
+   }
+  },
+  "suspensao-dianteira": {
+   "haste": {
+    "nome": "Haste com pistão",
+    "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola. A mola pequena amortece quando a bengala abre toda."
+   },
+   "retentor": {
+    "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Um anel trava segura ele no lugar. No balcão vai o jogo, com o guarda-pó.",
+    "jogo": "retentores",
+    "venda": "Jogo de retentores das bengalas"
+   },
+   "guarda-po": {
+    "jogo": "retentores",
+    "venda": "Jogo de retentores das bengalas",
+    "texto": "Cone de borracha que não deixa a poeira chegar no retentor. No balcão vai o jogo, com o retentor."
+   },
+   "mola": {},
+   "canela": {
+    "dado": "",
+    "texto": "A parte de baixo, onde vai o eixo da roda. A da esquerda é diferente: tem o encaixe do espelho do freio."
+   },
+   "bujao": {
+    "texto": "Fecha o tubo em cima e aperta a mola. Não tem rosca: um anel trava segura ela. Para tirar, empurre a tampa para baixo e solte o anel, sem deixar ela pular."
+   },
+   "tubo": {
+    "dado": "26 mm de diâmetro"
+   }
+  },
+  "suspensao-traseira": {
+   "parafusos-amortecedor": {
+    "nome": "Parafusos do amortecedor",
+    "texto": "O de cima prende o amortecedor no quadro. A porca de baixo prende no pino da balança, com uma arruela."
+   },
+   "amortecedor": {
+    "texto": "É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro, e o outro aparece em transparente. Se vazar óleo ou a traseira ficar balançando, troque os dois.",
+    "dado": ""
+   },
+   "buchas-amortecedor": {
+    "texto": "Borrachas dos dois olhais. Com folga, a traseira bate."
+   }
+  },
+  "roda-dianteira": {
+   "pneu": {
+    "dado": "60/100-17"
+   }
+  },
+  "roda-traseira": {
+   "pneu": {
+    "dado": "80/100-14"
+   }
+  }
+ },
+ "funcionando": {
+  "freio-dianteiro": {
+   "passos": [
+    "O manete direito puxa o cabo.",
+    "O cabo puxa o braço do freio, e o came gira.",
+    "O came abre as duas sapatas, que giram no pino do outro lado.",
+    "A lona encosta no tambor, e a roda para."
+   ],
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver. Confira na moto qual dos dois cabos vem de cada manete.",
+   "esquerda": [
+    "Este manete freia as duas rodas. Na da frente, ele puxa o outro cabo."
+   ]
+  },
+  "freio-traseiro": {
+   "passos": [
+    "Este manete freia as duas rodas. Na de trás, ele puxa um cabo.",
+    "O cabo puxa o braço do freio, e o came gira.",
+    "O came abre as duas sapatas, que giram no pino do outro lado.",
+    "A lona encosta no tambor, e a roda para."
+   ],
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  },
+  "relacao": {
+   "passos": [
+    "O motor gira o pinhão.",
+    "A corrente leva a força até a coroa.",
+    "O suporte da coroa empurra os coxins de borracha, e eles giram a roda sem tranco."
+   ]
+  },
+  "suspensao-dianteira": {
+   "passos": [
+    "A roda sobe, e a canela corre por fora do tubo interno.",
+    "A mola fecha e segura a batida.",
+    "O óleo passa por furos pequenos e freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "suspensao-traseira": {
+   "passos": [
+    "A roda sobe, e a balança gira no eixo dela.",
+    "A balança empurra os dois amortecedores, e as molas fecham.",
+    "O óleo dentro dos amortecedores freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "roda-dianteira": {
+   "passos": [
+    "O eixo fica parado, preso nas bengalas.",
+    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os raios levam o peso até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  },
+  "roda-traseira": {
+   "passos": [
+    "O eixo fica parado, preso na balança.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "A coroa empurra a roda pelos coxins de borracha.",
+    "Os raios levam a força até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  },
+  "direcao": {
+   "passos": [
+    "O guidão vira a coluna, que gira dentro do tubo do quadro.",
+    "As esferas rolam entre a pista da coluna e a pista do quadro.",
+    "O guarda-pó segura a graxa dentro e a sujeira fora."
+   ]
+  }
+ },
+ "sinais": {
+  "freio-dianteiro/Sapatas de freio": {
+   "sinal": "Lona fina"
+  },
+  "freio-dianteiro/Seta do desgaste": {
+   "sinal": "Seta na marca"
+  },
+  "freio-dianteiro/Tambor de freio": {
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 65,
+    "mostra": 5.5
+   }
+  },
+  "freio-traseiro/Sapatas de freio": {
+   "sinal": "Lona fina"
+  },
+  "freio-traseiro/Seta do desgaste": {
+   "sinal": "Seta na marca"
+  },
+  "freio-traseiro/Tambor de freio": {
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 65,
+    "mostra": 5.5
+   }
+  },
+  "relacao/Coroa": {
+   "sinal": "Dente fino e torto",
+   "perto": 60
+  },
+  "relacao/Pinhão": {
+   "sinal": "Dente fino e torto"
+  },
+  "relacao/Corrente": {
+   "sinal": "Corrente frouxa",
+   "perto": 85,
+   "olha": [
+    0,
+    0,
+    -1
+   ],
+   "aponta": [
+    280,
+    189.2,
+    -60
+   ],
+   "sombra": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "abaixo": 300
+  },
+  "roda-dianteira/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "roda-traseira/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "direcao/Caixa de direção": {
+   "sinal": "Marcas das esferas",
+   "aponta": [
+    1003.5,
+    681.9,
+    22.1
+   ]
+  },
+  "direcao/Guarda-pó da direção": {
+   "sinal": "Rachado",
+   "aponta": [
+    1002,
+    681.2,
+    30.2
+   ]
+  }
+ },
+ "manetes": 1,
+ "aviso_freio": "Esta Biz não tem pedal de freio."
+}
