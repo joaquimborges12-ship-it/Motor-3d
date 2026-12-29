@@ -98,7 +98,6 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
 .versao p{margin-top:10px}
 .outros{margin-bottom:-6px;font-size:14px;color:var(--tinta2)}
 .seguranca{font-size:15px;color:var(--tinta2)}
-.areas .longo{white-space:pre}
 @media (hover:hover){.partes a:hover strong,.recentrar:hover,.pecas button:hover strong{color:var(--destaque)}}
 @media (max-width:1100px){body{grid-template-columns:minmax(0,1fr) 380px}}
 @media (max-width:860px){

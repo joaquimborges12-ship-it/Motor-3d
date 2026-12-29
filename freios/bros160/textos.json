@@ -103,16 +103,19 @@
   "freio-dianteiro": {
    "passos": [
     "O manete empurra o fluido do cilindro mestre pela mangueira.",
-    "Na pinça, os êmbolos empurram a pastilha de fora contra o disco.",
+    "Na pinça, os dois êmbolos das pontas empurram a pastilha de fora contra o disco.",
     "A pinça corre nos pinos e puxa a pastilha de dentro.",
     "As duas apertam o disco, e a roda para."
    ],
    "aviso": "A distância entre as pastilhas e o disco está aumentada, para dar para ver.",
-   "pedal": "O pedal empurra o fluido pela outra mangueira, a do CBS."
+   "pedal": [
+    "O pedal empurra o fluido pela outra mangueira, a do CBS.",
+    "Na pinça, o êmbolo do meio empurra a pastilha de fora contra o disco."
+   ]
   },
   "freio-traseiro": {
    "passos": [
-    "O pedal empurra o fluido do cilindro mestre pela mangueira.",
+    "O pedal empurra o fluido do cilindro mestre até a PCV, e dela para a pinça.",
     "Na pinça, o êmbolo empurra a pastilha de fora contra o disco.",
     "A pinça corre nos pinos e puxa a pastilha de dentro.",
     "As duas apertam o disco, e a roda para."
@@ -157,10 +160,20 @@
  },
  "sinais": {
   "freio-dianteiro/Pastilhas": {
-   "sinal": "A massa chegou na ranhura"
+   "sinal": "Gasta até a ranhura",
+   "olha": [
+    1,
+    0.4,
+    0.55
+   ]
   },
   "freio-traseiro/Pastilhas": {
-   "sinal": "A massa chegou na ranhura"
+   "sinal": "Gasta até a ranhura",
+   "olha": [
+    -1,
+    0.4,
+    -0.55
+   ]
   },
   "freio-dianteiro/Disco de freio": {
    "sinal": "Fino e riscado",
@@ -179,15 +192,64 @@
   },
   "relacao/Corrente": {
    "sinal": "Corrente frouxa",
-   "perto": 300
+   "perto": 85,
+   "olha": [
+    0,
+    0,
+    -1
+   ],
+   "aponta": [
+    320,
+    280,
+    -60
+   ],
+   "mede": [
+    [
+     320,
+     296,
+     -60
+    ],
+    [
+     320,
+     264,
+     -60
+    ]
+   ],
+   "sombra": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "abaixo": 355
   },
   "roda-dianteira/Pneu": {
    "sinal": "Indicador na altura da borracha",
-   "perto": 115
+   "perto": 38,
+   "olha": [
+    1,
+    0.75,
+    0.45
+   ],
+   "luz": 2.2,
+   "aponta": [
+    1659.5,
+    402,
+    0
+   ]
   },
   "roda-traseira/Pneu": {
    "sinal": "Indicador na altura da borracha",
-   "perto": 115
+   "perto": 38,
+   "olha": [
+    -0.4,
+    1,
+    0.45
+   ],
+   "luz": 2.2,
+   "aponta": [
+    -217,
+    527,
+    0
+   ]
   }
  },
  "dos_codigos": "Código do catálogo Honda, visto em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi."

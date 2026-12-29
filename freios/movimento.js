@@ -27,11 +27,11 @@ function preparaCorrente(m){const {pinhao,coroa,corrente}=mv,r=c=>corrente.passo
 /* ---------- Entrar e sair ---------- */
 function entra(p,movimento){parte=p;f=p.funciona;mv=movimento;base=new Map();e={giro:0,vel:0,quer:f.tipo==='gira'?1:f.tipo==='freio'?1:0,aperta:0,alvo:0,qual:null,qual0:p.funciona.comandos?.[0],t:null,sobe:0};
   const pecaDe=n=>p.pecas.find(x=>x.malhas.includes(n));
-  for(const n of f.malhas){const m=malhas.get(n);if(!m)continue;m.matrixAutoUpdate=false;const l=f.lugar?.[pecaDe(n)?.id],b=new M();
+  for(const n of [...f.malhas,...(f.fantasma||[])]){const m=malhas.get(n);if(!m)continue;m.matrixAutoUpdate=false;const l=f.lugar?.[pecaDe(n)?.id],b=new M();
     if(l){const c=l.centro?ponto(l.centro):malhas.get(pecaDe(n).malhas[0]).geometry.boundingBox.getCenter(new V());b.copy(anda(vetor(l.sai))).multiply(giraEm(c,Y,(l.vira||0)*Math.PI/180))}base.set(n,b)}
   corr=null;const c=(mv.corrente?.malhas||[]).filter(n=>f.malhas.includes(n)).map(n=>malhas.get(n)).filter(Boolean);if(c.length&&f.tipo==='gira')corr=c.map(m=>m.userData.corr||(m.userData.corr=preparaCorrente(m)));
   poe()}
-function sai(){if(!f)return;for(const n of f.malhas){const m=malhas.get(n);if(m)m.matrixAutoUpdate=true}corr?.forEach(c=>c.volta());f=null}
+function sai(){if(!f)return;for(const n of [...f.malhas,...(f.fantasma||[])]){const m=malhas.get(n);if(m)m.matrixAutoUpdate=true}corr?.forEach(c=>c.volta());f=null}
 
 /* ---------- Um instante ---------- */
 /* Passar no buraco: sobe depressa, volta devagar e passa um pouco do ponto */
@@ -50,7 +50,7 @@ function poe(){if(!f)return;const G=mv.grupos,r=e.giro,sobe=e.sobe,trecho=(a,b)=
     for(const q of ['corpo','haste','mola'])if(am&&esta(G['amort_'+q],n))x.premultiply(am[q]);
     for(const [g,c,v] of [['gira_diant',mv.rodas.diant,1],['gira_tras',mv.rodas.tras,1],['gira_pinhao',mv.pinhao?.centro,mv.coroa?mv.coroa.dentes/mv.pinhao.dentes:1]])if(c&&esta(G[g],n))x.multiply(giraEm(ponto(c),Z,-r*v));
     if(f.tipo==='freio'){const {fora,folga}=f;/* a pastilha de fora vem do lado dos êmbolos; a pinça corre e puxa a de dentro */
-      if(esta(f.pastilha_fora,n))x.premultiply(anda(new V(0,0,fora*(folga*(1-k)-f.curso*k)/1000)));if(esta(f.puxada,n))x.premultiply(anda(new V(0,0,-fora*(folga*(1-k)-f.curso*k)/1000)));
+      /* êmbolo sem fluido acompanha a pinça */const parado=f.empurra&&/^r_embolo_pinca\d/.test(n)&&!f.empurra[e.qual||e.qual0].includes(n);if(esta(f.pastilha_fora,n)&&!parado)x.premultiply(anda(new V(0,0,fora*(folga*(1-k)-f.curso*k)/1000)));if(esta(f.puxada,n)||parado)x.premultiply(anda(new V(0,0,-fora*(folga*(1-k)-f.curso*k)/1000)));
       const q=e.qual||e.qual0,c=mv.comando?.[q];if(c?.malhas.includes(n))x.multiply(giraEm(ponto(c.pivo),new V(...c.eixo),c.graus*mao*Math.PI/180));else if(c?.extra?.malhas.includes(n))x.premultiply(anda(vetor(c.extra.anda).multiplyScalar(mao)))}
     m.matrix.copy(b).multiply(x);m.matrixWorldNeedsUpdate=true}
   corr?.forEach(c=>{const R=mv.corrente.passo/2/Math.sin(Math.PI/mv.coroa.dentes)/1000;c.poe((r*R)%c.passo)});
