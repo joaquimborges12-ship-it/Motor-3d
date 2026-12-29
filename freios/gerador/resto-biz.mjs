@@ -100,7 +100,7 @@ export function restoBiz(c){
     for(let i=0;i<36;i++){const g=(i+.5)/36*TAU,la=i%2,cr=i%4<2?1:-1,ga=g+cr*TAU/9,h=[o[0]+A.rf*Math.cos(ga),o[1]+A.rf*Math.sin(ga),A.zf[la]+(la?1:-1)*(cr>0?3.4:-3.4)],r=[o[0]+(R-16)*Math.cos(g),o[1]+(R-16)*Math.sin(g),(la?1:-1)*3],d=uni(sub(r,h)),m=ri[cr>0?0:1];
       m.junta(cil(h,r,1.6,8)).junta(torno(h,[0,0,(la?1:-1)*cr],[[0,2.8],[3,1.7],[3.6,-.4]],8));ni.junta(cil(soma(r,d,-13),soma(r,d,0),2.7,8)).junta(torno(soma(r,d,-3),d,[[2.7,0],[4.7,2],[4.7,5]],10))}
     add('raios_fora_'+n,'inox',ri[0],70);add('raios_dentro_'+n,'inox',ri[1],70);add('niples_'+n,'zinco',ni,40);return pf};
-  const ROD={diant:[D,24,221,CUBOS[tipoD],tipoD],tras:[T,28,183,CUBOS.tras,'tras']},FACE={};
+  const ROD={diant:[D,24,221,CUBOS[tipoD],tipoD],tras:[T,28,183,CUBOS[c.tipoT||'tras'],c.tipoT||'tras']},FACE={};
   for(const n of ['diant','tras']){const [o,l,R,q,t]=ROD[n],{R:RP,w}=PNEUS[n];
     if(raios){FACE[n]=gomo(n,o,l,R,q.aba);add('cubo_'+n,'aluminio_cubo',cuboBiz(t,o,true),34);add('fita_'+n,'borracha',giro(o,[[R-10.4,-7],[R-9.2,-7],[R-9.2,7],[R-10.4,7],[R-10.4,-7]],100),34);
       const v=-1.5,p=r=>[o[0]+r*Math.cos(v),o[1]+r*Math.sin(v),0],u=[-Math.cos(v),-Math.sin(v),0];add('valvula_'+n,'metal',J(torno(p(R-7),u,[[0,-2],[4.2,-2],[4.2,40],[3.4,41],[3.4,45],[0,45]],18),torno(p(R-18),u,[[4.2,0],[7.4,0],[7.4,4],[4.2,4]],6)),34)}
@@ -129,7 +129,7 @@ export function restoBiz(c){
     ad('pneu','borracha',[...fo,...de,...neg([...de].reverse()).slice(1),...neg([...fo].reverse()).slice(0,-1)]);
     const el=k=>Array.from({length:36},(_,i)=>[cr+(kr-k)*Math.cos(i/36*TAU),(kz-k)*Math.sin(i/36*TAU)]);if(c.camara!==false)ad('camara','camara',el(0),[el(2.2)]);
     if(raios)ad('aro','polido',FACE[n]);else{const e=n==='diant'?218:180,k=n==='diant'?25:29,p=[[e+2,-k+3],[e+4,-k+1.5],[e+4,-k-.6],[e+1,-k-1.2],[e-5,-k+1],[e-9,-k+4],[e-12,-k+8],[e-15,-k+12],[e-17,-6],[e-18,0]];ad('aro',c.corRoda||'roda',[...p,...neg([...p].slice(0,-1).reverse()),...neg([[e-4,-k+6],[e-8,-k+11],[e-12,-6],[e-13,0]]),...[[e-12,-6],[e-8,-k+11],[e-4,-k+6]]])}
-    const pc=n==='diant'?tipoD:'tras';ad('cubo',raios?'aluminio_cubo':c.corRoda||'roda',CUBOS[pc].face.map(([r,z])=>[raios||!CUBOS[pc].aba?r:Math.min(r,CUBOS[pc].aba.dentro+2),z]));if(FORRO[pc])ad('tambor','aco_escovado',FORRO[pc]);
+    const pc=n==='diant'?tipoD:c.tipoT||'tras';ad('cubo',raios?'aluminio_cubo':c.corRoda||'roda',CUBOS[pc].face.map(([r,z])=>[raios||!CUBOS[pc].aba?r:Math.min(r,CUBOS[pc].aba.dentro+2),z]));if(FORRO[pc])ad('tambor','aco_escovado',FORRO[pc]);
     for(const g of [false,true]){const f=fatia(n,g,{c:o,...PNEUS[n]}),x=g?'_gasta':'';add('pneu_'+n+'__fatia'+x,'pneu',f.pneu,34);add('twi_'+n+'__fatia'+x,'borracha',f.barra,34);if(g)aponta[n]=f.aponta}}
   const f1=p=>p.map(x=>+x.toFixed(4)),n1=p=>p.map(x=>Math.round(x*10)/10);
   const [a,b]=amort;return {pecas:out,dir,rel,F,T1,CAM,aponta,v:{PIN,CZ,pivo,amort,Lam:Math.hypot(...sub(b,a)),capa:c.capa||'para_barro_ex',anel:out.some(p=>p[0]==='r_anel_coluna')}};

@@ -652,7 +652,8 @@
      "limite": "Seta do braço na marca do espelho, com o freio apertado",
      "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21",
      "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. Troque sempre as duas.",
-     "grupo": "Na roda"
+     "grupo": "Na roda",
+     "codigo": "H0643-GCE-900 (2015)"
     },
     {
      "id": "molas_sapata",
@@ -1286,7 +1287,7 @@
      "codigo": "53200-KSS-C00",
      "aperto": "54 N.m nos parafusos das bengalas",
      "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-19, 13-4, 14-4 e 15-5. Valor do manual de 2009; confira o do ano da moto.",
-     "texto": "Uma peça só. Esta moto não tem mesa superior: as bengalas ficam presas só aqui, e o guidão prende no alto da coluna. Em batida de frente, confira se entortou.",
+     "texto": "Uma peça só. Esta moto não tem mesa superior: as bengalas ficam presas só aqui, e o guidão prende no alto da coluna. Em batida de frente, confira se entortou. Forma aproximada.",
      "grupo": "Embaixo"
     }
    ]
@@ -3053,7 +3054,7 @@
     "As duas sapatas da mesma roda",
     "Molas das sapatas, se estiverem fracas"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto.; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-9. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-9"
   },
   {
    "parte": "freio_dianteiro",
@@ -3086,7 +3087,7 @@
    "junto": [
     "Sapatas de freio"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
   },
   {
    "parte": "freio_dianteiro",
@@ -3110,7 +3111,7 @@
     "Sapatas de freio",
     "Cubo da roda, porque o tambor não sai dele"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4. Valor do manual de 2009; confira o do ano da moto.; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto."
   },
   {
    "parte": "freio_traseiro",
@@ -3140,7 +3141,7 @@
     "As duas sapatas da mesma roda",
     "Molas das sapatas, se estiverem fracas"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto.; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-12. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-12"
   },
   {
    "parte": "freio_traseiro",
@@ -3173,7 +3174,7 @@
    "junto": [
     "Sapatas de freio"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21"
   },
   {
    "parte": "freio_traseiro",
@@ -3197,7 +3198,7 @@
     "Sapatas de freio",
     "Cubo da roda, porque o tambor não sai dele"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4. Valor do manual de 2009; confira o do ano da moto.; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 15-4; Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-21. Valor do manual de 2009; confira o do ano da moto."
   },
   {
    "parte": "relacao",
@@ -3225,7 +3226,7 @@
     "Corrente",
     "Pinhão"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 a 4-18. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 a 4-18"
   },
   {
    "parte": "relacao",
@@ -3253,7 +3254,7 @@
     "Corrente",
     "Coroa"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 a 4-18. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 4-16 a 4-18"
   },
   {
    "parte": "relacao",
@@ -3311,7 +3312,7 @@
    "junto": [
     "Câmara de ar"
    ],
-   "fonte": "Manual do proprietário Honda Biz 125 2017, página 6-19"
+   "fonte": "Manual do proprietário Honda Biz 125 2011, página 6-21"
   },
   {
    "parte": "roda_traseira",
@@ -3340,7 +3341,7 @@
    "junto": [
     "Câmara de ar"
    ],
-   "fonte": "Manual do proprietário Honda Biz 125 2017, página 6-19"
+   "fonte": "Manual do proprietário Honda Biz 125 2011, página 6-21"
   },
   {
    "parte": "direcao",
@@ -3368,7 +3369,7 @@
     "Pistas e esferas, em cima e embaixo",
     "O guarda-pó de baixo"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36"
   },
   {
    "parte": "direcao",
@@ -3395,7 +3396,7 @@
    "junto": [
     "Graxa nova nas esferas"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 13-33 a 13-36"
   },
   {
    "parte": "suspensao_dianteira",
@@ -3441,7 +3442,7 @@
    "junto": [
     "Os dois amortecedores"
    ],
-   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-2. Valor do manual de 2009; confira o do ano da moto."
+   "fonte": "Manual de serviços Honda Biz 125 KS, ES e + (2009), página 14-2"
   }
  ]
 }

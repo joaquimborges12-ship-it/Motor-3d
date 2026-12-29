@@ -6,7 +6,7 @@ import {cubo} from './cubos-pop.mjs';
 const mola=(a,b,r,f,n)=>{const d=uni(sub(b,a)),x=uni([-d[1],d[0],0]),y=[d[1]*x[2]-d[2]*x[1],d[2]*x[0]-d[0]*x[2],d[0]*x[1]-d[1]*x[0]],l=[];for(let i=0;i<=n*16;i++){const t=i/(n*16),g=t*n*TAU,o=[0,1,2].map(k=>mix(a[k],b[k],t)+r*(x[k]*Math.cos(g)+y[k]*Math.sin(g)));l.push(o)}return tubo(l,f,{lados:7,passo:300})};
 /* cupilha: aro numa ponta e as duas pernas abertas na outra */
 export const cupilha=(o,d,L=16)=>{const a=soma(o,d,-L/2),b=soma(o,d,L/2),v=[d[1],-d[0],0];return J(tubo([a,b],1.1,{lados:8}),tubo(Array.from({length:13},(_,i)=>{const g=i/12*TAU;return soma(soma(a,d,-3+3*Math.cos(g)),v,2.6*Math.sin(g))}),.9,{lados:7}),tubo([b,soma(soma(b,d,3),v,3),soma(soma(b,d,4),v,7)],.9,{lados:7}))};
-export function freiosPop({D,T,maos,cabo,pedal,vareta,fendas}){
+export function freiosPop({D,T,maos,cabo,pedal,vareta,fendas,limita=[10,-78],lb=10.6}){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
   const td=tambor({centro:D,s:-1,id:'diant',a:52,hw:52.4,wCentro:57.6,garfo:-9,pino:[62,-74],graus:-10.2,retorno:true,seta:140,frente:true,encaixe:116,veloc:[[-20,20,45],[-46,14,50]],batenteCabo:[-36,-74]});
   const tt=tambor({centro:T,s:1,id:'tras',a:155,hw:55,wCentro:62,garfo:-9,pino:[-28,-58],graus:10.2,seta:62,orelha:[10,-78]});
@@ -28,8 +28,8 @@ export function freiosPop({D,T,maos,cabo,pedal,vareta,fendas}){
   add('mola_vareta','zinco',mola(soma(pr,d,8),soma(pr,d,95),4.8,.9,20),60);
   add('porca_regulagem_tras','zinco',porca(soma(pr,d,-6.4),d.map(x=>-x)),34);
   add('cupilha_vareta','zinco',cupilha([fr[0],fr[1],fr[2]+22],[0,1,0],10),60);
-  const o=[T[0]+10,T[1]-78],e=[296,204];
-  {const L=Math.hypot(e[0]-o[0],e[1]-o[1]),u=[(e[0]-o[0])/L,(e[1]-o[1])/L];add('braco_limitador',fendas?'zinco':'preto',certo(chapa(contorno([[-11,0],[-8,-8.4],[0,-10.6],[L,-10.6],[L+8,-8.4],[L+11,0],[L+8,8.4],[L,10.6],[0,10.6],[-8,8.4]],4),[circulo(0,0,5.2,20),circulo(L,0,5.2,20),...(fendas?[.12,.36,.62].map(k=>contorno([[k*L,-4.4],[k*L+44,-4.4],[k*L+48,0],[k*L+44,4.4],[k*L,4.4],[k*L-4,0]],2)):[])],60.5,64.5).move(([a,b,c])=>[o[0]+u[0]*a-u[1]*b,o[1]+u[1]*a+u[0]*b,c])),34)}
+  const o=[T[0]+limita[0],T[1]+limita[1]],e=[296,204];
+  {const L=Math.hypot(e[0]-o[0],e[1]-o[1]),u=[(e[0]-o[0])/L,(e[1]-o[1])/L];add('braco_limitador',fendas?'zinco':'preto',certo(chapa(contorno([[-11,0],[-8,-8.4],[0,-10.6],[L*(lb>11?.2:1),-lb],[L,-10.6],[L+8,-8.4],[L+11,0],[L+8,8.4],[L,10.6],[L*(lb>11?.2:1),lb],[0,10.6],[-8,8.4]],4),[circulo(0,0,5.2,20),circulo(L,0,5.2,20),...(fendas?[.12,.36,.62].map(k=>contorno([[k*L,-4.4],[k*L+44,-4.4],[k*L+48,0],[k*L+44,4.4],[k*L,4.4],[k*L-4,0]],2)):[])],60.5,64.5).move(([a,b,c])=>[o[0]+u[0]*a-u[1]*b,o[1]+u[1]*a+u[0]*b,c])),34)}
   add('paraf_limitador','zinco',J(parafuso([...o,32],[0,0,-1],6,5),cil([...o,31],[...o,76],4.6,18),parafuso([...o,67.4],Zd,6,6)),34);
   add('borracha_limitador','borracha',J(certo(torno([...o,0],Zd,[[4.8,46.8],[10.4,46.8],[10.8,47.6],[10.8,59.4],[10.4,60.2],[4.8,60.2],[4.8,46.8]],32))),34);
   add('cupilha_limitador','zinco',cupilha([o[0],o[1],74.6],[0,1,0],13),60);
