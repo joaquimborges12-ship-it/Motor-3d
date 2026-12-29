@@ -12,7 +12,7 @@ export const giro=(o,pf,n=72)=>certo(torno(o,Zd,[...pf,pf[0]],n));
 export function setor(r0,r1,w0,w1,a0,a1,passo=3){const n=Math.ceil((a1-a0)*G*r1/passo),l=[];for(let i=0;i<=n;i++){const a=mix(a0,a1,i/n)*G;l.push([r1*Math.cos(a),r1*Math.sin(a)])}for(let i=n;i>=0;i--){const a=mix(a0,a1,i/n)*G;l.push([r0*Math.cos(a),r0*Math.sin(a)])}return certo(chapa(l,[],w0,w1))}
 const rm=(m,a)=>{const c=Math.cos(a),s=Math.sin(a);return m.move(([x,y,w])=>[x*c-y*s,x*s+y*c,w])};
 export const RD=55,FOLGA=.7,RCAM=41,CAM=[5,8],RPIN=42;
-/* c: {centro,s:lado do espelho em z, a: ângulo do came em graus, pino:[x,y] do olhal do braço, id:'diant'|'tras', graus: giro do came (com sinal), hw: w da base do braço, frente: tem engrenagem do velocímetro, orelha:[x,y] do braço limitador} */
+/* c: {centro,s:lado do espelho em z, a: ângulo do came em graus, pino:[x,y] do olhal do braço, id:'diant'|'tras', graus: giro do came (com sinal), hw: w da base do braço, frente: tem engrenagem do velocímetro, orelha:[x,y] do braço limitador, furo: raio do furo do eixo no espelho de trás} */
 export function tambor(c){
   const {centro:C,s,id,a}=c,out=[],P=p=>[C[0]+p[0],C[1]+p[1],s*p[2]],A=a*G,F=A-Math.PI/2,cam=[RCAM*Math.cos(A),RCAM*Math.sin(A)],anc=[-RPIN*Math.cos(A),-RPIN*Math.sin(A)];
   const add=(n,mat,m,x)=>{m.move(P);if(s<0)m.t=m.t.map(([p,q,r])=>[p,r,q]);out.push(['r_'+n,mat,m,x])},T=n=>n+'_'+id;
@@ -55,7 +55,7 @@ export function tambor(c){
   const wp=hw+((c.garfo||-9)+3.4)/2;add(T('pino_conexao'),'aco_escovado',certo(torno([...pino,wp],Zd,[[0,-11.4],[5.4,-11.4],[6,-10.8],[6,10.8],[5.4,11.4],[0,11.4]],28)),34);
   /* ---------- Espelho ---------- */
   {const wc=c.wCentro,m=J(giro([0,0,0],c.frente?[[6.3,wc],[15.6,wc],[16.4,wc-.8],[18.4,46],[24,43.4],[36,41],[50,38.6],[58,36.4],[61.4,34.4],[62.4,32],[62.4,28.6],[61.6,27.9],[54.2,27.9],[53.6,26.4],[52,26.4],[51,31.5],[47,34],[32,36],[30,34],[30,21.6],[28.8,21],[25.4,21],[24.8,21.6],[24.8,28.4],[21.4,28.4],[21.4,42],[6.3,42]]
-      :[[6.3,wc],[14.6,wc],[15.4,wc-.8],[17,50],[21,46],[34,43.6],[50,41],[60,38],[65,36.4],[66.6,34.6],[66.6,32],[65.8,31],[54.2,31],[53.6,28.4],[52,28.4],[51,34],[46,37],[32,38.6],[27,37],[26,31],[20,30],[19,26],[6.3,26]],96));
+      :[[c.furo||6.3,wc],[14.6,wc],[15.4,wc-.8],[17,50],[21,46],[34,43.6],[50,41],[60,38],[65,36.4],[66.6,34.6],[66.6,32],[65.8,31],[54.2,31],[53.6,28.4],[52,28.4],[51,34],[46,37],[32,38.6],[27,37],[26,31],[20,30],[19,26],[c.furo||6.3,26]],96));
     /* pescoço do came e pino de ancoragem */
     m.junta(giro(oc(0),[[7.05,25.6+(c.frente?0:3)],[11.4,25.6+(c.frente?0:3)],[13,34],[13.6,40],[13.4,bw-2],[12.8,bw-1.2],[10.7,bw-1.2],[10.7,bw-4],[7.05,bw-4]],44)).junta(giro([...anc,0],[[0,2.4],[4.8,2.4],[5.5,3.2],[5.5,25],[9,26],[10,34],[10,40],[0,40]],32));
     /* nervuras por dentro, em estrela, e orelhas por fora */

@@ -11,7 +11,7 @@
     0.28,
     -0.75
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte os dois manetes até ficarem firmes e teste antes de sair.",
    "pecas": [
     {
      "id": "manete",
@@ -696,7 +696,7 @@
     0.28,
     0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte os dois manetes até ficarem firmes e teste antes de sair.",
    "pecas": [
     {
      "id": "manete-esquerda",

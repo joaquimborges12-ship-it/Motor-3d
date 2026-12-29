@@ -5,7 +5,7 @@ import {G} from '../../carenagens/gerador/resto.mjs';
 import {TAU,LD,Zd,Ze,J,anel,CD,F,fd,fn,cima,T1,Q,naQ,oring} from './comum.mjs';
 import {FIXA} from './freio-dianteiro.mjs';
 export const AM=[400,398,0],AMC=G(795,755);
-export function suspensao(){
+export function suspensao({orelhas=true}={}){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
   for(const q of LD){const z=95*q,l=q>0?'_d':'_e',o=F(T1,0,z),em=t=>F(t,0,z),ad=(id,mat,m,a)=>add(id+l,mat,m,a);
     ad('tubo_bengala','cromado',torno(em(-40),fd,[[13,0],[15.1,0],[15.5,.6],[15.5,690],[14.6,692],[13,692],[13,0]],40),30);
@@ -21,8 +21,8 @@ export function suspensao(){
     /* canela oca */
     const cn=J(torno(o,cima,[[5.2,-338],[5.2,-346],[12,-346],[16,-344],[16,-338],[20,-334],[23,-322],[23.4,-292],[22.6,-262],[22.6,-120],[23.2,-54],[25,-40],[26.5,-34],[26.5,-6],[25.5,-4],[22.3,-4],[22.3,-28],[17,-30],[17,-337],[5.2,-338]],48));
     cn.junta(J(torno([CD[0],CD[1],z],[0,0,q],[[6.4,-16],[15,-16],[17.5,-14],[17.5,14],[16,16],[6.4,16],[6.4,-16]],32),placa(contorno([[T1+252,14],[T1+262,24],[T1+280,36],[T1+296,42],[T1+312,36],[T1+322,24],[T1+326,14]],5),-10,10,{ch:4}).move(p=>{const u=F(p[0],p[1]);return [u[0],u[1],z+p[2]]})));
-    if(q<0)/* duas orelhas atrás da canela, onde a pinça prende */for(const [r,s] of FIXA){const c=Q(r,s,0),t=(c[0]-F(0)[0])*fd[0]+(c[1]-F(0)[1])*fd[1],k=(c[0]-F(0)[0])*fn[0]+(c[1]-F(0)[1])*fn[1];
-      cn.junta(torno(c,Ze,[[4.4,72.4],[9.6,72.4],[10,73],[10,90],[9.4,90.8],[4.4,90.8]],28)).junta(placa(contorno([[t-9,k+1],[t-17,-15],[t+17,-15],[t+9,k+1]],4),-89,-74,{ch:2.4}).move(p=>{const u=F(p[0],p[1]);return [u[0],u[1],p[2]]}))}
+    if(q<0){if(orelhas)/* duas orelhas atrás da canela, onde a pinça prende */for(const [r,s] of FIXA){const c=Q(r,s,0),t=(c[0]-F(0)[0])*fd[0]+(c[1]-F(0)[1])*fd[1],k=(c[0]-F(0)[0])*fn[0]+(c[1]-F(0)[1])*fn[1];
+      cn.junta(torno(c,Ze,[[4.4,72.4],[9.6,72.4],[10,73],[10,90],[9.4,90.8],[4.4,90.8]],28)).junta(placa(contorno([[t-9,k+1],[t-17,-15],[t+17,-15],[t+9,k+1]],4),-89,-74,{ch:2.4}).move(p=>{const u=F(p[0],p[1]);return [u[0],u[1],p[2]]}))}}
     else cn.junta(allen(F(T1+300,-22,z+4),[-fn[0]*.2,-fn[1]*.2,1],3));
     ad('canela','fundido_liso',cn,34);
     ad('guarda_po','borracha',torno(o,cima,[[26.6,-5],[27.2,-3],[27.2,3],[25,7],[20,10],[17.5,14],[15.7,14.5],[15.7,8],[18,5],[24,1],[26.4,-5]],40));

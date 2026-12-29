@@ -168,6 +168,7 @@ const so25=(ex)=>({cod:{},psi:false,nota:NOTA,fPast:P25+'68',fluido:['',''],
    põeDepois(FD,'mola_cabo',...[p('cabo_cbs','Cabo do furo de baixo','cabo_cbs_diant terminal_cabo_cbs_diant ponta_cabo_cbs_diant',z(0),2,{qtd:1,mostra:'montado',texto:'Prende no furo de baixo do braço do freio. Um cabo vem do manete direito e o outro do esquerdo; confira na moto qual é qual. Aqui aparece até entrar na carenagem.'}),
     p('porca_regulagem_cbs','Porca de regulagem do cabo de baixo','porca_regulagem_cbs_diant',v([X,70],[Y,-75],[z(1),-440]),3,{qtd:1,texto:'Regula a folga do cabo de baixo.'}),p('pino_conexao_cbs','Pino do furo de baixo','pino_conexao_cbs_diant',v([Y,-100],[z(1),-440]),4,{qtd:1,texto:'Fica no furo de baixo do braço. A ponta do cabo passa por dentro dele.'}),p('mola_cabo_cbs','Mola do cabo de baixo','mola_cabo_cbs_diant',v([Y,-95],[z(1),-440]),5,{qtd:1,texto:'Deixa o cabo de baixo sempre esticado.'})].map(x=>({...x,grupo:'Na roda'})));
    Object.assign(q(FD).pecas.find(x=>x.id==='cabo_cbs'),{caminho:fr.caminho2,raio:4.2,liga:[null,'braco']})}
+  for(const k of [FD,FT])q(k).aviso='Depois de mexer no freio, aperte os dois manetes até ficarem firmes e teste antes de sair.';
   /* relação: a corrente passou para 420; dentes e elos não têm fonte */
   q('relacao').resumo='Corrente 420, coroa e pinhão';põe('relacao','corrente',{dado:'Tipo 420',medida:'Tipo 420',limite:undefined,fonte:H25,texto:'Leva a força do motor para a roda. É mais estreita que a 428 das Biz até 2024: o kit das outras não serve.'});
   /* direção e suspensão */

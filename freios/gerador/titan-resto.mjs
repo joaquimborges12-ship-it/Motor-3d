@@ -52,7 +52,7 @@ export const raiosDuplos=r1=>(c,giroG,r0,zc=0)=>{const m=J(),G=Math.PI/180,li=(l
     m.junta(certo(placa(contorno(forma,4),-13,13,{ch:3,passo:6})).move(([x,y,z])=>{const r=Math.hypot(x,y),k=r<120?mix(1.35,.95,Math.max(0,(r-50)/70)):mix(.95,.86,(r-120)/100);return [c[0]+x*cg-y*sg,c[1]+x*sg+y*cg,z*k+zc]}))}
   return m};
 /* Velocímetro com cabo, no lado esquerdo do cubo: caixa da engrenagem, retentor com linguetas e cabo até o painel. zf: face da canela */
-const velocimetro=(add,zf)=>{const e=[D[0],D[1],0],P=(a,b,w)=>[D[0]+cima[0]*a+fn[0]*b,D[1]+cima[1]*a+fn[1]*b,w];
+export const velocimetro=(add,zf,{D:D0=D,cima:ci=cima,fn:f0=fn,cam}={})=>{const D=D0,cima=ci,fn=f0,e=[D[0],D[1],0],P=(a,b,w)=>[D[0]+cima[0]*a+fn[0]*b,D[1]+cima[1]*a+fn[1]*b,w];
   const cx=giro(e,[[6.4,zf],[12.4,zf],[12.4,-65],[24,-63.4],[27.4,-61],[28,-59],[28,-49],[27,-48],[24.4,-48],[24.4,-55],[14,-55],[14,-46],[13,-44.4],[10.4,-44.4],[10.4,-52],[6.4,-52],[6.4,zf]],72);
   for(const q of [-1,1])cx.junta(certo(placa(contorno([[24,q*6.2],[37,q*6.6],[38,q*8],[37,q*12.6],[24,q*14]],3),-62,-50,{ch:1.2}).move(([a,b,w])=>P(a,b,w))));
   /* saída do cabo, para trás */
@@ -60,7 +60,7 @@ const velocimetro=(add,zf)=>{const e=[D[0],D[1],0],P=(a,b,w)=>[D[0]+cima[0]*a+fn
   add('caixa_veloc','aluminio_cubo',certo(cx),34);
   const re=giro(e,[[10.6,-41],[17.8,-41],[17.8,-43.4],[10.6,-43.4],[10.6,-41]],64);for(let i=0;i<2;i++){const g=.6+i*Math.PI,l=(b,z0,z1)=>re.junta(certo(placa(contorno(b,2),z0,z1,{ch:.5}).move(([a,b,w])=>[D[0]+a*Math.cos(g)-b*Math.sin(g),D[1]+a*Math.sin(g)+b*Math.cos(g),w])));l([[16.8,-4],[22.4,-4],[22.4,4],[16.8,4]],-43.4,-41);l([[10.8,-3],[13.4,-3],[13.4,3],[10.8,3]],-46.4,-43)}
   add('retentor_veloc','borracha',re,34);
-  const t=q(50);add('cabo_veloc','borracha',J(torno(q(42),d,[[4,0],[4,7],[7.6,7],[7.6,20],[6.4,22],[6.4,30],[5,34],[4,46],[0,46]],28),tubo([q(80),q(100),[1160,360,-68],[1128,420,-78],[1112,500,-82],[1104,600,-82],[1078,690,-80],[1040,745,-76],[1008,790,-64],[1000,830,-56],[1010,885,-52],[1010,930,-50],[1006,975,-46]],3.1,{lados:14,passo:12})),40)};
+  const t=q(50);add('cabo_veloc','borracha',J(torno(q(42),d,[[4,0],[4,7],[7.6,7],[7.6,20],[6.4,22],[6.4,30],[5,34],[4,46],[0,46]],28),tubo([q(80),q(100),...(cam||[[1160,360,-68],[1128,420,-78],[1112,500,-82],[1104,600,-82],[1078,690,-80],[1040,745,-76],[1008,790,-64],[1000,830,-56],[1010,885,-52],[1010,930,-50],[1006,975,-46]])],3.1,{lados:14,passo:12})),40)};
 /* 2025 e 2026: balança de perfil retangular, com travessa de caixa e chapas nas pontas; a da direita tem a orelha do suporte da pinça */
 export const balanca25=(px,py,ZE,ZD,amort)=>add=>{const m=J(),top=x=>mix(T[1]+24,py+21,(x-70)/(px-70)),bot=x=>mix(T[1]-13,py-24,(x-70)/(px-70));
   for(const s of LD){const za=s>0?ZD:-ZE,z0=s>0?80:-99,z1=s>0?99:-80,p=[];p.push([64,bot(64),1]);for(const x of [140,240,340,px-30])p.push([x,bot(x)-(x>200&&x<400?2:0)]);for(let i=0;i<=8;i++){const g=mix(-1.2,1.2,i/8);p.push([px+20*Math.cos(g),py+20*Math.sin(g)])}for(const x of [px-30,340,240,140])p.push([x,top(x)]);p.push([64,top(64),1]);
