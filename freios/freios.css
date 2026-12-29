@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :is(.vistas,.comandos)>button:not(.principal)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
 .comandos>button:not(.principal)::after{background:#a3a9ae;transform:none}
 :is(.vistas,.comandos)>button[aria-pressed=true]:not(.principal)::after{background:var(--destaque);transform:none}
+.comandos.perto{gap:12px}.comandos.perto>button:not(.principal){padding:0 10px;background:rgba(255,255,255,.9)}
 .passos{display:grid;gap:12px}
 .passos li{display:flex;gap:14px}
 .passos i{flex:none;width:18px;font-style:normal;color:var(--tinta2)}
@@ -128,6 +129,8 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
   .recentrar{background:none;box-shadow:none;right:4px;top:4px;display:grid;place-items:center;width:44px;padding:0}
   /* contorno claro: o desenho aparece também por cima do pneu */.recentrar svg{display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
   .recentrar span{display:none}
+  :has(>.comandos.perto:not([hidden]))>.recentrar{background:rgba(255,255,255,.9)}
+  .comandos .cede{display:none}
   .lados span{bottom:8px;font-size:15px}
   .lados b{top:52px;font-size:14px}
   .regua{left:16px;right:16px;bottom:4px;gap:14px}
