@@ -120,6 +120,9 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
 .versao p{margin-top:10px}
 .outros{margin-bottom:-6px;font-size:14px;color:var(--tinta2)}
 .seguranca{font-size:15px;color:var(--tinta2)}
+.trocar em{font:inherit}
+.curto{display:none}
+/* de perto, o aro e os raios passam por trás dos botões */.de-perto .regua{left:20px;right:20px;padding:0 12px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6}
 @media (hover:hover){.partes a:hover strong,.recentrar:hover,.pecas button:hover strong{color:var(--destaque)}}
 @media (max-width:1100px){body{grid-template-columns:minmax(0,1fr) 380px}}
 @media (max-width:860px){
@@ -133,6 +136,10 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
   .recentrar{background:none;box-shadow:none;right:4px;top:4px;display:grid;place-items:center;width:44px;padding:0}
   /* contorno claro: o desenho aparece também por cima do pneu */.recentrar svg{display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
   .recentrar span{display:none}
+  .de-perto .recentrar{background:#f3f5f6e6}
+  .de-perto .regua{left:6px;right:6px;padding:0 10px}
+  .trocar .longo{display:none}
+  .trocar .curto{display:inline}
   :has(>.comandos.perto:not([hidden]))>.recentrar{background:rgba(255,255,255,.9)}
   .comandos .cede{display:none}
   .lados span{bottom:8px;font-size:15px}

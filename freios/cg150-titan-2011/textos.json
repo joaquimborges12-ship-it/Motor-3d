@@ -399,27 +399,9 @@
   "roda-dianteira-raios/aro": "H4470-KRM-850",
   "roda-traseira-raios/aro": "H4270-KRM-860",
   "roda-traseira-raios/cubo": "H4260-KRM-860",
-  "roda-dianteira-raios/cubo": "H4460-KRM-860 (2011 a 2013)",
-  "roda-dianteira/rolamento-d": "91053-KSS-902 (2011 a 2014); 91055-KVS-F02 (2014)",
-  "roda-dianteira/rolamento-e": "91053-KSS-902 (2011 a 2014); 91055-KVS-F02 (2014)",
-  "roda-traseira/rolamento-d2": "91014-KPS-732 (2011 a 2013)",
-  "roda-dianteira-raios/rolamento-d": "91053-KSS-902 (2011 a 2014); 91055-KVS-F02 (2014)",
-  "roda-dianteira-raios/rolamento-e": "91053-KSS-902 (2011 a 2014); 91055-KVS-F02 (2014)",
-  "roda-traseira-raios/rolamento-d2": "91014-KPS-732 (2011 a 2013)"
+  "roda-dianteira-raios/cubo": "H4460-KRM-860 (2011 a 2013)"
  },
  "outras": [
   "A de 2014 tem carenagem nova e painel digital, sem cabo do velocímetro na roda. A roda de liga dela tem cinco raios duplos."
- ],
- "kits": {
-  "roda-dianteira/rolamento-d": "H0618-KGA-900, com os dois da frente",
-  "roda-dianteira/rolamento-e": "H0618-KGA-900, com os dois da frente",
-  "roda-traseira/rolamento-d": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-traseira/rolamento-d2": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-traseira/rolamento-e": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-dianteira-raios/rolamento-d": "H0618-KGA-900, com os dois da frente",
-  "roda-dianteira-raios/rolamento-e": "H0618-KGA-900, com os dois da frente",
-  "roda-traseira-raios/rolamento-d": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-traseira-raios/rolamento-d2": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-traseira-raios/rolamento-e": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004"
- }
+ ]
 }

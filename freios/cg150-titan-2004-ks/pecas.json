@@ -1940,42 +1940,46 @@
      "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 12-17 e 12-18"
     },
     {
-     "id": "rolamento",
-     "nome": "Rolamentos",
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
      "malhas": [
       "r_rolamento_diant_d",
-      "r_rolamento_tampa_diant_d",
+      "r_rolamento_tampa_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      125
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "codigo": "91053-KSS-902 (2009 e 2010)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, páginas 12-13 e 12-17",
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "dado": "6301"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
       "r_rolamento_diant_e",
       "r_rolamento_tampa_diant_e"
      ],
-     "sai": {
-      "r_rolamento_diant_d": [
-       0,
-       0,
-       110
-      ],
-      "r_rolamento_tampa_diant_d": [
-       0,
-       0,
-       110
-      ],
-      "r_rolamento_diant_e": [
-       0,
-       0,
-       -110
-      ],
-      "r_rolamento_tampa_diant_e": [
-       0,
-       0,
-       -110
-      ]
-     },
-     "ordem": 5,
-     "qtd": 2,
-     "codigo": "H0618-KGA-900 (kit)",
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "codigo": "91053-KSS-902 (2009 e 2010)",
      "limite": "Qualquer folga",
-     "fonte": "Manual de Serviços Básico Honda (2017), página 2-32",
-     "texto": "Um de cada lado do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque todos."
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, páginas 12-13 e 12-17",
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "dado": "6301"
     },
     {
      "id": "espacador",
@@ -2187,54 +2191,67 @@
      "texto": "No lado da coroa. Não deixa água e barro entrarem no rolamento. É novo na montagem."
     },
     {
-     "id": "rolamento",
-     "nome": "Rolamentos",
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito",
      "malhas": [
       "r_rolamento_tras_d",
-      "r_rolamento_tampa_tras_d",
+      "r_rolamento_tampa_tras_d"
+     ],
+     "sai": [
+      0,
+      0,
+      165
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "codigo": "H0619-KRM-900 (kit)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, páginas 13-8 a 13-10",
+     "texto": "No lado direito do cubo, perto do tambor de freio. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só.",
+     "medida": "6302, 15 x 42 x 13 mm (furo, fora, largura)",
+     "dado": "6302"
+    },
+    {
+     "id": "rolamento_d2",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
       "r_rolamento_tras_d2",
-      "r_rolamento_tampa_tras_d2",
+      "r_rolamento_tampa_tras_d2"
+     ],
+     "sai": [
+      0,
+      0,
+      -150
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "codigo": "91014-KPS-732 (2009 e 2010)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, páginas 13-8 a 13-10",
+     "texto": "No lado esquerdo do cubo, atrás dos coxins da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só.",
+     "medida": "6202, 15 x 35 x 11 mm (furo, fora, largura)",
+     "dado": "6202"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento do suporte da coroa",
+     "malhas": [
       "r_rolamento_tras_e",
       "r_rolamento_tampa_tras_e"
      ],
-     "sai": {
-      "r_rolamento_tras_d": [
-       0,
-       0,
-       160
-      ],
-      "r_rolamento_tampa_tras_d": [
-       0,
-       0,
-       160
-      ],
-      "r_rolamento_tras_d2": [
-       0,
-       0,
-       110
-      ],
-      "r_rolamento_tampa_tras_d2": [
-       0,
-       0,
-       110
-      ],
-      "r_rolamento_tras_e": [
-       0,
-       0,
-       -180
-      ],
-      "r_rolamento_tampa_tras_e": [
-       0,
-       0,
-       -180
-      ]
-     },
-     "ordem": 5,
-     "qtd": 3,
+     "sai": [
+      0,
+      0,
+      -250
+     ],
+     "ordem": 5.2,
+     "qtd": 1,
      "codigo": "H0619-KRM-900 (kit)",
      "limite": "Qualquer folga",
-     "fonte": "Manual de Serviços Básico Honda (2017), página 2-32",
-     "texto": "Dois na roda e um no suporte da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque todos."
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, páginas 13-8 a 13-10",
+     "texto": "Dentro do suporte da coroa. Não fica no cubo da roda. Com a coroa fora, gire a pista de dentro com o dedo: tem de girar macio e sem barulho. Se prender ou tiver folga, troque.",
+     "medida": "6004, 20 x 42 x 12 mm (furo, fora, largura)",
+     "dado": "6004"
     },
     {
      "id": "espacador",

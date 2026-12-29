@@ -4,7 +4,7 @@ const na={grupo:'Na roda'};
 /* a cabeça do eixo não passa pelo cubo: o eixo sai por um lado e a porca pelo outro, depois do pneu quando é o lado dele. Na frente o eixo entra pela esquerda; atrás, pelo lado da coroa */
 const roda=(id,de,vista,q,rol)=>({id,resumo:'Pneu, aro, raios e rolamentos',de,vista,pecas:[
   ...fila(q,q<0?230:290),{id:'cubo',de:['cubo'],sai:[0,0,0]},
-  {id:'espacador',de:['espacador'],sai:eixo(q<0?110:-100)},...rol,{id:'retentores',de:['retentor'],sai:eixo(q<0?235:-210)},{id:'buchas',de:['bucha'],...q<0?{sai:eixo(300)}:{sai:{r_colar_tras_d:eixo(930),r_colar_tras_e:eixo(-265)},dela:1}},{id:'eixo',de:['eixo'],sai:eixo(q<0?-1050:-440)},{id:'porca',de:['porca'],sai:eixo(q<0?350:1010)}]});
+  {id:'espacador',de:['espacador'],sai:eixo(q<0?110:-100)},...rol,{id:'retentores',de:['retentor'],sai:eixo(q<0?235:-210)},{id:'buchas',de:['bucha'],...q<0?{sai:eixo(300)}:{sai:{r_colar_tras_d:eixo(1020),r_colar_tras_e:eixo(-265)},dela:1}},{id:'eixo',de:['eixo'],sai:eixo(q<0?-1050:-440)},{id:'porca',de:['porca'],sai:eixo(q<0?350:1130)}]});
 export default {
 partes:[
 {id:'freio-dianteiro',resumo:'Tambor, sapatas, came e cabo',de:'freio_dianteiro',vista:[.75,.28,-.65],r:[-.65,-.75],o:[1234,0],pecas:[

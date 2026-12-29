@@ -32,12 +32,7 @@
   "roda-dianteira/aro": "H4470-GCE-900",
   "roda-dianteira/cubo": "44635-K62-B00 (2016 a 2018)",
   "roda-traseira/eixo": "42301-GFP-900",
-  "roda-traseira/aro": "H4270-GCE-900",
-  "roda-dianteira/rolamento-d": "91052-K24-901",
-  "roda-dianteira/rolamento-e": "91052-K24-901",
-  "roda-traseira/rolamento-d": "91052-K24-901",
-  "roda-traseira/rolamento-d2": "91052-K24-901",
-  "roda-traseira/rolamento-e": "91053-KSS-902"
+  "roda-traseira/aro": "H4270-GCE-900"
  },
  "pecas": {
   "freio-dianteiro": {

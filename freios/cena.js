@@ -179,7 +179,7 @@ function numeros(){const parte=parteDe(est.parte);if(!parte||est.modo!=='pecas')
     /* na peça em forma de anel, melhor o lado de cima */
     const alvoX=p.numero==='borda'?x1-Math.min(18,(x1-x0)*.12):cx,l=p.numero==='borda'?[...pts].sort((a,b)=>Math.hypot(a.x-alvoX,a.y-cy)-Math.hypot(b.x-alvoX,b.y-cy)):[...pts].sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)+(a.y>cy?120:0)-Math.hypot(b.x-cx,b.y-cy)-(b.y>cy?120:0));let o=l[0];
     if(Math.min(x1-x0,y1-y0)>=48)for(const k of l.slice(0,24)){raio.setFromCamera(V2.set(k.s.x,k.s.y),cam);const h=raio.intersectObjects(vis,false)[0];if(!h||ms.includes(h.object)){o=k;break}}
-    return {id:p.id,entre:p.numero==='entre',lado:p.numero==='lado',pts,todos,x0,x1,y0,y1,meio:o}}).filter(n=>n&&/* de perto, o que passou da tela fica sem número */n.meio.x>0&&n.meio.x<W&&n.meio.y>0&&n.meio.y<H)}
+    return {id:p.id,entre:p.numero==='entre',lado:p.numero==='lado'||/* de perto, o número não tapa o furo das peças pequenas */!!parte.pecas.find(x=>x.id===est.peca)?.perto&&!longe&&Math.max(x1-x0,y1-y0)<Math.min(W,H)*.45,pts,todos,x0,x1,y0,y1,meio:o}}).filter(n=>n&&/* de perto, o que passou da tela fica sem número */n.meio.x>0&&n.meio.x<W&&n.meio.y>0&&n.meio.y<H)}
 
 /* ---------- Toque ---------- */
 function acerta(px,py){const r=tela.getBoundingClientRect(),W=r.width,H=r.height,v=new T.Vector2(),parte=parteDe(est.parte),lista=[...visiveis(),...(parte?[]:base)];

@@ -343,21 +343,11 @@
   "roda-traseira/aro": "H4270-KRM-860",
   "roda-traseira/cubo": "H4260-KRM-860",
   "suspensao-dianteira/guarda-po": "51490-KRM-852 (2004 a 2008)",
-  "suspensao-dianteira/retentor": "51490-KRM-852 (2004 a 2008)",
-  "roda-dianteira/rolamento-d": "91053-KSS-902 (2009 e 2010)",
-  "roda-dianteira/rolamento-e": "91053-KSS-902 (2009 e 2010)",
-  "roda-traseira/rolamento-d2": "91014-KPS-732 (2009 e 2010)"
+  "suspensao-dianteira/retentor": "51490-KRM-852 (2004 a 2008)"
  },
  "outras": [
   "A de 2009 e 2010 tem outra frente, pinça de dois êmbolos e disco de centro preto. Para o freio da frente dela, veja a CG 150 Titan de 2011 a 2014.",
   "A ESD tem disco na frente. A KS e a ES têm tambor."
  ],
- "tira": "^De 2004 a 2008, ",
- "kits": {
-  "roda-dianteira/rolamento-d": "H0618-KGA-900, com os dois da frente",
-  "roda-dianteira/rolamento-e": "H0618-KGA-900, com os dois da frente",
-  "roda-traseira/rolamento-d": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-traseira/rolamento-d2": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004",
-  "roda-traseira/rolamento-e": "H0619-KRM-900, com os três de trás: 6202, 6302 e 6004"
- }
+ "tira": "^De 2004 a 2008, "
 }
