@@ -20,8 +20,8 @@ window.freiosEmOrdem=()=>{const LINHAS=['CG','Bros','Pop','Biz'],VERSOES=['Titan
   chave=m=>{const [linha,cc,versao]=m.nome.split(' ');return [lugar(LINHAS,linha),parseInt(cc),lugar(VERSOES,versao),parseInt(m.anos)]};
   return MOTOS_FREIOS.map(m=>[chave(m),m]).sort(([a],[b])=>{const i=a.findIndex((v,k)=>v!==b[k]);return i<0?0:a[i]-b[i]}).map(([,m])=>m)};
 /* versao = quando duas motos têm o mesmo nome e os mesmos anos, e muda o freio */
-/* frente = o freio da frente, dito no quadro quando duas motos do mesmo modelo têm os mesmos anos */
+/* frente = o freio da frente, dito no quadro quando duas motos do mesmo modelo têm anos em comum */
 window.nomeDosFreios=m=>m.nome+(m.versao?' '+m.versao:'');
 /* Os cartões com foto, por modelo (../escolha.js), na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; atual = a moto aberta */
-window.cartoesDosFreios=(caixa,{raiz='',atual}={})=>{const modelo=m=>/^Pop /.test(m.nome)?'Pop':m.nome,lista=freiosEmOrdem(),igual=m=>lista.some(o=>o!==m&&o.nome===m.nome&&o.anos===m.anos);
+window.cartoesDosFreios=(caixa,{raiz='',atual}={})=>{const modelo=m=>/^Pop /.test(m.nome)?'Pop':m.nome,lista=freiosEmOrdem(),/* anos iguais, ou que se cruzam: o quadro diz a versão e o freio da frente */faixa=m=>{const a=m.anos.match(/\d{4}/g).map(Number);return [a[0],a[a.length-1]]},igual=m=>lista.some(o=>o!==m&&o.nome===m.nome&&faixa(o)[0]<=faixa(m)[1]&&faixa(m)[0]<=faixa(o)[1]);
   escolhaPorModelo(caixa,{lista,modelo,atual,quadro:m=>[m.anos,modelo(m)!==m.nome?m.nome:igual(m)&&m.versao?m.versao+(m.frente?', '+m.frente+' na frente':''):''],endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'})};
