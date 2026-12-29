@@ -22,7 +22,7 @@ const curva=(a,p,q,e,n)=>Array.from({length:n},(_,i)=>{const t=i/(n-1),u=1-t,b=s
 const NM=t=>typeof t==='string'?t.replace(/N\.m/g,'N·m'):t,CAMPOS=['nome','texto','outros','dado','medida','limite','aperto','qtd','codigo'];
 const partes=TELA.map(t=>{const o=P.partes.find(p=>p.id===t.de),acha=x=>o.pecas.find(p=>p.id===x)||(()=>{throw Error(t.id+': não há '+x)})();
   const pecas=t.pecas.map(x=>{const l=x.de.map(acha),a=l[0],r={id:x.id};for(const k of CAMPOS)if(a[k])r[k]=NM(a[k]);/* na corrente, o manual de 2025 só deu o número de elos: a folga e o limite são dos manuais do proprietário */if(/2025/.test(a.fonte||'')&&!/Número de elos: Manual/.test(a.fonte))for(const k of ['medida','limite','aperto'])if(r[k])r[k]+='*';
-    Object.assign(r,TX[t.id]?.[x.id]);if(!r.texto)console.log('sem texto:',t.id,x.id);
+    Object.assign(r,TX[t.id]?.[x.id]);/* só vai para a tela o código que o mecânico confirmou em loja (textos.json, codigos) */delete r.codigo;if(T.codigos[t.id+'/'+x.id])r.codigo=T.codigos[t.id+'/'+x.id];if(!r.texto)console.log('sem texto:',t.id,x.id);
     for(const k of ['grupo','fileira','vira','numero'])if(x[k])r[k]=x[k];r.malhas=l.flatMap(p=>p.malhas);if(l.length>1)r.dela=a.malhas.length;
     const s0=x.poe?lugar(t,x.poe,a.malhas[0]):x.sai;
     if(s0&&!x.solta)r.sai=s0;else{r.sai={};for(const [i,p] of l.entries())for(const n of p.malhas)r.sai[n]=s0?soma(s0,x.solta?.[x.de[i]]||[0,0,0]):Array.isArray(p.sai)?p.sai:p.sai?.[n]||[0,0,0]}
@@ -45,9 +45,10 @@ const movimento={rodas:{diant:z(mv.rodas.d),tras:z(mv.rodas.t)},pinhao:{centro:z
   bengala:{eixo:B.eixo.slice(0,2),mostra:B.curso_tela,compr:Math.round(Math.hypot(...B.mola.fixa.map((v,i)=>v-B.mola.movel[i]))),mola:[B.mola.fixa,B.mola.movel]},balanca:{pivo:z(mv.balanca.pivo),graus:mv.balanca.curso_tela},amortecedor:{cima:z(A.cima),baixo:z(A.baixo),mola:[noAmort(A.mola.de),noAmort(A.mola.ate)]},
   comando:Object.fromEntries(['manete','pedal'].map(k=>{const {embolo,haste,...c}=mv.freio[k];return [k,{...c,extra:embolo||haste}]})),
   grupos:{gira_diant:g.gira_diant,gira_tras:g.gira_tras,gira_pinhao:g.gira_pinhao,sobe_diant:g.sobe_diant,mola_diant:B.mola.malhas,sobe_tras:g.sobe_tras,amort_corpo:g.amortecedor_cima,amort_haste:g.amortecedor_baixo,amort_mola:[A.mola.malha]}};
+for(const k in T.codigos)if(!partes.some(p=>p.pecas.some(x=>p.id+'/'+x.id===k)))console.log('código sem peça:',k);
 for(const [k,v] of Object.entries(TX))for(const q in v)if(!partes.find(p=>p.id===k)?.pecas.some(x=>x.id===q))console.log('texto sem peça:',k,q);
 /* ---------- Quando trocar ---------- */
-const {sinais,...T2}=T,troca=P.troca.map(t=>({...t,parte:t.parte.replace(/_/g,'-')})).map(t=>({...t,...sinais[t.parte+'/'+t.nome]}));
+const {sinais,codigos:_,...T2}=T,troca=P.troca.map(t=>({...t,parte:t.parte.replace(/_/g,'-')})).map(t=>({...t,...sinais[t.parte+'/'+t.nome]}));
 /* ---------- Modelos de pastilha: nome curto para a tela; a que não tem desenho fica só no texto ---------- */
 const maiuscula=t=>t[0].toUpperCase()+t.slice(1),modelos=(P.pastilhas||[]).map(({nome,parte,versao,anos,codigos,medida,diferenca,paralelas,malhas})=>({parte:parte.replace(/_/g,'-'),nome:maiuscula(nome.replace(/^.*moto /,'')),versao,anos,codigos,medida,diferenca,paralelas,malhas:malhas&&[malhas.dentro,malhas.fora].map(m=>[m.chapa,m.lona])}));
 /* número e unidade não se separam no fim da linha: "3,5 mm" */
