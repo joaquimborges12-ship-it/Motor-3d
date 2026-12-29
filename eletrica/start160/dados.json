@@ -1,0 +1,5347 @@
+{
+ "moto": {
+  "id": "start160",
+  "nome": "CG 160 Start",
+  "anos": "2018 a 2021",
+  "manual": "Suplemento CG160 ESD/EX/ES (2018), 00X6B-KVSV-001, e manual base CG160 (2015), 00X6B-KVSP-001, com o Manual de Serviços Básico",
+  "nota": "Vale para a CG 160 Start de 2018 a 2021. O diagrama da Honda é o do modelo 2018. Até 2021 as lojas vendem o mesmo chicote. As Start de outros anos estão sem fonte: não use as cores daqui nelas."
+ },
+ "componentes": [
+  {
+   "id": "bateria",
+   "nome": "Bateria",
+   "onde": "No lado esquerdo, atrás da tampa lateral esquerda",
+   "texto": "Guarda a energia. É a DTZ5, de 12 V e 4 Ah.",
+   "pinos": [
+    "mais",
+    "menos"
+   ],
+   "fonte": "manual base, p. 1-10 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "rele_partida",
+   "nome": "Relé de partida",
+   "onde": "No lado esquerdo, atrás da bateria",
+   "texto": "É a chave forte do motor de partida. Um fio fino liga, e o cabo grosso passa a corrente.",
+   "pinos": [
+    "bateria",
+    "motor",
+    "bobina_mais",
+    "bobina_comando"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "fusivel_principal",
+   "nome": "Fusível principal (15 A)",
+   "onde": "Dentro do relé de partida",
+   "texto": "Protege toda a moto, menos o motor de partida.",
+   "pinos": [
+    "entrada",
+    "saida_painel",
+    "saida"
+   ],
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "fusivel_secundario",
+   "nome": "Fusível dos sinais (10 A)",
+   "onde": "Na caixa de fusíveis, em cima da bateria, atrás da tampa lateral esquerda",
+   "texto": "Protege o painel, as setas, a buzina, o freio e o botão de partida.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "fusivel_painel",
+   "nome": "Fusível da memória do painel (10 A)",
+   "onde": "Na caixa de fusíveis, em cima da bateria, atrás da tampa lateral esquerda",
+   "texto": "Mantém a memória do painel com a chave desligada.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "motor_partida",
+   "nome": "Motor de partida",
+   "onde": "Em cima do motor, atrás do cilindro",
+   "texto": "Gira o motor da moto quando você aperta o botão.",
+   "pinos": [
+    "mais"
+   ],
+   "fonte": "p. 7-12 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_partida",
+   "nome": "Botão de partida",
+   "onde": "No punho direito",
+   "texto": "Apertado, manda energia para o relé de partida.",
+   "pinos": [
+    "bat",
+    "st"
+   ],
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_embreagem",
+   "nome": "Interruptor da embreagem",
+   "onde": "Na alavanca da embreagem, no punho esquerdo",
+   "texto": "Fecha o contato com a alavanca puxada. Deixa dar partida com a moto engatada.",
+   "pinos": [
+    "sinal",
+    "terra"
+   ],
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "diodo",
+   "nome": "Diodo do ponto morto",
+   "onde": "Na caixa de fusíveis, em cima da bateria, atrás da tampa lateral esquerda, junto dela",
+   "texto": "Deixa a corrente passar só num sentido. Sem ele, puxar a embreagem acenderia a luz do ponto morto.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 7-11, 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_neutro",
+   "nome": "Interruptor do ponto morto",
+   "onde": "Na carcaça esquerda do motor, atrás da tampa do pinhão",
+   "texto": "Em ponto morto, liga o fio ao terra.",
+   "pinos": [
+    "sinal"
+   ],
+   "fonte": "manual base, p. 1-24 e 4-31 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "regulador_retificador",
+   "nome": "Regulador e retificador",
+   "onde": "Debaixo do assento, atrás do módulo",
+   "texto": "Uma saída carrega a bateria com corrente contínua. A outra segura a tensão do farol e da lanterna.",
+   "pinos": [
+    "terra",
+    "luzes",
+    "carga",
+    "bateria"
+   ],
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "estimado": true
+  },
+  {
+   "id": "alternador",
+   "nome": "Alternador",
+   "onde": "Dentro da tampa esquerda do motor",
+   "texto": "Gera energia quando o motor gira. Carrega a bateria e acende o farol e a lanterna. Produz 0,2 kW a 5.000 rpm.",
+   "pinos": [
+    "carga",
+    "terra"
+   ],
+   "fonte": "manual base, p. 1-10 e 1-24 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_ignicao",
+   "nome": "Interruptor de ignição (chave)",
+   "onde": "No centro do guidão, abaixo do painel",
+   "texto": "Ligada, passa a energia da bateria. Desligada, junta a linha preto/azul com o fio rosa do módulo.",
+   "pinos": [
+    "imov",
+    "vo1",
+    "bat1"
+   ],
+   "fonte": "p. 7-8, 7-34 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "ecm",
+   "nome": "Módulo (ECM)",
+   "onde": "Debaixo do assento, em cima do quadro",
+   "texto": "É o cérebro. Lê os sensores e comanda bomba, bico e faísca.",
+   "pinos": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33"
+   ],
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan), 7-30 e diagrama elétrico CG160ES (fim do suplemento)",
+   "estimado": true
+  },
+  {
+   "id": "sensor_ckp",
+   "nome": "Sensor de rotação (CKP)",
+   "onde": "Dentro da tampa esquerda, junto do rotor do alternador",
+   "texto": "Avisa o módulo a posição e a rotação do virabrequim.",
+   "pinos": [
+    "sinal_a",
+    "sinal_b"
+   ],
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "bobina",
+   "nome": "Bobina de ignição",
+   "onde": "No quadro, embaixo do tanque, no lado direito",
+   "texto": "Transforma os 12 V em alta tensão para a vela.",
+   "pinos": [
+    "comando",
+    "mais",
+    "alta"
+   ],
+   "fonte": "p. 7-12 e 7-13 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "vela",
+   "nome": "Vela",
+   "onde": "No cabeçote",
+   "texto": "Solta a faísca. É a NGK CPR8EA-9.",
+   "pinos": [
+    "terminal"
+   ],
+   "fonte": "manual base, p. 1-10 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "injetor",
+   "nome": "Bico injetor",
+   "onde": "Na admissão, atrás do cabeçote",
+   "texto": "Solta o combustível no tempo que o módulo manda.",
+   "pinos": [
+    "mais",
+    "comando"
+   ],
+   "fonte": "p. 7-13 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "bomba_combustivel",
+   "nome": "Bomba de combustível",
+   "onde": "Dentro do tanque",
+   "texto": "Manda o combustível com pressão para o bico.",
+   "pinos": [
+    "comando",
+    "mais"
+   ],
+   "fonte": "p. 7-12 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "sensor_nivel",
+   "nome": "Sensor de nível de combustível",
+   "onde": "Preso na bomba, dentro do tanque",
+   "texto": "A boia muda a resistência conforme o nível do combustível.",
+   "pinos": [
+    "terra",
+    "sinal"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "sensor_tp",
+   "nome": "Sensor do acelerador (TP)",
+   "onde": "No corpo do acelerador",
+   "texto": "Diz ao módulo quanto o acelerador está aberto.",
+   "pinos": [
+    "tp",
+    "alimentacao",
+    "terra"
+   ],
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "sensor_eot",
+   "nome": "Sensor de temperatura do óleo (EOT)",
+   "onde": "No motor, no lado esquerdo",
+   "texto": "Diz ao módulo se o motor está frio ou quente.",
+   "pinos": [
+    "sinal",
+    "terra"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "sensor_inclinacao",
+   "nome": "Sensor de inclinação",
+   "onde": "No quadro, embaixo do tanque, no lado esquerdo",
+   "texto": "Se a moto tomba, avisa o módulo.",
+   "pinos": [
+    "alimentacao",
+    "terra",
+    "sinal"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "sensor_oxigenio",
+   "nome": "Sensor de oxigênio (O2)",
+   "onde": "Na saída do escape do cabeçote",
+   "texto": "Confere a queima, para o módulo corrigir o combustível. Tem um fio só: o terra é a própria rosca.",
+   "pinos": [
+    "sinal"
+   ],
+   "fonte": "p. 7-10, 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "sensor_vs",
+   "nome": "Sensor de velocidade (VS)",
+   "onde": "Na carcaça do motor, no lado esquerdo, atrás",
+   "texto": "Conta a velocidade para o painel. Ele não passa pelo módulo.",
+   "pinos": [
+    "terra",
+    "sinal",
+    "mais"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "dlc",
+   "nome": "Conector de diagnóstico (DLC)",
+   "onde": "Em cima da bateria, atrás da tampa lateral esquerda",
+   "texto": "É onde se liga o scanner da Honda.",
+   "pinos": [
+    "mais",
+    "dados",
+    "scs",
+    "terra"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "terra_chassi",
+   "nome": "Terra no chassi",
+   "onde": "No quadro, embaixo do tanque, no lado esquerdo",
+   "texto": "Três terminais do chicote presos no quadro. O quadro leva a corrente até o motor.",
+   "pinos": [
+    "t1",
+    "t2",
+    "t3"
+   ],
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "terra_motor",
+   "nome": "Terra no motor",
+   "onde": "No parafuso do motor de partida",
+   "texto": "É onde o cabo negativo da bateria se prende. O quadro e o motor voltam por aqui.",
+   "pinos": [
+    "cabo"
+   ],
+   "fonte": "p. 7-12 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "painel",
+   "nome": "Painel digital",
+   "onde": "No centro do guidão",
+   "texto": "Mostra velocidade, combustível e as luzes de aviso.",
+   "pinos": [
+    "vs_mais",
+    "velocidade",
+    "neutro",
+    "memoria",
+    "seta_dir",
+    "seta_esq",
+    "mais",
+    "nivel",
+    "terra",
+    "farol_alto",
+    "mil"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "comutador_farol",
+   "nome": "Comutador do farol",
+   "onde": "No guidão, no punho esquerdo",
+   "texto": "Escolhe entre farol alto e baixo. O farol não tem botão de desligar.",
+   "pinos": [
+    "lo",
+    "hl",
+    "hi"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_setas",
+   "nome": "Interruptor das setas",
+   "onde": "No guidão, no punho esquerdo",
+   "texto": "Manda a energia do relé para a direita ou para a esquerda.",
+   "pinos": [
+    "l",
+    "w",
+    "r"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_buzina",
+   "nome": "Botão da buzina",
+   "onde": "No guidão, no punho esquerdo",
+   "texto": "Apertado, leva energia até a buzina.",
+   "pinos": [
+    "ho",
+    "bat"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "farol",
+   "nome": "Farol",
+   "onde": "Na frente da moto",
+   "texto": "Lâmpada de 12 V, 35/35 W, com alto e baixo.",
+   "pinos": [
+    "terra",
+    "baixo",
+    "alto"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "lanterna",
+   "nome": "Lanterna e luz de freio",
+   "onde": "Na traseira da moto",
+   "texto": "Uma lâmpada com dois filamentos: 5 W na lanterna e 21 W no freio.",
+   "pinos": [
+    "terra",
+    "freio",
+    "lanterna"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "luz_placa",
+   "nome": "Luz da placa",
+   "onde": "Na traseira, em cima da placa",
+   "texto": "Lâmpada de 12 V e 5 W.",
+   "pinos": [
+    "terra",
+    "mais"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "seta_diant_dir",
+   "nome": "Seta dianteira direita",
+   "onde": "Na frente, no lado direito",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "seta_diant_esq",
+   "nome": "Seta dianteira esquerda",
+   "onde": "Na frente, no lado esquerdo",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "seta_tras_dir",
+   "nome": "Seta traseira direita",
+   "onde": "Na traseira, no lado direito",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "seta_tras_esq",
+   "nome": "Seta traseira esquerda",
+   "onde": "Na traseira, no lado esquerdo",
+   "texto": "Lâmpada de 12 V e 10 W.",
+   "pinos": [
+    "mais",
+    "terra"
+   ],
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "rele_setas",
+   "nome": "Relé das setas",
+   "onde": "Debaixo do assento, na frente do módulo",
+   "texto": "Liga e desliga a corrente para as setas piscarem.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "estimado": true
+  },
+  {
+   "id": "buzina",
+   "nome": "Buzina",
+   "onde": "Na frente do quadro, embaixo do tanque",
+   "texto": "Toca quando recebe 12 V.",
+   "pinos": [
+    "mais",
+    "menos"
+   ],
+   "fonte": "p. 7-10, manual base, p. 4-42 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_freio_diant",
+   "nome": "Interruptor do freio dianteiro",
+   "onde": "Na alavanca do freio, no punho direito",
+   "texto": "Fecha o contato quando a alavanca é puxada.",
+   "pinos": [
+    "saida",
+    "entrada"
+   ],
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "interruptor_freio_tras",
+   "nome": "Interruptor do freio traseiro",
+   "onde": "Perto do pedal de freio, no lado direito",
+   "texto": "Fecha o contato quando o pedal é pisado.",
+   "pinos": [
+    "entrada",
+    "saida"
+   ],
+   "fonte": "p. 7-11, 7-12 e 7-14 e diagrama elétrico CG160ES (fim do suplemento)"
+  }
+ ],
+ "conectores": [
+  {
+   "id": "con_ecm",
+   "nome": "Conector do módulo, 33 vias",
+   "vias": 33,
+   "onde": "Encaixado no módulo",
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "ecm",
+   "linhas": [
+    [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    [
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ],
+    [
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33
+    ]
+   ],
+   "vista": "Visto do lado do módulo (p. 7-30)",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "ecm.1",
+     "fio": "f_ecm_mais"
+    },
+    {
+     "n": 2,
+     "pino": "ecm.2",
+     "fio": "f_ecm_lg"
+    },
+    {
+     "n": 3,
+     "pino": "ecm.3",
+     "fio": "f_o2_sinal_b"
+    },
+    {
+     "n": 4,
+     "pino": "ecm.4",
+     "fio": "f_eot_terra"
+    },
+    {
+     "n": 5,
+     "pino": "ecm.5",
+     "fio": "f_tp_sinal"
+    },
+    {
+     "n": 6,
+     "pino": "ecm.6",
+     "fio": "f_sensores_mais"
+    },
+    {
+     "n": 8,
+     "pino": "ecm.8",
+     "fio": "f_bomba_comando_b"
+    },
+    {
+     "n": 9,
+     "pino": "ecm.9",
+     "fio": "f_ecm_pg1"
+    },
+    {
+     "n": 10,
+     "pino": "ecm.10",
+     "fio": "f_ecm_pg2"
+    },
+    {
+     "n": 11,
+     "pino": "ecm.11",
+     "fio": "f_bobina_comando"
+    },
+    {
+     "n": 12,
+     "pino": "ecm.12",
+     "fio": "f_ckp_a"
+    },
+    {
+     "n": 13,
+     "pino": "ecm.13",
+     "fio": "f_chave_imov"
+    },
+    {
+     "n": 15,
+     "pino": "ecm.15",
+     "fio": "f_dlc_scs"
+    },
+    {
+     "n": 16,
+     "pino": "ecm.16",
+     "fio": "f_injetor_comando"
+    },
+    {
+     "n": 18,
+     "pino": "ecm.18",
+     "fio": "f_painel_injecao"
+    },
+    {
+     "n": 23,
+     "pino": "ecm.23",
+     "fio": "f_ckp_b"
+    },
+    {
+     "n": 24,
+     "pino": "ecm.24",
+     "fio": "f_eot_sinal"
+    },
+    {
+     "n": 26,
+     "pino": "ecm.26",
+     "fio": "f_inclinacao_sinal"
+    },
+    {
+     "n": 29,
+     "pino": "ecm.29",
+     "fio": "f_ecm_neutro"
+    },
+    {
+     "n": 30,
+     "pino": "ecm.30",
+     "fio": "f_dlc_dados"
+    },
+    {
+     "n": 31,
+     "pino": "ecm.31",
+     "fio": "f_tp_terra"
+    },
+    {
+     "n": 32,
+     "pino": "ecm.32",
+     "fio": "f_inclinacao_terra"
+    }
+   ]
+  },
+  {
+   "id": "con_painel",
+   "nome": "Conector do painel, 20 vias",
+   "vias": 20,
+   "onde": "Atrás do painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "painel",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "painel.vs_mais",
+     "fio": "f_vs_mais"
+    },
+    {
+     "n": 2,
+     "pino": "painel.velocidade",
+     "fio": "f_vs_sinal"
+    },
+    {
+     "n": 3,
+     "pino": "painel.neutro",
+     "fio": "f_painel_neutro"
+    },
+    {
+     "n": 7,
+     "pino": "painel.memoria",
+     "fio": "f_memoria_b"
+    },
+    {
+     "n": 8,
+     "pino": "painel.seta_dir",
+     "fio": "f_dir_painel"
+    },
+    {
+     "n": 9,
+     "pino": "painel.seta_esq",
+     "fio": "f_esq_painel"
+    },
+    {
+     "n": 10,
+     "pino": "painel.mais",
+     "fio": "f_pt_painel"
+    },
+    {
+     "n": 11,
+     "pino": "painel.nivel",
+     "fio": "f_nivel_sinal_b"
+    },
+    {
+     "n": 13,
+     "pino": "painel.terra",
+     "fio": "f_painel_terra"
+    },
+    {
+     "n": 15,
+     "pino": "painel.farol_alto",
+     "fio": "f_painel_alto"
+    },
+    {
+     "n": 16,
+     "pino": "painel.mil",
+     "fio": "f_painel_injecao"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho. O manual não numera estas vias"
+  },
+  {
+   "id": "con_rele_partida",
+   "nome": "Conector do relé de partida, 4 vias",
+   "vias": 4,
+   "onde": "No próprio relé de partida",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "rele_partida",
+   "cor": "vermelho",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "fusivel_principal.saida",
+     "fio": "f_bat_regulador"
+    },
+    {
+     "n": 2,
+     "pino": "fusivel_principal.saida_painel",
+     "fio": "f_memoria_a"
+    },
+    {
+     "n": 3,
+     "pino": "rele_partida.bobina_mais",
+     "fio": "f_partida_rele"
+    },
+    {
+     "n": 4,
+     "pino": "rele_partida.bobina_comando",
+     "fio": "f_rele_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho. Na via 1 entram dois fios vermelhos e na 4, dois verde-claro/vermelho"
+  },
+  {
+   "id": "con_fusiveis",
+   "nome": "Caixa de fusíveis, 4 fios",
+   "vias": 4,
+   "onde": "Em cima da bateria, atrás da tampa lateral esquerda",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "fusivel_painel.entrada",
+     "fio": "f_memoria_a"
+    },
+    {
+     "n": 2,
+     "pino": "fusivel_painel.saida",
+     "fio": "f_memoria_b"
+    },
+    {
+     "n": 3,
+     "pino": "fusivel_secundario.saida",
+     "fio": "f_pt_saida"
+    },
+    {
+     "n": 4,
+     "pino": "fusivel_secundario.entrada",
+     "fio": "f_chave_sai_b"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho. Na via 4 entram dois fios e na 3 também"
+  },
+  {
+   "id": "con_diodo",
+   "nome": "Conector do diodo, 2 vias",
+   "vias": 2,
+   "onde": "Junto da caixa de fusíveis",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "diodo",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "diodo.saida",
+     "fio": "f_diodo_sai"
+    },
+    {
+     "n": 2,
+     "pino": "diodo.entrada",
+     "fio": "f_rele_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho. Em cada via entram dois fios"
+  },
+  {
+   "id": "con_regulador",
+   "nome": "Conector do regulador, 4 vias",
+   "vias": 4,
+   "onde": "No próprio regulador",
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "regulador_retificador",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "regulador_retificador.terra",
+     "fio": "f_regulador_terra"
+    },
+    {
+     "n": 2,
+     "pino": "regulador_retificador.luzes",
+     "fio": "f_luz_saida"
+    },
+    {
+     "n": 3,
+     "pino": "regulador_retificador.carga",
+     "fio": "f_alternador_regulador"
+    },
+    {
+     "n": 4,
+     "pino": "regulador_retificador.bateria",
+     "fio": "f_bat_regulador"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_ignicao",
+   "nome": "Conector da chave, 4 vias",
+   "vias": 4,
+   "onde": "Atrás do farol, no lado direito",
+   "fonte": "p. 7-8, 7-34 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_chave_imov"
+    },
+    {
+     "n": 2,
+     "fio": "f_chave_sai_b"
+    },
+    {
+     "n": 3,
+     "fio": "f_bat_chave_a"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_guidao_dir",
+   "nome": "Conector do punho direito, 3 vias",
+   "vias": 3,
+   "onde": "Atrás do farol, no lado direito",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_pt_punho"
+    },
+    {
+     "n": 2,
+     "fio": "f_freio_diant"
+    },
+    {
+     "n": 3,
+     "fio": "f_partida_rele"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_guidao_esq",
+   "nome": "Conector do punho esquerdo, 9 vias",
+   "vias": 9,
+   "onde": "Atrás do farol, no lado esquerdo",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_rele_interruptor"
+    },
+    {
+     "n": 2,
+     "fio": "f_buzina_mais_b"
+    },
+    {
+     "n": 3,
+     "fio": "f_esq_saida"
+    },
+    {
+     "n": 4,
+     "fio": "f_farol_baixo"
+    },
+    {
+     "n": 5,
+     "fio": "f_luz_comutador"
+    },
+    {
+     "n": 6,
+     "fio": "f_farol_alto"
+    },
+    {
+     "n": 7,
+     "fio": "f_dir_saida"
+    },
+    {
+     "n": 8,
+     "fio": "f_embreagem_terra"
+    },
+    {
+     "n": 9,
+     "fio": "f_embreagem_a"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_buzina_punho",
+   "nome": "Terminal do botão da buzina, 1 via",
+   "vias": 1,
+   "onde": "Atrás do farol, no lado esquerdo, junto do conector do punho",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_pt_buzina"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_freio_diant",
+   "nome": "Terminais do freio dianteiro",
+   "vias": 2,
+   "onde": "Atrás do farol, no lado direito",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_freio_diant"
+    },
+    {
+     "n": 2,
+     "fio": "f_freio_diant_mais"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_farol",
+   "nome": "Conector do farol, 3 vias",
+   "vias": 3,
+   "onde": "Atrás do farol, no meio",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_farol_terra"
+    },
+    {
+     "n": 2,
+     "fio": "f_farol_baixo"
+    },
+    {
+     "n": 3,
+     "fio": "f_farol_alto"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho. Na via 3 entram dois fios azuis"
+  },
+  {
+   "id": "con_seta_diant_dir",
+   "nome": "Conector da seta dianteira direita, 2 vias",
+   "vias": 2,
+   "onde": "Atrás do farol, no meio",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "azul_claro",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_dir_frente"
+    },
+    {
+     "n": 2,
+     "fio": "f_seta_dd_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_seta_diant_esq",
+   "nome": "Conector da seta dianteira esquerda, 2 vias",
+   "vias": 2,
+   "onde": "Atrás do farol, no meio",
+   "fonte": "p. 7-8 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "laranja",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_seta_de_terra"
+    },
+    {
+     "n": 2,
+     "fio": "f_esq_frente"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_seta_tras_dir",
+   "nome": "Conector da seta traseira direita, 2 vias",
+   "vias": 2,
+   "onde": "Debaixo do assento, entre o módulo e o regulador",
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "azul_claro",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_dir_tras"
+    },
+    {
+     "n": 2,
+     "fio": "f_seta_td_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_seta_tras_esq",
+   "nome": "Conector da seta traseira esquerda, 2 vias",
+   "vias": 2,
+   "onde": "Debaixo do assento, entre o módulo e o regulador",
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "laranja",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_seta_te_terra"
+    },
+    {
+     "n": 2,
+     "fio": "f_esq_tras"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_lanterna",
+   "nome": "Conector da lanterna, 3 vias",
+   "vias": 3,
+   "onde": "Debaixo do assento, entre o módulo e o regulador",
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_lanterna_terra"
+    },
+    {
+     "n": 2,
+     "fio": "f_freio_lanterna"
+    },
+    {
+     "n": 3,
+     "fio": "f_luz_lanterna"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_placa",
+   "nome": "Conector da luz da placa, 2 vias",
+   "vias": 2,
+   "onde": "Debaixo do assento, entre o módulo e o regulador",
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_placa_terra"
+    },
+    {
+     "n": 2,
+     "fio": "f_luz_placa"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_rele_setas",
+   "nome": "Conector do relé das setas, 3 vias",
+   "vias": 3,
+   "onde": "No próprio relé",
+   "fonte": "manual base, p. 1-22 (desenho da Titan e da Fan) e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "rele_setas",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "rele_setas.entrada",
+     "fio": "f_pt_rele_setas"
+    },
+    {
+     "n": 2,
+     "pino": "rele_setas.saida",
+     "fio": "f_rele_interruptor"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_freio_tras",
+   "nome": "Conector do freio traseiro, 2 vias",
+   "vias": 2,
+   "onde": "No lado esquerdo, na frente da bateria, dentro de um protetor de borracha",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_pt_freio_tras"
+    },
+    {
+     "n": 2,
+     "fio": "f_freio_tras_b"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_neutro",
+   "nome": "Terminal do ponto morto, 1 via",
+   "vias": 1,
+   "onde": "No lado esquerdo, na frente da bateria, dentro de um protetor de borracha",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_diodo_sai"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_ckp",
+   "nome": "Conector do sensor de rotação, 3 vias",
+   "vias": 3,
+   "onde": "No lado esquerdo, na frente da bateria, dentro de um protetor de borracha",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_ckp_b"
+    },
+    {
+     "n": 3,
+     "fio": "f_ckp_a"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_alternador",
+   "nome": "Conector do alternador, 2 vias",
+   "vias": 2,
+   "onde": "No lado esquerdo, na frente da bateria, dentro de um protetor de borracha",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_alternador_regulador"
+    },
+    {
+     "n": 2,
+     "fio": "f_carga_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho. Na via 2 entram dois fios verdes"
+  },
+  {
+   "id": "con_vs",
+   "nome": "Conector do sensor de velocidade, 3 vias",
+   "vias": 3,
+   "onde": "No próprio sensor",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "sensor_vs",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "sensor_vs.terra",
+     "fio": "f_vs_terra"
+    },
+    {
+     "n": 2,
+     "pino": "sensor_vs.sinal",
+     "fio": "f_vs_sinal"
+    },
+    {
+     "n": 3,
+     "pino": "sensor_vs.mais",
+     "fio": "f_vs_mais"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_bomba",
+   "nome": "Conector da bomba e da boia, 5 vias",
+   "vias": 5,
+   "onde": "Embaixo do tanque, atrás",
+   "fonte": "p. 7-12 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_bomba_comando_b"
+    },
+    {
+     "n": 2,
+     "fio": "f_bomba_mais_a"
+    },
+    {
+     "n": 3,
+     "fio": "f_nivel_terra_b"
+    },
+    {
+     "n": 4,
+     "fio": "f_nivel_sinal_b"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_injetor",
+   "nome": "Conector do bico, 2 vias",
+   "vias": 2,
+   "onde": "No próprio bico",
+   "fonte": "p. 7-13 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "injetor",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "injetor.mais",
+     "fio": "f_injetor_mais"
+    },
+    {
+     "n": 2,
+     "pino": "injetor.comando",
+     "fio": "f_injetor_comando"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_tp",
+   "nome": "Conector do sensor do acelerador, 3 vias",
+   "vias": 3,
+   "onde": "No corpo do acelerador",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "sensor_tp",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "sensor_tp.tp",
+     "fio": "f_tp_sinal"
+    },
+    {
+     "n": 2,
+     "pino": "sensor_tp.alimentacao",
+     "fio": "f_tp_mais"
+    },
+    {
+     "n": 3,
+     "pino": "sensor_tp.terra",
+     "fio": "f_tp_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_o2",
+   "nome": "Conector do sensor de oxigênio, 1 via",
+   "vias": 1,
+   "onde": "Na frente, perto da buzina",
+   "fonte": "p. 7-10 e diagrama elétrico CG160ES (fim do suplemento)",
+   "pinos": [
+    {
+     "n": 1,
+     "fio": "f_o2_sinal_b"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_eot",
+   "nome": "Conector do sensor de temperatura, 2 vias",
+   "vias": 2,
+   "onde": "No próprio sensor",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "sensor_eot",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "sensor_eot.sinal",
+     "fio": "f_eot_sinal"
+    },
+    {
+     "n": 2,
+     "pino": "sensor_eot.terra",
+     "fio": "f_eot_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_inclinacao",
+   "nome": "Conector do sensor de inclinação, 3 vias",
+   "vias": 3,
+   "onde": "No próprio sensor, embaixo do tanque",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "sensor_inclinacao",
+   "cor": "preto",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "sensor_inclinacao.alimentacao",
+     "fio": "f_inclinacao_mais"
+    },
+    {
+     "n": 2,
+     "pino": "sensor_inclinacao.terra",
+     "fio": "f_inclinacao_terra"
+    },
+    {
+     "n": 3,
+     "pino": "sensor_inclinacao.sinal",
+     "fio": "f_inclinacao_sinal"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  },
+  {
+   "id": "con_dlc",
+   "nome": "Conector de diagnóstico, 4 vias",
+   "vias": 4,
+   "onde": "Em cima da bateria, atrás da tampa lateral esquerda",
+   "fonte": "p. 7-11 e diagrama elétrico CG160ES (fim do suplemento)",
+   "componente": "dlc",
+   "cor": "vermelho",
+   "pinos": [
+    {
+     "n": 1,
+     "pino": "dlc.mais",
+     "fio": "f_dlc_mais"
+    },
+    {
+     "n": 2,
+     "pino": "dlc.dados",
+     "fio": "f_dlc_dados"
+    },
+    {
+     "n": 3,
+     "pino": "dlc.scs",
+     "fio": "f_dlc_scs"
+    },
+    {
+     "n": 4,
+     "pino": "dlc.terra",
+     "fio": "f_dlc_terra"
+    }
+   ],
+   "nota": "Numeração nossa, na ordem do desenho do manual"
+  }
+ ],
+ "emendas": [
+  {
+   "id": "e_ptaz_1",
+   "nome": "Junção 1, preto/azul: energia da injeção",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_ptaz_3",
+   "nome": "Junção 3, preto/azul: módulo e bico",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_pt_p",
+   "nome": "Emenda preta dentro do punho direito",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_pt",
+   "nome": "Emenda preta, energia dos sinais",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_ac",
+   "nome": "Emenda azul-claro, setas da direita",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_lr",
+   "nome": "Emenda laranja, setas da esquerda",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_vdam",
+   "nome": "Emenda verde/amarelo dos freios",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_am",
+   "nome": "Emenda amarela, farol e lanterna",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_vd_painel",
+   "nome": "Emenda verde do painel e da boia",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_vd_ecm",
+   "nome": "Emenda verde do módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_vd_tras",
+   "nome": "Emenda verde da traseira",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_vd_frente",
+   "nome": "Emenda verde da frente",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_vdpt",
+   "nome": "Emenda verde/preto, módulo e diagnóstico",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "e_amvm",
+   "nome": "Emenda amarelo/vermelho dos sensores",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  }
+ ],
+ "fios": [
+  {
+   "id": "f_bat_rele",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "bateria.mais",
+   "para": "rele_partida.bateria",
+   "funcao": "Cabo grosso do positivo da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)",
+   "grosso": true
+  },
+  {
+   "id": "f_rele_motor",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "rele_partida.motor",
+   "para": "motor_partida.mais",
+   "funcao": "Cabo grosso do motor de partida",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)",
+   "grosso": true
+  },
+  {
+   "id": "f_bat_terra",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "bateria.menos",
+   "para": "terra_motor.cabo",
+   "funcao": "Cabo grosso do negativo da bateria, até o motor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)",
+   "grosso": true
+  },
+  {
+   "id": "f_memoria_a",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "fusivel_principal.saida_painel",
+   "para": "fusivel_painel.entrada",
+   "passa": [
+    "con_rele_partida",
+    "con_fusiveis"
+   ],
+   "funcao": "Energia da bateria, sempre ligada, para a memória do painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_memoria_b",
+   "cores": [
+    "vermelho",
+    "branco"
+   ],
+   "sigla": "VM/BR",
+   "de": "fusivel_painel.saida",
+   "para": "painel.memoria",
+   "passa": [
+    "con_fusiveis",
+    "con_painel"
+   ],
+   "funcao": "Mantém a memória do painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bat_regulador",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "fusivel_principal.saida",
+   "para": "regulador_retificador.bateria",
+   "passa": [
+    "con_rele_partida"
+   ],
+   "funcao": "Por ele a carga chega à bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bat_chave_a",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "fusivel_principal.saida",
+   "para": "con_ignicao.3",
+   "passa": [
+    "con_rele_partida"
+   ],
+   "funcao": "Energia da bateria até a chave",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bat_chave_b",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "con_ignicao.3",
+   "para": "interruptor_ignicao.bat1",
+   "funcao": "Do conector até a chave",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_chave_sai_a",
+   "cores": [
+    "vermelho",
+    "preto"
+   ],
+   "sigla": "VM/PT",
+   "de": "interruptor_ignicao.vo1",
+   "para": "con_ignicao.2",
+   "funcao": "Da chave até o conector. Depois dele o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_chave_sai_b",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "con_ignicao.2",
+   "para": "fusivel_secundario.entrada",
+   "passa": [
+    "con_fusiveis"
+   ],
+   "funcao": "Energia da chave até a caixa de fusíveis",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_chave_imov",
+   "cores": [
+    "rosa"
+   ],
+   "sigla": "RS",
+   "de": "interruptor_ignicao.imov",
+   "para": "ecm.13",
+   "passa": [
+    "con_ignicao"
+   ],
+   "funcao": "Liga a chave ao pino IMOV do módulo. O manual não explica para que serve",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ptaz_1",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "fusivel_secundario.entrada",
+   "para": "e_ptaz_1",
+   "passa": [
+    "con_fusiveis"
+   ],
+   "funcao": "Energia da injeção e da ignição. Não passa pelo fusível de 10 A",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ptaz_13",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "e_ptaz_3",
+   "funcao": "Liga as duas junções",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bomba_mais_a",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "con_bomba.2",
+   "funcao": "Alimenta a bomba. Depois do conector o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bomba_mais_b",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "con_bomba.2",
+   "para": "bomba_combustivel.mais",
+   "funcao": "Do conector até a bomba",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bobina_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "bobina.mais",
+   "funcao": "Alimenta a bobina",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dlc_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_1",
+   "para": "dlc.mais",
+   "funcao": "Alimenta o conector de diagnóstico",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ecm_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_3",
+   "para": "ecm.1",
+   "funcao": "Alimenta o módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_injetor_mais",
+   "cores": [
+    "preto",
+    "azul"
+   ],
+   "sigla": "PT/AZ",
+   "de": "e_ptaz_3",
+   "para": "injetor.mais",
+   "funcao": "Alimenta o bico",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_saida",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "fusivel_secundario.saida",
+   "para": "e_pt",
+   "passa": [
+    "con_fusiveis"
+   ],
+   "funcao": "Energia do painel, dos sinais e da partida",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_freio_tras",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "fusivel_secundario.saida",
+   "para": "con_freio_tras.1",
+   "passa": [
+    "con_fusiveis"
+   ],
+   "funcao": "Alimenta o interruptor do freio traseiro",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_freio_tras_b",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "con_freio_tras.1",
+   "para": "interruptor_freio_tras.entrada",
+   "funcao": "Fio do próprio interruptor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_rele_setas",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt",
+   "para": "rele_setas.entrada",
+   "funcao": "Alimenta o relé das setas",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_punho",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt",
+   "para": "e_pt_p",
+   "passa": [
+    "con_guidao_dir"
+   ],
+   "funcao": "Alimenta o botão de partida e o interruptor do freio dianteiro",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_partida_mais",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt_p",
+   "para": "interruptor_partida.bat",
+   "funcao": "Alimenta o botão de partida",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_freio_diant_mais",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt_p",
+   "para": "interruptor_freio_diant.entrada",
+   "passa": [
+    "con_freio_diant"
+   ],
+   "funcao": "Alimenta o interruptor do freio dianteiro",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_buzina",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt",
+   "para": "interruptor_buzina.bat",
+   "passa": [
+    "con_buzina_punho"
+   ],
+   "funcao": "Alimenta o botão da buzina",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_pt_painel",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "e_pt",
+   "para": "painel.mais",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "Alimenta o painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_partida_rele",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "interruptor_partida.st",
+   "para": "rele_partida.bobina_mais",
+   "passa": [
+    "con_guidao_dir",
+    "con_rele_partida"
+   ],
+   "funcao": "Do botão até o relé de partida",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_rele_terra",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "rele_partida.bobina_comando",
+   "para": "diodo.entrada",
+   "passa": [
+    "con_rele_partida"
+   ],
+   "funcao": "Volta da bobina do relé de partida",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ecm_neutro",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "ecm.29",
+   "para": "rele_partida.bobina_comando",
+   "passa": [
+    "con_rele_partida"
+   ],
+   "funcao": "Avisa o módulo que a moto está em ponto morto ou com a embreagem puxada",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_embreagem_a",
+   "cores": [
+    "verde_claro",
+    "vermelho"
+   ],
+   "sigla": "VC/VM",
+   "de": "diodo.entrada",
+   "para": "con_guidao_esq.9",
+   "funcao": "Linha do interruptor da embreagem. Depois do conector o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_embreagem_b",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "con_guidao_esq.9",
+   "para": "interruptor_embreagem.sinal",
+   "funcao": "Do conector até o interruptor da embreagem",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_embreagem_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "interruptor_embreagem.terra",
+   "para": "e_vd_frente",
+   "passa": [
+    "con_guidao_esq"
+   ],
+   "funcao": "Terra do interruptor da embreagem",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_diodo_sai",
+   "cores": [
+    "verde",
+    "vermelho"
+   ],
+   "sigla": "VD/VM",
+   "de": "diodo.saida",
+   "para": "interruptor_neutro.sinal",
+   "passa": [
+    "con_neutro"
+   ],
+   "funcao": "Do diodo até o interruptor do ponto morto",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_painel_neutro",
+   "cores": [
+    "verde",
+    "vermelho"
+   ],
+   "sigla": "VD/VM",
+   "de": "painel.neutro",
+   "para": "diodo.saida",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "O painel acende a luz do ponto morto por este fio",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_painel_vd_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_painel",
+   "para": "terra_chassi.t1",
+   "funcao": "Terra do painel, da boia e do sensor de velocidade",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_lg_terra",
+   "cores": [
+    "verde",
+    "preto"
+   ],
+   "sigla": "VD/PT",
+   "de": "e_vdpt",
+   "para": "terra_chassi.t1",
+   "funcao": "Terra dos circuitos internos do módulo e do diagnóstico",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_frente_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_frente",
+   "para": "terra_chassi.t2",
+   "funcao": "Terra do farol, das setas dianteiras e da embreagem",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ecm_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_ecm",
+   "para": "terra_chassi.t2",
+   "funcao": "Terra do módulo e da traseira",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_carga_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "alternador.terra",
+   "para": "terra_chassi.t3",
+   "passa": [
+    "con_alternador"
+   ],
+   "funcao": "Terra do alternador e do regulador",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_regulador_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "regulador_retificador.terra",
+   "para": "alternador.terra",
+   "passa": [
+    "con_alternador"
+   ],
+   "funcao": "Terra do regulador. Junta com o do alternador no conector",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_buzina_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "buzina.menos",
+   "para": "terra_chassi.t3",
+   "funcao": "Terra da buzina",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ecm_lg",
+   "cores": [
+    "verde",
+    "preto"
+   ],
+   "sigla": "VD/PT",
+   "de": "ecm.2",
+   "para": "e_vdpt",
+   "funcao": "Terra dos circuitos internos do módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dlc_terra",
+   "cores": [
+    "verde",
+    "preto"
+   ],
+   "sigla": "VD/PT",
+   "de": "dlc.terra",
+   "para": "e_vdpt",
+   "funcao": "Terra do conector de diagnóstico",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ecm_pg1",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "ecm.9",
+   "para": "e_vd_ecm",
+   "funcao": "Terra de força do módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ecm_pg2",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "ecm.10",
+   "para": "e_vd_ecm",
+   "funcao": "Terra de força do módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_traseira_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "e_vd_tras",
+   "para": "e_vd_ecm",
+   "funcao": "Leva o terra da traseira para o quadro",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_alternador_regulador",
+   "cores": [
+    "branco"
+   ],
+   "sigla": "BR",
+   "de": "alternador.carga",
+   "para": "regulador_retificador.carga",
+   "passa": [
+    "con_alternador"
+   ],
+   "funcao": "Corrente alternada do alternador",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dlc_scs",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "dlc.scs",
+   "para": "ecm.15",
+   "funcao": "Linha para ler os códigos de falha",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dlc_dados",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "dlc.dados",
+   "para": "ecm.30",
+   "funcao": "Conversa entre o módulo e o scanner",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bomba_comando_a",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "bomba_combustivel.comando",
+   "para": "con_bomba.1",
+   "funcao": "Da bomba até o conector. Depois dele o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bomba_comando_b",
+   "cores": [
+    "marrom"
+   ],
+   "sigla": "MR",
+   "de": "con_bomba.1",
+   "para": "ecm.8",
+   "funcao": "O módulo liga a bomba por este fio, fechando para o terra",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_injetor_comando",
+   "cores": [
+    "rosa",
+    "branco"
+   ],
+   "sigla": "RS/BR",
+   "de": "injetor.comando",
+   "para": "ecm.16",
+   "funcao": "O módulo abre o bico por este fio, fechando para o terra",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_bobina_comando",
+   "cores": [
+    "rosa",
+    "azul"
+   ],
+   "sigla": "RS/AZ",
+   "de": "bobina.comando",
+   "para": "ecm.11",
+   "funcao": "O módulo comanda a faísca por este fio",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_cabo_vela",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "bobina.alta",
+   "para": "vela.terminal",
+   "funcao": "Cabo de vela, alta tensão. A cor é estimada: o manual não diz.",
+   "fonte": "p. 7-12 e diagrama elétrico CG160ES (fim do suplemento)",
+   "cor_estimada": true
+  },
+  {
+   "id": "f_ckp_a",
+   "cores": [
+    "azul",
+    "amarelo"
+   ],
+   "sigla": "AZ/AM",
+   "de": "sensor_ckp.sinal_a",
+   "para": "ecm.12",
+   "passa": [
+    "con_ckp"
+   ],
+   "funcao": "Sinal do sensor de rotação",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_ckp_b",
+   "cores": [
+    "branco",
+    "amarelo"
+   ],
+   "sigla": "BR/AM",
+   "de": "sensor_ckp.sinal_b",
+   "para": "ecm.23",
+   "passa": [
+    "con_ckp"
+   ],
+   "funcao": "Outra ponta do sensor de rotação",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_sensores_mais",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "ecm.6",
+   "para": "e_amvm",
+   "funcao": "Os 5 V que o módulo manda para os sensores",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_inclinacao_mais",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "e_amvm",
+   "para": "sensor_inclinacao.alimentacao",
+   "funcao": "5 V do sensor de inclinação",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_inclinacao_sinal",
+   "cores": [
+    "vermelho",
+    "azul"
+   ],
+   "sigla": "VM/AZ",
+   "de": "sensor_inclinacao.sinal",
+   "para": "ecm.26",
+   "funcao": "Sinal da inclinação da moto",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_eot_sinal",
+   "cores": [
+    "amarelo",
+    "azul"
+   ],
+   "sigla": "AM/AZ",
+   "de": "sensor_eot.sinal",
+   "para": "ecm.24",
+   "funcao": "Sinal da temperatura do óleo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_tp_mais",
+   "cores": [
+    "amarelo",
+    "vermelho"
+   ],
+   "sigla": "AM/VM",
+   "de": "e_amvm",
+   "para": "sensor_tp.alimentacao",
+   "funcao": "5 V do sensor do acelerador",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_tp_sinal",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "sensor_tp.tp",
+   "para": "ecm.5",
+   "funcao": "Sinal do acelerador",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_tp_terra",
+   "cores": [
+    "verde",
+    "rosa"
+   ],
+   "sigla": "VD/RS",
+   "de": "sensor_tp.terra",
+   "para": "ecm.31",
+   "funcao": "Terra do sensor do acelerador, direto no módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_inclinacao_terra",
+   "cores": [
+    "verde",
+    "azul"
+   ],
+   "sigla": "VD/AZ",
+   "de": "sensor_inclinacao.terra",
+   "para": "ecm.32",
+   "funcao": "Terra do sensor de inclinação, direto no módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_eot_terra",
+   "cores": [
+    "verde",
+    "branco"
+   ],
+   "sigla": "VD/BR",
+   "de": "sensor_eot.terra",
+   "para": "ecm.4",
+   "funcao": "Terra do sensor de temperatura, direto no módulo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_o2_sinal_a",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "sensor_oxigenio.sinal",
+   "para": "con_o2.1",
+   "funcao": "Fio do próprio sensor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_o2_sinal_b",
+   "cores": [
+    "preto",
+    "branco"
+   ],
+   "sigla": "PT/BR",
+   "de": "con_o2.1",
+   "para": "ecm.3",
+   "funcao": "Sinal do sensor de oxigênio",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_painel_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "painel.terra",
+   "para": "e_vd_painel",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "Terra do painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_vs_mais",
+   "cores": [
+    "branco",
+    "verde"
+   ],
+   "sigla": "BR/VD",
+   "de": "painel.vs_mais",
+   "para": "sensor_vs.mais",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "O painel alimenta o sensor de velocidade por este fio",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_vs_sinal",
+   "cores": [
+    "rosa"
+   ],
+   "sigla": "RS",
+   "de": "sensor_vs.sinal",
+   "para": "painel.velocidade",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "Sinal da velocidade, direto para o painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_vs_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "sensor_vs.terra",
+   "para": "e_vd_painel",
+   "funcao": "Terra do sensor de velocidade",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_nivel_terra_a",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "sensor_nivel.terra",
+   "para": "con_bomba.3",
+   "funcao": "Da boia até o conector. Depois dele o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_nivel_terra_b",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "con_bomba.3",
+   "para": "e_vd_painel",
+   "funcao": "Terra da boia",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_nivel_sinal_a",
+   "cores": [
+    "vermelho"
+   ],
+   "sigla": "VM",
+   "de": "sensor_nivel.sinal",
+   "para": "con_bomba.4",
+   "funcao": "Da boia até o conector. Depois dele o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_nivel_sinal_b",
+   "cores": [
+    "amarelo",
+    "branco"
+   ],
+   "sigla": "AM/BR",
+   "de": "con_bomba.4",
+   "para": "painel.nivel",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "Diz ao painel quanto combustível tem",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_painel_injecao",
+   "cores": [
+    "branco",
+    "azul"
+   ],
+   "sigla": "BR/AZ",
+   "de": "ecm.18",
+   "para": "painel.mil",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "O módulo acende a luz da injeção",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_luz_saida",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "regulador_retificador.luzes",
+   "para": "e_am",
+   "funcao": "Saída das luzes, só com o motor funcionando",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_luz_comutador",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_am",
+   "para": "comutador_farol.hl",
+   "passa": [
+    "con_guidao_esq"
+   ],
+   "funcao": "Leva a corrente das luzes até o comutador",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_luz_lanterna",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_am",
+   "para": "lanterna.lanterna",
+   "passa": [
+    "con_lanterna"
+   ],
+   "funcao": "Acende a lanterna",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_luz_placa",
+   "cores": [
+    "amarelo"
+   ],
+   "sigla": "AM",
+   "de": "e_am",
+   "para": "luz_placa.mais",
+   "passa": [
+    "con_placa"
+   ],
+   "funcao": "Acende a luz da placa",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_farol_baixo",
+   "cores": [
+    "branco"
+   ],
+   "sigla": "BR",
+   "de": "comutador_farol.lo",
+   "para": "farol.baixo",
+   "passa": [
+    "con_guidao_esq",
+    "con_farol"
+   ],
+   "funcao": "Farol baixo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_farol_alto",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "comutador_farol.hi",
+   "para": "farol.alto",
+   "passa": [
+    "con_guidao_esq",
+    "con_farol"
+   ],
+   "funcao": "Farol alto",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_painel_alto",
+   "cores": [
+    "azul"
+   ],
+   "sigla": "AZ",
+   "de": "farol.alto",
+   "para": "painel.farol_alto",
+   "passa": [
+    "con_farol",
+    "con_painel"
+   ],
+   "funcao": "Acende a luz do farol alto no painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_farol_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "farol.terra",
+   "para": "e_vd_frente",
+   "passa": [
+    "con_farol"
+   ],
+   "funcao": "Terra do farol",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_lanterna_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "lanterna.terra",
+   "para": "e_vd_tras",
+   "passa": [
+    "con_lanterna"
+   ],
+   "funcao": "Terra da lanterna e do freio",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_placa_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "luz_placa.terra",
+   "para": "e_vd_tras",
+   "passa": [
+    "con_placa"
+   ],
+   "funcao": "Terra da luz da placa",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_seta_dd_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_diant_dir.terra",
+   "para": "e_vd_frente",
+   "passa": [
+    "con_seta_diant_dir"
+   ],
+   "funcao": "Terra da seta",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_seta_de_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_diant_esq.terra",
+   "para": "e_vd_frente",
+   "passa": [
+    "con_seta_diant_esq"
+   ],
+   "funcao": "Terra da seta",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_seta_td_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_tras_dir.terra",
+   "para": "e_vd_tras",
+   "passa": [
+    "con_seta_tras_dir"
+   ],
+   "funcao": "Terra da seta",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_seta_te_terra",
+   "cores": [
+    "verde"
+   ],
+   "sigla": "VD",
+   "de": "seta_tras_esq.terra",
+   "para": "e_vd_tras",
+   "passa": [
+    "con_seta_tras_esq"
+   ],
+   "funcao": "Terra da seta",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_rele_interruptor",
+   "cores": [
+    "cinza"
+   ],
+   "sigla": "CZ",
+   "de": "rele_setas.saida",
+   "para": "interruptor_setas.w",
+   "passa": [
+    "con_guidao_esq"
+   ],
+   "funcao": "Corrente que pisca",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dir_saida",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "interruptor_setas.r",
+   "para": "e_ac",
+   "passa": [
+    "con_guidao_esq"
+   ],
+   "funcao": "Lado direito",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dir_painel",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_ac",
+   "para": "painel.seta_dir",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "Acende a luz da seta no painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dir_frente",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_ac",
+   "para": "seta_diant_dir.mais",
+   "passa": [
+    "con_seta_diant_dir"
+   ],
+   "funcao": "Seta dianteira direita",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_dir_tras",
+   "cores": [
+    "azul_claro"
+   ],
+   "sigla": "AC",
+   "de": "e_ac",
+   "para": "seta_tras_dir.mais",
+   "passa": [
+    "con_seta_tras_dir"
+   ],
+   "funcao": "Seta traseira direita",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_esq_saida",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "interruptor_setas.l",
+   "para": "e_lr",
+   "passa": [
+    "con_guidao_esq"
+   ],
+   "funcao": "Lado esquerdo",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_esq_painel",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "e_lr",
+   "para": "painel.seta_esq",
+   "passa": [
+    "con_painel"
+   ],
+   "funcao": "Acende a luz da seta no painel",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_esq_frente",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "e_lr",
+   "para": "seta_diant_esq.mais",
+   "passa": [
+    "con_seta_diant_esq"
+   ],
+   "funcao": "Seta dianteira esquerda",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_esq_tras",
+   "cores": [
+    "laranja"
+   ],
+   "sigla": "LR",
+   "de": "e_lr",
+   "para": "seta_tras_esq.mais",
+   "passa": [
+    "con_seta_tras_esq"
+   ],
+   "funcao": "Seta traseira esquerda",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_buzina_mais_a",
+   "cores": [
+    "verde_claro"
+   ],
+   "sigla": "VC",
+   "de": "interruptor_buzina.ho",
+   "para": "con_guidao_esq.2",
+   "funcao": "Do botão até o conector. Depois dele o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_buzina_mais_b",
+   "cores": [
+    "preto",
+    "verde"
+   ],
+   "sigla": "PT/VD",
+   "de": "con_guidao_esq.2",
+   "para": "buzina.mais",
+   "funcao": "Leva a energia até a buzina",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_freio_diant",
+   "cores": [
+    "verde",
+    "amarelo"
+   ],
+   "sigla": "VD/AM",
+   "de": "interruptor_freio_diant.saida",
+   "para": "e_vdam",
+   "passa": [
+    "con_freio_diant",
+    "con_guidao_dir"
+   ],
+   "funcao": "Sinal do freio dianteiro",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_freio_tras_a",
+   "cores": [
+    "preto"
+   ],
+   "sigla": "PT",
+   "de": "interruptor_freio_tras.saida",
+   "para": "con_freio_tras.2",
+   "funcao": "Do interruptor até o conector. Depois dele o fio muda de cor",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_freio_tras_b",
+   "cores": [
+    "verde",
+    "amarelo"
+   ],
+   "sigla": "VD/AM",
+   "de": "con_freio_tras.2",
+   "para": "e_vdam",
+   "funcao": "Sinal do freio traseiro",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "f_freio_lanterna",
+   "cores": [
+    "verde",
+    "amarelo"
+   ],
+   "sigla": "VD/AM",
+   "de": "e_vdam",
+   "para": "lanterna.freio",
+   "passa": [
+    "con_lanterna"
+   ],
+   "funcao": "Acende a luz de freio",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  }
+ ],
+ "circuitos": [
+  {
+   "id": "partida",
+   "nome": "Partida elétrica",
+   "resumo": "O botão liga o relé, e o relé liga o motor de partida.",
+   "passos": [
+    {
+     "texto": "Com a chave ligada, a energia passa pelo fusível principal, pela chave e pelo fusível dos sinais. Ela espera no botão de partida.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "interruptor_partida"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_punho",
+       "sentido": 1
+      },
+      {
+       "id": "f_partida_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "A mesma chave alimenta o módulo e a bomba, pelos fios preto/azul.",
+     "acende": [
+      "ecm",
+      "bomba_combustivel"
+     ],
+     "fios": [
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_1",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_13",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_mais_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_mais_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_lg",
+       "sentido": 1
+      },
+      {
+       "id": "f_lg_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_pg1",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_pg2",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo liga a bomba, fechando o fio marrom para o terra.",
+     "acende": [
+      "bomba_combustivel",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_bomba_comando_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_comando_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Você aperta o botão e a energia chega à bobina do relé de partida.",
+     "acende": [
+      "interruptor_partida",
+      "rele_partida"
+     ],
+     "fios": [
+      {
+       "id": "f_partida_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_partida_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_rele_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Em ponto morto, a corrente volta pelo diodo e pelo interruptor do ponto morto.",
+     "acende": [
+      "diodo",
+      "interruptor_neutro"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_diodo_sai",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Com a moto engatada, a corrente só acha caminho se a embreagem estiver puxada.",
+     "acende": [
+      "interruptor_embreagem",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_embreagem_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_embreagem_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_embreagem_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O relé fecha e o cabo grosso leva a corrente até o motor de partida. A volta é pelo cabo negativo.",
+     "acende": [
+      "rele_partida",
+      "motor_partida",
+      "terra_motor",
+      "bateria"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_motor",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_terra",
+       "sentido": -1
+      }
+     ]
+    },
+    {
+     "texto": "O sensor de rotação avisa o módulo que o motor está girando.",
+     "acende": [
+      "sensor_ckp",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ckp_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_ckp_b",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo abre o bico, comanda a bobina, a vela solta a faísca e o motor pega.",
+     "acende": [
+      "injetor",
+      "bobina",
+      "ecm",
+      "vela"
+     ],
+     "fios": [
+      {
+       "id": "f_ptaz_13",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_comando",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_1",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_comando",
+       "sentido": 1
+      },
+      {
+       "id": "f_cabo_vela",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "carga",
+   "nome": "Carga",
+   "resumo": "O motor funcionando repõe a energia da bateria.",
+   "passos": [
+    {
+     "texto": "O motor gira o rotor em volta do estator, e o alternador gera corrente alternada.",
+     "acende": [
+      "alternador"
+     ],
+     "fios": [
+      {
+       "id": "f_alternador_regulador",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "O regulador aproveita metade da onda para carregar a bateria, em corrente contínua.",
+     "acende": [
+      "regulador_retificador"
+     ],
+     "fios": [
+      {
+       "id": "f_alternador_regulador",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "A carga passa pelo fusível principal, dentro do relé de partida, e chega à bateria.",
+     "acende": [
+      "regulador_retificador",
+      "fusivel_principal",
+      "rele_partida",
+      "bateria"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_regulador",
+       "sentido": -1
+      },
+      {
+       "id": "f_bat_rele",
+       "sentido": -1
+      }
+     ]
+    },
+    {
+     "texto": "Ela volta para o alternador pelo cabo negativo, pelo motor, pelo quadro e pelos fios verdes.",
+     "acende": [
+      "bateria",
+      "terra_motor",
+      "terra_chassi",
+      "alternador"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_carga_terra",
+       "sentido": -1
+      },
+      {
+       "id": "f_regulador_terra",
+       "sentido": -1
+      }
+     ]
+    },
+    {
+     "texto": "A mesma bobina do alternador acende o farol e a lanterna, por outra saída do regulador.",
+     "acende": [
+      "regulador_retificador"
+     ],
+     "fios": [
+      {
+       "id": "f_luz_saida",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ignicao",
+   "nome": "Ignição",
+   "resumo": "Solta a faísca na hora certa.",
+   "passos": [
+    {
+     "texto": "Com a chave ligada, a bobina recebe energia pelo fio preto/azul.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "bobina"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_1",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo recebe a mesma energia. Esta linha não passa pelo fusível de 10 A.",
+     "acende": [
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ptaz_1",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_13",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O sensor de rotação informa a posição do virabrequim.",
+     "acende": [
+      "sensor_ckp",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ckp_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_ckp_b",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo puxa a corrente da bobina para o terra e ela se carrega.",
+     "acende": [
+      "bobina",
+      "ecm",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_bobina_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_bobina_comando",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_pg1",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_pg2",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Quando o módulo corta essa corrente, a bobina gera alta tensão e a vela solta a faísca.",
+     "acende": [
+      "ecm",
+      "bobina",
+      "vela"
+     ],
+     "fios": [
+      {
+       "id": "f_cabo_vela",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "Com a chave desligada, ela junta a linha da injeção com o fio rosa, que vai ao pino IMOV do módulo.",
+     "acende": [
+      "interruptor_ignicao",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_chave_imov",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "injecao",
+   "nome": "Injeção",
+   "resumo": "Mede o motor e solta o combustível certo.",
+   "passos": [
+    {
+     "texto": "Com a chave ligada, a linha preto/azul alimenta a bomba, o módulo e o bico.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "bomba_combustivel",
+      "ecm",
+      "injetor"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_1",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_mais_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_mais_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_ptaz_13",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_mais",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo manda 5 V para o sensor do acelerador e para o de inclinação.",
+     "acende": [
+      "ecm",
+      "sensor_tp",
+      "sensor_inclinacao"
+     ],
+     "fios": [
+      {
+       "id": "f_sensores_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_tp_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_inclinacao_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_tp_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_inclinacao_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Os sensores respondem: rotação, acelerador, temperatura do óleo e inclinação.",
+     "acende": [
+      "sensor_ckp",
+      "sensor_tp",
+      "sensor_eot",
+      "sensor_inclinacao",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ckp_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_ckp_b",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_tp_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_eot_sinal",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_eot_terra",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_inclinacao_sinal",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O sensor de oxigênio manda o sinal da queima por um fio só. O terra dele é o próprio cabeçote.",
+     "acende": [
+      "sensor_oxigenio",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_o2_sinal_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_o2_sinal_b",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo liga a bomba, fechando o fio marrom para o terra.",
+     "acende": [
+      "bomba_combustivel",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_bomba_mais_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_comando_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bomba_comando_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O módulo abre o bico pelo tempo calculado, fechando o fio rosa/branco para o terra.",
+     "acende": [
+      "injetor",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_injetor_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_injetor_comando",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O conector de diagnóstico liga o scanner ao módulo.",
+     "acende": [
+      "dlc",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_ptaz_1",
+       "sentido": 1
+      },
+      {
+       "id": "f_dlc_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_dlc_dados",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_dlc_scs",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_dlc_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_lg_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "farol",
+   "nome": "Farol e lanterna",
+   "resumo": "O alternador acende as luzes, sem passar pela chave nem pela bateria.",
+   "passos": [
+    {
+     "texto": "Com o motor funcionando, o alternador manda corrente para o regulador, que segura a tensão das luzes.",
+     "acende": [
+      "alternador",
+      "regulador_retificador"
+     ],
+     "fios": [
+      {
+       "id": "f_alternador_regulador",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_luz_saida",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "A corrente segue pelo fio amarelo até o comutador do farol.",
+     "acende": [
+      "regulador_retificador",
+      "comutador_farol"
+     ],
+     "fios": [
+      {
+       "id": "f_luz_saida",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_luz_comutador",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "No farol baixo, ela sai pelo fio branco.",
+     "acende": [
+      "comutador_farol",
+      "farol",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_luz_comutador",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_farol_baixo",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_farol_terra",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "No farol alto, ela sai pelo fio azul, e a luz do painel acende junto.",
+     "acende": [
+      "comutador_farol",
+      "farol",
+      "painel",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_luz_comutador",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_farol_alto",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_farol_terra",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_painel_alto",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    },
+    {
+     "texto": "A lanterna e a luz da placa ficam no mesmo fio amarelo e acendem junto com o farol.",
+     "acende": [
+      "lanterna",
+      "luz_placa"
+     ],
+     "fios": [
+      {
+       "id": "f_luz_saida",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_luz_lanterna",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_lanterna_terra",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_ecm_terra",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_luz_placa",
+       "sentido": 1,
+       "alternada": true
+      },
+      {
+       "id": "f_placa_terra",
+       "sentido": 1,
+       "alternada": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "setas",
+   "nome": "Setas",
+   "resumo": "O relé corta e solta a corrente, e a luz pisca.",
+   "passos": [
+    {
+     "texto": "A energia da bateria passa pelos dois fusíveis e pela chave, e chega ao relé das setas.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "rele_setas"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_rele_setas",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O relé manda a corrente piscando pelo fio cinza até o interruptor.",
+     "acende": [
+      "rele_setas",
+      "interruptor_setas"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_interruptor",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Seta direita: a corrente segue pelo fio azul-claro até as duas lâmpadas da direita.",
+     "acende": [
+      "interruptor_setas",
+      "seta_diant_dir",
+      "seta_tras_dir"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_interruptor",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_dd_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_tras",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_td_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O mesmo fio acende o aviso no painel.",
+     "acende": [
+      "painel"
+     ],
+     "fios": [
+      {
+       "id": "f_dir_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_dir_painel",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Seta esquerda: o caminho é igual, pelo fio laranja.",
+     "acende": [
+      "interruptor_setas",
+      "seta_diant_esq",
+      "seta_tras_esq"
+     ],
+     "fios": [
+      {
+       "id": "f_rele_interruptor",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_frente",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_de_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_frente_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_tras",
+       "sentido": 1
+      },
+      {
+       "id": "f_seta_te_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O fio laranja também acende o aviso no painel.",
+     "acende": [
+      "painel"
+     ],
+     "fios": [
+      {
+       "id": "f_esq_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_esq_painel",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "buzina",
+   "nome": "Buzina",
+   "resumo": "O botão leva a energia até a buzina.",
+   "passos": [
+    {
+     "texto": "A energia da chave espera no botão da buzina.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "interruptor_buzina"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_buzina",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Com o botão apertado, ela segue até a buzina.",
+     "acende": [
+      "interruptor_buzina",
+      "buzina"
+     ],
+     "fios": [
+      {
+       "id": "f_buzina_mais_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_buzina_mais_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "A volta é pelo fio verde, até o terra do chassi.",
+     "acende": [
+      "buzina",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_buzina_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "freio",
+   "nome": "Luz de freio",
+   "resumo": "Qualquer um dos dois freios acende a luz.",
+   "passos": [
+    {
+     "texto": "A energia da chave chega aos dois interruptores de freio.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "interruptor_freio_diant",
+      "interruptor_freio_tras"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_punho",
+       "sentido": 1
+      },
+      {
+       "id": "f_freio_diant_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_freio_tras",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_freio_tras_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Ao frear, o interruptor manda a energia pelo fio verde/amarelo.",
+     "acende": [
+      "interruptor_freio_diant",
+      "interruptor_freio_tras"
+     ],
+     "fios": [
+      {
+       "id": "f_freio_diant",
+       "sentido": 1
+      },
+      {
+       "id": "f_freio_tras_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_freio_tras_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O filamento de 21 W da lanterna acende.",
+     "acende": [
+      "lanterna",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_freio_lanterna",
+       "sentido": 1
+      },
+      {
+       "id": "f_lanterna_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_traseira_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_terra",
+       "sentido": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "painel",
+   "nome": "Painel",
+   "resumo": "Mostra velocidade, combustível e avisos.",
+   "passos": [
+    {
+     "texto": "Mesmo com a chave desligada, um fio mantém a memória do painel.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "fusivel_painel",
+      "painel"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_memoria_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_memoria_b",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Com a chave ligada, a linha preta alimenta o painel.",
+     "acende": [
+      "bateria",
+      "rele_partida",
+      "fusivel_principal",
+      "interruptor_ignicao",
+      "fusivel_secundario",
+      "painel",
+      "terra_chassi"
+     ],
+     "fios": [
+      {
+       "id": "f_bat_rele",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_bat_chave_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_chave_sai_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_saida",
+       "sentido": 1
+      },
+      {
+       "id": "f_pt_painel",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_vd_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "O painel alimenta o sensor de velocidade e recebe o sinal dele.",
+     "acende": [
+      "sensor_vs",
+      "painel"
+     ],
+     "fios": [
+      {
+       "id": "f_vs_mais",
+       "sentido": 1
+      },
+      {
+       "id": "f_vs_terra",
+       "sentido": 1
+      },
+      {
+       "id": "f_vs_sinal",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "A boia muda de resistência e o painel mostra o nível.",
+     "acende": [
+      "sensor_nivel",
+      "painel"
+     ],
+     "fios": [
+      {
+       "id": "f_nivel_sinal_a",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_nivel_sinal_b",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_nivel_terra_a",
+       "sentido": 1
+      },
+      {
+       "id": "f_nivel_terra_b",
+       "sentido": 1
+      },
+      {
+       "id": "f_painel_vd_terra",
+       "sentido": 1
+      }
+     ]
+    },
+    {
+     "texto": "Em ponto morto, o interruptor fecha para o terra e a luz acende. O módulo recebe o mesmo aviso, através do diodo.",
+     "acende": [
+      "interruptor_neutro",
+      "diodo",
+      "painel",
+      "ecm"
+     ],
+     "fios": [
+      {
+       "id": "f_painel_neutro",
+       "sentido": 1
+      },
+      {
+       "id": "f_diodo_sai",
+       "sentido": 1
+      },
+      {
+       "id": "f_ecm_neutro",
+       "sentido": 1,
+       "sinal": true
+      },
+      {
+       "id": "f_rele_terra",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    },
+    {
+     "texto": "O módulo acende a luz da injeção.",
+     "acende": [
+      "ecm",
+      "painel"
+     ],
+     "fios": [
+      {
+       "id": "f_painel_injecao",
+       "sentido": 1,
+       "sinal": true
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "modulo": {
+  "componente": "ecm",
+  "pinos": [
+   {
+    "n": 1,
+    "conector": "con_ecm",
+    "fio": "f_ecm_mais",
+    "nome": "IGP",
+    "texto": "Recebe a energia da chave",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 2,
+    "conector": "con_ecm",
+    "fio": "f_ecm_lg",
+    "nome": "LG",
+    "texto": "Terra dos circuitos internos",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 3,
+    "conector": "con_ecm",
+    "fio": "f_o2_sinal_b",
+    "nome": "O2",
+    "texto": "Sinal do sensor de oxigênio",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 4,
+    "conector": "con_ecm",
+    "fio": "f_eot_terra",
+    "nome": "SG1",
+    "texto": "Terra do sensor de temperatura",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 5,
+    "conector": "con_ecm",
+    "fio": "f_tp_sinal",
+    "nome": "THL",
+    "texto": "Sinal do acelerador",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 6,
+    "conector": "con_ecm",
+    "fio": "f_sensores_mais",
+    "nome": "VCC",
+    "texto": "Manda 5 V para os sensores",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 7,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 8,
+    "conector": "con_ecm",
+    "fio": "f_bomba_comando_b",
+    "nome": "FFP",
+    "texto": "Liga a bomba de combustível",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 9,
+    "conector": "con_ecm",
+    "fio": "f_ecm_pg1",
+    "nome": "PG1",
+    "texto": "Terra de força",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 10,
+    "conector": "con_ecm",
+    "fio": "f_ecm_pg2",
+    "nome": "PG2",
+    "texto": "Terra de força",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 11,
+    "conector": "con_ecm",
+    "fio": "f_bobina_comando",
+    "nome": "IGPLS",
+    "texto": "Comanda a bobina de ignição",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 12,
+    "conector": "con_ecm",
+    "fio": "f_ckp_a",
+    "nome": "PCP",
+    "texto": "Sinal do sensor de rotação",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 13,
+    "conector": "con_ecm",
+    "fio": "f_chave_imov",
+    "nome": "IMOV",
+    "texto": "Ligado à chave. O manual não explica a função",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 14,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 15,
+    "conector": "con_ecm",
+    "fio": "f_dlc_scs",
+    "nome": "SCS",
+    "texto": "Leitura dos códigos de falha",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 16,
+    "conector": "con_ecm",
+    "fio": "f_injetor_comando",
+    "nome": "INJ",
+    "texto": "Abre o bico injetor",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 17,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 18,
+    "conector": "con_ecm",
+    "fio": "f_painel_injecao",
+    "nome": "FI IND",
+    "texto": "Acende a luz da injeção",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 19,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 20,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 21,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 22,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 23,
+    "conector": "con_ecm",
+    "fio": "f_ckp_b",
+    "nome": "PCM",
+    "texto": "Outra ponta do sensor de rotação",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 24,
+    "conector": "con_ecm",
+    "fio": "f_eot_sinal",
+    "nome": "TO",
+    "texto": "Sinal da temperatura do óleo",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 25,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 26,
+    "conector": "con_ecm",
+    "fio": "f_inclinacao_sinal",
+    "nome": "BA",
+    "texto": "Sinal do sensor de inclinação",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 27,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 28,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   },
+   {
+    "n": 29,
+    "conector": "con_ecm",
+    "fio": "f_ecm_neutro",
+    "nome": "NLSW",
+    "texto": "Aviso do ponto morto e da embreagem",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 30,
+    "conector": "con_ecm",
+    "fio": "f_dlc_dados",
+    "nome": "K-LINE",
+    "texto": "Conversa com o scanner",
+    "entra": true,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 31,
+    "conector": "con_ecm",
+    "fio": "f_tp_terra",
+    "nome": "SG2",
+    "texto": "Terra do sensor do acelerador",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 32,
+    "conector": "con_ecm",
+    "fio": "f_inclinacao_terra",
+    "nome": "SG3",
+    "texto": "Terra do sensor de inclinação",
+    "entra": false,
+    "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+   },
+   {
+    "n": 33,
+    "conector": "con_ecm",
+    "nome": "Sem uso",
+    "texto": "Nenhum fio neste pino"
+   }
+  ]
+ },
+ "testes": [
+  {
+   "id": "t_bateria",
+   "circuito": "carga",
+   "nome": "Tensão da bateria",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada"
+   ],
+   "vermelha": "bateria.mais",
+   "preta": "bateria.menos",
+   "esperado": "12,8 V ou mais, a 20 °C",
+   "min": 12.8,
+   "unidade": "V",
+   "porque": "Abaixo de 12,3 V, precisa carregar",
+   "fonte": "manual base, p. 1-10"
+  },
+  {
+   "id": "t_fuga",
+   "circuito": "carga",
+   "nome": "Fuga de corrente",
+   "escala": "Corrente (mA)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Cabo negativo solto da bateria",
+    "Começar pela escala mais alta"
+   ],
+   "vermelha": "terra_motor.cabo",
+   "preta": "bateria.menos",
+   "esperado": "No máximo 0,04 mA",
+   "max": 0.04,
+   "unidade": "mA",
+   "aviso": "Não ligue a chave durante este teste: queima o fusível do multímetro",
+   "fonte": "manual base, p. 1-10 e básico 5-49"
+  },
+  {
+   "id": "t_estator",
+   "circuito": "carga",
+   "nome": "Bobina do alternador",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Conector de 2 vias do alternador solto",
+    "Medir no lado do motor"
+   ],
+   "vermelha": "con_alternador.1",
+   "preta": "con_alternador.2",
+   "esperado": "0,2 a 1,2 Ω a 20 °C",
+   "min": 0.2,
+   "max": 1.2,
+   "unidade": "Ω",
+   "fonte": "manual base, p. 1-10 e básico 5-50"
+  },
+  {
+   "id": "t_tensao_carga",
+   "circuito": "carga",
+   "nome": "Tensão de carga",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Bateria boa",
+    "Motor quente",
+    "Farol alto ligado",
+    "Motor a 5.000 rpm"
+   ],
+   "vermelha": "bateria.mais",
+   "preta": "bateria.menos",
+   "esperado": "Mais que a bateria parada e menos de 15,5 V",
+   "max": 15.5,
+   "unidade": "V",
+   "porque": "Se não subir, a bateria não está carregando",
+   "fonte": "básico 5-50"
+  },
+  {
+   "id": "t_regulador_bateria",
+   "circuito": "carga",
+   "nome": "Fio da bateria no regulador",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Assento fora",
+    "Chave desligada",
+    "Conector do regulador solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_regulador.4",
+   "preta": "con_regulador.1",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_regulador_terra",
+   "circuito": "carga",
+   "nome": "Terra do regulador",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Assento fora",
+    "Chave desligada",
+    "Conector do regulador solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_regulador.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_fusivel_principal",
+   "circuito": "carga",
+   "nome": "Fusível principal",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Fusível fora do suporte"
+   ],
+   "vermelha": "fusivel_principal.entrada",
+   "preta": "fusivel_principal.saida",
+   "esperado": "Tem que apitar",
+   "porque": "São 15 A",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_fusivel_secundario",
+   "circuito": "painel",
+   "nome": "Fusível dos sinais",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Fusível fora do suporte"
+   ],
+   "vermelha": "fusivel_secundario.entrada",
+   "preta": "fusivel_secundario.saida",
+   "esperado": "Tem que apitar",
+   "porque": "São 10 A",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_fusivel_painel",
+   "circuito": "painel",
+   "nome": "Fusível da memória do painel",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Fusível fora do suporte"
+   ],
+   "vermelha": "fusivel_painel.entrada",
+   "preta": "fusivel_painel.saida",
+   "esperado": "Tem que apitar",
+   "porque": "São 10 A",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_partida_mais",
+   "circuito": "partida",
+   "nome": "Energia no relé de partida",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Conector do relé ligado",
+    "Chave ligada",
+    "Botão de partida apertado"
+   ],
+   "vermelha": "con_rele_partida.3",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "porque": "Só pode ter tensão com o botão apertado",
+   "fonte": "manual base, p. 4-29 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_partida_terra_neutro",
+   "circuito": "partida",
+   "nome": "Terra do relé, em ponto morto",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Conector do relé de partida solto",
+    "Medir no lado do chicote",
+    "Moto em ponto morto",
+    "Embreagem solta"
+   ],
+   "vermelha": "con_rele_partida.4",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que ter continuidade",
+   "porque": "Este caminho passa pelo diodo. O bipe de alguns multímetros não toca nele: aí use a escala de diodo",
+   "fonte": "manual base, p. 4-29 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_partida_terra_embreagem",
+   "circuito": "partida",
+   "nome": "Terra do relé, com a embreagem",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Conector do relé de partida solto",
+    "Medir no lado do chicote",
+    "Moto engatada",
+    "Alavanca da embreagem puxada"
+   ],
+   "vermelha": "con_rele_partida.4",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "manual base, p. 4-29 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_diodo",
+   "circuito": "partida",
+   "nome": "Diodo do ponto morto",
+   "escala": "Teste de diodo",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Diodo fora do conector"
+   ],
+   "vermelha": "diodo.entrada",
+   "preta": "diodo.saida",
+   "esperado": "Passa neste sentido. Com as pontas trocadas, não passa",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_botao_partida",
+   "circuito": "partida",
+   "nome": "Botão de partida",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector do punho direito solto",
+    "Medir no lado do botão",
+    "Botão apertado"
+   ],
+   "vermelha": "con_guidao_dir.1",
+   "preta": "con_guidao_dir.3",
+   "esperado": "Apita apertado. Não apita solto",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_embreagem",
+   "circuito": "partida",
+   "nome": "Interruptor da embreagem",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Chave desligada",
+    "Fios do interruptor soltos",
+    "Alavanca puxada"
+   ],
+   "vermelha": "interruptor_embreagem.sinal",
+   "preta": "interruptor_embreagem.terra",
+   "esperado": "Apita com a alavanca puxada. Não apita solta",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_chave",
+   "circuito": "ignicao",
+   "nome": "Chave de ignição",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Conector de 4 vias da chave solto",
+    "Medir no lado da chave",
+    "Chave ligada"
+   ],
+   "vermelha": "con_ignicao.3",
+   "preta": "con_ignicao.2",
+   "esperado": "Apita ligada. Não apita desligada",
+   "fio_vermelha": "f_bat_chave_b",
+   "fio_preta": "f_chave_sai_a",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_chave_imov",
+   "circuito": "ignicao",
+   "nome": "Chave desligada, fio rosa",
+   "escala": "Teste de diodo",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Conector de 4 vias da chave solto",
+    "Medir no lado da chave",
+    "Chave desligada"
+   ],
+   "vermelha": "con_ignicao.2",
+   "preta": "con_ignicao.1",
+   "esperado": "Passa num sentido só. Troque as pontas para conferir",
+   "fio_vermelha": "f_chave_sai_a",
+   "porque": "Se passar nos dois sentidos, a chave está com defeito",
+   "fonte": "p. 7-34 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_ecm_mais",
+   "circuito": "injecao",
+   "nome": "Alimentação do módulo",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Assento fora",
+    "Conector do módulo solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_ecm.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_ecm_terra_2",
+   "circuito": "injecao",
+   "nome": "Terra do módulo, pino 2",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Assento fora",
+    "Chave desligada",
+    "Conector do módulo solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_ecm.2",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_ecm_terra_9",
+   "circuito": "injecao",
+   "nome": "Terra do módulo, pino 9",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Assento fora",
+    "Chave desligada",
+    "Conector do módulo solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_ecm.9",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_ecm_terra_10",
+   "circuito": "injecao",
+   "nome": "Terra do módulo, pino 10",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Assento fora",
+    "Chave desligada",
+    "Conector do módulo solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_ecm.10",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "p. 7-30 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_ckp",
+   "circuito": "ignicao",
+   "nome": "Sensor de rotação",
+   "escala": "Tensão de pico (V), com adaptador de pico",
+   "preparo": [
+    "Assento fora",
+    "Moto em ponto morto",
+    "Chave ligada",
+    "Dar partida"
+   ],
+   "vermelha": "ecm.12",
+   "preta": "ecm.23",
+   "esperado": "0,7 V de pico ou mais",
+   "min": 0.7,
+   "unidade": "V",
+   "fonte": "manual base, p. 1-10 e básico 5-37"
+  },
+  {
+   "id": "t_bobina_inicial",
+   "circuito": "ignicao",
+   "nome": "Tensão inicial da bobina",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Tampa lateral direita fora",
+    "Fios da bobina ligados",
+    "Chave ligada"
+   ],
+   "vermelha": "bobina.comando",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "manual base, p. 4-27"
+  },
+  {
+   "id": "t_bobina_pico",
+   "circuito": "ignicao",
+   "nome": "Pico do primário da bobina",
+   "escala": "Tensão de pico (V), com adaptador de pico",
+   "preparo": [
+    "Tampa lateral direita fora",
+    "Fios da bobina ligados",
+    "Vela boa encaixada no cabo e aterrada no cabeçote",
+    "Moto em ponto morto",
+    "Chave ligada",
+    "Dar partida"
+   ],
+   "vermelha": "bobina.comando",
+   "preta": "terra_chassi.t1",
+   "esperado": "100 V de pico ou mais",
+   "min": 100,
+   "unidade": "V",
+   "aviso": "Alta tensão, dá choque: não encoste nas pontas",
+   "fonte": "manual base, p. 1-10 e 4-27"
+  },
+  {
+   "id": "t_bobina_mais",
+   "circuito": "ignicao",
+   "nome": "Alimentação da bobina",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Fios da bobina soltos",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "bobina.mais",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_injetor",
+   "circuito": "injecao",
+   "nome": "Resistência do bico",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Chave desligada",
+    "Conector do bico solto"
+   ],
+   "vermelha": "injetor.mais",
+   "preta": "injetor.comando",
+   "esperado": "11 a 13 Ω a 20 °C",
+   "min": 11,
+   "max": 13,
+   "unidade": "Ω",
+   "fonte": "manual base, p. 1-10 e 4-13"
+  },
+  {
+   "id": "t_eot",
+   "circuito": "injecao",
+   "nome": "Sensor de temperatura do óleo",
+   "escala": "Resistência (kΩ)",
+   "preparo": [
+    "Chave desligada",
+    "Motor frio",
+    "Conector do sensor solto"
+   ],
+   "vermelha": "sensor_eot.sinal",
+   "preta": "sensor_eot.terra",
+   "esperado": "2,5 a 2,8 kΩ a 20 °C",
+   "min": 2.5,
+   "max": 2.8,
+   "unidade": "kΩ",
+   "fonte": "manual base, p. 1-10"
+  },
+  {
+   "id": "t_injetor_mais",
+   "circuito": "injecao",
+   "nome": "Alimentação do bico",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Conector do bico solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_injetor.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_bomba_mais",
+   "circuito": "injecao",
+   "nome": "Alimentação da bomba",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Conector da bomba solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_bomba.2",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_nivel_cheio",
+   "circuito": "painel",
+   "nome": "Boia no alto (cheio)",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Chave desligada",
+    "Bomba fora do tanque"
+   ],
+   "vermelha": "sensor_nivel.sinal",
+   "preta": "sensor_nivel.terra",
+   "esperado": "7 a 9 Ω a 20 °C",
+   "min": 7,
+   "max": 9,
+   "unidade": "Ω",
+   "fonte": "manual base, p. 1-11 e 4-41"
+  },
+  {
+   "id": "t_nivel_vazio",
+   "circuito": "painel",
+   "nome": "Boia embaixo (vazio)",
+   "escala": "Resistência (Ω)",
+   "preparo": [
+    "Chave desligada",
+    "Bomba fora do tanque"
+   ],
+   "vermelha": "sensor_nivel.sinal",
+   "preta": "sensor_nivel.terra",
+   "esperado": "267 a 273 Ω a 20 °C",
+   "min": 267,
+   "max": 273,
+   "unidade": "Ω",
+   "fonte": "manual base, p. 1-11 e 4-41"
+  },
+  {
+   "id": "t_painel_memoria",
+   "circuito": "painel",
+   "nome": "Memória do painel",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Carenagem do farol fora",
+    "Chave desligada",
+    "Conector do painel solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_painel.7",
+   "preta": "con_painel.13",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_painel_mais",
+   "circuito": "painel",
+   "nome": "Alimentação do painel",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Carenagem do farol fora",
+    "Conector do painel solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_painel.10",
+   "preta": "con_painel.13",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_velocidade",
+   "circuito": "painel",
+   "nome": "Sinal do sensor de velocidade",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Conector do painel ligado",
+    "Roda traseira levantada, girando devagar com a mão",
+    "Chave ligada"
+   ],
+   "vermelha": "painel.velocidade",
+   "preta": "terra_chassi.t1",
+   "esperado": "A tensão sobe e desce enquanto a roda gira",
+   "fonte": "básico 5-75"
+  },
+  {
+   "id": "t_neutro",
+   "circuito": "painel",
+   "nome": "Interruptor do ponto morto",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Terminal do ponto morto solto, medir no lado do motor",
+    "Moto em ponto morto"
+   ],
+   "vermelha": "con_neutro.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Apita em ponto morto. Não apita engatada",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_farol_baixo",
+   "circuito": "farol",
+   "nome": "Comutador no farol baixo",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector do punho esquerdo solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_guidao_esq.5",
+   "preta": "con_guidao_esq.4",
+   "esperado": "Tem que apitar",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_farol_alto",
+   "circuito": "farol",
+   "nome": "Comutador no farol alto",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector do punho esquerdo solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_guidao_esq.5",
+   "preta": "con_guidao_esq.6",
+   "esperado": "Tem que apitar",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_farol_terra",
+   "circuito": "farol",
+   "nome": "Terra do farol",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector do farol solto",
+    "Medir no lado do chicote"
+   ],
+   "vermelha": "con_farol.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tem que apitar",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_seta_dir",
+   "circuito": "setas",
+   "nome": "Interruptor na seta direita",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector do punho esquerdo solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_guidao_esq.1",
+   "preta": "con_guidao_esq.7",
+   "esperado": "Tem que apitar",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_seta_esq",
+   "circuito": "setas",
+   "nome": "Interruptor na seta esquerda",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector do punho esquerdo solto",
+    "Medir no lado do interruptor"
+   ],
+   "vermelha": "con_guidao_esq.1",
+   "preta": "con_guidao_esq.3",
+   "esperado": "Tem que apitar",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_rele_setas_mais",
+   "circuito": "setas",
+   "nome": "Alimentação do relé das setas",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Assento fora",
+    "Conector do relé solto",
+    "Medir no lado do chicote",
+    "Chave ligada"
+   ],
+   "vermelha": "con_rele_setas.1",
+   "preta": "terra_chassi.t1",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_botao_buzina",
+   "circuito": "buzina",
+   "nome": "Botão da buzina",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Cobertura traseira do farol fora",
+    "Chave desligada",
+    "Conector e terminal do punho esquerdo soltos",
+    "Medir no lado do botão",
+    "Botão apertado"
+   ],
+   "vermelha": "con_buzina_punho.1",
+   "preta": "con_guidao_esq.2",
+   "esperado": "Apita apertado. Não apita solto",
+   "fio_preta": "f_buzina_mais_a",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_buzina_mais",
+   "circuito": "buzina",
+   "nome": "Energia na buzina",
+   "escala": "Tensão contínua (V)",
+   "preparo": [
+    "Chave ligada",
+    "Botão da buzina apertado"
+   ],
+   "vermelha": "buzina.mais",
+   "preta": "buzina.menos",
+   "esperado": "Tensão da bateria",
+   "fonte": "diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_freio_diant",
+   "circuito": "freio",
+   "nome": "Interruptor do freio dianteiro",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Chave desligada",
+    "Terminais do interruptor soltos",
+    "Alavanca do freio puxada"
+   ],
+   "vermelha": "interruptor_freio_diant.entrada",
+   "preta": "interruptor_freio_diant.saida",
+   "esperado": "Apita freando. Não apita solto",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  },
+  {
+   "id": "t_freio_tras",
+   "circuito": "freio",
+   "nome": "Interruptor do freio traseiro",
+   "escala": "Continuidade (bipe)",
+   "preparo": [
+    "Tampa lateral esquerda fora",
+    "Chave desligada",
+    "Conector do interruptor solto",
+    "Medir no lado do interruptor",
+    "Pedal do freio pisado"
+   ],
+   "vermelha": "con_freio_tras.1",
+   "preta": "con_freio_tras.2",
+   "esperado": "Apita freando. Não apita solto",
+   "fio_preta": "f_freio_tras_a",
+   "fonte": "básico 5-73 e diagrama elétrico CG160ES (fim do suplemento)"
+  }
+ ]
+}
