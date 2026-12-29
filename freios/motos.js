@@ -1,10 +1,10 @@
 /* As motos da área Freios e rodas. Cada uma tem uma pasta com modelo.js (o 3D) e pecas.js (peças, textos e medidas). carenagem = o id dela na área Carenagens; sem isso, a moto só existe aqui. previa:1 = ainda em conferência: abre só em localhost e não aparece na escolha. v e vp são escritos por ferramentas/junta.mjs. */
 window.MOTOS_FREIOS=[
-  {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'db8c201b',vp:'7cbf6b4a',vm:'90acd185'},
+  {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'db8c201b',vp:'6384b4bc',vm:'90acd185'},
   {id:'cg150-titan-2015',nome:'CG 150 Titan',anos:'2015',v:'39192840',vp:'a59ef40d',vm:'5166b60b'},
-  {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'48422e7a',vp:'7cdc6497',vm:'02dad9f0'},
+  {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'48422e7a',vp:'f29aa71f',vm:'02dad9f0'},
   {id:'cg160-titan-2022',nome:'CG 160 Titan',anos:'2022 a 2024',carenagem:'cg160-titan-2022',v:'4595c1c1',vp:'fd5a4c9b',vm:'71b608b2'},
-  {id:'cg160-titan-2025',nome:'CG 160 Titan',anos:'2025 e 2026',carenagem:'cg160-titan-2025',v:'664a1ded',vp:'d6d95faf',vm:'76eebb57'},
+  {id:'cg160-titan-2025',nome:'CG 160 Titan',anos:'2025 e 2026',carenagem:'cg160-titan-2025',v:'664a1ded',vp:'db11bfd4',vm:'76eebb57'},
   {id:'pop110-2016',nome:'Pop 110i',anos:'2016 a 2025',carenagem:'pop110-2016',v:'4fb4973e',vp:'b78330d6'},
   {id:'pop100-2013',nome:'Pop 100',anos:'2013 a 2015',carenagem:'pop100-2013',v:'b9a71cc5',vp:'ba783efc'},
   {id:'pop100-2007',nome:'Pop 100',anos:'2007 a 2012',carenagem:'pop100-2007',v:'427023ee',vp:'22bbc262'},
