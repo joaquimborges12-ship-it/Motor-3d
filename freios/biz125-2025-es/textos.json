@@ -111,7 +111,7 @@
     "texto": "Fecha o tubo em cima e aperta a mola. Não tem rosca: um anel trava segura ela. Para tirar, empurre a tampa para baixo e solte o anel, sem deixar ela pular."
    },
    "tubo": {
-    "dado": "26 mm de diâmetro"
+    "dado": "26 mm"
    }
   },
   "suspensao-traseira": {
@@ -184,7 +184,7 @@
   "roda-dianteira": {
    "passos": [
     "O eixo fica parado, preso nas bengalas.",
-    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os rolamentos deixam a roda girar em volta dele.",
     "Os raios levam o peso até o aro, e a câmara segura o ar dentro do pneu."
    ]
   },
@@ -257,7 +257,7 @@
     "r_corrente",
     "r_emenda_corrente"
    ],
-   "abaixo": 300
+   "abaixo": 250
   },
   "roda-dianteira/Pneu": {
    "sinal": "Barrinha na altura da borracha",

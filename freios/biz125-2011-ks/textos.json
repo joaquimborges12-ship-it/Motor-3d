@@ -198,7 +198,7 @@
   "roda-dianteira": {
    "passos": [
     "O eixo fica parado, preso nas bengalas.",
-    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os rolamentos deixam a roda girar em volta dele.",
     "O cubo gira a engrenagem do espelho, e ela gira o cabo do velocímetro.",
     "Os raios levam o peso até o aro, e a câmara segura o ar dentro do pneu."
    ]
@@ -292,7 +292,7 @@
     "r_corrente",
     "r_emenda_corrente"
    ],
-   "abaixo": 300
+   "abaixo": 250
   },
   "roda-dianteira/Pneu": {
    "sinal": "Barrinha na altura da borracha",
@@ -332,5 +332,6 @@
   }
  },
  "versao": "A KS foi feita só até 2012",
+ "versao_em": [],
  "nota_se": "confira o do ano da moto"
 }

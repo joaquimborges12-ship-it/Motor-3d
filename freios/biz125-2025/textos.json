@@ -132,7 +132,7 @@
     "texto": "Fecha o tubo em cima e aperta a mola. Não tem rosca: um anel trava segura ela. Para tirar, empurre a tampa para baixo e solte o anel, sem deixar ela pular."
    },
    "tubo": {
-    "dado": "26 mm de diâmetro"
+    "dado": "26 mm"
    }
   },
   "suspensao-traseira": {
@@ -268,7 +268,7 @@
     "r_corrente",
     "r_emenda_corrente"
    ],
-   "abaixo": 300
+   "abaixo": 250
   },
   "roda-dianteira/Pneu": {
    "sinal": "Barrinha na altura da borracha",
