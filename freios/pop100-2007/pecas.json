@@ -1,0 +1,1255 @@
+{
+ "moto": "Pop 100, de 2007 a 2012",
+ "aviso_anos": "A balança e o pedal do freio mudaram em 2009: aqui estão os de 2009 em diante. Na moto de 2007 ou 2008, confira a peça no balcão.",
+ "partes": [
+  {
+   "id": "freio_dianteiro",
+   "nome": "Freio dianteiro",
+   "resumo": "Tambor, sapatas, came e cabo",
+   "olha": [
+    0.75,
+    0.28,
+    -0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "manete",
+     "nome": "Manete do freio",
+     "malhas": [
+      "r_manete_d"
+     ],
+     "sai": [
+      505,
+      -560,
+      -500
+     ],
+     "ordem": 23,
+     "qtd": 1,
+     "dado": "10 a 30 mm",
+     "medida": "Folga: de 10 a 30 mm na ponta do manete",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-20",
+     "texto": "Puxa o cabo do freio da frente. Não freia a roda de trás.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "suporte_manete",
+     "nome": "Suporte do manete",
+     "malhas": [
+      "r_suporte_manete_d"
+     ],
+     "sai": [
+      430,
+      -560,
+      -500
+     ],
+     "ordem": 24,
+     "qtd": 1,
+     "texto": "Abraça o guidão. O manete gira num parafuso preso nele.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "cabo",
+     "nome": "Cabo do freio",
+     "malhas": [
+      "r_cabo_diant",
+      "r_terminal_cabo_diant",
+      "r_terminal_cabo_manete",
+      "r_ponta_cabo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Vai do manete até o braço do freio. Cabo desfiado, dobrado ou duro para correr tem de ser trocado.",
+     "grupo": "No guidão",
+     "caminho": [
+      [
+       1294,
+       204,
+       -49.6
+      ],
+      [
+       1245.8,
+       204,
+       -49.6
+      ],
+      [
+       1197.5,
+       204,
+       -49.6
+      ],
+      [
+       1149.5,
+       202.6,
+       -50.1
+      ],
+      [
+       1110.9,
+       227.4,
+       -63.4
+      ],
+      [
+       1077.7,
+       260.9,
+       -73.3
+      ],
+      [
+       1046.8,
+       297.4,
+       -78.5
+      ],
+      [
+       1026.5,
+       340.9,
+       -80.4
+      ],
+      [
+       1016.7,
+       388,
+       -79.3
+      ],
+      [
+       1011.6,
+       436,
+       -77.9
+      ],
+      [
+       1010.7,
+       484.2,
+       -76.9
+      ],
+      [
+       1011.9,
+       532.3,
+       -75.4
+      ],
+      [
+       1011.9,
+       580.5,
+       -72.6
+      ],
+      [
+       1012,
+       628.5,
+       -68.3
+      ],
+      [
+       1008.7,
+       676.2,
+       -62.6
+      ],
+      [
+       985.2,
+       715.5,
+       -52
+      ],
+      [
+       950.3,
+       746.3,
+       -39.8
+      ],
+      [
+       919.3,
+       778.2,
+       -21.7
+      ],
+      [
+       896.9,
+       812.6,
+       3.5
+      ],
+      [
+       882.5,
+       845.2,
+       35.9
+      ],
+      [
+       872.9,
+       876.5,
+       71.2
+      ],
+      [
+       866.3,
+       908.9,
+       106.3
+      ],
+      [
+       860.7,
+       941,
+       141.8
+      ],
+      [
+       853,
+       972,
+       178
+      ]
+     ],
+     "raio": 4.2,
+     "liga": [
+      "manete",
+      "braco"
+     ]
+    },
+    {
+     "id": "porca_regulagem",
+     "nome": "Porca de regulagem",
+     "malhas": [
+      "r_porca_regulagem_diant"
+     ],
+     "sai": [
+      70,
+      -20,
+      -440
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-20",
+     "texto": "Regula a folga do manete. Apertar diminui a folga. Depois, gire a roda: ela tem de rodar livre.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_conexao",
+     "nome": "Pino do braço",
+     "malhas": [
+      "r_pino_conexao_diant"
+     ],
+     "sai": [
+      0,
+      -45,
+      -440
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Fica na ponta do braço. O cabo passa por dentro dele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "mola_cabo",
+     "nome": "Mola do cabo",
+     "malhas": [
+      "r_mola_cabo_diant"
+     ],
+     "sai": [
+      0,
+      -40,
+      -440
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "texto": "Empurra o braço de volta e deixa o cabo sempre esticado.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sapatas",
+     "nome": "Sapatas de freio",
+     "malhas": [
+      "r_sapata1_diant",
+      "r_lona1_diant",
+      "r_sapata2_diant",
+      "r_lona2_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -170
+     ],
+     "ordem": 20,
+     "qtd": 2,
+     "codigo": "H0643-GCE-900",
+     "outros": "patins, lonas de freio",
+     "limite": "Seta do braço na marca do espelho, com o freio apertado",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-20",
+     "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. A mesma sapata serve na frente e atrás. Troque sempre as duas da mesma roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "molas_sapata",
+     "nome": "Molas das sapatas",
+     "malhas": [
+      "r_molas_sapata_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -215
+     ],
+     "ordem": 19,
+     "qtd": 2,
+     "texto": "Fecham as sapatas quando você solta o freio. Mola fraca deixa a lona raspando no tambor.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "came",
+     "nome": "Came do freio",
+     "malhas": [
+      "r_came_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -265
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "outros": "excêntrico, eixo do came",
+     "texto": "Eixo de ponta achatada. Quando o braço gira, ele abre as duas sapatas. Leva pouca graxa: se sobrar, ela suja a lona.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "espelho",
+     "nome": "Espelho do freio",
+     "malhas": [
+      "r_espelho_freio_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "outros": "flange, prato do freio",
+     "texto": "Tampa que segura as sapatas, o came e a engrenagem do velocímetro. Não gira: o encaixe dele prende na bengala.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "feltro",
+     "nome": "Vedação de feltro",
+     "malhas": [
+      "r_feltro_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -372
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "Anel que guarda a graxa do came e não deixa a poeira entrar.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno do braço",
+     "malhas": [
+      "r_mola_retorno_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -392
+     ],
+     "ordem": 15,
+     "qtd": 1,
+     "texto": "Puxa o braço de volta quando você solta o manete.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "placa_indicadora",
+     "nome": "Placa indicadora de desgaste",
+     "malhas": [
+      "r_placa_indicadora_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -414
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "outros": "seta do desgaste",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-20",
+     "texto": "Gira junto com o came. A seta dela mostra por fora quanto a lona já gastou, sem abrir o freio.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "braco",
+     "nome": "Braço do freio",
+     "malhas": [
+      "r_braco_freio_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -440
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "O cabo puxa a ponta dele, e ele gira o came. Encaixa no came pelas marcas: montado fora, o freio fica fraco.",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 12-6",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_braco",
+     "nome": "Parafuso do braço",
+     "malhas": [
+      "r_paraf_braco_freio_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -478
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "aperto": "10 N.m",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-9 a 1-13",
+     "texto": "Aperta o braço no came, com uma porca do outro lado.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "tambor",
+     "nome": "Tambor de freio",
+     "malhas": [
+      "r_tambor_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -85
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "dado": "110 mm",
+     "medida": "De 110,0 a 110,2 mm por dentro",
+     "limite": "111,0 mm por dentro",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-9",
+     "texto": "O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo da roda",
+     "malhas": [
+      "r_cubo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "O meio da roda da frente. O tambor vem preso dentro dele, e os raios prendem nas duas abas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "engrenagem_veloc",
+     "nome": "Engrenagem do velocímetro",
+     "malhas": [
+      "r_engrenagem_veloc",
+      "r_arruela_veloc"
+     ],
+     "sai": {
+      "r_engrenagem_veloc": [
+       0,
+       0,
+       -275
+      ],
+      "r_arruela_veloc": [
+       0,
+       0,
+       -250
+      ]
+     },
+     "ordem": 11,
+     "qtd": 1,
+     "texto": "O cubo gira ela, e ela gira o cabo do velocímetro. Leva graxa na montagem.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "retentor_espelho",
+     "nome": "Retentor de pó do espelho",
+     "malhas": [
+      "r_retentor_espelho"
+     ],
+     "sai": [
+      0,
+      0,
+      -225
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "texto": "Não deixa água e barro entrarem na engrenagem.",
+     "grupo": "Na roda"
+    }
+   ]
+  },
+  {
+   "id": "freio_traseiro",
+   "nome": "Freio traseiro",
+   "resumo": "Tambor, sapatas, came e vareta",
+   "olha": [
+    -0.75,
+    0.28,
+    0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "pedal",
+     "nome": "Pedal do freio",
+     "malhas": [
+      "r_pedal_freio"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 23,
+     "qtd": 1,
+     "codigo": "46500-GFP-B20 (2011 e 2012)",
+     "dado": "10 a 30 mm",
+     "medida": "Folga: de 10 a 30 mm na ponta do pedal",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-21",
+     "texto": "Puxa a vareta do freio de trás. Não freia a roda da frente.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "trava_pedal",
+     "nome": "Arruela e cupilha do pedal",
+     "malhas": [
+      "r_trava_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      620
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-22",
+     "texto": "Prendem o pedal no eixo. A cupilha é nova a cada montagem.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_pedal",
+     "nome": "Mola do pedal",
+     "malhas": [
+      "r_mola_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Puxa o pedal de volta para cima.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "eixo_pedal",
+     "nome": "Eixo do pedal",
+     "malhas": [
+      "r_eixo_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 24,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Faz parte do suporte do pedal. Leva graxa antes de montar.",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-22",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "vareta",
+     "nome": "Vareta do freio",
+     "malhas": [
+      "r_vareta"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "tirante do freio",
+     "texto": "Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "cupilha_vareta",
+     "nome": "Cupilha da vareta",
+     "malhas": [
+      "r_cupilha_vareta"
+     ],
+     "sai": [
+      0,
+      0,
+      600
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-22",
+     "texto": "Prende a vareta no pedal. É nova a cada montagem.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_vareta",
+     "nome": "Mola da vareta",
+     "malhas": [
+      "r_mola_vareta"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Empurra o braço de volta quando você solta o pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "porca_regulagem",
+     "nome": "Porca de regulagem",
+     "malhas": [
+      "r_porca_regulagem_tras"
+     ],
+     "sai": [
+      -55,
+      0,
+      560
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-21",
+     "texto": "Regula a folga do pedal. Apertar diminui a folga. Depois, gire a roda: ela tem de rodar livre.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_conexao",
+     "nome": "Pino do braço",
+     "malhas": [
+      "r_pino_conexao_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Fica na ponta do braço. A vareta passa por dentro dele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sapatas",
+     "nome": "Sapatas de freio",
+     "malhas": [
+      "r_sapata1_tras",
+      "r_lona1_tras",
+      "r_sapata2_tras",
+      "r_lona2_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      170
+     ],
+     "ordem": 20,
+     "qtd": 2,
+     "codigo": "H0643-GCE-900",
+     "outros": "patins, lonas de freio",
+     "limite": "Seta do braço na marca do espelho, com o freio apertado",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-21",
+     "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. A mesma sapata serve na frente e atrás. Troque sempre as duas da mesma roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "molas_sapata",
+     "nome": "Molas das sapatas",
+     "malhas": [
+      "r_molas_sapata_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      215
+     ],
+     "ordem": 19,
+     "qtd": 2,
+     "texto": "Fecham as sapatas quando você solta o freio. Mola fraca deixa a lona raspando no tambor.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "came",
+     "nome": "Came do freio",
+     "malhas": [
+      "r_came_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      265
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "outros": "excêntrico, eixo do came",
+     "texto": "Eixo de ponta achatada. Quando o braço gira, ele abre as duas sapatas. Leva pouca graxa: se sobrar, ela suja a lona.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "espelho",
+     "nome": "Espelho do freio",
+     "malhas": [
+      "r_espelho_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "outros": "flange, prato do freio",
+     "texto": "Tampa que segura as sapatas e o came. Não gira: o braço limitador prende ela na balança.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "feltro",
+     "nome": "Vedação de feltro",
+     "malhas": [
+      "r_feltro_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      372
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "Anel que guarda a graxa do came e não deixa a poeira entrar.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "placa_indicadora",
+     "nome": "Placa indicadora de desgaste",
+     "malhas": [
+      "r_placa_indicadora_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      414
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "outros": "seta do desgaste",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-21",
+     "texto": "Gira junto com o came. A seta dela mostra por fora quanto a lona já gastou, sem abrir o freio.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "braco",
+     "nome": "Braço do freio",
+     "malhas": [
+      "r_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      440
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "A vareta puxa a ponta dele, e ele gira o came. Encaixa no came pelas marcas: montado fora, o freio fica fraco.",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-5",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_braco",
+     "nome": "Parafuso do braço",
+     "malhas": [
+      "r_paraf_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      478
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "aperto": "10 N.m",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-9 a 1-13",
+     "texto": "Aperta o braço no came, com uma porca do outro lado.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "tambor",
+     "nome": "Tambor de freio",
+     "malhas": [
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      85
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "dado": "110 mm",
+     "medida": "De 110,0 a 110,2 mm por dentro",
+     "limite": "111,0 mm por dentro",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-10",
+     "texto": "O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo da roda",
+     "malhas": [
+      "r_cubo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "O meio da roda de trás. O tambor vem preso dentro dele, e os raios prendem nas duas abas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "braco_limitador",
+     "nome": "Braço limitador",
+     "malhas": [
+      "r_braco_limitador",
+      "r_borracha_limitador"
+     ],
+     "sai": {
+      "r_braco_limitador": [
+       0,
+       -45,
+       410
+      ],
+      "r_borracha_limitador": [
+       0,
+       -45,
+       372
+      ]
+     },
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Prende o espelho na balança e não deixa ele girar junto com a roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_limitador",
+     "nome": "Parafuso do braço limitador",
+     "malhas": [
+      "r_paraf_limitador",
+      "r_cupilha_limitador"
+     ],
+     "sai": {
+      "r_paraf_limitador": [
+       0,
+       -45,
+       470
+      ],
+      "r_cupilha_limitador": [
+       0,
+       -45,
+       510
+      ]
+     },
+     "ordem": 6,
+     "qtd": 1,
+     "aperto": "22 N.m",
+     "fonte": "Manual do proprietário Honda Pop 100 2015, página 6-26",
+     "texto": "A porca leva uma cupilha, que é nova a cada montagem. Sem ela, a porca pode soltar.",
+     "grupo": "Na roda"
+    }
+   ]
+  }
+ ],
+ "movimento": {
+  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos do manete, do pedal, do cabo e da vareta são aproximados: não escrever número na tela.",
+  "rodas": {
+   "d": [
+    1234,
+    278
+   ],
+   "t": [
+    0,
+    259
+   ]
+  },
+  "freio": {
+   "dianteiro": {
+    "tipo": "tambor",
+    "came": {
+     "malhas": [
+      "r_came_diant",
+      "r_placa_indicadora_diant",
+      "r_braco_freio_diant",
+      "r_paraf_braco_freio_diant"
+     ],
+     "pivo": [
+      1259.2,
+      310.3,
+      0
+     ],
+     "eixo": [
+      0,
+      0,
+      1
+     ],
+     "graus": -10.2
+    },
+    "sapatas": [
+     {
+      "malhas": [
+       "r_sapata1_diant",
+       "r_lona1_diant"
+      ],
+      "pivo": [
+       1208.1,
+       244.9,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": -0.92
+     },
+     {
+      "malhas": [
+       "r_sapata2_diant",
+       "r_lona2_diant"
+      ],
+      "pivo": [
+       1208.1,
+       244.9,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": 0.92
+     }
+    ]
+   },
+   "traseiro": {
+    "tipo": "tambor",
+    "came": {
+     "malhas": [
+      "r_came_tras",
+      "r_placa_indicadora_tras",
+      "r_braco_freio_tras",
+      "r_paraf_braco_freio_tras"
+     ],
+     "pivo": [
+      -37.2,
+      276.3,
+      0
+     ],
+     "eixo": [
+      0,
+      0,
+      1
+     ],
+     "graus": 10.2
+    },
+    "sapatas": [
+     {
+      "malhas": [
+       "r_sapata1_tras",
+       "r_lona1_tras"
+      ],
+      "pivo": [
+       38.1,
+       241.3,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": -0.92
+     },
+     {
+      "malhas": [
+       "r_sapata2_tras",
+       "r_lona2_tras"
+      ],
+      "pivo": [
+       38.1,
+       241.3,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": 0.92
+     }
+    ]
+   },
+   "manete": {
+    "malhas": [
+     "r_manete_d"
+    ],
+    "pivo": [
+     841.4,
+     1002,
+     213
+    ],
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": -12,
+    "cabo": {
+     "malhas": [
+      "r_ponta_cabo_diant",
+      "r_porca_regulagem_diant",
+      "r_pino_conexao_diant"
+     ],
+     "anda": [
+      -19.92,
+      0,
+      0
+     ]
+    }
+   },
+   "pedal": {
+    "malhas": [
+     "r_pedal_freio"
+    ],
+    "pivo": [
+     566,
+     150,
+     52
+    ],
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": -11,
+    "haste": {
+     "malhas": [
+      "r_vareta",
+      "r_mola_vareta",
+      "r_porca_regulagem_tras",
+      "r_cupilha_vareta",
+      "r_pino_conexao_tras"
+     ],
+     "anda": [
+      13.43,
+      0.44,
+      0
+     ]
+    }
+   },
+   "aciona": {
+    "manete": [
+     "dianteiro"
+    ],
+    "pedal": [
+     "traseiro"
+    ]
+   },
+   "vidro": [
+    "r_espelho_freio_diant",
+    "r_espelho_freio_tras"
+   ]
+  }
+ },
+ "troca": [
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Sapatas de freio",
+   "boa": [
+    "r_sapata1_diant",
+    "r_lona1_diant"
+   ],
+   "gasta": [
+    "r_sapata1_diant",
+    "r_lona1_diant__gasta"
+   ],
+   "aponta": [
+    1275,
+    246,
+    -24.7
+   ],
+   "olha": [
+    0.3,
+    0.45,
+    -1
+   ],
+   "limite": "Seta do braço na marca do espelho. O manual não dá espessura em milímetros.",
+   "medir": "Aperte o manete até o fim e olhe a seta por fora. Chegou na marca, abra o freio e troque as duas sapatas.",
+   "cliente": "Freio fraco, folga que volta logo depois de regular, ou barulho de ferro raspando.",
+   "junto": [
+    "As duas sapatas da mesma roda",
+    "Molas das sapatas, se estiverem fracas"
+   ],
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-20 e 12-6"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Seta do desgaste",
+   "boa": [
+    "r_espelho_freio_diant",
+    "r_braco_freio_diant",
+    "r_paraf_braco_freio_diant",
+    "r_placa_indicadora_diant"
+   ],
+   "gasta": [
+    "r_espelho_freio_diant",
+    "r_braco_freio_diant__gasta",
+    "r_paraf_braco_freio_diant__gasta",
+    "r_placa_indicadora_diant__gasta"
+   ],
+   "aponta": [
+    1249.5,
+    332.2,
+    -52.4
+   ],
+   "olha": [
+    0.15,
+    0.25,
+    -1
+   ],
+   "limite": "Seta alinhada com a marca do espelho, com o freio apertado.",
+   "medir": "Peça para alguém segurar o manete apertado e compare a seta com a marca em relevo.",
+   "cliente": "O manete fica cada vez mais longo.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-20"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Tambor de freio",
+   "boa": [
+    "r_tambor_diant"
+   ],
+   "gasta": [
+    "r_tambor_diant__gasta"
+   ],
+   "aponta": null,
+   "olha": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "limite": "111,0 mm por dentro (novo, 110,0 mm).",
+   "medir": "Paquímetro por dentro, em mais de um lugar. Se ainda está no limite, troque só as sapatas.",
+   "cliente": "Freio fraco mesmo com sapata nova, ou o manete pulsando.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-9 e 3-20"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Sapatas de freio",
+   "boa": [
+    "r_sapata1_tras",
+    "r_lona1_tras"
+   ],
+   "gasta": [
+    "r_sapata1_tras",
+    "r_lona1_tras__gasta"
+   ],
+   "aponta": [
+    22,
+    306.1,
+    24.7
+   ],
+   "olha": [
+    0.3,
+    0.45,
+    1
+   ],
+   "limite": "Seta do braço na marca do espelho. O manual não dá espessura em milímetros.",
+   "medir": "Aperte o pedal até o fim e olhe a seta por fora. Chegou na marca, abra o freio e troque as duas sapatas.",
+   "cliente": "Freio fraco, folga que volta logo depois de regular, ou barulho de ferro raspando.",
+   "junto": [
+    "As duas sapatas da mesma roda",
+    "Molas das sapatas, se estiverem fracas"
+   ],
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-21 e 13-5"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Seta do desgaste",
+   "boa": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_placa_indicadora_tras"
+   ],
+   "gasta": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras__gasta",
+    "r_paraf_braco_freio_tras__gasta",
+    "r_placa_indicadora_tras__gasta"
+   ],
+   "aponta": [
+    -36.3,
+    300.3,
+    55
+   ],
+   "olha": [
+    -0.15,
+    0.25,
+    1
+   ],
+   "limite": "Seta alinhada com a marca do espelho, com o freio apertado.",
+   "medir": "Peça para alguém segurar o pedal apertado e compare a seta com a marca em relevo.",
+   "cliente": "O pedal fica cada vez mais longo.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-21"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Tambor de freio",
+   "boa": [
+    "r_tambor_tras"
+   ],
+   "gasta": [
+    "r_tambor_tras__gasta"
+   ],
+   "aponta": null,
+   "olha": [
+    0.35,
+    0.25,
+    1
+   ],
+   "limite": "111,0 mm por dentro (novo, 110,0 mm).",
+   "medir": "Paquímetro por dentro, em mais de um lugar. Se ainda está no limite, troque só as sapatas.",
+   "cliente": "Freio fraco mesmo com sapata nova, ou o pedal pulsando.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-10 e 3-20"
+  }
+ ]
+}
