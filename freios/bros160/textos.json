@@ -34,8 +34,7 @@
     "aperto": "34 N·m, com arruelas novas"
    },
    "mangueira-cbs": {
-    "aperto": "34 N·m, com arruelas novas",
-    "codigo": ""
+    "aperto": "34 N·m, com arruelas novas"
    },
    "pino-pastilhas": {
     "texto": "Atravessa a pinça e segura as duas pastilhas. É só tirar ele para trocar as pastilhas. O anel de borracha é novo na montagem."
@@ -261,5 +260,31 @@
    }
   }
  },
- "dos_codigos": "Código do catálogo Honda, visto em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi."
+ "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi.",
+ "codigos": {
+  "freio-dianteiro/manete": "53175-KV2-900",
+  "freio-dianteiro/cilindro-mestre": "45510-KRE-K01",
+  "freio-dianteiro/disco": "45351-KRE-J10 (2018 e 2019)",
+  "freio-dianteiro/pastilha-dentro": "06455-KRE-K01",
+  "freio-dianteiro/pastilha-fora": "06455-KRE-K01",
+  "freio-traseiro/pedal": "46500-KRE-G30",
+  "freio-traseiro/cilindro-mestre": "43510-KRE-K01",
+  "freio-traseiro/pastilha-dentro": "06435-KRE-G31",
+  "freio-traseiro/pastilha-fora": "06435-KRE-G31",
+  "relacao/capa": "40510-MCG-000",
+  "suspensao-dianteira/tubo": "51410-KRE-851",
+  "suspensao-dianteira/guarda-po": "51490-KRM-852",
+  "suspensao-dianteira/retentor": "51490-KRM-852",
+  "suspensao-traseira/balanca": "52200-KRE-G30",
+  "roda-dianteira/aro": "44701-KRE-920",
+  "roda-dianteira/cubo": "44635-KRE-G00",
+  "roda-dianteira/rolamentos": "91055-KVS-F02",
+  "roda-dianteira/buchas": "44312-KRE-920 (esquerda)",
+  "roda-dianteira/eixo": "44301-KRE-900",
+  "roda-traseira/aro": "42701-KRE-G30",
+  "roda-traseira/cubo": "42635-KRE-G30",
+  "roda-traseira/rolamentos": "91051-KPS-732",
+  "roda-traseira/buchas": "42312-KPS-900",
+  "roda-traseira/eixo": "42301-KRE-G30"
+ }
 }
