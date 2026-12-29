@@ -7,7 +7,7 @@ import {certo,giro} from './tambor.mjs';
 import {fatia} from './pneu-fatia.mjs';
 import {doisAmortecedores} from './resto-pop.mjs';
 import {rodasRaio} from './rodas-raio.mjs';
-import {coroa125,limitador} from './traseira-125.mjs';
+import {coroa125,limitador,articulacao125} from './traseira-125.mjs';
 import {face,dens,ANG} from './corte.mjs';
 /* Titan 125: pneu da frente mais fino, com o eixo 8 mm mais baixo na linha do garfo */
 const E125=/^cg125/.test(process.argv[2]||'');
@@ -131,7 +131,7 @@ export function restoTitan(c){
   /* ================= Balança ================= */
   if(c.balanca)c.balanca(add);else{const m=J(),[px,py]=pivo,yb=x=>mix(T[1]+4,py,(x-60)/(px-60)),zt=x=>mix(95,86,x/px);
     for(const s of LD){m.junta(tubo([[54,yb(54),95*s],[150,yb(150),zt(150)*s],[300,yb(300),zt(300)*s],[px-10,yb(px-10),zt(px)*s]],q=>q<.06?12:15.5,{lados:36,passo:20}).move(([x,y,z])=>[x,y,s*(zt(x)+(s*z-zt(x))*.82)]));
-      m.junta(giro([px,py,84*s],[[15.2,-20],[20,-20],[20.8,-19],[20.8,19],[20,20],[15.2,20],[15.2,-20]],48));
+      m.junta(giro([px,py,84*s],c.c125?(f=>[[11.3,-20],[20,-20],[20.8,-19],[20.8,f-1],[20,f],[11.3,f],[11.3,-20]])(s<0?12:20):[[15.2,-20],[20,-20],[20.8,-19],[20.8,19],[20,20],[15.2,20],[15.2,-20]],48));
       const za=ZB*s,ras=contorno([[-26,-7.6],[16,-7.6],[20,0],[16,7.6],[-26,7.6],[-30,0]],3).map(([a,b])=>[T[0]+a,T[1]+b]);
       m.junta(chapa(contorno([[-46,16],[-20,22],[20,24],[64,27],[118,30],[150,22],[152,8],[120,-8],[70,-18],[26,-24],[0,-22],[-30,-17],[-46,-14]],4).map(([a,b])=>[T[0]+a,T[1]+b+(a>30?(a-30)*.143:0)]),[ras],Math.min(za-2.6*s,za+2.6*s),Math.max(za-2.6*s,za+2.6*s)));
       m.junta(placa(contorno([[-10.5,-13],[-10.5,15],[2.5,15],[2.5,-13]],2),-1.8,1.8,{ch:.6}).move(([w,b,a])=>[T[0]-46+a,T[1]+b,za+(w+3)*s]));
@@ -142,7 +142,7 @@ export function restoTitan(c){
     if(c.c125){/* duas abas soldadas embaixo do braço direito, onde prende o limitador */const [ex]=c.limita[1],yt=yb(ex);for(const z of [56,66.4])m.junta(placa(contorno([[ex-22,yt-2],[ex+22,yt-2],[ex+15,c.limita[1][1]-6],[ex,c.limita[1][1]-13],[ex-15,c.limita[1][1]-6]],4),z,z+3.6,{ch:.8}));m.junta(placa([[ex-20,yt-6,1],[ex+20,yt-6,1],[ex+20,yt-1,1],[ex-20,yt-1,1]],56,86,{ch:.6}))}
     else if(!c.disco2){/* orelha que entra no canal do espelho do freio */const g=8.2*TAU/360,q=(a,b)=>[T[0]+a*Math.cos(g)-b*Math.sin(g),T[1]+a*Math.sin(g)+b*Math.cos(g)];m.junta(placa(contorno([[104,-9],[130,-9],[132,-7],[132,7],[130,9],[104,9],[102,7],[102,-7]].map(p=>q(...p)),3),44,84,{ch:1.6}))}
     add('balanca','preto',m,36)}
-    {const [px,py]=pivo;for(const s of LD){const l=s>0?'_d':'_e';add('bucha_balanca'+l,'borracha',giro([px,py,84*s],[[10,-22],[13.4,-22],[15,-20.6],[15,20.6],[13.4,22],[10,22],[10,-22]],40));add('tubo_bucha_balanca'+l,'zinco',giro([px,py,84*s],[[7.3,-23],[9.9,-23],[9.9,23],[7.3,23],[7.3,-23]],32))}
+    {const [px,py]=pivo;if(c.c125)articulacao125(add,pivo,x=>mix(T[1]+4,py,(x-60)/(px-60)),CZ);else for(const s of LD){const l=s>0?'_d':'_e';add('bucha_balanca'+l,'borracha',giro([px,py,84*s],[[10,-22],[13.4,-22],[15,-20.6],[15,20.6],[13.4,22],[10,22],[10,-22]],40));add('tubo_bucha_balanca'+l,'zinco',giro([px,py,84*s],[[7.3,-23],[9.9,-23],[9.9,23],[7.3,23],[7.3,-23]],32))}
     add('eixo_balanca','zinco',J(cil([px,py,-112],[px,py,120],7,22),parafuso([px,py,-110],Ze,11,9)));add('porca_balanca','zinco',J(torno([px,py,108],Zd,[[7.1,0],[14,0],[14,1.4],[11,2]],28),torno([px,py,108],Zd,[[11,1.4],[11,11],[9.8,12.2],[7.1,12.2]],6)))}
   for(const s of LD){const l=s>0?'_d':'_e',za=(s>0?ZR:ZB)*s;
     if(c.caracol){/* regulador em caracol: chapa redonda que cresce aos poucos e apoia no pino da balança pelos dentes */

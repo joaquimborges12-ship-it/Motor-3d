@@ -38,7 +38,8 @@ MOTOS['cg150-titan-2004-ks']={...MOTOS['cg150-titan-2004'],corpo:()=>import('./c
 /* Titan 125, 2000 a 2004: moto branca, pneus, relação, cubo de trás e limitador próprios. LIM: onde o limitador prende na balança */
 {const LIM=[262,302],resto={...MOTOS['cg150-titan-2004'].resto,c125:true,DP:14,ELOS:116,PIN:[549,369.4],amort:[[222,652,134],[90,372,122]],am:{cega:'duas'},lD:23,lT:27,pneuD:{R:299,w:36},pneuT:{R:303,w:45},limita:[[LIMITA[0],303+LIMITA[1]],LIM]};
  const base={fichas:'./fichas-titan125.mjs',pneus:{diant:36/41,tras:45/51},raioPneu:{diant:299},capaFan:true};
- MOTOS['cg125-titan-2000']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_es()),freios:freiosTitan2004,freio:{ang:158,chapa125:true,fixa:[[581,-27],[664,-41]]},resto:{...resto,fixa:[[581,-27],[664,-41]]}};}
+ MOTOS['cg125-titan-2000']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_es()),freios:freiosTitan2004,freio:{ang:158,chapa125:true,fixa:[[581,-27],[664,-41]]},resto:{...resto,fixa:[[581,-27],[664,-41]]}};
+ MOTOS['cg125-titan-2000-ks']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_ks()),freios:freiosTitanKS,manetes:true,freio:{...MOTOS['cg150-titan-2004-ks'].freio,chapa125:true},resto:{...resto,veloc:false,tamborD:true,semOrelhas:true}};}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':id}.js`,import.meta.url)),corpo=await M.corpo?.();
 const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];

@@ -38,7 +38,7 @@ export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true,c125=
   const rasgo=(g,r0,r1,w)=>{const u=[Math.cos(g),Math.sin(g)],n=[-u[1],u[0]],l=[];for(let j=0;j<18;j++){const q=j/18*TAU,c=Math.cos(q),r=c>0?r1-w:r0+w;l.push([D[0]+u[0]*(r+w*c)+n[0]*w*Math.sin(q),D[1]+u[1]*(r+w*c)+n[1]*w*Math.sin(q)])}return l},
     janela=(g)=>{const l=[[79,-.19],[79,-.1],[79,0],[79,.1],[79,.19],[75,.235],[66,.21],[56,.12],[51.5,0],[56,-.12],[66,-.21],[75,-.235]].map(([r,a])=>pol(r,g+a));return contorno(l,2)};
   add('miolo_disco_diant','preto',chapa(circulo(D[0],D[1],86,110),[circulo(D[0],D[1],27,48),...Array.from({length:5},(_,i)=>[circulo(...pol(39,gp(i)),4.2,16),rasgo(gp(i)-.3,53,78,3.6),rasgo(gp(i)-.13,53,78,3.6),janela(gp(i)+.42),]).flat()],ZD-4.4,ZD+.8),30);
-  add('paraf_disco_diant','zinco',J(Array.from({length:5},(_,i)=>{const p=pol(39,gp(i));return J(allen([...p,ZD+.8],Zd,6.6),cil([...p,ZD+1],[...p,ZD-20],3.9,14))})),34);
+  add('paraf_disco_diant','zinco',J(Array.from({length:5},(_,i)=>{const p=pol(39,gp(i));return J(c125?J(torno([...p,ZD+.8],Zd,[[3.9,0],[7.2,0],[7.2,5.6],[6.4,6.4],[3.9,6.4]],6),cil([...p,ZD],[...p,ZD+10],3.9,16)):allen([...p,ZD+.8],Zd,6.6),cil([...p,ZD+1],[...p,ZD-20],3.9,14))})),34);
   /* ---------- Mangueiras da frente: a do manete e a do freio combinado ---------- */
   const ex=V(.72,0,-.7),o1=X(B.o1),o2=X(B.o2),mz=G(B.mz),para=k=>{const u=[-.12+k,1,-.05],c=u.reduce((a,x,i)=>a+x*ex[i],0);return uni(soma(u,ex,-c))},s1=para(0),s2=para(-.16);
   const c1=[soma(o1,s1,34),[1130,520,116],[1078,610,104],[1016,706,84],[972,804,76],[950,900,80],[945,985,98],[936,1062,132],soma(mz,[24,20,-4],1)],

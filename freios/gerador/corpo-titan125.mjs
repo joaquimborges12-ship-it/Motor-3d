@@ -1,12 +1,12 @@
 // Moto branca da Titan 125 de 2000 a 2004: a mesma forma da Fan 125 de 2008 (pesquisa de carenagens), já conferida na área Carenagens. Só a forma.
-import {placa,contorno,circulo,acabamento} from '../../carenagens/gerador/geo.mjs';
+import {placa,chapa,contorno,circulo,acabamento} from '../../carenagens/gerador/geo.mjs';
 import {le} from './le.mjs';
 import {corpo150_2014} from './corpo-titan150-2014.mjs';
 import {corpo150_2004} from './corpo-titan150-2004.mjs';
 /* ES: suporte de alumínio de cada lado, uma lâmina larga que sai do eixo da balança e termina na alça da pedaleira do garupa (foto lateral da ES, corrigida pela altura da câmera) */
 const sv=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
-function suporteES(s){const f=contorno([[512,438],[508,336],[494,318],[470,314],[380,338],[250,368],[214,388],[122,472],[118,486],[128,496],[148,494],[236,442],[380,438]],5),alca=contorno([[226,404],[140,480],[148,485],[240,426]],4),m=placa(f,122,132,{ch:2.4,passo:9,furos:[circulo(466,370,17,40),alca]});
-  m.move(([x,y,z])=>[x,y,s*(z+34*sv((330-x)/130))]);if(s<0)m.t=m.t.map(([a,b,c])=>[a,c,b]);return {id:'r_suporte_pedal'+(s>0?'_d':'_e'),...acabamento(m,34)}}
+function suporteES(s){const f=contorno([[512,438],[508,336],[494,318],[470,314],[380,338],[250,368],[214,388],[122,472],[118,486],[128,496],[148,494],[236,442],[380,438]],5),alca=contorno([[226,404],[140,480],[148,485],[240,426]],4),m=chapa(f,[circulo(466,370,17,40),alca],122,131);
+  m.junta(placa(contorno([[494,356],[380,362],[262,388],[226,410],[262,408],[380,392],[494,396]],5),127,136,{ch:3,passo:9}));m.move(([x,y,z])=>[x,y,s*(z+34*sv((330-x)/130))]);if(s<0)m.t=m.t.map(([a,b,c])=>[a,c,b]);return {id:'r_suporte_pedal'+(s>0?'_d':'_e'),...acabamento(m,34)}}
 /* da Fan para o quadro de medidas daqui: eixo da frente [1297,293] vai para [1318,299] e o de trás [0,305] para [0,303] */
 /* o que falta em x entra só do motor para a frente: a distância do pinhão à coroa fica a de 116 elos */
 const A=(x,y,z)=>[x+21.6*Math.max(0,x-560)/737,y-2+8*x/1297,z];
