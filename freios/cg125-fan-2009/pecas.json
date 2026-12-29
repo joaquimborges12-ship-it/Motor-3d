@@ -3358,7 +3358,7 @@
     -1
    ],
    "limite": "1.023,3 mm em 80 pinos (79 elos), com a corrente esticada (nova, 1.003,3 mm). Folga certa de 10 a 20 mm. Com 50 mm ou mais, ela pode estragar o quadro.",
-   "medir": "Tire a corrente, estique e meça 41 pinos, que são 40 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
+   "medir": "Tire a corrente, estique e meça 80 pinos, que são 79 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
    "cliente": "Barulho, movimento travado e folga que volta logo depois de regular.",
    "junto": [
     "Coroa",
@@ -3388,7 +3388,7 @@
     0.22
    ],
    "limite": "1,5 mm de sulco, no meio da banda.",
-   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "medir": "Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com 1,5 mm ou menos, troque.",
    "cliente": "A moto escorrega mais no molhado e na areia.",
    "junto": [
     "Câmara de ar"
@@ -3417,7 +3417,7 @@
     0.22
    ],
    "limite": "2,0 mm de sulco, no meio da banda.",
-   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "medir": "Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com 2,0 mm ou menos, troque.",
    "cliente": "A moto escorrega mais no molhado e na areia.",
    "junto": [
     "Câmara de ar"

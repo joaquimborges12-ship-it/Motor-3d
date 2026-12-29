@@ -12,6 +12,7 @@ import {restoTitan,D,T,F,FIXA,raiosDuplos,raiosSeis,raiosV,balanca25} from './ti
 import {freiosTitan150} from './titan150-freios.mjs';
 import {freiosTitan25,ZT} from './titan25-freios.mjs';
 import {freiosTitan2004} from './pinca-um-embolo.mjs';
+import {freiosFan25} from './fan25-freios.mjs';
 import {LIMITA} from './titan-freios.mjs';
 import {freiosTitanKS} from './tambor-dianteiro-titan.mjs';
 const id=process.argv[2];
@@ -56,6 +57,9 @@ MOTOS['cg150-titan-2004-ks']={...MOTOS['cg150-titan-2004'],corpo:()=>import('./c
  MOTOS['cg160-start-2016-semcbs']={...ks,casa:'cg160-start-2016',ano:2016,freio:{...cabo,semVeloc:true},resto:{...rs,sff:false}};
  MOTOS['cg160-start-2016']={...ks,casa:'cg160-start-2016',ano:2020,freio:{...cabo,semVeloc:true,dois,equaliza:true},resto:{...rs,sff:'d'}};
  MOTOS['cg160-start-2022']={...MOTOS['cg160-start-2016'],casa:'cg160-start-2022',ano:2022,resto:{...rs,sff:'d',am:{corCorpo:'preto'}}}}
+/* Fan e Start de 2025 e 2026: disco com pinça de um êmbolo, tambor atrás, balança de perfil retangular e regulador em caracol */
+{const amort=[[203,685,134],[92,372,122]],PIN=[554,372.6],m=c=>({casa:c,ano:2025,fichas:'./fichas-fan-start.mjs',freios:freiosFan25,sai:/^r_(reservatorio|suporte_pedal_freio)/,resto:{PIN,amort,corCanela:'preto',caracol:true,balanca:balanca25(466,370,88,88,amort,true)}});
+ MOTOS['cg160-fan-2025']=m('cg160-fan-2025');MOTOS['cg160-start-2025']=m('cg160-start-2025')}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':M.casa||id}.js`,import.meta.url)),corpo=await M.corpo?.();
 const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];

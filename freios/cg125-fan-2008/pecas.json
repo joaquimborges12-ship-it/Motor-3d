@@ -3434,7 +3434,7 @@
     -1
    ],
    "limite": "Rolete solto, elo duro ou enferrujado. Folga certa de 10 a 20 mm.",
-   "medir": "Tire a corrente, estique e meça 41 pinos, que são 40 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
+   "medir": "Gire a roda no ar e olhe a corrente inteira: rolete solto, elo duro ou ferrugem. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
    "cliente": "Barulho, movimento travado e folga que volta logo depois de regular.",
    "junto": [
     "Coroa",

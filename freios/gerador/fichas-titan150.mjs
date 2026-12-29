@@ -140,7 +140,7 @@ export const de2004={...de2011,moto:'CG 150 Titan ESD, de 2004 a 2010',anos:[200
    'Disco de freio':{limite:'3,5 mm de espessura (novo, de 3,8 a 4,2 mm). Também com trinca, risco fundo ou empeno acima de 0,10 mm.',fonte:MC+'1-9 e 14-6'},'Sapatas de freio':{fonte:MC+'3-18 e 13-12'},'Seta do desgaste':{fonte:MC+'3-18'},'Tambor de freio':{limite:'131,0 mm por dentro (novo, de 130,0 a 130,3 mm).',fonte:MC+'1-9'},
    Corrente:{limite:'511 mm em 41 pinos, com a corrente esticada (nova, 508 mm). De 2004 a 2008, folga certa de 20 a 30 mm; 50 mm ou mais pode danificar o quadro.',medir:'Tire a corrente, estique e meça 41 pinos, que são 40 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.',fonte:MC+'3-14 e 3-15'},
    Bengala:{limite:'Mola: 458 mm de comprimento livre (nova, 468 mm).',medir:'Meça a mola fora da bengala, deitada e sem carga. Óleo escorrendo no tubo é retentor vazando.',fonte:MC+'1-9'}};
-  for(const t of l){if(o[t.nome])Object.assign(t,o[t.nome]);if(t.nome==='Pneu')Object.assign(t,{limite:(t.parte==='roda_dianteira'?'1,5':'2,0')+' mm de sulco, no meio da banda.',fonte:MC+'1-9'})}}};
+  for(const t of l){if(o[t.nome])Object.assign(t,o[t.nome]);if(t.nome==='Pneu')Object.assign(t,{limite:(t.parte==='roda_dianteira'?'1,5':'2,0')+' mm de sulco, no meio da banda.',medir:'Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com '+(t.parte==='roda_dianteira'?'1,5':'2,0')+' mm ou menos, troque.',fonte:MC+'1-9'})}}};
 inclui('cg150-titan-2004',comRaios(de2004,'H4460-KRM-860',true));
 /* ================= 2004 a 2010, KS e ES: tambor na frente, puxado por cabo ================= */
 export const deKS=(base,o)=>({...base,moto:o.moto,anos:o.anos,aviso:o.aviso,pastilhas:[],

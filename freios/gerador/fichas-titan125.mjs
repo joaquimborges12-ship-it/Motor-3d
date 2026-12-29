@@ -77,7 +77,7 @@ const de125={...de2004,moto:'CG 125 Titan ES, de 2000 a 2004',anos:[2000,2004],d
  troca(l,r,x){de2004.troca(l,r,x);const o={Pastilhas:{fonte:M+'3-16 e 14-1'},'Disco de freio':{limite:'3,0 mm de espessura (novo, 4,0 mm). Também com trinca, risco fundo ou empeno acima de 0,30 mm.',junto:['Porcas do disco, que são novas na montagem'],fonte:M+'14-1 e 14-7'},
    'Sapatas de freio':{fonte:M+'13-1'},'Seta do desgaste':{fonte:M+'13-1 e 13-8 a 13-10'},'Tambor de freio':{limite:'131,0 mm por dentro (novo, 130,0 mm).',fonte:M+'13-1'},
    Corrente:{limite:'511 mm em 41 pinos, com a corrente esticada (nova, 508 mm). Folga certa de 10 a 20 mm.',fonte:M+'3-13 e 3-14'},Bengala:{limite:'Mola: 457,2 mm de comprimento livre (nova, 461 mm).',fonte:M+'12-1'}};
-  for(const t of l){if(o[t.nome])Object.assign(t,o[t.nome]);if(t.nome==='Pneu')Object.assign(t,{limite:TWI+'.',fonte:M+'3-20 e '+(t.parte===RD?'12-1':'13-1')});if(/CG 150|CG 160|carburada/.test(t.fonte))throw new Error('fonte da 150 em '+t.nome)}},
+  for(const t of l){if(o[t.nome])Object.assign(t,o[t.nome]);if(t.nome==='Pneu')Object.assign(t,{limite:TWI+'.',medir:'Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.',fonte:M+'3-20 e '+(t.parte===RD?'12-1':'13-1')});if(/CG 150|CG 160|carburada/.test(t.fonte))throw new Error('fonte da 150 em '+t.nome)}},
  movimento:mov};
 inclui('cg125-titan-2000',comRaios(de125,undefined,true));
 /* ================= KS: tambor na frente, puxado por cabo ================= */
