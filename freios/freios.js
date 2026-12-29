@@ -7,8 +7,11 @@ if(!moto)return location.replace('../index.html?area=freios');
 const painel=$('#painel'),palco=$('#palco'),regua=$('#regua'),puxa=regua.querySelector('input'),numeros=$('#numeros'),riscos=numeros.querySelector('svg'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#nome-moto').textContent='Freios e rodas da '+moto.nome+', '+moto.anos;document.title='Freios e rodas da '+moto.nome;
-{const e=$('#moto-aberta'),n=document.createElement('span'),v=document.createElement('i'),a=document.createElement('small');v.textContent=', ';a.textContent=moto.anos;n.append(moto.nome,v,a);e.append(n)}
-const cena=criaCena({tela:$('#tela'),palco,aoTocar:k=>{const [p,q]=alvo();if(!k||cena.est.modo!=='pecas')return;vai(p?p+(q===k?'':'/'+k):k)},aoMexer:parou=>{poeSinal();parou?poeNumeros():numeros.classList.add('some')}});
+{const e=$('#moto-aberta'),n=document.createElement('span'),v=document.createElement('i'),a=document.createElement('small');v.textContent=', ';a.textContent=moto.anos;n.append(moto.nome,v,a);
+/* Com mais de uma moto, o nome em cima vira o botão de troca, como nas outras áreas */
+if(freiosEmOrdem().length<2)e.append(n);else{const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.append(n);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome+', '+moto.anos);e.replaceWith(b);cartoesDosFreios($('#troca .fila'),{atual:moto});
+  b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}}
+const cena=criaCena({tela:$('#tela'),palco,aoTocar:k=>{const [p,q]=alvo();if(!k||cena.est.modo!=='pecas')return;vai(p?p+(q===k?'':'/'+k):k)},aoMexer:parou=>{poeSinal();if(cena.mov.est?.mostra!=null){const g=comandos.querySelector('.guidao input');if(g)g.value=cena.mov.est.vira*1000}parou?poeNumeros():numeros.classList.add('some')}});
 window.freios=cena;
 let D=null,anterior=null,daFicha=false;
 const alvo=()=>decodeURIComponent(location.hash.slice(1)).split('/'),parteDe=k=>D.partes.find(p=>p.id===k);
@@ -37,7 +40,9 @@ function telaFunciona(p){const t=D.funcionando?.[p.id]||{};painel.innerHTML=`${c
 const cabeca=(p,esta,de)=>`<button type="button" class="volta"${de?` data-ficha="${de.id}"`:''}>${SETA}${esc(de?.nome||'Moto inteira')}</button><h2>${esc(p.nome)}</h2>${/^freio/.test(p.id)?versao(true):''}${abas(p,esta)}`;
 const comandos=$('#comandos'),NOMES={manete:'Manete',pedal:'Pedal'};
 function poeComandos(p){comandos.hidden=!p;comandos.classList.remove('perto');if(!p)return;const f=p.funciona;
-  comandos.innerHTML=f.tipo==='freio'?`<span>Apertar</span>${f.comandos.map(c=>`<button type="button" data-cmd="${c}" aria-pressed="${cena.mov.est.qual===c}">${NOMES[c]}</button>`).join('')}`:f.tipo==='buraco'?'<button type="button" class="principal" data-cmd="buraco">Passar no buraco</button>':`<button type="button" class="principal" data-cmd="gira">${cena.mov.est.quer?'Parar':'Girar'}</button>`}
+  comandos.innerHTML=f.tipo==='freio'?`<span>Apertar</span>${f.comandos.map(c=>`<button type="button" data-cmd="${c}" aria-pressed="${cena.mov.est.qual===c}">${NOMES[c]}</button>`).join('')}`:f.tipo==='buraco'?'<button type="button" class="principal" data-cmd="buraco">Passar no buraco</button>':f.tipo==='direcao'?`<label class="guidao"><span aria-hidden="true">Esquerda</span><input type="range" min="-1000" max="1000" value="${Math.round((cena.mov.est.vira||0)*1000)}" aria-label="Virar o guidão"><span aria-hidden="true">Direita</span></label>`:`<button type="button" class="principal" data-cmd="gira">${cena.mov.est.quer?'Parar':'Girar'}</button>`}
+/* perto do meio, o guidão volta ao meio */
+comandos.oninput=e=>{const v=+e.target.value;cena.mov.vira(Math.abs(v)<70?0:v/1000)};comandos.onchange=e=>{if(Math.abs(+e.target.value)<70)e.target.value=0};
 comandos.onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;const c=b.dataset.cmd;const p=parteDe(alvo()[0]);cena.mov.comanda(c);poeComandos(p);comandos.classList.toggle('perto',!!cena.mov.est.qual);
   /* apertou: a câmera chega perto da pinça; soltou: volta a mostrar tudo */if(p.funciona.tipo==='freio'){const t=D.funcionando?.[p.id];painel.querySelectorAll('.passos span').forEach((s,i)=>{s.textContent=t[cena.mov.est.qual]?.[i]||t.passos[i]});cena.enquadra({margens:margens(p),so:cena.mov.est.qual?p.funciona.perto:undefined,ate:p.funciona.ate})}comandos.querySelector(`[data-cmd="${c}"]`)?.focus({preventScroll:true})};
 const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -52,7 +57,7 @@ const GUARDA='motor3d-orcamentos',todos=()=>{try{const l=JSON.parse(localStorage
 const venda=(x,p=parteDe(alvo()[0]))=>({mec:x.jogo?p.id+'/'+x.jogo:p.id+'/'+x.id,peca:x.venda||x.nome+', '+p.nome.toLowerCase()});
 const noOrc=x=>todos()[0].itens.find(i=>i.moto===moto.carenagem&&i.mec===venda(x).mec);
 function orcar(x){return noOrc(x)?`<p class="colocada"><strong>Está no orçamento</strong><a href="../carenagens/index.html?moto=${moto.carenagem}#orcamento">Abrir</a><button type="button" data-orc="tira">Tirar</button></p>`:`<button type="button" class="principal" data-orc="poe">Colocar no orçamento</button>`}
-function mudaOrc(x,poe){const l=todos(),o=l[0],v=venda(x);if(poe){(o.motos||={})[moto.carenagem]||={ano:'',cor:''};o.itens.push({moto:moto.carenagem,...v,tipo:o.tipo||'original',...(x.codigo?{codigo:x.codigo}:{}),...(/^freio/.test(v.mec)&&D.confirmar?{aviso:D.confirmar}:{}),q:1,preco:''});delete o.pedido;delete o.enviado}else o.itens=o.itens.filter(i=>!(i.moto===moto.carenagem&&i.mec===v.mec));
+function mudaOrc(x,poe){const l=todos(),o=l[0],v=venda(x);if(poe){(o.motos||={})[moto.carenagem]||={ano:'',cor:''};o.itens.push({moto:moto.carenagem,...v,tipo:o.tipo||'original',...(x.codigo?{codigo:x.codigo,anos:D.anos_codigos}:{}),...(/^freio/.test(v.mec)&&D.confirmar?{aviso:D.confirmar}:{}),q:1,preco:''});delete o.pedido;delete o.enviado}else o.itens=o.itens.filter(i=>!(i.moto===moto.carenagem&&i.mec===v.mec));
   try{localStorage.setItem(GUARDA,JSON.stringify(l))}catch(e){}tela()}
 /* Um código corrigido aqui corrige também os orçamentos guardados */
 function confereCodigos(){const l=todos();let mudou=false;for(const o of l)for(const i of o.itens)if(i.mec&&i.moto===moto.carenagem){const [p,q]=i.mec.split('/'),c=parteDe(p)?.pecas.find(x=>x.id===q||x.jogo===q)?.codigo;if(c!==i.codigo){if(c)i.codigo=c;else delete i.codigo;mudou=true}}if(mudou)try{localStorage.setItem(GUARDA,JSON.stringify(l))}catch(e){}}
@@ -78,7 +83,7 @@ function poeNumeros(){const parte=D&&parteDe(alvo()[0]);riscos.innerHTML='';nume
 
 /* ---------- Telas ---------- */
 /* O que fica por cima do 3D: cima, direita, baixo, esquerda */
-const margens=parte=>cena.est.modo==='modelos'?[24,16,70,16]:pequena.matches&&!comandos.hidden&&comandos.querySelector('.principal')?[20,20,76,20]:!lados.hidden&&!lados.classList.contains('uma')?(pequena.matches?[92,14,44,14]:[110,30,60,30]):pequena.matches?[parte?28:20,20,parte?56:14,20]:[parte?64:36,56,parte?92:40,56];
+const margens=parte=>cena.est.modo==='modelos'?[24,16,70,16]:pequena.matches&&!comandos.hidden&&(comandos.querySelector('.principal,.guidao')||parte?.funciona?.tambor)?[20,20,76,20]:!lados.hidden&&!lados.classList.contains('uma')?(pequena.matches?[92,14,44,14]:[110,30,60,30]):pequena.matches?[parte?28:20,20,parte?56:14,20]:[parte?64:36,56,parte?92:40,56];
 let lugar=0;
 function tela(){const [a,b,c]=alvo(),p=parteDe(a),troca=p&&b==='quando-trocar'?trocas(p).find(t=>apelido(t)===c)||trocas(p)[0]:null,peca=p?.pecas.some(x=>x.id===b)?b:null,modo=p&&b==='funcionando'&&p.funciona?'funciona':troca?'troca':p&&b==='pastilhas'&&modelosDe(p).length?'modelos':'pecas',chave=p?p.id+modo+(troca?troca.nome:''):'',nova=anterior!==chave;
   if(nova&&anterior==='')lugar=pequena.matches?scrollY:painel.scrollTop;const foco=document.activeElement?.closest?.('[data-peca]')?.dataset.peca;
@@ -86,7 +91,8 @@ function tela(){const [a,b,c]=alvo(),p=parteDe(a),troca=p&&b==='quando-trocar'?t
   if(modo==='modelos'&&!cena.temModelos){buscaModelos().then(tela,()=>{painel.querySelector('h3').insertAdjacentHTML('afterend','<p class="seguranca">O desenho não carregou. Confira a internet e abra outra vez.</p>')});return}poeComandos(modo==='funciona'?p:null);
   if(foco)painel.querySelector(`[data-peca="${foco}"]`)?.focus({preventScroll:true});
   if(nova){const primeira=anterior===null,antes=anterior;anterior=chave;const y=p?0:lugar,mesma=troca&&/troca/.test(antes||'');if(!mesma){painel.scrollTop=y;if(pequena.matches&&!primeira)scrollTo(0,y)}
-    cena.enquadra({rapido:primeira||!!p,margens:margens(p)});if(p&&modo==='pecas'){puxa.value=0;cena.abre(1);segue()}}
+    /* a Direção começa de longe, vira uma vez para cada lado e depois chega perto da caixa */const gira=modo==='funciona'&&p?.funciona?.tipo==='direcao'&&!cena.calmo;
+    cena.enquadra({rapido:primeira||!!p,margens:margens(p),tudo:gira});if(gira)cena.mov.mostra(()=>{if(!cena.mov.est.viraAlvo)comandos.querySelector('input').value=0;cena.enquadra({margens:margens(p)})});if(p&&modo==='pecas'){puxa.value=0;cena.abre(1);segue()}}
   if(peca)aVista();poeNumeros()}
 /* A peça escolhida fica à vista, sem passar por baixo do 3D, que no celular fica preso no alto */
 function aVista(){const e=painel.querySelector('.este');if(!e)return;const r=e.getBoundingClientRect(),cel=pequena.matches,alto=(cel?palco.offsetHeight+44:painel.getBoundingClientRect().top)+8,baixo=cel?innerHeight:painel.getBoundingClientRect().bottom,anda=r.top<alto?r.top-alto:Math.max(0,Math.min(r.top-alto,r.bottom+12-baixo));if(anda)(cel?window:painel).scrollBy(0,anda)}
@@ -97,9 +103,10 @@ painel.onclick=e=>{const v=e.target.closest('.volta');if(v){const f=v.dataset.fi
   const a=e.target.closest('.partes a');if(a&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();vai(a.hash.slice(1))}};
 if(matchMedia('(hover:hover)').matches){painel.onpointerover=e=>{if(!alvo()[0])cena.realca(e.target.closest('.partes a')?.hash.slice(1)||null)};painel.onpointerleave=()=>cena.realca(null)}
 addEventListener('scroll',()=>document.body.classList.toggle('rolou',scrollY>56),{passive:true});
-$('#recentrar').onclick=()=>cena.enquadra({margens:margens(parteDe(alvo()[0]))});
+/* na Direção, volta para a vista de longe; outro toque chega perto da caixa */
+$('#recentrar').onclick=()=>{const p=parteDe(alvo()[0]);cena.enquadra({margens:margens(p),tudo:cena.est.modo==='funciona'&&p?.funciona?.tipo==='direcao'&&!cena.longe})};
 addEventListener('popstate',tela);addEventListener('hashchange',tela);
-let largura=0;new ResizeObserver(()=>{if(D&&largura&&Math.abs(palco.clientWidth-largura)>2)cena.enquadra({rapido:true,margens:margens(parteDe(alvo()[0]))});largura=palco.clientWidth}).observe(palco);
+let largura=0;new ResizeObserver(()=>{if(D&&largura&&Math.abs(palco.clientWidth-largura)>2)cena.enquadra({rapido:true,margens:margens(parteDe(alvo()[0])),tudo:cena.longe});largura=palco.clientWidth}).observe(palco);
 
 /* ---------- Carga ---------- */
 const pega=(f,v)=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=`${moto.id}/${f}.js?v=${v}`;s.onload=ok;s.onerror=erro;document.head.append(s)});
