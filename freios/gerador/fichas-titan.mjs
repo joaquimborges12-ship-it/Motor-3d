@@ -140,7 +140,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
     p('mola_retorno','Mola de retorno','mola_retorno_e',f(LE+150,-260),14,{qtd:1,texto:'Amortece o fim do curso quando a roda desce de uma vez.'}),
     p('trava_oleo','Trava do óleo','trava_oleo_e',f(LE+150,-150),15,{qtd:1,texto:'No fim do curso ela prende um pouco de óleo, e a bengala não bate seco.'}),
     ...vedam('e',LE,16),
-    p('canela_e','Canela','canela_e',f(LE),21,{qtd:1,outros:'cilindro externo, copo',dado:'133 ± 2,5 cm³',medida:'Óleo: 133 ± 2,5 cm³, nível de 195 mm'+M.de,fonte:FG,texto:'Leva menos óleo que a direita, porque a mola e a haste ficam aqui dentro.'}),
+    p('canela_e','Canela','canela_e',f(LE),21,{qtd:1,outros:'cilindro externo, copo',dado:'133 ± 2,5 cm³',medida:'Óleo: 133 ± 2,5 cm³, nível de 195 mm'+M.de,fonte:FG,texto:'Leva quase a metade do óleo da direita: não troque as medidas.'}),
     p('paraf_fundo','Parafuso do fundo','paraf_fundo_bengala_e arruela_fundo_bengala_e',{paraf_fundo_bengala_e:f(LE,-85),arruela_fundo_bengala_e:f(LE,-45)},22,{qtd:1,aperto:'20 N.m',fonte:F4,texto:'Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem.'})].map(gE)]};
   const [a,b]=V.amort,n=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),d=[0,1,2].map(i=>(b[i]-a[i])/n),A=(q,w=0)=>v([d,q],[z(1),w+170]),et=[-1,0,0];
   const suspT={id:'suspensao_traseira',nome:'Suspensão traseira',resumo:'Balança e os dois amortecedores',olha:[-.6,.3,1],pecas:[
