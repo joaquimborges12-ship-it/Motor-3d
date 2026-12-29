@@ -175,7 +175,7 @@
     "A pinça corre nos pinos e puxa a pastilha de dentro.",
     "As duas apertam o disco, e a roda para."
    ],
-   "aviso": "A distância entre as pastilhas e o disco está aumentada, para dar para ver.",
+   "aviso": "A distância entre as pastilhas e o disco está aumentada, para dar para ver. Na moto, o manete e o pedal empurram êmbolos diferentes; aqui os três se mexem juntos.",
    "leve": {
     "so": [
      "Com pouca força, o pedal freia só atrás."
@@ -352,7 +352,11 @@
   },
   "freio-dianteiro/Disco de freio": {
    "sinal": "Fino e riscado",
-   "perto": 75
+   "perto": 75,
+   "junto": [
+    "As duas pastilhas",
+    "Parafusos do disco, que são novos na montagem"
+   ]
   }
  },
  "nota_se": "confira o do ano da moto"

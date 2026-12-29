@@ -322,7 +322,11 @@
   },
   "freio-dianteiro/Disco de freio": {
    "sinal": "Fino e riscado",
-   "perto": 75
+   "perto": 75,
+   "junto": [
+    "As duas pastilhas",
+    "Parafusos do disco, que são novos na montagem"
+   ]
   }
  },
  "manetes": 1,

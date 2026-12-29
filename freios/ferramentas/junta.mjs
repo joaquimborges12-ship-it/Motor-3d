@@ -79,7 +79,7 @@ for(const t of troca){/* medida da mola: as pontas vêm do 3D */if(t.regua&&!t.r
 /* ---------- Modelos de pastilha: nome curto para a tela; a que não tem desenho fica só no texto ---------- */
 const maiuscula=t=>t[0].toUpperCase()+t.slice(1),modelos=(P.pastilhas||[]).map(({nome,parte,versao,anos,codigos,medida,diferenca,paralelas,malhas})=>({parte:parte.replace(/_/g,'-'),nome:maiuscula(nome.replace(/^.*moto /,'')),versao,anos,codigos,medida,diferenca,paralelas,malhas:malhas&&[malhas.dentro,malhas.fora].map(m=>[m.chapa,m.lona])}));
 /* número e unidade não se separam no fim da linha: "3,5 mm" */
-const texto=JSON.stringify({...T2,/* outra versão da mesma peça, no mesmo lugar */esconde,partes,rodas,movimento,troca,modelos}).replace(/(\d) (mm|cm|km|N·m|kPa|dentes|elos|ml|cm³|psi|graus|pol\.)(?![\wÀ-ú])/g,'$1\u00a0$2');
+const texto=JSON.stringify({...T2,/* outra versão da mesma peça, no mesmo lugar */esconde,partes,rodas,movimento,troca,modelos}).replace(/([Ss])e (ele )?(estiver|ainda está) no limite( de uso)?, troque só/g,'$1e $2ainda não chegou no limite, troque só').replace(/(\d) (mm|cm|km|N·m|kPa|dentes|elos|ml|cm³|psi|graus|pol\.)(?![\wÀ-ú])/g,'$1\u00a0$2');
 writeFileSync(new URL('pecas.js',pasta),`(window.FREIOS=window.FREIOS||{})[${JSON.stringify(id)}]=${texto};\n`);
 const h=n=>createHash('sha256').update(le(n)).digest('hex').slice(0,8),lista=new URL('../motos.js',import.meta.url);
 writeFileSync(lista,readFileSync(lista,'utf8').replace(new RegExp(`(\\{id:'${id}',[^}]*?)(?:,v:'[^']*')?(?:,vp:'[^']*')?(?:,vm:'[^']*')?\\}`),`$1,v:'${h('modelo.js')}',vp:'${h('pecas.js')}'${modelos.length?`,vm:'${h('pastilhas.js')}'`:''}}`));
