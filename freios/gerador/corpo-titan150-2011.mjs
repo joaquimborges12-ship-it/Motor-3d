@@ -1,6 +1,7 @@
 // Moto branca da Titan 150 de 2011 a 2013, desenhada por uma foto da moto real com a câmera calculada (rodas, bengala e amortecedor no lugar). Só a forma.
 // Quadro, motor, guidão, pedaleiras e para-lama são os mesmos da de 2014 nas fotos.
 import {Malha,chapa,placa,contorno,painel,grade,tubo,curva,campo,torno,acabamento,cil,mix} from '../../carenagens/gerador/geo.mjs';
+import {farolBranco,ligaEspelho} from './farol-branco.mjs';
 import {corpo150_2014} from './corpo-titan150-2014.mjs';
 const inverte=m=>{m.t=m.t.map(([a,b,c])=>[a,c,b]);return m},dois=m=>new Malha().junta(m).junta(m,true);
 const chapaZ=(borda,z,o={})=>painel({borda,P:(u,v)=>[u,v,z(u,v)],h:9,dobra:2,mm:2.2,aba:10,...o});
@@ -44,17 +45,19 @@ export function corpo150_2011(){
   const capaB=contorno([[.02,-.9,1],[.2,-1.05],[.6,-1.05],[.86,-.9],[.93,-.3],[.97,.5],[1,1.3,1],[.985,1.75,1],[.6,1.8],[.2,1.8],[.02,1.75,1]].map(([a,b,c])=>[a*100,b*40,c]),1.6),capaF=contorno([[17,14],[24,24],[34,34],[38,37],[32,37],[22,27],[14,17]],1.2);
   S.capa_escape=[chapa(capaB,[capaF],0,3.4).move(([a,b,h])=>naCapa(a/100,b/40,5+h)),40];
   /* farol: lente em escudo, laterais na cor, bolha preta e a base preta */
-  const xe=curva([[774,1216],[798,1219],[847,1209],[890,1190],[930,1156],[961,1122],[990,1094]]),xf=curva([[774,1222],[801,1228],[870,1224],[935,1202],[990,1160]]),wl=curva([[774,36],[800,62],[850,80],[900,91],[950,94],[990,86]]);
-  G.lente=[grade((s,t)=>{const y=mix(776,988,s),q=t*2-1;return [xe(y)+(xf(y)-xe(y))*(1-Math.abs(q)**2.6),y,q*wl(y)]},26,28),40];
+  const xe=curva([[774,1216],[798,1219],[847,1209],[890,1190],[930,1156],[961,1122],[990,1094],[1010,1076]]),xf=curva([[774,1222],[801,1228],[870,1224],[935,1202],[990,1160],[1010,1142]]),wl=curva([[774,36],[800,62],[850,80],[900,91],[950,94],[990,90],[1010,86]]);
+  /* a bolha desce em ponta sobre a lente: o contorno de cima é um V que sobe até as laterais */
+  const Xl=(z,y)=>xe(y)+(xf(y)-xe(y))*(1-Math.min(1,Math.abs(z)/(wl(y)+6))**2.4),FL=farolBranco({X:Xl,fundo:y=>y<800?1128:Math.max(1058-(y-850)*.47,1024),
+    meia:[[0,921],[30,941],[62,972],[84,1000,1],[90,950],[87,898],[77,850],[60,800],[42,783],[0,778]]});
+  G.lente=[FL.lente,30];G.carcaca=[FL.moldura,34];G.liga_espelho=[ligaEspelho(),40];
   const zL=campo([[956,1013,112],[1007,1016,110],[1066,1020,98],[1087,997,100],[1120,961,105],[1154,930,103],[1189,890,96],[1206,847,88],[1216,798,70],[1157,810,100],[1078,823,114],[1044,876,124],[1026,901,125],[989,959,121],[1110,890,118]],.02);
-  G.lado_farol=[dois(chapaZ([[954,1015,1],[1007,1019],[1066,1021,1],[1087,997],[1120,961],[1154,930],[1189,890],[1206,847],[1217,797,1],[1157,810],[1078,823],[1060,843],[1044,876],[1026,901],[989,959]],zL,{h:7,aba:16,dobra:3})),30];
-  G.fundo_farol=[dois(chapaZ([[985,1000,1],[1080,1004],[1130,950],[1180,890],[1205,800,1],[1100,775],[1056,830],[1020,930]],()=>88)),30];
+  G.lado_farol=[dois(chapaZ([[954,1015,1],[1007,1019],[1066,1021,1],[1087,997],[1120,961],[1154,930],[1189,890],[1206,847],[1217,797,1],[1157,810],[1078,823],[1060,843],[1044,876],[1026,901],[989,959]],zL,{h:7,aba:9,dobra:3})),30];
   const zQ=campo([[1056,840,106],[1110,765,86],[1157,808,96],[1218,794,60],[1224,772,40]],.03);
-  G.base_farol=[new Malha().junta(dois(chapaZ([[1052,846,1],[1078,826],[1157,812],[1220,798,1],[1226,774,1],[1170,764],[1108,760],[1070,790]],zQ,{h:7}))).junta(grade((s,t)=>{const q=t*2-1;return [mix(1092,1226,s)-16*q*q*s,mix(768,773,s)-4*(1-q*q),q*mix(90,40,s)]},14,16)),30];
+  G.base_farol=[new Malha().junta(dois(chapaZ([[1052,846,1],[1078,826],[1157,812],[1206,798,1],[1210,774,1],[1170,764],[1108,760],[1070,790]],zQ,{h:7}))).junta(grade((s,t)=>{const q=t*2-1;return [mix(1092,1206,s)-16*q*q*s,mix(768,773,s)-4*(1-q*q),q*mix(90,40,s)]},14,16)),30];
   /* bolha: escudo que termina em ponta sobre a lente */
-  const bC=[[1208,922],[1184,988],[1140,1044],[1094,1088],[1062,1106]],bE=[[1204,928,8],[1158,956,72],[1114,996,95],[1060,1044,97],[1036,1080,74]],cb=(L,k)=>curva(L.map((b,i)=>[i/4,b[k]])),be=[0,1].map(k=>cb(bC,k)),bl=[0,1,2].map(k=>cb(bE,k));
+  const bC=[[1221,908],[1192,988],[1140,1044],[1094,1088],[1062,1106]],bE=[[1217,914,10],[1166,960,74],[1114,996,95],[1060,1044,97],[1036,1080,74]],cb=(L,k)=>curva(L.map((b,i)=>[i/4,b[k]])),be=[0,1].map(k=>cb(bC,k)),bl=[0,1,2].map(k=>cb(bE,k));
   G.bolha=[grade((s,t)=>{const q=t*2-1,k=Math.abs(q)**2.6;return [mix(be[0](s),bl[0](s),k),mix(be[1](s),bl[1](s),k),bl[2](s)*Math.sign(q)*Math.sin(Math.abs(q)*Math.PI/2)**.9]},30,36),40];
-  const B=corpo150_2014(),SAI=/^(tanque|bocal|aba|fecho_aba|complemento|tampa|tampa_interna|rabeta|rabeta_topo|lanterna|fundo_rabeta|para_barro|placa|alca|cano|silencioso|boca|capa_escape|lente|lado_farol|fundo_farol|queixo|bolha)$|^r_(banco|fundo_banco|gancho)|pisca.*diant|copo_pisca/;
+  const B=corpo150_2014(),SAI=/^(tanque|bocal|aba|fecho_aba|complemento|tampa|tampa_interna|rabeta|rabeta_topo|lanterna|fundo_rabeta|para_barro|placa|alca|cano|silencioso|boca|capa_escape|lente|carcaca|lado_farol|testa|liga_espelho|bolha)$|^r_(banco|fundo_banco|gancho)|pisca.*diant|copo_pisca/;
   const pronta=o=>Object.entries(o).map(([id,[m,a]])=>({id,...acabamento(m,a)}));
   return {fixo:[...pronta(S),...B.fixo.filter(p=>!SAI.test(p.id))],vira:[...pronta(G),...B.vira.filter(p=>!SAI.test(p.id))]};
 }

@@ -25,7 +25,7 @@ const MOTOS={
 /* Titan 150: moto branca própria, desenhada em corpo-*.mjs */
 {const d=[raiosDuplos(56),raiosDuplos(98)];MOTOS['cg150-titan-2015']={corpo:()=>import('./corpo-titan150-2014.mjs').then(m=>m.corpo150_2014()),fichas:'./fichas-titan150.mjs',freio:{forma:'f15',meio:.88},pneus:{tras:46/51},resto:{...CBS,DC:43,DP:16,sff:false,lT:31,pneuT:{w:46},valvula:-2.09,giros:[60.2,60.2],raios:(o,g,r0,z,frente)=>d[frente?0:1](o,g,r0)}}}
 MOTOS['cg150-titan-2011']={...MOTOS['cg150-titan-2015'],corpo:()=>import('./corpo-titan150-2011.mjs').then(m=>m.corpo150_2011()),freios:freiosTitan150,freio:{}};
-{const {valvula,...r}=MOTOS['cg150-titan-2015'].resto;MOTOS['cg150-titan-2011'].resto={...r,giros:[5.7,5.7],raios:(o,g,r0)=>raiosSeis(o,g,r0)}}
+{const {valvula,...r}=MOTOS['cg150-titan-2015'].resto;MOTOS['cg150-titan-2011'].resto={...r,veloc:true,giros:[5.7,5.7],raios:(o,g,r0)=>raiosSeis(o,g,r0)}}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':id}.js`,import.meta.url)),corpo=await M.corpo?.();
 const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];

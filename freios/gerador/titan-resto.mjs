@@ -46,6 +46,16 @@ export const raiosDuplos=r1=>(c,giroG,r0,zc=0)=>{const m=J(),G=Math.PI/180,li=(l
   for(let i=0;i<5;i++){const g=(giroG+72*i)*G,cg=Math.cos(g),sg=Math.sin(g);
     m.junta(certo(placa(contorno(forma,4),-13,13,{ch:3,passo:6})).move(([x,y,z])=>{const r=Math.hypot(x,y),k=r<120?mix(1.35,.95,Math.max(0,(r-50)/70)):mix(.95,.86,(r-120)/100);return [c[0]+x*cg-y*sg,c[1]+x*sg+y*cg,z*k+zc]}))}
   return m};
+/* Velocímetro com cabo, no lado esquerdo do cubo: caixa da engrenagem, retentor com linguetas e cabo até o painel. zf: face da canela */
+const velocimetro=(add,zf)=>{const e=[D[0],D[1],0],P=(a,b,w)=>[D[0]+cima[0]*a+fn[0]*b,D[1]+cima[1]*a+fn[1]*b,w];
+  const cx=giro(e,[[6.4,zf],[12.4,zf],[12.4,-65],[24,-63.4],[27.4,-61],[28,-59],[28,-49],[27,-48],[23.6,-48],[23.6,-55],[9,-55],[9,-50],[6.4,-50],[6.4,zf]],72);
+  for(const q of [-1,1])cx.junta(certo(placa(contorno([[24,q*6.2],[37,q*6.6],[38,q*8],[37,q*12.6],[24,q*14]],3),-62,-50,{ch:1.2}).move(([a,b,w])=>P(a,b,w))));
+  /* saída do cabo, para trás */
+  const b0=[D[0]+4,D[1]+21,-57],d=uni([-1,.2,-.06]),q=k=>soma(b0,d,k);cx.junta(torno(b0,d,[[0,-4],[7,-4],[8.4,-2],[8.4,40],[9.4,41],[9.4,47],[8.4,48],[4.4,48],[4.4,30],[0,30]],36));
+  add('caixa_veloc','aluminio_cubo',certo(cx),34);
+  const re=giro(e,[[16,-47],[22.8,-47],[22.8,-53.4],[20.6,-53.4],[20,-49],[16,-49],[16,-47]],64);for(let i=0;i<2;i++){const g=.6+i*Math.PI;re.junta(certo(placa(contorno([[16.4,-4],[22,-4],[22,4],[16.4,4]],2),-47.6,-42.4,{ch:.6}).move(([a,b,w])=>[D[0]+a*Math.cos(g)-b*Math.sin(g),D[1]+a*Math.sin(g)+b*Math.cos(g),w])))}
+  add('retentor_veloc','borracha',re,34);
+  const t=q(50);add('cabo_veloc','borracha',J(torno(q(42),d,[[4,0],[4,7],[7.6,7],[7.6,20],[6.4,22],[6.4,30],[5,34],[4,46],[0,46]],28),tubo([q(80),q(100),[1160,360,-68],[1128,420,-78],[1112,500,-82],[1104,600,-82],[1078,690,-80],[1040,745,-76],[1008,790,-64],[1000,830,-56],[1010,885,-52],[1010,930,-50],[1006,975,-46]],3.1,{lados:14,passo:12})),40)};
 /* 2025 e 2026: balança de perfil retangular, com travessa de caixa e chapas nas pontas; a da direita tem a orelha do suporte da pinça */
 export const balanca25=(px,py,ZE,ZD,amort)=>add=>{const m=J(),top=x=>mix(T[1]+24,py+21,(x-70)/(px-70)),bot=x=>mix(T[1]-13,py-24,(x-70)/(px-70));
   for(const s of LD){const za=s>0?ZD:-ZE,z0=s>0?80:-99,z1=s>0?99:-80,p=[];p.push([64,bot(64),1]);for(const x of [140,240,340,px-30])p.push([x,bot(x)-(x>200&&x<400?2:0)]);for(let i=0;i<=8;i++){const g=mix(-1.2,1.2,i/8);p.push([px+20*Math.cos(g),py+20*Math.sin(g)])}for(const x of [px-30,340,240,140])p.push([x,top(x)]);p.push([64,top(64),1]);
@@ -91,6 +101,7 @@ export function restoTitan(c){
     /* apoio do para-lama, atrás e na frente */
     cn.junta(nav([[T1+30,-12],[T1+24,-42],[T1+32,-53],[T1+44,-46],[T1+60,-14]],z,-5,5,1.4)).junta(nav([[T1+8,12],[T1+14,32],[T1+22,36],[T1+30,32],[T1+38,12]],z,-5,5,1.4));
     if(q>0&&!c.semOrelhas)for(const [t,ob] of FX){const p=F(t,ob);cn.junta(torno([p[0],p[1],dz],Zd,[[4.4,74.4],[9.8,74.4],[10.2,75],[10.2,91],[9.6,92],[4.4,92],[4.4,74.4]],28)).junta(nav([[t-8,ob+2],[t-20,-14],[t+20,-14],[t+8,ob+2]],dz,76,90,2.4))}
+    if(c.veloc&&q<0)/* lingueta que trava a caixa do velocímetro */cn.junta(certo(placa(contorno([[29,-4.4],[41,-5],[41,5],[29,4.4]],3),-79,-60,{ch:1.2}).move(([a,b,w])=>[D[0]+cima[0]*a+fn[0]*b,D[1]+cima[1]*a+fn[1]*b,w])));
     ad('canela',c.corCanela||'canela',cn,34);
     ad('guarda_po','borracha',torno(o,cima,[[re+5.2,-9],[re+6.2,-8],[re+6.2,2],[re+4,6],[rt+5,9.6],[rt+2,13],[rt+.1,13.4],[rt+.1,7],[rt+3,4],[re+4.4,0],[re+5.2,-3],[re+5.2,-9]],48));
     ad('trava_retentor','aco_escuro',anel(em(T1+6),cima,rt+2.4,rt+5.4,-.9,.9,.2,40));
@@ -147,7 +158,7 @@ export function restoTitan(c){
   const rol=(id,o,ri,ra,a,b)=>{add('rolamento_'+id,'metal',J(sela(o,ra-3.8,ra,a,b),sela(o,ri,ri+3.8,a,b)));add('rolamento_tampa_'+id,'preto_fosco',sela(o,ri+3.7,ra-3.7,a+.7,b-.7))};
   rol('diant_d',D,6.1,18.4,38.4+dz,50+dz);rol('diant_e',D,6.1,18.4,-40.6,-29.4);
   add('retentor_diant_d','borracha',sela(D,10.2,18.4,50.4+dz,55.4+dz));add('retentor_diant_e','borracha',sela(D,10.2,18.4,-45.6,-41));
-  add('espacador_diant','zinco',giro(D,oco(6.3,-29,38+dz,9),30));add('bucha_diant_d','zinco',giro(D,oco(6.3,50.4+dz,ZG-19.6,10),32));add('bucha_diant_e','zinco',giro(D,oco(6.3,19.6-ZG,-41,10),32));
+  add('espacador_diant','zinco',giro(D,oco(6.3,-29,38+dz,9),30));add('bucha_diant_d','zinco',giro(D,oco(6.3,50.4+dz,ZG-19.6,10),32));if(!c.veloc)add('bucha_diant_e','zinco',giro(D,oco(6.3,19.6-ZG,-41,10),32));else velocimetro(add,19.6-ZG);
   /* na Titan a cabeça do eixo da frente fica do lado direito, como na foto oficial, e a porca do esquerdo */
   add('eixo_diant','zinco',J(cil([D[0],D[1],-ZG-33],[D[0],D[1],ZG+21],6,24),parafuso([D[0],D[1],ZG+20],Zd,10,8)));add('porca_eixo_diant','zinco',J(torno([D[0],D[1],-ZG-19.6],Ze,[[6.1,0],[13,0],[13,1.6],[10,2.2]],28),torno([D[0],D[1],-ZG-19.6],Ze,[[10,1.6],[10,10],[8.8,11.2],[6.1,11.2]],6)));
   rol('tras_d',T,7.1,18.4,zr,zr+12);rol('tras_d2',T,7.1,18.4,-33.4,-22);rol('tras_e',T,7.1,18.4,-70,-58);

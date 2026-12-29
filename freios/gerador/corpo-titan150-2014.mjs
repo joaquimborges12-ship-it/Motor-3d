@@ -1,6 +1,7 @@
 // Moto branca da Titan 150 de 2014 e 2015, desenhada pela foto lateral da Honda (entre-eixos 1315 mm). Só a forma.
-import {Malha,chapa,placa,contorno,painel,grade,tubo,curva,campo,torno,acabamento,cil,lim,mix} from '../../carenagens/gerador/geo.mjs';
+import {Malha,chapa,placa,contorno,painel,grade,tubo,curva,campo,distancia,torno,acabamento,cil,lim,mix} from '../../carenagens/gerador/geo.mjs';
 import {le} from './le.mjs';
+import {farolBranco,ligaEspelho} from './farol-branco.mjs';
 const inverte=m=>{m.t=m.t.map(([a,b,c])=>[a,c,b]);return m};
 const dois=m=>new Malha().junta(m).junta(m,true);
 const chapaZ=(borda,z,o={})=>painel({borda,P:(u,v)=>[u,v,z(u,v)],h:9,dobra:2,mm:2.2,aba:10,...o});
@@ -10,17 +11,20 @@ export function corpo150_2014(){
   const yT=curva([[398,690],[440,768],[470,828],[500,868],[540,903],[600,940],[650,957],[700,963],[780,957],[820,944],[860,918],[890,890],[925,845]]),
     yB=curva([[398,676],[430,668],[480,676],[560,703],[620,731],[680,741],[740,734],[800,712],[925,690]]),
     W=curva([[398,88],[450,106],[520,128],[600,152],[680,166],[760,166],[840,140],[900,96],[925,70]]);
-  S.tanque=[grade((s,t)=>{const x=mix(398,925,s),q=t*2-1,a=yT(x),b=yB(x),w=W(x),h=b+(a-b)*.36,k=Math.abs(q),g=Math.sign(q);
-    if(k<.68){const n=k/.68*Math.PI/2;return [x,h+(a-h)*Math.cos(n)**.82,g*w*Math.sin(n)**.86]}
-    const n=(k-.68)/.32;return [x,mix(h,b,n),g*(w-26*n*n)]},64,64,{tampa:true}),50];
+  /* canaleta no tanque em volta da aba: marca a separação das duas peças também de frente */
+  const emenda=contorno([[846,690],[806,770],[786,850],[768,908,1],[812,934],[862,926,1],[908,897]],5,false),
+    cava=(x,y)=>{if(x<745||y<680)return 0;const d=distancia([x,y],emenda,false)[0];return 9*lim((9-d)/3.5)};
+  S.tanque=[grade((s,t)=>{const x=s<.3?mix(398,735,s/.3):mix(735,925,(s-.3)/.7),q=t*2-1,a=yT(x),b=yB(x),w=W(x),h=b+(a-b)*.36,k=Math.abs(q),g=Math.sign(q);
+    if(k<.68){const n=k/.68*Math.PI/2,c=Math.cos(n)**.82,e=Math.sin(n)**.86,y=h+(a-h)*c,f=cava(x,y);return [x,y-f*c,g*(w*e-f*e)]}
+    const n=(k-.68)/.32,y=mix(h,b,n);return [x,y,g*(w-26*n*n-cava(x,y))]},140,150,{tampa:true}),40];
   S.bocal=[torno([776,956,0],[.03,1,0],[[50,-6],[50,10],[47,14],[44,14],[43,18],[0,20]],40),30];
   /* aba: uma peça só, com dois vincos que se juntam no bico */
-  const noTanque=(x,y)=>{const a=yT(x),b=yB(x),h=b+(a-b)*.36,w=W(x);if(y<h)return w-26*((h-y)/(h-b))**2;const n=Math.acos(Math.min(1,(y-h)/(a-h))**(1/.82));return w*Math.sin(n)**.86},enc=(x,y,f=5)=>[x,y,noTanque(x,y)+f];
-  const zA=campo([enc(768,908),enc(788,850),enc(806,770),enc(840,705,8),enc(862,926),enc(812,934),[930,585,150],[1032,742,186],[985,690,176],[960,640,164],[905,896,120],[960,850,150],[1010,790,176],[900,780,182],[930,700,180]],.02);
+  const noTanque=(x,y)=>{const a=yT(x),b=yB(x),h=b+(a-b)*.36,w=W(x);if(y<h)return w-26*((h-y)/(h-b))**2;const n=Math.acos(Math.min(1,(y-h)/(a-h))**(1/.82));return w*Math.sin(n)**.86},enc=(x,y,f=4)=>[x,y,noTanque(x,y)+f];
+  const zA=campo([enc(768,908),enc(788,850),enc(806,770),enc(840,705,6),enc(862,926),enc(812,934),[930,585,150],[1032,742,186],[985,690,176],[960,640,164],[905,896,120],[960,850,150],[1010,790,176],[900,780,182],[930,700,180]],.02);
   const vinco=(u,v,p,q,h,l)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),t=((u-p[0])*dx+(v-p[1])*dy)/L/L,d=Math.abs(((u-p[0])*dy-(v-p[1])*dx)/L);return h*lim(1.15-t)*lim(t*2.2)*Math.max(0,1-d/l)};
   const bico=[1028,744];
   const fio=(q,l)=>{const L=[];for(let i=0;i<=26;i++){const t=.03+i/26*.92;L.push([mix(q[0],bico[0],t),mix(q[1],bico[1],t)])}return [L,l]},LV=[fio([790,846],6),fio([870,660],6)];
-  S.aba=[dois(chapaZ([[768,908],[786,850],[806,770],[846,690],[922,583,1],[944,581,1],[962,635],[982,688],[1026,728],[1036,745,1],[1012,787],[962,848],[908,897,1],[862,926],[812,934]],(u,v)=>((a,b)=>(a+b+Math.hypot(a-b,16))/2)(zA(u,v),noTanque(Math.min(u,924),v)+4-Math.max(0,u-880)*.5)+vinco(u,v,bico,[790,846],8,40)+vinco(u,v,bico,[870,660],5,36),{h:7,aba:14,linhas:LV})),30];
+  S.aba=[dois(chapaZ([[768,908],[786,850],[806,770],[846,690],[922,583,1],[944,581,1],[962,635],[982,688],[1026,728],[1036,745,1],[1012,787],[962,848],[908,897,1],[862,926],[812,934]],(u,v)=>((a,b)=>(a+b+Math.hypot(a-b,16))/2)(zA(u,v),noTanque(Math.min(u,924),v)+3-Math.max(0,u-880)*.5)+vinco(u,v,bico,[790,846],8,40)+vinco(u,v,bico,[870,660],5,36),{h:7,aba:14,linhas:LV})),30];
   /* complemento preto atrás da aba, junto do quadro */
   /* por dentro, a peça preta fecha o vão entre a aba e o quadro */
   const fr=contorno([[905,899],[962,848],[1012,787],[1034,745],[1024,727],[982,688],[962,635],[943,582]],6,false);
@@ -56,15 +60,19 @@ export function corpo150_2014(){
   G.paralama=[grade((s,t)=>{const [x,y,X,Y,w]=pc.map(f=>f(s)),n=(t*2-1)*Math.PI/2,k=1-Math.cos(n)**.75;return [mix(x,X,k),mix(y,Y,k),w*Math.sign(n)*Math.abs(Math.sin(n))**.7]},60,28),50];
   /* conjunto do farol */
   const xe=curva([[772,1186],[800,1192],[870,1186],[925,1168],[958,1140]]),xf=curva([[772,1196],[800,1207],[860,1212],[915,1196],[958,1160]]),wl=curva([[772,52],[800,74],[850,98],[900,108],[958,100]]);
-  G.lente=[grade((s,t)=>{const y=mix(774,957,s),q=t*2-1;return [xe(y)+(xf(y)-xe(y))*(1-Math.abs(q)**2.6),y,q*wl(y)]},24,28),40];
+  const Xl=(z,y)=>xe(y)+(xf(y)-xe(y))*(1-Math.min(1,Math.abs(z)/(wl(y)+5))**2.4),RF=88,FL=farolBranco({X:Xl,fundo:y=>y<800?1126:Math.max(1034-(y-850)*.47,1000),
+    meia:[[0,936],[40,941],[72,950],[96,955,1],[94,905],[88,860],[75,815],[60,793],[30,780],[0,775]],vinco:(z,y)=>-6*Math.max(0,Math.min(1,(Math.hypot(z,y-858)-RF)/3.5))*Math.max(0,Math.min(1,(y-874)/14)),linhas:[[Array.from({length:22},(_,i)=>{const g=.17+i/21*1.05;return [RF*Math.cos(g)+1.6*Math.cos(g),858+(RF+1.6)*Math.sin(g)]}),4]]});
+  G.lente=[FL.lente,30];G.carcaca=[FL.moldura,34];
   const zL=campo([[1186,870,102],[1192,795,74],[1165,930,110],[1140,958,104],[1080,930,128],[1000,990,108],[1040,980,118],[1020,930,112],[1100,850,122],[1120,800,102],[1160,778,76]],.02);
-  G.lado_farol=[dois(chapaZ([[1000,998,1],[1080,988],[1138,962,1],[1168,928],[1187,872],[1193,792,1],[1162,772,1],[1118,794],[1046,830,1],[1100,836,1],[1086,888],[1034,896,1],[1016,938],[998,972]],zL,{h:7,aba:18})),30];
-  G.fundo_farol=[dois(chapaZ([[1020,985],[1130,955],[1170,900],[1180,790],[1150,756,1],[1062,798,1],[1030,900]],()=>86)),30];
-  G.queixo=[grade((s,t)=>{const q=t*2-1;return [mix(1060,1192,s)-26*q*q*s,mix(800,757,s)+ (s>.7?(s-.7)*62:0),q*mix(92,58,s)]},16,16),30];
+  G.lado_farol=[dois(chapaZ([[1000,998,1],[1080,988],[1134,960,1],[1161,928],[1179,872],[1186,790,1],[1162,772,1],[1122,790],[1066,824,1],[1102,840,1],[1088,888],[1040,897,1],[1020,938],[998,972]],(x,y)=>zL(x,y)+Math.max(0,x-1150)*.06,{h:7,aba:9})),30];
   /* bolha: capa preta sobre o painel */
-  /* o meio sobe e a beirada encosta na lateral do farol */
-  const bC=[[1168,942],[1132,984],[1092,1034],[1056,1063]],bE=[[1139,961,103],[1096,982,113],[1046,993,116],[1001,1001,110]],be=[0,1].map(k=>curva(bC.map((b,i)=>[i/3,b[k]]))),bl=[0,1,2].map(k=>curva(bE.map((b,i)=>[i/3,b[k]])));
-  G.bolha=[grade((s,t)=>{const q=t*2-1,k=Math.abs(q)**2.6;return [mix(be[0](s),bl[0](s),k),mix(be[1](s),bl[1](s),k),bl[2](s)*Math.sign(q)*Math.sin(Math.abs(q)*Math.PI/2)**.9]},28,36),40];
+  /* a testa cobre o alto da lente e termina em ponta; a bolha sobe dela, mais estreita */
+  const lat=(q,p)=>Math.sign(q)*Math.sin(Math.abs(q)*Math.PI/2)**p;
+  G.testa=[grade((s,t)=>{const q=t*2-1,k=Math.abs(q)**1.5,r=curva([[0,0],[.12,.02],[.2,.1],[1,1]])(s),sobe=s<.12?-9*(1-s/.12):0;
+    return [mix(mix(1186,1120,r),mix(1140,1016,r),k)+(s<.12?-3:0),mix(mix(936,988,r),mix(958,1000,r),k)+sobe,q*mix(103,114,r)]},30,40),36];
+  const cx=curva([[0,1138],[.3,1112],[.7,1076],[1,1050]]),cy=curva([[0,966],[.06,984],[.35,1020],[.7,1047],[1,1062]]),ex=curva([[0,1086],[.3,1062],[.7,1032],[1,1012]]),ey=curva([[0,974],[.06,988],[.35,1004],[.7,1020],[1,1030]]),ew=curva([[0,84],[.5,86],[1,72]]);
+  G.bolha=[grade((s,t)=>{const q=t*2-1,k=Math.abs(q)**2.2;return [mix(cx(s),ex(s),k),mix(cy(s),ey(s),k)-(Math.abs(q)>.92?(Math.abs(q)-.92)/.08*22:0),ew(s)*lat(q,.92)]},32,48),38];
+  G.liga_espelho=[ligaEspelho(),40];
   /* peças iguais às da CG 160 nas fotos: guidão, espelhos, painel, quadro, pedaleiras, banco. Mudam só de lugar onde a foto manda. */
   const usa=(m,re,f)=>le(new URL(`../../carenagens/${m}.js`,import.meta.url)).pecas.filter(p=>re.test(p.id)).map(p=>{const pos=Float32Array.from(p.pos);if(f)for(let i=0;i<pos.length;i+=3){const r=f(pos[i],pos[i+1],pos[i+2]);pos[i]=r[0];pos[i+1]=r[1];pos[i+2]=r[2]}return {...p,pos}});
   const move=(dx,dy,dz=0)=>(x,y,z)=>[x+dx,y+dy,z+dz*Math.sign(z)];
@@ -76,7 +84,7 @@ export function corpo150_2014(){
     ...usa('bros150-2009',/^r_(motor_(?!sensor_o2|pinhao_saida|placa_pinhao)|cachimbo_vela|duto_ar)/,move(...MOTOR))];
   const vira=[...Object.entries(G).map(([id,[m,a=30]])=>({id,...acabamento(m,a)})),
     ...usa(T,/^r_(guidao|fixa_guidao|paraf_guidao|manopla|comando|botoes|suporte_manete-1|manete-1|haste-?1|espelho(?!_freio)|chave|miolo_chave|fenda_chave)/),
-    ...usa(T,/^r_(painel|visor_painel|rebaixo_botao|botao_painel|placa_painel)(?!_farol)/),
+    ...usa(T,/^r_(painel|visor_painel|rebaixo_botao|botao_painel|placa_painel)(?!_farol)/,(x,y,z)=>[x,y,z*.86]),
     ...usa(T,/^(r_pisca_(fundo_|lente_|lamp_)?diant|r_copo_pisca)/,move(18,-12))];
   return {fixo,vira};
 }

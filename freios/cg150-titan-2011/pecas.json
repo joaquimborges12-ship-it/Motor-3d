@@ -1,6 +1,6 @@
 {
  "moto": "CG 150 Titan ESD e EX, de 2011 a 2014",
- "aviso_anos": "O desenho mostra a moto de 2011 a 2013. A de 2014 tem carenagem nova, e a roda de liga dela tem cinco raios duplos. A ESD tem roda de raios. Até 2014 o pedal só freia a roda de trás: freio combinado é da 2015.",
+ "aviso_anos": "O desenho mostra a moto de 2011 a 2013. A de 2014 tem carenagem nova, painel digital sem cabo na roda, e a roda de liga dela tem cinco raios duplos. A ESD tem roda de raios. Até 2014 o pedal só freia a roda de trás: freio combinado é da 2015.",
  "partes": [
   {
    "id": "freio_dianteiro",
@@ -1991,26 +1991,68 @@
     },
     {
      "id": "bucha",
-     "nome": "Espaçadores laterais",
+     "nome": "Espaçador lateral",
      "malhas": [
-      "r_bucha_diant_d",
-      "r_bucha_diant_e"
+      "r_bucha_diant_d"
      ],
-     "sai": {
-      "r_bucha_diant_d": [
-       0,
-       0,
-       200
-      ],
-      "r_bucha_diant_e": [
-       0,
-       0,
-       -200
-      ]
-     },
+     "sai": [
+      0,
+      0,
+      200
+     ],
      "ordem": 3,
-     "qtd": 2,
-     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+     "qtd": 1,
+     "texto": "Fica no eixo, só no lado direito. No esquerdo, o lugar dele é da caixa do velocímetro."
+    },
+    {
+     "id": "caixa_veloc",
+     "nome": "Caixa da engrenagem do velocímetro",
+     "malhas": [
+      "r_caixa_veloc"
+     ],
+     "sai": [
+      0,
+      0,
+      -255
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "outros": "engrenagem do velocímetro",
+     "fonte": "Manual de serviços Honda CG 150 2009 a 2010, página 13-18 a 13-23; Manual do proprietário Honda CG 150 Titan 2013, página 6-21 e 6-22",
+     "texto": "O cubo gira a engrenagem, e ela gira o cabo do velocímetro. Na montagem, encaixe a fenda na lingueta da canela."
+    },
+    {
+     "id": "retentor_veloc",
+     "nome": "Retentor da engrenagem",
+     "malhas": [
+      "r_retentor_veloc"
+     ],
+     "sai": [
+      0,
+      0,
+      -200
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda CG 150 2009 a 2010, página 13-18 a 13-23; Manual do proprietário Honda CG 150 Titan 2013, página 6-21 e 6-22",
+     "texto": "As linguetas dele entram no cubo. É por elas que a roda gira a engrenagem."
+    },
+    {
+     "id": "cabo_veloc",
+     "nome": "Cabo do velocímetro",
+     "malhas": [
+      "r_cabo_veloc"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "mostra": "montado",
+     "fonte": "Manual de serviços Honda CG 150 2009 a 2010, página 13-18 a 13-23; Manual do proprietário Honda CG 150 Titan 2013, página 6-21 e 6-22",
+     "texto": "Sobe da caixa até o painel. Cabo partido ou solto deixa o velocímetro parado."
     },
     {
      "id": "retentor",
@@ -2436,6 +2478,7 @@
     "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
+    "r_retentor_veloc",
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e"
@@ -2480,6 +2523,7 @@
     "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
+    "r_retentor_veloc",
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e",
@@ -2508,7 +2552,7 @@
     "r_retentor_e",
     "r_arruela_retentor_e",
     "r_bucha_diant_d",
-    "r_bucha_diant_e",
+    "r_caixa_veloc",
     "r_eixo_diant",
     "r_porca_eixo_diant",
     "r_pinca_diant",
@@ -3151,6 +3195,7 @@
     "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
+    "r_retentor_veloc",
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e",
@@ -3179,7 +3224,7 @@
     "r_retentor_e",
     "r_arruela_retentor_e",
     "r_bucha_diant_d",
-    "r_bucha_diant_e",
+    "r_caixa_veloc",
     "r_eixo_diant",
     "r_porca_eixo_diant",
     "r_pinca_diant",
@@ -3219,7 +3264,8 @@
     "r_copo_mestre",
     "r_mola_mestre",
     "r_paraf_oco_mestre",
-    "r_arruela_oco_mestre"
+    "r_arruela_oco_mestre",
+    "r_cabo_veloc"
    ]
   },
   "corte": {
