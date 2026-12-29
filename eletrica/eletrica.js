@@ -12,8 +12,8 @@ document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica 
 if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';const nome=document.createElement('span');nome.textContent=moto.curto||moto.nome;b.append(nome);
   /* o que vem depois do nome curto ("carburador") desce para a segunda linha no celular */
   if(moto.curto){const resto=document.createElement('small');resto.textContent=moto.nome.slice(moto.curto.length);nome.append(resto)}b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome);$('#moto-aberta').replaceWith(b);
-  cartoesDaEletrica($('#troca .fila'),{atual:moto});
-  b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
+  const motos=$('#troca .fila');cartoesDaEletrica(motos,{atual:moto});
+  b.onclick=()=>{janela.showModal();motos.mostraAtual?.()};$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
 
 let D,peca,con,fio,emenda,circuitos,cena,nomes,versaoVista=null;
 const NOME_COR={azul_claro:'azul claro',verde_claro:'verde claro'},nomeCor=c=>NOME_COR[c]||c,maiuscula=t=>t[0].toUpperCase()+t.slice(1);

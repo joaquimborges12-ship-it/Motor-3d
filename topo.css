@@ -168,3 +168,32 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   body:not([data-tela=escolha],[data-tela=inicio]) .areas:has(>:nth-child(4)){gap:10px}
   body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) :is(.areas a,.trocar){font-size:13px}
 }
+/* Escolha por modelo em Freios e rodas e na Elétrica (escolha.js) */
+.por-modelo{display:block}
+.por-modelo section{margin-top:30px}
+.por-modelo .pular{margin:-10px 0 -10px}
+.por-modelo strong{padding:0}
+.por-modelo .aberta{font-weight:600;color:var(--destaque)}
+#troca[open]:has(.por-modelo){display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+#troca .por-modelo{overflow-y:auto;overscroll-behavior:contain;padding-bottom:28px}
+/* na janela e no celular, os atalhos ficam presos no alto */
+#troca .por-modelo .pular{position:sticky;top:0;z-index:2;margin:0;background:var(--papel);box-shadow:0 1px var(--linha)}
+#troca .por-modelo section{margin-top:22px;scroll-margin-top:60px}
+.por-modelo .aqui{color:var(--tinta);font-weight:600;box-shadow:inset 0 -3px var(--destaque)}
+@media (min-width:861px){
+  .inicio .aqui{color:var(--tinta2);font-weight:400;box-shadow:none}
+  .inicio .por-modelo .foto{height:clamp(200px,19vw,300px);padding:16px}
+  .inicio .por-modelo section{margin-top:40px}
+}
+@media (max-width:860px){
+  .por-modelo .pular{position:sticky;top:0;z-index:2;flex-wrap:nowrap;margin:-8px -16px 0;padding:0 16px;background:var(--papel);box-shadow:0 1px var(--linha)}
+  .por-modelo section{margin-top:22px;scroll-margin-top:60px}
+  #troca .por-modelo{margin:0 -16px;padding:0 16px 24px}
+  #troca .troca-topo{margin-bottom:8px}
+  #troca .por-modelo .pular{margin:0 -16px}
+}
+@media (max-width:560px){
+  /* três por fila só quando o modelo tem três ou mais */
+  .por-modelo .fila:not(:has(>:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .por-modelo .fila:not(:has(>:nth-child(3))) .foto{height:112px}
+}
