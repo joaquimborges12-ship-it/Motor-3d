@@ -26,7 +26,7 @@
      ],
      "ordem": 23,
      "qtd": 1,
-     "texto": "Puxa o cabo de cima do freio da frente. Não freia a roda de trás.",
+     "texto": "Puxa um dos dois cabos do freio da frente. Não freia a roda de trás.",
      "grupo": "No guidão",
      "dado": "10 a 20 mm",
      "medida": "Folga: de 10 a 20 mm na ponta do manete",
@@ -51,7 +51,7 @@
     },
     {
      "id": "cabo",
-     "nome": "Cabo do manete direito",
+     "nome": "Cabo do furo de cima",
      "malhas": [
       "r_cabo_diant",
       "r_terminal_cabo_diant",
@@ -66,7 +66,7 @@
      "ordem": 2,
      "qtd": 1,
      "mostra": "montado",
-     "texto": "Vai do manete até o braço do freio. Cabo desfiado, dobrado ou duro para correr tem de ser trocado.",
+     "texto": "Prende no furo de cima do braço do freio. Um cabo vem do manete direito e o outro do esquerdo; confira na moto qual é qual. Desfiado, dobrado ou duro para correr, tem de ser trocado.",
      "grupo": "No guidão",
      "caminho": [
       [
@@ -198,7 +198,7 @@
     },
     {
      "id": "porca_regulagem",
-     "nome": "Porca de regulagem, cabo do manete direito",
+     "nome": "Porca de regulagem do cabo de cima",
      "malhas": [
       "r_porca_regulagem_diant"
      ],
@@ -209,7 +209,7 @@
      ],
      "ordem": 3,
      "qtd": 1,
-     "texto": "Regula a folga do manete direito. Apertar diminui a folga. Depois, gire a roda: ela tem de rodar livre.",
+     "texto": "Regula a folga do cabo. Apertar diminui a folga. Depois, gire a roda: ela tem de rodar livre.",
      "grupo": "Na roda",
      "fonte": "Manual do proprietário Honda Biz 125 2025 e 2026, página 69"
     },
@@ -247,7 +247,7 @@
     },
     {
      "id": "cabo_cbs",
-     "nome": "Cabo do freio combinado",
+     "nome": "Cabo do furo de baixo",
      "malhas": [
       "r_cabo_cbs_diant",
       "r_terminal_cabo_cbs_diant",
@@ -261,7 +261,7 @@
      "ordem": 2,
      "qtd": 1,
      "mostra": "montado",
-     "texto": "Traz para a roda da frente a força do manete esquerdo. Prende no furo de baixo do braço. Aqui aparece até entrar na carenagem.",
+     "texto": "Prende no furo de baixo do braço do freio. Um cabo vem do manete direito e o outro do esquerdo; confira na moto qual é qual. Aqui aparece até entrar na carenagem.",
      "grupo": "Na roda",
      "caminho": [
       [
@@ -393,7 +393,7 @@
     },
     {
      "id": "porca_regulagem_cbs",
-     "nome": "Porca de regulagem, freio combinado",
+     "nome": "Porca de regulagem do cabo de baixo",
      "malhas": [
       "r_porca_regulagem_cbs_diant"
      ],
@@ -404,12 +404,12 @@
      ],
      "ordem": 3,
      "qtd": 1,
-     "texto": "Regula o cabo de baixo, o do freio combinado.",
+     "texto": "Regula a folga do cabo de baixo.",
      "grupo": "Na roda"
     },
     {
      "id": "pino_conexao_cbs",
-     "nome": "Pino do braço, freio combinado",
+     "nome": "Pino do furo de baixo",
      "malhas": [
       "r_pino_conexao_cbs_diant"
      ],
@@ -420,12 +420,12 @@
      ],
      "ordem": 4,
      "qtd": 1,
-     "texto": "Fica no furo de baixo do braço. O cabo do freio combinado passa por dentro dele.",
+     "texto": "Fica no furo de baixo do braço. A ponta do cabo passa por dentro dele.",
      "grupo": "Na roda"
     },
     {
      "id": "mola_cabo_cbs",
-     "nome": "Mola do cabo, freio combinado",
+     "nome": "Mola do cabo de baixo",
      "malhas": [
       "r_mola_cabo_cbs_diant"
      ],
