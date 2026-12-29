@@ -10,7 +10,7 @@ export function bico160(p3){
     E4:[725,187,103],E5:[733,200,89.5],E6:[740,215,76],E7:[743.5,232,71.5],E8:[743,243,70.5],C3:[713,182.5,117],C4:[722.5,193,108],C5:[730.5,206,95],C6:[736.8,221,81],C7:[739.5,237,75.5],
     R2:[686,188,150],R3:[697,207,128],R4:[710,219,106],N:[717,227,95],H:[699,232,111],H2:[704,240.5,107],G1:[718,244.5,94],T0:[736,249,74]};
   const pontos=Object.fromEntries(Object.entries(v).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
-  return casco({pontos,espelha:true,meio:0,nivel:4,aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
+  return casco({pontos,espelha:true,meio:0,nivel:4,uv:p=>[p[2],1100-p[1]],aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
     faces:['U0 U1 M1 M0','M0 M1 L1 L0','U1 U2 M2 M1','M1 M2 L2 L1','M2 K3 K2 L2','U2 U3 K3 M2','U3 U4 K4 K3','U4 U5 T K4','T B4 S K4','B4 B3 S','B3 O1 O2 S','K4 S O2 K3','K3 O2 O3 K2','O1 R2 O2','O2 R2 R3 O3','O3 R3 R4 O4','O4 R4 N O5','R4 H H2 N','N H2 G1 O6','O5 N O6','O6 G1 T0 C7','K2 C3 E4','K2 O3 C3','C3 O3 O4 C4','C3 C4 E4','C4 O4 O5 C5','C5 O5 O6 C6','C6 O6 C7','E4 C4 C5 E5','E5 C5 C6 E6','E6 C6 C7 E7','E7 C7 T0 E8'].map(s=>s.split(' ')),
     vincos:[[['T','K4','K3','K2'],2.4],[['O1','O2','O3'],2.6],[['O3','O4'],1.6],[['O4','O5','O6'],1],[['K2','C3','C4','C5','C6','C7'],1.8],[['R4','N','G1'],1]],
     cantos:{U0:2,U2:1,U5:3,T:2,L0:1.6,K2:1.6,O1:2.5,H:2.6,R4:1.6,H2:2,T0:1.4,E8:1}});

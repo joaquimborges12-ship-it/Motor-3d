@@ -1,10 +1,10 @@
-/* Aba do carburador (Pop 100, Bros 150 KS e CG 125 Fan de 2008 e 2009) e da injeção eletrônica (Pop 110i e Biz 125).
+/* Aba do carburador (Pop 100, Bros 150 KS e CG 125 Fan de 2008 e 2009) e da injeção eletrônica (Pop 110i, Biz 125 e Africa Twin).
    Usa as peças do próprio motor, que estão em motor-modelo-100.js, motor-modelo-110.js e motor-modelo-125.js.
-   Os textos ficam em textos-injecao-100.js, textos-injecao-ks.js, textos-injecao-2008.js, textos-injecao-2009.js, textos-injecao-110.js e textos-injecao-125.js. Nas Bros com injeção quem cuida dessa aba é o injecao.js. */
+   Os textos ficam em textos-injecao-100.js, textos-injecao-ks.js, textos-injecao-2008.js, textos-injecao-2009.js, textos-injecao-110.js, textos-injecao-125.js e textos-injecao-1000.js. Nas Bros com injeção quem cuida dessa aba é o injecao.js. */
 window.criaInjecao=function(app){
 'use strict';
 const {T,motor,P,S,cam,tela,limita,cria,parado}=app,$=id=>document.getElementById(id);
-const CARB=!!window.MOTO.carburador, FAN=window.MOTO.id==='2008', KS=!!window.MOTO.carbInclinado, BIZ=window.MOTO.id==='125';
+const CARB=!!window.MOTO.carburador, FAN=window.MOTO.id==='2008', KS=!!window.MOTO.carbInclinado, BIZ=window.MOTO.id==='125', DOIS=!!window.MOTO.cilindros;
 
 /* ---------- Para onde cada peça vai quando o conjunto é desmontado, em mm: [esquerda, para trás, para cima] ---------- */
 // Na KS e nas Fan o carburador é inclinado: as contas são no quadro dele, [esquerda, do motor para o filtro de ar, para cima].
@@ -38,6 +38,10 @@ const SAI=KS?inclina({
 // Fan 2009: o parafuso de aceleração vai com anel e mola, e a arruela do afogador fica entre a alavanca e o corpo
 if(window.MOTO.id==='2009')Object.assign(SAI,inclina({parafuso_lenta:[12,108,-34],oring_lenta:[38,108,-34],mola_lenta:[43,108,-34],arruela_afogador:[36,34,40],alavanca_afogador:[46,34,40],placa_afogador:[60,34,40],parafuso_afogador:[76,34,40]}));
 
+// Africa Twin: um corpo para os dois cilindros, com um bico e um isolante em cada um
+if(DOIS){for(const k in SAI)delete SAI[k];Object.assign(SAI,{coletor:[0,-52,-24],coletor_2:[0,-52,-24],abracadeiras:[0,-26,-12],placa_corpo:[0,0,0],vedacao_corpo:[0,12,6],parafusos_corpo:[0,-14,-7],corpo_acelerador:[0,34,16],borboleta:[0,86,40],unidade_tbw:[-52,34,16],sensor_map:[0,34,62],
+  oring_injetor:[0,-34,34],injetor:[0,-40,58],injetor_2:[0,-40,58],linha_combustivel:[0,-46,92],parafusos_injetor:[0,-50,122]})}
+
 /* ---------- Itens da lista ---------- */
 const ITENS=window.INJ_ITENS,itemDaPeca={};
 for(const x of ITENS)x.lista=x.ids.split(' ');
@@ -66,7 +70,7 @@ function passo(dt){const ex=alvo();if(J.explode===ex)return;J.explode=parado?ex:
 
 /* ---------- Câmera ---------- */
 // De onde se olha. A distância sai do tamanho do conjunto e do espaço livre (enquadraLivre, em app.js).
-const VISTA=BIZ?{inteiro:[.45,1,.4],solto:[1,1,.12],corte:[1,.06,.08]}:CARB?{inteiro:[.8,.75,.45],solto:[1,.42,.25],corte:[1,.06,.08]}:{inteiro:[.8,-.55,.5],solto:[.85,-.62,.4],corte:[1,.06,.08]};
+const VISTA=DOIS?{inteiro:[.7,1,.75],solto:[1,.62,.3],corte:[1,.06,.08]}:BIZ?{inteiro:[.45,1,.4],solto:[1,1,.12],corte:[1,.06,.08]}:CARB?{inteiro:[.8,.75,.45],solto:[1,.42,.25],corte:[1,.06,.08]}:{inteiro:[.8,-.55,.5],solto:[.85,-.62,.4],corte:[1,.06,.08]};
 // Quem enquadra precisa das peças onde elas vão parar, e não no meio do caminho.
 const vista=()=>({de:noMotor()?J.item.motor:VISTA[J.modo],pronto(mede){separa(alvo());mede();separa(suave(J.explode))}});
 
@@ -80,6 +84,8 @@ const NOMES=window.criaNomes(app,{itens:ITENS,escolhe:x=>escolhe(x),titulo:TITUL
   :CARB?[['cuba','Cuba',ancora('cuba'),'inteiro solto corte'],['pistonete','Pistão de aceleração',ancora('pistonete'),'solto corte'],['boia','Boia',ancora('boia'),'solto corte'],['agulha','Agulha',ancora('agulha_carb'),'solto'],
     ['principal','Giclê principal',ancora('gicleur_principal'),'solto corte'],['pulverizador','Pulverizador',ancora('pulverizador'),'solto corte'],['mistura','Parafuso de mistura',ancora('parafuso_mistura'),'inteiro solto'],
     ['lenta','Giclê de marcha lenta',ancora('gicleur_lenta'),'solto'],['carburador','Carburador',ancora('carburador'),'inteiro solto'],['afogador','Afogador',ancora('afogador'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
+  :DOIS?[['injetor','Bicos injetores',ancora('injetor'),'inteiro solto corte'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboletas',ancora('borboleta'),'solto corte'],['tbw','Acelerador eletrônico',ancora('unidade_tbw'),'inteiro solto'],
+    ['linha','Linha da gasolina',ancora('linha_combustivel'),'inteiro solto'],['map','Sensor MAP',ancora('sensor_map'),'inteiro solto'],['coletor','Isolantes',ancora('coletor'),'inteiro solto corte']]
   :BIZ?[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['unidade','Unidade de sensores',ancora('unidade_sensores'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'inteiro solto corte'],
     ['conexao','Conexão da gasolina',ancora('junta_injetor'),'inteiro solto'],['lenta','Parafuso da marcha lenta',ancora('parafuso_ar_lenta'),'inteiro solto'],['coletor','Coletor',ancora('coletor'),'inteiro solto corte']]
   :[['injetor','Bico injetor',ancora('injetor'),'inteiro solto corte'],['tp','Sensor TP',ancora('sensor_tp'),'inteiro solto'],['corpo','Corpo do acelerador',ancora('corpo_acelerador'),'inteiro solto corte'],['borboleta','Borboleta',ancora('borboleta'),'solto corte'],
