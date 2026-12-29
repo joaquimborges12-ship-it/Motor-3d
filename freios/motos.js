@@ -1,6 +1,6 @@
 /* As motos da área Freios e rodas. Cada uma tem uma pasta com modelo.js (o 3D) e pecas.js (peças, textos e medidas). carenagem = o id dela na área Carenagens. previa:1 = ainda em conferência: abre só em localhost e não aparece na escolha. v e vp são escritos por ferramentas/junta.mjs. */
 window.MOTOS_FREIOS=[
-  {id:'pop100-2007',nome:'Pop 100',anos:'2007 a 2012',carenagem:'pop100-2007',previa:1,v:'7c7294d6',vp:'60dc51b3'},
+  {id:'pop100-2007',nome:'Pop 100',anos:'2007 a 2012',carenagem:'pop100-2007',previa:1,v:'7c7294d6',vp:'cfdec726'},
   {id:'bros160',nome:'Bros 160',anos:'2015 a 2021',carenagem:'bros160-2015',v:'90834264',vp:'1212e03e',vm:'8783e0e6'}];
 /* a que ainda está em conferência só abre no computador de quem programa */
 if(location.hostname!=='localhost')MOTOS_FREIOS=MOTOS_FREIOS.filter(m=>!m.previa);
