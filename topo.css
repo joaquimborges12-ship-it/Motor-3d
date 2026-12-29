@@ -77,7 +77,8 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 .areas a[aria-current]{background:none;color:#fff}
 .areas a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--destaque)}
 /* na área Carenagens o nome leva o período, que no celular desce para a segunda linha */
-.trocar i,.trocar small{font:inherit}
+.trocar :is(i,small,em){font:inherit}
+.trocar .curto{display:none}
 .trocar::after{content:"";width:8px;height:8px;margin:-4px 2px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (prefers-reduced-motion:no-preference){
   dialog{opacity:0;transition:opacity .16s ease-out,transform .16s ease-out,overlay .16s allow-discrete,display .16s allow-discrete}
@@ -104,7 +105,8 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   .logo img{height:20px}
   .areas{order:3;flex:0 0 100%;align-self:auto;height:44px;gap:24px}
   .trocar{height:48px;padding:0;font-size:15px}
-  .trocar i{display:none}
+  .trocar :is(i,.longo){display:none}
+  .trocar .curto{display:inline}
   .trocar small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:#c9ccd0}
 }
 @media (max-width:379px){
@@ -167,6 +169,10 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 @media (max-width:379px){
   body:not([data-tela=escolha],[data-tela=inicio]) .areas:has(>:nth-child(4)){gap:10px}
   body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) :is(.areas a,.trocar){font-size:13px}
+  /* o nome numa linha só e os anos sempre à vista embaixo */
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) .trocar:has(.curto){gap:4px;padding-left:9px;font-size:12.5px;letter-spacing:-.01em}
+  .topo:has(.areas>:nth-child(4)) .trocar span:has(.curto){display:block}
+  .trocar .curto{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 }
 /* Escolha por modelo em Freios e rodas e na Elétrica (escolha.js) */
 .por-modelo{display:block}
