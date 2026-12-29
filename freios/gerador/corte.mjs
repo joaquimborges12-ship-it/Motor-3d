@@ -5,9 +5,9 @@ import {dentro} from '../../carenagens/gerador/geo.mjs';
 import {CD,CT,J} from './comum.mjs';
 export const ANG=[Math.PI*.18,Math.PI*.55];
 /* perfil fechado em (raio, z), com furo opcional, posto de pé no ângulo g */
-function face(c,g,borda,furos=[],n=0){const m=new Malha(),pts=[borda,...furos].flat();for(const [r,z] of pts)m.ponto([c[0]+r*Math.cos(g),c[1]+r*Math.sin(g),z]);
+export function face(c,g,borda,furos=[],n=0){const m=new Malha(),pts=[borda,...furos].flat();for(const [r,z] of pts)m.ponto([c[0]+r*Math.cos(g),c[1]+r*Math.sin(g),z]);
   const T=Delaunator.from(pts).triangles;for(let i=0;i<T.length;i+=3){const t=[T[i],T[i+1],T[i+2]],b=[0,1].map(e=>t.reduce((s,k)=>s+pts[k][e],0)/3);if(dentro(b,borda)&&!furos.some(f=>dentro(b,f)))m.t.push(t)}return m}
-const dens=(l,p=2.5)=>l.flatMap((a,i)=>{const b=l[(i+1)%l.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/p));return Array.from({length:n},(_,k)=>[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])});
+export const dens=(l,p=2.5)=>l.flatMap((a,i)=>{const b=l[(i+1)%l.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/p));return Array.from({length:n},(_,k)=>[a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n])});
 const TAU=2*Math.PI;
 export function cortes(){
   const out=[];
