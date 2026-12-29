@@ -28,9 +28,9 @@ const partes=TELA.map(t=>{const o=P.partes.find(p=>p.id===t.de);/* se = peça qu
     const s0=x.poe?lugar(t,x.poe,a.malhas[0]):x.sai;
     if(s0&&!x.solta)r.sai=s0;else{r.sai={};for(const [i,p] of l.entries())for(const n of p.malhas)r.sai[n]=s0?soma(s0,x.solta?.[x.de[i]]||[0,0,0]):Array.isArray(p.sai)?p.sai:p.sai?.[n]||[0,0,0]}
     if(x.soma)r.sai=Array.isArray(r.sai)?soma(r.sai,x.soma):Object.fromEntries(Object.entries(r.sai).map(([n,v])=>[n,soma(v,x.soma)]));
-    if(a.caminho)Object.assign(r,{raio:a.raio,caminho:a.caminho});return r});
+    if(a.caminho)Object.assign(r,{raio:a.raio,caminho:a.caminho});/* cabo que sai com a peça em que prende e passa da tela: não conta no tamanho da vista */if(x.caminho)Object.assign(r,{raio:x.raio,caminho:x.caminho,passa:1});return r});
   const de=x=>{const s=pecas.find(p=>p.id===x).sai;return Array.isArray(s)?s:Object.values(s)[0]};
-  for(const [i,x] of t.pecas.entries())if(x.pontas){const c=pecas[i].caminho,[a,b]=x.pontas;pecas[i].aberto=curva(a?soma(entra(c[0],pecas.find(p=>p.id===a).malhas[0]),de(a)):canto(t,x.comeco),x.puxa[0],x.puxa[1],b?soma(entra(c.at(-1),pecas.find(p=>p.id===b).malhas[0]),de(b)):canto(t,x.fim),c.length);delete pecas[i].sai}
+  for(const [i,x] of t.pecas.entries())if(x.junto){const s=de(x.junto);pecas[i].aberto=x.caminho.map(p=>soma(p,s));delete pecas[i].sai}else if(x.pontas){const c=pecas[i].caminho,[a,b]=x.pontas;pecas[i].aberto=curva(a?soma(entra(c[0],pecas.find(p=>p.id===a).malhas[0]),de(a)):canto(t,x.comeco),x.puxa[0],x.puxa[1],b?soma(entra(c.at(-1),pecas.find(p=>p.id===b).malhas[0]),de(b)):canto(t,x.fim),c.length);delete pecas[i].sai}
   const r={id:t.id,nome:o.nome,resumo:t.resumo||o.resumo,vista:t.vista||o.olha,malhas:[...new Set(o.pecas.flatMap(p=>p.malhas))],pecas};if(t.fundo)r.fundo=[...t.fundo];
   /* a peça gêmea do outro lado (bengala esquerda) é da mesma parte: em cor na moto inteira, em branco transparente em Funcionando */
   const gemeas=t.gemea?r.malhas.map(n=>n.replace(t.gemea[0],t.gemea[1])).filter(n=>existe.has(n)&&!r.malhas.includes(n)):[];r.malhas.push(...gemeas);/* mostra a gêmea também na aba Peças */if(t.fundoGemea)r.fundo=[...(r.fundo||[]),...gemeas];

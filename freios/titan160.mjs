@@ -19,7 +19,7 @@ const dianteiro={id:'freio-dianteiro',resumo:D?'Disco com ABS, pastilhas, pinça
       :S?[{id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-70,60,60],[-40,150,60]]}]
       :[{id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-70,60,60],[-40,150,60]]},
         {id:'mangueira-cbs',de:['flexivel_cbs'],pontas:[null,'pinca'],comeco:{s:-480,y:560},puxa:[[0,-90,0],[-30,90,60]]}],
-  {id:'presilha',de:['presilha_mangueira'],poe:{s:-190,y:545}}]),
+  {id:'presilha',de:['presilha_mangueira'],poe:S?{s:-300,y:470}:{s:-190,y:545},numero:S?'lado':undefined}]),
   ...D?g2('ABS',[{id:'sensor',de:['sensor','paraf_sensor'],poe:{s:200,y:430},solta:{paraf_sensor:[25,25,0]}},{id:'fio-sensor',de:['cabo_sensor'],pontas:[null,'sensor'],comeco:{s:330,y:560},puxa:[[-10,-60,0],[40,60,0]]},
     {id:'anel-abs',de:['anel_abs','paraf_anel'],sai:eixo(-90),solta:{paraf_anel:[0,0,45]}}]):[],
   {...na,id:'parafusos-disco',de:['paraf_disco'],sai:eixo(D?50:90)},...pinca(frente,1,{dentro:{s:115,y:445}})]};
@@ -42,14 +42,18 @@ const simples={id:'freio-traseiro',resumo:'Tambor, sapatas, came e vareta'},deTa
   {id:'tubo',de:['tubo_cbs'],pontas:[null,null],comeco:{s:90,y:700},fim:{s:-260,y:640},puxa:[[-80,10,-90],[60,60,60]]}]),
   ...[{id:'tambor',de:['tambor'],sai:eixo(0)},{id:'sapatas',de:['sapatas'],sai:eixo(80)},{id:'molas-sapata',de:['molas_sapata'],sai:eixo(120)},{id:'came',de:['came'],sai:eixo(165)},{id:'espelho',de:['espelho'],sai:eixo(215)},{id:'feltro',de:['feltro'],sai:eixo(265)},{id:'placa-indicadora',de:['placa_indicadora'],sai:eixo(300)},
   {id:'braco',de:['braco','paraf_braco'],sai:eixo(335),solta:{r_paraf_braco_freio_tras:[0,0,30]}},{id:'porca-regulagem',de:['porca_regulagem','pino_conexao'],sai:[-30,0,335],solta:{r_pino_conexao_tras:[30,0,0]}}].map(p=>({...na,...p}))]};
+const V=q=>q<0&&S;/* com velocímetro de cabo, a caixa da engrenagem fica no lado esquerdo do cubo: retentor da engrenagem, retentor de pó, caixa e porca, nessa ordem */
 const roda=(id,de,vista,q)=>({id,resumo:q<0?'Pneu, roda de liga e rolamentos':'Pneu, roda de liga, coxins e rolamentos',de,vista,pecas:[
   /* o eixo sai por um lado e a porca pelo outro: a cabeça dele não passa pela roda */
   {id:'pneu',numero:'borda',de:['pneu'],sai:eixo(360*q)},{id:'valvula',de:['valvula'],sai:eixo(190*q)},{id:'roda',de:['roda'],sai:[0,0,0]},
-  {id:'espacador',de:['espacador'],sai:eixo(-170*q)},{id:'rolamentos',de:['rolamento'],sai:eixo((q<0?-250:-400)*q)},
+  {id:'espacador',de:['espacador'],sai:eixo(-170*q)},{id:'rolamentos',de:['rolamento'],sai:V(q)?{r_rolamento_diant_d:eixo(250),r_rolamento_tampa_diant_d:eixo(250),r_rolamento_diant_e:eixo(-310),r_rolamento_tampa_diant_e:eixo(-310)}:eixo((q<0?-250:-400)*q),dela:V(q)?2:undefined},
   ...q<0?[]:[{id:'coxins',de:['coxim'],sai:eixo(-230)},{id:'suporte-coroa',de:['suporte_coroa'],sai:eixo(-310)}],
-  {id:'retentores',de:['retentor'],sai:eixo((q<0?-320:-470)*q)},
-  {id:'buchas',de:['bucha'],sai:q<0?{r_bucha_diant_d:eixo(400),r_bucha_diant_e:eixo(-560)}:{r_colar_tras_d:eixo(560),r_colar_tras_e:eixo(-540)},dela:1},
-  {id:'eixo',de:['eixo'],sai:eixo((q<0?-560:-720)*q)},{id:'porca',de:['porca'],sai:eixo(660*q)}]});
+  {id:'retentores',de:['retentor'],sai:V(q)?{r_retentor_diant_d:eixo(320),r_retentor_diant_e:eixo(-460)}:eixo((q<0?-320:-470)*q),dela:V(q)?1:undefined},
+  ...V(q)?[{id:'retentor-veloc',de:['retentor_veloc'],sai:eixo(-400)},{id:'caixa-veloc',de:['caixa_veloc'],sai:eixo(-790)},{id:'cabo-veloc',de:['cabo_veloc'],junto:'caixa-veloc',raio:3.4,passa:1,caminho:CABO}]:[],
+  {id:'buchas',de:['bucha'],sai:V(q)?eixo(400):q<0?{r_bucha_diant_d:eixo(400),r_bucha_diant_e:eixo(-560)}:{r_colar_tras_d:eixo(560),r_colar_tras_e:eixo(-540)},dela:V(q)?undefined:1},
+  {id:'eixo',de:['eixo'],sai:eixo((q<0?-560:-720)*q)},{id:'porca',de:['porca'],sai:eixo((V(q)?950:660)*q)}]});
+/* o meio do cabo do velocímetro, da caixa até o painel: passa da tela por cima, como na moto */
+const CABO=[[1274,333,-60],[1235,338,-61],[1190,350,-65],[1160,368,-70],[1140,390,-74],[1128,420,-78],[1119,458,-81],[1112,500,-82],[1108,560,-82],[1104,600,-82],[1095,641,-81],[1082,680,-80],[1059,720,-79],[1029,759,-73],[1012,785,-66],[1000,825,-57],[1005,858,-53],[1011,900,-51],[1007,960,-47],[1000,975,-45]];
 const lado=(grupo,l)=>g2(grupo,l.map(([id,...de])=>({id,de})));
 return {
 /* na de 2022 a capa vem em duas cores, uma para cada versão, no mesmo lugar */

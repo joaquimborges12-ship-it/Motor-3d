@@ -70,7 +70,7 @@ function telaParte(p,peca){painel.innerHTML=`${cabeca(p,'pecas')}<ol class="peca
 /* Peça grande leva o número em cima dela. Na pequena ele cobriria a peça: fica ao lado, com uma linha curta, onde não tapa nenhuma outra */
 const R=12;
 function lugares(l,W,H){const cabe=(x,y)=>x>R+4&&x<W-R-4&&y>R+4&&y<H-60&&!(pequena.matches&&y<62&&(x<150||x>W-62)),postos=[],bate=(n,x,y)=>{let c=cabe(x,y)?0:60;for(const p of postos)c+=Math.max(0,2*R+5-Math.hypot(p.X-x,p.Y-y))*3;for(const o of l){let k=0;for(const q of o.todos)if(Math.abs(q.x-x)<R+3&&Math.abs(q.y-y)<R+3)k++;c+=Math.min(6,k)*(o===n?.5:1)}return c};
-  const grande=n=>Math.min(n.x1-n.x0,n.y1-n.y0)>=48;
+  /* lado = a peça são duas pequenas, longe uma da outra: o número fica ao lado de uma delas */const grande=n=>!n.lado&&Math.min(n.x1-n.x0,n.y1-n.y0)>=48;
   for(const n of [...l].sort((a,b)=>grande(b)-grande(a))){if(grande(n)&&!postos.some(p=>Math.hypot(p.X-n.meio.x,p.Y-n.meio.y)<2*R+3)){n.x=n.X=n.meio.x;n.y=n.Y=n.meio.y}
     else if(n.entre){n.x=n.X=(n.x0+n.x1)/2;n.y=n.Y=(n.y0+n.y1)/2}
     else{const ponta=(k,s)=>n.pts.reduce((a,b)=>s*b[k]>s*a[k]?b:a),op=[];for(const d of [20,30,44])for(const [k,s,dx,dy] of [['y',-1,0,-d],['y',1,0,d],['x',1,d,0],['x',-1,-d,0],['y',-1,d*.7,-d*.7],['y',-1,-d*.7,-d*.7],['y',1,d*.7,d*.7],['y',1,-d*.7,d*.7]]){const p=ponta(k,s);op.push({x:p.x,y:p.y,X:p.x+dx,Y:p.y+dy,c:bate(n,p.x+dx,p.y+dy)+d*.08+(k==='x'?1:0)})}
