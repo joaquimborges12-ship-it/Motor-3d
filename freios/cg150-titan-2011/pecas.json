@@ -2705,7 +2705,8 @@
      ],
      "ordem": 23,
      "qtd": 36,
-     "texto": "Raio solto ou torto deixa a roda balançando."
+     "texto": "Raio solto ou torto deixa a roda balançando. Em roda nova eles afrouxam nos primeiros 1.000 km: confira o aperto.",
+     "fonte": "Manual do proprietário Honda CG 150 Titan 2013, página 6-20. Confira o do ano da moto."
     },
     {
      "id": "cubo",
@@ -2966,7 +2967,8 @@
      ],
      "ordem": 23,
      "qtd": 36,
-     "texto": "Raio solto ou torto deixa a roda balançando."
+     "texto": "Raio solto ou torto deixa a roda balançando. Em roda nova eles afrouxam nos primeiros 1.000 km: confira o aperto.",
+     "fonte": "Manual do proprietário Honda CG 150 Titan 2013, página 6-20. Confira o do ano da moto."
     },
     {
      "id": "suporte_coroa",
