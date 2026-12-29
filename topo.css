@@ -154,3 +154,17 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   body:not([data-tela=escolha],[data-tela=inicio]) .areas{gap:12px}
   body:not([data-tela=escolha],[data-tela=inicio]) :is(.areas a,.trocar){font-size:13.5px}
 }
+/* Com a quarta área (Freios e rodas), os nomes ficam um pouco menores e mais juntos no celular, e o nome comprido encurta */
+.areas .longo{white-space:pre}
+@media (max-width:860px){.areas .longo{display:none}}
+@media (max-width:759px){
+  body:not([data-tela=escolha],[data-tela=inicio]) .areas:has(>:nth-child(4)){gap:13px}
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) :is(.areas a,.trocar){font-size:13.5px}
+  /* nome comprido em duas linhas */
+  .topo:has(.areas>:nth-child(4)) .trocar span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.25;text-wrap:balance}
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) .trocar{padding-left:14px}
+}
+@media (max-width:379px){
+  body:not([data-tela=escolha],[data-tela=inicio]) .areas:has(>:nth-child(4)){gap:10px}
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) :is(.areas a,.trocar){font-size:13px}
+}

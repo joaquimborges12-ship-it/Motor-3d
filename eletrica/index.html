@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=8ab450eb"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
+<link rel="stylesheet" href="../topo.css?v=000b1961"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como em Motor e em Carenagens.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=eletrica')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -9,7 +9,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </head><body>
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica" aria-current="page">Elétrica</a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica" aria-current="page">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
   <h1 id="nome-moto"></h1><span class="moto-aberta" id="moto-aberta" aria-hidden="true"></span>
 </header>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila eletricas"></div></dialog>

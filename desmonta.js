@@ -11,6 +11,7 @@ const SO=/paraf|^porcas_|^trava_eixo|^tb_tampa\.1$/;   // aqui a peça inteira �
 // Parafusos que são uma peça à parte e saem junto com o que eles prendem, se ainda estiverem no lugar.
 const PRENDE={base:'base_estator',pair:'tubo_pair',lat_dir:'tampa_lateral_dir',ar:'tampa_ar',carb:'carburador',cuba:'cuba',afogador:'placa_afogador',corpo:'corpo_acelerador',injetor:'junta_injetor',pinhao:'tampa_pinhao',filtro:'tampa_filtro',protetor:'protetor_dir',
   acionador:'acionador_tensor',unidade:'unidade_sensores',livre:'roda_livre',separador:'separador_oleo',placa_rol:'placas_rolamento',bomba:'corpo_bomba',carcaca:'carcaca_dir carcaca_esq',tampa:'tampa_cabecote',tampa_lat:'tampa_lateral',tampa_lateral:'tampa_cabecote',conexao:'tb_conexao',sensores:'tb_sensores',tb_tampa:'tb_tampa',suporte:'tb_suporte_cabo',eixo_bal:'suporte_balancins',suporte_bal:'suporte_balancins',cabecote:'cabecote',isolador:'isolador'};
+if(window.MOTO.cilindros)Object.assign(PRENDE,{bomba:'corpo_bomba_b',montagem_bomba:'corpo_bomba_b',carcaca:'carcaca_inf',mancal_vira:'carcaca_inf',mancal:'mancal_comando_b1',placa_guia:'placa_guia_corrente',placa_emb:'placa_molas_emb',placa_bal:'placa_rol_bal',suporte_bal:'suporte_balanceiro',placa_rol:'placa_rol1',contato:'capa_sensor_marcha',interruptores:'interruptor_neutro interruptor_eixo',corpo:'placa_corpo',injetor:'linha_combustivel',partida:'motor_partida',biela:'capa_biela',biela_2:'capa_biela_2',eixo_bal:'eixo_bal_esc',eixo_pedal:'suporte_eixo_pedal',galeria:'cabecote',junta_agua:'junta_agua',bomba_agua:'corpo_bomba_agua',capa_traseira:'capa_traseira_dir',fiacao:'tampa_fiacao',termostato:'tampa_termostato',sensor:'sensor_pulso',estator:'estator',tampa_pinhao:'tampa_pinhao',rol_tambor:'rol_tambor',placa_eixo_pedal:'placa_eixo_pedal',pair:'tampa_pair'});   // Africa Twin
 if(P.haste_adm)Object.assign(PRENDE,{pinhao:'placa_pinhao',bomba:'bomba_oleo'});   // Fan 2008
 
 /* ---------- Separa os parafusos ---------- */
@@ -37,7 +38,7 @@ function separa(id,r){const g=inicial(r),so=SO.test(id);if(!g.index)return null;
   const todos=pedacos(g,eh),l=todos.filter(x=>{const d=lados(x);return x.tri.length>=30&&d[2]<=19&&d[1]>=6&&d[0]>=fino&&d[1]/d[2]>.6});if(!l.length)return null;
   const outros=todos.filter(x=>!l.includes(x)).concat(pedacos(g,i=>!eh(i)));   // o fundo do encaixe da chave tem outra cor
   for(const x of outros){const y=l.find(y=>dentro(x,y,.4));if(y)soma(y,x)}
-  const usados=new Set(l.flatMap(x=>x.tri)),resto=[];for(let i=0;i<g.index.count;i+=3)if(!usados.has(i))resto.push(i);return{l,resto}}
+  const usados=new Set(l.flatMap(x=>x.tri)),resto=[];for(let i=0;i<g.index.count;i+=3)if(!usados.has(i))resto.push(i);return resto.length?{l,resto}:null}   // sem resto, a peça inteira é um parafuso só
 
 // Tampinha no lugar do parafuso: o assento de metal com o furo escuro no meio.
 const ASSENTO=[new T.MeshStandardMaterial({color:'#a9acae',metalness:.9,roughness:.42,side:T.DoubleSide}),new T.MeshBasicMaterial({color:'#101112',side:T.DoubleSide})];

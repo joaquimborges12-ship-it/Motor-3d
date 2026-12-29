@@ -125,3 +125,6 @@ button{border-radius:0}
   #orcamento{padding:6px 16px 0}
   #orc-pe{position:static;margin:0 -16px;padding:12px 16px}
 }
+/* Orçamento de moto que só existe em Freios e rodas: a foto dela, sem os botões do 3D */
+.fora :is(#tela,#etiqueta,#recentrar,.barra,#aba-pecas){display:none}
+.fora #previa{padding:3%}
