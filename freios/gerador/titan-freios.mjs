@@ -13,10 +13,11 @@ export const mola=(a,b,r,f,n)=>{const d=uni(sub(b,a)),x=uni(Math.abs(d[2])>.9?[1
 export function barra(pts,larg,esp){const l=linhaDoMeio(pts,46),m=new Malha(),n=8;l.forEach((p,i)=>{const d=uni(sub(l[Math.min(i+1,l.length-1)],l[Math.max(i-1,0)])),lado=uni(cruz(d,[0,1,0])),c=cruz(lado,d),w=typeof larg==='function'?larg(i/(l.length-1)):larg,h=w/2,e=esp/2,k=1.4;
     for(const [a,b] of [[-h+k,-e],[h-k,-e],[h,-e+k],[h,e-k],[h-k,e],[-h+k,e],[-h,e-k],[-h,-e+k]])m.ponto(soma(soma(p,c,a),lado,b))});
   for(let i=0;i<l.length-1;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;m.t.push([a,b,b+n],[a,b+n,a+n])}for(const [o,s] of [[0,1],[(l.length-1)*n,-1]])for(let j=1;j<n-1;j++)m.t.push(s>0?[o,o+j+1,o+j]:[o,o+j,o+j+1]);return certo(m)}
+export const LIMITA=[19.7,-92.9];/* furo da orelha do espelho da 125, a partir do eixo */
 export const ZD=56;/* meio do disco */
 const CBSX=/cbs|equalizador|mola_retardo/;
 /* cbs:false = o pedal só puxa a vareta do tambor, sem equalizador nem cilindro */
-export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true}){
+export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true,c125=false}){
   const out=[],add=(id,mat,m,a)=>{if(cbs||!CBSX.test(id))out.push(['r_'+id,mat,m,a])};
   /* ---------- Pinça: da posição da Bros (esquerda) para a da Titan (direita) ---------- */
   const e1=[Math.cos(ap),Math.sin(ap),0],e2=[-e1[1],e1[0],0],K=(r,q,z)=>[D[0]+e1[0]*r+e2[0]*q,D[1]+e1[1]*r+e2[1]*q,ZD-54-z],X=p=>{const x=p[0]-CB[0],y=p[1]-CB[1];return K(x*er[0]+y*er[1],x*es[0]+y*es[1],p[2])},naK=m=>vira(m.move(p=>K(...p))),V=(r,q,z)=>uni(sub(K(r,q,z),K(0,0,0)));
@@ -47,7 +48,7 @@ export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true}){
   /* presilha: segura as duas mangueiras juntas */
   add('presilha_mangueira','borracha',J([[c1[1],c1[2]],[c2[1],c2[2]]].map(([a,b])=>{const d=uni(sub(b,a));return cil(soma(a,d,-9),soma(a,d,9),8.4,18)}),cil(c1[1],c2[1],5,12)),40);
   /* ---------- Tambor de trás: 130 mm, came atrás, braço para baixo ---------- */
-  const k=65/55,CAMG=188,PINO=[-42,-112],tt=tambor({centro:[0,0,0],s:1,id:'tras',a:CAMG,hw:55,wCentro:62,garfo:-9,pino:PINO.map(x=>x/k),graus:10.2,seta:96,canal:{g:8.2,L:126}}),poe=p=>[T[0]+p[0]*k,T[1]+p[1]*k,p[2]];
+  const k=65/55,CAMG=c125?164:188,PINO=c125?[-56,-88]:[-42,-112],tt=tambor({centro:[0,0,0],s:1,id:'tras',a:CAMG,hw:55,wCentro:62,garfo:-9,pino:PINO.map(x=>x/k),graus:10.2,seta:c125?71:96,...(c125?{orelha:LIMITA.map(x=>x/k)}:{canal:{g:8.2,L:126}})}),poe=p=>[T[0]+p[0]*k,T[1]+p[1]*k,p[2]];
   for(const [id,mat,m,a] of tt.pecas)out.push([id,mat,m.move(poe),a]);
   const r1=p=>p.map(x=>Math.round(x*10)/10),mov={...tt.mov,came:{...tt.mov.came,pivo:r1(poe(tt.mov.came.pivo))},sapatas:tt.mov.sapatas.map(s=>({...s,pivo:r1(poe(s.pivo))}))};
   add('tambor_tras','aco_escovado',giro(T,[[65,-4],[69.4,-5],[69.4,33],[67,34.4],[65,33]],130),34);

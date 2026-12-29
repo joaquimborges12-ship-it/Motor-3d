@@ -12,6 +12,8 @@ import {restoTitan,D,T,F,FIXA,raiosDuplos,raiosSeis,raiosV,balanca25} from './ti
 import {freiosTitan150} from './titan150-freios.mjs';
 import {freiosTitan25,ZT} from './titan25-freios.mjs';
 import {freiosTitan2004} from './pinca-um-embolo.mjs';
+import {LIMITA} from './titan-freios.mjs';
+import {freiosTitanKS} from './tambor-dianteiro-titan.mjs';
 const id=process.argv[2];
 const CBS={PIN:[554,372.6],amort:[[203,685,134],[92,372,122]],sff:true};
 const MOTOS={
@@ -27,22 +29,36 @@ const MOTOS={
 {const d=[raiosDuplos(56),raiosDuplos(98)];MOTOS['cg150-titan-2015']={corpo:()=>import('./corpo-titan150-2014.mjs').then(m=>m.corpo150_2014()),fichas:'./fichas-titan150.mjs',freio:{forma:'f15',meio:.88},pneus:{tras:46/51},resto:{...CBS,rodasRaio:true,DC:43,DP:16,sff:false,lT:31,pneuT:{w:46},valvula:-2.09,giros:[60.2,60.2],raios:(o,g,r0,z,frente)=>d[frente?0:1](o,g,r0)}}}
 MOTOS['cg150-titan-2011']={...MOTOS['cg150-titan-2015'],corpo:()=>import('./corpo-titan150-2011.mjs').then(m=>m.corpo150_2011()),freios:freiosTitan150,freio:{}};
 {const {valvula,...r}=MOTOS['cg150-titan-2015'].resto;MOTOS['cg150-titan-2011'].resto={...r,veloc:true,giros:[5.7,5.7],raios:(o,g,r0)=>raiosSeis(o,g,r0)}}
-MOTOS['cg150-titan-2004']={...MOTOS['cg150-titan-2011'],corpo:()=>import('./corpo-titan150-2004.mjs').then(m=>m.corpo150_2004()),freios:freiosTitan2004,resto:{...MOTOS['cg150-titan-2011'].resto,rodasRaio:'so'}};
+MOTOS['cg150-titan-2004']={...MOTOS['cg150-titan-2011'],corpo:()=>import('./corpo-titan150-2004.mjs').then(m=>m.corpo150_2004()),freios:freiosTitan2004,resto:{...MOTOS['cg150-titan-2011'].resto,rodasRaio:'so',am:{cega:true}}};
+/* KS e ES: tambor na frente, puxado por cabo. O manete é o da embreagem, espelhado */
+MOTOS['cg150-titan-2004-ks']={...MOTOS['cg150-titan-2004'],corpo:()=>import('./corpo-titan150-2004.mjs').then(m=>m.corpo150_2004ks()),freios:freiosTitanKS,manetes:true,
+  freio:{maos:{pivo:[889,1046,198],entra:[908,1050,204]},caminho:[[1236,232,-65],[1186,254,-72],[1142,318,-82],[1118,410,-88],[1106,520,-88],[1092,620,-86],[1066,712,-82],[1040,800,-76],[1024,880,-70],[1012,960,-50],[1000,1030,0],[986,1062,60],[966,1078,120],[942,1070,172]],
+    veloc:[[1196,288,-66],[1158,312,-72],[1130,370,-78],[1116,460,-80],[1108,560,-80],[1084,680,-80],[1046,760,-74],[1012,830,-62],[1008,890,-54],[1010,930,-50],[1006,975,-46]]},
+  resto:{...MOTOS['cg150-titan-2004'].resto,veloc:false,tamborD:true,semOrelhas:true,ks:true}};
+/* Titan 125, 2000 a 2004: moto branca, pneus, relação, cubo de trás e limitador próprios. LIM: onde o limitador prende na balança */
+{const LIM=[262,302],resto={...MOTOS['cg150-titan-2004'].resto,c125:true,DP:14,ELOS:116,PIN:[549,369.4],amort:[[222,652,134],[90,372,122]],am:{cega:'duas'},lD:23,lT:27,pneuD:{R:299,w:36},pneuT:{R:303,w:45},limita:[[LIMITA[0],303+LIMITA[1]],LIM]};
+ const base={fichas:'./fichas-titan125.mjs',pneus:{diant:36/41,tras:45/51},raioPneu:{diant:299},capaFan:true};
+ MOTOS['cg125-titan-2000']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_es()),freios:freiosTitan2004,freio:{ang:158,chapa125:true,fixa:[[581,-27],[664,-41]]},resto:{...resto,fixa:[[581,-27],[664,-41]]}};}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':id}.js`,import.meta.url)),corpo=await M.corpo?.();
 const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];
+/* manete e suporte do lado direito, espelho dos da esquerda */
+if(M.manetes)for(const [de,para] of [['r_suporte_manete-1','r_suporte_manete_d'],['r_manete-1','r_manete_d']]){const p=corpo.vira.find(p=>p.id===de),idx=Array.from(p.idx);for(let i=0;i<idx.length;i+=3)[idx[i+1],idx[i+2]]=[idx[i+2],idx[i+1]];M.manetes===true&&(M.manetes=[]);M.manetes.push({...p,id:para,pos:Array.from(p.pos,(x,i)=>i%3===2?-x:x),nor:Array.from(p.nor,(x,i)=>i%3===2?-x:x),idx})}
 const SAI=/^r_(roda_|valvula_|cubo_|disco_|miolo_disco|paraf_disco|pinca|suporte_pinca|paraf_pinca|bengala|canela|guarda_po|paraf_garfo|eixo_|refletor_garfo|mesa_|coluna|porca_coluna|suporte_manete1$|manete1$|mangueira|presilha_mangueira|balanca|mola-?1|amortecedor|haste_amort|topo_amort|paraf_amort|espelho_freio|braco_freio|coroa|corrente|motor_pinhao_saida|motor_placa_pinhao|pedal_freio)/;
 const FICA=/^r_(pneu_|faixa_pneu_|capa_corrente)/;
 const VIRA=/^(paralama_dianteiro|aranha|bolha|lateral_farol)|^r_(guidao|fixa_guidao|paraf_guidao|manopla|comando|botoes|suporte_manete|manete|haste-?1|espelho|chave|miolo_chave|fenda_chave|farol|painel|visor_painel|rebaixo_botao|botao_painel|placa_painel|pisca_(fundo_|lente_|lamp_)?diant|copo_pisca|paraf_paralama)/;
 const fica=antigo.pecas.filter(p=>FICA.test(p.id)),resto=antigo.pecas.filter(p=>!SAI.test(p.id)&&!M.sai?.test(p.id)&&!FICA.test(p.id));
 for(const p of fica)for(const l in M.pneus||{})if(new RegExp('^r_(faixa_)?pneu_'+l).test(p.id)){p.pos=Array.from(p.pos).map((x,i)=>i%3===2?x*M.pneus[l]:x);p.nor=Array.from(p.nor)}
-const feitas=[...novas.map(([id,mat,m,a])=>({id,mat,...acabamento(m,a)})),...fica];
+/* pneu da frente mais baixo: encolhe só da borda do aro para fora e vai para o eixo desta moto */
+for(const p of fica)for(const l in M.raioPneu||{})if(new RegExp('^r_(faixa_)?pneu_'+l).test(p.id)){const c=[1315,306],r1=M.raioPneu[l],P=p.pos;for(let i=0;i<P.length;i+=3){const x=P[i]-c[0],y=P[i+1]-c[1],r=Math.hypot(x,y),k=r>240?(240+(r-240)*(r1-240)/(c[1]-240))/r:1;P[i]=D[0]+x*k;P[i+1]=D[1]+y*k}}
+if(M.capaFan){const {fan125}=await import('./corpo-titan125.mjs');fica.splice(0,fica.length,...fica.filter(p=>!/^r_capa_corrente/.test(p.id)),...fan125(id=>id==='r_capa_corrente'))}
+const feitas=[...novas.map(([id,mat,m,a])=>({id,mat,...acabamento(m,a)})),...fica,...(M.manetes||[])];
 if(corpo&&!process.env.SO_FICHAS){const cp=[...corpo.fixo,...corpo.vira],q=await ocluir([...cp.map((p,i)=>({...p,id:'corpo'+i,pos:Array.from(p.pos),nor:Array.from(p.nor)})),...feitas.filter(p=>!/__/.test(p.id))],/^$/,/^corpo/);cp.forEach((p,i)=>p.ao=q.ao[i])}
-const bases=corpo?[junta('base',corpo.fixo),junta('base_gira',corpo.vira)]:[junta('base',resto.filter(p=>!VIRA.test(p.id))),junta('base_gira',resto.filter(p=>VIRA.test(p.id)))];
+const bases=process.env.SO_FICHAS?[]:corpo?[junta('base',corpo.fixo),junta('base_gira',corpo.vira)]:[junta('base',resto.filter(p=>!VIRA.test(p.id))),junta('base_gira',resto.filter(p=>VIRA.test(p.id)))];
 {const g=feitas.find(p=>p.id==='r_disco_diant__gasta');if(g)alisaPista(g,D,88.6,116.5)}
 {const g=feitas.find(p=>p.id==='r_disco_tras__gasta');if(g)alisaPista(g,T,75,107)}
 for(const p of feitas)if(!p.idx?.length||Array.from(p.pos).some(x=>!isFinite(x)))console.log('CONFERIR peça vazia ou com ponto inválido:',p.id);
 mkdirSync(new URL(`../${id}/`,import.meta.url),{recursive:true});
 if(!process.env.SO_FICHAS){const ao=await luz(feitas,bases),aoB=bases.map(B=>{const a=B.ao.map(x=>Math.max(x,120));delete B.ao;return a});
   empacota(id+'-freios',[...feitas,...bases],[...ao,...aoB],antigo.chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL(`../${id}/modelo.js`,import.meta.url))}
-try{const {grava,listaPastilhas}=await import(M.fichas||(M.novo?'./fichas-titan25.mjs':'./fichas-titan.mjs'));if(!process.env.SO_FICHAS)await gravaLista(id,listaPastilhas(id),antigo.chao);grava(id,new Set(feitas.map(p=>p.id)),{fr,re,D,T,feitas})}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;console.log('sem fichas ainda')}
+try{const {grava,listaPastilhas}=await import(M.fichas||(M.novo?'./fichas-titan25.mjs':'./fichas-titan.mjs'));if(!process.env.SO_FICHAS){const l=listaPastilhas(id);if(l.length)await gravaLista(id,l,antigo.chao)};grava(id,new Set(feitas.map(p=>p.id)),{fr,re,D,T,feitas})}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;console.log('sem fichas ainda')}

@@ -1,0 +1,32 @@
+// Titan 125 de 2000 a 2004: o que só ela tem atrás. Cubo com quatro borrachas redondas, coroa presa por anel elástico e braço limitador do espelho.
+// Forma: fotos do cubo e do espelho de reposição e desenhos do manual (13-0, 13-5 e 13-8). As medidas do cubo por dentro são aproximadas.
+import {Malha,cil,torno,placa,chapa,contorno,circulo,parafuso,soma,uni} from '../../carenagens/gerador/geo.mjs';
+import {TAU,Zd,Ze,J,anel} from './comum.mjs';
+import {certo,giro} from './tambor.mjs';
+import {cupilha} from './freios-pop.mjs';
+const RB=54,g4=i=>i/4*TAU+.5;
+/* contorno do cubo: tambor na direita, alma no meio e pescoço comprido na esquerda, com o canal do anel elástico */
+const PESCOCO=[[40,-33.4],[36.4,-40],[35,-58],[35,-66.8],[33.4,-66.8],[33.4,-68.6],[35,-68.6],[35,-71],[34,-72],[31,-75],[24.2,-75],[24.2,-71],[18.6,-70.4],[18.6,-58],[11,-57],[11,-12],[18.6,-11],[18.6,16],[22,17],[25,14],[27,-6],[62,-7],[69.6,-6]];
+export const FACE_125=[[69.6,33],[70,34.6],[78,34.4],[82,32],[84,29.8],[95.6,29.8],[96.4,29],[96.4,26],[95.6,25.2],[86,25.2],[83,21],[82,15],[82,-14],[83,-20],[86,-23.6],[95.6,-23.6],[96.4,-24.4],[96.4,-27.4],[95.6,-28.2],[84,-28.2],[79,-31],[70,-33.4],...PESCOCO];
+export const CORPO_125=[[69.6,33],[70,34.6],[78,34.4],[82,32],[86.5,29.7],[86.5,25.3],[83,21],[82,15],[82,-14],[83,-20],[86.5,-23.7],[86.5,-28.1],[84,-28.2],[79,-31],[70,-33.4],...PESCOCO];
+/* bloco quadrado com os quatro furos das borrachas */
+export function bloco125(T){const l=[];for(let i=0;i<4;i++){const c=[T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i))];for(let k=-6;k<=6;k++){const g=g4(i)+k/6*TAU/8;l.push([c[0]+16*Math.cos(g),c[1]+16*Math.sin(g)])}}
+  const fu=[circulo(T[0],T[1],35.6,60),...[0,1,2,3].map(i=>circulo(T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i)),11.6,32))],m=placa(contorno(l,3.4),-57,-30,{ch:2,passo:8,furos:fu});
+  /* saia que desce do bloco até a aba */return J(m,certo(chapa(contorno(l.map(([x,y])=>[T[0]+(x-T[0])*1.05,T[1]+(y-T[1])*1.05]),3.4),fu,-38,-30)))}
+export function coroa125(CZ){return ad=>{const T=[0,303],pr=(i,z)=>[T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i)),z],q=f=>J([0,1,2,3].map(f));
+  ad('prisioneiro_coroa','zinco',q(i=>J(torno(pr(i,-37),Ze,[[0,0],[5,0],[5.8,.8],[5.8,20.6],[9.6,20.8],[9.6,21.8],[4.6,21.8],[4.6,34],[3.8,35],[0,35]],26))),34);
+  ad('porca_coroa','zinco',q(i=>J(torno(pr(i,CZ-3.2),Ze,[[4.7,0],[10,0],[10,1.4],[8,2]],26),torno(pr(i,CZ-3.2),Ze,[[8,1.2],[8,5.8],[7,6.8],[4.7,6.8]],6))),34);
+  ad('coxim_coroa','borracha',q(i=>giro(pr(i,0),[[7.6,-34],[11,-34],[11.6,-35],[11.6,-56],[11,-57.4],[7.6,-57.4],[7.6,-34]],36)),40);
+  ad('bucha_coxim_coroa','zinco',q(i=>giro(pr(i,0),[[6,-33.6],[7.5,-33.6],[7.5,-57.6],[6,-57.6],[6,-33.6]],30)),34);
+  ad('arruela_coroa','polido',anel([T[0],T[1],-65.9],Zd,35.2,44,-.7,.7,.2,72),34);
+  /* anel elástico aberto, com as duas orelhas furadas */
+  const l=[],a0=.09;for(let i=0;i<=60;i++){const g=a0+(TAU-2*a0)*i/60;l.push([39.4*Math.cos(g),39.4*Math.sin(g)])}for(let i=60;i>=0;i--){const g=a0+(TAU-2*a0)*i/60;l.push([33.8*Math.cos(g),33.8*Math.sin(g)])}
+  const gi=2.2,c=Math.cos(gi),s=Math.sin(gi),m=certo(chapa(l,[],-68.4,-67)).junta(J([-1,1].map(k=>certo(chapa(contorno([[34.6,k*3],[34.6,k*9],[43,k*9.4],[45,k*6.6],[43,k*3.4]],2),[circulo(40.4,k*6.4,1.3,14)],-68.4,-67)))));
+  ad('trava_coroa','aco_escuro',m.move(([x,y,z])=>[T[0]+x*c-y*s,T[1]+x*s+y*c,z]),34)}}
+/* braço limitador: da orelha do espelho (o) até as duas abas soldadas na balança (e) */
+export function limitador(add,o,e){const L=Math.hypot(e[0]-o[0],e[1]-o[1]),u=[(e[0]-o[0])/L,(e[1]-o[1])/L];
+  add('braco_limitador','zinco',certo(placa(contorno([[-12,0],[-9,-9],[0,-11.4],[14,-9],[24,-7],[L-24,-7],[L-14,-9],[L,-10.6],[L+8,-8.4],[L+11,0],[L+8,8.4],[L,10.6],[L-14,9],[L-24,7],[24,7],[14,9],[0,11.4],[-9,9]],4),60.5,65,{ch:.9,passo:1e4,furos:[circulo(0,0,5.2,20),circulo(L,0,5.2,20)]}).move(([a,b,c])=>[o[0]+u[0]*a-u[1]*b,o[1]+u[1]*a+u[0]*b,c])),34);
+  add('paraf_limitador','zinco',J(parafuso([...o,30],Ze,6.4,5),cil([...o,29],[...o,79],4.8,18),torno([...o,65],Zd,[[4.9,0],[11,0],[11,1.8],[4.9,1.8]],28),parafuso([...o,66.8],Zd,6.6,7)),34);
+  add('borracha_limitador','borracha',certo(torno([...o,0],Zd,[[5,48],[11,48],[11.6,49],[11.6,59.2],[11,60.2],[5,60.2],[5,48]],32)),34);
+  add('cupilha_limitador','zinco',cupilha([o[0],o[1],76.8],[0,1,0],13),60);
+  add('paraf_limitador_frente','zinco',J(parafuso([...e,55],Ze,6,5),cil([...e,54],[...e,82],4.6,16),torno([...e,70.2],Zd,[[4.7,0],[10,0],[10,1.6],[4.7,1.6]],28),parafuso([...e,71.8],Zd,6,6)),34)}

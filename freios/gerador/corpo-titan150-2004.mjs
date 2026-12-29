@@ -7,6 +7,8 @@ const chapaZ=(borda,z,o={})=>painel({borda,P:(u,v)=>[u,v,z(u,v)],h:9,dobra:2,mm:
 /* altura do vinco de p a q no ponto (x,y): h no meio da linha, some em l */
 const vinco=(x,y,p,q,h,l)=>{const dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),t=((x-p[0])*dx+(y-p[1])*dy)/L/L,d=Math.abs(((x-p[0])*dy-(y-p[1])*dx)/L);return h*lim(1.1-t)*lim(t*4+.4)*Math.max(0,1-Math.hypot(d,5)/l)};
 const fio=(p,q,l)=>[Array.from({length:30},(_,i)=>[mix(p[0],q[0],.03+i/29*.94),mix(p[1],q[1],.03+i/29*.94)]),l];
+/* KS e ES: sem os suportes de alumínio dos pés. As chapas e as pedaleiras de trás, presas na balança, são peças de restoTitan */
+export function corpo150_2004ks(){const c=corpo150_2004();return {...c,fixo:c.fixo.filter(p=>!/^r_(suporte_pedal|fundo_suporte|paraf_suporte|chapa_garupa|furo_garupa|pedaleira_garupa|base_garupa)/.test(p.id))}}
 export function corpo150_2004(){
   const S={},G={};
   /* tanque: ombro alto e, embaixo dele, o rebaixo que termina em ponta */
@@ -68,5 +70,5 @@ export function corpo150_2004(){
   const B=corpo150_2014(),SAI=/^(tanque|bocal|aba|fecho_aba|complemento|tampa|tampa_interna|rabeta|rabeta_topo|lanterna|fundo_rabeta|para_barro|placa|alca|cano|silencioso|boca|capa_escape|paralama|lente|carcaca|lado_farol|testa|liga_espelho|bolha)$|^r_(banco|fundo_banco|gancho|painel|visor_painel|rebaixo_botao|botao_painel|placa_painel|haste|espelho|pisca|copo_pisca)/;
   const pronta=o=>Object.entries(o).map(([id,[m,a]])=>({id,...acabamento(m,a)}));
   return {fixo:[...pronta(S),...B.fixo.filter(p=>!SAI.test(p.id)),...pega(F,/^r_pisca_(corpo|lente|haste)_tras/,mv(8,-8)),...pega(F,/^r_alca_/,mv(-2,-2,-18))],
-    vira:[...pronta(G),...B.vira.filter(p=>!SAI.test(p.id)),...pega(F,/^r_pisca_(corpo|lente|haste)_diant/,mv(30,4)),...pega(F,/^r_(haste_espelho|espelho)_/,mv(14,28))]};
+    vira:[...pronta(G),...B.vira.filter(p=>!SAI.test(p.id)),...pega(F,/^r_pisca_(corpo|lente|haste)_diant/,mv(30,4)),...pega(F,/^r_(haste_espelho_[de]|espelho_(capa_)?[de])$/,mv(14,28))]};
 }

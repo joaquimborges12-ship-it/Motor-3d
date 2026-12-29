@@ -121,6 +121,7 @@ export function doisAmortecedores(add,amort,c={}){
     {const p=[],n=c.voltas||15.5;for(let i=0;i<=n*22;i++){const k=i/(n*22),g=k*n*TAU,u=k<.5?k*.62:.31+(k-.5)*1.38;p.push(soma(soma(soma(a,d,mix(39,c.fimMola||L-92,u)),x,(c.raio||21.4)*Math.cos(g)),yy,(c.raio||21.4)*Math.sin(g)))}E('mola_amortecedor',c.corMola||'mola_amarela',tubo(p,c.arame||3.9,{lados:10,passo:30}),50)}
     E('corpo_amortecedor',c.corCorpo||'cromado',J(torno(a,d,[[14.4,c.boca||L-190],[15.4,(c.boca||L-190)+.6],[15.4,L-90],[25.4,L-88],[26,L-86],[26,L-78],[19,L-74],[18.4,L-70],[18.4,L-26],[17,L-21],[11,L-17],[0,L-16]],48),torno(a,d,[[5.4,c.boca||L-190],[14.4,c.boca||L-190]],40),olh(b,d.map(q=>-q))),38);
     E('bucha_amortecedor','borracha',J(bu(a),bu(b)),36);E('tubo_bucha_amortecedor','zinco',J(tb(a),tb(b)),36);
-    add('paraf_amort_cima'+l,'zinco',J(cil(soma(a,Zd,-30*s),soma(a,Zd,16*s),5.2,18),parafuso(soma(a,Zd,14*s),[0,0,s],9,9)),34);
-    add('paraf_amort_baixo'+l,'zinco',J(torno(soma(b,Zd,13.8*s),[0,0,s],[[5.4,0],[12,0],[12,2],[5.4,2]],28),torno(soma(b,Zd,15.8*s),[0,0,s],[[0,12],[5,11],[8,8.6],[9,7],[9,0]],6)),34)}
+const porca=(o,st)=>J(st?cil(soma(o,Zd,-30*s),soma(o,Zd,14*s),5.2,18):J(),torno(soma(o,Zd,13.8*s),[0,0,s],[[5.4,0],[12,0],[12,2],[5.4,2]],28),torno(soma(o,Zd,15.8*s),[0,0,s],[[0,12],[5,11],[8,8.6],[9,7],[9,0]],6)),paraf=o=>J(cil(soma(o,Zd,-30*s),soma(o,Zd,16*s),5.2,18),parafuso(soma(o,Zd,14*s),[0,0,s],9,9));
+    /* cega: porca-cega em cima e parafuso embaixo (CG 150 carburada) */
+    add('paraf_amort_cima'+l,'zinco',c.cega?porca(a,1):paraf(a),34);add('paraf_amort_baixo'+l,'zinco',c.cega===true?paraf(b):porca(b),34)}
 }

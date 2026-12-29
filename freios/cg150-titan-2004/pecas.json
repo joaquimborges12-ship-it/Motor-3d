@@ -442,6 +442,7 @@
      ],
      "ordem": 19,
      "qtd": 1,
+     "codigo": "H0645-KRM-861 (2004 a 2008)",
      "texto": "Fica do lado da roda. Quem aperta esta é o corpo da pinça. As duas do jogo são iguais: quadradas, com dois furos para os pinos. Gastou até a ranhura, troque as duas.",
      "grupo": "Na roda",
      "limite": "Ranhura de desgaste",
@@ -461,6 +462,7 @@
      ],
      "ordem": 18,
      "qtd": 1,
+     "codigo": "H0645-KRM-861 (2004 a 2008)",
      "texto": "Fica do lado do êmbolo, que empurra ela direto. As duas do jogo são iguais: quadradas, com dois furos para os pinos. Gastou até a ranhura, troque as duas.",
      "grupo": "Na roda",
      "limite": "Ranhura de desgaste",
@@ -495,7 +497,7 @@
      ],
      "ordem": 16,
      "qtd": 1,
-     "texto": "Fica preso na bengala direita. Tem dois pinos, e a pinça corre neles.",
+     "texto": "Fica preso na bengala direita. A pinça corre em dois pinos presos nele.",
      "grupo": "Na roda"
     },
     {
@@ -590,7 +592,7 @@
     },
     {
      "id": "coifa_pinca",
-     "nome": "Coifas dos pinos",
+     "nome": "Protetores dos pinos",
      "malhas": [
       "r_coifa_pinca"
      ],
@@ -601,7 +603,68 @@
      ],
      "ordem": 11,
      "qtd": 2,
-     "texto": "Borrachas que guardam a graxa dos pinos. Rasgou, entra barro e a pinça trava.",
+     "texto": "Borrachas que guardam a graxa dos pinos deslizantes. São novas na montagem. Rasgou, entra barro e a pinça trava.",
+     "grupo": "Na roda",
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 14-15"
+    },
+    {
+     "id": "pino_deslizante",
+     "nome": "Pinos deslizantes",
+     "malhas": [
+      "r_pino_deslizante",
+      "r_anel_pino_deslizante"
+     ],
+     "sai": {
+      "r_pino_deslizante": [
+       0,
+       0,
+       560
+      ],
+      "r_anel_pino_deslizante": [
+       0,
+       0,
+       588
+      ]
+     },
+     "ordem": 10,
+     "qtd": 2,
+     "aperto": "22 N.m",
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 14-15 e 14-16",
+     "texto": "Atravessam a pinça e são rosqueados no suporte. A pinça corre neles, com graxa de silicone. O pino \"A\" leva um anel de vedação, que é novo na montagem.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "bujao_pino_deslizante",
+     "nome": "Bujões dos pinos",
+     "malhas": [
+      "r_bujao_pino_deslizante"
+     ],
+     "sai": [
+      0,
+      0,
+      620
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 14-15 e 14-16",
+     "texto": "Tampas de borracha. Tire elas para chegar nos pinos deslizantes.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "arruela_pino_deslizante",
+     "nome": "Arruelas dos pinos",
+     "malhas": [
+      "r_arruela_pino_deslizante"
+     ],
+     "sai": [
+      0,
+      0,
+      275
+     ],
+     "ordem": 12,
+     "qtd": 2,
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 14-15 e 14-16",
+     "texto": "Ficam entre a pinça e o suporte, uma em cada pino.",
      "grupo": "Na roda"
     },
     {
@@ -621,22 +684,6 @@
      "grupo": "Na roda",
      "aperto": "17,2 N.m",
      "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 14-2 e 14-6"
-    },
-    {
-     "id": "anel_pino",
-     "nome": "Anéis dos pinos",
-     "malhas": [
-      "r_anel_pino_pastilha"
-     ],
-     "sai": [
-      0,
-      0,
-      482
-     ],
-     "ordem": 10,
-     "qtd": 2,
-     "texto": "Anéis de borracha que vedam os pinos das pastilhas.",
-     "grupo": "Na roda"
     },
     {
      "id": "sangrador",
@@ -1837,7 +1884,7 @@
     },
     {
      "id": "paraf_cima",
-     "nome": "Parafuso de cima",
+     "nome": "Porca de cima",
      "malhas": [
       "r_paraf_amort_cima_d"
      ],
@@ -1849,12 +1896,13 @@
      "ordem": 1,
      "qtd": 2,
      "texto": "Prende o amortecedor no quadro.",
+     "outros": "porca-cega",
      "aperto": "34 N.m",
-     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 1-14"
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 1-14 e 13-18"
     },
     {
      "id": "paraf_baixo",
-     "nome": "Porca de baixo",
+     "nome": "Parafuso de baixo",
      "malhas": [
       "r_paraf_amort_baixo_d"
      ],
@@ -1867,7 +1915,7 @@
      "qtd": 2,
      "texto": "Prende o amortecedor na balança.",
      "aperto": "10 N.m",
-     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 1-14"
+     "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 1-14 e 13-18"
     },
     {
      "id": "porca_balanca",
@@ -2739,13 +2787,16 @@
     "r_guarda_po_embolo1",
     "r_mola_pastilha",
     "r_pino_pastilha",
-    "r_anel_pino_pastilha",
+    "r_bujao_pino_deslizante",
     "r_coifa_pinca",
     "r_sangrador",
     "r_tampa_sangrador",
     "r_paraf_oco_diant",
     "r_arruela_oco_diant",
     "r_embolo_pinca1",
+    "r_pino_deslizante",
+    "r_arruela_pino_deslizante",
+    "r_anel_pino_deslizante",
     "r_pastilha_chapa1",
     "r_pastilha_massa1",
     "r_pastilha_chapa2",
@@ -2837,7 +2888,7 @@
     "r_guarda_po_embolo1",
     "r_mola_pastilha",
     "r_pino_pastilha",
-    "r_anel_pino_pastilha",
+    "r_bujao_pino_deslizante",
     "r_coifa_pinca",
     "r_sangrador",
     "r_tampa_sangrador",
@@ -3364,13 +3415,16 @@
     "r_guarda_po_embolo1",
     "r_mola_pastilha",
     "r_pino_pastilha",
-    "r_anel_pino_pastilha",
+    "r_bujao_pino_deslizante",
     "r_coifa_pinca",
     "r_sangrador",
     "r_tampa_sangrador",
     "r_paraf_oco_diant",
     "r_arruela_oco_diant",
     "r_embolo_pinca1",
+    "r_pino_deslizante",
+    "r_arruela_pino_deslizante",
+    "r_anel_pino_deslizante",
     "r_pastilha_chapa1",
     "r_pastilha_massa1",
     "r_pastilha_chapa2",
@@ -3849,11 +3903,16 @@
    "nome": "Dianteira, pinça de um êmbolo",
    "versao": "Titan 150 ESD de 2004 a 2008",
    "anos": "2004 a 2008",
-   "codigos": [],
+   "codigos": [
+    {
+     "codigo": "H0645-KRM-861",
+     "anos": "2004 a 2008"
+    }
+   ],
    "medida": "",
    "diferenca": "É quadrada, com dois furos em cima e um sulco no meio da lona. As duas do jogo são iguais. A de 2009 em diante é comprida e não serve.",
    "paralelas": "Cobreq N-906",
-   "fonte": "Forma: fotos da peça original e da Cobreq N-906",
+   "fonte": "Código: lojas Endomoto e Moto Clube Honda. Forma: fotos da peça original e da Cobreq N-906",
    "montada": true,
    "malhas": {
     "dentro": {

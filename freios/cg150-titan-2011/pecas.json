@@ -1797,7 +1797,7 @@
     },
     {
      "id": "paraf_cima",
-     "nome": "Parafuso de cima",
+     "nome": "Fixação de cima",
      "malhas": [
       "r_paraf_amort_cima_d"
      ],
@@ -1812,7 +1812,7 @@
     },
     {
      "id": "paraf_baixo",
-     "nome": "Porca de baixo",
+     "nome": "Fixação de baixo",
      "malhas": [
       "r_paraf_amort_baixo_d"
      ],
