@@ -4492,7 +4492,7 @@
     }
    ],
    "medida": "Com garfo: 101,7 x 43,6 mm. Com ponta: 98,7 x 43,6 mm. Espessura nova de 7,6 mm",
-   "diferenca": "As duas do jogo são diferentes: uma termina em garfo e a outra em ponta. A da CG 160 com CBS parece igual, mas é espelhada e não serve.",
+   "diferenca": "As duas do jogo são diferentes: uma termina em garfo e a outra em ponta. A da CG 160 com CBS parece igual, mas é espelhada e não serve. O formato dos dois códigos é o mesmo, e as lojas não concordam no ano em que um passa para o outro. Confira pelo chassi.",
    "paralelas": "Cobreq N-1886, Diafrag DFP-20905",
    "fonte": "Desenho com medidas da loja Havanna Moto Parts. Códigos: catálogo de peças Honda até 2021; lojas Pernambuco e Endomoto de 2022 em diante",
    "montada": true,
@@ -4520,7 +4520,7 @@
     }
    ],
    "medida": "94 x 34 mm. Espessura nova de 7,5 mm",
-   "diferenca": "É menor, não tem garfo e a ponta é uma lingueta reta. Não serve na moto com CBS.",
+   "diferenca": "É menor, não tem garfo e a ponta é uma lingueta reta. Não serve na moto com CBS. Moto ESD, com tambor atrás, de depois de 2017: confira pelo chassi.",
    "paralelas": "Cobreq N-917, Diafrag DFP-20801",
    "fonte": "Desenho com medidas da loja Havanna Moto Parts. Código: catálogo de peças Honda",
    "montada": false,
@@ -4553,11 +4553,11 @@
    "parte": "freio_traseiro",
    "nome": "Traseira, moto com disco atrás",
    "versao": "ESDD, com ou sem CBS",
-   "anos": "2016 a 2026",
+   "anos": "2015 a 2026",
    "codigos": [
     {
      "codigo": "06435-KRE-G31",
-     "anos": "2016 a 2021"
+     "anos": "2015 a 2021"
     },
     {
      "codigo": "06435-KRE-G32",
@@ -4565,7 +4565,7 @@
     }
    ],
    "medida": "88,1 x 40,1 mm. Espessura nova de 10,1 mm",
-   "diferenca": "É mais grossa que a da frente, e as duas do jogo são espelhadas. A versão ESD tem tambor atrás e usa sapata.",
+   "diferenca": "É mais grossa que a da frente, e as duas do jogo são espelhadas. A versão ESD tem tambor atrás e usa sapata. O formato dos dois códigos é o mesmo, e as lojas não concordam no ano em que um passa para o outro. Confira pelo chassi.",
    "paralelas": "Cobreq N-1840, Diafrag DFP-20888",
    "fonte": "Desenho com medidas da loja Havanna Moto Parts. Códigos: catálogo de peças Honda até 2021; lojas Pernambuco e Endomoto de 2022 em diante",
    "montada": true,
