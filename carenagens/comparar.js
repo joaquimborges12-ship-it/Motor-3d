@@ -42,7 +42,7 @@ function ficha(p){painel.replaceChildren();const v=nota('button',painel,'','volt
     if(!dela.length)nota('p',d,'Código não conferido','fraco');
     for(const c of dela){const e=nota('p',d);c.codigos.forEach((k,n)=>{if(n)e.append(' ou',document.createElement('br'));e.append(k)});
       /* parte dos códigos é da Bros 125, que usa a mesma carenagem */
-      nota('small',e,[c.moto==='125'&&'Bros 125',c.freio&&'freio a '+c.freio,c.anos].filter(Boolean).join(', '))}})}
+      nota('small',e,[c.moto==='125'&&'Bros 125',c.freio&&'freio a '+c.freio,c.anos,c.cor&&'só na '+c.cor].filter(Boolean).join(', '))}})}
 /* No celular o alto do painel fica logo embaixo das motos presas */
 const rolado=()=>celular.matches?scrollY:painel.scrollTop,rola=y=>celular.matches?scrollTo(0,y):painel.scrollTop=y;
 function mostra(id,lado){const p=pecas.find(x=>x.id===id),antes=aberta;if(p&&!antes)lugar=rolado();aberta=p?p.id:null;
