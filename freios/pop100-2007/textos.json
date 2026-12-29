@@ -1,5 +1,5 @@
 {
- "versao": "Balança e pedal de 2009 em diante",
+ "versao": "Mostra a balança e o pedal de 2009 em diante",
  "outras": [
   "A balança e o pedal do freio mudaram em 2009: aqui estão os de 2009 em diante. Na moto de 2007 ou 2008, confira a peça no balcão."
  ],
@@ -164,7 +164,7 @@
     "dado": "6301",
     "medida": "Um 6301",
     "limite": "Qualquer folga",
-    "texto": "É maior que os outros dois, porque aguenta o puxão da corrente."
+    "texto": "É maior que os outros dois. Se tiver folga, troque os três."
    }
   }
  },
@@ -238,7 +238,16 @@
    "sinal": "Seta na marca"
   },
   "freio-dianteiro/Tambor de freio": {
-   "sinal": "Gasto por dentro"
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 55,
+    "mostra": 5.5,
+    "textos": [
+     "Novo 110,0 mm",
+     "Limite 111,0 mm"
+    ]
+   }
   },
   "freio-traseiro/Sapatas de freio": {
    "sinal": "Lona fina"
@@ -247,7 +256,16 @@
    "sinal": "Seta na marca"
   },
   "freio-traseiro/Tambor de freio": {
-   "sinal": "Gasto por dentro"
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 55,
+    "mostra": 5.5,
+    "textos": [
+     "Novo 110,0 mm",
+     "Limite 111,0 mm"
+    ]
+   }
   },
   "relacao/Coroa": {
    "sinal": "Dente fino e torto",
@@ -308,10 +326,28 @@
    ]
   },
   "direcao/Caixa de direção": {
-   "sinal": "Marcas das esferas"
+   "sinal": "Marcas das esferas",
+   "aponta": [
+    959.5,
+    658.8,
+    -21.9
+   ]
   },
   "direcao/Guarda-pó da direção": {
-   "sinal": "Rachado"
+   "sinal": "Rachado",
+   "aponta": [
+    986.4,
+    667.8,
+    28
+   ]
+  },
+  "suspensao-dianteira/Bengala": {
+   "regua": {
+    "textos": [
+     "Nova 316,2 mm",
+     "Limite 310,0 mm"
+    ]
+   }
   }
  },
  "versao_em": [

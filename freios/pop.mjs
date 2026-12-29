@@ -1,8 +1,9 @@
 /* Como as Pops aparecem na tela: as três têm as mesmas peças. O que cada campo quer dizer está em bros160/tela.mjs */
 const eixo=z=>[0,0,z],na={grupo:'Na roda'};
+/* a cabeça do eixo não passa pelo cubo: o eixo sai por um lado e a porca pelo outro, depois do pneu quando é o lado dele. Na frente o eixo entra pela esquerda; atrás, pelo lado da coroa */
 const roda=(id,de,vista,q,rol)=>({id,resumo:'Pneu, aro, raios e rolamentos',de,vista,pecas:[
   {id:'pneu',numero:'borda',de:['pneu'],sai:eixo(620*q)},{id:'camara',de:['camara'],sai:eixo(430*q)},{id:'fita',de:['fita'],sai:eixo(290*q)},{id:'aro',de:['aro'],sai:eixo(150*q)},{id:'raios',de:['raios'],sai:[0,0,0]},{id:'cubo',de:['cubo'],sai:eixo(-170*q)},
-  {id:'espacador',de:['espacador'],sai:eixo(-260*q)},...rol,{id:'retentores',de:['retentor'],sai:eixo(-410*q)},{id:'buchas',de:['bucha'],sai:eixo(-490*q)},/* nas duas rodas a porca fica no lado direito, na ponta com rosca */{id:'eixo',de:['eixo'],sai:eixo(q<0?650:-860)},{id:'porca',de:['porca'],sai:eixo(q<0?850:-700)}]});
+  {id:'espacador',de:['espacador'],sai:eixo(-260*q)},...rol,{id:'retentores',de:['retentor'],sai:eixo(-410*q)},{id:'buchas',de:['bucha'],...q<0?{sai:eixo(490)}:{sai:{r_colar_tras_d:eixo(800),r_colar_tras_e:eixo(-490)},dela:1}},{id:'eixo',de:['eixo'],sai:eixo(q<0?-980:-700)},{id:'porca',de:['porca'],sai:eixo(q<0?650:930)}]});
 export default {
 partes:[
 {id:'freio-dianteiro',resumo:'Tambor, sapatas, came e cabo',de:'freio_dianteiro',vista:[.75,.28,-.65],r:[-.65,-.75],o:[1234,0],pecas:[
@@ -42,9 +43,9 @@ partes:[
   {id:'bujao',de:['bujao']},{id:'mola',de:['mola']},{id:'tubo',de:['tubo']},{id:'haste',de:['pistao','mola_retorno']},{id:'guarda-po',de:['guarda_po']},{id:'retentor',de:['retentor','trava','arruela']},{id:'canela',de:['canela','paraf_fundo']}]},
 {id:'suspensao-traseira',resumo:'Dois amortecedores e balança',de:'suspensao_traseira',gemea:[/_d$/,'_e'],fundoGemea:1,pecas:[
   {id:'amortecedor',de:['amortecedor']},{id:'mola',de:['mola']},{id:'haste',de:['haste']},{id:'buchas-amortecedor',de:['bucha_amortecedor']},{id:'parafusos-amortecedor',de:['paraf_cima','paraf_baixo']},{id:'balanca',de:['balanca']},{id:'eixo-balanca',de:['eixo_balanca']},{id:'porca-balanca',de:['porca_balanca']},{id:'buchas-balanca',de:['bucha_balanca']},{id:'esticadores',de:['esticador']},{id:'parafuso-limitador',de:['paraf_limitador']}]},
-roda('roda-dianteira','roda_dianteira',[.95,.36,1],-1,[{id:'rolamentos',de:['rolamento'],sai:eixo(340)}]),
+roda('roda-dianteira','roda_dianteira',[1.25,.36,.85],-1,[{id:'rolamentos',de:['rolamento'],sai:eixo(340)}]),
 /* atrás são dois tamanhos de rolamento, que se vendem separados */
-roda('roda-traseira','roda_traseira',[-.95,.36,-1],1,[{id:'rolamentos',de:['rolamento'],so:['r_rolamento_tras_d','r_rolamento_tampa_tras_d','r_rolamento_tras_d2','r_rolamento_tampa_tras_d2'],sai:{r_rolamento_tras_d:eixo(-300),r_rolamento_tampa_tras_d:eixo(-300),r_rolamento_tras_d2:eixo(-325),r_rolamento_tampa_tras_d2:eixo(-325)}},{id:'rolamento-coroa',de:['rolamento'],so:['r_rolamento_tras_e','r_rolamento_tampa_tras_e'],limpo:1,sai:eixo(-365)}])],
+roda('roda-traseira','roda_traseira',[-1.25,.36,-.85],1,[{id:'rolamentos',de:['rolamento'],so:['r_rolamento_tras_d','r_rolamento_tampa_tras_d','r_rolamento_tras_d2','r_rolamento_tampa_tras_d2'],sai:{r_rolamento_tras_d:eixo(-300),r_rolamento_tampa_tras_d:eixo(-300),r_rolamento_tras_d2:eixo(-325),r_rolamento_tampa_tras_d2:eixo(-325)}},{id:'rolamento-coroa',de:['rolamento'],so:['r_rolamento_tras_e','r_rolamento_tampa_tras_e'],limpo:1,sai:eixo(-365)}])],
 /* A aba Funcionando. No tambor não há fluido: o comando puxa o cabo ou a vareta (em vermelho), o braço gira o came, e ele abre as sapatas. exagero = quanto a folga parada aumenta */
 funciona:{
  'freio-dianteiro':{tipo:'freio',vista:[.35,.25,-1],vistaPerto:[.12,.1,-1],comandos:['manete'],grupo:'dianteiro',capa:2,perto:['r_tambor_diant','r_braco_freio_diant','r_porca_regulagem_diant','r_pino_conexao_diant'],exagero:3,puxa:{manete:['cabo','r_ponta_cabo_diant']},vidro:['r_espelho_freio_diant','r_feltro_diant','r_engrenagem_veloc','r_arruela_veloc','r_retentor_espelho']},

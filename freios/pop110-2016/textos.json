@@ -1,5 +1,5 @@
 {
- "versao": "Freio de 2016 a 2018, sem CBS",
+ "versao": "Mostra o freio de 2016 a 2018, sem CBS",
  "outras": [
   "De 2019 em diante a Pop 110i tem freio combinado (CBS): apertando mais, o pedal também aciona o freio da frente. Aqui está a montagem de 2016 a 2018. Pedal, manete e mesa mudam em 2019: pergunte o ano no balcão."
  ],
@@ -78,7 +78,7 @@
    "esferas-cima": {
     "jogo": "caixa-de-direcao",
     "venda": "Caixa de direção (jogo de pistas e esferas)",
-    "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam 3 g de graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+    "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
    },
    "pista-quadro-cima": {
     "jogo": "caixa-de-direcao",
@@ -93,7 +93,7 @@
    "esferas-baixo": {
     "jogo": "caixa-de-direcao",
     "venda": "Caixa de direção (jogo de pistas e esferas)",
-    "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam 3 g de graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+    "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
    },
    "pista-coluna-baixo": {
     "jogo": "caixa-de-direcao",
@@ -162,7 +162,7 @@
     "dado": "6301",
     "medida": "Um 6301",
     "limite": "Qualquer folga",
-    "texto": "É maior que os outros dois, porque aguenta o puxão da corrente."
+    "texto": "É maior que os outros dois. Se tiver folga, troque os três."
    }
   }
  },
@@ -174,7 +174,8 @@
     "O came abre as duas sapatas, que giram no pino do outro lado.",
     "A lona encosta no tambor, e a roda para."
    ],
-   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver.",
+   "frase": "De 2019 em diante, o pedal apertado com força freia também a roda da frente."
   },
   "freio-traseiro": {
    "passos": [
@@ -183,7 +184,8 @@
     "O came abre as duas sapatas, que giram no pino do outro lado.",
     "A lona encosta no tambor, e a roda para."
    ],
-   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver.",
+   "frase": "De 2019 em diante, o pedal apertado com força freia também a roda da frente."
   },
   "relacao": {
    "passos": [
@@ -236,7 +238,16 @@
    "sinal": "Seta na marca"
   },
   "freio-dianteiro/Tambor de freio": {
-   "sinal": "Gasto por dentro"
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 55,
+    "mostra": 5.5,
+    "textos": [
+     "Novo 110,0 mm",
+     "Limite 111,0 mm"
+    ]
+   }
   },
   "freio-traseiro/Sapatas de freio": {
    "sinal": "Lona fina"
@@ -245,7 +256,16 @@
    "sinal": "Seta na marca"
   },
   "freio-traseiro/Tambor de freio": {
-   "sinal": "Gasto por dentro"
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 55,
+    "mostra": 5.5,
+    "textos": [
+     "Novo 110,0 mm",
+     "Limite 111,0 mm"
+    ]
+   }
   },
   "relacao/Coroa": {
    "sinal": "Dente fino e torto",
@@ -308,18 +328,26 @@
   "direcao/Caixa de direção": {
    "sinal": "Marcas das esferas",
    "aponta": [
-    983.9,
-    666.5,
-    22.1
+    959.5,
+    658.8,
+    -21.9
    ]
   },
   "direcao/Guarda-pó da direção": {
    "sinal": "Rachado",
    "aponta": [
-    982.4,
-    665.8,
-    30.2
+    986.4,
+    667.8,
+    28
    ]
+  },
+  "suspensao-dianteira/Bengala": {
+   "regua": {
+    "textos": [
+     "Nova 316,2 mm",
+     "Limite 309,9 mm"
+    ]
+   }
   }
  }
 }
