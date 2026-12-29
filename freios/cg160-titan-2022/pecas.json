@@ -3055,7 +3055,7 @@
      },
      "ordem": 4,
      "qtd": 2,
-     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. É novo na montagem."
+     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. São novos na montagem."
     },
     {
      "id": "rolamento_d",
@@ -3071,7 +3071,6 @@
      ],
      "ordem": 5,
      "qtd": 1,
-     "codigo": "91055-KVS-F02",
      "limite": "Qualquer folga",
      "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
@@ -3092,7 +3091,6 @@
      ],
      "ordem": 5.1,
      "qtd": 1,
-     "codigo": "91055-KVS-F02",
      "limite": "Qualquer folga",
      "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
@@ -3265,7 +3263,6 @@
      ],
      "ordem": 5,
      "qtd": 1,
-     "codigo": "H0619-KRM-900 (kit)",
      "limite": "Qualquer folga",
      "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "No lado direito do cubo, perto do tambor de freio. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só.",
@@ -3286,7 +3283,6 @@
      ],
      "ordem": 5.1,
      "qtd": 1,
-     "codigo": "H0619-KRM-900 (kit)",
      "limite": "Qualquer folga",
      "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "No lado esquerdo do cubo, atrás dos coxins da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só.",
@@ -3307,7 +3303,6 @@
      ],
      "ordem": 5.2,
      "qtd": 1,
-     "codigo": "H0619-KRM-900 (kit)",
      "limite": "Qualquer folga",
      "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "Dentro do suporte da coroa. Não fica no cubo da roda. Com a coroa fora, gire a pista de dentro com o dedo: tem de girar macio e sem barulho. Se prender ou tiver folga, troque.",

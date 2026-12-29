@@ -325,7 +325,8 @@
   "roda-traseira/aro": "H4270-KRM-860",
   "roda-traseira/cubo": "H4260-KRM-860",
   "suspensao-dianteira/guarda-po": "51490-KRM-852 (2004 a 2008)",
-  "suspensao-dianteira/retentor": "51490-KRM-852 (2004 a 2008)"
+  "suspensao-dianteira/retentor": "51490-KRM-852 (2004 a 2008)",
+  "freio-dianteiro/sapatas": "H0643-GBJ-K20"
  },
  "outras": [],
  "tira": "^De 2004 a 2008, "
