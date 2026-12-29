@@ -22,9 +22,9 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="motos.js?v=4912f0fb"></script><script>
+<script src="motos.js?v=ca1d440a"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=fac0adb8"></script><script src="cena.js?v=3ec8c9b9"></script><script src="freios.js?v=5d50bb52"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=fac0adb8"></script><script src="cena.js?v=3ec8c9b9"></script><script src="freios.js?v=1b748d69"></script>
 </body></html>
