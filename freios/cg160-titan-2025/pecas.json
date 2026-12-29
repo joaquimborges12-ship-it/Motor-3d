@@ -524,7 +524,7 @@
      "ordem": 32,
      "qtd": 1,
      "mostra": "montado",
-     "texto": "Leva o sinal do sensor até o módulo do ABS. Sobe junto com a mangueira.",
+     "texto": "Leva o sinal do sensor para o ABS. Vai junto com a mangueira.",
      "grupo": "No guidão",
      "caminho": [
       [
@@ -685,7 +685,8 @@
      "ordem": 1,
      "qtd": 1,
      "outros": "sensor de velocidade da roda",
-     "texto": "Lê a velocidade da roda pelos furos do anel, sem encostar nele. Sujeira na ponta ou fio machucado acende a luz do ABS.",
+     "texto": "Lê a velocidade da roda pelos furos do anel, sem encostar nele. Sujeira na ponta ou fio machucado pode acender a luz do ABS e desligar o sistema.",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 5-48 e 5-61",
      "grupo": "Na roda"
     },
     {
@@ -717,7 +718,7 @@
      ],
      "ordem": 23,
      "qtd": 1,
-     "outros": "roda fônica, anel dentado",
+     "outros": "roda de pulsos, roda fônica, anel dentado",
      "limite": "Furo amassado ou entupido",
      "texto": "Gira junto com o disco. O sensor conta os furos dele para saber se a roda está travando.",
      "grupo": "Na roda"
@@ -4905,7 +4906,7 @@
     "Anéis de vedação",
     "Óleo, com a mesma quantidade nos dois lados"
    ],
-   "fonte": "Manual de Serviços Básico Honda (2017), página 2-30"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-31"
   },
   {
    "parte": "suspensao_traseira",
