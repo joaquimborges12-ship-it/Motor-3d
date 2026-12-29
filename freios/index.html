@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Freios e rodas em 3D</title>
+<link rel="stylesheet" href="../topo.css?v=a16415b9"><link rel="stylesheet" href="freios.css?v=28c35ad4"><script>
+// Sem moto no endereço, a pessoa escolhe uma, como nas outras áreas.
+if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=freios')}
+// Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
+for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
+</script>
+</head><body>
+<header class="topo">
+  <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
+  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios" aria-current="page">Freios<span class="longo"> e rodas</span></a></nav>
+  <h1 id="nome-moto"></h1><span class="trocar parado" id="moto-aberta" aria-hidden="true"></span>
+</header>
+<main id="palco">
+  <canvas id="tela" tabindex="0" aria-label="Moto em 3D com os freios, a relação, a suspensão e as rodas em cor. Arraste para girar. Toque em uma parte para abrir."></canvas>
+  <div id="numeros" aria-hidden="true"><svg></svg></div>
+  <button type="button" class="recentrar" id="recentrar" aria-label="Recentrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Recentrar</span></button>
+  <div class="regua" id="regua" hidden><span aria-hidden="true">Montado</span><input type="range" min="0" max="1000" value="0" aria-label="Abrir a parte"><span aria-hidden="true">Aberto</span></div>
+  <p id="espera" role="status">Carregando a moto…</p>
+</main>
+<aside id="painel" aria-live="polite"></aside>
+<script src="motos.js?v=1c96d203"></script><script>
+// O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
+{const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
+</script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=51609438"></script><script src="freios.js?v=845b0f1a"></script>
+</body></html>
