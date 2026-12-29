@@ -21,7 +21,7 @@ export function abreKit(dados,ladoPeca=[]){
     add('x_'+id+'__vias','borracha',J(Object.values(pn).map(([u,s])=>cil(f([-L*.5-1.6,u,s]),f([-L*.5+1,u,s]),1.75,8))),40);
     const fim=du?L*.77:L*.1,d1=e[0];
     cons[id]={id,h:id+'.h',c:id+'.c',n:pn,ponto:n=>f([-L*.5-1,...pn[n]]),meio:n=>f([0,...pn[n]]),fora:d1.map(x=>-x),pino_:(n,l)=>soma(f([-L*.5-1,...pn[n]]),d1,l),
-      pino:fio=>{/* dois fios no mesmo pino: o segundo não está na lista e usa o pino do irmão */const F=id=>dados.fios.find(x=>x.id===id),me=F(fio),q=k.pinos.find(x=>x.fio===fio)||k.pinos.find(x=>{const o=F(x.fio);return o&&(o.de===me.de||o.para===me.para)});const v=q?pn[q.n]:pn[1];return [f([-L*.5-3,...v]),f([fim+3,...v])]},numero:fio=>k.pinos.find(x=>x.fio===fio)?.n};
+      pino:fio=>{/* dois fios no mesmo pino: o segundo não está na lista e usa o pino do irmão */const F=id=>dados.fios.find(x=>x.id===id),me=F(fio),q=k.pinos.find(x=>x.fio===fio)||k.pinos.find(x=>{const o=F(x.fio);return o&&(o.de===me.de||o.para===me.para)})||k.pinos.find(x=>{const o=F(x.fio);return o&&(o.de===me.para||o.para===me.de)});const v=q?pn[q.n]:pn[1];return [f([-L*.5-3,...v]),f([fim+3,...v])]},numero:fio=>k.pinos.find(x=>x.fio===fio)?.n};
     ch.no(id+'.h',h||f([-L*.5-24,0,0]));if(du||c)ch.no(id+'.c',c||f([fim+22,0,0]))};
   /* Pino de uma peça sem conector próprio */
   const pn=(id,p,no,via=[])=>{pino[id]={p,no,via}};
