@@ -1,4 +1,4 @@
-/* Como as três CG 160 Titan aparecem na tela. disco = a de 2025, com disco atrás e ABS na frente; as outras têm tambor atrás e freio combinado. molas = mola nas duas bengalas, que são iguais por dentro (a de 2025 e a Titan 150). O que cada campo quer dizer está em bros160/tela.mjs. Peça de pecas.json com ? no fim: nem toda moto tem */
+/* Como as três CG 160 Titan aparecem na tela. disco = a de 2025, com disco atrás e ABS na frente; as outras têm tambor atrás e freio combinado. separado = disco na frente e tambor atrás, sem freio combinado (Titan 150 até 2014). molas = mola nas duas bengalas, que são iguais por dentro (a de 2025 e a Titan 150). O que cada campo quer dizer está em bros160/tela.mjs. Peça de pecas.json com ? no fim: nem toda moto tem */
 const eixo=z=>[0,0,z],na={grupo:'Na roda'},g2=(grupo,l)=>l.map(p=>({grupo,...p})),guidao=l=>g2('No guidão',l.map(p=>({fileira:2,...p}))),pedal=l=>g2('No pedal',l.map(p=>({fileira:2,...p})));
 /* as peças da pinça saem para fora e um pouco para trás */
 const L=(k,q)=>z=>[Math.round(k*z),Math.round(q*z),z],frente=L(-.42,.26),tras=L(.44,.17);
@@ -10,12 +10,13 @@ const pinca=(sai,k,d)=>[
   {id:'embolos',de:['embolo','guarda_po','vedador'],sai:sai(280),solta:{guarda_po:[k?-11:11,5,26],vedador:[k?-20:20,9,48]}},
   {id:'pinca',de:['pinca','sangrador','tampa_sangrador?','coifa_pinca',k?'paraf_oco':'paraf_oco_pinca','arruela_oco?'],sai:sai(390)},
   {id:'pino-pastilhas',de:['pino_pastilha','anel_pino?'],sai:sai(480)}].map(p=>({...na,...p}));
-export default ({disco:D,molas:M=D})=>{
+export default ({disco:D,molas:M=D,separado:S})=>{
 const dianteiro={id:'freio-dianteiro',resumo:D?'Disco com ABS, pastilhas, pinça e manete':'Disco, pastilhas, pinça e manete',de:'freio_dianteiro',vista:[1.05,.52,1.4],r:[.8,-.6],o:[1315,58],pecas:[
   ...guidao([{id:'manete',de:['manete'],poe:{s:175,y:560},vira:-53},
   {id:'cilindro-mestre',de:['mestre','tampa_mestre','diafragma','suporte_mestre','coifa_mestre','trava_mestre','embolo_mestre','mola_mestre','paraf_oco_mestre'],poe:{s:0,y:575}},
   ...D?[{id:'mangueira-mestre',de:['flexivel_mestre'],pontas:['cilindro-mestre',null],fim:{s:-330,y:640},puxa:[[-60,60,40],[60,70,0]]},
         {id:'mangueira',de:['flexivel'],pontas:[null,'pinca'],comeco:{s:-400,y:610},puxa:[[-20,-60,0],[20,90,50]]}]
+      :S?[{id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-70,60,60],[-40,150,60]]}]
       :[{id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-70,60,60],[-40,150,60]]},
         {id:'mangueira-cbs',de:['flexivel_cbs'],pontas:[null,'pinca'],comeco:{s:-480,y:560},puxa:[[0,-90,0],[-30,90,60]]}],
   {id:'presilha',de:['presilha_mangueira'],poe:{s:-190,y:545}}]),
@@ -30,7 +31,7 @@ const deDisco={id:'freio-traseiro',resumo:'Disco, pastilhas, pinça e pedal',de:
   {id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[40,60,30],[60,90,45]]},
   {id:'presilha',de:['presilha'],poe:{s:420,y:510}}]),
   {...na,id:'parafusos-disco',de:['paraf_disco'],sai:eixo(80)},...pinca(tras,0,{dentro:{s:-100,y:436}})]};
-const deTambor={id:'freio-traseiro',resumo:'Tambor, sapatas, vareta e freio combinado',de:'freio_traseiro',vista:[-.75,.28,.65],r:[.65,.75],o:[0,0],pecas:[
+const simples={id:'freio-traseiro',resumo:'Tambor, sapatas, came e vareta'},deTambor={id:'freio-traseiro',resumo:'Tambor, sapatas, vareta e freio combinado',de:'freio_traseiro',vista:[-.75,.28,.65],r:[.65,.75],o:[0,0],pecas:[
   ...pedal([{id:'pedal',de:['pedal','trava_pedal','mola_pedal','eixo_pedal'],poe:{s:300,y:470}},
   {id:'equalizador',de:['equalizador','cupilha_equalizador','mola_retardo'],poe:{s:150,y:555}},
   {id:'vareta',de:['vareta','mola_vareta','cupilha_vareta'],poe:{s:60,y:445}},
@@ -53,7 +54,7 @@ const lado=(grupo,l)=>g2(grupo,l.map(([id,...de])=>({id,de})));
 return {
 /* na de 2022 a capa vem em duas cores, uma para cada versão, no mesmo lugar */
 esconde:['r_capa_corrente_es'],
-partes:[dianteiro,D?deDisco:deTambor,
+partes:[dianteiro,D?deDisco:S?{...deTambor,...simples,pecas:deTambor.pecas.filter(p=>p.grupo!=='No pedal'||/^(pedal|vareta)$/.test(p.id)).map(p=>p.id==='pedal'?{...p,poe:{s:265,y:475}}:p)}:deTambor,
 {id:'relacao',resumo:'Corrente, coroa e pinhão',de:'relacao',pecas:[...['corrente','emenda','pinhao'].map(d=>({id:d,de:[d]})),{id:'trava-pinhao',de:['placa_pinhao','paraf_placa']},...['coroa','porca_coroa','prisioneiro','suporte_coroa'].map(d=>({id:d.replace(/_/g,'-'),de:[d]})),{id:'coxins',de:['coxim']},/* sobe, para não tapar a corrente */{id:'capa',de:['capa'],sai:[0,190,0]}]},
 {id:'direcao',resumo:'Caixa de direção, guarda-pó e mesas',de:'direcao',fundo:['r_caixa_quadro'],pecas:[
   ...['porca','mesa_cima','porca_ajuste','pista_coluna_cima','esferas_cima','pista_quadro_cima'].map(d=>({id:d.replace(/_/g,'-'),grupo:'Em cima',de:[d]})),
@@ -68,9 +69,10 @@ M?{id:'suspensao-dianteira',resumo:'Bengalas, molas e retentores',de:'suspensao_
 roda('roda-dianteira','roda_dianteira',[1.25,.36,.85],-1),roda('roda-traseira','roda_traseira',[-1.25,.36,-.85],1)],
 funciona:{
  /* tudo no lugar em que está na moto */
- 'freio-dianteiro':{tipo:'freio',vista:[1,.35,1.2],vistaPerto:[-1,.16,-.22],r:[.77,-.64],o:[1315,58],comandos:D?['manete']:['manete','leve','forte'],nada:D?undefined:['leve'],grupo:'dianteiro',fora:1,folga:6,lugar:{},
-  ...D?{fora_de:['presilha','fio-sensor'],mangueiras:{'mangueira-mestre':{},mangueira:{}},fluido:{manete:['mangueira-mestre','mangueira']}}:{fora_de:['presilha'],mangueiras:{mangueira:{},'mangueira-cbs':{}},fluido:{manete:'mangueira',forte:'mangueira-cbs'}},fantasma:['r_canela_e']},
+ 'freio-dianteiro':{tipo:'freio',vista:[1,.35,1.2],vistaPerto:[-1,.16,-.22],r:[.77,-.64],o:[1315,58],comandos:D||S?['manete']:['manete','leve','forte'],nada:D||S?undefined:['leve'],grupo:'dianteiro',fora:1,folga:6,lugar:{},
+  ...D?{fora_de:['presilha','fio-sensor'],mangueiras:{'mangueira-mestre':{},mangueira:{}},fluido:{manete:['mangueira-mestre','mangueira']}}:S?{fora_de:['presilha'],mangueiras:{mangueira:{}},fluido:{manete:'mangueira'}}:{fora_de:['presilha'],mangueiras:{mangueira:{},'mangueira-cbs':{}},fluido:{manete:'mangueira',forte:'mangueira-cbs'}},fantasma:['r_canela_e']},
  'freio-traseiro':D?{tipo:'freio',fora_de:['presilha'],vista:[-.45,.32,1],vistaPerto:[-.35,1,.28],comandos:['pedal'],grupo:'traseiro',fora:1,folga:6,lugar:{},mangueiras:{'mangueira-reservatorio':{},mangueira:{}},fluido:{pedal:'mangueira'}}
+  :S?{tipo:'freio',vista:[-.2,.25,1],vistaPerto:[-.12,.1,1],comandos:['pedal'],grupo:'traseiro',perto:['r_tambor_tras','r_braco_freio_tras','r_porca_regulagem_tras','r_pino_conexao_tras'],exagero:3,puxa:{pedal:['r_vareta']},vidro:['r_espelho_freio_tras','r_feltro_tras']}
   :{tipo:'freio',vista:[-.2,.25,1],vistaPerto:[-.12,.1,1],comandos:['leve','forte'],grupo:'traseiro',perto:['r_tambor_tras','r_braco_freio_tras','r_porca_regulagem_tras','r_pino_conexao_tras'],exagero:3,/* com força, a câmera mostra também o equalizador e o cilindro do pedal */pertoDe:{forte:['r_equalizador','r_mestre_cbs','r_haste_mestre_cbs']},puxa:{leve:['r_vareta'],forte:['r_vareta']},fluido:{forte:['mangueira-cilindro','tubo']},vidro:['r_espelho_freio_tras','r_feltro_tras']},
  relacao:{tipo:'gira',vista:[.45,.3,-1],fora:['capa'],fantasma:['r_balanca','r_roda_tras'],veloz:1},
  direcao:{tipo:'direcao',vista:[-.62,.3,.8],sopro:['mesa-cima'],soproMalhas:['r_mesa_baixo','r_paraf_mesa_baixo'],foco:['r_caixa_quadro__corte','r_coluna_direcao','r_porca_ajuste','r_guarda_po_direcao_baixo__corte']},
