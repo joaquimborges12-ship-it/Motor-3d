@@ -45,8 +45,10 @@ function codigo(codigos,id,ano){const freio=orc.motos[id]?.freio,l=linhas(codigo
   const c=new Set(todas.map(serve));return c.size===1&&!c.has(undefined)?{cods:[...c][0]}:{ano:true}}
 /* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
 const codigosDe=(moto,id,lado)=>(modeloDe(moto)?.codigos[id]||[]).filter(c=>!c.lado||c.lado===lado);
+/* Freios, relação, suspensão e rodas: "X" vale de 2018 a 2021; "X (2018 e 2019); Y (2020 e 2021)" muda com o ano */
+function codigoMec(i){if(!i.codigo)return {};const a=anoDe(i.moto);if(!a)return {ano:true};if(a<2018||a>2021)return {};const c=i.codigo.split('; ').map(t=>{const m=t.match(/^(.*) \((\d{4}[^)]*)\)$/);return m?{c:m[1],anos:anosDe(m[2])}:{c:t}}).filter(x=>!x.anos||x.anos.includes(a));return c.length?{cods:c.map(x=>x.c).join(' e ')}:{}}
 /* No par são dois códigos, um de cada lado */
-function doItem(i){if(!i.moto)return {cods:i.fixo};/* peça da área Freios e rodas */if(i.avulsa||i.mec)return i.codigo?{cods:i.codigo}:{};const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));if(l.length<2)return l[0];if(l.some(c=>c.ano))return {ano:true};
+function doItem(i){if(!i.moto)return {cods:i.fixo};/* peça da área Freios e rodas */if(i.avulsa)return {};if(i.mec)return codigoMec(i);const l=partes(i).map(p=>codigo(codigosDe(i.moto,i.id,p.lado),i.moto,orc.motos[i.moto]?.ano));if(l.length<2)return l[0];if(l.some(c=>c.ano))return {ano:true};
   /* Com o código de um lado só, ele aparece, e o outro fica como não conferido */
   const par=l.map(c=>c.cods?c:{cods:'não conferida'});return l.some(c=>c.cods)?{cods:par[0].cods+' e '+par[1].cods,par}:{}}
 /* ---------- Colocar e tirar ---------- */

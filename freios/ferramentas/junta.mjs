@@ -16,14 +16,14 @@ const lugar=(q,t,n)=>{const m=meio(n),c=[q.o[0]+q.r[0]*t.s,t.y,q.o[1]+q.r[1]*t.s
 const curva=(a,p,q,e,n)=>Array.from({length:n},(_,i)=>{const t=i/(n-1),u=1-t,b=soma(a,p),c=soma(e,q);return a.map((v,k)=>Math.round(u**3*v+3*u*u*t*b[k]+3*u*t*t*c[k]+t**3*e[k]))});
 
 /* a mangueira entra um pouco na peça em que prende, para não ficar solta sem o parafuso */
-const entra=(p,n,d=11)=>{const m=meio(n),v=m.map((x,i)=>x-p[i]),L=Math.hypot(...v)||1;return p.map((x,i)=>x+v[i]/L*d)};
+const entra=(p,n,d=18)=>{const m=meio(n),v=m.map((x,i)=>x-p[i]),L=Math.hypot(...v)||1;return p.map((x,i)=>x+v[i]/L*d)};
 
 /* ---------- As partes ---------- */
 const NM=t=>typeof t==='string'?t.replace(/N\.m/g,'N·m'):t,CAMPOS=['nome','texto','outros','dado','medida','limite','aperto','qtd','codigo'];
 const partes=TELA.map(t=>{const o=P.partes.find(p=>p.id===t.de),acha=x=>o.pecas.find(p=>p.id===x)||(()=>{throw Error(t.id+': não há '+x)})();
   const pecas=t.pecas.map(x=>{const l=x.de.map(acha),a=l[0],r={id:x.id};for(const k of CAMPOS)if(a[k])r[k]=NM(a[k]);if(/2025/.test(a.fonte||''))for(const k of ['medida','limite','aperto'])if(r[k])r[k]+='*';
     Object.assign(r,TX[t.id]?.[x.id]);if(!r.texto)console.log('sem texto:',t.id,x.id);
-    for(const k of ['grupo','fileira','vira','numero'])if(x[k])r[k]=x[k];r.malhas=l.flatMap(p=>p.malhas);
+    for(const k of ['grupo','fileira','vira','numero'])if(x[k])r[k]=x[k];r.malhas=l.flatMap(p=>p.malhas);if(l.length>1)r.dela=a.malhas.length;
     const s0=x.poe?lugar(t,x.poe,a.malhas[0]):x.sai;
     if(s0&&!x.solta)r.sai=s0;else{r.sai={};for(const [i,p] of l.entries())for(const n of p.malhas)r.sai[n]=s0?soma(s0,x.solta?.[x.de[i]]||[0,0,0]):Array.isArray(p.sai)?p.sai:p.sai?.[n]||[0,0,0]}
     if(a.caminho)Object.assign(r,{raio:a.raio,caminho:a.caminho});return r});
@@ -33,10 +33,10 @@ const partes=TELA.map(t=>{const o=P.partes.find(p=>p.id===t.de),acha=x=>o.pecas.
   const f=FUN[t.id];if(f){const g=mv.grupos,todas=q=>P.partes.find(p=>p.id===q).pecas.flatMap(p=>p.malhas),fora=(f.fora_de||(Array.isArray(f.fora)?f.fora:[])).flatMap(x=>pecas.find(p=>p.id===x).malhas),tubos=pecas.filter(p=>p.caminho).flatMap(p=>p.malhas);
     const F=r.funciona={tipo:f.tipo,vista:f.vista,veloz:f.veloz,roda:f.roda,vidro:f.vidro,malhas:[...new Set([...pecas.flatMap(p=>p.malhas),...(f.com||[]).flatMap(todas),...(t.id.startsWith('suspensao')||f.roda?r.malhas:[])])].filter(n=>!fora.includes(n))};
     if(f.roda){const q=f.roda;F.faces=mv.corte.faces.filter(n=>n.includes('_'+q));F.corte=mv.corte.corta.filter(n=>n.includes('_'+q)&&!/rolamento|retentor|espacador/.test(n));F.angulos=mv.corte.angulos}
-    if(f.tipo==='freio'){const s=f.grupo==='traseiro'?'_tras':'',m=mv.freio;Object.assign(F,{comandos:f.comandos,fora:f.fora,folga:f.folga,curso:Math.abs(m[f.grupo].pastilha_fora[2]),pastilha_fora:[...g['pastilha'+s+'_fora'],...g[s?'embolo_tras':'embolos']],puxada:[...g['pastilha'+s+'_dentro'],...g['corpo_pinca'+s]],vidro:m.vidro.filter(n=>r.malhas.includes(n)),malhas:F.malhas.filter(n=>!tubos.includes(n)),lugar:{},tubos:{},fluido:f.fluido,vistaPerto:f.vistaPerto,perto:[...g['pastilha'+s+'_fora'],...g['pastilha'+s+'_dentro'],s?'r_pinca_tras':'r_pinca_diant',s?'r_suporte_pinca_tras':'r_suporte_pinca']});
-      for(const [x,l] of Object.entries(f.lugar))F.lugar[x]={sai:lugar(f,l,pecas.find(p=>p.id===x).malhas[0]),vira:l.vira};
+    if(f.tipo==='freio'){const s=f.grupo==='traseiro'?'_tras':'',m=mv.freio;Object.assign(F,{comandos:f.comandos,fora:f.fora,folga:f.folga,curso:Math.abs(m[f.grupo].pastilha_fora[2]),pastilha_fora:[...g['pastilha'+s+'_fora'],...g[s?'embolo_tras':'embolos']],puxada:[...g['pastilha'+s+'_dentro'],...g['corpo_pinca'+s]],vidro:m.vidro.filter(n=>r.malhas.includes(n)),malhas:F.malhas.filter(n=>!tubos.includes(n)),lugar:{},tubos:{},fluido:f.fluido,vistaPerto:f.vistaPerto,fantasma:f.fantasma,banho:f.banho,perto:[...g['pastilha'+s+'_fora'],...g['pastilha'+s+'_dentro'],s?'r_pinca_tras':'r_pinca_diant',s?'r_suporte_pinca_tras':'r_suporte_pinca']});
+      for(const [x,l] of Object.entries(f.lugar)){const n=pecas.find(p=>p.id===(l.com||x)).malhas[0];F.lugar[x]=l.com?F.lugar[l.com]:{sai:lugar(f,l,n),vira:l.vira,centro:meio(n)}}
       for(const [x,q] of Object.entries(f.mangueiras)){const p=pecas.find(p=>p.id===x),[a,b]=t.pecas.find(p=>p.id===x).pontas,c=p.caminho,s=k=>F.lugar[k]?.sai||[0,0,0],
-        /* a peça que vira leva a ponta da mangueira junto */ponta=(k,v)=>soma(entra(v,pecas.find(p=>p.id===k).malhas[0]),s(k));F.tubos[x]=curva(a?ponta(a,c[0]):canto(f,q.comeco),q.puxa[0],q.puxa[1],b?ponta(b,c.at(-1)):canto(f,q.fim),c.length)}}}
+        /* a peça que vira leva a ponta da mangueira junto */ponta=(k,v)=>{let q=entra(v,pecas.find(p=>p.id===k).malhas[0]);const l=F.lugar[k];if(l?.vira){const g=l.vira*Math.PI/180,x=q[0]-l.centro[0],z=q[2]-l.centro[2];q=[l.centro[0]+x*Math.cos(g)+z*Math.sin(g),q[1],l.centro[2]-x*Math.sin(g)+z*Math.cos(g)]}return soma(q,s(k))};F.tubos[x]=!q.puxa?[entra(c[0],pecas.find(p=>p.id===a).malhas[0]),...c.slice(1,-1),entra(c.at(-1),pecas.find(p=>p.id===b).malhas[0])]:curva(a?ponta(a,c[0]):canto(f,q.comeco),q.puxa[0],q.puxa[1],b?ponta(b,c.at(-1)):canto(f,q.fim),c.length)}}}
   return r});
 
 /* ---------- Movimento ---------- */
@@ -47,9 +47,9 @@ const movimento={rodas:{diant:z(mv.rodas.d),tras:z(mv.rodas.t)},pinhao:{centro:z
   grupos:{gira_diant:g.gira_diant,gira_tras:g.gira_tras,gira_pinhao:g.gira_pinhao,sobe_diant:g.sobe_diant,mola_diant:B.mola.malhas,sobe_tras:g.sobe_tras,amort_corpo:g.amortecedor_cima,amort_haste:g.amortecedor_baixo,amort_mola:[A.mola.malha]}};
 for(const [k,v] of Object.entries(TX))for(const q in v)if(!partes.find(p=>p.id===k)?.pecas.some(x=>x.id===q))console.log('texto sem peça:',k,q);
 /* ---------- Quando trocar ---------- */
-const troca=P.troca.map(t=>({...t,parte:t.parte.replace(/_/g,'-')}));
+const {sinais,...T2}=T,troca=P.troca.map(t=>({...t,parte:t.parte.replace(/_/g,'-')})).map(t=>({...t,...sinais[t.parte+'/'+t.nome]}));
 /* número e unidade não se separam no fim da linha: "3,5 mm" */
-const texto=JSON.stringify({...T,partes,movimento,troca}).replace(/(\d) (mm|cm|km|N·m|kPa|dentes|elos|ml|cm³|psi|graus|pol\.)(?![\wÀ-ú])/g,'$1\u00a0$2');
+const texto=JSON.stringify({...T2,partes,movimento,troca}).replace(/(\d) (mm|cm|km|N·m|kPa|dentes|elos|ml|cm³|psi|graus|pol\.)(?![\wÀ-ú])/g,'$1\u00a0$2');
 writeFileSync(new URL('pecas.js',pasta),`(window.FREIOS=window.FREIOS||{})[${JSON.stringify(id)}]=${texto};\n`);
 const h=n=>createHash('sha256').update(le(n)).digest('hex').slice(0,8),lista=new URL('../motos.js',import.meta.url);
 writeFileSync(lista,readFileSync(lista,'utf8').replace(new RegExp(`(\\{id:'${id}',[^}]*?)(?:,v:'[^']*')?(?:,vp:'[^']*')?\\}`),`$1,v:'${h('modelo.js')}',vp:'${h('pecas.js')}'}`));

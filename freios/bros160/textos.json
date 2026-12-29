@@ -80,7 +80,7 @@
     "medida": "180 ± 2,5 cm³ de óleo em cada lado, nível de 182 mm"
    },
    "haste": {
-    "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola. A mola pequena amortece o fim do curso."
+    "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola. A mola pequena amortece quando a bengala abre toda."
    },
    "retentor": {
     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Um anel trava segura ele no lugar."
@@ -154,5 +154,41 @@
     "Os raios levam a força da coroa até o aro, e a câmara segura o ar dentro do pneu."
    ]
   }
- }
+ },
+ "sinais": {
+  "freio-dianteiro/Pastilhas": {
+   "sinal": "A massa chegou na ranhura"
+  },
+  "freio-traseiro/Pastilhas": {
+   "sinal": "A massa chegou na ranhura"
+  },
+  "freio-dianteiro/Disco de freio": {
+   "sinal": "Fino e riscado",
+   "perto": 75
+  },
+  "freio-traseiro/Disco de freio": {
+   "sinal": "Fino e riscado",
+   "perto": 75
+  },
+  "relacao/Coroa": {
+   "sinal": "Dente fino e torto",
+   "perto": 60
+  },
+  "relacao/Pinhão": {
+   "sinal": "Dente fino e torto"
+  },
+  "relacao/Corrente": {
+   "sinal": "Corrente frouxa",
+   "perto": 300
+  },
+  "roda-dianteira/Pneu": {
+   "sinal": "Indicador na altura da borracha",
+   "perto": 115
+  },
+  "roda-traseira/Pneu": {
+   "sinal": "Indicador na altura da borracha",
+   "perto": 115
+  }
+ },
+ "dos_codigos": "Código do catálogo Honda, visto em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi."
 }

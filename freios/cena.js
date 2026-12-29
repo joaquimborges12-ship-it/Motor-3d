@@ -52,12 +52,12 @@ function monta(modelo,dados){movimento=dados.movimento||{};
   for(const [n,m] of malhas)if(!deQuem.has(n)&&!m.userData.gasta){m.userData.cor=BRANCO;base.push(m);malhas.delete(n)}
   if(modelo.chao)poeChao(modelo.chao,le);moto.updateMatrixWorld(true)}
 /* t: 0 = no lugar, 1 = aberta */
-const LADOS=10;
+const LADOS=18;
 function poeTubo(m,t,outro){const {caminho:a,aberto,raio:R}=m.userData.tubo,b=outro||aberto,C=a.map((p,i)=>new V((p[0]+(b[i][0]-p[0])*t-678)/1000,(p[1]+(b[i][1]-p[1])*t)/1000,(p[2]+(b[i][2]-p[2])*t)/1000));
   /* curva suave pelos pontos */
   const L=[];for(let i=0;i<C.length-1;i++){const p0=C[i-1]||C[i],p1=C[i],p2=C[i+1],p3=C[i+2]||p2;for(let k=0;k<4;k++){const u=k/4,f=(q,w,e,r)=>.5*(2*w+(e-q)*u+(2*q-5*w+4*e-r)*u*u+(3*w-q-3*e+r)*u**3);L.push(new V(f(p0.x,p1.x,p2.x,p3.x),f(p0.y,p1.y,p2.y,p3.y),f(p0.z,p1.z,p2.z,p3.z)))}}L.push(C.at(-1));
   const n=L.length,pos=new Float32Array(n*LADOS*3),nor=new Float32Array(n*LADOS*3),luz=new Float32Array(n*LADOS).fill(1),x=new V(),y=new V(),d=new V();let lado=null;
-  L.forEach((p,i)=>{d.copy(L[Math.min(n-1,i+1)]).sub(L[Math.max(0,i-1)]).normalize();if(!lado)lado=new V(d.y,-d.x,.01).normalize();x.copy(lado).addScaledVector(d,-lado.dot(d)).normalize();lado.copy(x);y.crossVectors(d,x);const r=R/1000*(i<3||i>n-4?1.5:1);
+  L.forEach((p,i)=>{d.copy(L[Math.min(n-1,i+1)]).sub(L[Math.max(0,i-1)]).normalize();if(!lado)lado=new V(d.y,-d.x,.01).normalize();x.copy(lado).addScaledVector(d,-lado.dot(d)).normalize();lado.copy(x);y.crossVectors(d,x);/* a ponta de metal: um degrau suave, fechado no fim */const f=Math.min(i,n-1-i),r=R/1000*(m.userData.tubo.banho?(f?1:0):f===0?0:f<4?1.38:f===4?1.2:1);
     for(let k=0;k<LADOS;k++){const a=k/LADOS*Math.PI*2,c=Math.cos(a),s=Math.sin(a),o=(i*LADOS+k)*3;for(const [e,q] of [[0,'x'],[1,'y'],[2,'z']]){nor[o+e]=x[q]*c+y[q]*s;pos[o+e]=p[q]+nor[o+e]*r}}});
   const g=m.geometry;if(!g.index){const I=[];for(let i=0;i<n-1;i++)for(let k=0;k<LADOS;k++){const a=i*LADOS+k,b=i*LADOS+(k+1)%LADOS;I.push(a,b,a+LADOS,b,b+LADOS,a+LADOS)}g.setIndex(I);g.setAttribute('luz',new T.BufferAttribute(luz,1))}
   g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('normal',new T.BufferAttribute(nor,3));g.computeBoundingBox();g.computeBoundingSphere()}
@@ -66,19 +66,26 @@ function poeTubo(m,t,outro){const {caminho:a,aberto,raio:R}=m.userData.tubo,b=ou
 /* a biblioteca reduzida não traz T.Plane; basta o que o desenhista usa: normal, constante e a passagem para a câmera */
 class Plano{constructor(){this.isPlane=true;this.normal=new V();this.constant=0}copy(p){this.normal.copy(p.normal);this.constant=p.constant;return this}applyMatrix4(m,nm){const p=this.normal.clone().multiplyScalar(-this.constant).applyMatrix4(m),n=this.normal.applyMatrix3(nm).normalize();this.constant=-p.dot(n);return this}}
 const planos=[new Plano(),new Plano()],especiais=new Map();
-const especial=(cor,tipo)=>{const k=cor.uuid+tipo;if(!especiais.has(k)){const m=veste(cor.clone());if(tipo==='vidro')Object.assign(m,{transparent:true,opacity:.26,depthWrite:false});else Object.assign(m,{clippingPlanes:planos,clipIntersection:true});especiais.set(k,m)}return especiais.get(k)};
+const especial=(cor,tipo)=>{const k=cor.uuid+tipo;if(!especiais.has(k)){const m=veste(cor.clone());if(tipo==='fantasma')Object.assign(m,{transparent:true,opacity:.2,depthWrite:false,color:new T.Color('#dfe3e6'),metalness:0,roughness:.9});else if(tipo==='vidro')Object.assign(m,{transparent:true,opacity:.26,depthWrite:false});else Object.assign(m,{clippingPlanes:planos,clipIntersection:true});especiais.set(k,m)}return especiais.get(k)};
 /* O fluido: um tubo vermelho por cima da mangueira, que enche do cilindro mestre até a pinça */
 const tuboFluido=new T.Mesh(new T.BufferGeometry(),null);tuboFluido.visible=false;moto.add(tuboFluido);
-let doFluido=null;
-const fluido={cheio:(k,qual)=>{const f=parteDe(est.parte)?.funciona,x=f?.fluido?.[qual],p=x&&parteDe(est.parte).pecas.find(p=>p.id===x);if(p&&doFluido!==est.parte+x){doFluido=est.parte+x;tuboFluido.material=VERMELHO;tuboFluido.userData={tubo:{...p,raio:p.raio*1.35}};poeTubo(tuboFluido,1,f.tubos[x])}const g=tuboFluido.geometry;tuboFluido.visible=!!g.index&&k>0&&est.modo==='funciona';if(g.index)g.setDrawRange(0,Math.round(g.index.count/6/LADOS*Math.min(1,k))*6*LADOS)}};
+let doFluido=null,banhos=[];
+const fluido={cheio:(k,qual,puxa=0)=>{const f=parteDe(est.parte)?.funciona,x=f?.fluido?.[qual],p=x&&parteDe(est.parte).pecas.find(p=>p.id===x);if(p&&doFluido!==est.parte+x){doFluido=est.parte+x;tuboFluido.material=VERMELHO;tuboFluido.userData={tubo:{...p,raio:p.raio*1.35}};banhos.forEach(b=>moto.remove(b));banhos=(f.banho||[]).map(b=>{const m=new T.Mesh(new T.BufferGeometry(),VERMELHO);m.userData={tubo:{caminho:b.pontos,aberto:b.pontos,raio:b.raio,banho:1}};poeTubo(m,0);moto.add(m);return m})}/* a ponta da mangueira acompanha a pinça, que corre */if(x&&fluido.antes!==puxa+x){fluido.antes=puxa+x;for(const [q,l] of Object.entries(f.tubos)){const t=parteDe(est.parte).pecas.find(p=>p.id===q),m=malhas.get(t.malhas.find(n=>malhas.get(n)?.userData.tubo)),n=l.length,novo=/^mangueira(-cbs)?$/.test(q)?l.map((p,i)=>[p[0],p[1],p[2]+puxa*Math.max(0,1-(n-1-i)/5)]):l;poeTubo(m,1,novo);if(q===x)poeTubo(tuboFluido,1,novo)}}
+  for(const b of banhos){b.visible=est.modo==='funciona'&&doFluido?.startsWith(est.parte)&&k>.97;b.position.z=puxa/1000}const g=tuboFluido.geometry;tuboFluido.visible=!!g.index&&k>0&&est.modo==='funciona';if(g.index)g.setDrawRange(0,Math.round(g.index.count/6/LADOS*Math.min(1,k))*6*LADOS)}};
 const mov=criaMovimento({T,malhas,poeTubo,fluido});
-function poeFunciona(parte){const f=parte.funciona,c=movimento.rodas?.[f.roda];render.localClippingEnabled=true;
+function poeFunciona(parte){fluido.antes=null;const f=parte.funciona,c=movimento.rodas?.[f.roda];render.localClippingEnabled=true;
   /* a fatia aberta da roda fica parada enquanto ela gira */
   if(c&&f.angulos)f.angulos.forEach((a,i)=>{const q=i?-1:1,n=planos[i].normal.set(Math.sin(a)*q,-Math.cos(a)*q,0);planos[i].constant=-(n.x*(c[0]-678)+n.y*c[1])/1000});
   for(const m of base)m.visible=false;if(chao)chao.visible=false;SOLTA.value=.75;
-  for(const [n,m] of malhas){m.visible=f.malhas.includes(n)||!!f.faces?.includes(n);m.position.set(0,0,0);m.rotation.y=0;m.material=f.vidro?.includes(n)?especial(m.userData.cor,'vidro'):f.corte?.includes(n)?especial(m.userData.cor,'corte'):m.userData.cor}
+  for(const [n,m] of malhas){const sopro=f.fantasma?.includes(n);m.visible=f.malhas.includes(n)||!!f.faces?.includes(n)||sopro;m.position.set(0,0,0);m.rotation.y=0;m.material=sopro?especial(BRANCO,'fantasma'):f.vidro?.includes(n)?especial(m.userData.cor,'vidro'):f.corte?.includes(n)?especial(m.userData.cor,'corte'):m.userData.cor}
   for(const x of parte.pecas)if(f.tubos?.[x.id]){const m=malhas.get(x.malhas.find(n=>malhas.get(n)?.userData.tubo));m.visible=true;poeTubo(m,1,f.tubos[x.id])}
   moto.updateMatrixWorld(true)}
+/* ---------- Quando trocar: a mesma câmera olha a peça boa, à esquerda, e a gasta, à direita ---------- */
+let par=null;const dupla=()=>est.modo==='troca'&&!!par?.gasta;
+function poeTroca(){for(const m of base)m.visible=false;if(chao)chao.visible=false;SOLTA.value=1;lado(0)}
+function lado(k){const l=k?par.gasta:par.boa;for(const [n,m] of malhas){m.visible=l.includes(n);m.position.set(0,0,0);m.rotation.y=0;m.material=m.userData.cor}moto.updateMatrixWorld(true)}
+/* onde a linha aponta, na metade da direita */
+function aponta(){if(!dupla()||!par.aponta)return null;const W=palco.clientWidth/2,H=palco.clientHeight,[x,y,z]=par.aponta;cam.aspect=W/H;cam.updateProjectionMatrix();const s=new V((x-678)/1000,y/1000,z/1000).project(cam);return {x:W+(s.x+1)/2*W,y:(1-s.y)/2*H}}
 let chao=null;
 /* Sombra da moto no chão, já calculada */
 function poeChao(c,le){const s=le(c.d,c.w*c.h,1,Uint8Array),d=new Uint8Array(s.length*4);for(let i=0;i<s.length;i++)d[i*4+3]=s[i];const t=new T.DataTexture(d,c.w,c.h);t.magFilter=t.minFilter=T.LinearFilter;t.needsUpdate=true;
@@ -94,12 +101,12 @@ const eixoY=new V(0,1,0),centro=p=>p.centro||(p.centro=malhas.get(p.malhas[0]).g
 const virada=(p,q,k)=>{const c=centro(p);return q.clone().sub(c).applyAxisAngle(eixoY,p.vira*k*Math.PI/180).add(c)};
 /* Cada peça sai na sua vez: a de ordem maior começa um pouco depois */
 const quanto=(p,parte,t)=>{const o=parte.pecas.map(x=>x.ordem||1),max=Math.max(...o),atraso=max>1?.35*((p.ordem||1)-1)/(max-1):0,k=Math.min(1,Math.max(0,(t-atraso)/(max>1?.65:1)));return k*k*(3-2*k)};
-function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;if(parte&&est.modo==='funciona'){poeFunciona(parte);mov.poe();pede=true;return}
+function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;for(const b of banhos)b.visible=false;if(parte&&est.modo==='troca'){poeTroca();pede=true;return}if(parte&&est.modo==='funciona'){poeFunciona(parte);mov.poe();pede=true;return}
   for(const m of base){m.visible=!parte;m.material=BRANCO}if(chao)chao.visible=!parte;SOLTA.value=parte?Math.min(1,.55+est.abre):0;
   for(const [n,m] of malhas){m.position.set(0,0,0);m.rotation.y=0;m.visible=!m.userData.gasta&&!m.userData.tubo&&!parte;m.material=est.realce&&!parteDe(est.realce).malhas.includes(n)?BRANCO:m.userData.cor}
   if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id?VERMELHO:m.userData.cor}
   moto.updateMatrixWorld(true);pede=true}
-const mostra=(parte,peca=null,modo='pecas')=>{if(est.parte!==parte||est.modo!==modo){mov.sai();est.parte=parte;est.modo=modo;est.abre=est.alvo=0;est.realce=null;if(modo==='funciona')mov.entra(parteDe(parte),movimento)}est.peca=peca;poe()};
+const mostra=(parte,peca=null,modo='pecas',qual=null)=>{if(est.parte!==parte||est.modo!==modo||par!==qual){par=qual;mov.sai();est.parte=parte;est.modo=modo;est.abre=est.alvo=0;est.realce=null;if(modo==='funciona')mov.entra(parteDe(parte),movimento)}est.peca=peca;poe()};
 const abre=(t,ja)=>{est.alvo=t;if(ja||menosMovimento.matches){est.abre=t;poe()}pede=true};
 const realca=id=>{if(est.realce!==id){est.realce=id;poe()}};
 
@@ -108,18 +115,19 @@ const realca=id=>{if(est.realce!==id){est.realce=id;poe()}};
 const amostra=m=>{if(!m.userData.pts){const a=m.geometry.attributes.position,n=a.count,q=Math.max(1,Math.floor(n/60)),b=m.geometry.boundingBox,l=[];for(let i=0;i<n;i+=q)l.push(new V().fromBufferAttribute(a,i));for(let e=0;e<3;e++)for(const s of ['min','max']){let mel=0,d=1e9;for(let i=0;i<n;i++){const k=Math.abs(a.getComponent(i,e)-b[s].getComponent(e));if(k<d){d=k;mel=i}}l.push(new V().fromBufferAttribute(a,mel))}m.userData.pts=l}return m.userData.pts};
 /* Pontos do que vai ficar à vista com a parte toda aberta (ou a moto inteira) */
 const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...malhas.values()].filter(m=>!m.userData.gasta&&!m.userData.tubo).flatMap(amostra);
-  if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible).flatMap(m=>{if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
+  if(est.modo==='troca'){const l=[...new Set([...par.boa,...(par.gasta||[])])].flatMap(n=>{const m=malhas.get(n);if(!par.perto)return amostra(m);const a=m.geometry.attributes.position,c=new V((par.aponta[0]-678)/1000,par.aponta[1]/1000,par.aponta[2]/1000),o=[],q=Math.max(1,Math.floor(a.count/4000)),v=new V();for(let i=0;i<a.count;i+=q)if(v.fromBufferAttribute(a,i).distanceTo(c)<par.perto/1000)o.push(v.clone());return o});return l}
+  if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible&&!parte.funciona.fantasma?.includes(m.name)).flatMap(m=>{if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
   return parte.pecas.flatMap(p=>p.malhas.flatMap(n=>{const m=malhas.get(n);if(!m||p.caminho&&!m.userData.tubo)return [];const s=saiDe(p,n);/* a fileira de cima vem de longe: vale só o lugar em que ela para */return [...(p.fileira?[]:amostra(m)),...amostra(m).map(q=>(p.vira?virada(p,q,1):q.clone()).add(s))]}))};
 /* margens: o que o palco tem por cima do 3D, em pontos da tela */
 function enquadra({rapido=false,margens=[24,24,24,24],dir,so}={}){
-  const parte=parteDe(est.parte),W=palco.clientWidth,H=palco.clientHeight,P=so?so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))):pontos(),d=new V(...(dir||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
+  const parte=parteDe(est.parte),W=palco.clientWidth/(dupla()?2:1),H=palco.clientHeight,P=so?so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))):pontos(),d=new V(...(dir||(est.modo==='troca'&&par.olha)||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
   const [cima,lado1,baixo,lado2]=margens,z=d.clone(),x=new V(0,1,0).cross(z).normalize(),y=z.clone().cross(x),tv=Math.tan(cam.fov*Math.PI/360),th=tv*W/H;
   /* a área livre, em -1..1 */
   const L=-1+2*lado2/W,R=1-2*lado1/W,B=-1+2*baixo/H,C=1-2*cima/H,alvo=new T.Box3().setFromPoints(P).getCenter(new V());let dist=3;
   for(let k=0;k<14;k++){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of P){const q=p.clone().sub(alvo),w=Math.max(.05,dist-q.dot(z)),u=q.dot(x)/w/th,v=q.dot(y)/w/tv;x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)}
     alvo.addScaledVector(x,((x0+x1)/2-(L+R)/2)*dist*th).addScaledVector(y,((y0+y1)/2-(B+C)/2)*dist*tv);dist*=Math.max((x1-x0)/(R-L),(y1-y0)/(C-B))}
   const para=alvo.clone().addScaledVector(d,dist);orb.maxDistance=Math.max(1.6,dist*1.8);orb.minDistance=dist*.25;cam.near=dist*.05;cam.far=dist*8;cam.updateProjectionMatrix();
-  if(rapido||menosMovimento.matches){cam.position.copy(para);orb.target.copy(alvo);orb.update();anda=null}else anda={t:0,de:cam.position.clone(),para,a:orb.target.clone(),alvo,tempo:so?1.2:.7};pede=true}
+  if(rapido||menosMovimento.matches){cam.position.copy(para);orb.target.copy(alvo);orb.update();anda=null}else anda={t:0,de:cam.position.clone(),para,a:orb.target.clone(),alvo,tempo:so?1:.7,espera:so?.9:0};pede=true}
 const VISTA=[2.4,.82,-3];
 
 /* ---------- Números: onde cada peça está na tela ---------- */
@@ -128,11 +136,11 @@ const visiveis=()=>[...malhas.values()].filter(m=>m.visible);
 /* pts = alguns pontos da peça na tela; meio = um ponto dela que se vê, o mais perto possível do centro */
 function numeros(){const parte=parteDe(est.parte);if(!parte||est.modo!=='pecas')return [];const W=palco.clientWidth,H=palco.clientHeight,V2=new T.Vector2(),vis=visiveis();
   return parte.pecas.map(p=>{const ms=p.malhas.map(n=>malhas.get(n)).filter(m=>m?.visible);if(!ms.length)return null;
-    const pts=ms.flatMap(m=>amostra(m).map(q=>{const s=q.clone().applyMatrix4(m.matrixWorld).project(cam);return {x:(s.x+1)/2*W,y:(1-s.y)/2*H,s,m}})),xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2;
+    const ve=l=>l.flatMap(m=>amostra(m).map(q=>{const s=q.clone().applyMatrix4(m.matrixWorld).project(cam);return {x:(s.x+1)/2*W,y:(1-s.y)/2*H,s,m}})),todos=ve(ms),pts=p.dela?ve(ms.filter(m=>p.malhas.indexOf(m.name)<p.dela)):todos,xs=pts.map(p=>p.x),ys=pts.map(p=>p.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2;
     /* na peça em forma de anel, melhor o lado de cima */
-    const l=[...pts].sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)+(a.y>cy?120:0)-Math.hypot(b.x-cx,b.y-cy)-(b.y>cy?120:0));let o=l[0];
+    const alvoX=p.numero==='borda'?x1-Math.min(18,(x1-x0)*.12):cx,l=p.numero==='borda'?[...pts].sort((a,b)=>Math.hypot(a.x-alvoX,a.y-cy)-Math.hypot(b.x-alvoX,b.y-cy)):[...pts].sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)+(a.y>cy?120:0)-Math.hypot(b.x-cx,b.y-cy)-(b.y>cy?120:0));let o=l[0];
     if(Math.min(x1-x0,y1-y0)>=48)for(const k of l.slice(0,24)){raio.setFromCamera(V2.set(k.s.x,k.s.y),cam);const h=raio.intersectObjects(vis,false)[0];if(!h||ms.includes(h.object)){o=k;break}}
-    return {id:p.id,entre:p.numero==='entre',pts,x0,x1,y0,y1,meio:o}}).filter(Boolean)}
+    return {id:p.id,entre:p.numero==='entre',pts,todos,x0,x1,y0,y1,meio:o}}).filter(Boolean)}
 
 /* ---------- Toque ---------- */
 function acerta(px,py){const r=tela.getBoundingClientRect(),W=r.width,H=r.height,v=new T.Vector2(),parte=parteDe(est.parte),lista=[...visiveis(),...(parte?[]:base)];
@@ -146,12 +154,13 @@ orb.addEventListener('change',()=>{pede=true});orb.addEventListener('start',()=>
 /* ---------- Quadro a quadro: só desenha quando algo muda ---------- */
 let antes=0;
 function tamanho(){const W=palco.clientWidth,H=palco.clientHeight;if(!W||!H)return;render.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();pede=true}
-function desenha(){sol.position.copy(cam.position).add(tmp.set(.6,1.8,0));sol.target.position.copy(orb.target);sol.target.updateMatrixWorld();render.render(cena,cam)}
+function desenha(){const W=palco.clientWidth,H=palco.clientHeight,q=dupla()?W/2/H:W/H;if(cam.aspect!==q){cam.aspect=q;cam.updateProjectionMatrix()}sol.position.copy(cam.position).add(tmp.set(.6,1.8,0));sol.target.position.copy(orb.target);sol.target.updateMatrixWorld();if(!dupla()){render.setScissorTest(false);render.setViewport(0,0,W,H);render.render(cena,cam);return}
+  render.setScissorTest(true);for(const k of [0,1]){lado(k);render.setViewport(k*W/2,0,W/2,H);render.setScissor(k*W/2,0,W/2,H);render.render(cena,cam)}}
 function passo(agora){requestAnimationFrame(passo);const dt=Math.min(.05,(agora-antes)/1000||0);antes=agora;let mexe=false;
   if(est.abre!==est.alvo){const v=dt/1.4;est.abre=Math.abs(est.alvo-est.abre)<=v?est.alvo:est.abre+Math.sign(est.alvo-est.abre)*v;poe();mexe=true}
-  if(anda){anda.t=Math.min(1,anda.t+dt/(anda.tempo||.7));const k=1-(1-anda.t)**3;cam.position.lerpVectors(anda.de,anda.para,k);orb.target.lerpVectors(anda.a,anda.alvo,k);if(anda.t===1)anda=null;mexe=true}
+  if(anda){if(anda.espera>0){anda.espera-=dt;mexe=true}else anda.t=Math.min(1,anda.t+dt/(anda.tempo||.7));const k=1-(1-anda.t)**3;cam.position.lerpVectors(anda.de,anda.para,k);orb.target.lerpVectors(anda.a,anda.alvo,k);if(anda.t===1)anda=null;mexe=true}
   const vivo=mov.passo(dt,menosMovimento.matches);
   if(orb.update())mexe=true;if(vivo)pede=true;
   if(mexe||pede){pede=false;quieto=0;cam.updateMatrixWorld();desenha();aoMexer(false)}else if(quieto<4&&++quieto===4)aoMexer(true)}
 new ResizeObserver(()=>{tamanho()}).observe(palco);tamanho();requestAnimationFrame(passo);
-return {mov,monta,mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};
+return {mov,aponta,monta,mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};
