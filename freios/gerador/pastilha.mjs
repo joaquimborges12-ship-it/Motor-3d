@@ -3,6 +3,7 @@
 import {placa,chapa,contorno,circulo} from '../../carenagens/gerador/geo.mjs';
 import {J} from './comum.mjs';
 const mm=(l,o,k,vira=1)=>{const r=l.map(p=>[(p[0]-o[0])*k*vira,(o[1]-p[1])*k]);return vira<0?r.reverse():r};
+const K21={f:[.21,.48,.74],vao:[2,2.6]};/* 06455-K21-922: quatro blocos e o vão do meio mais largo */
 const LC=[[122,235],[122,226],[128,218],[200,186],[260,171],[347,163],[388,163],[475,171],[535,186],[600,216],[610,222],[613,235],[613,285],[607,298],[580,326],[562,336],[545,338],[500,323],[430,309],[388,303],[345,303],[290,311],[235,324],[192,338],[175,336],[157,326],[130,300],[122,285]];
 const TC=[[66,130],[72,108],[88,91],[109,87],[130,91],[147,106],[154,128],[165,147],[180,153],[205,149],[262,137],[272,121],[279,113],[288,114],[291,128],[299,131],[375,128],[440,134],[500,144],[566,158],[576,153],[582,143],[590,142],[595,150],[595,260],[590,266],[557,267],[551,272],[547,288],[530,300],[476,333],[250,333],[210,309],[170,285],[125,234],[95,198],[72,168],[66,152]];
 const TL=[[184,182],[188,167],[200,158],[260,143],[330,136],[390,136],[460,145],[515,155],[533,163],[539,180],[533,225],[526,270],[518,296],[500,312],[474,329],[252,329],[225,317],[206,294],[197,262],[190,220]];
@@ -20,9 +21,12 @@ export const MODELOS={
  tras_b:{t:3.4,e:6.7,furo:3.4,larg:88.1,c:mm(TC,[109,129],1/6,-1),l:mm(TL,[109,129],1/6,-1),f:[.32,.63],marca:[[-27,-17,6],[-56,-17,6]]},
  sem_a:{t:3.8,e:3.7,furo:3.05,larg:94,c:mm(SC,[89,151],1/6),l:mm(SL,[89,151],1/6),f:[.3,.55,.82],marca:[[29,-13,5.5],[62,-13,5.5]]},
  sem_b:{t:3.8,e:3.7,furo:3.05,larg:94,c:mm(SC,[89,151],1/6,-1),l:mm(SL,[89,151],1/6,-1),f:[.18,.45,.7],marca:[[-29,-13,5.5],[-62,-13,5.5]]}};
+MODELOS.k21_garfo={...MODELOS.cbs_garfo,...K21,marca:[[-56,-20,5.4],[-16,-14,5.4]]};MODELOS.k21_ponta={...MODELOS.cbs_ponta,...K21,marca:[[56,-20,5.4],[16,-14,5.4]]};
 /* corta um contorno na faixa x de a até b */
 function faixa(l,a,b){const corta=(l,x,s)=>{const r=[];l.forEach((p,i)=>{const q=l[(i+1)%l.length],dp=(p[0]-x)*s,dq=(q[0]-x)*s;if(dp>=0)r.push([p[0],p[1]]);if(dp*dq<0){const t=dp/(dp-dq);r.push([x,p[1]+(q[1]-p[1])*t])}});return r};return corta(corta(l,a,1),b,-1)}
 /* Devolve {chapa, lona, gasta}. As costas da chapa ficam em z=0 e a lona termina em z=t+e */
-export function pastilha(id){const m=MODELOS[id],f=circulo(0,0,m.furo,24),c=contorno(m.c,1.2),l=contorno(m.l,1.2),xs=l.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),X=[x0-1,...m.f.map(k=>x0+(x1-x0)*k),x1+1],g=.6,fundo=1.1;
-  const base=chapa(l,[],m.t-.2,m.t+fundo),bl=[];for(let i=0;i<X.length-1;i++)bl.push(placa(faixa(l,X[i]+(i?g:0),X[i+1]-(i<X.length-2?g:0)),m.t+fundo-.1,m.t+m.e,{ch:.45}));
+/* espelha = a mesma forma vista no espelho: as da CG 160 em relação às da Bros 160 */
+export function pastilha(id,espelha){if(espelha){const p=pastilha(id),e=m=>{m=m.move(([x,y,z])=>[-x,y,z]);m.t=m.t.map(([a,b,c])=>[a,c,b]);return m};return {...p,c:p.c.map(([x,y])=>[-x,y]),chapa:e(p.chapa),lona:e(p.lona),gasta:e(p.gasta)}}
+  const m=MODELOS[id],f=circulo(0,0,m.furo,24),c=contorno(m.c,1.2),l=contorno(m.l,1.2),xs=l.map(p=>p[0]),x0=Math.min(...xs),x1=Math.max(...xs),X=[x0-1,...m.f.map(k=>x0+(x1-x0)*k),x1+1],g=.6,fundo=1.1,G=i=>m.vao&&m.vao[0]===i?m.vao[1]:g;/* vao = sulco mais largo que os outros */
+  const base=chapa(l,[],m.t-.2,m.t+fundo),bl=[];for(let i=0;i<X.length-1;i++)bl.push(placa(faixa(l,X[i]+(i?G(i):0),X[i+1]-(i<X.length-2?G(i+1):0)),m.t+fundo-.1,m.t+m.e,{ch:.45}));
   return {...m,chapa:J(chapa(c,[f],.5,m.t),chapa(c,[f,...m.marca.map(q=>circulo(...q,32))],0,.5),...m.marca.map(q=>chapa(circulo(q[0],q[1],q[2]-.55,32),[],.12,.55))),lona:J(base,bl),gasta:chapa(l,[],m.t-.2,m.t+fundo)}}

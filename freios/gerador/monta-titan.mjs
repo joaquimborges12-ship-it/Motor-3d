@@ -4,6 +4,7 @@ import {acabamento} from '../../carenagens/gerador/geo.mjs';
 import {empacota} from '../../carenagens/gerador/base.mjs';
 import {le} from './le.mjs';
 import {alisaPista} from './comum.mjs';
+import {gravaLista} from './pastilhas-soltas.mjs';
 import {junta,luz} from './montagem.mjs';
 import {freiosTitan} from './titan-freios.mjs';
 import {restoTitan,D,T,F,FIXA} from './titan-resto.mjs';
@@ -25,4 +26,4 @@ const feitas=[...novas.map(([id,mat,m,a])=>({id,mat,...acabamento(m,a)})),...fic
 mkdirSync(new URL(`../${id}/`,import.meta.url),{recursive:true});
 if(!process.env.SO_FICHAS){const ao=await luz(feitas,bases),aoB=bases.map(B=>{const a=B.ao.map(x=>Math.max(x,120));delete B.ao;return a});
   empacota(id+'-freios',[...feitas,...bases],[...ao,...aoB],antigo.chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL(`../${id}/modelo.js`,import.meta.url))}
-try{const {grava}=await import('./fichas-titan.mjs');grava(id,new Set(feitas.map(p=>p.id)),{fr,re,D,T,feitas})}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;console.log('sem fichas ainda')}
+try{const {grava,listaPastilhas}=await import('./fichas-titan.mjs');if(!process.env.SO_FICHAS)await gravaLista(id,listaPastilhas(id),antigo.chao);grava(id,new Set(feitas.map(p=>p.id)),{fr,re,D,T,feitas})}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;console.log('sem fichas ainda')}

@@ -1819,14 +1819,14 @@
      "sai": [
       0,
       0,
-      -330
+      330
      ],
      "ordem": 1,
      "qtd": 1,
      "dado": "54 N.m",
      "aperto": "54 N.m",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 1-9 a 1-13",
-     "texto": "No lado esquerdo."
+     "texto": "No lado direito. O eixo entra pela esquerda."
     },
     {
      "id": "eixo",
@@ -1947,7 +1947,7 @@
      "qtd": 1,
      "dado": "60/100-17",
      "medida": "60/100-17M/C 33L",
-     "limite": "Sulco com 0,8 mm de sulco",
+     "limite": "Sulco de 0,8 mm",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-2",
      "texto": "Meça no meio da banda. Trocou o pneu, troque a câmara."
     },
@@ -2208,7 +2208,7 @@
      "qtd": 1,
      "dado": "80/100-14",
      "medida": "80/100-14M/C 49L",
-     "limite": "Sulco com 0,8 mm de sulco",
+     "limite": "Sulco de 0,8 mm",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 3-2",
      "texto": "Meça no meio da banda. Trocou o pneu, troque a câmara."
     },
@@ -3133,7 +3133,7 @@
     "Corrente",
     "Pinhão"
    ],
-   "fonte": "Manual de serviços Honda, parte Básico, página 2-19; Manual do proprietário Honda Pop 100 2015, página 6-14 e 6-16; Manual de serviços Honda Pop 100 2007 a 2011, página 3-18 e 3-19"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20; Manual do proprietário Honda Pop 100 2015, página 6-14 e 6-16; Manual de serviços Honda Pop 100 2007 a 2011, página 3-18 e 3-19"
   },
   {
    "parte": "relacao",
@@ -3161,7 +3161,7 @@
     "Corrente",
     "Coroa"
    ],
-   "fonte": "Manual de serviços Honda, parte Básico, página 2-19; Manual do proprietário Honda Pop 100 2015, página 6-14 e 6-16; Manual de serviços Honda Pop 100 2007 a 2011, página 3-18 e 3-19"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20; Manual do proprietário Honda Pop 100 2015, página 6-14 e 6-16; Manual de serviços Honda Pop 100 2007 a 2011, página 3-18 e 3-19"
   },
   {
    "parte": "relacao",
@@ -3276,7 +3276,7 @@
     "Pistas e esferas, em cima e embaixo",
     "O guarda-pó de baixo"
    ],
-   "fonte": "Manual de serviços Honda, parte Básico, página 2-32, 4-4 e 4-27"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-33, 4-4 e 4-27"
   },
   {
    "parte": "direcao",
@@ -3350,7 +3350,7 @@
    "junto": [
     "Os dois amortecedores"
    ],
-   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-19; Manual de serviços Honda, parte Básico, página 2-30"
+   "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-19; Manual de Serviços Básico Honda (2017), página 2-31"
   }
  ]
 }
