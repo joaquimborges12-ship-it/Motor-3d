@@ -1,8 +1,6 @@
 {
  "versao": "Mostra a Titan EX",
  "versao_em": [
-  "roda-dianteira",
-  "roda-traseira",
   "freio-dianteiro"
  ],
  "seguranca": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
@@ -145,6 +143,16 @@
    "equalizador": {
     "texto": "Divide a força do pedal. Embaixo ele puxa a vareta do freio de trás, e em cima empurra o cilindro que manda fluido para a frente. A mola de retardo faz o freio da frente entrar só depois do de trás."
    }
+  },
+  "roda-dianteira-raios": {
+   "porca": {
+    "dado": ""
+   }
+  },
+  "roda-traseira-raios": {
+   "porca": {
+    "dado": ""
+   }
   }
  },
  "funcionando": {
@@ -225,6 +233,23 @@
     ]
    },
    "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  },
+  "roda-dianteira-raios": {
+   "passos": [
+    "O eixo fica parado, preso nas bengalas.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "Os raios seguram o aro no cubo.",
+    "A câmara, dentro do pneu, segura o ar."
+   ]
+  },
+  "roda-traseira-raios": {
+   "passos": [
+    "O eixo fica parado, preso na balança.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "A coroa empurra a roda pelos coxins de borracha.",
+    "Os raios seguram o aro no cubo.",
+    "A câmara, dentro do pneu, segura o ar."
+   ]
   }
  },
  "sinais": {
@@ -344,6 +369,26 @@
   },
   "direcao/Guarda-pó da direção": {
    "sinal": "Rachado"
+  },
+  "roda-dianteira-raios/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "roda-traseira-raios/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
   }
  },
  "codigos": {
@@ -365,9 +410,17 @@
   "roda-dianteira/eixo": "44301-KVS-F00",
   "roda-dianteira/rolamentos": "H0618-KGA-900",
   "roda-traseira/rolamentos": "H0619-KRM-900",
-  "roda-traseira/coxins": "41241-KRM-860"
+  "roda-traseira/coxins": "41241-KRM-860",
+  "roda-dianteira-raios/eixo": "44301-KVS-F00",
+  "roda-dianteira-raios/rolamentos": "H0618-KGA-900",
+  "roda-traseira-raios/rolamentos": "H0619-KRM-900",
+  "roda-traseira-raios/coxins": "41241-KRM-860",
+  "roda-dianteira-raios/aro": "H4470-KRM-850",
+  "roda-traseira-raios/aro": "H4270-KRM-860",
+  "roda-traseira-raios/cubo": "H4260-KRM-860"
  },
  "outras": [
-  "Só a Titan de 2015 tem freio combinado: a de 2014 é outra no freio. A roda daqui é a de liga, da versão EX. A ESD tem roda de raios."
- ]
+  "Só a Titan de 2015 tem freio combinado: a de 2014 é outra no freio."
+ ],
+ "versao_raios": "Mostra a Titan ESD"
 }

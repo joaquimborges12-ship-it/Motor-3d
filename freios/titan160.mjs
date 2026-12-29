@@ -10,7 +10,7 @@ const pinca=(sai,k,d)=>[
   {id:'embolos',de:['embolo','guarda_po','vedador'],sai:sai(280),solta:{guarda_po:[k?-11:11,5,26],vedador:[k?-20:20,9,48]}},
   {id:'pinca',de:['pinca','sangrador','tampa_sangrador?','coifa_pinca',k?'paraf_oco':'paraf_oco_pinca','arruela_oco?'],sai:sai(390)},
   {id:'pino-pastilhas',de:['pino_pastilha','anel_pino?'],sai:sai(480)}].map(p=>({...na,...p}));
-export default ({disco:D,molas:M=D,separado:S})=>{
+export default ({disco:D,molas:M=D,separado:S,raios:RA})=>{
 const dianteiro={id:'freio-dianteiro',resumo:D?'Disco com ABS, pastilhas, pinça e manete':'Disco, pastilhas, pinça e manete',de:'freio_dianteiro',vista:[1.05,.52,1.4],r:[.8,-.6],o:[1315,58],pecas:[
   ...guidao([{id:'manete',de:['manete'],poe:{s:175,y:560},vira:-53},
   {id:'cilindro-mestre',de:['mestre','tampa_mestre','diafragma','suporte_mestre','coifa_mestre','trava_mestre','embolo_mestre','mola_mestre','paraf_oco_mestre'],poe:{s:0,y:575}},
@@ -54,6 +54,14 @@ const roda=(id,de,vista,q)=>({id,resumo:q<0?'Pneu, roda de liga e rolamentos':'P
   {id:'eixo',de:['eixo'],sai:eixo((q<0?-560:-720)*q)},{id:'porca',de:['porca'],sai:eixo((V(q)?950:660)*q)}]});
 /* o meio do cabo do velocímetro, da caixa até o painel: passa da tela por cima, como na moto */
 const CABO=[[1274,333,-60],[1235,338,-61],[1190,350,-65],[1160,368,-70],[1140,390,-74],[1128,420,-78],[1119,458,-81],[1112,500,-82],[1108,560,-82],[1104,600,-82],[1095,641,-81],[1082,680,-80],[1059,720,-79],[1029,759,-73],[1012,785,-66],[1000,825,-57],[1005,858,-53],[1011,900,-51],[1007,960,-47],[1000,975,-45]];
+/* Roda de raios (raios:1): a mesma parte, com as peças soltas. A tela troca uma pela outra. As peças do aro saem para o lado do pneu, em fila */
+const deRaios=(id,de,vista,q)=>{const R=roda(id,de,vista,q),fila={pneu:760,camara:610,fita:490,aro:370,raios:210},longe=q<0?{porca:V(q)?-1390:-1170,'caixa-veloc':-1230,'retentor-veloc':-860}:{porca:1210};
+  return {...R,id:id+'-raios',resumo:q<0?'Pneu, câmara, aro, raios e rolamentos':'Pneu, câmara, aro, raios, coxins e rolamentos',de:de+'_raios',pecas:[
+  ...['pneu','camara','fita','aro','raios'].map(d=>({id:d,de:[d],sai:eixo(fila[d]*q),...d==='pneu'||d==='camara'||d==='aro'||d==='fita'?{numero:'borda'}:{}})),{id:'cubo',de:['cubo'],sai:[0,0,0]},
+  ...R.pecas.filter(p=>!/^(pneu|valvula|roda)$/.test(p.id)).map(p=>({...p,...longe[p.id]?{sai:eixo(longe[p.id])}:{},
+    ...p.id==='rolamentos'&&V(q)?{sai:{r_rolamento_diant_d:eixo(250),r_rolamento_tampa_diant_d:eixo(250),r_rolamento_diant_e:eixo(-700),r_rolamento_tampa_diant_e:eixo(-700)}}:{},
+    ...p.id==='retentores'&&V(q)?{sai:{r_retentor_diant_d:eixo(320),r_retentor_diant_e:eixo(-1085)}}:{},
+    ...p.id==='buchas'&&!V(q)?{sai:q<0?{r_bucha_diant_d:eixo(400),r_bucha_diant_e:eixo(-1060)}:{r_colar_tras_d:eixo(1090),r_colar_tras_e:eixo(-540)}}:{}}))]}};
 const lado=(grupo,l)=>g2(grupo,l.map(([id,...de])=>({id,de})));
 return {
 /* na de 2022 a capa vem em duas cores, uma para cada versão, no mesmo lugar */
@@ -70,7 +78,8 @@ M?{id:'suspensao-dianteira',resumo:'Bengalas, molas e retentores',de:'suspensao_
   ...lado('Bengala direita, só com óleo e ar',[['bujao','bujao'],['tubo','tubo','bucha_desl'],['guarda-po','guarda_po'],['retentor','retentor','trava','arruela'],['bucha','bucha'],['canela','canela']])]},
 {id:'suspensao-traseira',resumo:'Dois amortecedores e balança',de:'suspensao_traseira',gemea:[/(amort(ecedor)?(_cima|_baixo)?)_d$/,'$1_e'],fundoGemea:1,pecas:[
   {id:'amortecedor',de:['amortecedor']},{id:'mola',de:['mola']},{id:'haste',de:['haste']},{id:'buchas-amortecedor',de:['bucha_amortecedor']},{id:'parafusos-amortecedor',de:['paraf_cima','paraf_baixo']},{id:'balanca',de:['balanca']},{id:'eixo-balanca',de:['eixo_balanca']},{id:'porca-balanca',de:['porca_balanca']},{id:'buchas-balanca',primeira:'r_bucha_balanca_d',de:['bucha_balanca']},{id:'esticadores',de:['esticador']},{se:1,id:'pinos-esticador',primeira:'r_pino_esticador_d',de:['pino_esticador']}]},
-roda('roda-dianteira','roda_dianteira',[1.25,.36,.85],-1),roda('roda-traseira','roda_traseira',[-1.25,.36,-.85],1)],
+roda('roda-dianteira','roda_dianteira',[1.25,.36,.85],-1),roda('roda-traseira','roda_traseira',[-1.25,.36,-.85],1),
+...RA?[deRaios('roda-dianteira','roda_dianteira',[1.25,.36,.85],-1),deRaios('roda-traseira','roda_traseira',[-1.25,.36,-.85],1)]:[]],
 funciona:{
  /* tudo no lugar em que está na moto */
  'freio-dianteiro':{tipo:'freio',vista:[1,.35,1.2],vistaPerto:[-1,.16,-.22],r:[.77,-.64],o:[1315,58],comandos:D||S?['manete']:['manete','leve','forte'],nada:D||S?undefined:['leve'],grupo:'dianteiro',fora:1,folga:6,lugar:{},
@@ -82,5 +91,4 @@ funciona:{
  direcao:{tipo:'direcao',vista:[-.62,.3,.8],sopro:['mesa-cima'],soproMalhas:['r_mesa_baixo','r_paraf_mesa_baixo'],foco:['r_caixa_quadro__corte','r_coluna_direcao','r_porca_ajuste','r_guarda_po_direcao_baixo__corte']},
  'suspensao-dianteira':{tipo:'buraco',vista:M?[.9,.16,1]:[1,.16,.75],com:['roda_dianteira'],fantasma:['r_mesa_cima','r_mesa_baixo','r_coluna_direcao'],vidro:M?['r_canela_d','r_tubo_bengala_d']:['r_canela_d','r_tubo_bengala_d','r_canela_e','r_tubo_bengala_e']},
  'suspensao-traseira':{tipo:'buraco',vista:[-.6,.35,1],com:['roda_traseira'],vidro:['r_corpo_amortecedor_d']},
- 'roda-dianteira':{tipo:'gira',roda:'diant',fantasma:['r_canela_d','r_canela_e'],vista:[.75,.42,1],veloz:.8},
- 'roda-traseira':{tipo:'gira',roda:'tras',fantasma:['r_balanca'],vista:[.75,.42,1],veloz:.8}}}};
+ ...Object.fromEntries(['','-raios'].flatMap(v=>[['roda-dianteira'+v,{tipo:'gira',roda:'diant',fantasma:['r_canela_d','r_canela_e'],vista:[.75,.42,1],veloz:.8}],['roda-traseira'+v,{tipo:'gira',roda:'tras',fantasma:['r_balanca'],vista:[.75,.42,1],veloz:.8}]]))}}};

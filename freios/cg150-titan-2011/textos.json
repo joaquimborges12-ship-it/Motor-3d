@@ -2,7 +2,9 @@
  "versao": "Mostra a moto de 2011 a 2013",
  "versao_em": [
   "roda-dianteira",
-  "roda-traseira"
+  "roda-traseira",
+  "roda-dianteira-raios",
+  "roda-traseira-raios"
  ],
  "seguranca": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
  "nota": "Valor do manual de 2013. Confira o do ano da moto.",
@@ -140,6 +142,16 @@
    "pedal": {
     "dado": "folga 15 a 25 mm"
    }
+  },
+  "roda-dianteira-raios": {
+   "porca": {
+    "dado": ""
+   }
+  },
+  "roda-traseira-raios": {
+   "porca": {
+    "dado": ""
+   }
   }
  },
  "funcionando": {
@@ -204,6 +216,24 @@
     "A lona encosta no tambor, e a roda para."
    ],
    "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  },
+  "roda-dianteira-raios": {
+   "passos": [
+    "O eixo fica parado, preso nas bengalas.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "O cubo gira a engrenagem da caixa, e ela gira o cabo do velocímetro.",
+    "Os raios seguram o aro no cubo.",
+    "A câmara, dentro do pneu, segura o ar."
+   ]
+  },
+  "roda-traseira-raios": {
+   "passos": [
+    "O eixo fica parado, preso na balança.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "A coroa empurra a roda pelos coxins de borracha.",
+    "Os raios seguram o aro no cubo.",
+    "A câmara, dentro do pneu, segura o ar."
+   ]
   }
  },
  "sinais": {
@@ -323,6 +353,26 @@
   },
   "direcao/Guarda-pó da direção": {
    "sinal": "Rachado"
+  },
+  "roda-dianteira-raios/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "roda-traseira-raios/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
   }
  },
  "codigos": {
@@ -346,10 +396,17 @@
   "roda-traseira/rolamentos": "H0619-KRM-900",
   "roda-traseira/coxins": "41241-KRM-860",
   "freio-dianteiro/pastilha-dentro": "H0645-KPP-902",
-  "freio-dianteiro/pastilha-fora": "H0645-KPP-902"
+  "freio-dianteiro/pastilha-fora": "H0645-KPP-902",
+  "roda-dianteira-raios/eixo": "44301-KVS-F00",
+  "roda-dianteira-raios/rolamentos": "H0618-KGA-900",
+  "roda-traseira-raios/rolamentos": "H0619-KRM-900",
+  "roda-traseira-raios/coxins": "41241-KRM-860",
+  "roda-dianteira-raios/aro": "H4470-KRM-850",
+  "roda-traseira-raios/aro": "H4270-KRM-860",
+  "roda-traseira-raios/cubo": "H4260-KRM-860",
+  "roda-dianteira-raios/cubo": "H4460-KRM-860 (2011 a 2013)"
  },
  "outras": [
-  "A de 2014 tem carenagem nova e painel digital, sem cabo do velocímetro na roda. A roda de liga dela tem cinco raios duplos.",
-  "A versão ESD tem roda de raios."
+  "A de 2014 tem carenagem nova e painel digital, sem cabo do velocímetro na roda. A roda de liga dela tem cinco raios duplos."
  ]
 }
