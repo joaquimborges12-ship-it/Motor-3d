@@ -1895,7 +1895,7 @@
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 12-3 e 12-16",
-     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os dois. Troque os rolamentos da roda em par, nunca um só."
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só."
     },
     {
      "id": "rolamento_e",
@@ -1915,7 +1915,7 @@
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 12-3 e 12-16",
-     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os dois. Troque os rolamentos da roda em par, nunca um só."
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só."
     },
     {
      "id": "espacador",
@@ -2144,7 +2144,7 @@
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-3 e 13-8",
-     "texto": "No lado direito do cubo, perto do tambor de freio. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três. Troque os rolamentos da roda em par, nunca um só."
+     "texto": "No lado direito do cubo, perto do tambor de freio. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três juntos, nunca um só."
     },
     {
      "id": "rolamento_d2",
@@ -2164,7 +2164,7 @@
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-3 e 13-8",
-     "texto": "No lado direito, encostado no de fora. O lado com borracha fica para dentro. Com a roda no ar, force para os lados. Se tiver folga, troque os três. Troque os rolamentos da roda em par, nunca um só."
+     "texto": "No lado direito, encostado no de fora. O lado com borracha fica para dentro. Com a roda no ar, force para os lados. Se tiver folga, troque os três juntos, nunca um só."
     },
     {
      "id": "rolamento_e",
@@ -2185,7 +2185,7 @@
      "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-3 e 13-8",
-     "texto": "No lado esquerdo do cubo, junto da coroa. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três. Troque os rolamentos da roda em par, nunca um só."
+     "texto": "No lado esquerdo do cubo, junto da coroa. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três juntos, nunca um só."
     },
     {
      "id": "espacador",

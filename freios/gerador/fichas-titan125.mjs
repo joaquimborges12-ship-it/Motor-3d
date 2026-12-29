@@ -81,7 +81,7 @@ const de125={...de2004,moto:'CG 125 Titan ES, de 2000 a 2004',anos:[2000,2004],d
  movimento:mov};
 inclui('cg125-titan-2000',comRaios(de125,undefined,true));
 /* ================= KS: tambor na frente, puxado por cabo ================= */
-const ks=deKS(de125,{moto:'CG 125 Titan KS, de 2000 a 2004',anos:[2000,2004],MC:M,semChapas:true,
+const ks=deKS(de125,{moto:'CG 125 Titan KS, de 2000 a 2004',anos:[2000,2004],MC:M,semChapas:true,sapata:'H0643-GBJ-K20',
  aviso:'O desenho mostra a KS, com partida no pedal e tambor na frente. A ES, com partida elétrica, tem disco na frente.',
  pg:{folga:M+'3-17',seta:M+'3-16',monta:undefined,instala:M+'12-15',aperto:M+'12-1',tambor:['130,0 mm por dentro',M+'12-1'],limTambor:'131,0 mm por dentro (novo, 130,0 mm).'}});
 inclui('cg125-titan-2000-ks',comRaios({...ks,movimento(m,o){ks.movimento(m,o);mov(m,o)}},undefined,true));
