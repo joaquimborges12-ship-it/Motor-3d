@@ -27,7 +27,8 @@ const acha=(moto,chave,tipo=orc.tipo)=>orc.itens.find(i=>i.moto===moto&&i.tipo==
 /* ---------- Código Honda, pelo ano da moto ---------- */
 /* "2015 a 2019", "2020 e 2021" ou "2019" */
 function anosDe(txt){const n=txt.match(/\d{4}/g).map(Number);return / a /.test(txt)?Array.from({length:n[1]-n[0]+1},(_,i)=>n[0]+i):n}
-const modeloDe=id=>MODELOS.find(m=>m.id===id),/* fora = moto que só existe na área Freios e rodas: vieram de lá o nome e os anos */grupoDe=id=>GRUPOS_BROS.find(g=>g.id===id)||(orc.motos?.[id]?.nome?{nome:orc.motos[id].nome,periodo:orc.motos[id].anos,fora:1}:undefined),nomeDe=q=>/^\d/.test(q)?'Bros '+q:q;
+const modeloDe=id=>MODELOS.find(m=>m.id===id),/* fora = moto que só existe na área Freios e rodas: vieram de lá o nome e os anos */grupoDe=id=>GRUPOS_BROS.find(g=>g.id===id)||(orc.motos?.[id]?.nome?{nome:orc.motos[id].nome,periodo:orc.motos[id].anos,id,fora:1}:undefined),nomeDe=q=>/^\d/.test(q)?'Bros '+q:q;
+window.motoFora=id=>{const g=grupoDe(id);return g?.fora?g:null};
 /* As motos e os anos que cabem naquela carenagem: "160|2019" */
 const opcoes=id=>{const g=grupoDe(id);if(g?.fora)return anosDe(g.periodo).map(ano=>({v:'|'+ano,q:'',ano,texto:String(ano)}));const a=modeloDe(id)?.anos||{};return Object.keys(a).flatMap(q=>a[q].map(ano=>({v:q+'|'+ano,q,ano,texto:Object.keys(a).length>1?nomeDe(q)+', '+ano:String(ano)})))};
 const linhas=(codigos,id)=>{const dela=Object.keys(modeloDe(id)?.anos||{})[0];return codigos.map(c=>({q:String(c.moto||dela),anos:anosDe(c.anos),periodo:c.anos,freio:c.freio,cods:c.codigo.split('<br>')}))};
@@ -156,9 +157,9 @@ function linhaDe(i,pai){const r=cria('div',pai,null,'item');
 const comFoco=()=>[...document.querySelectorAll('#orcamento :is(button,select,input,a)')];
 function pinta(){const s=$('#orcamento'),y=$('aside').scrollTop,antes=document.activeElement,lugar=comFoco().indexOf(antes);naTela=carenagens.id;s.replaceChildren();
   campo(s,'Cliente','Nome do cliente',orc.cliente,x=>orc.cliente=x).parentNode.classList.add('cliente');
-  if(!orc.itens.length){cria('p',s,'Nenhuma peça ainda. Toque na peça da moto, ou no + da lista.','vazio');botao(s,'Escolher as peças','principal',fecha)}
+  if(!orc.itens.length){cria('p',s,'Nenhuma peça ainda. Toque na peça da moto, ou no + da lista.','vazio');botao(s,'Escolher as peças','principal',()=>grupoDe(carenagens.id)?.fora?location.href='../freios/index.html?moto='+carenagens.id:fecha())}
   for(const [id,l] of porMoto(orc)){const g=grupoDe(id),c=cria('div',s,null,'moto'),t=cria('div',c,null,'qual');
-    if(g&&!g.fora&&id!==carenagens.id)botao(t,g.nome,'abre',()=>vai(id));else cria('h3',t,g?g.nome:id);
+    if(g&&id!==carenagens.id)botao(t,g.nome,'abre',()=>vai(id));else cria('h3',t,g?g.nome:id);
     if(g){const m=daMoto(id);escolher(t,'Ano do modelo da '+g.nome,[['','Qual o ano?'],...opcoes(id).map(o=>[o.v,o.texto])],m.ano,x=>{m.ano=x;pintaMoto(id)});if(!g.fora)escolher(t,'Cor da '+g.nome,[['','Qual a cor?'],...cores(id).map(x=>[x,x]),['outra','Outra cor']],m.outra?'outra':m.cor,x=>{m.outra=x==='outra';m.cor=m.outra?'':x;pintaMoto(id)});
       if(l.some(pedeFreio)){const f=cria('div',c,null,'freio');cria('span',f,'Freio');escolher(f,'Freio da frente da '+g.nome,[['','Qual o freio?'],['tambor','A tambor'],['disco','A disco']],m.freio,x=>m.freio=x)}
       if(m.outra)campo(c,'Cor','Escreva a cor da moto',m.cor,x=>m.cor=x);
@@ -178,7 +179,7 @@ function pinta(){const s=$('#orcamento'),y=$('aside').scrollTop,antes=document.a
 const vai=id=>{history.replaceState(null,'','?moto='+id+location.hash);carenagens.troca(id)};
 /* Troca o orçamento aberto: ele passa para o começo da lista, e os vazios sem nome não ficam guardados */
 function abre(o){orc=o;detalhe=null;todos=[o,...todos.filter(x=>x!==o&&(x.itens.length||x.cliente))];guarda();pinta();$('aside').scrollTop=0;const id=o.itens.find(i=>i.moto)?.moto;
-  if(id&&modeloDe(id)&&!o.itens.some(i=>i.moto===carenagens.id))vai(id);else marcas()}
+  if(id&&grupoDe(id)&&!o.itens.some(i=>i.moto===carenagens.id))vai(id);else marcas()}
 const aberto=()=>location.hash==='#orcamento';
 const celular=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
 function tela(){const o=aberto(),era=document.body.classList.contains('orcando');$('#orcamento').hidden=!o;$('#painel-pecas').hidden=o;document.body.classList.toggle('orcando',o);$('#aba-orc').setAttribute('aria-pressed',o);$('#aba-pecas').setAttribute('aria-pressed',!o);
@@ -188,7 +189,10 @@ function tela(){const o=aberto(),era=document.body.classList.contains('orcando')
 function fecha(){history.pushState(null,'',location.pathname+location.search);tela()}
 /* sem location.hash=, que faria o navegador rolar até o meio do painel */
 $('#aba-orc').onclick=()=>{if(!aberto()){history.pushState(null,'',location.pathname+location.search+'#orcamento');tela()}};$('#aba-pecas').onclick=()=>{if(aberto())fecha();else carenagens.escolhe(null)};
+document.addEventListener('moto',e=>{if(window.carenagens&&aberto()&&motoFora(e.detail))pinta()});
 addEventListener('hashchange',tela);addEventListener('popstate',tela);
 /* carenagens.js vem depois deste arquivo: a primeira tela espera a moto */
-addEventListener('DOMContentLoaded',()=>carenagens.pronta.then(tela));
+addEventListener('DOMContentLoaded',()=>carenagens.pronta.then(()=>{tela();conta()}));
+/* com a foto no lugar do 3D a tela fica pronta antes de a página acabar de carregar, e o navegador rola até o #orcamento: volta ao começo */
+addEventListener('load',()=>setTimeout(()=>{if(!document.body.classList.contains('fora')||!aberto())return;$('aside').scrollTop=0;scrollTo(0,celular.matches?$('main').offsetTop:0)}));
 })();

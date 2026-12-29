@@ -6,6 +6,7 @@ await new Promise(r=>setTimeout(r,800));const b=await chromium.launch({args:['--
 try{const p=await b.newPage({viewport:{width:1700,height:1100},reducedMotion:'reduce'});await p.goto(`http://localhost:${porta}/freios/index.html?moto=${id}`);await p.waitForFunction(()=>document.querySelector('#espera')?.hidden,null,{timeout:90000});
   await p.addStyleTag({content:'html,body,#palco{background:none!important}#palco>:not(canvas){display:none!important}'});await p.waitForTimeout(1500);await p.locator('#tela').screenshot({path:'/tmp/foto-freios.png',omitBackground:true})}finally{await b.close();sv.kill()}
 execFileSync('python3',['-c',`from PIL import Image
-i=Image.open('/tmp/foto-freios.png');i=i.crop(i.getchannel('A').point(lambda a:255 if a>6 else 0).getbbox());i.thumbnail((940,900));import os;os.makedirs('freios/fotos',exist_ok=True)
+i=Image.open('/tmp/foto-freios.png');a=i.getchannel('A').point(lambda a:max(0,round((a-9)*255/246))) # a sombra acaba em zero, sem beirada reta
+i.putalpha(a);i=i.crop(a.getbbox());i.thumbnail((940,900));import os;os.makedirs('freios/fotos',exist_ok=True)
 for n in ${JSON.stringify([id,...entrada?['entrada']:[]])}:i.save('freios/fotos/'+n+'.webp',quality=88)
 print(i.size)`],{stdio:'inherit'});
