@@ -19,7 +19,7 @@ const dianteiro={id:'freio-dianteiro',resumo:D?'Disco com ABS, pastilhas, pinça
       :S?[{id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-70,60,60],[-40,150,60]]}]
       :[{id:'mangueira',de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-70,60,60],[-40,150,60]]},
         {id:'mangueira-cbs',de:['flexivel_cbs'],pontas:[null,'pinca'],comeco:{s:-480,y:560},puxa:[[0,-90,0],[-30,90,60]]}],
-  {id:'presilha',de:['presilha_mangueira'],poe:S?{s:-300,y:470}:{s:-190,y:545}}]),
+  {id:'presilha',de:['presilha_mangueira'],poe:S?{s:-300,y:470}:{s:-190,y:545},numero:S?'lado':undefined}]),
   ...D?g2('ABS',[{id:'sensor',de:['sensor','paraf_sensor'],poe:{s:200,y:430},solta:{paraf_sensor:[25,25,0]}},{id:'fio-sensor',de:['cabo_sensor'],pontas:[null,'sensor'],comeco:{s:330,y:560},puxa:[[-10,-60,0],[40,60,0]]},
     {id:'anel-abs',de:['anel_abs','paraf_anel'],sai:eixo(-90),solta:{paraf_anel:[0,0,45]}}]):[],
   {...na,id:'parafusos-disco',de:['paraf_disco'],sai:eixo(D?50:90)},...pinca(frente,1,{dentro:{s:115,y:445}})]};
@@ -46,7 +46,7 @@ const V=q=>q<0&&S;/* com velocímetro de cabo, a caixa da engrenagem fica no lad
 const roda=(id,de,vista,q)=>({id,resumo:q<0?'Pneu, roda de liga e rolamentos':'Pneu, roda de liga, coxins e rolamentos',de,vista,pecas:[
   /* o eixo sai por um lado e a porca pelo outro: a cabeça dele não passa pela roda */
   {id:'pneu',numero:'borda',de:['pneu'],sai:eixo(360*q)},{id:'valvula',de:['valvula'],sai:eixo(190*q)},{id:'roda',de:['roda'],sai:[0,0,0]},
-  {id:'espacador',de:['espacador'],sai:eixo(-170*q)},{id:'rolamentos',de:['rolamento'],sai:eixo((q<0?-250:-400)*q)},
+  {id:'espacador',de:['espacador'],sai:eixo(-170*q)},{id:'rolamentos',de:['rolamento'],sai:V(q)?{r_rolamento_diant_d:eixo(250),r_rolamento_tampa_diant_d:eixo(250),r_rolamento_diant_e:eixo(-310),r_rolamento_tampa_diant_e:eixo(-310)}:eixo((q<0?-250:-400)*q),dela:V(q)?2:undefined},
   ...q<0?[]:[{id:'coxins',de:['coxim'],sai:eixo(-230)},{id:'suporte-coroa',de:['suporte_coroa'],sai:eixo(-310)}],
   {id:'retentores',de:['retentor'],sai:V(q)?{r_retentor_diant_d:eixo(320),r_retentor_diant_e:eixo(-460)}:eixo((q<0?-320:-470)*q),dela:V(q)?1:undefined},
   ...V(q)?[{id:'retentor-veloc',de:['retentor_veloc'],sai:eixo(-400)},{id:'caixa-veloc',de:['caixa_veloc'],sai:eixo(-790)},{id:'cabo-veloc',de:['cabo_veloc'],junto:'caixa-veloc',raio:3.4,passa:1,caminho:CABO}]:[],
