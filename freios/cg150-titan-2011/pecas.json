@@ -2013,7 +2013,7 @@
      "sai": [
       0,
       0,
-      -255
+      -250
      ],
      "ordem": 9,
      "qtd": 1,
@@ -2030,7 +2030,7 @@
      "sai": [
       0,
       0,
-      -200
+      -150
      ],
      "ordem": 10,
      "qtd": 1,
@@ -2070,12 +2070,12 @@
       "r_retentor_diant_e": [
        0,
        0,
-       -150
+       -195
       ]
      },
      "ordem": 4,
      "qtd": 2,
-     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. É novo na montagem."
+     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. O esquerdo é maior e abraça a ponta da caixa do velocímetro. É novo na montagem."
     },
     {
      "id": "rolamento",

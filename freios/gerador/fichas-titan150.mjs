@@ -73,8 +73,9 @@ inclui('cg150-titan-2011',{...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014
   põe('roda_dianteira','porca',{dado:'62 N.m',aperto:'62 N.m',fonte:P0+N13});põe('roda_traseira','porca',{dado:'88 N.m',aperto:'88 N.m',fonte:P0+N13});
   {const RD='roda_dianteira',MI='Manual de serviços Honda CG 150 2009 a 2010, página 13-18 a 13-23; '+P0+', página 6-21 e 6-22',L=q(RD).pecas,i=L.findIndex(y=>y.id==='bucha');
    põe(RD,'bucha',{nome:'Espaçador lateral',malhas:R('bucha_diant_d'),qtd:1,sai:z(200),texto:'Fica no eixo, só no lado direito. No esquerdo, o lugar dele é da caixa do velocímetro.'});
-   L.splice(i+1,0,p('caixa_veloc','Caixa da engrenagem do velocímetro','caixa_veloc',z(-255),9,{qtd:1,outros:'engrenagem do velocímetro',fonte:MI,texto:'O cubo gira a engrenagem, e ela gira o cabo do velocímetro. Na montagem, encaixe a fenda na lingueta da canela.'}),
-    p('retentor_veloc','Retentor da engrenagem','retentor_veloc',z(-200),10,{qtd:1,fonte:MI,texto:'As linguetas dele entram no cubo. É por elas que a roda gira a engrenagem.'}),
+   põe(RD,'retentor',{sai:{r_retentor_diant_d:z(150),r_retentor_diant_e:z(-195)},texto:'Um de cada lado. Não deixa água e barro entrarem no rolamento. O esquerdo é maior e abraça a ponta da caixa do velocímetro. É novo na montagem.'});
+   L.splice(i+1,0,p('caixa_veloc','Caixa da engrenagem do velocímetro','caixa_veloc',z(-250),9,{qtd:1,outros:'engrenagem do velocímetro',fonte:MI,texto:'O cubo gira a engrenagem, e ela gira o cabo do velocímetro. Na montagem, encaixe a fenda na lingueta da canela.'}),
+    p('retentor_veloc','Retentor da engrenagem','retentor_veloc',z(-150),10,{qtd:1,fonte:MI,texto:'As linguetas dele entram no cubo. É por elas que a roda gira a engrenagem.'}),
     p('cabo_veloc','Cabo do velocímetro','cabo_veloc',z(0),11,{qtd:1,mostra:'montado',fonte:MI,texto:'Sobe da caixa até o painel. Cabo partido ou solto deixa o velocímetro parado.'}))}
   for(const r of ['roda_dianteira','roda_traseira']){const x=q(r).pecas.find(y=>y.id==='roda');x.texto=x.texto.replace(/ Os cinco braços.*$/,' Os seis raios são largos, e é a roda da versão EX de 2009 a 2013. A EX de 2014 tem cinco raios duplos, e a ESD tem roda de raios finos.')}
   for(const y of partes)for(const x of y.pecas)for(const k in x)if(x[k]===undefined)delete x[k]}});
