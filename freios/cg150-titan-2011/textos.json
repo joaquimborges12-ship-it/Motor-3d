@@ -3,8 +3,7 @@
  "versao_em": [
   "roda-dianteira",
   "roda-traseira",
-  "roda-dianteira-raios",
-  "roda-traseira-raios"
+  "roda-dianteira-raios"
  ],
  "seguranca": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
  "nota": "Valor do manual de 2013. Confira o do ano da moto.",
@@ -101,7 +100,7 @@
    },
    "parafusos-amortecedor": {
     "nome": "Parafusos do amortecedor",
-    "texto": "O de cima prende o amortecedor no quadro. A porca de baixo prende na balança."
+    "texto": "O de cima prende o amortecedor no quadro. O de baixo prende na balança."
    }
   },
   "roda-dianteira": {
