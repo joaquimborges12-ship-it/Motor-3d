@@ -13,6 +13,19 @@ export const CORPO_125=[[69.6,33],[70,34.6],[78,34.4],[82,32],[86.5,29.7],[86.5,
 export function bloco125(T){const l=[];for(let i=0;i<4;i++){const c=[T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i))];for(let k=-6;k<=6;k++){const g=g4(i)+k/6*TAU/8;l.push([c[0]+16*Math.cos(g),c[1]+16*Math.sin(g)])}}
   const fu=[circulo(T[0],T[1],35.6,60),...[0,1,2,3].map(i=>circulo(T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i)),11.6,32))],m=certo(chapa(contorno(l,3.4),fu,-57,-30));
   /* saia que desce do bloco até a aba */return J(m,certo(chapa(contorno(l.map(([x,y])=>[T[0]+(x-T[0])*1.05,T[1]+(y-T[1])*1.05]),3.4),fu,-38,-30)))}
+/* Fan 125 de 2009: cubo 42635-KWG-600. A coroa vai direto em quatro orelhas do cubo, com prisioneiro e porca, sem borracha nem anel (fotos do cubo original; corte do manual, 13-9) */
+const PESC09=[[46.6,-18],[44,-14.4],[34,-14],[31,-17],[29.4,-57],[28,-59],[28,-73.6],[26.8,-75],[24.2,-75],[24.2,-71],[21.1,-70.4],[21.1,-57.1],[18.4,-56.4],[18.4,-11],[21.1,-10.3],[21.1,16.4],[24.4,17.4],[27.4,14],[29,-6],[62,-7],[69.6,-6]];
+const SINO09=[[73,-29],[64,-31.4],[59,-35],[54.4,-46.4],[52.6,-47.4],[50,-46.6]];
+export const FACE_F09=[...FACE_125.slice(0,FACE_125.findIndex(p=>p[0]===84&&p[1]===-28.2)+1),...SINO09,...PESC09];
+export const CORPO_F09=[...CORPO_125.slice(0,CORPO_125.findIndex(p=>p[0]===84&&p[1]===-28.2)+1),...SINO09,...PESC09];
+export function orelhas09(T){const m=J();for(let i=0;i<4;i++){const g=g4(i),c=Math.cos(g),s=Math.sin(g),l=[[25,-10.4],[RB,-10.4]];for(let k=1;k<10;k++){const a=-Math.PI/2+k/10*Math.PI;l.push([RB+10.4*Math.cos(a),10.4*Math.sin(a)])}l.push([RB,10.4],[25,10.4]);
+  const gira=x=>x.move(([a,b,z])=>[T[0]+a*c-b*s,T[1]+a*s+b*c,z]);
+  /* orelha com o furo do prisioneiro e a janela perto do pescoço; atrás dela, a torre que desce alargando até a aba */
+  m.junta(gira(certo(chapa(contorno(l,3),[circulo(RB,0,5,26),contorno([[33,-5],[42,-5],[42,5],[33,5]],2)],CZ09,-50)))).junta(gira(certo(torno([RB,0,0],Zd,[[5,-52],[10.4,-52],[10.8,-44],[13.4,-34],[18,-29],[18,-27],[5,-27],[5,-52]],40))))}return m}
+const CZ09=-58.8;
+export function coroa09(CZ){return ad=>{const T=[0,303],pr=(i,z)=>[T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i)),z],q=f=>J([0,1,2,3].map(f));
+  ad('prisioneiro_coroa','zinco',q(i=>torno(pr(i,-30),Ze,[[0,0],[4.8,0],[4.8,CZ09<0?44:0],[4,45],[0,45]],24)),34);
+  ad('porca_coroa','zinco',q(i=>J(torno(pr(i,CZ-3.2),Ze,[[4.9,0],[10.4,0],[10.4,1.6],[8,2.2]],28),torno(pr(i,CZ-3.2),Ze,[[8,1.2],[8,7],[7,8],[4.9,8]],6))),34)}}
 export function coroa125(CZ){return ad=>{const T=[0,303],pr=(i,z)=>[T[0]+RB*Math.cos(g4(i)),T[1]+RB*Math.sin(g4(i)),z],q=f=>J([0,1,2,3].map(f));
   ad('prisioneiro_coroa','zinco',q(i=>J(torno(pr(i,-37),Ze,[[0,0],[5,0],[5.8,.8],[5.8,20.6],[9.6,20.8],[9.6,21.8],[4.6,21.8],[4.6,34],[3.8,35],[0,35]],26))),34);
   ad('porca_coroa','zinco',q(i=>J(torno(pr(i,CZ-3.2),Ze,[[4.7,0],[10,0],[10,1.4],[8,2]],26),torno(pr(i,CZ-3.2),Ze,[[8,1.2],[8,5.8],[7,6.8],[4.7,6.8]],6))),34);
@@ -32,11 +45,11 @@ export function limitador(add,o,e){const L=Math.hypot(e[0]-o[0],e[1]-o[1]),u=[(e
   add('paraf_limitador_frente','zinco',J(parafuso([...e,55],Ze,6,5),cil([...e,54],[...e,82],4.6,16),torno([...e,70.2],Zd,[[4.7,0],[10,0],[10,1.6],[4.7,1.6]],28),parafuso([...e,71.8],Zd,6,6)),34)}
 
 /* articulação da balança (manual, 13-12 e 13-13): dois espaçadores de aço com graxa, três capas de pó, a guia da corrente na ponta de dentro da esquerda e o deslizador preso na chapa */
-export function articulacao125(add,[px,py],yb,CZ){const C=z=>[px,py,z],capa=(z,s)=>certo(giro(C(z),[[11.2,.2*s],[11.2,3*s],[20,3*s],[22.6,1.2*s],[22.6,-4*s],[21,-4*s],[21,.2*s],[11.2,.2*s]],44)),esp=(a,b)=>certo(giro(C(0),[[7.3,a],[11,a],[11,b],[7.3,b],[7.3,a]],36));
+export function articulacao125(add,[px,py],yb,CZ,semParaf){const C=z=>[px,py,z],capa=(z,s)=>certo(giro(C(z),[[11.2,.2*s],[11.2,3*s],[20,3*s],[22.6,1.2*s],[22.6,-4*s],[21,-4*s],[21,.2*s],[11.2,.2*s]],44)),esp=(a,b)=>certo(giro(C(0),[[7.3,a],[11,a],[11,b],[7.3,b],[7.3,a]],36));
   add('tubo_bucha_balanca_d','zinco',esp(60.6,107.4),34);add('tubo_bucha_balanca_e','zinco',esp(-107.4,-46.6),34);
   add('capa_balanca_d','borracha',J(capa(104,1),capa(64,-1)),40);add('capa_balanca_e','borracha',capa(-104,-1),40);
   add('guia_corrente','borracha',certo(giro(C(0),[[11.2,-71.8],[18.4,-71.8],[19,-71],[19,-52.6],[20.4,-51],[27,-50.4],[28,-49.4],[28,-47.6],[27,-46.6],[11.2,-46.6],[11.2,-71.8]],48)),40);
   const x0=345,x1=px-31.8,A=13.4,B=17.6,l=[];const P=(x,h)=>l.push([x,yb(x)+h]);
   P(x0,B-1.6);P(x0+20,B-1.6);P(x0+25,B);P(x1-4,B);P(x1+1.6,B-1.4);P(x1+4.2,B-6);P(x1+4.2,-B+6);P(x1+1.6,-B+1.4);P(x1-4,-B);P(x0+25,-B);P(x0+20,-B+1.6);P(x0,-B+1.6);P(x0,-A);P(x1,-A);P(x1,A);P(x0,A);
   add('deslizador_corrente','borracha',chapa(l.reverse(),[],CZ-11,CZ+11),34);
-  add('paraf_deslizador','zinco',J([1,-1].map(k=>J(parafuso([x0+9,yb(x0+9)+k*(B-1.6),CZ],[0,k,0],4.6,3.6),cil([x0+9,yb(x0+9)+k*8,CZ],[x0+9,yb(x0+9)+k*(B-1.6),CZ],3,12)))),34)}
+  if(!semParaf)add('paraf_deslizador','zinco',J([1,-1].map(k=>J(parafuso([x0+9,yb(x0+9)+k*(B-1.6),CZ],[0,k,0],4.6,3.6),cil([x0+9,yb(x0+9)+k*8,CZ],[x0+9,yb(x0+9)+k*(B-1.6),CZ],3,12)))),34)}

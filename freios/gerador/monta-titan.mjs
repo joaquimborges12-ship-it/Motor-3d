@@ -1,5 +1,5 @@
 // Monta "Freios e rodas" da CG 160 Titan. Uso: node monta-titan.mjs cg160-titan-2016   RAIOS=0 pula a luz; RAIOS=24 é o final. SO_FICHAS=1 refaz só os textos.
-import {mkdirSync} from 'fs';
+import {mkdirSync,writeFileSync} from 'fs';
 import {acabamento} from '../../carenagens/gerador/geo.mjs';
 import {empacota} from '../../carenagens/gerador/base.mjs';
 import {le} from './le.mjs';
@@ -39,7 +39,11 @@ MOTOS['cg150-titan-2004-ks']={...MOTOS['cg150-titan-2004'],corpo:()=>import('./c
 {const LIM=[262,302],resto={...MOTOS['cg150-titan-2004'].resto,c125:true,DP:14,ELOS:116,PIN:[549,369.4],amort:[[222,652,134],[90,372,122]],am:{cega:'duas'},lD:23,lT:27,pneuD:{R:299,w:36},pneuT:{R:303,w:45},limita:[[LIMITA[0],303+LIMITA[1]],LIM]};
  const base={chaoProprio:true,fichas:'./fichas-titan125.mjs',pneus:{diant:36/41,tras:45/51},raioPneu:{diant:299},capaFan:true};
  MOTOS['cg125-titan-2000']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_es()),freios:freiosTitan2004,freio:{ang:158,chapa125:true,fixa:[[581,-27],[664,-41]]},resto:{...resto,fixa:[[581,-27],[664,-41]]}};
- MOTOS['cg125-titan-2000-ks']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_ks()),freios:freiosTitanKS,manetes:true,freio:{...MOTOS['cg150-titan-2004-ks'].freio,chapa125:true},resto:{...resto,veloc:false,tamborD:true,semOrelhas:true}};}
+ MOTOS['cg125-titan-2000-ks']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_ks()),freios:freiosTitanKS,manetes:true,freio:{...MOTOS['cg150-titan-2004-ks'].freio,chapa125:true},resto:{...resto,veloc:false,tamborD:true,semOrelhas:true}};
+ /* Fan 125: a de 2008 é a Titan KS; a de 2009 tem a frente da Titan 150 KS e traseira própria */
+ const ks=MOTOS['cg125-titan-2000-ks'],{pneuD,...r9}=ks.resto;
+ MOTOS['cg125-fan-2008']={...ks,fichas:'./fichas-fan125.mjs',corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpoFan_2008())};
+ MOTOS['cg125-fan-2009']={...ks,fichas:'./fichas-fan125.mjs',raioPneu:undefined,pneus:{tras:45/51},corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpoFan_2009()),resto:{...r9,f09:true,ks:'pedal',DC:43,PIN:[549,369.4]}};}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':id}.js`,import.meta.url)),corpo=await M.corpo?.();
 const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];
@@ -62,5 +66,6 @@ const bases=process.env.SO_FICHAS?[]:corpo?[junta('base',corpo.fixo),junta('base
 for(const p of feitas)if(!p.idx?.length||Array.from(p.pos).some(x=>!isFinite(x)))console.log('CONFERIR peça vazia ou com ponto inválido:',p.id);
 mkdirSync(new URL(`../${id}/`,import.meta.url),{recursive:true});
 if(!process.env.SO_FICHAS){const ao=await luz(feitas,bases),aoB=bases.map(B=>{const a=B.ao.map(x=>Math.max(x,120));delete B.ao;return a});
+  if(process.env.SOLTAS)writeFileSync(process.env.SOLTAS,JSON.stringify([...feitas,...bases].filter(p=>process.env.TUDO||!/__/.test(p.id)).map(p=>({id:p.id,mat:p.mat,pos:[...p.pos],nor:[...p.nor],idx:[...p.idx]}))));
   empacota(id+'-freios',[...feitas,...bases],[...ao,...aoB],chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL(`../${id}/modelo.js`,import.meta.url))}
 try{const {grava,listaPastilhas}=await import(M.fichas||(M.novo?'./fichas-titan25.mjs':'./fichas-titan.mjs'));if(!process.env.SO_FICHAS){const l=listaPastilhas(id);if(l.length)await gravaLista(id,l,antigo.chao)};grava(id,new Set(feitas.map(p=>p.id)),{fr,re,D,T,feitas})}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;console.log('sem fichas ainda')}

@@ -10,7 +10,7 @@ function suporteES(s){const f=contorno([[512,438],[508,336],[494,318],[470,314],
 /* da Fan para o quadro de medidas daqui: eixo da frente [1297,293] vai para [1318,299] e o de trás [0,305] para [0,303] */
 /* o que falta em x entra só do motor para a frente: a distância do pinhão à coroa fica a de 116 elos */
 const A=(x,y,z)=>[x+21.6*Math.max(0,x-560)/737,y-2+8*x/1297,z];
-export const fan125=(re,f=A)=>le(new URL('../../carenagens/cg125-fan-2008.js',import.meta.url)).pecas.filter(p=>re(p.id)).map(p=>{const pos=Float32Array.from(p.pos);for(let i=0;i<pos.length;i+=3){const r=f(pos[i],pos[i+1],pos[i+2]);pos[i]=r[0];pos[i+1]=r[1];pos[i+2]=r[2]}return {...p,pos}});
+export const fan125=(re,f=A,ano=2008)=>le(new URL(`../../carenagens/cg125-fan-${ano}.js`,import.meta.url)).pecas.filter(p=>re(p.id)).map(p=>{const pos=Float32Array.from(p.pos);for(let i=0;i<pos.length;i+=3){const r=f(pos[i],pos[i+1],pos[i+2]);pos[i]=r[0];pos[i+1]=r[1];pos[i+2]=r[2]}return {...p,pos}});
 /* peças coloridas daqui, mais o que nesta moto vem de outro lugar */
 const COR=/^r_(pneu|aro|raios|niples|valvula|cubo|furos_cubo|espelho_diant|espelho_freio|braco_freio|guia_cabo|eixo_(diant|tras)|bengala|canela|guarda_po|paraf_garfo|mesa_|coluna|porca_coluna|paraf_mesa|balanca|mola_[de]|haste_amort|amortecedor|corpo_amort|topo_amort|paraf_amort|coroa|corrente|capa_corrente|chapa_eixo|paraf_chapa_eixo|motor_pinhao_saida|motor_placa_pinhao|pedal_freio|cabos)/;
 const GUIDAO=/^r_(guidao|fixa_guidao|paraf_guidao|manopla|punho|botoes|suporte_manete|manete)/;
@@ -31,3 +31,15 @@ export function corpo125_es(){
   return {fixo,vira}}
 /* KS: pedal de partida, sem motor de partida e sem os suportes de alumínio */
 export function corpo125_ks(){const c=corpo125_es();return {vira:c.vira,fixo:[...c.fixo.filter(p=>!/^r_(suporte_pedal|motor_motor_partida|pedaleira_garupa)/.test(p.id)),...fan125(id=>id==='r_pedal_partida')]}}
+
+/* Fan 125 de 2008: a mesma moto da Titan KS, com o apoio das pedaleiras do garupa que a Carenagens mostra */
+export function corpoFan_2008(){const c=corpo125_ks();return {vira:c.vira,fixo:[...c.fixo,...fan125(id=>/^r_(suporte|pedaleira)_garupa/.test(id)&&!c.fixo.some(p=>p.id===id))]}}
+/* Fan 125 de 2009: corpo da Carenagens. O eixo da frente vai de [1307,305] para [1315,306]; o motor recua até o pinhão cair nos 116 elos com coroa de 43 */
+const A9=(x,y,z)=>[x+11.6*Math.max(0,Math.min(1,(x-560)/747)),y-2+8*Math.min(x,1297)/1297-6*Math.max(0,Math.min(1,(x-560)/747)),z];
+export function corpoFan_2009(){
+  const f=id=>!COR.test(id)&&!DENTRO.test(id)&&!/garupa/.test(id),alto=/^r_(painel|mostrador|chave)/,esp=/^r_(haste_espelho|espelho)/,V=(re,m)=>fan125(re,m||A9,2009),mot=/^r_motor_/;
+  const sobe=(dx,dy)=>(x,y,z)=>{const q=A9(x,y,z);return [q[0]+dx,q[1]+dy,z]};
+  const fixo=[...V(id=>f(id)&&!mot.test(id)&&!GUIDAO.test(id)&&!FRENTE.test(id)&&!/^r_buzina/.test(id)),...V(id=>f(id)&&mot.test(id),sobe(-19,15))];
+  const vira=[...V(id=>f(id)&&(FRENTE.test(id)||/^r_buzina/.test(id))&&!alto.test(id)&&!esp.test(id)),...V(id=>f(id)&&alto.test(id),sobe(-2,22)),...V(id=>f(id)&&esp.test(id),sobe(0,-1)),...corpo150_2014().vira.filter(p=>GUIDAO.test(p.id)||/^r_comando/.test(p.id))];
+  for(const p of fixo)if(p.id==='r_descanso')for(let i=1;i<p.pos.length;i+=3)p.pos[i]-=9.1*sv((200-p.pos[i])/190);
+  return {fixo,vira}}

@@ -8,10 +8,10 @@ import {fatia} from './pneu-fatia.mjs';
 import {doisAmortecedores} from './resto-pop.mjs';
 import {rodasRaio} from './rodas-raio.mjs';
 import {rolamento,bocas,ROLT,TAM} from './rolamentos.mjs';
-import {coroa125,limitador,articulacao125} from './traseira-125.mjs';
+import {coroa125,coroa09,limitador,articulacao125} from './traseira-125.mjs';
 import {face,dens,ANG} from './corte.mjs';
 /* Titan 125: pneu da frente mais fino, com o eixo 8 mm mais baixo na linha do garfo */
-const E125=/^cg125/.test(process.argv[2]||'');
+const E125=/^cg125(?!-fan-2009)/.test(process.argv[2]||'');
 export const D=E125?[1318.6,299,0]:[1315,306,0],T=[0,303,0];
 /* garfo: t desce pela bengala a partir da mesa de cima, o vai para a frente */
 const fa=[985,932],fb=[1312,300];
@@ -78,8 +78,8 @@ export function restoTitan(c){
   const {CZ=-62,DC=44,DP=15,ELOS=118,PIN,pivo=[466,370],amort,ZB=88,ZR=ZB,ZG=97,dz=0,corRoda='roda',giros=[-59,212],zr=3}=c,PN={diant:{...PNEUS.diant,...c.pneuD},tras:{...PNEUS.tras,...c.pneuT}},FX=c.fixa||FIXA,out=[],add=(id,mat,m,a=34)=>out.push(['r_'+id,mat,m,a]);
   /* ================= Relação: a coroa prende num suporte que empurra a roda por quatro coxins de borracha ================= */
   const g4=i=>i/4*TAU+.5,pr=(r,g,z)=>[T[0]+r*Math.cos(g),T[1]+r*Math.sin(g),z],jan=i=>{const l=[],g=g4(i)+TAU/8,a=.4;for(let k=0;k<=12;k++)l.push(ab(pr(78,g+mix(-a,a,k/12),0)));for(let k=1;k<4;k++)l.push(ab(pr(mix(78,60,k/4),g+a*mix(1,.72,k/4),0)));for(let k=0;k<=12;k++)l.push(ab(pr(58,g+mix(a*.7,-a*.7,k/12),0)));for(let k=1;k<4;k++)l.push(ab(pr(mix(60,78,k/4),g-a*mix(.72,1,k/4),0)));return contorno(l,2)};
-  const rel=fabrica({CT:T,PIN,CZ,DC,DP,ELOS,folga:26,trava:1,furos:()=>[circulo(...ab(T),35.4,72),...[0,1,2,3].flatMap(i=>[circulo(...ab(pr(54,g4(i),0)),5.2,20),jan(i)])],
-    parafusos:c.c125?coroa125(CZ):ad=>{ad('prisioneiro_coroa','zinco',J([0,1,2,3].map(i=>J(cil(pr(54,g4(i),-46),pr(54,g4(i),CZ-11.5),4.6,16),torno(pr(54,g4(i),CZ-11.5),Ze,[[4.6,0],[3.8,1],[0,1]],16)))),34);
+  const rel=fabrica({CT:T,PIN,CZ,DC,DP,ELOS,folga:26,trava:1,furos:()=>[circulo(...ab(T),c.f09?28.3:35.4,72),...[0,1,2,3].flatMap(i=>[circulo(...ab(pr(54,g4(i),0)),5.2,20),jan(i)])],
+    parafusos:c.f09?coroa09(CZ):c.c125?coroa125(CZ):ad=>{ad('prisioneiro_coroa','zinco',J([0,1,2,3].map(i=>J(cil(pr(54,g4(i),-46),pr(54,g4(i),CZ-11.5),4.6,16),torno(pr(54,g4(i),CZ-11.5),Ze,[[4.6,0],[3.8,1],[0,1]],16)))),34);
       ad('porca_coroa','zinco',J([0,1,2,3].map(i=>J(torno(pr(54,g4(i),CZ-3.2),Ze,[[4.7,0],[10,0],[10,1.4],[8,2]],26),torno(pr(54,g4(i),CZ-3.2),Ze,[[8,1.2],[8,6.4],[7,7.4],[4.7,7.4]],6)))),34)}});
   for(const p of rel.relacao())out.push(p);console.log('corrente:',rel.caminho().elos.toFixed(2),'elos do desenho para',ELOS);
   const [RT1,RT2,RT3]=c.rolT||ROLT,CB=TAM[RT3][1]+.1,LS=TAM[RT3][2],SUP=[[CB,-72],[30,-72],[31.4,-70.6],[31.4,-66],[34.8,-65.4],[34.8,-59.2],[62,-59],[66,-57.6],[67.4,-55],[67.4,-51],[66,-49],[60,-47.6],[34,-47],[31,-45],[30,-40],[21,-40],[18.6,-42],[18.6,-70+LS],[CB,-70+LS]];
@@ -143,7 +143,7 @@ export function restoTitan(c){
     if(c.c125){/* duas abas soldadas embaixo do braço direito, onde prende o limitador */const [ex]=c.limita[1],yt=yb(ex);for(const z of [56,66.4])m.junta(placa(contorno([[ex-22,yt-2],[ex+22,yt-2],[ex+15,c.limita[1][1]-6],[ex,c.limita[1][1]-13],[ex-15,c.limita[1][1]-6]],4),z,z+3.6,{ch:.8}));m.junta(placa([[ex-20,yt-6,1],[ex+20,yt-6,1],[ex+20,yt-1,1],[ex-20,yt-1,1]],56,86,{ch:.6}))}
     else if(!c.disco2){/* orelha que entra no canal do espelho do freio */const g=8.2*TAU/360,q=(a,b)=>[T[0]+a*Math.cos(g)-b*Math.sin(g),T[1]+a*Math.sin(g)+b*Math.cos(g)];m.junta(placa(contorno([[104,-9],[130,-9],[132,-7],[132,7],[130,9],[104,9],[102,7],[102,-7]].map(p=>q(...p)),3),44,84,{ch:1.6}))}
     add('balanca','preto',m,36)}
-    {const [px,py]=pivo;if(c.c125)articulacao125(add,pivo,x=>mix(T[1]+4,py,(x-60)/(px-60)),CZ);else for(const s of LD){const l=s>0?'_d':'_e';add('bucha_balanca'+l,'borracha',giro([px,py,84*s],[[10,-22],[13.4,-22],[15,-20.6],[15,20.6],[13.4,22],[10,22],[10,-22]],40));add('tubo_bucha_balanca'+l,'zinco',giro([px,py,84*s],[[7.3,-23],[9.9,-23],[9.9,23],[7.3,23],[7.3,-23]],32))}
+    {const [px,py]=pivo;if(c.c125)articulacao125(add,pivo,x=>mix(T[1]+4,py,(x-60)/(px-60)),CZ,c.f09);else for(const s of LD){const l=s>0?'_d':'_e';add('bucha_balanca'+l,'borracha',giro([px,py,84*s],[[10,-22],[13.4,-22],[15,-20.6],[15,20.6],[13.4,22],[10,22],[10,-22]],40));add('tubo_bucha_balanca'+l,'zinco',giro([px,py,84*s],[[7.3,-23],[9.9,-23],[9.9,23],[7.3,23],[7.3,-23]],32))}
     add('eixo_balanca','zinco',J(cil([px,py,-112],[px,py,120],7,22),parafuso([px,py,-110],Ze,11,9)));add('porca_balanca','zinco',J(torno([px,py,108],Zd,[[7.1,0],[14,0],[14,1.4],[11,2]],28),torno([px,py,108],Zd,[[11,1.4],[11,11],[9.8,12.2],[7.1,12.2]],6)))}
   for(const s of LD){const l=s>0?'_d':'_e',za=(s>0?ZR:ZB)*s;
     if(c.caracol){/* regulador em caracol: chapa redonda que cresce aos poucos e apoia no pino da balança pelos dentes */
@@ -157,10 +157,10 @@ export function restoTitan(c){
     for(const s of LD){/* garra soldada e o pino */const z0=Math.min(98*s,122*s),z1=Math.max(98*s,122*s);for(const o of [0,24])m.junta(placa(contorno([[xb-18+o*.2,yb-14+o],[xb+20,yb-12+o],[xb+18,yb-8+o],[xb-16+o*.2,yb-10+o]],3),z0,z1,{ch:.8}));m.junta(cil([xb,yb-18,112*s],[xb,yb+20,112*s],4,16)).junta(cil([xb,yb+2,112*s],[xb-26,yb+56,120*s],7,20));
       const a=[xb-20,yb+44,119*s],d=uni([-.44,.89,.06*s]);b.junta(torno(a,d,[[0,0],[11,0],[12.4,2],...Array.from({length:9},(_,i)=>[[12.4,6+i*8],[11,8+i*8],[11,10+i*8],[12.4,12+i*8]]).flat(),[12.4,80],[10,84],[0,85]],26))}
     add('pedaleira_garupa','preto',m,34);add('borracha_garupa','borracha',b,34);
-    add('suporte_silencioso','preto',chapa(contorno([[px-9,py+11],[px+2,py+15],[px+13,py+9],[px+15,py-4],[px+4,py-46],[px+8,py-66],[px+3,py-80],[px-9,py-82],[px-18,py-74],[px-40,py-66],[px-96,py-58],[px-108,py-64],[px-117,py-56],[px-116,py-44],[px-106,py-38],[px-60,py-14]],4),[circulo(px,py,7.3,28),circulo(px-7,py-72,4.4,20),circulo(px-107,py-51,4.4,20),contorno([[px-16,py-16],[px-10,py-44],[px-62,py-38]],3)],103.6,107.8),34);
+    if(c.ks!=='pedal'){add('suporte_silencioso','preto',chapa(contorno([[px-9,py+11],[px+2,py+15],[px+13,py+9],[px+15,py-4],[px+4,py-46],[px+8,py-66],[px+3,py-80],[px-9,py-82],[px-18,py-74],[px-40,py-66],[px-96,py-58],[px-108,py-64],[px-117,py-56],[px-116,py-44],[px-106,py-38],[px-60,py-14]],4),[circulo(px,py,7.3,28),circulo(px-7,py-72,4.4,20),circulo(px-107,py-51,4.4,20),contorno([[px-16,py-16],[px-10,py-44],[px-62,py-38]],3)],103.6,107.8),34);
     add('paraf_suporte_silencioso','zinco',J(parafuso([px-7,py-72,107.8],Zd,6.6,6),cil([px-7,py-72,84],[px-7,py-72,108],4,16)),34);
     add('placa_lateral','preto',chapa(contorno([[px-13,py+24],[px+6,py+26],[px+15,py+14],[px+15,py-12],[px+24,py-46],[px+40,py-66],[px+40,py-78],[px+30,py-84],[px+19,py-78],[px+4,py-52],[px-13,py-14]],4),[circulo(px,py,7.3,28),circulo(px+30,py-73,4.4,20)],-107.8,-104),34);
-    add('paraf_placa_lateral','zinco',J(parafuso([px+30,py-73,-107.8],Ze,6.6,6),cil([px+30,py-73,-108],[px+30,py-73,-84],4,16)),34)}
+    add('paraf_placa_lateral','zinco',J(parafuso([px+30,py-73,-107.8],Ze,6.6,6),cil([px+30,py-73,-108],[px+30,py-73,-84],4,16)),34)}}
   if(!c.semAmort)doisAmortecedores((id,mat,m,a)=>add(id,mat,m,a),amort,{corMola:'mola_preta',corCorpo:'cromado',corTopo:'fundido_liso',raio:25,arame:5.2,voltas:16.5,boca:190,...c.am});
   /* ================= Rodas de liga, sem câmara ================= */
   const CUB={diant:c.cuboD||[[18.6,-46],[25,-46],[28,-43],[31,-26],[43,-17],[47,-12],[47,12],[44,21],[42,34],[45,43],[48,46],[48,51.4],[27,51.4],[26.4,56],[18.6,56],[18.6,38],[10,37],[10,-28],[18.6,-29]],
@@ -185,6 +185,6 @@ export function restoTitan(c){
     if(n==='tras'){if(!c.disco2)ad('tambor','aco_escovado',[[65,-4],[69.4,-5],[69.4,33],[67,34.4],[65,33]]);if(!c.c125)ad('suporte','aluminio_cubo',SUP)}
     for(const g of [false,true]){const f=fatia(n,g,{c:o,...PN[n]}),x=g?'_gasta':'';add('pneu_'+n+'__fatia'+x,'pneu',f.pneu);add('twi_'+n+'__fatia'+x,'borracha',f.barra);if(g)aponta[n]=f.aponta}}
   if(c.rodasRaio==='so'){/* só raios: saem a roda de liga, a válvula e as faces de corte dela */const fora=/^r_(roda|valvula)_(diant|tras)$|^r_(aro|cubo)_(diant|tras)__corte$/;for(let i=out.length;i--;)if(fora.test(out[i][0]))out.splice(i,1)}
-  if(c.rodasRaio)out.push(...rodasRaio({D,T,PN,l:[c.lD||27,c.lT||34],suf:c.rodasRaio==='so'?'':undefined,c125:c.c125,tamborD:c.tamborD}));
+  if(c.rodasRaio)out.push(...rodasRaio({D,T,PN,l:[c.lD||27,c.lT||34],suf:c.rodasRaio==='so'?'':undefined,c125:c.c125,f09:c.f09,tamborD:c.tamborD}));
   return {pecas:out,dir,rel,aponta,v:{PIN,CZ,pivo,amort,Lam:Math.hypot(...sub(amort[1],amort[0])),DC,DP,ELOS}};
 }

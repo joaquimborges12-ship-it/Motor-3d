@@ -145,6 +145,7 @@ inclui('cg150-titan-2004',comRaios(de2004,'H4460-KRM-860',true));
 /* ================= 2004 a 2010, KS e ES: tambor na frente, puxado por cabo ================= */
 export const deKS=(base,o)=>({...base,moto:o.moto,anos:o.anos,aviso:o.aviso,pastilhas:[],
  depois(partes,a){base.depois(partes,a);const {p,v,z,X,Y,C}=a,q=k=>partes.find(x=>x.id===k),k=x=>z(-x),MC=o.MC,P=o.pg,FD=q('freio_dianteiro'),FT=q('freio_traseiro'),RD=q('roda_dianteira'),ST=q('suspensao_traseira'),MD=[430,-560,-500],m=(...l)=>v([MD,1],...l),W=-440;
+  {const x=q('suspensao_dianteira').pecas.find(x=>x.id==='canela');x.texto='A parte de baixo, onde vai o eixo da roda. O espelho do freio encaixa num ressalto da esquerda, então os dois lados são diferentes.'}
   FD.resumo='Tambor, sapatas, came e cabo';FD.olha=[.75,.28,-.65];FD.pecas=[
    ...[p('manete','Manete do freio','manete_d',m([X,75]),23,{qtd:1,dado:'10 a 20 mm',medida:'Folga: de 10 a 20 mm na ponta do manete',fonte:P.folga,texto:'Puxa o cabo do freio da frente. Não freia a roda de trás.'}),
     p('suporte_manete','Suporte do manete','suporte_manete_d',m(),24,{qtd:1,texto:'Abraça o guidão. O manete gira num parafuso preso nele.'}),
