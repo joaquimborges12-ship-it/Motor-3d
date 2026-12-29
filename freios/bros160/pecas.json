@@ -1,6 +1,6 @@
 {
  "moto": "Bros 160 ESDD com CBS, de 2018 em diante",
- "aviso_anos": "De 2015 a 2017 não havia CBS: a pinça e as pastilhas da frente são outras. Confira sempre no balcão.",
+ "aviso_anos": "De 2015 a 2017 não havia CBS: a pinça e as pastilhas da frente podem ser outras. A versão ESD tem tambor atrás. Confira sempre no balcão.",
  "partes": [
   {
    "id": "freio_dianteiro",
@@ -61,7 +61,7 @@
      "sai": [
       0,
       0,
-      -120
+      260
      ],
      "ordem": 19,
      "qtd": 1,
@@ -264,13 +264,21 @@
      "id": "sangrador",
      "nome": "Sangradores",
      "malhas": [
-      "r_sangrador"
+      "r_sangrador",
+      "r_sangrador2"
      ],
-     "sai": [
-      -6,
-      33.5,
-      -430
-     ],
+     "sai": {
+      "r_sangrador": [
+       -6,
+       33.5,
+       -430
+      ],
+      "r_sangrador2": [
+       -24,
+       -4.3,
+       -453.7
+      ]
+     },
      "ordem": 9,
      "qtd": 2,
      "aperto": "5,4 N.m",
@@ -281,13 +289,21 @@
      "id": "tampa_sangrador",
      "nome": "Tampas do sangrador",
      "malhas": [
-      "r_tampa_sangrador"
+      "r_tampa_sangrador",
+      "r_tampa_sangrador2"
      ],
-     "sai": [
-      -11,
-      61,
-      -430
-     ],
+     "sai": {
+      "r_tampa_sangrador": [
+       -11,
+       61,
+       -430
+      ],
+      "r_tampa_sangrador2": [
+       -43.7,
+       -7.9,
+       -473.2
+      ]
+     },
      "ordem": 8,
      "qtd": 2,
      "texto": "Não deixam o barro entupir o sangrador."
@@ -497,113 +513,113 @@
       ],
       [
        933.9,
-       927.3,
-       48.9
+       927.9,
+       49
       ],
       [
-       925.8,
-       994.6,
-       65.7
+       925.5,
+       995.7,
+       66.2
       ],
       [
-       901.1,
-       1052.3,
-       97.5
+       900.6,
+       1053.8,
+       98.5
       ],
       [
-       884,
-       1105.4,
-       140.2
+       883.8,
+       1107.4,
+       141.6
       ],
       [
-       905.1,
-       1162.7,
-       162.5
+       907.5,
+       1164.5,
+       161.7
       ],
       [
-       950.2,
-       1197.4,
-       123
+       952,
+       1199,
+       120.2
       ],
       [
-       978.5,
-       1220.1,
-       63.2
+       979.6,
+       1220.9,
+       59.1
       ],
       [
-       991.4,
-       1224.7,
-       -5.5
+       992,
+       1223.9,
+       -10.3
       ],
       [
        994.2,
-       1196.8,
-       -69.2
+       1193.2,
+       -73.4
       ],
       [
-       993.3,
-       1138.4,
-       -106.8
+       993.1,
+       1132.6,
+       -108.8
       ],
       [
-       989.2,
-       1070.1,
-       -122.8
+       988.3,
+       1063.4,
+       -123.5
       ],
       [
-       979.8,
-       1000.4,
-       -126.9
+       979.3,
+       993.1,
+       -127
       ],
       [
-       984.5,
-       930.5,
-       -129
+       986.5,
+       922.8,
+       -129.2
       ],
       [
-       1007.1,
-       863.9,
+       1010.3,
+       855.9,
        -130.1
       ],
       [
-       1033.7,
-       798.6,
-       -129.5
+       1037.3,
+       790.2,
+       -129.4
       ],
       [
-       1062.7,
-       734.4,
-       -128
+       1066.7,
+       725.5,
+       -127.7
       ],
       [
-       1091.2,
-       670.1,
-       -126.1
+       1095.1,
+       660.4,
+       -125.8
       ],
       [
-       1114.5,
-       603.7,
-       -123.7
+       1117.7,
+       593.1,
+       -123.1
       ],
       [
-       1134.5,
-       536.5,
-       -117.5
+       1138.4,
+       525.4,
+       -117.4
       ],
       [
-       1155.6,
-       469.6,
-       -110.9
+       1158.3,
+       457.9,
+       -107.7
       ],
       [
-       1178.4,
-       403.1,
-       -106.7
+       1177.7,
+       390.6,
+       -95.8
       ],
       [
-       1201.7,
-       336.7,
-       -102.8
+       1197.7,
+       323.3,
+       -84.5
       ],
       [
        1227,
@@ -885,7 +901,7 @@
      "sai": [
       0,
       0,
-      125
+      -190
      ],
      "ordem": 19,
      "qtd": 1,
@@ -3123,7 +3139,7 @@
      },
      "ordem": 3,
      "qtd": 2,
-     "texto": "Ficam no eixo, uma de cada lado, e mantêm a roda no meio.",
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio.",
      "codigo": "42312-KPS-900"
     },
     {
@@ -3321,7 +3337,7 @@
   }
  ],
  "movimento": {
-  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos de êmbolo, manete, pedal e amortecedor são aproximados: não escrever número na tela. curso_tela = quanto mexer sem uma peça entrar na outra (mm na bengala, graus na balança). sentido -1 = em volta de z, no sentido do relógio visto do lado direito.",
+  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos de êmbolo, manete, pedal e amortecedor são aproximados: não escrever número na tela. curso_tela = quanto mexer sem uma peça entrar na outra (mm na bengala, graus na balança). exagero = quanto aumentar a FOLGA parada das pastilhas (afaste as peças em repouso); apertado, o curso termina com a pastilha encostada no disco e nunca passa. sentido -1 = em volta de z, no sentido do relógio visto do lado direito.",
   "rodas": {
    "d": [
     1356,
@@ -3458,6 +3474,8 @@
     "r_pinca_diant",
     "r_sangrador",
     "r_tampa_sangrador",
+    "r_sangrador2",
+    "r_tampa_sangrador2",
     "r_embolo_pinca1",
     "r_vedador_embolo1",
     "r_guarda_po_embolo1",
@@ -3575,6 +3593,8 @@
     "r_pinca_diant",
     "r_sangrador",
     "r_tampa_sangrador",
+    "r_sangrador2",
+    "r_tampa_sangrador2",
     "r_vedador_embolo1",
     "r_guarda_po_embolo1",
     "r_vedador_embolo2",
@@ -3665,44 +3685,44 @@
     "embolo": [
      0,
      0,
-     0.35
+     0.3
     ],
     "pastilha_fora": [
      0,
      0,
-     0.35
+     0.3
     ],
     "corpo_pinca": [
      0,
      0,
-     -0.4
+     -0.3
     ],
     "pastilha_dentro": [
      0,
      0,
-     -0.4
+     -0.3
     ]
    },
    "traseiro": {
     "embolo": [
      0,
      0,
-     -0.35
+     -0.3
     ],
     "pastilha_fora": [
      0,
      0,
-     -0.35
+     -0.3
     ],
     "corpo_pinca": [
      0,
      0,
-     0.35
+     0.3
     ],
     "pastilha_dentro": [
      0,
      0,
-     0.35
+     0.3
     ]
    },
    "exagero": 4,
@@ -3759,7 +3779,7 @@
      ],
      "anda": [
       0,
-      7,
+      6.41,
       0
      ]
     }
@@ -4061,9 +4081,9 @@
        -112
       ],
       [
-       1213.1,
-       304.4,
-       -100.7
+       1206.6,
+       296.2,
+       -81.3
       ],
       [
        1227,
@@ -4145,7 +4165,7 @@
    ],
    "limite": "Ranhura de desgaste: chegou nela, troque.",
    "medir": "Olhe a ranhura pela pinça. Se uma pastilha chegou, troque as duas.",
-   "cliente": "O fluido baixa no reservatório e o freio perde força.",
+   "cliente": "O fluido baixa no reservatório e o freio fica borrachudo.",
    "junto": [
     "As duas pastilhas da mesma pinça",
     "Anel do pino das pastilhas"
@@ -4204,7 +4224,7 @@
    ],
    "limite": "Ranhura de desgaste: chegou nela, troque.",
    "medir": "Olhe pelo lado direito da moto. Se uma pastilha chegou, troque as duas.",
-   "cliente": "O fluido baixa no reservatório e o freio perde força.",
+   "cliente": "O fluido baixa no reservatório e o freio fica borrachudo.",
    "junto": [
     "As duas pastilhas da mesma pinça"
    ],

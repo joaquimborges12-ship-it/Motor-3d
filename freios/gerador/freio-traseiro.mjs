@@ -3,6 +3,7 @@
 import {tubo,cil,torno,placa,contorno,chapa,circulo,parafuso,allen,caixa,soma,sub,uni,mix} from '../../carenagens/gerador/geo.mjs';
 import {G} from '../../carenagens/gerador/resto.mjs';
 import {TAU,LD,Zd,Ze,J,anel,CT,olhal,sangrador,tampaSangrador,oring,pistaGasta} from './comum.mjs';
+export const PINO_HASTE=[0,0,0];
 export const CYT=G(457,949,86);
 export function freioTraseiro(){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]),em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),pl=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
@@ -36,6 +37,7 @@ export function freioTraseiro(){
   add('trava_mestre_tras','aco_escuro',torno(Y(0),dn,[[5.6,H-2],[9.1,H-2],[9.1,H-1],[5.6,H-1],[5.6,H-2]],28));
   add('fole_mestre_tras','borracha',torno(Y(H+3),dn,[[9.6,-2],[9.8,1],[7.6,3],[9,5],[7,7],[8.4,9],[4.6,12]],28));
   add('haste_mestre_tras','zinco',J(cil(Y(H-24),Y(H+30),3.9,16),torno(Y(H-24),dn,[[0,-3],[2.6,-2],[3.9,0]],16),torno(Y(H+17),dn,[[7,0],[7,5],[4,5.5]],6),caixa(Y(H+27),[15,8,15],1.5),...LD.map(s=>caixa([top[0],top[1]-H-36,108+6*s],[14,18,3],1))),34);
+  PINO_HASTE.splice(0,3,top[0],top[1]-H-39,108);
   add('pino_haste_tras','zinco',cil([top[0],top[1]-H-39,97],[top[0],top[1]-H-39,119],3.4,14));
   /* ---------- PCV e o caminho do fluido ---------- */
   const a=[338,514,90],b=[418,496,90],dv=uni(sub(b,a)),V=(k,z=0)=>soma([a[0],a[1],90+z],dv,k),sobe=uni([-dv[1],dv[0],0]);

@@ -23,8 +23,7 @@ export function freioDianteiro(){
     for(const [r,q] of EMB)m.junta(naQ(torno([r,q,0],Ze,[[12.1,87.9],[0,87.9]],36)));
     m.junta(naQ(placa(contorno([[80,-34],[84,-40],[97,-40],[102,-34],[104,30],[100,41],[85,42],[79,33]],4),-101,-92,{ch:3.4})));
     m.junta(torno(Q(90,-36,-91),men,[[8.6,-6],[8.6,14],[7.6,16],[4.4,16],[4.4,8],[0,8]],24));
-    m.junta(torno(Q(127,-24,-84),men,[[7.6,-4],[7.6,8],[6.8,10],[4.4,10],[4.4,4],[0,4]],24));
-    /* entradas das duas mangueiras e o batente entre elas */
+    /* entradas das duas mangueiras e, entre elas, o assento do segundo sangrador (foto 22-48) */
     for(const [r,q] of [[121,-12],[124,26]])m.junta(torno(Q(r,q,-86),EIXO,[[11,-4],[11,9],[10,11],[4,11]],28));
     m.junta(torno(Q(124,7,-88),EIXO,[[7.6,-6],[7.6,10],[6.4,12],[0,12]],22));
     /* orelha dos pinos */
@@ -34,8 +33,8 @@ export function freioDianteiro(){
     const dedo=[[134,-31],[137,0],[134,34],[128,46],[120,46],[112,42],[86,39],[84,34]];for(const [r,q] of [...EMB].reverse())for(let k=0;k<=8;k++){const g=mix(TAU/4,-TAU/4,k/8);dedo.push([r+(k===0||k===8?0:0)+9.4*Math.cos(g)-2,q+9.4*Math.sin(g)]),k===8&&dedo.push([84,q-11.4])}
     dedo.push([84,-40],[112,-41],[126,-37]);m.junta(naQ(chapa(dedo,[pf],-43.4,-34)));
     add('pinca_diant','fundido',m,34)}
-  const sg=[[Q(90,-52,-91),men],[Q(127,-34,-84),men]];
-  add('sangrador','zinco',J(sg.map(([o,d])=>sangrador(o,d))));add('tampa_sangrador','borracha',J(sg.map(([o,d])=>tampaSangrador(o,d))));
+  const sg=[['',Q(90,-52,-91),men],['2',soma(Q(124,7,-88),EIXO,12),EIXO]];
+  for(const [n,o,d] of sg){add('sangrador'+n,'zinco',sangrador(o,d));add('tampa_sangrador'+n,'borracha',tampaSangrador(o,d))}
   EMB.forEach(([r,q],i)=>{const o=Q(r,q,0),n=i+1;
     add('embolo_pinca'+n,'inox',torno(o,Ze,[[8.6,66],[8.6,83],[0,83],[0,86.6],[10.6,86.6],[11.31,85.8],[11.31,65.6],[10.8,65],[9,65],[8.6,66]],48),30);
     add('vedador_embolo'+n,'borracha',torno(o,Ze,[[11.35,78.6],[13,78.6],[13,80.8],[11.35,80.8],[11.35,78.6]],48));
@@ -56,7 +55,7 @@ export function freioDianteiro(){
       add('pastilha_massa'+n,'pastilha',J([1,-1].map(s=>naQ(placa(gomo(s),Math.min(b,e),Math.max(b,e),{ch:1})))),34);
       const g=b+Math.sign(e-b)*1.1;add('pastilha_massa'+n+'__gasta','pastilha',J([1,-1].map(s=>naQ(placa(gomo(s),Math.min(b,g),Math.max(b,g),{ch:.3})))),34)}}
   /* ---------- Mangueiras: a do manete e a do pedal (CBS) ---------- */
-  const o1=soma(Q(121,-12,-86),EIXO,16.4),o2=soma(Q(124,26,-86),EIXO,16.4),sobe=uni([-.25,1,-.1]),s2=uni([-.42,1,-.1]);
+  const o1=soma(Q(121,-12,-86),EIXO,16.4),o2=soma(Q(124,26,-86),EIXO,16.4),sobe=uni([-.25,1,-.1]),s2=uni(soma(soma([0,0,0],men,.75),[er[0]*.7,er[1]*.7,.72],.6));
   const mz=lm([16,4,-32]),p1=soma(o1,sobe,36),p2=soma(o2,s2,36);
   const cam1=[p1,F(505,-66,-112),F(420,-54,-122),F(330,-42,-126),F(150,-34,-130),F(20,-14,-128),[1004,1085,-120],[1006,1172,-84],[1004,1212,-10],[985,1204,80],[945,1170,150],soma(mz,[28,22,-2])];
   const cam2=[p2,F(520,-84,-112),F(425,-68,-122),F(330,-55,-126),F(150,-47,-130),F(20,-27,-128),[991,1088,-120],[994,1182,-84],[992,1224,-10],[973,1216,80],[932,1182,146],[893,1150,164],[884,1105,140],[902,1050,96],[930,980,60],[932,905,46],[912,862,44]];

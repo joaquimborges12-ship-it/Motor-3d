@@ -1,7 +1,7 @@
 // Monta o arquivo da área "Freios e rodas" da Bros 160: as peças em detalhe e o resto da moto numa malha só (base).
 // Uso: node monta.mjs            RAIOS=0 pula a luz (rápido); RAIOS=48 é o final.
 // Precisa de `npm install` nesta pasta e em ../../carenagens/gerador.
-import {acabamento,caixa} from '../../carenagens/gerador/geo.mjs';
+import {acabamento,caixa,chapa,contorno,circulo,soma} from '../../carenagens/gerador/geo.mjs';
 import {ocluir} from '../../carenagens/gerador/sombra.mjs';
 import {empacota} from '../../carenagens/gerador/base.mjs';
 import {frente160} from '../../carenagens/gerador/frente160.mjs';
@@ -12,7 +12,7 @@ import {J,TAU,roda} from './comum.mjs';
 import {le} from './le.mjs';
 import {freioDianteiro} from './freio-dianteiro.mjs';
 import {relacao} from './relacao.mjs';
-import {freioTraseiro} from './freio-traseiro.mjs';
+import {freioTraseiro,PINO_HASTE} from './freio-traseiro.mjs';
 import {suspensao} from './suspensao.mjs';
 import {cortes} from './corte.mjs';
 import {grava as gravaFichas} from './fichas.mjs';
@@ -21,7 +21,12 @@ const fd=freioDianteiro(),ft=freioTraseiro(),novas=[...fd.pecas,...relacao(),...
 /* Do desenho das Carenagens ficam as peças que não foram refeitas aqui */
 const DAQUI=/^r_(aro_|raios|niples|cubo|rolamento_diant|rolamento_tras|rolamento_tampa|retentor|bucha_diant|espacador|eixo_diant|eixo_tras|porca_eixo|arruela_eixo|camara|valvula|fita|colar|tubo_bengala|bujao_bengala|mola_bengala|canela|guarda_po|mesa|coluna|paraf_mesa|rolamento_coluna|manete_freio|pedal_freio|mola_freio|vedador_pedal|trava_pedal|interruptor_freio|mola_interruptor|pivo_manete_d|disco_tras|miolo_disco_tras|paraf_disco_tras|suporte_pinca_tras|pinca_tras|pinos_pinca_tras|sangrador_tras|pastilha_tras|flexivel_tras|mestre_tras|fole|paraf_mestre_tras|haste_mestre|reservatorio|tampa_reservatorio|paraf_reservatorio|mangueira|abracadeira_mang|capa_corrente|paraf_capa_corrente|guia_corrente|paraf_guia|deslizador|paraf_deslizador|rolete|paraf_rolete|balanca|eixo_balanca|porca_balanca|bucha_balanca|rolamento_balanca|vedador_balanca|esticador|tampa_balanca|porca_esticador|amortecedor|mola$|coxim_amort|rolamento_amort|vedador_amort|paraf_amort)/;
 const nomes=new Set(novas.map(p=>p[0]));
-for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0])&&!nomes.has(p[0]))novas.push(p);
+for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0])&&!nomes.has(p[0])){
+  /* ponta de trás do pedal: entra no garfo da haste, com o furo do pino (S18 22-18 e 22-43) */
+  if(p[0]==='r_pedal_freio'){const [x,y]=PINO_HASTE,o=[];for(let i=0;i<=12;i++){const g=Math.PI*(.5+i/12);o.push([x+7.2*Math.cos(g),y+7.2*Math.sin(g)])}
+    p[2].junta(chapa(contorno([...o,[x+12,y-7.2],[x+24,y-8.4],[x+27,y-3],[x+27,y+4],[x+24,y+8.4],[x+12,y+7.6]],3),[circulo(x,y,3.7,20)],104.6,111.2))}
+  /* de 2018 em diante a balança é preta */
+  novas.push(p[0]==='r_balanca'?[p[0],'preto',p[2],p[3]]:p)}
 const FORA_BASE=/^r_motor_(eixo_primario|junta|retentor|bujao|arruela|oring|tb_|bi_|isolador|sensor_tem|pressao|medidor)|^r_(bateria|caixa_bat|cinta|paraf_cinta|rele|borracha_rele|fusivel|cabo_(positivo|partida|terra)|capa_terminal|chicote|regulador|paraf_reg|modulo|bobina|paraf_bob|cachimbo|caixa_fus|sensor_inc|miolo|duto_ar|flexivel|capa_manete_d|faixa_pneu|pneu|pinca|sangrador|pinos_pinca|suporte_pinca|paraf_pinca|pastilha|disco|miolo_disco|rebites_disco|paraf_disco|pinhao|placa_pinhao|coroa|paraf_coroa|corrente|emenda|cilindro_mestre|tampa_mestre|paraf_mestre)|^(placa$|lanterna_fundo|farol_lamp|farol_refl)/;
 const pneus=antigo.pecas.filter(p=>/^r_(faixa_)?pneu/.test(p.id));
 /* Pneu gasto: os gomos baixam até sobrar 1,5 mm e a banda fica reta no meio */
