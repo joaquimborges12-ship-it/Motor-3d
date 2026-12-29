@@ -75,7 +75,7 @@ export function corpo150_2014(){
     ...usa(T,/^r_pisca_.*tras/,move(104,44)),
     ...usa('bros150-2009',/^r_(motor_(?!sensor_o2|pinhao_saida|placa_pinhao)|cachimbo_vela|duto_ar)/,move(...MOTOR))];
   const vira=[...Object.entries(G).map(([id,[m,a=30]])=>({id,...acabamento(m,a)})),
-    ...usa(T,/^r_(guidao|fixa_guidao|paraf_guidao|manopla|comando|botoes|suporte_manete-1|manete-1|haste-?1|espelho|chave|miolo_chave|fenda_chave)/),
+    ...usa(T,/^r_(guidao|fixa_guidao|paraf_guidao|manopla|comando|botoes|suporte_manete-1|manete-1|haste-?1|espelho(?!_freio)|chave|miolo_chave|fenda_chave)/),
     ...usa(T,/^r_(painel|visor_painel|rebaixo_botao|botao_painel|placa_painel)(?!_farol)/),
     ...usa(T,/^(r_pisca_(fundo_|lente_|lamp_)?diant|r_copo_pisca)/,move(18,-12))];
   return {fixo,vira};

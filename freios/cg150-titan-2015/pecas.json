@@ -560,8 +560,8 @@
      "qtd": 1,
      "dado": "240 mm",
      "medida": "240 mm de diâmetro",
-     "limite": "O mínimo vem gravado no disco (MIN. TH.).",
-     "fonte": "Honda, linha 2015 (Motonline)",
+     "limite": "3,5 mm de espessura, gravado no disco (MIN. TH.).",
+     "fonte": "Gravação na própria peça; Honda, linha 2015 (Motonline)",
      "texto": "Gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.",
      "grupo": "Na roda"
     },
@@ -2888,7 +2888,7 @@
      "qtd": 2,
      "codigo": "H0618-KGA-900 (kit)",
      "limite": "Qualquer folga",
-     "fonte": "Manual de Serviços Básico Honda (2017), página 2-33",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "Um de cada lado do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque todos."
     },
     {
@@ -3087,7 +3087,7 @@
      "qtd": 3,
      "codigo": "H0619-KRM-900 (kit)",
      "limite": "Qualquer folga",
-     "fonte": "Manual de Serviços Básico Honda (2017), página 2-33",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-32",
      "texto": "Dois na roda e um no suporte da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque todos."
     },
     {
@@ -4490,7 +4490,7 @@
     0.2,
     0.75
    ],
-   "limite": "O mínimo vem gravado no disco (MIN. TH.). Também com trinca, risco fundo ou empeno.",
+   "limite": "3,5 mm de espessura, gravado no disco (MIN. TH.). Também com trinca, risco fundo ou empeno.",
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
    "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
@@ -4697,7 +4697,7 @@
    "junto": [
     "Válvula do pneu"
    ],
-   "fonte": "Manual de Serviços Básico Honda (2017), página 2-30"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-32"
   },
   {
    "parte": "roda_traseira",
@@ -4726,7 +4726,7 @@
    "junto": [
     "Válvula do pneu"
    ],
-   "fonte": "Manual de Serviços Básico Honda (2017), página 2-30"
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-32"
   },
   {
    "parte": "direcao",

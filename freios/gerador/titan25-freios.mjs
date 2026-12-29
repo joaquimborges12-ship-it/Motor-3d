@@ -10,12 +10,12 @@ import {certo,giro} from './tambor.mjs';
 import {barra,mola} from './titan-freios.mjs';
 export const ZF=66,ZT=72;/* meio dos dois discos */
 /* quadro da pinça: r se afasta do eixo da roda, q anda ao longo da pastilha, w sai do disco para fora da moto */
-const quadro=(o,ap,z0)=>{const e1=[Math.cos(ap),Math.sin(ap),0],e2=[-e1[1],e1[0],0],K=(r,q,w=0)=>[o[0]+e1[0]*r+e2[0]*q,o[1]+e1[1]*r+e2[1]*q,z0+w];
+export const quadro=(o,ap,z0)=>{const e1=[Math.cos(ap),Math.sin(ap),0],e2=[-e1[1],e1[0],0],K=(r,q,w=0)=>[o[0]+e1[0]*r+e2[0]*q,o[1]+e1[1]*r+e2[1]*q,z0+w];
   return {K,na:m=>m.move(p=>K(...p)),V:(r,q,w)=>uni([e1[0]*r+e2[0]*q,e1[1]*r+e2[1]*q,w]),de:p=>{const d=[p[0]-o[0],p[1]-o[1]];return [d[0]*e1[0]+d[1]*e1[1],d[0]*e2[0]+d[1]*e2[1]]}}};
 const oco=(o,d)=>J(torno(soma(o,d,-13),d,[[0,0],[4.4,0],[4.8,1],[4.8,19]],20),parafuso(soma(o,d,7),d,6,7)),arr=(o,d)=>J([-6,6].map(k=>anel(soma(o,d,k),d,5.2,8,-.8,.8,.2,28)));
 /* corpo deslizante: cilindros do lado de fora, ponte por cima do disco e a parede de dentro. c.emb = [r,q,raio] de cada êmbolo */
-function pinca({K,na,V},c){
-  const {emb,pin,g1,g2,rd}=c,P=[],ad=(id,mat,m,a=34)=>P.push([id,mat,m,a]),mr=emb[0][0],rm=emb[0][2],q0=Math.min(...emb.map(e=>e[1]-e[2])),q1=Math.max(...emb.map(e=>e[1]+e[2])),bo=c.fundo;
+export function pinca({K,na,V},c){
+  const {emb,pin,g1,g2,rd,cor='preto'}=c,P=[],ad=(id,mat,m,a=34)=>P.push([id,mat,m,a]),mr=emb[0][0],rm=emb[0][2],q0=Math.min(...emb.map(e=>e[1]-e[2])),q1=Math.max(...emb.map(e=>e[1]+e[2])),bo=c.fundo;
   const fora=contorno([[mr-rm-5,q0+4],[mr-rm-3,q0-5],[mr-4,q0-8],[pin[0]+4,q0-9],[pin[0]+15,q0-2],[pin[0]+17,q0+12],[pin[0]+17,q1-4],[pin[0]+12,q1+4],[pin[0]+10,pin[1]+4],[pin[0],pin[1]+9.6],[pin[0]-9,pin[1]+5],[pin[0]-13,q1+5],[mr-6,q1+6],[mr-rm-3,q1+1],[mr-rm-5,q1-8]],3);
   const cam=emb.map(([r,q,e])=>circulo(r,q,e+.8,48)),pf=circulo(...pin,3.6,18),b0=c.lona+c.chapa+3.6;
   const m=J(na(chapa(fora,[...cam,pf],b0,bo-5)),na(placa(fora,bo-7,bo,{ch:3.4})),...emb.map(([r,q,e])=>na(torno([r,q,0],Zd,[[e+.8,bo-5.4],[0,bo-5.4]],40))));
@@ -35,7 +35,8 @@ function pinca({K,na,V},c){
     l.push([mr-6,q0-6]);m.junta(na(chapa(contorno(l,2.6),[pf],wi-8,wi)))}
   /* entrada da mangueira e assento do sangrador */
   const ex=V(...c.saida),ob=soma(K(...c.banjo),ex,16.4),ds=V(...c.dSang),os=K(...c.sang);m.junta(torno(K(...c.banjo),ex,[[12.4,-10],[11.4,0],[11,9],[10,11],[4,11]],32)).junta(torno(os,ds,[[9,-12],[8,-3],[7.4,-.6],[4.4,0],[4.4,-6],[0,-6]],28));
-  ad('pinca','preto',m);
+  if(c.barril){const [g,a,b]=c.barril;m.junta(na(torno([...g,0],Zd,[[6.2,a],[9,a],[9.6,a+.8],[9.6,b-1.6],[8,b],[0,b],[0,b-5],[6.2,b-5]],36)))}/* luva fechada do pino-guia */
+  ad('pinca',cor,m);
   emb.forEach(([r,q,e],i)=>{const o=K(r,q,0),w=c.lona+c.chapa+.2,s=emb.length>1?''+(i+1):'';
     ad('embolo'+s,'inox',torno(o,Zd,[[e-3.4,w+1],[e-3.4,w+16],[0,w+16],[0,bo-9],[e-.8,bo-9],[e,bo-9.8],[e,w+.8],[e-.7,w],[e-2.8,w],[e-3.4,w+1]],52),30);
     ad('vedador'+s,'borracha',torno(o,Zd,[[e+.05,b0+9.4],[e+2,b0+9.4],[e+2,b0+11.8],[e+.05,b0+11.8],[e+.05,b0+9.4]],52));

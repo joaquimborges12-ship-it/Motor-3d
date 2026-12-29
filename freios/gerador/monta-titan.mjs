@@ -8,7 +8,8 @@ import {gravaLista} from './pastilhas-soltas.mjs';
 import {junta,luz} from './montagem.mjs';
 import {ocluir} from '../../carenagens/gerador/sombra.mjs';
 import {freiosTitan} from './titan-freios.mjs';
-import {restoTitan,D,T,F,FIXA,raiosDuplos,raiosV,balanca25} from './titan-resto.mjs';
+import {restoTitan,D,T,F,FIXA,raiosDuplos,raiosSeis,raiosV,balanca25} from './titan-resto.mjs';
+import {freiosTitan150} from './titan150-freios.mjs';
 import {freiosTitan25,ZT} from './titan25-freios.mjs';
 const id=process.argv[2];
 const CBS={PIN:[554,372.6],amort:[[203,685,134],[92,372,122]],sff:true};
@@ -23,9 +24,11 @@ const MOTOS={
     am:{corCorpo:'preto'}}}}
 /* Titan 150: moto branca própria, desenhada em corpo-*.mjs */
 {const d=[raiosDuplos(56),raiosDuplos(98)];MOTOS['cg150-titan-2015']={corpo:()=>import('./corpo-titan150-2014.mjs').then(m=>m.corpo150_2014()),fichas:'./fichas-titan150.mjs',freio:{forma:'f15',meio:.88},pneus:{tras:46/51},resto:{...CBS,DC:43,DP:16,sff:false,lT:31,pneuT:{w:46},valvula:-2.09,giros:[60.2,60.2],raios:(o,g,r0,z,frente)=>d[frente?0:1](o,g,r0)}}}
+MOTOS['cg150-titan-2011']={...MOTOS['cg150-titan-2015'],corpo:()=>import('./corpo-titan150-2011.mjs').then(m=>m.corpo150_2011()),freios:freiosTitan150,freio:{}};
+{const {valvula,...r}=MOTOS['cg150-titan-2015'].resto;MOTOS['cg150-titan-2011'].resto={...r,giros:[5.7,5.7],raios:(o,g,r0)=>raiosSeis(o,g,r0)}}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${M.corpo?'cg160-titan-2016':id}.js`,import.meta.url)),corpo=await M.corpo?.();
-const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):freiosTitan({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];
+const fr=M.novo?freiosTitan25({D,T,F,fixa:M.fixa}):(M.freios||freiosTitan)({D,T,F,fixa:FIXA,...M.freio}),re=restoTitan(M.resto),novas=[...fr.pecas,...re.pecas];
 const SAI=/^r_(roda_|valvula_|cubo_|disco_|miolo_disco|paraf_disco|pinca|suporte_pinca|paraf_pinca|bengala|canela|guarda_po|paraf_garfo|eixo_|refletor_garfo|mesa_|coluna|porca_coluna|suporte_manete1$|manete1$|mangueira|presilha_mangueira|balanca|mola-?1|amortecedor|haste_amort|topo_amort|paraf_amort|espelho_freio|braco_freio|coroa|corrente|motor_pinhao_saida|motor_placa_pinhao|pedal_freio)/;
 const FICA=/^r_(pneu_|faixa_pneu_|capa_corrente)/;
 const VIRA=/^(paralama_dianteiro|aranha|bolha|lateral_farol)|^r_(guidao|fixa_guidao|paraf_guidao|manopla|comando|botoes|suporte_manete|manete|haste-?1|espelho|chave|miolo_chave|fenda_chave|farol|painel|visor_painel|rebaixo_botao|botao_painel|placa_painel|pisca_(fundo_|lente_|lamp_)?diant|copo_pisca|paraf_paralama)/;

@@ -5,7 +5,7 @@ await MeshoptSimplifier.ready;
 export function junta(id,lista){const B={id,mat:'fosco',pos:[],nor:[],uv:[],ao:[],idx:[]};let antes=0;
   for(const p of lista){if(!p.idx.length)continue;const P=new Float32Array(p.pos),I=new Uint32Array(p.idx);antes+=I.length/3;
     const [r]=MeshoptSimplifier.simplifyWithAttributes(I,P,3,new Float32Array(p.nor),3,[.4,.4,.4],null,0,.9,['ErrorAbsolute','Prune']),m=new Map();
-    for(const i of r){if(!m.has(i)){m.set(i,B.pos.length/3);B.pos.push(...p.pos.slice(i*3,i*3+3));B.nor.push(...p.nor.slice(i*3,i*3+3));B.uv.push(0,0);B.ao.push(p.ao[i])}B.idx.push(m.get(i))}}
+    for(const i of r){if(!m.has(i)){m.set(i,B.pos.length/3);B.pos.push(...p.pos.slice(i*3,i*3+3));B.nor.push(...p.nor.slice(i*3,i*3+3));B.uv.push(0,0);B.ao.push(p.ao?.[i]??255)}B.idx.push(m.get(i))}}
   console.log(id,lista.length,'peças',antes,'->',B.idx.length/3);return B}
 /* Vale mais a luz da peça sozinha; a da moto montada entra pela metade */
 export async function luz(feitas,bases){const gasta=/__/,semLuz=/^nunca$/,m=feitas.filter(p=>!gasta.test(p.id)),q=await ocluir([...m,...bases],semLuz,/^(?!base)/);

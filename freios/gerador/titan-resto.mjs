@@ -34,6 +34,10 @@ export function raiosV(c,giroG,r0,zc=0){const m=J(),G=Math.PI/180,li=(l,r)=>{let
   for(let i=0;i<5;i++){const g=(giroG+72*i)*G,cg=Math.cos(g),sg=Math.sin(g);
     m.junta(certo(placa(contorno(forma,4),-13,13,{ch:3.2,passo:6})).move(([x,y,z])=>{const r=Math.hypot(x,y),k=r<120?mix(1.35,.95,Math.max(0,(r-50)/70)):mix(.95,.86,(r-120)/100);return [c[0]+x*cg-y*sg,c[1]+x*sg+y*cg,z*k+zc]}))}
   return m}
+/* Titan 150 EX de 2009 a 2013: seis raios quase retos, que alargam para um lado só ao chegar no aro */
+export const raiosSeis=(c,giroG,r0,zc=0)=>{const m=J(),A=[[40,14.5],[80,12.4],[130,10.6],[180,11.4],[196,14.6],[208,20],[216,27],[223,38]],B=[[40,-14.5],[80,-12.4],[130,-10.6],[190,-10.6],[212,-12],[223,-16]].reverse(),forma=contorno([...A.filter(p=>p[0]>r0),...B.filter(p=>p[0]>r0)].concat([[r0,-14],[r0,14]]),4);
+  for(let i=0;i<6;i++){const g=(giroG+60*i)*Math.PI/180,cg=Math.cos(g),sg=Math.sin(g);m.junta(certo(placa(forma,-14,14,{ch:3.4,passo:6})).move(([x,y,z])=>{const r=Math.hypot(x,y),k=r<120?mix(1.3,.95,Math.max(0,(r-50)/70)):mix(.95,.86,(r-120)/100);return [c[0]+x*cg-y*sg,c[1]+x*sg+y*cg,z*k+zc]}))}
+  return m};
 /* Titan 150 EX de 2014 e 2015: cinco raios duplos retos, que saem juntos do cubo e se abrem até o aro. r1: onde se separam */
 export const raiosDuplos=r1=>(c,giroG,r0,zc=0)=>{const m=J(),G=Math.PI/180,li=(l,r)=>{let i=1;while(i<l.length-1&&l[i][0]<r)i++;const [a,b]=[l[i-1],l[i]],t=Math.max(0,Math.min(1,(r-a[0])/(b[0]-a[0])));return mix(a[1],b[1],t)};
   const A=[[40,7.5],[95,8.2],[150,12.4],[205,17],[223,18.6]],W=[[40,9],[60,7],[80,5.8],[100,5.1],[150,4.8],[188,5],[202,6],[212,8.6],[219,12.4],[223,17]];

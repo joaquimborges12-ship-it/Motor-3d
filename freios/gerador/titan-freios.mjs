@@ -14,8 +14,10 @@ export function barra(pts,larg,esp){const l=linhaDoMeio(pts,46),m=new Malha(),n=
     for(const [a,b] of [[-h+k,-e],[h-k,-e],[h,-e+k],[h,e-k],[h-k,e],[-h+k,e],[-h,e-k],[-h,-e+k]])m.ponto(soma(soma(p,c,a),lado,b))});
   for(let i=0;i<l.length-1;i++)for(let j=0;j<n;j++){const a=i*n+j,b=i*n+(j+1)%n;m.t.push([a,b,b+n],[a,b+n,a+n])}for(const [o,s] of [[0,1],[(l.length-1)*n,-1]])for(let j=1;j<n-1;j++)m.t.push(s>0?[o,o+j+1,o+j]:[o,o+j,o+j+1]);return certo(m)}
 export const ZD=56;/* meio do disco */
-export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor}){
-  const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
+const CBSX=/cbs|equalizador|mola_retardo/;
+/* cbs:false = o pedal só puxa a vareta do tambor, sem equalizador nem cilindro */
+export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor,cbs=true}){
+  const out=[],add=(id,mat,m,a)=>{if(cbs||!CBSX.test(id))out.push(['r_'+id,mat,m,a])};
   /* ---------- Pinça: da posição da Bros (esquerda) para a da Titan (direita) ---------- */
   const e1=[Math.cos(ap),Math.sin(ap),0],e2=[-e1[1],e1[0],0],K=(r,q,z)=>[D[0]+e1[0]*r+e2[0]*q,D[1]+e1[1]*r+e2[1]*q,ZD-54-z],X=p=>{const x=p[0]-CB[0],y=p[1]-CB[1];return K(x*er[0]+y*er[1],x*es[0]+y*es[1],p[2])},naK=m=>vira(m.move(p=>K(...p))),V=(r,q,z)=>uni(sub(K(r,q,z),K(0,0,0)));
   const B=freioDianteiro({forma,meio:menor}),M0=lm([0,0,0]),OFF=sub([886,1055,184],M0),G=p=>soma(p,OFF,1);
@@ -51,7 +53,7 @@ export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor}){
   add('tambor_tras','aco_escovado',giro(T,[[65,-4],[69.4,-5],[69.4,33],[67,34.4],[65,33]],130),34);
   add('tambor_tras__gasta','aco_escovado',giro(T,[[66.2,3],[65,2],[65,-4],[69.4,-5],[69.4,33],[67,34.4],[65,33],[65,31],[66.2,30]],130),34);
   /* ---------- Pedal, equalizador e cilindro mestre do freio combinado, atrás do apoio de pé direito ---------- */
-  const Vp=[430,300],E=[424,372],S=[428,402],R0=[428,342],zp=113,ze=121,u=uni([.75,.66,0]);
+  const Vp=[430,300],S=[428,402],R0=[428,342],E=cbs?[424,372]:R0,zp=113,ze=121,u=uni([.75,.66,0]);
   {const nx=(p,q,L=Math.hypot(q[0]-p[0],q[1]-p[1]))=>{const a=[(q[0]-p[0])/L,(q[1]-p[1])/L];return ([x,y])=>[p[0]+a[0]*x-a[1]*y,p[1]+a[1]*x+a[0]*y]},L=Math.hypot(E[0]-Vp[0],E[1]-Vp[1]),f=nx(Vp,E);
     add('pedal_freio','preto',J(certo(torno([...Vp,0],Zd,[[9,104],[14.4,104],[15,105],[15,133],[14.4,134],[9,134],[9,104]],40)),certo(chapa(contorno([[-13,-6],[-13,6],[0,14],[L*.5,10],[L,9],[L+9,0],[L,-9],[L*.5,-10],[0,-14]],3).map(f),[circulo(...Vp,9.2,28)],zp-3,zp+3)),cil([...E,zp],[...E,ze+8],5,20),
       /* orelha da mola */certo(chapa(contorno([[416,296],[404,284],[396,276],[401,270],[410,275],[426,288]],3),[circulo(401.6,275.6,2.6,12)],zp-2,zp+2)),
@@ -97,13 +99,13 @@ export function freiosTitan({D,T,F,ap=2.845,fixa,forma,meio:menor}){
   add('paraf_oco_cbs','zinco',J(torno(soma(oc,u,-13),u,[[0,0],[4.4,0],[4.8,1],[4.8,19]],20),parafuso(soma(oc,u,7),u,6,7)),34);add('arruela_oco_cbs','polido',J([-6,6].map(q=>anel(soma(oc,u,q),u,5.2,8,-.8,.8,.2,28))),34);
   /* fluido dentro da pinça: os mesmos caminhos da Bros, no lugar da Titan */
   const dentroPinca=[{so:'manete',raio:3.2,pontos:[[1220,328,-93],[1230,330,-93],[1240,330,-93],[1250.5,329,-92]]},{so:'manete',raio:3.2,pontos:[[1220,328,-93],[1229,310,-95],[1240,288,-95],[1259.5,276.5,-92]]},{so:'pedal',raio:3.2,pontos:[[1227,289,-93],[1234,294,-93],[1243,299,-93],[1251.5,302,-92]]},...[['manete',1250.5,329],['pedal',1251.5,302],['manete',1259.5,276.5]].map(([so,x,y])=>({so,raio:10.5,pontos:[[x,y,-94],[x,y,-92],[x,y,-89],[x,y,-87.5]]}))].map(b=>({...b,pontos:b.pontos.map(p=>r1(X(p)))}));
-  const anda=Math.hypot(PINO[0]-tt.cam[0]*k,PINO[1]-tt.cam[1]*k)*Math.sin(10.2*Math.PI/180),sobe=7,Lp=Math.hypot(E[0]-Vp[0],E[1]-Vp[1]),meio=(anda+sobe)/2;
+  const anda=Math.hypot(PINO[0]-tt.cam[0]*k,PINO[1]-tt.cam[1]*k)*Math.sin(10.2*Math.PI/180),sobe=7,Lp=Math.hypot(E[0]-Vp[0],E[1]-Vp[1]),meio=cbs?(anda+sobe)/2:anda;
   const f2x=p=>p.map(x=>+x.toFixed(2));
   return {pecas:out,tt,mov,dentroPinca,X,K,V,ex,D,T,OFF,Vp,E,S,R0,u,em,up:[-u[1],u[0],0],o1,o2,mz,
     linhas:{manete:[[mz,...[...c1].reverse(),o1]],pedal:[[oc,...ca,...tb,...[...c2].reverse(),o2]],alim,c1:[mz,...[...c1].reverse(),o1],c2:[...[...c2].reverse(),o2],ca:[oc,...ca],tb},
     pinos:{pivo:r1(G(lm([40,-9,4]))),dg},
     pedal:{malhas:['r_pedal_freio','r_trava_pedal'],pivo:r1([...Vp,zp]),eixo:[0,0,1],graus:+(-Math.asin(meio/Lp)*180/Math.PI).toFixed(1),
-      haste:{malhas:['r_vareta','r_mola_vareta','r_porca_regulagem_tras','r_cupilha_vareta','r_pino_conexao_tras'],anda:f2x([anda*d[0],anda*d[1],0])},
+      haste:{malhas:['r_vareta','r_mola_vareta','r_porca_regulagem_tras','r_cupilha_vareta','r_pino_conexao_tras'],anda:f2x([anda*d[0],anda*d[1],0])},...(cbs?{
       equalizador:{malhas:['r_equalizador','r_cupilha_equalizador'],pivo:r1([...E,ze]),eixo:[0,0,1],graus:+(Math.asin((anda-sobe)/Math.hypot(S[0]-R0[0],S[1]-R0[1]))*180/Math.PI).toFixed(1),anda:f2x([meio,0,0])},
-      mestre:{malhas:['r_haste_mestre_cbs','r_embolo_mestre_cbs','r_copo_mestre_cbs'],anda:f2x(u.map(x=>x*sobe))}}};
+      mestre:{malhas:['r_haste_mestre_cbs','r_embolo_mestre_cbs','r_copo_mestre_cbs'],anda:f2x(u.map(x=>x*sobe))}}:{})}};
 }

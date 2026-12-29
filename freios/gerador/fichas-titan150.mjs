@@ -6,7 +6,7 @@ const B='Manual de Serviços Básico Honda (2017), página ',NO='Honda, linha 20
 const TIRA=/Suplemento Honda CG 160|proprietário Honda CG 160/;
 /* apaga número e fonte que vieram do manual da CG 160 */
 const limpa=x=>{if(!TIRA.test(x.fonte||''))return;for(const k of ['medida','aperto','limite','fonte','dado'])delete x[k]};
-inclui('cg150-titan-2015',{moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015],disco:GR,n21:'',sff:'',de:'',dc:43,dp:16,
+const de2015={moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015],disco:'3,5 mm de espessura, gravado no disco (MIN. TH.).',n21:'',sff:'',de:'',dc:43,dp:16,
  aviso:'Só a Titan de 2015 tem freio combinado: a de 2014 é outra no freio. A roda daqui é a de liga, da versão EX. A ESD tem roda de raios.',
  pastilhas:[{id:'f15',parte:'freio_dianteiro',nome:'Dianteira, freio combinado',versao:'Titan 150 de 2015, pinça de três êmbolos',anos:'2015',codigos:[],medida:'',diferenca:'A chapa parece a da CG 160 de 2016. Na foto de reposição a lona é inteira, sem sulcos. Uma termina em garfo e a outra em ponta. A de 2014, da pinça de dois êmbolos, não serve. Confira pelo chassi antes de vender.',fonte:'Forma: foto da peça de reposição Fabreck 787',montada:true,malhas:par('f15',['f15_garfo',1],['f15_ponta',1])}].map(m=>({...m,malhas:Object.fromEntries(Object.entries(m.malhas).map(([k,q])=>[k,{...q,forma:q.forma[0],espelha:true}]))})),
  partes(partes,{p,v,z,X,Y,f,C}){
@@ -14,7 +14,7 @@ inclui('cg150-titan-2015',{moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015
   const P=Object.fromEntries(partes.map(q=>[q.id,Object.fromEntries(q.pecas.map(x=>[x.id,x]))])),põe=(parte,id,o)=>{const x=P[parte][id];if(!x)throw new Error(parte+' '+id);Object.assign(x,o)};
   const FD='freio_dianteiro',FT='freio_traseiro',IND={limite:'Indicador de desgaste',fonte:B+'2-24'};
   põe(FD,'mestre',{texto:'O manete empurra o êmbolo aqui dentro e o fluido vai para a pinça. O visor mostra o nível. Use o fluido escrito na tampa.'});
-  põe(FD,'disco',{fonte:NO});põe(FD,'pastilha_dentro',{...IND,texto:'Termina em garfo, que encaixa no pino do suporte. Quem aperta esta é o corpo da pinça. Vem no jogo com a de fora.'});põe(FD,'pastilha_fora',{...IND,texto:'Termina em ponta, sem garfo. Fica do lado dos êmbolos, que empurram ela direto. Vem no jogo com a de dentro.'});
+  põe(FD,'disco',{fonte:'Gravação na própria peça; '+NO});põe(FD,'pastilha_dentro',{...IND,texto:'Termina em garfo, que encaixa no pino do suporte. Quem aperta esta é o corpo da pinça. Vem no jogo com a de fora.'});põe(FD,'pastilha_fora',{...IND,texto:'Termina em ponta, sem garfo. Fica do lado dos êmbolos, que empurram ela direto. Vem no jogo com a de dentro.'});
   põe(FD,'embolo',{fonte:B+'4-52',texto:'O manete empurra os dois das pontas. O pedal, quando você pisa mais forte, empurra o do meio, que é menor.'});
   põe(FT,'pedal',{fonte:B+'4-52 e 4-53'});põe(FT,'mestre_cbs',{fonte:B+'4-52',texto:'Manda fluido para o êmbolo do meio da pinça da frente. É separado do cilindro do manete e tem reservatório próprio.'});
   põe(FT,'reservatorio_cbs',{fonte:B+'4-52',texto:'Guarda o fluido do pedal. A moto tem dois reservatórios: confira o nível deste e o do guidão. Use o fluido escrito na tampa.'});
@@ -40,7 +40,36 @@ inclui('cg150-titan-2015',{moto:'CG 150 Titan ESD e EX, de 2015',anos:[2015,2015
   põe('suspensao_traseira','amortecedor',{dado:'106 mm na roda',medida:'Curso da roda de 106 mm',fonte:NO,texto:'É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro. Se vazar óleo ou a traseira ficar balançando, troque os dois.'});
   põe('roda_dianteira','pneu',{dado:'80/100-18',medida:'80/100-18',limite:'Indicador de desgaste aparecendo',fonte:P13+'10-3'+N13});põe('roda_traseira','pneu',{dado:'90/90-18',medida:'90/90-18',limite:'Indicador de desgaste aparecendo',fonte:P13+'10-3'+N13});
   for(const r of ['roda_dianteira','roda_traseira'])P[r].roda.texto+=' Os cinco braços são duplos. É a da versão EX; a ESD tem raios.'},
- troca(troca,R){for(const t of troca){const k=t.nome,b={Pastilhas:'2-24','Sapatas de freio':'2-25 e 4-33','Seta do desgaste':'2-25',Pneu:'2-30'}[k];if(b)t.fonte=B+b;
+ troca(troca,R){for(const t of troca){const k=t.nome,b={Pastilhas:'2-24','Sapatas de freio':'2-25 e 4-33','Seta do desgaste':'2-25',Pneu:'2-32'}[k];if(b)t.fonte=B+b;
    if(k==='Corrente'){t.limite='Folga certa de 15 a 25 mm. Com 50 mm ou mais ela pode soltar. Se o esticador chegou no fim e ainda tem folga, troque.';t.fonte=P13+'6-13'+N13}
    if(k==='Bengala')Object.assign(t,{boa:R('mola_bengala_d'),limite:'Vazamento de óleo, tubo riscado ou torto, ou folga entre o tubo e a canela.',medir:'Aperte o freio da frente e force o guidão para baixo algumas vezes: a frente tem de descer e voltar macia, sem barulho.',junto:['Retentor de óleo','Guarda-pó','Anéis de vedação','Óleo, com a mesma quantidade nos dois lados'],fonte:B+'2-31'});
-   if(TIRA.test(t.fonte))throw new Error('fonte da 160 em '+k)}}});
+   if(TIRA.test(t.fonte))throw new Error('fonte da 160 em '+k)}}};
+inclui('cg150-titan-2015',de2015);
+/* ================= 2011 a 2014: sem freio combinado, pinça de alumínio de dois êmbolos, roda EX de seis raios ================= */
+const P0='Manual do proprietário Honda CG 150 Titan 2013',N0=', de 2013. Confira o do ano da moto.',RECUSA=/cbs|equalizador|mola_retardo/;
+const espelhada=m=>({...m,malhas:Object.fromEntries(Object.entries(m.malhas).map(([k,q])=>[k,{...q,forma:q.forma[0],espelha:true}]))});
+inclui('cg150-titan-2011',{...de2015,moto:'CG 150 Titan ESD e EX, de 2011 a 2014',anos:[2011,2014],disco:GR,
+ aviso:'O desenho mostra a moto de 2011 a 2013. A de 2014 tem carenagem nova, e a roda de liga dela tem cinco raios duplos. A ESD tem roda de raios. Até 2014 o pedal só freia a roda de trás: freio combinado é da 2015.',
+ pastilhas:[{id:'kpp',parte:'freio_dianteiro',nome:'Dianteira',versao:'Titan 150 com disco, pinça de dois êmbolos',anos:'2009 a 2014',codigos:[{codigo:'H0645-KPP-902',anos:'2009 a 2014'}],medida:'',diferenca:'É comprida e tem três sulcos. As duas do jogo são diferentes: uma termina em garfo e a outra em ponta reta. A de 2004 a 2008 é quadrada, com dois furos. A de 2015, do freio combinado, também é outra.',fonte:'Código: Moto Clube Honda. Forma: fotos da peça',montada:true,malhas:par('kpp','kpp_garfo','kpp_ponta')}],
+ partes(partes,a){de2015.partes(partes,a);const {p,v,z,X}=a;
+  for(const q of partes)q.pecas=q.pecas.filter(x=>!RECUSA.test(x.id));
+  const q=k=>partes.find(x=>x.id===k),põe=(parte,id,o)=>{const x=q(parte).pecas.find(y=>y.id===id);if(!x)throw new Error(parte+' '+id);Object.assign(x,o)},R=l=>l.split(' ').map(x=>'r_'+x),FD='freio_dianteiro',FT='freio_traseiro';
+  q(FD).resumo='Disco, pastilhas, pinça de dois êmbolos e cilindro mestre';q(FT).resumo='Tambor, sapatas, vareta e pedal';
+  põe(FD,'disco',{fonte:'Motonline, testes de 2011 e 2013'});
+  põe(FD,'flexivel',{texto:'Leva o fluido do cilindro mestre até a pinça. Trocou, monte arruelas novas e faça a sangria.'});
+  põe(FD,'presilha_mangueira',{nome:'Presilhas da mangueira',texto:'Seguram a mangueira longe da roda e do guidão.'});
+  põe(FD,'pastilha_fora',{texto:'Termina em ponta reta, sem garfo. Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.'});
+  põe(FD,'pastilha_dentro',{texto:'Termina em garfo, que encaixa no pino do suporte. Quem aperta esta é o corpo da pinça. O código é do jogo com as duas.'});
+  põe(FD,'embolo',{malhas:R('embolo_pinca1 embolo_pinca2'),qtd:2,texto:'O manete empurra os dois ao mesmo tempo.',fonte:undefined});
+  põe(FD,'guarda_po',{malhas:R('guarda_po_embolo1 guarda_po_embolo2'),qtd:2});põe(FD,'vedador',{malhas:R('vedador_embolo1 vedador_embolo2'),qtd:2});
+  põe(FD,'pinca',{texto:'O corpo de alumínio com os dois cilindros. É deslizante: os êmbolos ficam de um lado só e ela corre para apertar a outra pastilha.'});
+  const sd=[-.77,.6,.2];põe(FD,'sangrador',{nome:'Sangrador',malhas:R('sangrador'),qtd:1,sai:v([z(430),1],[sd,34]),texto:'Por ele sai o ar do sistema.'});põe(FD,'tampa_sangrador',{nome:'Tampa do sangrador',malhas:R('tampa_sangrador'),qtd:1,sai:v([z(430),1],[sd,62]),texto:'Não deixa o barro entupir o sangrador.'});
+  põe(FD,'paraf_oco',{nome:'Parafuso de óleo da pinça',qtd:1,texto:'É furado por dentro: segura a mangueira e o fluido passa por ele.'});põe(FD,'arruela_oco',{qtd:2});
+  põe(FT,'pedal',{dado:'15 a 25 mm',medida:'Folga: de 15 a 25 mm na ponta do pedal',fonte:P0+N13,texto:'Aciona só o freio de trás. Esta moto não tem freio combinado.'});
+  põe(FT,'vareta',{texto:'Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular.'});põe(FT,'cupilha_vareta',{texto:'Prende a vareta no pedal. É nova a cada montagem.'});
+  põe(FT,'tambor',{fonte:B+'2-25'});
+  põe('suspensao_dianteira','canela',{dado:'130 mm na roda',medida:'De 2011 a 2013, curso da roda de 130 mm e 142 cm³ de óleo em cada bengala',fonte:P13+'10-1 e 10-3'+N13});
+  põe('suspensao_traseira','amortecedor',{dado:'101 mm na roda',medida:'De 2011 a 2013, curso da roda de 101 mm',fonte:P13+'10-3'+N13});
+  põe('roda_dianteira','porca',{dado:'62 N.m',aperto:'62 N.m',fonte:P0+N13});põe('roda_traseira','porca',{dado:'88 N.m',aperto:'88 N.m',fonte:P0+N13});
+  for(const r of ['roda_dianteira','roda_traseira']){const x=q(r).pecas.find(y=>y.id==='roda');x.texto=x.texto.replace(/ Os cinco braços.*$/,' Os seis raios são largos, e é a roda da versão EX de 2009 a 2013. A EX de 2014 tem cinco raios duplos, e a ESD tem roda de raios finos.')}
+  for(const y of partes)for(const x of y.pecas)for(const k in x)if(x[k]===undefined)delete x[k]}});
