@@ -28,11 +28,12 @@ export function freiosDisco(){
     na(torno([...g2,0],Zd,[[2.6,-13.4],[2.6,-14.6],[5,-14.6],[5.8,-13.8],[5.8,12.4],[0,12.4]],32)),...[[g1,39],[g2,50]].map(([p,z])=>na(torno([...p,0],Zd,[[7,10.4],[7,12.4],[7,18.4],[4,18.8],[4,z],[3,z+1],[0,z+1]],24))))),36);
   add('paraf_pinca_diant','zinco',zE(J(FIXA.map(([r,q])=>J(parafuso(K(r,q,37),Zd,6.5,7),cil(K(r,q,37),K(r,q,8),4,16))))));
   /* mangueira única: sai da pinça para fora e sobe por trás da bengala esquerda, passa na frente do painel e chega no cilindro mestre */
-  const ex=E(c.ex),ob=E(c.ob),mz=base.mz,s1=(()=>{const u=[-.3,1,-.05],k=u.reduce((a,x,i)=>a+x*ex[i],0);return uni(soma(u,ex,-k))})();
-  const c1=[soma(ob,s1,36),F(505,-58,-116),F(420,-50,-122),F(330,-42,-126),F(150,-34,-130),F(20,-14,-134),[1004,1085,-126],[1006,1166,-84],[1004,1200,-10],[985,1194,80],[945,1164,150],soma(mz,[28,22,-2])];
+  const ex=E(c.ex),ob=E(c.ob),mz=base.mz,s1=(()=>{const u=[-.18,1,-.05],k=u.reduce((a,x,i)=>a+x*ex[i],0);return uni(soma(u,ex,-k))})();
+  /* da pinça ela sobe com folga, faz a volta e só então encosta na bengala (fotos de 2006, 2007 e 2009) */
+  const c1=[soma(ob,s1,34),soma(ob,[-30,72,-4],1),soma(ob,[-46,112,-5],1),soma(ob,[-46,152,-4],1),F(505,-46,-116),F(420,-50,-122),F(330,-42,-126),F(150,-34,-130),F(20,-14,-134),[1004,1085,-126],[1006,1166,-84],[1004,1200,-10],[985,1194,80],[945,1164,150],soma(mz,[28,22,-2])];
   add('flexivel_diant','borracha',tubo(c1,5.2,{lados:12}),70);add('flexivel_ponta','zinco',J(olhal(ob,ex,s1,24),olhal(mz,dg.map(x=>-x),[1,.85,0],20)));
   /* braçadeira da mangueira na bengala esquerda */
-  {const o=F(505,-58,-116),d=uni(sub(c1[2],c1[0]));add('presilha_mangueira','zinco',J(torno(o,d,[[5.3,-7],[7.4,-7],[7.4,7],[5.3,7],[5.3,-7]],24),placa(contorno([[-6,-9],[6,-9],[6,34],[-6,34]],3),-1.4,1.4,{ch:.4}).move(([a,b,w])=>{const p=F(505+a,-52+b,-110+w-Math.max(0,b)*.02);return p})),36)}
+  {/* cinta preta em volta da canela, com o olhal da mangueira */const o=F(505,-46,-116);add('presilha_mangueira','borracha',J(torno(F(505,0,-95),cima,[[22.9,-8],[25.6,-8],[25.6,8],[22.9,8],[22.9,-8]],48),torno(o,uni(sub(c1[5],c1[3])),[[5.1,-8],[8,-8],[8,8],[5.1,8],[5.1,-8]],24),placa([[-7,-44,1],[7,-44,1],[7,-20,1],[-7,-20,1]],-113,-101,{ch:.6}).move(([a,b,w])=>{const p=F(505+a,b);return [p[0],p[1],w]})),36)}
   /* velocímetro com cabo: é o da Titan, espelhado para o lado direito */
   velocimetro((id,mat,m,a)=>add(id,mat,zE(m),a),-78.6,{D:CD,cima,fn,cam:[F(610,-62,-68),F(560,-48,-66),F(530,-35,-66),F(470,-38,-68),F(360,-46,-74),F(240,-46,-72),F(130,-44,-62),F(60,-30,-40),[1000,1010,-20],[1002,1050,10]]});
   /* cinta preta que segura o cabo na bengala direita */
