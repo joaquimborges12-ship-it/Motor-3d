@@ -1878,8 +1878,7 @@
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 110i 2016, página 1-9 e 3-15",
-     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
-     "codigo": "91052-K24-901"
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só."
     },
     {
      "id": "rolamento_e",
@@ -1899,8 +1898,7 @@
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 110i 2016, página 1-9 e 3-15",
-     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
-     "codigo": "91052-K24-901"
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só."
     },
     {
      "id": "espacador",
@@ -2125,7 +2123,6 @@
      "ordem": 5,
      "qtd": 1,
      "dado": "6201",
-     "codigo": "91052-K24-901",
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 110i 2016, página 1-9 e 3-21",
@@ -2146,7 +2143,6 @@
      "ordem": 5.1,
      "qtd": 1,
      "dado": "6201",
-     "codigo": "91052-K24-901",
      "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 110i 2016, página 1-9 e 3-21",
@@ -2167,7 +2163,6 @@
      "ordem": 5.2,
      "qtd": 1,
      "dado": "6301",
-     "codigo": "91053-KSS-902",
      "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 110i 2016, página 1-9 e 3-21",

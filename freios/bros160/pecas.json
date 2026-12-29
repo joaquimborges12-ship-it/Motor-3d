@@ -3105,7 +3105,6 @@
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
      "texto": "No lado direito do cubo da roda. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
-     "codigo": "91055-KVS-F02",
      "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
     },
     {
@@ -3126,7 +3125,6 @@
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
      "texto": "No lado esquerdo do cubo da roda. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
-     "codigo": "91055-KVS-F02",
      "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
     },
     {
@@ -3375,7 +3373,6 @@
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
      "texto": "No lado direito do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
-     "codigo": "91051-KPS-732",
      "medida": "6303, 17 x 47 x 14 mm (furo, fora, largura)"
     },
     {
@@ -3396,7 +3393,6 @@
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
      "texto": "No lado esquerdo do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
-     "codigo": "91051-KPS-732",
      "medida": "6303, 17 x 47 x 14 mm (furo, fora, largura)"
     },
     {
