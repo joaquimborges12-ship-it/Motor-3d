@@ -3088,43 +3088,46 @@
      "texto": "Não deixam água e barro entrarem nos rolamentos."
     },
     {
-     "id": "rolamento",
-     "nome": "Rolamentos",
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
      "malhas": [
       "r_rolamento_diant_d",
-      "r_rolamento_diant_e",
-      "r_rolamento_tampa_d",
-      "r_rolamento_tampa_e"
+      "r_rolamento_tampa_d"
      ],
-     "sai": {
-      "r_rolamento_diant_d": [
-       0,
-       0,
-       75
-      ],
-      "r_rolamento_diant_e": [
-       0,
-       0,
-       -110
-      ],
-      "r_rolamento_tampa_d": [
-       0,
-       0,
-       75
-      ],
-      "r_rolamento_tampa_e": [
-       0,
-       0,
-       -110
-      ]
-     },
+     "sai": [
+      0,
+      0,
+      125
+     ],
      "ordem": 5,
-     "qtd": 2,
+     "qtd": 1,
      "dado": "6301",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
-     "texto": "Com a roda no ar, force para os lados. Se tiver folga, troque os dois.",
-     "codigo": "91055-KVS-F02"
+     "texto": "No lado direito do cubo da roda. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "codigo": "91055-KVS-F02",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6301",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "texto": "No lado esquerdo do cubo da roda. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "codigo": "91055-KVS-F02",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
     },
     {
      "id": "espacador",
@@ -3355,43 +3358,46 @@
      "texto": "Não deixam água e barro entrarem nos rolamentos."
     },
     {
-     "id": "rolamento",
-     "nome": "Rolamentos",
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito",
      "malhas": [
       "r_rolamento_tras_d",
-      "r_rolamento_tras_e",
-      "r_rolamento_tras_tampa_d",
-      "r_rolamento_tras_tampa_e"
+      "r_rolamento_tras_tampa_d"
      ],
-     "sai": {
-      "r_rolamento_tras_d": [
-       0,
-       0,
-       120
-      ],
-      "r_rolamento_tras_e": [
-       0,
-       0,
-       -75
-      ],
-      "r_rolamento_tras_tampa_d": [
-       0,
-       0,
-       120
-      ],
-      "r_rolamento_tras_tampa_e": [
-       0,
-       0,
-       -75
-      ]
-     },
+     "sai": [
+      0,
+      0,
+      130
+     ],
      "ordem": 5,
-     "qtd": 2,
+     "qtd": 1,
      "dado": "6303",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
-     "texto": "Com a roda no ar, force para os lados. Se tiver folga, troque os dois.",
-     "codigo": "91051-KPS-732"
+     "texto": "No lado direito do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "codigo": "91051-KPS-732",
+     "medida": "6303, 17 x 47 x 14 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
+      "r_rolamento_tras_e",
+      "r_rolamento_tras_tampa_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -85
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6303",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "texto": "No lado esquerdo do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "codigo": "91051-KPS-732",
+     "medida": "6303, 17 x 47 x 14 mm (furo, fora, largura)"
     },
     {
      "id": "espacador",
@@ -3555,17 +3561,17 @@
     "r_disco_diant",
     "r_miolo_disco_diant",
     "r_paraf_disco_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
     "r_aro_diant",
     "r_raios_fora",
     "r_niples_fora",
     "r_raios_dentro",
     "r_niples_dentro",
     "r_cubo_diant",
-    "r_rolamento_diant_d",
-    "r_rolamento_tampa_d",
     "r_retentor_diant_d",
-    "r_rolamento_diant_e",
-    "r_rolamento_tampa_e",
     "r_retentor_diant_e",
     "r_espacador_diant",
     "r_camara_diant",
@@ -3579,15 +3585,15 @@
     "r_coroa",
     "r_paraf_coroa",
     "r_porca_coroa",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_e",
     "r_aro_tras",
     "r_raios_tras",
     "r_niples_tras",
     "r_cubo_tras",
-    "r_rolamento_tras_d",
-    "r_rolamento_tras_tampa_d",
     "r_retentor_tras_d",
-    "r_rolamento_tras_e",
-    "r_rolamento_tras_tampa_e",
     "r_retentor_tras_e",
     "r_espacador_tras",
     "r_camara_tras",
@@ -3609,17 +3615,17 @@
     "r_disco_diant",
     "r_miolo_disco_diant",
     "r_paraf_disco_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
     "r_aro_diant",
     "r_raios_fora",
     "r_niples_fora",
     "r_raios_dentro",
     "r_niples_dentro",
     "r_cubo_diant",
-    "r_rolamento_diant_d",
-    "r_rolamento_tampa_d",
     "r_retentor_diant_d",
-    "r_rolamento_diant_e",
-    "r_rolamento_tampa_e",
     "r_retentor_diant_e",
     "r_espacador_diant",
     "r_camara_diant",
@@ -3685,15 +3691,15 @@
     "r_coroa",
     "r_paraf_coroa",
     "r_porca_coroa",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_e",
     "r_aro_tras",
     "r_raios_tras",
     "r_niples_tras",
     "r_cubo_tras",
-    "r_rolamento_tras_d",
-    "r_rolamento_tras_tampa_d",
     "r_retentor_tras_d",
-    "r_rolamento_tras_e",
-    "r_rolamento_tras_tampa_e",
     "r_retentor_tras_e",
     "r_espacador_tras",
     "r_camara_tras",
@@ -4351,17 +4357,17 @@
     "r_disco_diant",
     "r_miolo_disco_diant",
     "r_paraf_disco_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
     "r_aro_diant",
     "r_raios_fora",
     "r_niples_fora",
     "r_raios_dentro",
     "r_niples_dentro",
     "r_cubo_diant",
-    "r_rolamento_diant_d",
-    "r_rolamento_tampa_d",
     "r_retentor_diant_d",
-    "r_rolamento_diant_e",
-    "r_rolamento_tampa_e",
     "r_retentor_diant_e",
     "r_espacador_diant",
     "r_camara_diant",
@@ -4436,24 +4442,24 @@
     1.7278759594743864
    ],
    "corta": [
-    "r_aro_diant",
-    "r_cubo_diant",
     "r_rolamento_diant_d",
     "r_rolamento_tampa_d",
-    "r_retentor_diant_d",
     "r_rolamento_diant_e",
     "r_rolamento_tampa_e",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_e",
+    "r_aro_diant",
+    "r_cubo_diant",
+    "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
     "r_camara_diant",
     "r_fita_diant",
     "r_aro_tras",
     "r_cubo_tras",
-    "r_rolamento_tras_d",
-    "r_rolamento_tras_tampa_d",
     "r_retentor_tras_d",
-    "r_rolamento_tras_e",
-    "r_rolamento_tras_tampa_e",
     "r_retentor_tras_e",
     "r_espacador_tras",
     "r_camara_tras",

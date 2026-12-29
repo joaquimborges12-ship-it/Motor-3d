@@ -20,6 +20,7 @@ import {cortes} from './corte.mjs';
 import {direcao} from './direcao.mjs';
 import {mesas160} from './mesas.mjs';
 import {F,cima,fn,LD} from './comum.mjs';
+import {rolamento} from './rolamentos.mjs';
 import {grava as gravaFichas} from './fichas.mjs';
 const antigo=le(new URL('../../carenagens/bros160-2015.js',import.meta.url));
 /* Direção: o eixo é o da coluna das Carenagens (34 mm atrás das bengalas); o tubo do quadro vai de uma mesa até perto da outra */
@@ -27,6 +28,7 @@ const TUBO=5,dir=direcao({o:F(TUBO,-34),cima,frente:fn,L:97.6,esferas:[15,15],ga
 const fd=freioDianteiro(),ft=freioTraseiro(),novas=[...fd.pecas,...relacao(),...ft.pecas,...suspensao(),...cortes(),...dir.pecas];
 /* Do desenho das Carenagens ficam as peças que não foram refeitas aqui */
 const DAQUI=/^r_(aro_|raios|niples|cubo|rolamento_diant|rolamento_tras|rolamento_tampa|retentor|bucha_diant|espacador|eixo_diant|eixo_tras|porca_eixo|arruela_eixo|camara|valvula|fita|colar|tubo_bengala|bujao_bengala|mola_bengala|canela|guarda_po|mesa|paraf_mesa|manete_freio|pedal_freio|mola_freio|vedador_pedal|trava_pedal|interruptor_freio|mola_interruptor|pivo_manete_d|disco_tras|miolo_disco_tras|paraf_disco_tras|suporte_pinca_tras|pinca_tras|pinos_pinca_tras|sangrador_tras|pastilha_tras|flexivel_tras|mestre_tras|fole|paraf_mestre_tras|haste_mestre|reservatorio|tampa_reservatorio|paraf_reservatorio|mangueira|abracadeira_mang|capa_corrente|paraf_capa_corrente|guia_corrente|paraf_guia|deslizador|paraf_deslizador|rolete|paraf_rolete|balanca|eixo_balanca|porca_balanca|bucha_balanca|rolamento_balanca|vedador_balanca|esticador|tampa_balanca|porca_esticador|amortecedor|mola$|coxim_amort|rolamento_amort|vedador_amort|paraf_amort)/;
+{const ad=(id,mat,m,a)=>novas.push(['r_'+id,mat,m,a]),D=[1356,321,0],T=[0,310,0];rolamento(ad,'diant_d',D,6301,34.5,1,'rolamento_tampa_d');rolamento(ad,'diant_e',D,6301,-40.5,-1,'rolamento_tampa_e');rolamento(ad,'tras_d',T,6303,41,1,'rolamento_tras_tampa_d');rolamento(ad,'tras_e',T,6303,-41,-1,'rolamento_tras_tampa_e')}
 const nomes=new Set(novas.map(p=>p[0]));
 for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0])&&!nomes.has(p[0])){
   /* ponta de trás do pedal: entra no garfo da haste, com o furo do pino (S18 22-18 e 22-43) */

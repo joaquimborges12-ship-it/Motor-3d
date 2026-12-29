@@ -3,6 +3,7 @@
 // Códigos: os mesmos da área Carenagens (modelos.js), só dos anos de 2018 a 2021.
 import {fatia} from './pneu-fatia.mjs';
 import {readFileSync,writeFileSync} from 'fs';
+import {separaRodas} from './rolamentos.mjs';
 import vm from 'vm';
 import {TAU,linhaDoMeio,CD,CT,PIN,PASSO,ELOS,DC,DP,F,fd,fn,cima,T1,Q,er,es,lm,dg,DZ,CZ} from './comum.mjs';
 import {AM,AMC} from './suspensao.mjs';
@@ -195,7 +196,7 @@ const B='Manual de serviços Honda, parte Básico, página ',troca=[
 const PV=G(798,998,113);
 export function grava(tem,{fd:D,ft:T,dir:Di},feitas){
   { /* setas de Quando trocar da direção: numa marca da pista e numa trinca, vistas um pouco de baixo */const n1=x=>x.map(k=>Math.round(k*10)/10),[a,b]=troca.filter(t=>t.parte==='direcao'),g=TAU*4/18;a.aponta=n1(Di.P(21.4,g,-100.6));a.olha=b.olha=[.35,-.75,.8];b.aponta=n1(Di.P(28,1.25,-101))}
-  const partes=[freioD,freioT,relacao,dirP,suspD,suspT,rodaD,rodaT],falta=[],usadas=new Set();
+  const partes=[freioD,freioT,relacao,dirP,suspD,suspT,rodaD,rodaT],falta=[],usadas=new Set();separaRodas('bros160',partes,'bros');
   for(const q of partes)for(const x of q.pecas)for(const k of x.malhas){usadas.add(k);if(!tem.has(k))falta.push(q.id+': '+k);if(x.sai&&!Array.isArray(x.sai)&&!x.sai[k])falta.push(q.id+': sai de '+k)}
   for(const x of troca)for(const k of [...x.boa,...(x.gasta||[])])if(!tem.has(k))falta.push('troca: '+k);
   for(const k of tem)if(!usadas.has(k)&&!/__/.test(k))falta.push('sem ficha: '+k);

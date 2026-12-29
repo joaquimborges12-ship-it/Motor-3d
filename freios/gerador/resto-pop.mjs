@@ -1,4 +1,5 @@
 // Relação, suspensões, direção e rodas das Pop. Formas das fotos de peças soltas; medidas de fora iguais às da área Carenagens; as de dentro da bengala são aproximadas.
+import {rolamento} from './rolamentos.mjs';
 import {tubo,cil,torno,placa,chapa,contorno,circulo,parafuso,allen,caixa,soma,sub,uni,mix,cruz} from '../../carenagens/gerador/geo.mjs';
 import {roda as rodaRaiada} from '../../carenagens/gerador/resto-pop.mjs';
 import {TAU,LD,Zd,Ze,J,anel,oring,PASSO} from './comum.mjs';
@@ -85,16 +86,15 @@ export function restoPop(c){
   doisAmortecedores(add,amort,c);
   /* ================= Rodas ================= */
   const oco=(ri,a,b,re)=>[[ri,a],[re,a],[re,b],[ri,b],[ri,a]],sela=(o,ri,re,a,b)=>giro(o,[[ri,a+.4],[ri+.4,a],[re-.6,a],[re,a+.6],[re,b-.6],[re-.6,b],[ri+.4,b],[ri,b-.4],[ri,a+.4]],44);
-  const rolamento=(id,o,ri,re,a,b)=>{add('rolamento_'+id,'metal',J(sela(o,re-3.6,re,a,b),sela(o,ri,ri+3.6,a,b)),34);add('rolamento_tampa_'+id,'preto_fosco',sela(o,ri+3.5,re-3.5,a+.7,b-.7),34)};
   const rad=(o,n,cfg,valv)=>rodaRaiada((id,mat,m,a)=>add(id,mat,m,a),n,o,cfg.l,cfg.R,cfg.rf,cfg.zf,valv);
   rad(D,'diant',{l:20,R:219,rf:69,zf:[-26,30]},-1.52);rad(T,'tras',{l:24,R:180,rf:80,zf:[-28,30]},-1.4);
   const CAM={};for(const [n,o,q] of [['diant',D,-1],['tras',T,1]]){const {R,w,aro}=PNEUS[n],rc=(aro-10+R-10)/2,kr=(R-10-(aro-10))/2-1,kz=w-6;CAM[n]=[rc,kr,kz];
     add('camara_'+n,'camara',giro(o,Array.from({length:36},(_,i)=>[rc+kr*Math.cos(i/36*TAU),kz*Math.sin(i/36*TAU)]),110),34);
     const rf=aro===220?208.6:169.6;add('fita_'+n,'borracha',giro(o,[[rf,-7],[rf+1.2,-7],[rf+1.2,7],[rf,7],[rf,-7]],100),34)}
-  rolamento('diant_d',D,6.1,16,44,54);rolamento('diant_e',D,6.1,16,-12.2,-2.2);
+  rolamento(add,'diant_d',D,6201,54,1);rolamento(add,'diant_e',D,6201,-12.2,-1);
   add('retentor_diant','borracha',sela(D,9.6,16.1,54.3,58),34);add('espacador_diant','zinco',giro(D,oco(6.3,-2,43.8,8.6),30),34);add('bucha_diant','zinco',giro(D,[[6.3,54.4],[9.4,54.4],[9.4,58.2],[11.6,58.2],[11.6,59.4],[6.3,59.4],[6.3,54.4]],32),34);
   add('eixo_diant','zinco',J(cil([D[0],D[1],-98],[D[0],D[1],112],6,24),parafuso([D[0],D[1],-97],Ze,10,8)),34);add('porca_eixo_diant','zinco',J(torno([D[0],D[1],97.4],Zd,[[6.1,0],[13,0],[13,1.6],[10,2.2]],28),torno([D[0],D[1],97.4],Zd,[[10,1.6],[10,10],[8.8,11.2],[6.1,11.2]],6)),34);
-  rolamento('tras_d',T,6.1,16,5.6,15.6);rolamento('tras_d2',T,6.1,16,-5.4,4.6);rolamento('tras_e',T,6.1,18.4,-75+1,-62.2);
+  rolamento(add,'tras_d',T,6201,15.6,1);rolamento(add,'tras_d2',T,6201,-5.4,-1);rolamento(add,'tras_e',T,6301,-74,-1);
   add('retentor_tras','borracha',sela(T,10.6,18.4,-79.6,-75),34);add('espacador_tras','zinco',giro(T,oco(6.3,-62,-5.6,9),30),34);
   add('colar_tras_e','zinco',giro(T,oco(6.3,-ZB+2.6,-74.2,10.4),32),34);add('colar_tras_d','zinco',giro(T,oco(6.3,62.3,ZB-2.6,10.4),32),34);
   add('eixo_tras','zinco',J(cil([T[0],T[1],-ZB-18],[T[0],T[1],ZB+28],6,24),parafuso([T[0],T[1],-ZB-8],Ze,10.4,8)),34);add('porca_eixo_tras','zinco',J(torno([T[0],T[1],ZB+7.6],Zd,[[6.1,0],[13.4,0],[13.4,1.6],[10.4,2.2]],28),torno([T[0],T[1],ZB+7.6],Zd,[[10.4,1.6],[10.4,11],[9,12.2],[6.1,12.2]],6)),34);

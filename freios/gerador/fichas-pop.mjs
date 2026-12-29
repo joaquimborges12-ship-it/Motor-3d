@@ -1,4 +1,5 @@
 // Fichas das Pop: nomes, para onde cada peça sai, medidas, apertos e códigos. Dados: dados-pop.md e codigos-pop-e-titan.md, do mecânico.
+import {separaRodas} from './rolamentos.mjs';
 import {writeFileSync} from 'fs';
 import {SEGURO} from './fichas.mjs';
 import {ANG} from './corte.mjs';
@@ -60,7 +61,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
     ...comuns('tras',1),
     p('braco_limitador','Braço limitador','braco_limitador borracha_limitador',{braco_limitador:v([Y,-45],[z(1),410]),borracha_limitador:v([Y,-45],[z(1),372])},12,{qtd:1,texto:'Prende o espelho na balança e não deixa ele girar junto com a roda.'}),
     p('paraf_limitador','Parafuso do braço limitador','paraf_limitador cupilha_limitador',{paraf_limitador:v([Y,-45],[z(1),470]),cupilha_limitador:v([Y,-45],[z(1),510])},6,{qtd:1,aperto:M.bracoLim,fonte:M.fLim,texto:'A porca leva uma cupilha, que é nova a cada montagem. Sem ela, a porca pode soltar.'})].map(q=>({...q,grupo:'Na roda'}))]};
-  const resto=outras(M,re,T);const partes=[freioD,freioT,...resto.partes];
+  const resto=outras(M,re,T);const partes=[freioD,freioT,...resto.partes];separaRodas(id,partes,'pop');
   /* setas de "Quando trocar" */
   const malha=k=>feitas.find(f=>f.id===k).pos,sap=(s,C,q)=>{const P=malha(`r_lona1_${s}__gasta`);let n=0,x=0,y=0,f=0;for(let i=0;i<P.length;i+=3){x+=P[i];y+=P[i+1];n++;f=Math.max(f,q*P[i+2])}const a=Math.atan2(y/n-C[1],x/n-C[0]);return r1([C[0]+52*Math.cos(a),C[1]+52*Math.sin(a),q*f])};
   const ind=(s,mov)=>{const P=malha(`r_placa_indicadora_${s}__gasta`),[a,b]=mov.came.pivo;let m=0,o;for(let i=0;i<P.length;i+=3){const d=Math.hypot(P[i]-a,P[i+1]-b);if(d>m){m=d;o=[P[i],P[i+1],P[i+2]]}}return r1(o)};

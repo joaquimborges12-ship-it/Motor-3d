@@ -1,5 +1,6 @@
 // Fichas da CG 160 Titan com freio combinado (2016 a 2024): nomes, para onde cada peça sai, medidas, apertos e códigos.
 // Dados: dados-titan.md e codigos-pop-e-titan.md, do mecânico. Código só aparece nos anos em que foi conferido.
+import {separaRodas} from './rolamentos.mjs';
 import {writeFileSync} from 'fs';
 import {SEGURO} from './fichas.mjs';
 import {ANG} from './corte.mjs';
@@ -171,7 +172,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
     p('coxim','Coxins da coroa','coxim_coroa',z(-90),10,{qtd:4,codigo:C.coxim,outros:'borrachas do cubo, amortecedor de transmissão',texto:'Borrachas que tiram o tranco da corrente.'})]),
    p('roda',eh?'Roda de liga leve':'Roda de liga leve com tambor',eh?'roda_diant':'roda_tras tambor_tras',z(0),12,{qtd:1,codigo:eh?C.rodaD:C.rodaT,limite:'Trinca, amassado ou empeno',texto:'Uma peça só: aro, braços e cubo juntos, sem raios.'+(eh?' O disco de freio prende no lado direito.':' O tambor de freio vem dentro dela, no lado direito.')})]}};
   const partes=[freioD,freioT,relacao,direcao,suspD,suspT,roda(true),roda(false)];
-  const dc=M.dc||44,dp=M.dp||15;M.partes?.(partes,{p,v,z,X,Y,f,C,R});
+  const dc=M.dc||44,dp=M.dp||15;M.partes?.(partes,{p,v,z,X,Y,f,C,R});separaRodas(id,partes,/cg125/.test(id)?'c125':'titan');
   /* ================= Quando trocar ================= */
   const malha=k=>feitas.find(q=>q.id===k).pos,TT=fr.tt,lona=(()=>{const P=malha('r_lona1_tras__gasta');let n=0,x=0,y=0,q=0;for(let i=0;i<P.length;i+=3){x+=P[i];y+=P[i+1];n++;q=Math.max(q,P[i+2])}const g=Math.atan2(y/n-T[1],x/n-T[0]);return r1([T[0]+61.4*Math.cos(g),T[1]+61.4*Math.sin(g),q])})();
   const seta=(()=>{const P=malha('r_placa_indicadora_tras__gasta'),[a,b]=fr.mov.came.pivo;let m=0,o;for(let i=0;i<P.length;i+=3){const d=Math.hypot(P[i]-a,P[i+1]-b);if(d>m){m=d;o=[P[i],P[i+1],P[i+2]]}}return r1(o)})();

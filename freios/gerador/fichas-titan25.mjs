@@ -1,4 +1,5 @@
 // Fichas da CG 160 Titan de 2025 e 2026: ABS na frente e disco atrás. Não há manual desta moto: só vai número que a Honda publicou, e o resto é sinal de desgaste.
+import {separaRodas} from './rolamentos.mjs';
 import {writeFileSync} from 'fs';
 import {SEGURO} from './fichas.mjs';
 import {ANG} from './corte.mjs';
@@ -157,7 +158,7 @@ export function grava(id,tem,{fr,re,D,T,feitas}){
    ...(eh?[]:[p('suporte_coroa','Suporte da coroa com a coroa','suporte_coroa coroa prisioneiro_coroa porca_coroa',z(-330),9,{qtd:1,texto:'Sai inteiro da roda, sem soltar a corrente da coroa. O rolamento da esquerda fica dentro dele.'}),
     p('coxim','Coxins da coroa','coxim_coroa',z(-90),10,{qtd:4,codigo:C.coxim,outros:'borrachas do cubo, amortecedor de transmissão',texto:'Borrachas que tiram o tranco da corrente.'})]),
    p('roda','Roda de liga leve',eh?'roda_diant':'roda_tras',z(0),12,{qtd:1,limite:'Trinca, amassado ou empeno',texto:'Uma peça só: aro, braços e cubo juntos, sem raios.'+' O disco de freio prende no lado direito.'})]}};
-  const partes=[freioD,freioT,relacao,direcao,suspD,suspT,roda(true),roda(false)];
+  const partes=[freioD,freioT,relacao,direcao,suspD,suspT,roda(true),roda(false)];separaRodas(id,partes,'titan');
   /* ================= Quando trocar ================= */
   const {PIN,CZ}=V,rc=44*12.7/(2*Math.PI),rp=15*12.7/(2*Math.PI),g=1.9,CMP='O manual não dá limite em milímetros.',MIN='O mínimo vem gravado no disco (MIN. TH.). Também com trinca, risco fundo ou empeno.',troca=[
    {parte:'freio_dianteiro',nome:'Pastilhas',boa:R('pastilha_chapa1 pastilha_massa1'),gasta:R('pastilha_chapa1 pastilha_massa1__gasta'),aponta:r1(fr.K(100,0,5)),olha:[.25,.25,-1],limite:'Indicador de desgaste: chegou nele, troque.',medir:'Olhe o indicador pela pinça. Se uma pastilha chegou, troque as duas.',cliente:'O fluido baixa no reservatório e o freio fica borrachudo.',junto:['As duas pastilhas da mesma pinça','Anel do pino das pastilhas'],fonte:B+'2-24'},

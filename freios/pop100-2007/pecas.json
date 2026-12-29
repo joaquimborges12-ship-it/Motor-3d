@@ -1878,43 +1878,44 @@
      "texto": "No lado direito. Não deixa água e barro entrarem no rolamento. É novo na montagem, com graxa no lábio."
     },
     {
-     "id": "rolamento",
-     "nome": "Rolamentos",
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
      "malhas": [
       "r_rolamento_diant_d",
-      "r_rolamento_tampa_diant_d",
+      "r_rolamento_tampa_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      100
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "6201",
+     "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 12-3 e 12-16",
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os dois. Troque os rolamentos da roda em par, nunca um só."
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
       "r_rolamento_diant_e",
       "r_rolamento_tampa_diant_e"
      ],
-     "sai": {
-      "r_rolamento_diant_d": [
-       0,
-       0,
-       90
-      ],
-      "r_rolamento_tampa_diant_d": [
-       0,
-       0,
-       90
-      ],
-      "r_rolamento_diant_e": [
-       0,
-       0,
-       -110
-      ],
-      "r_rolamento_tampa_diant_e": [
-       0,
-       0,
-       -110
-      ]
-     },
-     "ordem": 5,
-     "qtd": 2,
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
      "dado": "6201",
-     "medida": "Dois 6201",
+     "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 12-3 e 12-16",
-     "texto": "Com a roda no ar, force para os lados. Se tiver folga, troque todos."
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os dois. Troque os rolamentos da roda em par, nunca um só."
     },
     {
      "id": "espacador",
@@ -2126,56 +2127,65 @@
      "texto": "No lado da coroa. Não deixa água e barro entrarem no rolamento. É novo na montagem, com graxa no lábio."
     },
     {
-     "id": "rolamento",
-     "nome": "Rolamentos",
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito de fora",
      "malhas": [
       "r_rolamento_tras_d",
-      "r_rolamento_tampa_tras_d",
+      "r_rolamento_tampa_tras_d"
+     ],
+     "sai": [
+      0,
+      0,
+      185
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "6201",
+     "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-3 e 13-8",
+     "texto": "No lado direito do cubo, perto do tambor de freio. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três. Troque os rolamentos da roda em par, nunca um só."
+    },
+    {
+     "id": "rolamento_d2",
+     "nome": "Rolamento traseiro direito de dentro",
+     "malhas": [
       "r_rolamento_tras_d2",
-      "r_rolamento_tampa_tras_d2",
+      "r_rolamento_tampa_tras_d2"
+     ],
+     "sai": [
+      0,
+      0,
+      120
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6201",
+     "medida": "6201, 12 x 32 x 10 mm (furo, fora, largura)",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-3 e 13-8",
+     "texto": "No lado direito, encostado no de fora. O lado com borracha fica para dentro. Com a roda no ar, force para os lados. Se tiver folga, troque os três. Troque os rolamentos da roda em par, nunca um só."
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
       "r_rolamento_tras_e",
       "r_rolamento_tampa_tras_e"
      ],
-     "sai": {
-      "r_rolamento_tras_d": [
-       0,
-       0,
-       160
-      ],
-      "r_rolamento_tampa_tras_d": [
-       0,
-       0,
-       160
-      ],
-      "r_rolamento_tras_d2": [
-       0,
-       0,
-       120
-      ],
-      "r_rolamento_tampa_tras_d2": [
-       0,
-       0,
-       120
-      ],
-      "r_rolamento_tras_e": [
-       0,
-       0,
-       -110
-      ],
-      "r_rolamento_tampa_tras_e": [
-       0,
-       0,
-       -110
-      ]
-     },
-     "ordem": 5,
-     "qtd": 3,
-     "dado": "6201 e 6301",
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 5.2,
+     "qtd": 1,
+     "dado": "6301",
      "codigo": "91053-KSS-902 (2009 a 2012)",
-     "medida": "Dois 6201 no lado direito e um 6301 no lado da coroa",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
      "limite": "Qualquer folga",
      "fonte": "Manual de serviços Honda Pop 100 2007 a 2011, página 13-3 e 13-8",
-     "texto": "Com a roda no ar, force para os lados. Se tiver folga, troque todos. O código é do 6301."
+     "texto": "No lado esquerdo do cubo, junto da coroa. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três. Troque os rolamentos da roda em par, nunca um só."
     },
     {
      "id": "espacador",
