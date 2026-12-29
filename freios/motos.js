@@ -1,7 +1,7 @@
 /* As motos da área Freios e rodas. Cada uma tem uma pasta com modelo.js (o 3D) e pecas.js (peças, textos e medidas). carenagem = o id dela na área Carenagens; sem isso, a moto só existe aqui. previa:1 = ainda em conferência: abre só em localhost e não aparece na escolha. v e vp são escritos por ferramentas/junta.mjs. */
 window.MOTOS_FREIOS=[
-  {id:'cg125-titan-2000',nome:'CG 125 Titan',versao:'ES',anos:'2000 a 2004',previa:1,v:'31187f19',vp:'ea13ff29',vm:'685f6e39'},
-  {id:'cg125-titan-2000-ks',nome:'CG 125 Titan',versao:'KS',anos:'2000 a 2004',previa:1,v:'d5f548ca',vp:'7e7c18ec'},
+  {id:'cg125-titan-2000',nome:'CG 125 Titan',versao:'ES',anos:'2000 a 2004',v:'4e60a69d',vp:'74768c77',vm:'685f6e39'},
+  {id:'cg125-titan-2000-ks',nome:'CG 125 Titan',versao:'KS',anos:'2000 a 2004',v:'6cece30b',vp:'dff66179'},
   {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',anos:'2004 a 2010',v:'242b5729',vp:'8bdd629b',vm:'ac5540c7'},
   {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',anos:'2004 a 2010',v:'f8851cf3',vp:'d46cc3ee'},
   {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'4e35bf6b',vp:'c7fd46c3',vm:'90acd185'},
