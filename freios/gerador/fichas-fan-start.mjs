@@ -2,6 +2,7 @@
 // todo número, código e fonte delas é apagado e escrito de novo. Dados: dados-fan-start160.md e codigos-fan-start160.md, do mecânico.
 import {grava,listaPastilhas,inclui} from './fichas-titan.mjs';
 import {de2011,de2004,deKS,comRaios} from './fichas-titan150.mjs';
+import {DUAS} from './fichas-biz.mjs';
 import {par} from './pastilhas-soltas.mjs';
 export {grava,listaPastilhas};
 const S='Suplemento Honda CG 160 2018 a 2019, página ',B='Manual de Serviços Básico Honda (2017), página ',MP='Manual do proprietário Honda CG 160 ',P16=MP+'Fan e Titan 2016, página ',P18=MP+'Fan e Titan 2018, página ',P19=MP+'Fan e Titan 2019, página ',P22F=MP+'Fan e Titan 2022, página ',P22S=MP+'Start 2022',P25F=MP+'Fan e Titan 2025 e 2026, página ',P25S=MP+'Start 2025 e 2026, página ';
@@ -50,6 +51,7 @@ function acerta(partes,{p,v,z,X,Y,f},{g,start,freio},titan){
      p('mola_cabo_cbs','Mola do cabo do pedal','mola_cabo_cbs_diant',v([Y,-105],[z(1),W]),5.5,{qtd:1,texto:'Deixa o cabo do pedal sempre esticado.'})].map(x=>({...x,grupo:'Na roda'})))}}
 
   /* ---------- freio de trás ---------- */
+  const TAMBOR='Depois de mexer no freio, regule a folga, gire a roda para ver se ela roda livre e teste antes de sair.';if(tambor)q(FD).aviso=TAMBOR;if(tambor||freio==='dois')q(FT).aviso=TAMBOR;
   const FP=G(S+'7-29'+de(2018),S+'7-29',start?P22S:P22F+64,start?P25S+59:P25F+71),comb=cabo||tres||um;
   põe(FT,'pedal',{codigo:tres?'46500-KVS-J20':um?'46500-K2G-900':undefined,dado:'20 a 30 mm',medida:'Folga: de 20 a 30 mm na ponta do pedal',fonte:FP,
    texto:um?'Freia a roda de trás. O pedal aciona também o freio da frente, por um cabo ligado ao cilindro mestre.':comb?'Pisando de leve, freia só a roda de trás. Pisando mais forte, ele também aciona o freio da frente.':'Aciona só o freio de trás. Esta moto não tem freio combinado.'});
@@ -106,7 +108,7 @@ function acerta(partes,{p,v,z,X,Y,f},{g,start,freio},titan){
   if(g===2025){if(start){pn(RD,null,'Confira a medida gravada no pneu');pn(RT,null,'Confira a medida gravada no pneu')}else{pn(RD,'80/100-18','80/100-18'+sc,CAR+'outubro de 2024');pn(RT,'100/80-18','100/80-18'+sc,CAR+'outubro de 2024')}}
   else{pn(RD,'80/100-18','80/100-18M/C 47P'+sc,S+'7-5'+a18);pn(RT,'90/90-18','90/90-18M/C REINF 57P'+sc,g===2022?S+'7-5; '+CAR+'2022':S+'7-5'+a18);if(liga)q(RT).pecas.find(x=>x.id==='pneu').texto+=' É mais fino que o da Titan, que usa 100/80-18.'}
   if(liga){tira(RD,'caixa_veloc','retentor_veloc','cabo_veloc');põe(RD,'bucha',{nome:'Espaçadores laterais',malhas:R('bucha_diant_d bucha_diant_e'),qtd:2,sai:{r_bucha_diant_d:z(200),r_bucha_diant_e:z(-200)},texto:'Ficam no eixo, um de cada lado, e mantêm a roda no meio.'});põe(RD,'retentor',{sai:{r_retentor_diant_d:z(150),r_retentor_diant_e:z(-150)},texto:'Um de cada lado. Não deixa água e barro entrarem no rolamento. São novos na montagem.'});
-   const cinco=' São cinco pares de raios.',d=' O disco de freio prende no lado direito.',t=' O tambor de freio vem dentro dela, no lado direito.',u='Uma peça só: aro, braços e cubo juntos, sem raios soltos.',k=g===2016?cinco:g===2018?' O desenho mostra a de 2019 em diante. A de 2018 tem cinco pares de raios.':'';
+   const cinco=' São cinco pares de raios.',d=' O disco de freio prende no lado direito.',t=' O tambor de freio vem dentro dela, no lado direito.',u='Uma peça só: aro, braços e cubo juntos, sem raios soltos.',k=g===2016?cinco:'';
    põe(RD,'roda',{limite:'Trinca, amassado ou empeno',texto:u+d+k});põe(RT,'roda',{nome:'Roda de liga leve com tambor',limite:'Trinca, amassado ou empeno',texto:u+t+k})}
   else{tira(RD,'cabo_veloc');const L='Trinca, amassado ou empeno',A={dado:'18 pol.',limite:L,fonte:MC};põe(RD,'aro',{...A,codigo:'H4470-KRM-850'});põe(RT,'aro',{...A,codigo:'H4270-KRM-860'});for(const r of [RD,RT]){põe(r,'raios',{texto:'Raio solto ou torto deixa a roda balançando.'});põe(r,'camara',{texto:'Segura o ar. Câmara velha não deve ir em pneu novo.'})}
    põe(RT,'cubo',{codigo:'H4260-KRM-860'+(g===2022?' (2022 e 2023)':''),limite:'Trinca'});põe(RD,'cubo',{limite:'Trinca'});
@@ -138,8 +140,10 @@ let ult;const poeCaminho=(parte,caminho,liga)=>Object.assign(ult.find(x=>x.id===
 const comum=(o)=>({disco:GR,n21:'',sff:'',de:'',dc:44,dp:15});
 
 /* Fan de 2018 a 2024: as peças da Titan */
-const fanTres=(g,o)=>{const k={g,freio:'tres'};return {...comum(),...o,pastilhas:pads(...(g===2018?[PAD.k67,PAD.kpp]:[PAD.k67])),partes(partes,a){acerta(partes,a,k)},troca(l){acertaTroca(l,k)}}};
-inclui('cg160-fan-2016',fanTres(2018,{moto:'CG 160 Fan, de 2018 a 2021',anos:[2018,2021],aviso:'O desenho mostra a roda de 2019 em diante, igual à da Titan. A Fan de 2018 tem a roda de cinco pares de raios, como a de 2016 e 2017. O freio da frente mudou em 2018: para a de 2016 e 2017, veja a outra caixa.'}));
+const fanTres=(g,o)=>{const k={g,freio:'tres'};return {...comum(),...o,pastilhas:pads(...(g===2018?[PAD.k67,PAD.kpp]:[PAD.k67])),partes(partes,a){acerta(partes,a,k);if(g===2018)DUAS(partes,['2019 a 2021','2018','É a de 2019 a 2021, igual à da Titan.','É a de 2018, com cinco pares de raios, como a de 2016 e 2017.'])},
+ troca(l){acertaTroca(l,k);if(g===2018)for(const t of l.filter(t=>t.nome==='Pneu'))l.push({...t,parte:t.parte+'_raios'})},
+ movimento(m){if(g===2018)for(const [s,...L] of [['diant',m.grupos.gira_diant,m.grupos.sobe_diant,m.direcao.gira],['tras',m.grupos.gira_tras,m.grupos.sobe_tras]])for(const l of L)for(const k of ['roda','valvula']){const n=`r_${k}_${s}_raios`;if(!l.includes(n))l.push(n)}}}};
+inclui('cg160-fan-2016',fanTres(2018,{moto:'CG 160 Fan, de 2018 a 2021',anos:[2018,2021],aviso:'A roda mudou dentro destes anos: a de 2018 tem cinco pares de raios, e a de 2019 em diante é igual à da Titan. Escolha na roda. O freio da frente mudou em 2018: para a de 2016 e 2017, veja a outra caixa.'}));
 inclui('cg160-fan-2022',fanTres(2022,{moto:'CG 160 Fan, de 2022 a 2024',anos:[2022,2024]}));
 /* Fan de 2016 e 2017: pinça de dois êmbolos, sem freio combinado */
 {const k={g:2016,freio:'dois'};inclui('cg160-fan-2016-semcbs',{...de2011,...comum(),aro:undefined,raios:undefined,moto:'CG 160 Fan, de 2016 e 2017',anos:[2016,2017],aviso:'A Fan de 2016 e 2017 não tem freio combinado: a pinça da frente tem dois êmbolos e o pedal só freia a roda de trás. De 2018 em diante o freio da frente é outro: veja a outra caixa.',pastilhas:pads(PAD.kpp,PAD.k67),

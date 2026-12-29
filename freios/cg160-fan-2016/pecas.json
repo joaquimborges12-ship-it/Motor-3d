@@ -1,6 +1,6 @@
 {
  "moto": "CG 160 Fan, de 2018 a 2021",
- "aviso_anos": "O desenho mostra a roda de 2019 em diante, igual à da Titan. A Fan de 2018 tem a roda de cinco pares de raios, como a de 2016 e 2017. O freio da frente mudou em 2018: para a de 2016 e 2017, veja a outra caixa.",
+ "aviso_anos": "A roda mudou dentro destes anos: a de 2018 tem cinco pares de raios, e a de 2019 em diante é igual à da Titan. Escolha na roda. O freio da frente mudou em 2018: para a de 2016 e 2017, veja a outra caixa.",
  "partes": [
   {
    "id": "freio_dianteiro",
@@ -3153,10 +3153,11 @@
      ],
      "ordem": 12,
      "qtd": 1,
-     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios soltos. O disco de freio prende no lado direito. O desenho mostra a de 2019 em diante. A de 2018 tem cinco pares de raios.",
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios soltos. O disco de freio prende no lado direito. É a de 2019 a 2021, igual à da Titan.",
      "limite": "Trinca, amassado ou empeno"
     }
-   ]
+   ],
+   "versao": "2019 a 2021"
   },
   {
    "id": "roda_traseira",
@@ -3409,10 +3410,469 @@
      ],
      "ordem": 12,
      "qtd": 1,
-     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios soltos. O tambor de freio vem dentro dela, no lado direito. O desenho mostra a de 2019 em diante. A de 2018 tem cinco pares de raios.",
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios soltos. O tambor de freio vem dentro dela, no lado direito. É a de 2019 a 2021, igual à da Titan.",
      "limite": "Trinca, amassado ou empeno"
     }
-   ]
+   ],
+   "versao": "2019 a 2021"
+  },
+  {
+   "id": "roda_dianteira_raios",
+   "nome": "Roda dianteira",
+   "resumo": "Roda de liga, pneu sem câmara e rolamentos",
+   "olha": [
+    0.8,
+    0.2,
+    0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "No lado esquerdo. O eixo entra pela direita.",
+     "dado": "59 N.m",
+     "aperto": "59 N.m",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-23"
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_diant"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa as duas bengalas e a roda."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_bucha_diant_d",
+      "r_bucha_diant_e"
+     ],
+     "sai": {
+      "r_bucha_diant_d": [
+       0,
+       0,
+       200
+      ],
+      "r_bucha_diant_e": [
+       0,
+       0,
+       -200
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_retentor_diant_d",
+      "r_retentor_diant_e"
+     ],
+     "sai": {
+      "r_retentor_diant_d": [
+       0,
+       0,
+       150
+      ],
+      "r_retentor_diant_e": [
+       0,
+       0,
+       -150
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. São novos na montagem."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
+     "malhas": [
+      "r_rolamento_diant_d",
+      "r_rolamento_tampa_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      125
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "dado": "6301"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)",
+     "dado": "6301"
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_diant"
+     ],
+     "sai": [
+      0,
+      130,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_diant",
+      "r_faixa_pneu_diant_d",
+      "r_faixa_pneu_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -620
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Não leva câmara: o próprio pneu segura o ar.",
+     "dado": "80/100-18",
+     "medida": "80/100-18M/C 47P, sem câmara",
+     "limite": "Indicador de desgaste aparecendo",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-5"
+    },
+    {
+     "id": "valvula",
+     "nome": "Válvula",
+     "malhas": [
+      "r_valvula_diant_raios"
+     ],
+     "sai": [
+      0,
+      -90,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "bico do pneu",
+     "texto": "Fica presa no aro. Borracha rachada deixa o pneu murchar devagar. Troque junto com o pneu."
+    },
+    {
+     "id": "roda",
+     "nome": "Roda de liga leve",
+     "malhas": [
+      "r_roda_diant_raios"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios soltos. O disco de freio prende no lado direito. É a de 2018, com cinco pares de raios, como a de 2016 e 2017.",
+     "limite": "Trinca, amassado ou empeno"
+    }
+   ],
+   "versao": "2018"
+  },
+  {
+   "id": "roda_traseira_raios",
+   "nome": "Roda traseira",
+   "resumo": "Roda de liga, pneu sem câmara, coroa e rolamentos",
+   "olha": [
+    -0.8,
+    0.2,
+    -0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "No lado direito. Solte ela antes de regular a corrente.",
+     "dado": "88 N.m",
+     "aperto": "88 N.m",
+     "fonte": "Manual do proprietário Honda CG 160 Fan e Titan 2019, página 69"
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_tras"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa a balança, os esticadores e a roda."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_colar_tras_d",
+      "r_colar_tras_e"
+     ],
+     "sai": {
+      "r_colar_tras_d": [
+       0,
+       0,
+       210
+      ],
+      "r_colar_tras_e": [
+       0,
+       0,
+       -260
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de pó",
+     "malhas": [
+      "r_retentor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -215
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "No lado da coroa. Não deixa água e barro entrarem no rolamento. É novo na montagem."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito",
+     "malhas": [
+      "r_rolamento_tras_d",
+      "r_rolamento_tampa_tras_d"
+     ],
+     "sai": [
+      0,
+      0,
+      165
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
+     "texto": "No lado direito do cubo, perto do tambor de freio. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só.",
+     "medida": "6302, 15 x 42 x 13 mm (furo, fora, largura)",
+     "dado": "6302"
+    },
+    {
+     "id": "rolamento_d2",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
+      "r_rolamento_tras_d2",
+      "r_rolamento_tampa_tras_d2"
+     ],
+     "sai": [
+      0,
+      0,
+      -150
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
+     "texto": "No lado esquerdo do cubo, atrás dos coxins da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque os dois do cubo juntos, nunca um só.",
+     "medida": "6202, 15 x 35 x 11 mm (furo, fora, largura)",
+     "dado": "6202"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento do suporte da coroa",
+     "malhas": [
+      "r_rolamento_tras_e",
+      "r_rolamento_tampa_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -250
+     ],
+     "ordem": 5.2,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Medida: catálogo Riffel, CG 160. Conferência: Manual de Serviços Básico Honda (2017), página 2-32",
+     "texto": "Dentro do suporte da coroa. Não fica no cubo da roda. Com a coroa fora, gire a pista de dentro com o dedo: tem de girar macio e sem barulho. Se prender ou tiver folga, troque.",
+     "medida": "6004, 20 x 42 x 12 mm (furo, fora, largura)",
+     "dado": "6004"
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçadores internos",
+     "malhas": [
+      "r_espacador_tras",
+      "r_espacador_suporte"
+     ],
+     "sai": {
+      "r_espacador_tras": [
+       0,
+       130,
+       0
+      ],
+      "r_espacador_suporte": [
+       0,
+       130,
+       -60
+      ]
+     },
+     "ordem": 6,
+     "qtd": 2,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_tras",
+      "r_faixa_pneu_tras_d",
+      "r_faixa_pneu_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -620
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Não leva câmara: o próprio pneu segura o ar. É mais fino que o da Titan, que usa 100/80-18.",
+     "dado": "90/90-18",
+     "medida": "90/90-18M/C REINF 57P, sem câmara",
+     "limite": "Indicador de desgaste aparecendo",
+     "fonte": "Suplemento Honda CG 160 2018 a 2019, página 7-5"
+    },
+    {
+     "id": "valvula",
+     "nome": "Válvula",
+     "malhas": [
+      "r_valvula_tras_raios"
+     ],
+     "sai": [
+      0,
+      -90,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "bico do pneu",
+     "texto": "Fica presa no aro. Borracha rachada deixa o pneu murchar devagar. Troque junto com o pneu."
+    },
+    {
+     "id": "suporte_coroa",
+     "nome": "Suporte da coroa com a coroa",
+     "malhas": [
+      "r_suporte_coroa",
+      "r_coroa",
+      "r_prisioneiro_coroa",
+      "r_porca_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Sai inteiro da roda, sem soltar a corrente da coroa. O rolamento da esquerda fica dentro dele."
+    },
+    {
+     "id": "coxim",
+     "nome": "Coxins da coroa",
+     "malhas": [
+      "r_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -90
+     ],
+     "ordem": 10,
+     "qtd": 4,
+     "outros": "borrachas do cubo, amortecedor de transmissão",
+     "texto": "Borrachas que tiram o tranco da corrente.",
+     "limite": "Folga entre a coroa e a roda"
+    },
+    {
+     "id": "roda",
+     "nome": "Roda de liga leve com tambor",
+     "malhas": [
+      "r_roda_tras_raios",
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios soltos. O tambor de freio vem dentro dela, no lado direito. É a de 2018, com cinco pares de raios, como a de 2016 e 2017.",
+     "limite": "Trinca, amassado ou empeno"
+    }
+   ],
+   "versao": "2018"
   }
  ],
  "movimento": {
@@ -3460,9 +3920,11 @@
     "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
+    "r_valvula_diant_raios",
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
-    "r_faixa_pneu_diant_e"
+    "r_faixa_pneu_diant_e",
+    "r_roda_diant_raios"
    ],
    "gira_tras": [
     "r_tambor_tras",
@@ -3482,9 +3944,11 @@
     "r_retentor_tras",
     "r_espacador_tras",
     "r_espacador_suporte",
+    "r_valvula_tras_raios",
     "r_pneu_tras",
     "r_faixa_pneu_tras_d",
-    "r_faixa_pneu_tras_e"
+    "r_faixa_pneu_tras_e",
+    "r_roda_tras_raios"
    ],
    "gira_pinhao": [
     "r_pinhao",
@@ -3504,6 +3968,7 @@
     "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
+    "r_valvula_diant_raios",
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e",
@@ -3554,7 +4019,8 @@
     "r_pastilha_chapa2",
     "r_pastilha_massa2",
     "r_suporte_pinca",
-    "r_paraf_pinca_diant"
+    "r_paraf_pinca_diant",
+    "r_roda_diant_raios"
    ],
    "sobe_tras": [
     "r_tambor_tras",
@@ -3574,6 +4040,7 @@
     "r_retentor_tras",
     "r_espacador_tras",
     "r_espacador_suporte",
+    "r_valvula_tras_raios",
     "r_pneu_tras",
     "r_faixa_pneu_tras_d",
     "r_faixa_pneu_tras_e",
@@ -3603,7 +4070,8 @@
     "r_colar_tras_d",
     "r_eixo_tras",
     "r_porca_eixo_tras",
-    "r_capa_corrente"
+    "r_capa_corrente",
+    "r_roda_tras_raios"
    ],
    "amortecedor_baixo": [
     "r_corpo_amortecedor_d",
@@ -4520,6 +4988,7 @@
     "r_retentor_diant_d",
     "r_retentor_diant_e",
     "r_espacador_diant",
+    "r_valvula_diant_raios",
     "r_pneu_diant",
     "r_faixa_pneu_diant_d",
     "r_faixa_pneu_diant_e",
@@ -4587,7 +5056,8 @@
     "r_copo_mestre",
     "r_mola_mestre",
     "r_paraf_oco_mestre",
-    "r_arruela_oco_mestre"
+    "r_arruela_oco_mestre",
+    "r_roda_diant_raios"
    ]
   },
   "corte": {
@@ -4690,7 +5160,8 @@
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
    "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
-    "Parafusos do disco"
+    "Parafusos do disco",
+    "As duas pastilhas"
    ],
    "fonte": "Manual de Serviços Básico Honda (2017), página 4-43"
   },
@@ -5025,6 +5496,64 @@
     "Os dois amortecedores"
    ],
    "fonte": "Manual de Serviços Básico Honda (2017), página 2-31"
+  },
+  {
+   "parte": "roda_dianteira_raios",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_diant__fatia",
+    "r_twi_diant__fatia"
+   ],
+   "gasta": [
+    "r_pneu_diant__fatia_gasta",
+    "r_twi_diant__fatia_gasta"
+   ],
+   "aponta": [
+    1315,
+    600.6,
+    -0.3
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste (TWI) aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e na areia.",
+   "junto": [
+    "Válvula do pneu"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-32"
+  },
+  {
+   "parte": "roda_traseira_raios",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_tras__fatia",
+    "r_twi_tras__fatia"
+   ],
+   "gasta": [
+    "r_pneu_tras__fatia_gasta",
+    "r_twi_tras__fatia_gasta"
+   ],
+   "aponta": [
+    0,
+    594.7,
+    -0.2
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste (TWI) aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e na areia.",
+   "junto": [
+    "Válvula do pneu"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-32"
   }
  ],
  "pastilhas": [

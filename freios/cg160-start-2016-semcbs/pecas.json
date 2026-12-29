@@ -11,7 +11,7 @@
     0.28,
     -0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, regule a folga, gire a roda para ver se ela roda livre e teste antes de sair.",
    "pecas": [
     {
      "id": "manete",
@@ -463,7 +463,7 @@
     0.28,
     0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, regule a folga, gire a roda para ver se ela roda livre e teste antes de sair.",
    "pecas": [
     {
      "id": "pedal",
