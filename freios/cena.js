@@ -19,7 +19,7 @@ tela.addEventListener('webglcontextrestored',()=>{cena.environment=fazLuz();pede
 const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor=.09;orb.enablePan=false;orb.minDistance=.15;orb.maxDistance=9;orb.maxPolarAngle=1.9;
 
 /* ---------- Materiais: [cor, aspereza, metal, outros]; os nomes são os mesmos de carenagens.js ---------- */
-const MAT={borracha:['#1b1c1d',.7,0],pneu:['#28292a',.8,0],camara:['#303234',.6,0],preto:['#1d1f21',.42,0],preto_fosco:['#1f2022',.56,0],preto_brilho:['#121314',.24,0],plastico:['#1f2123',.46,0],metal:['#c3c6c9',.22,1],inox:['#cfd3d6',.22,1],disco:['#c4c4c2',.3,1],polido:['#dcdfe1',.17,1],aco_escovado:['#c9cbcc',.36,1],aco_escuro:['#77736e',.42,.9],zinco:['#c9c6b8',.28,1],fundido:['#b9bbbc',.47,.9],fundido_liso:['#c2c5c7',.38,.9],mesa:['#2f3133',.42,.3],balanca:['#b9bcbe',.4,.9],cromado:['#e6e9eb',.06,1],prata:['#c6c9cb',.33,.85],pastilha:['#4a4038',.9,0],mola_aco:['#a9adb0',.3,1],mola:['#2a2c2e',.3,.2],leitoso:['#e9e6d8',.35,0]};
+const MAT={borracha:['#1b1c1d',.7,0],pneu:['#28292a',.8,0],camara:['#303234',.6,0],preto:['#1d1f21',.42,0],preto_fosco:['#1f2022',.56,0],preto_brilho:['#121314',.24,0],plastico:['#1f2123',.46,0],metal:['#c3c6c9',.22,1],inox:['#cfd3d6',.22,1],disco:['#c4c4c2',.3,1],polido:['#dcdfe1',.17,1],aco_escovado:['#c9cbcc',.36,1],aco_escuro:['#77736e',.42,.9],zinco:['#c9c6b8',.28,1],fundido:['#b9bbbc',.47,.9],fundido_liso:['#c2c5c7',.38,.9],mesa:['#2f3133',.42,.3],balanca:['#b9bcbe',.4,.9],cromado:['#e6e9eb',.06,1],prata:['#c6c9cb',.33,.85],pastilha:['#66615c',.9,0],mola_aco:['#a9adb0',.3,1],mola:['#2a2c2e',.3,.2],leitoso:['#e9e6d8',.35,0]};
 /* luz = quanto cada ponto recebe com a moto montada (calculado no gerador); solta = 1 quando a peça está longe das vizinhas que faziam sombra nela */
 const SOLTA={value:0};
 const veste=m=>{m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLuz=luz;');
@@ -33,15 +33,14 @@ const faixa=t=>{const c=document.createElement('canvas');c.width=2048;c.height=6
 const abreBloco=t=>{const s=atob(t),b=new Uint8Array(s.length);for(let i=0;i<s.length;i++)b[i]=s.charCodeAt(i);return T.inflateSync(b)};
 const malhas=new Map(),base=[];let partes=[],deQuem=new Map(),pneus={};
 let movimento={};
-function monta(modelo,dados){movimento=dados.movimento||{};
-  const bruto=abreBloco(modelo.bin),le=(onde,q,n,Tipo)=>{const L=Tipo.BYTES_PER_ELEMENT,tot=q*n,u=new Uint8Array(tot*L);for(let k=0;k<L;k++)for(let i=0;i<tot;i++)u[i*L+k]=bruto[onde+k*tot+i];const d=new Tipo(u.buffer),o=new Tipo(tot);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){a+=d[k*q+i];o[i*n+k]=a;a=o[i*n+k]}}return o};
-  pneus=dados.pneus||{};
-  for(const d of modelo.pecas){const g=new T.BufferGeometry(),q=le(d.p,d.n,3,Int16Array),p=new Float32Array(q.length);
+const leitor=modelo=>{const bruto=abreBloco(modelo.bin);return (onde,q,n,Tipo)=>{const L=Tipo.BYTES_PER_ELEMENT,tot=q*n,u=new Uint8Array(tot*L);for(let k=0;k<L;k++)for(let i=0;i<tot;i++)u[i*L+k]=bruto[onde+k*tot+i];const d=new Tipo(u.buffer),o=new Tipo(tot);for(let k=0;k<n;k++){let a=0;for(let i=0;i<q;i++){a+=d[k*q+i];o[i*n+k]=a;a=o[i*n+k]}}return o}};
+const geometria=(d,le)=>{const g=new T.BufferGeometry(),q=le(d.p,d.n,3,Int16Array),p=new Float32Array(q.length);
     for(let i=0;i<q.length;i+=3){p[i]=(q[i]/20+660-678)/1000;p[i+1]=(q[i+1]/20+560)/1000;p[i+2]=q[i+2]/20000}
     g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(d.nf?Float32Array.from(le(d.q,d.n,3,Int16Array),x=>x/16000):le(d.q,d.n,3,Int8Array),3,!d.nf));g.setAttribute('luz',new T.BufferAttribute(le(d.a,d.n,1,Uint8Array),1,true));
     if(d.u!==undefined)g.setAttribute('uv',new T.BufferAttribute(Float32Array.from(le(d.u,d.n,2,Int16Array),x=>x/(d.eu||20)),2));
-    g.setIndex(new T.BufferAttribute(le(d.i,d.t,1,d.w===2?Uint16Array:Uint32Array),1));g.computeBoundingBox();g.computeBoundingSphere();
-    const m=new T.Mesh(g,/^base/.test(d.id)?BRANCO:material(d.mat));m.name=d.id;
+    g.setIndex(new T.BufferAttribute(le(d.i,d.t,1,d.w===2?Uint16Array:Uint32Array),1));g.computeBoundingBox();g.computeBoundingSphere();return g};
+function monta(modelo,dados){movimento=dados.movimento||{};const le=leitor(modelo);pneus=dados.pneus||{};
+  for(const d of modelo.pecas){const g=geometria(d,le),m=new T.Mesh(g,/^base/.test(d.id)?BRANCO:material(d.mat));m.name=d.id;
     if(/^faixa_/.test(d.mat)){const k=/tras$/.test(d.mat)?'tras':'diant';m.material=veste(new T.MeshPhysicalMaterial({map:faixa(pneus[k]||''),roughness:.8,side:T.DoubleSide}))}
     m.userData={cor:m.material,gasta:/__(gasta|corte)$/.test(d.id)};m.visible=!m.userData.gasta;moto.add(m);if(/^base/.test(d.id))base.push(m);else malhas.set(d.id,m)}
   partes=dados.partes;
@@ -66,7 +65,7 @@ function poeTubo(m,t,outro){const {caminho:a,aberto,raio:R}=m.userData.tubo,b=ou
 /* a biblioteca reduzida não traz T.Plane; basta o que o desenhista usa: normal, constante e a passagem para a câmera */
 class Plano{constructor(){this.isPlane=true;this.normal=new V();this.constant=0}copy(p){this.normal.copy(p.normal);this.constant=p.constant;return this}applyMatrix4(m,nm){const p=this.normal.clone().multiplyScalar(-this.constant).applyMatrix4(m),n=this.normal.applyMatrix3(nm).normalize();this.constant=-p.dot(n);return this}}
 const planos=[new Plano(),new Plano()],especiais=new Map();
-const especial=(cor,tipo)=>{const k=cor.uuid+tipo;if(!especiais.has(k)){const m=veste(cor.clone());if(tipo.startsWith('fantasma'))Object.assign(m,{...tipo.endsWith('_corte')?{clippingPlanes:planos,clipIntersection:true}:{},transparent:true,opacity:.2,depthWrite:false,color:new T.Color('#dfe3e6'),metalness:0,roughness:.9});else if(tipo==='vidro')Object.assign(m,{transparent:true,opacity:.26,depthWrite:false});else Object.assign(m,{clippingPlanes:planos,clipIntersection:true});especiais.set(k,m)}return especiais.get(k)};
+const especial=(cor,tipo)=>{const k=cor.uuid+tipo;if(!especiais.has(k)){const m=veste(cor.clone());if(tipo.startsWith('fantasma'))Object.assign(m,{...tipo.endsWith('_corte')?{clippingPlanes:planos,clipIntersection:true}:{},transparent:true,opacity:.2,depthWrite:false,color:new T.Color('#dfe3e6'),metalness:0,roughness:.9});else if(tipo==='vidro')Object.assign(m,{transparent:true,opacity:.14,depthWrite:false});else Object.assign(m,{clippingPlanes:planos,clipIntersection:true});especiais.set(k,m)}return especiais.get(k)};
 /* O fluido: um tubo vermelho por cima da mangueira, que enche do cilindro mestre até a pinça */
 const tuboFluido=new T.Mesh(new T.BufferGeometry(),null);tuboFluido.visible=false;moto.add(tuboFluido);
 let doFluido=null,banhos=[];
@@ -82,7 +81,12 @@ function poeFunciona(parte){fluido.antes=null;const f=parte.funciona,c=movimento
   for(const x of parte.pecas)if(f.tubos?.[x.id]){const m=malhas.get(x.malhas.find(n=>malhas.get(n)?.userData.tubo));m.visible=true;poeTubo(m,1,f.tubos[x.id])}
   moto.updateMatrixWorld(true)}
 /* ---------- Quando trocar: a mesma câmera olha a peça boa, à esquerda, e a gasta, à direita ---------- */
-let par=null;const dupla=()=>est.modo==='troca'&&!!par?.gasta;
+let par=null;/* ---------- Modelos de pastilha, lado a lado e na mesma escala: um par por coluna ---------- */
+const extras=new Map();
+function montaModelos(modelo){if(extras.size)return;const le=leitor(modelo);for(const d of modelo.pecas){const m=new T.Mesh(geometria(d,le),material(d.mat));m.name=d.id;m.visible=false;m.userData={modelo:1};extras.set(d.id,m);moto.add(m)}}
+const AFASTA=31,colunas=()=>est.modo==='modelos'?par?.modelos.length||1:dupla()?2:1;
+function coluna(k){for(const m of extras.values())m.visible=false;par.modelos[k]?.forEach((l,i)=>l.forEach(n=>{const m=extras.get(n);if(m){m.visible=true;m.position.y=(i?-1:1)*AFASTA/1000}}));moto.updateMatrixWorld(true)}
+const dupla=()=>est.modo==='troca'&&!!par?.gasta;
 function poeTroca(){for(const m of base)m.visible=false;if(chao)chao.visible=false;SOLTA.value=1;/* abaixo: só o que fica abaixo dessa altura, como o trecho de baixo da corrente */if(par.abaixo){render.localClippingEnabled=true;for(const p of planos){p.normal.set(0,-1,0);p.constant=par.abaixo/1000}}lado(0)}
 function lado(k){const l=k?par.gasta:par.boa;for(const [n,m] of malhas){const sombra=!!k&&!!par.sombra?.includes(n);m.visible=l.includes(n)||sombra;m.position.set(0,0,0);m.rotation.y=0;const c=par.abaixo?'_corte':'';m.material=sombra?especial(BRANCO,'fantasma'+c):c&&m.visible?especial(m.userData.cor,'corte'):m.userData.cor}moto.updateMatrixWorld(true)}
 /* onde a linha aponta, na metade da direita */
@@ -102,7 +106,7 @@ const eixoY=new V(0,1,0),centro=p=>p.centro||(p.centro=malhas.get(p.malhas[0]).g
 const virada=(p,q,k)=>{const c=centro(p);return q.clone().sub(c).applyAxisAngle(eixoY,p.vira*k*Math.PI/180).add(c)};
 /* Cada peça sai na sua vez: a de ordem maior começa um pouco depois */
 const quanto=(p,parte,t)=>{const o=parte.pecas.map(x=>x.ordem||1),max=Math.max(...o),atraso=max>1?.35*((p.ordem||1)-1)/(max-1):0,k=Math.min(1,Math.max(0,(t-atraso)/(max>1?.65:1)));return k*k*(3-2*k)};
-function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;for(const b of banhos)b.visible=false;if(parte&&est.modo==='troca'){poeTroca();pede=true;return}if(parte&&est.modo==='funciona'){poeFunciona(parte);mov.poe();pede=true;return}
+function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;for(const b of banhos)b.visible=false;for(const m of extras.values())m.visible=false;if(parte&&est.modo==='modelos'){for(const m of [...base,...malhas.values()])m.visible=false;if(chao)chao.visible=false;SOLTA.value=1;coluna(0);pede=true;return}if(parte&&est.modo==='troca'){poeTroca();pede=true;return}if(parte&&est.modo==='funciona'){poeFunciona(parte);mov.poe();pede=true;return}
   for(const m of base){m.visible=!parte;m.material=BRANCO}if(chao)chao.visible=!parte;SOLTA.value=parte?Math.min(1,.55+est.abre):0;
   for(const [n,m] of malhas){m.position.set(0,0,0);m.rotation.y=0;m.visible=!m.userData.gasta&&!m.userData.tubo&&!parte;m.material=est.realce&&!parteDe(est.realce).malhas.includes(n)?BRANCO:m.userData.cor}
   if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id?VERMELHO:m.userData.cor}
@@ -117,11 +121,12 @@ const amostra=m=>{if(!m.userData.pts){const a=m.geometry.attributes.position,n=a
 /* Pontos do que vai ficar à vista com a parte toda aberta (ou a moto inteira) */
 const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...malhas.values()].filter(m=>!m.userData.gasta&&!m.userData.tubo).flatMap(amostra);
   if(est.modo==='troca'){const l=[...new Set([...par.boa,...(par.gasta||[])])].flatMap(n=>{const m=malhas.get(n);if(!par.perto)return amostra(m);const a=m.geometry.attributes.position,c=new V((par.aponta[0]-678)/1000,par.aponta[1]/1000,par.aponta[2]/1000),o=[],q=Math.max(1,Math.floor(a.count/4000)),v=new V();for(let i=0;i<a.count;i+=q)if(v.fromBufferAttribute(a,i).distanceTo(c)<par.perto/1000)o.push(v.clone());return o});return l}
+  if(est.modo==='modelos')return par.modelos.flatMap(c=>c.flatMap((l,i)=>l.flatMap(n=>amostra(extras.get(n)).map(q=>q.clone().setY(q.y+(i?-1:1)*AFASTA/1000)))));
   if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible&&(parte.funciona.tipo==='buraco'||!parte.funciona.fantasma?.includes(m.name))).flatMap(m=>{if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
   return parte.pecas.flatMap(p=>p.malhas.flatMap(n=>{const m=malhas.get(n);if(!m||p.caminho&&!m.userData.tubo)return [];const s=saiDe(p,n);/* a fileira de cima vem de longe: vale só o lugar em que ela para */return [...(p.fileira?[]:amostra(m)),...amostra(m).map(q=>(p.vira?virada(p,q,1):q.clone()).add(s))]}))};
 /* margens: o que o palco tem por cima do 3D, em pontos da tela */
 function enquadra({rapido=false,margens=[24,24,24,24],dir,so}={}){
-  const parte=parteDe(est.parte),W=palco.clientWidth/(dupla()?2:1),H=palco.clientHeight,P=so?so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))):pontos(),d=new V(...(dir||(est.modo==='troca'&&par.olha)||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
+  const parte=parteDe(est.parte),W=palco.clientWidth/colunas(),H=palco.clientHeight,P=so?so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))):pontos(),d=new V(...(dir||((est.modo==='troca'||est.modo==='modelos')&&par.olha)||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
   const [cima,lado1,baixo,lado2]=margens,z=d.clone(),x=new V(0,1,0).cross(z).normalize(),y=z.clone().cross(x),tv=Math.tan(cam.fov*Math.PI/360),th=tv*W/H;
   /* a área livre, em -1..1 */
   const L=-1+2*lado2/W,R=1-2*lado1/W,B=-1+2*baixo/H,C=1-2*cima/H,alvo=new T.Box3().setFromPoints(P).getCenter(new V());let dist=3;
@@ -155,8 +160,8 @@ orb.addEventListener('change',()=>{pede=true});orb.addEventListener('start',()=>
 /* ---------- Quadro a quadro: só desenha quando algo muda ---------- */
 let antes=0;
 function tamanho(){const W=palco.clientWidth,H=palco.clientHeight;if(!W||!H)return;render.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();pede=true}
-function desenha(){const W=palco.clientWidth,H=palco.clientHeight,q=dupla()?W/2/H:W/H;if(cam.aspect!==q){cam.aspect=q;cam.updateProjectionMatrix()}sol.position.copy(cam.position).add(tmp.set(.6,1.8,0));sol.target.position.copy(orb.target);sol.intensity=1.2*(est.modo==='troca'&&par?.luz||1);cena.environmentIntensity=.95*(est.modo==='troca'&&par?.luz||1);sol.target.updateMatrixWorld();if(!dupla()){render.setScissorTest(false);render.setViewport(0,0,W,H);render.render(cena,cam);return}
-  render.setScissorTest(true);for(const k of [0,1]){lado(k);render.setViewport(k*W/2,0,W/2,H);render.setScissor(k*W/2,0,W/2,H);render.render(cena,cam)}}
+function desenha(){const W=palco.clientWidth,H=palco.clientHeight,n=colunas(),q=W/n/H;if(cam.aspect!==q){cam.aspect=q;cam.updateProjectionMatrix()}sol.position.copy(cam.position).add(tmp.set(.6,1.8,0));sol.target.position.copy(orb.target);sol.intensity=1.2*(est.modo==='troca'&&par?.luz||1);cena.environmentIntensity=.95*(est.modo==='troca'&&par?.luz||1);sol.target.updateMatrixWorld();if(n<2){render.setScissorTest(false);render.setViewport(0,0,W,H);render.render(cena,cam);return}
+  render.setScissorTest(true);for(let k=0;k<n;k++){(est.modo==='modelos'?coluna:lado)(k);render.setViewport(k*W/n,0,W/n,H);render.setScissor(k*W/n,0,W/n,H);render.render(cena,cam)}}
 function passo(agora){requestAnimationFrame(passo);const dt=Math.min(.05,(agora-antes)/1000||0);antes=agora;let mexe=false;
   if(est.abre!==est.alvo){const v=dt/1.4;est.abre=Math.abs(est.alvo-est.abre)<=v?est.alvo:est.abre+Math.sign(est.alvo-est.abre)*v;poe();mexe=true}
   if(anda){if(anda.espera>0){anda.espera-=dt;mexe=true}else anda.t=Math.min(1,anda.t+dt/(anda.tempo||.7));const k=1-(1-anda.t)**3;cam.position.lerpVectors(anda.de,anda.para,k);orb.target.lerpVectors(anda.a,anda.alvo,k);if(anda.t===1)anda=null;mexe=true}
@@ -164,4 +169,4 @@ function passo(agora){requestAnimationFrame(passo);const dt=Math.min(.05,(agora-
   if(orb.update())mexe=true;if(vivo)pede=true;
   if(mexe||pede){pede=false;quieto=0;cam.updateMatrixWorld();desenha();aoMexer(false)}else if(quieto<4&&++quieto===4)aoMexer(true)}
 new ResizeObserver(()=>{tamanho()}).observe(palco);tamanho();requestAnimationFrame(passo);
-return {mov,aponta,monta,mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};
+return {mov,aponta,monta,montaModelos,get temModelos(){return extras.size>0},mostra,abre,realca,enquadra,numeros,acerta,desenha,est,malhas,cam,orb,render,cena}};

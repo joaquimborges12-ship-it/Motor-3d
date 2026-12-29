@@ -33,6 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .comandos>*{pointer-events:auto}
 .comandos span{font-size:15px;color:var(--tinta2)}
 .comandos.perto span{display:none}
+/* de perto, a peça pode passar por baixo dos nomes */.comandos.perto button{text-shadow:0 0 2px #fff,0 0 3px #fff,0 0 5px #fff,0 0 7px #fff}
 .comandos .principal{min-width:210px;min-height:48px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
 .vistas{display:flex;gap:26px}
 :is(.vistas,.comandos)>button:not(.principal){position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
@@ -49,6 +50,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lados::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--linha)}
 .lados span{position:absolute;bottom:12px;left:25%;transform:translateX(-50%);padding:2px 10px;background:#fff;font-weight:600}
 .lados span+span{left:75%}
+.lados small{display:block;font-size:13px;font-weight:500;color:var(--tinta2);text-align:center;white-space:nowrap}
+.lados.uma::before{display:none}
+.lados.uma span{left:50%}
+.lados [hidden]{display:none}
+/* Modelos de pastilha */
+.modelo{padding:14px 0;border-top:1px solid var(--linha)}
+.modelo h4{margin:0;font:600 17px/1.3 var(--titulo)}
+.modelo p{margin:6px 0 0}
+.modelo .outros{margin:2px 0 0}
+.modelo dl{margin-top:12px}
 .lados svg{position:absolute;inset:0;width:100%;height:100%}
 .lados line{stroke:var(--destaque);stroke-width:1.5}
 .lados circle{fill:none;stroke:var(--destaque);stroke-width:1.5}
