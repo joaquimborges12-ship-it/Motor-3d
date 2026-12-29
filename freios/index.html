@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Freios e rodas em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=000b1961"><link rel="stylesheet" href="freios.css?v=86f18431"><script>
+<link rel="stylesheet" href="../topo.css?v=000b1961"><link rel="stylesheet" href="freios.css?v=a0c10fa6"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como nas outras áreas.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=freios')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -23,9 +23,9 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </main>
 <aside id="painel" aria-live="polite"></aside>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="fila eletricas"></div></dialog>
-<script src="motos.js?v=ae6e14b9"></script><script>
+<script src="motos.js?v=a85f41e2"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=2200ab16"></script><script src="cena.js?v=70191036"></script><script src="freios.js?v=88d9bf44"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=2200ab16"></script><script src="cena.js?v=19ce626c"></script><script src="freios.js?v=94541bfc"></script>
 </body></html>

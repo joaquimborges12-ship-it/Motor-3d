@@ -26,7 +26,6 @@
   "roda-dianteira/retentores": "91251-KPH-901",
   "roda-dianteira/aro": "H4470-GCE-900",
   "roda-traseira/eixo": "42301-GFP-900",
-  "roda-traseira/rolamento-coroa": "91053-KSS-902",
   "roda-traseira/aro": "H4270-GCE-900"
  },
  "pecas": {
@@ -149,20 +148,6 @@
    },
    "porca": {
     "dado": ""
-   },
-   "rolamentos": {
-    "nome": "Rolamentos do lado direito",
-    "qtd": 2,
-    "dado": "6201",
-    "medida": "Dois 6201",
-    "texto": "Com a roda no ar, force para os lados. Se tiver folga, troque todos."
-   },
-   "rolamento-coroa": {
-    "nome": "Rolamento do lado da coroa",
-    "dado": "6301",
-    "medida": "Um 6301",
-    "limite": "Qualquer folga",
-    "texto": "É maior que os outros dois. Se tiver folga, troque os três."
    }
   }
  },

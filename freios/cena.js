@@ -135,7 +135,7 @@ function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;for(const
   for(const [n,m] of malhas){m.position.set(0,0,0);m.rotation.y=0;m.visible=!m.userData.gasta&&!m.userData.tubo&&!parte;m.material=est.realce&&!parteDe(est.realce).malhas.includes(n)?BRANCO:m.userData.cor}
   /* fundo: o que ajuda a entender o lugar, em branco transparente. O tubo do quadro também fica assim na moto inteira, para a caixa de direção aparecer */
   for(const n of parte?.fundo||(parte?[]:['r_caixa_quadro'])){const m=malhas.get(n);if(m){m.visible=true;m.material=especial(BRANCO,'fantasma')}}
-  if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id?VERMELHO:m.userData.cor}
+  if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id&&!(/* de perto, ele aparece como é, e só o número fica vermelho */p.perto&&!longe)?VERMELHO:m.userData.cor}
   moto.updateMatrixWorld(true);pede=true}
 /* duas rodas para a mesma moto: a que não foi escolhida sai da lista de malhas, e volta quando for */
 const guardadas=new Map(),versao=fora=>{mov.sai();for(const [n,m] of guardadas)malhas.set(n,m);guardadas.clear();for(const n of fora){const m=malhas.get(n);if(m){m.visible=false;malhas.delete(n);guardadas.set(n,m)}}};
@@ -156,8 +156,10 @@ const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...ma
 /* margens: o que o palco tem por cima do 3D, em pontos da tela */
 /* longe: na Direção, a vista que mostra o guidão e a roda; de perto, só a caixa */
 let longe=false;
-function enquadra({rapido=false,margens=[24,24,24,24],dir,so,ate,tudo=false}={}){longe=tudo;
-  const parte=parteDe(est.parte),W=palco.clientWidth/colunas(),H=palco.clientHeight,P=so?[...so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))),/* pontos a mais que têm de caber */...(ate||[]).map(([x,y,z])=>new V((x-678)/1000,y/1000,z/1000))]:pontos(),d=new V(...(dir||((est.modo==='troca'||est.modo==='modelos')&&par.olha)||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
+/* a peça pequena escolhida (perto): ela e um palmo em volta, no lugar em que fica com a parte aberta */
+const pertinho=()=>{const parte=parteDe(est.parte),p=est.modo==='pecas'&&parte?.pecas.find(x=>x.id===est.peca);if(!p?.perto)return null;const c=new T.Box3().setFromPoints(p.malhas.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().add(saiDe(p,n))))).getCenter(new V()),l=[];for(const x of [-1,1])for(const y of [-1,1])for(const z of [-1,1])l.push(c.clone().add(new V(x,y*.6,z).multiplyScalar(.075)));return l};
+function enquadra({rapido=false,margens=[24,24,24,24],dir,so,ate,tudo=false}={}){longe=tudo;const junto=!tudo&&pertinho();if(est.modo==='pecas')poe();
+  const parte=parteDe(est.parte),W=palco.clientWidth/colunas(),H=palco.clientHeight,P=so?[...so.flatMap(n=>amostra(malhas.get(n)).map(q=>q.clone().applyMatrix4(malhas.get(n).matrixWorld))),/* pontos a mais que têm de caber */...(ate||[]).map(([x,y,z])=>new V((x-678)/1000,y/1000,z/1000))]:junto||pontos(),d=new V(...(dir||((est.modo==='troca'||est.modo==='modelos')&&par.olha)||(so&&parte.funciona.vistaPerto)||(est.modo==='funciona'?parte.funciona.vista:parte?.vista)||VISTA)).normalize();if(!P.length||!W)return;
   const [cima,lado1,baixo,lado2]=margens,z=d.clone(),x=new V(0,1,0).cross(z).normalize(),y=z.clone().cross(x),tv=Math.tan(cam.fov*Math.PI/360),th=tv*W/H;
   /* a área livre, em -1..1 */
   const L=-1+2*lado2/W,R=1-2*lado1/W,B=-1+2*baixo/H,C=1-2*cima/H,alvo=new T.Box3().setFromPoints(P).getCenter(new V());let dist=3;
@@ -177,7 +179,7 @@ function numeros(){const parte=parteDe(est.parte);if(!parte||est.modo!=='pecas')
     /* na peça em forma de anel, melhor o lado de cima */
     const alvoX=p.numero==='borda'?x1-Math.min(18,(x1-x0)*.12):cx,l=p.numero==='borda'?[...pts].sort((a,b)=>Math.hypot(a.x-alvoX,a.y-cy)-Math.hypot(b.x-alvoX,b.y-cy)):[...pts].sort((a,b)=>Math.hypot(a.x-cx,a.y-cy)+(a.y>cy?120:0)-Math.hypot(b.x-cx,b.y-cy)-(b.y>cy?120:0));let o=l[0];
     if(Math.min(x1-x0,y1-y0)>=48)for(const k of l.slice(0,24)){raio.setFromCamera(V2.set(k.s.x,k.s.y),cam);const h=raio.intersectObjects(vis,false)[0];if(!h||ms.includes(h.object)){o=k;break}}
-    return {id:p.id,entre:p.numero==='entre',lado:p.numero==='lado',pts,todos,x0,x1,y0,y1,meio:o}}).filter(Boolean)}
+    return {id:p.id,entre:p.numero==='entre',lado:p.numero==='lado'||/* de perto, o número não tapa o furo das peças pequenas */!!parte.pecas.find(x=>x.id===est.peca)?.perto&&!longe&&Math.max(x1-x0,y1-y0)<Math.min(W,H)*.45,pts,todos,x0,x1,y0,y1,meio:o}}).filter(n=>n&&/* de perto, o que passou da tela fica sem número */n.meio.x>0&&n.meio.x<W&&n.meio.y>0&&n.meio.y<H)}
 
 /* ---------- Toque ---------- */
 function acerta(px,py){const r=tela.getBoundingClientRect(),W=r.width,H=r.height,v=new T.Vector2(),parte=parteDe(est.parte),lista=[...visiveis(),...(parte?[]:base)];
