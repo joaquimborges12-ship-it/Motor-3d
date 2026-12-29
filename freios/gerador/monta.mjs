@@ -8,11 +8,12 @@ import {frente160} from '../../carenagens/gerador/frente160.mjs';
 import {tras160} from '../../carenagens/gerador/tras160.mjs';
 import {laterais160} from '../../carenagens/gerador/laterais160.mjs';
 import {MeshoptSimplifier} from 'meshoptimizer';
-import {J,TAU,roda} from './comum.mjs';
+import {J,TAU,roda,CD,CT,alisaPista} from './comum.mjs';
 import {le} from './le.mjs';
 import {freioDianteiro} from './freio-dianteiro.mjs';
 import {relacao} from './relacao.mjs';
 import {freioTraseiro,PINO_HASTE} from './freio-traseiro.mjs';
+import {gravaPastilhas} from './pastilhas-soltas.mjs';
 import {suspensao} from './suspensao.mjs';
 import {cortes} from './corte.mjs';
 import {grava as gravaFichas} from './fichas.mjs';
@@ -25,8 +26,10 @@ for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0]
   /* ponta de trás do pedal: entra no garfo da haste, com o furo do pino (S18 22-18 e 22-43) */
   if(p[0]==='r_pedal_freio'){const [x,y]=PINO_HASTE,o=[];for(let i=0;i<=12;i++){const g=Math.PI*(.5+i/12);o.push([x+7.2*Math.cos(g),y+7.2*Math.sin(g)])}
     p[2].junta(chapa(contorno([...o,[x+12,y-7.2],[x+24,y-8.4],[x+27,y-3],[x+27,y+4],[x+24,y+8.4],[x+12,y+7.6]],3),[circulo(x,y,3.7,20)],104.6,111.2))}
-  /* de 2018 em diante a balança é preta */
-  novas.push(p[0]==='r_balanca'?[p[0],'preto',p[2],p[3]]:p)}
+  /* orelhas do lado do disco um pouco menores, para não encostar na pastilha; flange da coroa em estrela de seis pontas, como no cubo original */
+  if(p[0]==='r_cubo_tras')p[2]=p[2].move(([x,y,z])=>{const r=Math.hypot(x,y-310),k=z>27&&r>70?70/r:1;return [x*k,310+(y-310)*k,z]}).junta(chapa(contorno(Array.from({length:6},(_,i)=>[[-.13,78],[0,81],[.13,78],[.3,62],[TAU/12,57],[TAU/6-.3,62]].map(([a,r])=>{const g=.35+i/6*TAU+a;return [r*Math.cos(g),310+r*Math.sin(g)]})).flat(),2.5),[circulo(0,310,30,48),...Array.from({length:6},(_,i)=>circulo(70*Math.cos(.35+i/6*TAU),310+70*Math.sin(.35+i/6*TAU),4.1,14))],-56.5,-50));
+  novas.push(p)}
+await gravaPastilhas(antigo.chao);
 const FORA_BASE=/^r_motor_(eixo_primario|junta|retentor|bujao|arruela|oring|tb_|bi_|isolador|sensor_tem|pressao|medidor)|^r_(bateria|caixa_bat|cinta|paraf_cinta|rele|borracha_rele|fusivel|cabo_(positivo|partida|terra)|capa_terminal|chicote|regulador|paraf_reg|modulo|bobina|paraf_bob|cachimbo|caixa_fus|sensor_inc|miolo|duto_ar|flexivel|capa_manete_d|faixa_pneu|pneu|pinca|sangrador|pinos_pinca|suporte_pinca|paraf_pinca|pastilha|disco|miolo_disco|rebites_disco|paraf_disco|pinhao|placa_pinhao|coroa|paraf_coroa|corrente|emenda|cilindro_mestre|tampa_mestre|paraf_mestre)|^(placa$|lanterna_fundo|farol_lamp|farol_refl)/;
 const pneus=antigo.pecas.filter(p=>/^r_(faixa_)?pneu/.test(p.id));
 /* Pneu gasto: os gomos baixam até sobrar 1,5 mm e a banda fica reta no meio */
@@ -43,6 +46,7 @@ for(const p of base){const P=new Float32Array(p.pos),I=new Uint32Array(p.idx);an
   for(const i of r){if(!m.has(i)){m.set(i,B.pos.length/3);B.pos.push(...p.pos.slice(i*3,i*3+3));B.nor.push(...p.nor.slice(i*3,i*3+3));B.uv.push(0,0);B.ao.push(p.ao[i])}B.idx.push(m.get(i))}}
 console.log('base',base.length,'peças',antes,'->',B.idx.length/3);
 const feitas=[...novas.map(([id,mat,m,a])=>({id,mat,...acabamento(m,a)})),...pneus];
+alisaPista(feitas.find(p=>p.id==='r_disco_diant__gasta'),CD,88.6,116.5);alisaPista(feitas.find(p=>p.id==='r_disco_tras__gasta'),CT,75,107);
 /* Luz: a peça vai aparecer montada e sozinha. Vale mais a dela sozinha; a da moto montada entra pela metade para não virar mancha. */
 const gasta=/__gasta$/,semLuz=/^nunca$/,luz=async()=>{
   const m=feitas.filter(p=>!gasta.test(p.id)),q=await ocluir([...m,B],semLuz,/^(?!base$)/);
@@ -51,5 +55,5 @@ const gasta=/__gasta$/,semLuz=/^nunca$/,luz=async()=>{
 /* SO_FICHAS=1: muda só textos e movimento, sem refazer o modelo */
 if(process.env.SO_FICHAS){gravaFichas(new Set(feitas.map(p=>p.id)),{fd,ft},feitas);process.exit()}
 const [ao]=await luz(),aoB=B.ao;delete B.ao;
-empacota('bros160-freios',[...feitas,B],[...ao,aoB],antigo.chao,/^nunca$/,false,new URL('../bros160/modelo.js',import.meta.url));
+empacota('bros160-freios',[...feitas,B],[...ao,aoB],antigo.chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL('../bros160/modelo.js',import.meta.url));
 gravaFichas(new Set([...feitas.map(p=>p.id)]),{fd,ft},feitas);

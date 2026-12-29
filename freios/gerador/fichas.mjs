@@ -6,6 +6,7 @@ import vm from 'vm';
 import {linhaDoMeio,CD,CT,PIN,PASSO,ELOS,DC,DP,F,fd,fn,cima,T1,Q,er,es,lm,dg,DZ,CZ} from './comum.mjs';
 import {AM,AMC} from './suspensao.mjs';
 import {PINO_HASTE} from './freio-traseiro.mjs';
+import {LISTA} from './pastilhas-soltas.mjs';
 import {ANG} from './corte.mjs';
 import {G} from '../../carenagens/gerador/resto.mjs';
 const w={};vm.runInNewContext(readFileSync(new URL('../../carenagens/modelos.js',import.meta.url),'utf8'),{window:w,document:{}});
@@ -24,8 +25,8 @@ const MD=[430,-560,-500],m=(...l)=>v([MD,1],...l),PC=-430;
 const freioD={id:'freio_dianteiro',nome:'Freio dianteiro',resumo:'Disco, pastilhas, pinça de três êmbolos e cilindro mestre',olha:[.75,.28,-.65],aviso:SEGURO,pecas:[
  p('paraf_disco','Parafusos do disco','paraf_disco_diant',z(-70),1,{qtd:5,cod:'paraf_disco',aperto:'20 N.m, parafuso novo',fonte:M25('1-15'),texto:'Prendem o disco no cubo. São pré-revestidos com trava: tirou, monte novos.'}),
  p('disco','Disco de freio','disco_diant miolo_disco_diant',z(0),20,{qtd:1,cod:'disco_dianteiro',medida:'Espessura de 3,8 a 4,2 mm',limite:'3,5 mm de espessura; empeno de 0,30 mm',fonte:M25('1-11'),texto:'Gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.'}),
- p('pastilha_dentro','Pastilha de dentro','pastilha_chapa2 pastilha_massa2',z(260),19,{qtd:1,cod:'pastilhas',limite:'Ranhura de desgaste',fonte:'Manual do proprietário Honda NXR 160 Bros 2020, página 62',texto:'Fica do lado da roda. Quem aperta esta é o corpo da pinça, que corre nos pinos. O código é do jogo com as duas.'}),
- p('pastilha_fora','Pastilha de fora','pastilha_chapa1 pastilha_massa1',z(-175),18,{qtd:1,cod:'pastilhas',limite:'Ranhura de desgaste',fonte:'Manual do proprietário Honda NXR 160 Bros 2020, página 62',texto:'Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.'}),
+ p('pastilha_dentro','Pastilha de dentro','pastilha_chapa2 pastilha_massa2',z(260),19,{qtd:1,cod:'pastilhas',limite:'Ranhura de desgaste',fonte:'Manual do proprietário Honda NXR 160 Bros 2020, página 62',texto:'Termina em garfo, que encaixa no guia de cima. Quem aperta esta é o corpo da pinça, que corre nos pinos. O código é do jogo com as duas.'}),
+ p('pastilha_fora','Pastilha de fora','pastilha_chapa1 pastilha_massa1',z(-175),18,{qtd:1,cod:'pastilhas',limite:'Ranhura de desgaste',fonte:'Manual do proprietário Honda NXR 160 Bros 2020, página 62',texto:'Termina em ponta, sem garfo. Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.'}),
  p('mola_pastilha','Mola das pastilhas','mola_pastilha',v([z(-150),1],[er,45],[Y,70]),17,{qtd:1,texto:'Chapinha que segura as pastilhas no lugar e não deixa elas baterem.'}),
  p('suporte_pinca','Suporte da pinça','suporte_pinca',z(-235),16,{qtd:1,cod:'suporte_pinca',texto:'Fica preso na bengala. Tem dois pinos, e a pinça corre neles.'}),
  p('paraf_pinca','Parafusos da pinça','paraf_pinca_diant',z(-275),3,{qtd:2,aperto:'30 N.m, parafuso novo',fonte:S18+'22-55',texto:'Prendem a pinça na bengala esquerda. O manual manda montar com parafusos novos.'}),
@@ -55,7 +56,7 @@ const freioD={id:'freio_dianteiro',nome:'Freio dianteiro',resumo:'Disco, pastilh
 ]};
 
 /* ================= Freio traseiro ================= */
-const MT=[-250,60,650],t=(...l)=>v([MT,1],...l),PT=470,sobe=[.2195,.9756,0],MP=[-190,150,420],pv=(...l)=>v([MP,1],...l),ei=[Math.cos(.78),Math.sin(.78),0];
+const MT=[-250,60,650],t=(...l)=>v([MT,1],...l),PT=470,sobe=[.2195,.9756,0],MP=[-190,150,420],pv=(...l)=>v([MP,1],...l),ei=[Math.cos(.693),Math.sin(.693),0];
 const freioT={id:'freio_traseiro',nome:'Freio traseiro',resumo:'Disco, pastilhas, pinça, cilindro mestre e a válvula do CBS',olha:[-.75,.28,.65],aviso:SEGURO,pecas:[
  p('paraf_disco','Parafusos do disco','paraf_disco_tras',z(60),1,{qtd:4,cod:'paraf_disco_traseiro',aperto:'42 N.m, parafuso novo',fonte:M25('1-15'),texto:'Prendem o disco no cubo. Tirou, monte novos.'}),
  p('disco','Disco de freio','disco_tras miolo_disco_tras',z(0),20,{qtd:1,cod:'disco_traseiro',medida:'Espessura de 3,75 a 4,25 mm',limite:'3,5 mm de espessura; empeno de 0,30 mm',fonte:M25('1-11'),texto:'Fica no lado direito da roda de trás.'}),
@@ -67,7 +68,7 @@ const freioT={id:'freio_traseiro',nome:'Freio traseiro',resumo:'Disco, pastilhas
  p('guarda_po','Retentor de pó','guarda_po_embolo_tras',z(362),14,{qtd:1,texto:'Não deixa barro e água chegarem no êmbolo.'}),
  p('vedador','Retentor do êmbolo','vedador_embolo_tras',z(392),13,{qtd:1,texto:'Segura a pressão e puxa o êmbolo de volta. Desmontou, monte novo.'}),
  p('pinca','Pinça','pinca_tras',z(PT),12,{qtd:1,cod:'pinca_traseira',outros:'caliper, cáliper',medida:'Cilindro de 32,030 a 32,080 mm',fonte:S18+'22-6',texto:'Também é deslizante, como a da frente.'}),
- p('coifa_pinca','Coifas dos pinos','pinos_pinca_tras',v([z(PT+30),1],[ei,40]),11,{qtd:2,texto:'Guardam a graxa dos pinos onde a pinça corre.'}),
+ p('coifa_pinca','Coifas dos pinos','pinos_pinca_tras',z(PT+38),11,{qtd:2,texto:'Guardam a graxa dos pinos onde a pinça corre.'}),
  p('pino_pastilha','Pino das pastilhas','pino_pastilha_tras tampao_pino_tras',{pino_pastilha_tras:z(PT+75),tampao_pino_tras:z(PT+105)},2,{qtd:1,aperto:'17 N.m',fonte:M25('1-16'),texto:'Segura as duas pastilhas. Por fora vai um tampão.'}),
  p('sangrador','Sangrador','sangrador_tras tampa_sangrador_tras',{sangrador_tras:v([z(PT),1],[[-.287,.958,0],32]),tampa_sangrador_tras:v([z(PT),1],[[-.287,.958,0],58])},9,{qtd:1,aperto:'5,4 N.m',fonte:S18+'22-51 e 22-52',texto:'Por ele sai o ar da linha de trás.'}),
  p('paraf_oco_pinca','Parafuso de óleo da pinça','paraf_oco_pinca_tras arruela_oco_pinca_tras',{paraf_oco_pinca_tras:z(PT+60),arruela_oco_pinca_tras:z(PT+32)},4,{qtd:1,aperto:'34 N.m',outros:'parafuso banjo, parafuso oco',fonte:S18+'22-54 e 22-57',texto:'Prende a mangueira na pinça. As duas arruelas são sempre novas.'}),
@@ -203,6 +204,6 @@ export function grava(tem,{fd:D,ft:T},feitas){
     aciona:{manete:['dianteiro'],pedal:['traseiro','dianteiro']},vidro:R('pinca_diant pinca_tras cilindro_mestre mestre_tras'),
     fluido:{manete:[r2([...D.cam1].reverse())],pedal:[r2(T.camMP),r2(T.camPC),r2([...T.camTubo,...[...D.cam2].reverse()])]}},
    corte:{angulos:ANG,corta:L(/^r_((pneu|faixa_pneu|aro|camara|fita|cubo|rolamento|retentor|espacador)_(diant|tras)|rolamento_tampa)/),faces:[...tem].filter(k=>/__corte$/.test(k))}};
-  writeFileSync(new URL('../bros160/pecas.json',import.meta.url),JSON.stringify({moto:'Bros 160 ESDD com CBS, de 2018 em diante',aviso_anos:'De 2015 a 2017 não havia CBS: a pinça e as pastilhas da frente podem ser outras. A versão ESD tem tambor atrás. Confira sempre no balcão.',partes,movimento,troca},null,1));
+  writeFileSync(new URL('../bros160/pecas.json',import.meta.url),JSON.stringify({moto:'Bros 160 ESDD com CBS, de 2018 em diante',aviso_anos:'De 2015 a 2017 não havia CBS: as pastilhas da frente são outras e a pinça pode ser outra. A versão ESD tem tambor atrás. Confira sempre no balcão.',partes,movimento,troca,pastilhas:LISTA},null,1));
   console.log('fichas',partes.map(q=>q.id+' '+q.pecas.length).join(', '));
 }

@@ -32,6 +32,21 @@ export function suspensao(){
     ad('paraf_fundo_bengala','zinco',J(torno(em(T1+346),fd,[[0,-28],[4,-28],[4,1],[7.4,1],[7.4,8],[6.8,8.8],[4,8.8],[4,3],[0,3]],24)));
     ad('arruela_fundo_bengala','polido',anel(em(T1+346.6),fd,4.2,7.6,-.7,.7,.2,28))}
   /* ---------- Amortecedor de trás ---------- */
+  /* Balança: braços retangulares, janela aberta entre o tubo do eixo e a travessa, e as cantoneiras soldadas, como na peça original */
+  {const pl=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]}),pv=G(835,937,106),m=J(),ras=contorno([[-20,302],[-12,301],[16,306],[20,312],[16,319],[-14,314],[-21,309]],4);
+    const ba=pl([[374,998.5,1],[480,979.6],[600,958.3],[760,929.8],[812,920.5],[832,926],[836,946],[822,960],[760,969.8],[640,992],[520,1014.2],[383,1039.5,1]],100);
+    for(const s of LD){const z=(a,b)=>s>0?[a,b]:[-b,-a];m.junta(placa(ba,...z(73,96),{ch:3.5})).junta(chapa(ba.map(p=>[230+(p[0]-230)*.985,360+(p[1]-360)*.955]),[ras],...z(95.8,97.4)));
+      /* cantoneiras: abrem da travessa para o braço, dos dois lados */
+      const deita=q=>q.move(([x,zz,y])=>[x,y+(x-360)*.176,zz*s]);
+      for(const y of [366,397]){m.junta(deita(placa([[334,40,1],[334,77,1],[286,77,1],[300,62]].map(p=>p),y,y+3,{ch:.6}))).junta(deita(placa([[386,40,1],[400,58],[446,77,1],[386,77,1]],y,y+3,{ch:.6})))}}
+    m.junta(anel([pv[0],pv[1],0],Zd,15.2,23,-82,82,1.2,40));
+    /* travessa: caixa oca com a boca virada para o amortecedor */
+    const inc=q=>q.move(p=>[p[0],p[1]+(p[0]-360)*.176,p[2]]);
+    m.junta(inc(placa([[332,362,1],[388,362,1],[388,366,1],[332,366,1]],-76,76,{ch:1}))).junta(inc(placa([[332,362,1],[336,362,1],[336,400,1],[332,400,1]],-76,76,{ch:1}))).junta(inc(placa([[384,362,1],[388,362,1],[388,392,1],[384,392,1]],-76,76,{ch:1})));
+    for(const s of LD)m.junta(inc(placa([[332,396,1],[388,396,1],[388,400,1],[332,400,1]],s>0?26:-76,s>0?76:-26,{ch:1}))).junta(placa(contorno([[352,362],[372,366],[388,392],[391,410],[400,416.5],[412,412],[417,400],[414,376]],4),s>0?19:-25,s>0?25:-19,{ch:1.2}));
+    m.junta(torno([...G(493,1001,97).slice(0,2),97],Zd,[[15,-1],[14,1.4],[9,2.4],[8,1.2],[0,1.2]],26));
+    add('balanca','preto',m,36);
+    add('balanca_rasgo','preto',J(chapa(ras,[],95.95,96.3),chapa(ras.map(p=>[p[0],p[1]]),[],-96.3,-95.95)),36)}
   const A=AM,B=AMC,d=uni(sub(B,A)),T=Math.hypot(B[0]-A[0],B[1]-A[1]),x=[-d[1],d[0],0];
   add('amortecedor','fundido',J(anel(A,Zd,12.1,19,-17,17,1,36),torno(A,d,[[0,12],[13,14],[14,26],[12,30],[29,33],[30.5,36],[30.5,41],[27,43],[10,44],[8,46],[0,46]],40)),36);
   add('haste_amortecedor','cromado',cil(soma(A,d,44),soma(A,d,T-76),6,28));

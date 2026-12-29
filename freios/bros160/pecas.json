@@ -1,6 +1,6 @@
 {
  "moto": "Bros 160 ESDD com CBS, de 2018 em diante",
- "aviso_anos": "De 2015 a 2017 não havia CBS: a pinça e as pastilhas da frente podem ser outras. A versão ESD tem tambor atrás. Confira sempre no balcão.",
+ "aviso_anos": "De 2015 a 2017 não havia CBS: as pastilhas da frente são outras e a pinça pode ser outra. A versão ESD tem tambor atrás. Confira sempre no balcão.",
  "partes": [
   {
    "id": "freio_dianteiro",
@@ -67,7 +67,7 @@
      "qtd": 1,
      "limite": "Ranhura de desgaste",
      "fonte": "Manual do proprietário Honda NXR 160 Bros 2020, página 62",
-     "texto": "Fica do lado da roda. Quem aperta esta é o corpo da pinça, que corre nos pinos. O código é do jogo com as duas.",
+     "texto": "Termina em garfo, que encaixa no guia de cima. Quem aperta esta é o corpo da pinça, que corre nos pinos. O código é do jogo com as duas.",
      "codigo": "06455-KRE-K01"
     },
     {
@@ -86,7 +86,7 @@
      "qtd": 1,
      "limite": "Ranhura de desgaste",
      "fonte": "Manual do proprietário Honda NXR 160 Bros 2020, página 62",
-     "texto": "Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.",
+     "texto": "Termina em ponta, sem garfo. Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.",
      "codigo": "06455-KRE-K01"
     },
     {
@@ -367,118 +367,118 @@
        182.4
       ],
       [
-       927.2,
-       1159.5,
-       170.4
+       927,
+       1159.4,
+       170.6
       ],
       [
-       958.3,
-       1181,
-       130.6
+       958,
+       1180.7,
+       131.1
       ],
       [
-       982.6,
-       1202.2,
-       86.2
+       982.2,
+       1201.9,
+       87.1
       ],
       [
-       997.1,
-       1212.7,
-       34.3
+       996.8,
+       1212.6,
+       35.6
       ],
       [
-       1005,
-       1209.7,
-       -19.7
+       1004.9,
+       1210.2,
+       -18.1
       ],
       [
        1006.2,
-       1186.1,
-       -69
+       1187.1,
+       -67.2
       ],
       [
        1006,
-       1142.9,
-       -102.1
+       1145.9,
+       -102.6
       ],
       [
-       1004.4,
-       1090.6,
-       -118.8
+       1004.6,
+       1095.4,
+       -123.3
       ],
       [
-       996.7,
-       1036.7,
-       -125.6
+       997.7,
+       1042.1,
+       -132
       ],
       [
-       990.5,
-       982.1,
-       -127.4
+       990.7,
+       987.9,
+       -133.7
       ],
       [
-       998.4,
-       927.8,
-       -129.2
+       996.8,
+       933.7,
+       -133.8
       ],
       [
-       1016.4,
-       875.9,
-       -130
+       1014,
+       881.9,
+       -131.7
       ],
       [
-       1036.6,
-       824.7,
-       -129.9
+       1034.1,
+       831.1,
+       -129.8
       ],
       [
-       1058.7,
-       774.3,
-       -128.9
+       1055.7,
+       780.9,
+       -128.6
       ],
       [
-       1081.5,
-       724.2,
-       -127.6
+       1078.4,
+       731.1,
+       -127.5
       ],
       [
-       1103.7,
-       673.9,
-       -126
+       1100.7,
+       681.2,
+       -126.2
       ],
       [
-       1122.3,
-       622.1,
-       -124.2
+       1119.8,
+       630,
+       -124.6
       ],
       [
-       1138.9,
-       569.9,
-       -120.1
+       1136.3,
+       577.9,
+       -121.2
       ],
       [
-       1156,
-       518,
-       -113.1
+       1153.7,
+       526.5,
+       -115.2
       ],
       [
-       1173.5,
-       466,
-       -109
+       1168.8,
+       474.7,
+       -106.2
       ],
       [
-       1191.1,
-       414,
-       -105.5
+       1182.8,
+       422.8,
+       -95.7
       ],
       [
-       1208.6,
-       362,
-       -102.2
+       1197.2,
+       371,
+       -86.2
       ],
       [
-       1223.2,
-       309.2,
+       1219.8,
+       327.9,
        -97.4
       ]
      ],
@@ -513,117 +513,117 @@
       ],
       [
        933.9,
-       927.9,
-       49
+       927.7,
+       48.9
       ],
       [
-       925.5,
-       995.7,
-       66.2
+       925.8,
+       995.3,
+       66.1
       ],
       [
-       900.6,
-       1053.8,
-       98.5
+       900.5,
+       1053.2,
+       98
       ],
       [
-       883.8,
-       1107.4,
-       141.6
+       873.8,
+       1106.8,
+       135.2
       ],
       [
-       907.5,
-       1164.5,
-       161.7
+       900.1,
+       1161.8,
+       160.2
       ],
       [
-       952,
-       1199,
-       120.2
+       948.9,
+       1196,
+       125.6
       ],
       [
-       979.6,
-       1220.9,
-       59.1
+       977.7,
+       1219.5,
+       65.9
       ],
       [
-       992,
-       1223.9,
-       -10.3
+       991.1,
+       1225.2,
+       -3.1
       ],
       [
-       994.2,
-       1193.2,
-       -73.4
+       994.3,
+       1197.9,
+       -67.4
       ],
       [
-       993.1,
-       1132.6,
+       993.4,
+       1141.3,
        -108.8
       ],
       [
-       988.3,
-       1063.4,
-       -123.5
+       989.6,
+       1073.6,
+       -128.6
       ],
       [
-       979.3,
-       993.1,
-       -127
+       980.1,
+       1003.7,
+       -133.5
       ],
       [
-       986.5,
-       922.8,
+       983.9,
+       933.3,
+       -134
+      ],
+      [
+       1006.2,
+       866.2,
+       -131.3
+      ],
+      [
+       1032.8,
+       800.6,
        -129.2
       ],
       [
-       1010.3,
-       855.9,
-       -130.1
-      ],
-      [
-       1037.3,
-       790.2,
-       -129.4
-      ],
-      [
-       1066.7,
-       725.5,
+       1061.9,
+       736.1,
        -127.7
       ],
       [
-       1095.1,
-       660.4,
-       -125.8
+       1090.7,
+       671.4,
+       -126.1
       ],
       [
-       1117.7,
-       593.1,
-       -123.1
+       1114.6,
+       604.8,
+       -123.9
       ],
       [
-       1138.4,
-       525.4,
-       -117.4
+       1131.7,
+       536.4,
+       -117.9
       ],
       [
-       1158.3,
-       457.9,
+       1149.3,
+       468.6,
        -107.7
       ],
       [
-       1177.7,
-       390.6,
-       -95.8
+       1171.3,
+       402.5,
+       -94.8
       ],
       [
-       1197.7,
-       323.3,
-       -84.5
+       1194.7,
+       336.8,
+       -82.6
       ],
       [
-       1227,
-       271.3,
+       1226.9,
+       288.6,
        -97.4
       ]
      ],
@@ -1035,9 +1035,9 @@
       "r_pinos_pinca_tras"
      ],
      "sai": [
-      28.4,
-      28.1,
-      500
+      0,
+      0,
+      508
      ],
      "ordem": 11,
      "qtd": 2,
@@ -1094,6 +1094,32 @@
      "texto": "Por ele sai o ar da linha de trás."
     },
     {
+     "id": "paraf_oco_pinca",
+     "nome": "Parafuso de óleo da pinça",
+     "malhas": [
+      "r_paraf_oco_pinca_tras",
+      "r_arruela_oco_pinca_tras"
+     ],
+     "sai": {
+      "r_paraf_oco_pinca_tras": [
+       0,
+       0,
+       530
+      ],
+      "r_arruela_oco_pinca_tras": [
+       0,
+       0,
+       502
+      ]
+     },
+     "ordem": 4,
+     "qtd": 1,
+     "aperto": "34 N.m",
+     "outros": "parafuso banjo, parafuso oco",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-54 e 22-57",
+     "texto": "Prende a mangueira na pinça. As duas arruelas são sempre novas."
+    },
+    {
      "id": "paraf_oco",
      "nome": "Parafusos de óleo",
      "malhas": [
@@ -1106,12 +1132,12 @@
       0
      ],
      "ordem": 4,
-     "qtd": 4,
+     "qtd": 3,
      "mostra": "montado",
      "aperto": "34 N.m",
      "outros": "parafuso banjo, parafuso oco",
      "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-54 e 22-57",
-     "texto": "Prendem as mangueiras na pinça, no cilindro mestre e na PCV. As arruelas são sempre novas."
+     "texto": "Prendem as mangueiras no cilindro mestre e na PCV. As arruelas são sempre novas."
     },
     {
      "id": "flexivel",
@@ -1138,119 +1164,119 @@
        90
       ],
       [
-       366,
-       471.2,
-       91.2
+       365.3,
+       469.8,
+       91.4
       ],
       [
-       359.2,
-       459.6,
-       92.6
+       357.4,
+       457.1,
+       93
       ],
       [
-       350.1,
-       449.8,
-       94.4
+       346.4,
+       447.1,
+       95.3
       ],
       [
-       338.9,
-       442.5,
-       96.8
+       333.7,
+       439.3,
+       97.8
       ],
       [
-       327.7,
-       435.2,
-       98.8
+       321.6,
+       430.4,
+       99.6
       ],
       [
-       317.3,
-       426.6,
-       100.1
+       310.4,
+       420.3,
+       100.9
       ],
       [
-       307.3,
-       417.5,
-       101.2
+       299,
+       410.4,
+       102
       ],
       [
-       297,
-       408.8,
-       102.1
-      ],
-      [
-       285.9,
-       401.1,
+       286.7,
+       401.6,
        102.8
       ],
       [
-       273.6,
-       395.5,
+       273,
+       395.3,
        103.3
       ],
       [
-       260.5,
-       391.7,
+       258.5,
+       391.2,
        103.5
       ],
       [
-       247.3,
-       388.9,
-       103.5
+       243.6,
+       388.3,
+       103.4
       ],
       [
-       233.9,
-       386.5,
-       103.3
+       228.8,
+       385.6,
+       103.1
       ],
       [
-       220.6,
-       383.9,
-       102.7
+       214,
+       382.5,
+       102.3
       ],
       [
-       207.3,
-       381.6,
-       101.7
+       199.2,
+       379.8,
+       100.9
       ],
       [
-       194,
-       379.6,
-       100.3
+       184.2,
+       378.1,
+       99.4
       ],
       [
-       180.6,
-       377.9,
-       99.1
-      ],
-      [
-       167.2,
-       376,
+       169.2,
+       377,
        98.3
       ],
       [
-       153.8,
-       374.3,
-       97.7
+       154.1,
+       376,
+       97.5
       ],
       [
-       140.3,
-       373.4,
-       96.9
+       139,
+       375.2,
+       96.7
       ],
       [
-       126.9,
-       374.4,
-       95.4
+       123.9,
+       374.8,
+       95.7
       ],
       [
-       113.8,
-       377.3,
-       93.3
+       108.9,
+       375.5,
+       94.3
       ],
       [
-       100.9,
-       380.8,
-       91
+       94.7,
+       379.5,
+       91.7
+      ],
+      [
+       85.4,
+       390,
+       86.6
+      ],
+      [
+       79.5,
+       402.8,
+       81
       ]
      ],
      "raio": 5,
@@ -3522,12 +3548,15 @@
     "r_pneu_tras",
     "r_faixa_pneu_tras_d",
     "r_faixa_pneu_tras_e",
+    "r_suporte_pinca_tras",
     "r_embolo_pinca_tras",
     "r_pastilha_tras_chapa1",
     "r_pastilha_tras_massa1",
     "r_pastilha_tras_chapa2",
     "r_pastilha_tras_massa2",
     "r_presilha_tras",
+    "r_balanca",
+    "r_balanca_rasgo",
     "r_colar_tras_d",
     "r_colar_tras_e",
     "r_eixo_tras",
@@ -3539,8 +3568,6 @@
     "r_paraf_guia_corrente",
     "r_deslizador",
     "r_paraf_deslizador",
-    "r_balanca",
-    "r_balanca_rasgo",
     "r_bucha_balanca",
     "r_rolamento_balanca_d",
     "r_vedador_balanca_d",
@@ -3556,7 +3583,6 @@
     "r_vedador_amortecedor1",
     "r_vedador_amortecedor2",
     "r_paraf_amort_baixo",
-    "r_suporte_pinca_tras",
     "r_pinca_tras",
     "r_vedador_embolo_tras",
     "r_guarda_po_embolo_tras",
@@ -3565,7 +3591,9 @@
     "r_tampao_pino_tras",
     "r_pinos_pinca_tras",
     "r_sangrador_tras",
-    "r_tampa_sangrador_tras"
+    "r_tampa_sangrador_tras",
+    "r_paraf_oco_pinca_tras",
+    "r_arruela_oco_pinca_tras"
    ],
    "amortecedor_baixo": [
     "r_amortecedor",
@@ -3628,7 +3656,9 @@
     "r_tampao_pino_tras",
     "r_pinos_pinca_tras",
     "r_sangrador_tras",
-    "r_tampa_sangrador_tras"
+    "r_tampa_sangrador_tras",
+    "r_paraf_oco_pinca_tras",
+    "r_arruela_oco_pinca_tras"
    ]
   },
   "bengala": {
@@ -3835,12 +3865,12 @@
       [
        1004,
        1085,
-       -120
+       -126
       ],
       [
        991.3,
        963.9,
-       -128
+       -134
       ],
       [
        1031.1,
@@ -3863,13 +3893,13 @@
        -112
       ],
       [
-       1214.5,
-       344,
-       -100.9
+       1201.8,
+       356.2,
+       -84.3
       ],
       [
-       1223.2,
-       309.2,
+       1219.8,
+       327.9,
        -97.4
       ]
      ]
@@ -3944,14 +3974,14 @@
        99
       ],
       [
-       135.7,
-       373.5,
-       96.5
+       101.2,
+       376.8,
+       93.3
       ],
       [
-       100.9,
-       380.8,
-       91
+       79.5,
+       402.8,
+       81
       ]
      ],
      [
@@ -4021,14 +4051,14 @@
        96
       ],
       [
-       884,
+       874,
        1105,
-       140
+       134
       ],
       [
-       893,
+       887,
        1150,
-       164
+       160
       ],
       [
        932,
@@ -4053,12 +4083,12 @@
       [
        991,
        1088,
-       -120
+       -126
       ],
       [
        979.7,
        958.1,
-       -128
+       -134
       ],
       [
        1019.4,
@@ -4076,18 +4106,18 @@
        -122
       ],
       [
-       1150.5,
-       484.7,
-       -112
+       1145.1,
+       482.1,
+       -110
       ],
       [
-       1206.6,
-       296.2,
-       -81.3
+       1204.9,
+       310.4,
+       -79.1
       ],
       [
-       1227,
-       271.3,
+       1226.9,
+       288.6,
        -97.4
       ]
      ]
@@ -4442,6 +4472,113 @@
    "cliente": "Traseira muito mole, balançando ou batendo.",
    "junto": [],
    "fonte": "Manual de serviços Honda, parte Básico, página 2-30 e 4-33"
+  }
+ ],
+ "pastilhas": [
+  {
+   "id": "cbs",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira, moto com CBS",
+   "versao": "ESDD com CBS, pinça de três êmbolos",
+   "anos": "2018 a 2026",
+   "codigos": [
+    {
+     "codigo": "06455-KRE-K01",
+     "anos": "2018 a 2021"
+    },
+    {
+     "codigo": "06455-KRE-K02",
+     "anos": "2022 a 2026"
+    }
+   ],
+   "medida": "Com garfo: 101,7 x 43,6 mm. Com ponta: 98,7 x 43,6 mm. Espessura nova de 7,6 mm",
+   "diferenca": "As duas do jogo são diferentes: uma termina em garfo e a outra em ponta. A da CG 160 com CBS parece igual, mas é espelhada e não serve.",
+   "paralelas": "Cobreq N-1886, Diafrag DFP-20905",
+   "fonte": "Desenho com medidas da loja Havanna Moto Parts. Códigos: catálogo de peças Honda até 2021; lojas Pernambuco e Endomoto de 2022 em diante",
+   "montada": true,
+   "malhas": {
+    "dentro": {
+     "lona": "r_cbs_dentro_lona",
+     "chapa": "r_cbs_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_cbs_fora_lona",
+     "chapa": "r_cbs_fora_chapa"
+    }
+   }
+  },
+  {
+   "id": "sem_cbs",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira, moto sem CBS",
+   "versao": "ESD e ESDD sem CBS",
+   "anos": "2015 a 2017",
+   "codigos": [
+    {
+     "codigo": "06455-KHA-942",
+     "anos": "2015 a 2017"
+    }
+   ],
+   "medida": "94 x 34 mm. Espessura nova de 7,5 mm",
+   "diferenca": "É menor, não tem garfo e a ponta é uma lingueta reta. Não serve na moto com CBS.",
+   "paralelas": "Cobreq N-917, Diafrag DFP-20801",
+   "fonte": "Desenho com medidas da loja Havanna Moto Parts. Código: catálogo de peças Honda",
+   "montada": false,
+   "malhas": {
+    "dentro": {
+     "lona": "r_sem_cbs_dentro_lona",
+     "chapa": "r_sem_cbs_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_sem_cbs_fora_lona",
+     "chapa": "r_sem_cbs_fora_chapa"
+    }
+   }
+  },
+  {
+   "id": "abs",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira, moto com ABS",
+   "versao": "ABS, pinça de dois êmbolos",
+   "anos": "2025 a 2026",
+   "codigos": [],
+   "medida": "",
+   "diferenca": "A pinça é outra, de dois êmbolos. No desenho do manual a pastilha tem o mesmo contorno da CBS, mas o código não foi confirmado. Confira pelo chassi antes de vender.",
+   "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-30",
+   "montada": false,
+   "igual": "cbs"
+  },
+  {
+   "id": "traseira",
+   "parte": "freio_traseiro",
+   "nome": "Traseira, moto com disco atrás",
+   "versao": "ESDD, com ou sem CBS",
+   "anos": "2016 a 2026",
+   "codigos": [
+    {
+     "codigo": "06435-KRE-G31",
+     "anos": "2016 a 2021"
+    },
+    {
+     "codigo": "06435-KRE-G32",
+     "anos": "2022 a 2026"
+    }
+   ],
+   "medida": "88,1 x 40,1 mm. Espessura nova de 10,1 mm",
+   "diferenca": "É mais grossa que a da frente, e as duas do jogo são espelhadas. A versão ESD tem tambor atrás e usa sapata.",
+   "paralelas": "Cobreq N-1840, Diafrag DFP-20888",
+   "fonte": "Desenho com medidas da loja Havanna Moto Parts. Códigos: catálogo de peças Honda até 2021; lojas Pernambuco e Endomoto de 2022 em diante",
+   "montada": true,
+   "malhas": {
+    "dentro": {
+     "lona": "r_traseira_dentro_lona",
+     "chapa": "r_traseira_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_traseira_fora_lona",
+     "chapa": "r_traseira_fora_chapa"
+    }
+   }
   }
  ]
 }

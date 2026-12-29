@@ -28,12 +28,16 @@ export const oring=(o,d,r,s=1.1,n=48)=>torno(o,d,Array.from({length:11},(_,i)=>[
 export const plaquinha=(pts,passo,z0,z1,ch=1)=>placa(contorno(pts,passo),z0,z1,{ch});
 /* Pista gasta do disco: funda, com riscos em volta e os furos abertos. zc = meio do disco */
 export function pistaGasta(c,ri,ro,furos,zc){
-  const m=new Malha(),pts=[],h=[],n=26,N=120;for(let i=0;i<=n;i++){const r=ri+(ro-ri)*i/n;for(const [x,y] of circulo(c[0],c[1],r,N,i%2*TAU/N/2)){if(furos.some(f=>dentro([x,y],f)))continue;pts.push([x,y]);h.push(1.4+.32*Math.sin(i*2.4))}}
-  for(const f of furos)for(const p of f){pts.push(p);h.push(1.3)}
+  /* cinco sulcos largos em volta: seis anéis de pontos em cada um */
+  const m=new Malha(),pts=[],h=[],n=30,N=200;for(let i=0;i<=n;i++){const r=ri+(ro-ri)*i/n;for(const [x,y] of circulo(c[0],c[1],r,N)){if(furos.some(f=>dentro([x,y],f)||f.some(q=>Math.hypot(q[0]-x,q[1]-y)<.7)))continue;pts.push([x,y]);h.push(1.3+.34*Math.cos(i/6*TAU))}}
+  for(const f of furos)for(const p of f){pts.push(p);const r=Math.hypot(p[0]-c[0],p[1]-c[1]);h.push(1.3+.34*Math.cos((r-ri)/(ro-ri)*n/6*TAU))}
   const T=Delaunator.from(pts).triangles,o=pts.length;for(const s of [1,-1])pts.forEach((p,i)=>m.ponto([p[0],p[1],zc+s*h[i]]));
   for(let i=0;i<T.length;i+=3){const t=[T[i],T[i+1],T[i+2]],g=[0,1].map(e=>t.reduce((a,k)=>a+pts[k][e],0)/3),r=Math.hypot(g[0]-c[0],g[1]-c[1]);if(r<ri*.999||furos.some(f=>dentro(g,f)))continue;m.t.push([t[0],t[2],t[1]],t.map(k=>k+o))}
-  for(const f of furos){const b=f.map(p=>m.ponto([p[0],p[1],zc+1.3])),d=f.map(p=>m.ponto([p[0],p[1],zc-1.3]));f.forEach((_,i)=>{const j=(i+1)%f.length;m.t.push([b[i],b[j],d[j]],[b[i],d[j],d[i]])})}
+  for(const f of furos){const H=p=>1.3+.34*Math.cos((Math.hypot(p[0]-c[0],p[1]-c[1])-ri)/(ro-ri)*n/6*TAU),b=f.map(p=>m.ponto([p[0],p[1],zc+H(p)])),d=f.map(p=>m.ponto([p[0],p[1],zc-H(p)]));f.forEach((_,i)=>{const j=(i+1)%f.length;m.t.push([b[i],b[j],d[j]],[b[i],d[j],d[i]])})}
   return m}
 /* Pontos da linha do meio de uma mangueira, do começo ao fim */
 export function linhaDoMeio(p,n=24){const c=[];for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],d=p[i+1],e=p[i+2]||d;for(let j=0;j<12;j++){const t=j/12,t2=t*t,t3=t2*t;c.push([0,1,2].map(k=>.5*(2*b[k]+(d[k]-a[k])*t+(2*a[k]-5*b[k]+4*d[k]-e[k])*t2+(3*b[k]-a[k]-3*d[k]+e[k])*t3)))}}c.push(p.at(-1));
   const ac=[0];for(let i=1;i<c.length;i++)ac.push(ac[i-1]+Math.hypot(...c[i].map((x,k)=>x-c[i-1][k])));return Array.from({length:n},(_,q)=>{const d=q/(n-1)*ac.at(-1);let i=0;while(i<ac.length-2&&ac[i+1]<d)i++;const t=(d-ac[i])/((ac[i+1]-ac[i])||1);return c[i].map((x,k)=>Math.round((x+(c[i+1][k]-x)*t)*10)/10)})}
+
+/* Normais certas da pista gasta: seguem a onda dos sulcos, sem depender dos triângulos */
+export function alisaPista(p,c,ri,ro){const w=5*TAU/(ro-ri);for(let i=0;i<p.pos.length;i+=3){const x=p.pos[i]-c[0],y=p.pos[i+1]-c[1],r=Math.hypot(x,y),z=p.nor[i+2];if(Math.abs(z)<.7||r<ri+.3||r>ro-.3)continue;const k=.34*w*Math.sin(w*(r-ri)),n=Math.hypot(k,1);p.nor[i]=k*x/r/n;p.nor[i+1]=k*y/r/n;p.nor[i+2]=Math.sign(z)/n}}

@@ -2,7 +2,9 @@
 // Divisão das peças: desenho 22-56 do suplemento. Formas de fora: fotos 22-50, 22-53 e 22-55. Folgas de dentro: aproximadas.
 import {tubo,cil,torno,placa,caixa,contorno,chapa,circulo,parafuso,allen,soma,sub,uni,mix,grade} from '../../carenagens/gerador/geo.mjs';
 import {TAU,Zd,Ze,J,anel,CD,DZ,F,er,es,Q,naQ,lm,naLm,dg,olhal,sangrador,tampaSangrador,oring,pistaGasta} from './comum.mjs';
-export const EMB=[[96.4,-26.7],[100,0],[96.4,26.7]],PINO=[122,41],GUIA1=[67,20],GUIA2=[106,-52],FIXA=[[89.6,-72],[59.6,43]];
+import {pastilha} from './pastilha.mjs';
+/* Lugar do pino, do pino-guia de cima e dos êmbolos: saem do contorno real das pastilhas (garfo no guia, olhal no pino) */
+export const EMB=[[102.6,-26.7],[106.2,0],[102.6,26.7]],PINO=[124.4,24.5],GUIA1=[67,20],GUIA2=[120.6,-51.3],FIXA=[[89.6,-72],[59.6,43]];
 const men=es.map(x=>-x);
 export function freioDianteiro(){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]),polar=(r,g)=>[CD[0]+r*Math.cos(g),CD[1]+r*Math.sin(g)];
@@ -11,54 +13,58 @@ export function freioDianteiro(){
   add('disco_diant','disco',chapa(circulo(CD[0],CD[1],120,140),[circulo(CD[0],CD[1],85,110),...furos()],DZ-2,DZ+2),30);
   {const m=J(chapa(circulo(CD[0],CD[1],120,140),[circulo(CD[0],CD[1],116.5,130)],DZ-2,DZ+2),chapa(circulo(CD[0],CD[1],88.6,110),[circulo(CD[0],CD[1],85,110)],DZ-2,DZ+2));
     m.junta(pistaGasta(CD,88.6,116.5,furos(),DZ));
-    add('disco_diant__gasta','disco',m,14)}
+    add('disco_diant__gasta','disco',m,38)}
   const jan=[];for(let i=0;i<10;i++){const g=(i+.5)/10*TAU,b=[],p=(r,a)=>[...polar(r,g+a)];const h=i%2?.2:.235;for(let k=0;k<=8;k++)b.push(p(80,mix(-h,h,k/8)));for(let k=1;k<4;k++)b.push(p(mix(80,46,k/4),mix(h,.1,k/4)));for(let k=0;k<=4;k++)b.push(p(46,mix(.1,-.1,k/4)));for(let k=1;k<4;k++)b.push(p(mix(46,80,k/4),mix(-.1,-h,k/4)));jan.push(b)}
   const gp=i=>(i+.5)/5*TAU+.31;
   add('miolo_disco_diant','preto',chapa(circulo(CD[0],CD[1],85.1,110),[circulo(CD[0],CD[1],22,44),...jan,...Array.from({length:5},(_,i)=>circulo(...polar(33,gp(i)),3.3,14))],DZ-1.9,DZ+1.9),30);
   add('paraf_disco_diant','zinco',J(Array.from({length:5},(_,i)=>J(parafuso([...polar(33,gp(i)),DZ-2.2],Ze,5,5),cil([...polar(33,gp(i)),DZ-3],[...polar(33,gp(i)),DZ+15],3,12)))),34);
   /* ---------- Pinça ---------- */
-  {const fora=contorno([[80,-40],[92,-45],[114,-42],[124,-34],[132,-30],[137,-16],[137,20],[134,34],[131,46],[121,51],[112,46],[92,45],[81,39],[78,14],[78,-16]],4),cam=EMB.map(([r,q])=>circulo(r,q,12.1,40)),pf=circulo(...PINO,3.6,16);
+  {const fora=contorno([[84,-40],[94,-45],[114,-44],[127,-40],[136,-31],[138,-16],[138,20],[136,33],[129,42],[114,46],[95,46],[86,40],[83,14],[83,-16]],4),cam=EMB.map(([r,q])=>circulo(r,q,12.1,40)),pf=circulo(...PINO,3.6,16);
     const m=J(naQ(chapa(fora,[...cam,pf],-88,-67.5)),naQ(placa(fora,-93,-87,{ch:3})));
-    /* ressaltos em volta de cada cilindro, a tampa comprida e a saliência de cima */
+    /* fundo de cada cilindro, a tampa comprida em degrau e a saliência de cima */
     for(const [r,q] of EMB)m.junta(naQ(torno([r,q,0],Ze,[[12.1,87.9],[0,87.9]],36)));
-    m.junta(naQ(placa(contorno([[80,-34],[84,-40],[97,-40],[102,-34],[104,30],[100,41],[85,42],[79,33]],4),-101,-92,{ch:3.4})));
-    m.junta(torno(Q(90,-36,-91),men,[[8.6,-6],[8.6,14],[7.6,16],[4.4,16],[4.4,8],[0,8]],24));
-    /* entradas das duas mangueiras e, entre elas, o assento do segundo sangrador (foto 22-48) */
-    for(const [r,q] of [[121,-12],[124,26]])m.junta(torno(Q(r,q,-86),EIXO,[[11,-4],[11,9],[10,11],[4,11]],28));
-    m.junta(torno(Q(124,7,-88),EIXO,[[7.6,-6],[7.6,10],[6.4,12],[0,12]],22));
-    /* orelha dos pinos */
-    m.junta(naQ(chapa(contorno([[78,8],[78,32],[68,31],[58,26],[58,14],[68,8]],4),[circulo(...GUIA1,7,24)],-86,-78))).junta(naQ(chapa(contorno([[92,-40],[96,-56],[104,-63],[114,-60],[117,-48],[116,-38]],4),[circulo(...GUIA2,6.4,24)],-96,-80))).junta(naQ(anel([...GUIA2,0],Ze,6.4,10.5,78,99,.8,28)));
-    /* ponte por cima do disco e os três dedos do lado da roda */
-    m.junta(naQ(placa(contorno([[123,-36],[132,-33],[138,-16],[138,20],[135,34],[131,46],[122,46]],4),-70,-36,{ch:2})));
-    const dedo=[[134,-31],[137,0],[134,34],[128,46],[120,46],[112,42],[86,39],[84,34]];for(const [r,q] of [...EMB].reverse())for(let k=0;k<=8;k++){const g=mix(TAU/4,-TAU/4,k/8);dedo.push([r+(k===0||k===8?0:0)+9.4*Math.cos(g)-2,q+9.4*Math.sin(g)]),k===8&&dedo.push([84,q-11.4])}
-    dedo.push([84,-40],[112,-41],[126,-37]);m.junta(naQ(chapa(dedo,[pf],-43.4,-34)));
+    m.junta(naQ(placa(contorno([[84,-33],[89,-40],[103,-40],[109,-33],[111,0],[109,32],[104,42],[89,42],[84,34]],4),-97,-91,{ch:2.4}))).junta(naQ(placa(contorno([[88,-29],[92,-35],[101,-35],[105,-29],[107,0],[105,28],[101,36],[92,36],[88,30]],4),-101.5,-96,{ch:3})));
+    m.junta(torno(Q(102.5,-35,-91),men,[[8.6,-8],[8.6,12],[7.8,14],[4.4,14.5],[4.4,7],[0,7]],28));
+    /* entradas das duas mangueiras e, entre elas, o assento do segundo sangrador (fotos 22-48 e 22-55) */
+    for(const q of BANJO)m.junta(torno(Q(121,q,-86),EIXO,[[12.5,-8],[11.4,0],[11,9],[10,11],[4,11]],32));
+    m.junta(torno(Q(121,(BANJO[0]+BANJO[1])/2,-88),EIXO,[[9.4,-8],[7.6,2],[7.6,10],[6.4,12],[0,12]],26));
+    /* orelha dos pinos-guia */
+    m.junta(naQ(chapa(contorno([[84,8],[84,32],[70,31],[58,26],[58,14],[70,8]],4),[circulo(...GUIA1,7,24)],-86,-78)));
+    m.junta(naQ(placa(contorno([[100,-40],[104,-52],[112,-62],[122,-64],[131,-58],[133,-48],[130,-34],[110,-32]],4),-95,-83,{ch:2}))).junta(naQ(torno([...GUIA2,0],Ze,[[6.4,78],[10.6,78],[11.2,79],[11.2,99],[10,101],[6.4,101]],32)));
+    /* ponte por cima do disco: perfil com as duas faixas altas, o rebaixo e a mesa do meio, como na foto de cima */
+    const perfil=(l,a,b,ch)=>m.junta(naQ(placa([...l.map(p=>[...p,1])],a,b,{ch,passo:1e4})));
+    perfil([[131.6,-37],[134,-37],[138,-31],[138.6,14],[138,33],[133,43],[128,44],[128,36],[131.6,34]],-84,-34,2);
+    perfil([[134,15],[139.4,13.5],[141.4,16],[141.4,30],[139,33],[134,34]],-80,-34,1.4);
+    perfil([[134,-36],[137.6,-35],[140.4,-31],[140.4,-23],[138,-20.5],[134,-20]],-80,-34,1.4);
+    m.junta(naQ(placa([[-46,-13],[-46,4],[-49,7],[-76,7],[-82,2],[-85,-1],[-85,-9],[-82,-12],[-76,-16],[-49,-16]],136,143,{ch:1,passo:3}).move(([z,q,h])=>[h,q,z])));
+    /* parede do lado da roda com os três dedos, na altura dos êmbolos, e o furo cego */
+    const dedo=[[133,-37],[138,-30],[138.6,0],[138,33],[132,43],[122,46],[106,45],[90,41],[86,39]];
+    for(const [i,[r,q]] of [...EMB].reverse().entries()){for(let k=0;k<=10;k++){const g=mix(TAU/4,-TAU/4,k/10);dedo.push([r+2+10.2*Math.cos(g),q+10.2*Math.sin(g)])}const p=r-13;dedo.push(...(i<2?[[p,q-11.6],[p-1,q-13.4],[p,q-15.2]]:[[p,q-12.4]]))}
+    dedo.push([88,-41],[104,-44],[122,-42]);m.junta(naQ(chapa(contorno(dedo,2.5),[pf],-43.2,-34.8))).junta(naQ(placa(contorno([[112.5,-34],[122,-37],[134,-34],[136.6,-20],[137,18],[134.6,34],[122,41],[113,38],[118,24],[121,0],[118,-22]],3),-36,-32.6,{ch:1.6})));
     add('pinca_diant','fundido',m,34)}
-  const sg=[['',Q(90,-52,-91),men],['2',soma(Q(124,7,-88),EIXO,12),EIXO]];
+  const sg=[['',Q(102.5,-49.5,-91),men],['2',soma(Q(121,(BANJO[0]+BANJO[1])/2,-88),EIXO,12),EIXO]];
   for(const [n,o,d] of sg){add('sangrador'+n,'zinco',sangrador(o,d));add('tampa_sangrador'+n,'borracha',tampaSangrador(o,d))}
   EMB.forEach(([r,q],i)=>{const o=Q(r,q,0),n=i+1;
-    add('embolo_pinca'+n,'inox',torno(o,Ze,[[8.6,66],[8.6,83],[0,83],[0,86.6],[10.6,86.6],[11.31,85.8],[11.31,65.6],[10.8,65],[9,65],[8.6,66]],48),30);
+    add('embolo_pinca'+n,'inox',torno(o,Ze,[[8.6,65],[8.6,83],[0,83],[0,86.6],[10.6,86.6],[11.31,85.8],[11.31,64.5],[10.8,63.9],[9,63.9],[8.6,65]],48),30);
     add('vedador_embolo'+n,'borracha',torno(o,Ze,[[11.35,78.6],[13,78.6],[13,80.8],[11.35,80.8],[11.35,78.6]],48));
     add('guarda_po_embolo'+n,'borracha',torno(o,Ze,[[11.35,69.4],[13,69.4],[13,71.6],[12.3,71.6],[12,70.6],[11.35,70.6],[11.35,69.4]],48))});
   /* Mola das pastilhas: chapinha dobrada debaixo da ponte */
-  add('mola_pastilha','inox',J(naQ(placa(contorno([[-24,-68],[24,-68],[24,-58],[10,-56],[10,-52],[24,-50],[24,-40],[-24,-40],[-24,-50],[-10,-52],[-10,-56],[-24,-58]],3).map(p=>[...p]),0,.7,{ch:.2}).move(([q,z,h])=>[122.4-h-.0045*q*q,q,z]))),30);
+  add('mola_pastilha','inox',J(naQ(placa(contorno([[-24,-68],[24,-68],[24,-58],[10,-56],[10,-52],[24,-50],[24,-40],[-24,-40],[-24,-50],[-10,-52],[-10,-56],[-24,-58]],3).map(p=>[...p]),0,.7,{ch:.2}).move(([q,z,h])=>[126-h-.004*q*q,q*.72-3,z]))),30);
   add('pino_pastilha','inox',J(naQ(torno([...PINO,0],Ze,[[0,31],[2.4,31],[3.2,33],[3.2,84],[4.2,85],[4.2,94],[5,94],[5,95]],20)),naQ(torno([...PINO,0],Ze,[[6,95],[6,100],[5,101],[0,101]],6))),34);
   add('anel_pino_pastilha','borracha',naQ(oring([...PINO,-86],Zd,3.3,.8,24)));
   add('coifa_pinca','borracha',J(naQ(torno([...GUIA1,0],Ze,[[4.2,73],[8.4,73],[8.4,76],[7,77],[7,87],[8.8,88],[8.8,92],[6.5,95],[0,95.6]],28)),naQ(torno([...GUIA2,0],Ze,[[4.2,73.6],[8,73.6],[8.2,76],[6.4,77.4],[6.4,99],[7.6,100.4],[7.2,103],[4,104.4],[0,104.4]],28))));
   /* Suporte: chapa presa na canela por dois parafusos, com os dois pinos onde a pinça corre */
-  add('suporte_pinca','zinco',J(naQ(chapa(contorno([[80,-82],[96,-82],[106,-70],[115,-60],[115,-48],[104,-43],[90,-46],[80,-42],[75,-32],[74,4],[76,18],[74,34],[72,46],[66,54],[54,54],[49,44],[53,30],[57,14],[62,-14],[68,-46],[72,-68]],4),FIXA.map(p=>circulo(...p,4.3,20)),-72,-66)),
-    ...[[GUIA1,91],[GUIA2,99]].map(([p,z])=>naQ(torno([...p,0],Ze,[[7,64],[7,66],[7,73],[4,74],[4,z],[3,z+1],[0,z+1]],24)))),36);
+  add('suporte_pinca','zinco',J(naQ(chapa(contorno([[80,-82],[96,-82],[110,-73],[125,-64],[131,-55],[128,-46.6],[114,-46.6],[98,-48],[84,-44],[75,-32],[74,4],[76,18],[74,34],[72,46],[66,54],[54,54],[49,44],[53,30],[57,14],[62,-14],[68,-46],[72,-68]],4),FIXA.map(p=>circulo(...p,4.3,20)),-72,-66)),
+    naQ(torno([...GUIA2,0],Ze,[[2.6,41],[2.6,39.4],[5,39.4],[5.8,40.2],[5.8,66],[0,66]],32)),...[[GUIA1,91],[GUIA2,99]].map(([p,z])=>naQ(torno([...p,0],Ze,[[7,64],[7,66],[7,73],[4,74],[4,z],[3,z+1],[0,z+1]],24)))),36);
   add('paraf_pinca_diant','zinco',J(FIXA.map(([r,q])=>J(parafuso(Q(r,q,-91),Ze,6.5,7),cil(Q(r,q,-91),Q(r,q,-62),4,16)))),34);
-  /* Pastilhas: chapa com a orelha do pino e a massa em dois gomos, com a ranhura de desgaste */
-  {const c=contorno([[80,-30],[86,-37],[104,-39],[117,-33],[121,-22],[121,20],[122,33],[128,37],[128,44],[122,47],[115,45],[112,38],[88,38],[80,31],[78,0]],4),fu=circulo(...PINO,3.9,18);
-    const gomo=s=>contorno(s>0?[[83,2,1],[118,2,1],[118,22],[110,31],[90,33],[84,26]]:[[83,-2,1],[84,-26],[90,-33],[110,-32],[117,-26],[118,-2,1]],4);
-    for(const [n,a,b,e] of [['1',-65,-61.6,-56.3],['2',-43.4,-46.4,-51.7]]){add('pastilha_chapa'+n,'aco_escuro',naQ(chapa(c,[fu],Math.min(a,b),Math.max(a,b))),30);
-      add('pastilha_massa'+n,'pastilha',J([1,-1].map(s=>naQ(placa(gomo(s),Math.min(b,e),Math.max(b,e),{ch:1})))),34);
-      const g=b+Math.sign(e-b)*1.1;add('pastilha_massa'+n+'__gasta','pastilha',J([1,-1].map(s=>naQ(placa(gomo(s),Math.min(b,g),Math.max(b,g),{ch:.3})))),34)}}
+  /* Pastilhas: as duas são diferentes. A de fora termina em ponta, a de dentro em garfo, que abraça o guia de cima */
+  for(const [n,id,f] of [['1','cbs_ponta',([x,y,z])=>Q(PINO[0]+y,PINO[1]-x,-63.9+z)],['2','cbs_garfo',([x,y,z])=>Q(PINO[0]+y,PINO[1]+x,-44.1-z)]]){const p=pastilha(id);
+    add('pastilha_chapa'+n,'preto',p.chapa.move(f),30);add('pastilha_massa'+n,'pastilha',p.lona.move(f),30);add('pastilha_massa'+n+'__gasta','pastilha',p.gasta.move(f),30)}
   /* ---------- Mangueiras: a do manete e a do pedal (CBS) ---------- */
-  const o1=soma(Q(121,-12,-86),EIXO,16.4),o2=soma(Q(124,26,-86),EIXO,16.4),sobe=uni([-.25,1,-.1]),s2=uni(soma(soma([0,0,0],men,.75),[er[0]*.7,er[1]*.7,.72],.6));
+  const o1=soma(Q(121,BANJO[0],-86),EIXO,16.4),o2=soma(Q(121,BANJO[1],-86),EIXO,16.4),sobe=uni(soma(soma([0,0,0],men,.85),[er[0]*.7,er[1]*.7,.72],.5)),s2=uni(soma(soma([0,0,0],men,.7),[er[0]*.7,er[1]*.7,.72],.7));
   const mz=lm([16,4,-32]),p1=soma(o1,sobe,36),p2=soma(o2,s2,36);
-  const cam1=[p1,F(505,-66,-112),F(420,-54,-122),F(330,-42,-126),F(150,-34,-130),F(20,-14,-128),[1004,1085,-120],[1006,1172,-84],[1004,1212,-10],[985,1204,80],[945,1170,150],soma(mz,[28,22,-2])];
-  const cam2=[p2,F(520,-84,-112),F(425,-68,-122),F(330,-55,-126),F(150,-47,-130),F(20,-27,-128),[991,1088,-120],[994,1182,-84],[992,1224,-10],[973,1216,80],[932,1182,146],[893,1150,164],[884,1105,140],[902,1050,96],[930,980,60],[932,905,46],[912,862,44]];
+  const cam1=[p1,F(505,-66,-112),F(420,-54,-122),F(330,-42,-126),F(150,-34,-130),F(20,-14,-134),[1004,1085,-126],[1006,1172,-84],[1004,1212,-10],[985,1204,80],[945,1170,150],soma(mz,[28,22,-2])];
+  const cam2=[p2,F(520,-90,-110),F(425,-68,-122),F(330,-55,-126),F(150,-47,-130),F(20,-27,-134),[991,1088,-126],[994,1182,-84],[992,1224,-10],[973,1216,80],[932,1182,146],[887,1150,160],[874,1105,134],[902,1050,96],[930,980,60],[932,905,46],[912,862,44]];
   add('flexivel_diant','borracha',tubo(cam1,5.2,{lados:12}),70);
   add('flexivel_ponta','zinco',J(olhal(o1,EIXO,sobe,24),olhal(mz,dg.map(x=>-x),[1,.85,0],20)),34);
   add('flexivel_cbs','borracha',tubo(cam2,5.2,{lados:12}),70);
@@ -89,3 +95,5 @@ export function freioDianteiro(){
 }
 /* os parafusos ocos saem para trás e para fora */
 const EIXO=uni([er[0]*.72,er[1]*.72,-.7]);
+/* altura das duas conexões na pinça: a de cima é a do manete */
+const BANJO=[-31,9];
