@@ -1,0 +1,56 @@
+/* Como a Bros 160 aparece na tela. pecas.json vem do gerador do 3D e tem todas as peças; aqui elas são reunidas nas que levam número, e cada parte ganha a sua arrumação.
+   de = peças de pecas.json que formam a linha da lista (a primeira dá o código e os dados).
+   sai = para onde vai, em mm. Pode ser poe:{s,y}: o lugar na tela, s para a direita e y de altura, no plano r (o lado direito de quem olha) a partir de o.
+   solta = distância a mais de uma das peças reunidas, para ela aparecer separada. */
+const L=(k,q)=>z=>[Math.round(k*Math.abs(z)),Math.round(q*Math.abs(z)),z],frente=L(-.42,.26),tras=L(.44,.17);
+const eixo=z=>[0,0,z];
+export default {
+partes:[
+{id:'freio-dianteiro',resumo:'Disco, pastilhas, pinça e manete',de:'freio_dianteiro',vista:[1.05,.52,-1.4],r:[-.8,-.6],o:[1356,-54],pecas:[
+  {id:'manete',grupo:'No guidão',fileira:2,de:['manete'],poe:{s:-5,y:585},vira:53},
+  {id:'cilindro-mestre',grupo:'No guidão',fileira:2,de:['mestre','tampa_mestre','diafragma','suporte_mestre','coifa_mestre','trava_mestre','embolo_mestre','mola_mestre','paraf_oco_mestre'],poe:{s:165,y:590}},
+  {id:'mangueira',grupo:'No guidão',fileira:2,de:['flexivel'],pontas:['cilindro-mestre','pinca'],puxa:[[-150,45,-112],[-60,190,-60]]},
+  {id:'mangueira-cbs',grupo:'No guidão',fileira:2,de:['flexivel_cbs'],pontas:[null,'pinca'],comeco:{s:640,y:560},puxa:[[-30,-90,-20],[-120,40,-110]]},
+  {id:'disco',grupo:'Na roda',de:['disco'],sai:[0,0,0]},
+  {id:'parafusos-disco',grupo:'Na roda',de:['paraf_disco'],sai:eixo(-95)},
+  {id:'pastilha-dentro',grupo:'Na roda',de:['pastilha_dentro'],poe:{s:-108,y:450}},
+  {id:'pastilha-fora',grupo:'Na roda',de:['pastilha_fora','mola_pastilha'],sai:frente(-130),solta:{mola_pastilha:[0,38,0]}},
+  {id:'suporte-pinca',grupo:'Na roda',de:['suporte_pinca','paraf_pinca'],sai:frente(-200),solta:{paraf_pinca:[-14,8,-38]}},
+  {id:'embolos',grupo:'Na roda',de:['embolo','guarda_po','vedador'],sai:frente(-268),solta:{guarda_po:[-11,7,-26],vedador:[-20,12,-48]}},
+  {id:'pinca',grupo:'Na roda',de:['pinca','sangrador','tampa_sangrador','coifa_pinca','paraf_oco','arruela_oco'],sai:frente(-375)},
+  {id:'pino-pastilhas',grupo:'Na roda',de:['pino_pastilha','anel_pino'],sai:frente(-462)}]},
+{id:'freio-traseiro',resumo:'Disco, pastilhas, pinça e pedal',de:'freio_traseiro',vista:[-1.05,.52,1.4],r:[.8,.6],o:[0,60],pecas:[
+  {id:'pedal',grupo:'No pedal',fileira:2,de:['pedal'],poe:{s:35,y:575}},
+  {id:'cilindro-mestre',grupo:'No pedal',fileira:2,de:['mestre','mola_mestre','embolo_mestre','haste','fole','paraf_mestre'],poe:{s:215,y:600}},
+  {id:'reservatorio',grupo:'No pedal',fileira:2,de:['reservatorio'],poe:{s:300,y:690}},
+  {id:'valvula-cbs',grupo:'No pedal',fileira:2,de:['pcv','suporte_pcv'],poe:{s:400,y:650}},
+  {id:'mangueira-reservatorio',grupo:'No pedal',fileira:2,de:['mangueira_reservatorio'],pontas:['reservatorio','cilindro-mestre'],puxa:[[0,-40,0],[20,-60,15]]},
+  {id:'mangueira-mestre',grupo:'No pedal',fileira:2,de:['flexivel_mestre'],pontas:['cilindro-mestre','valvula-cbs'],puxa:[[0,60,0],[-40,40,-30]]},
+  {id:'mangueira',grupo:'No pedal',fileira:2,de:['flexivel'],pontas:['valvula-cbs','pinca'],puxa:[[60,-20,45],[60,90,45]]},
+  {id:'disco',grupo:'Na roda',de:['disco'],sai:[0,0,0]},
+  {id:'parafusos-disco',grupo:'Na roda',de:['paraf_disco'],sai:eixo(95)},
+  {id:'pastilha-dentro',grupo:'Na roda',de:['pastilha_dentro'],poe:{s:-104,y:440}},
+  {id:'pastilha-fora',grupo:'Na roda',de:['pastilha_fora','mola_pastilha'],sai:tras(135),solta:{mola_pastilha:[0,34,0]}},
+  {id:'suporte-pinca',grupo:'Na roda',de:['suporte_pinca'],sai:tras(210)},
+  {id:'embolos',grupo:'Na roda',de:['embolo','guarda_po','vedador'],sai:tras(290),solta:{guarda_po:[11,4,26],vedador:[20,8,48]}},
+  {id:'pinca',grupo:'Na roda',de:['pinca','sangrador','coifa_pinca'],sai:tras(405)},
+  {id:'pino-pastilhas',grupo:'Na roda',de:['pino_pastilha'],sai:tras(510)}]},
+{id:'relacao',resumo:'Corrente, coroa e pinhão',de:'relacao',vista:[.45,.44,-1],pecas:[
+  {id:'corrente',de:['corrente']},{id:'emenda',de:['emenda']},{id:'pinhao',de:['pinhao']},{id:'trava-pinhao',de:['placa_pinhao','paraf_placa']},{id:'coroa',de:['coroa']},{id:'parafusos-coroa',de:['paraf_coroa'],sai:eixo(-215)},
+  {id:'capa',de:['capa']},{id:'guia',de:['guia']},{id:'deslizador',de:['deslizador']},{id:'rolete',de:['rolete']}]},
+{id:'suspensao-dianteira',resumo:'Bengalas, molas e mesas',de:'suspensao_dianteira',pecas:[
+  {id:'bujao',de:['bujao']},{id:'mola',de:['mola']},{id:'tubo',de:['tubo']},{id:'haste',de:['pistao','mola_retorno','trava_oleo']},{id:'guarda-po',de:['guarda_po']},{id:'retentor',de:['retentor','trava','arruela']},{id:'canela',de:['canela','paraf_fundo']},{id:'mesa-cima',de:['mesa_cima']},{id:'rolamentos-direcao',de:['rolamento_coluna']},{id:'mesa-baixo',de:['mesa_baixo']}]},
+{id:'suspensao-traseira',resumo:'Balança e amortecedor',de:'suspensao_traseira',pecas:[
+  {id:'amortecedor',de:['amortecedor']},{id:'parafusos-amortecedor',de:['paraf_cima','paraf_baixo']},{id:'rolamento-amortecedor',de:['bucha_amortecedor']},{id:'balanca',de:['balanca']},{id:'eixo-balanca',de:['eixo_balanca']},{id:'porca-balanca',de:['porca_balanca']},{id:'bucha-balanca',de:['bucha_balanca']},{id:'rolamentos-balanca',de:['rolamento_balanca']},{id:'vedadores-balanca',de:['vedador_balanca']},{id:'esticadores',de:['esticador','tampa_balanca']}]},
+...[['roda-dianteira','roda_dianteira',[.95,.36,1],-1],['roda-traseira','roda_traseira',[-.95,.36,-1],1]].map(([id,de,vista,q])=>({id,resumo:'Pneu, aro, raios e rolamentos',de,vista,pecas:[
+  {id:'pneu',de:['pneu'],sai:eixo(620*q)},{id:'camara',de:['camara'],sai:eixo(430*q)},{id:'fita',de:['fita'],sai:eixo(290*q)},{id:'aro',de:['aro'],sai:eixo(150*q)},{id:'raios',de:['raios'],sai:[0,0,0]},{id:'cubo',de:['cubo'],sai:eixo(-170*q)},
+  {id:'espacador',de:['espacador'],sai:eixo(-260*q)},{id:'rolamentos',de:['rolamento'],sai:eixo(-340*q)},{id:'retentores',de:['retentor'],sai:eixo(-410*q)},{id:'buchas',de:['bucha'],sai:eixo(-490*q)},{id:'eixo',de:['eixo'],sai:eixo(-650*q)},{id:'porca',de:['porca'],sai:eixo((q<0?850:-850))}]}))],
+/* A aba Funcionando. folga = distância entre pastilha e disco com o freio solto, aumentada para dar para ver */
+funciona:{
+ 'freio-dianteiro':{tipo:'freio',vista:[-1,.5,-1.2],vistaPerto:[-1,.55,.4],r:[-.77,.64],o:[1356,-54],comandos:['manete','pedal'],grupo:'dianteiro',fora:-1,folga:6,lugar:{manete:{s:-110,y:590,vira:129},'cilindro-mestre':{s:45,y:590}},mangueiras:{mangueira:{puxa:[[-110,30,90],[-90,170,-30]]},'mangueira-cbs':{comeco:{p:[1105,560,-170]},puxa:[[-10,-120,0],[-70,35,-45]]}},fluido:{manete:'mangueira',pedal:'mangueira-cbs'}},
+ 'freio-traseiro':{tipo:'freio',vista:[-1.1,.6,1],vistaPerto:[-.35,1,.28],r:[.67,.74],o:[0,60],comandos:['pedal'],grupo:'traseiro',fora:1,folga:6,lugar:{pedal:{s:-30,y:560},'cilindro-mestre':{s:150,y:580},reservatorio:{s:225,y:670},'valvula-cbs':{s:310,y:620}},mangueiras:{'mangueira-reservatorio':{puxa:[[0,-40,0],[20,-60,20]]},'mangueira-mestre':{puxa:[[0,60,0],[-30,40,-30]]},mangueira:{puxa:[[60,-20,60],[60,60,60]]}},fluido:{pedal:'mangueira'}},
+ relacao:{tipo:'gira',vista:[.45,.3,-1],fora:['capa','guia','deslizador','rolete'],veloz:1},
+ 'suspensao-dianteira':{tipo:'buraco',vista:[.9,.16,1],com:['roda_dianteira'],vidro:['r_canela_d','r_tubo_bengala_d']},
+ 'suspensao-traseira':{tipo:'buraco',vista:[-.6,.35,1],com:['roda_traseira'],vidro:['r_amortecedor_corpo']},
+ 'roda-dianteira':{tipo:'gira',roda:'diant',vista:[.75,.42,1],veloz:.8},
+ 'roda-traseira':{tipo:'gira',roda:'tras',vista:[.75,.42,1],veloz:.8}}};

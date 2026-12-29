@@ -8,260 +8,151 @@
  "nota": "Valor do manual de 2025. Confira o do ano da moto.",
  "pecas": {
   "freio-dianteiro": {
-   "disco": {
-    "texto": "Gira com a roda. As pastilhas apertam o disco e a moto para.",
-    "medida": "3,8 a 4,2 mm*",
-    "limite": "3,5 mm*"
-   },
-   "parafusos-disco": {
-    "texto": "Prendem o disco no cubo da roda. Use parafusos novos na montagem.",
-    "aperto": "20 N·m*",
-    "qtd": 5
-   },
    "pastilha-dentro": {
-    "texto": "A pinça corre nos pinos e puxa esta pastilha contra o disco. Ela também tem a ranhura de desgaste.",
     "jogo": "pastilhas",
     "venda": "Jogo de pastilhas do freio dianteiro"
    },
    "pastilha-fora": {
-    "texto": "Os êmbolos empurram esta pastilha contra o disco. Olhe a ranhura de desgaste. Uma pastilha chegou nela, troque as duas.",
     "jogo": "pastilhas",
     "venda": "Jogo de pastilhas do freio dianteiro"
    },
    "suporte-pinca": {
-    "texto": "Fica preso na bengala. A pinça corre nele, e as pastilhas se apoiam nele. Use parafusos novos na montagem.",
-    "aperto": "30 N·m, 2 parafusos"
+    "aperto": "30 N·m, com 2 parafusos novos"
+   },
+   "embolos": {
+    "nome": "Êmbolos e retentores",
+    "dado": "3 êmbolos",
+    "texto": "O fluido empurra os êmbolos contra a pastilha de fora. Cada um tem dois retentores: um segura o fluido, o outro barra o barro. Desmontou, monte retentores novos."
    },
    "pinca": {
-    "dado": "3 êmbolos",
-    "texto": "O fluido empurra os êmbolos, que apertam a pastilha de fora contra o disco. Recebe duas mangueiras: o manete e o pedal chegam aqui.",
-    "medida": "êmbolos de 22,62 mm"
-   },
-   "pinos-pinca": {
-    "texto": "A pinça corre neles para apertar as duas pastilhas. Levam graxa de silicone. Se a pinça não corre, o freio arrasta."
-   },
-   "manete": {
-    "texto": "Você aperta aqui, e ele empurra o fluido do cilindro mestre. Aciona só o freio da frente."
+    "aperto": "34 N·m nas mangueiras, 5,4 N·m nos sangradores"
    },
    "cilindro-mestre": {
-    "texto": "Apertar o manete empurra o fluido daqui para a pinça. Se o nível baixou, olhe primeiro as pastilhas.",
-    "fluido": "DOT 4, trocado a cada 2 anos",
-    "aperto": "suporte com 12 N·m"
+    "aperto": "12 N·m no suporte, o de cima primeiro"
    },
    "mangueira": {
-    "texto": "Leva o fluido até a pinça. Ao soltar, use arruelas de vedação novas e tire o ar do sistema.",
-    "aperto": "34 N·m"
+    "aperto": "34 N·m, com arruelas novas"
+   },
+   "mangueira-cbs": {
+    "aperto": "34 N·m, com arruelas novas"
+   },
+   "pino-pastilhas": {
+    "texto": "Atravessa a pinça e segura as duas pastilhas. É só tirar ele para trocar as pastilhas. O anel de borracha é novo na montagem."
    }
   },
   "freio-traseiro": {
-   "disco": {
-    "texto": "Gira com a roda de trás. As pastilhas apertam o disco e a roda para.",
-    "medida": "3,75 a 4,25 mm*",
-    "limite": "3,5 mm*"
-   },
-   "parafusos-disco": {
-    "texto": "Prendem o disco no cubo da roda. Use parafusos novos na montagem.",
-    "aperto": "42 N·m*",
-    "qtd": 4
-   },
    "pastilha-dentro": {
-    "texto": "A pinça corre nos pinos e puxa esta pastilha contra o disco. Ela também tem a ranhura de desgaste.",
     "jogo": "pastilhas",
     "venda": "Jogo de pastilhas do freio traseiro"
    },
    "pastilha-fora": {
-    "texto": "O êmbolo empurra esta pastilha contra o disco. Olhe a ranhura pelo lado direito da moto. Uma pastilha chegou nela, troque as duas.",
     "jogo": "pastilhas",
     "venda": "Jogo de pastilhas do freio traseiro"
    },
-   "suporte-pinca": {
-    "texto": "Segura a pinça e as pastilhas no lugar."
+   "embolos": {
+    "nome": "Êmbolo e retentores",
+    "dado": "1 êmbolo",
+    "texto": "Aqui é um só, maior que os da frente. Um retentor segura o fluido, o outro barra o barro. Desmontou, monte retentores novos."
    },
    "pinca": {
-    "dado": "1 êmbolo",
-    "texto": "O pedal manda o fluido para cá e, pelo CBS, também para o freio da frente.",
-    "medida": "êmbolo de 31,95 a 32,00 mm"
-   },
-   "pinos-pinca": {
-    "texto": "A pinça corre neles para apertar as duas pastilhas. Levam graxa de silicone. Se a pinça não corre, o freio arrasta."
-   },
-   "pedal": {
-    "texto": "Aciona o freio de trás e, pelo CBS, também o da frente."
-   },
-   "cilindro-mestre": {
-    "texto": "Apertar o pedal empurra o fluido daqui para a pinça. Se o nível baixou, olhe primeiro as pastilhas."
-   },
-   "reservatorio": {
-    "texto": "Guarda o fluido do freio de trás. O nível fica entre as marcas UPPER e LOWER.",
-    "fluido": "DOT 4, trocado a cada 2 anos"
+    "aperto": "34 N·m na mangueira, 5,4 N·m no sangrador"
    },
    "mangueira": {
-    "texto": "Leva o fluido até a pinça. Ao soltar, use arruelas de vedação novas e tire o ar do sistema.",
-    "aperto": "34 N·m"
+    "aperto": "34 N·m, com arruelas novas"
+   },
+   "mangueira-mestre": {
+    "aperto": "34 N·m, com arruelas novas"
    }
   },
   "relacao": {
    "corrente": {
     "dado": "428",
-    "texto": "Leva a força do pinhão até a coroa. Gasta, troque junto com a coroa e o pinhão.",
-    "medida": "folga de 20 a 30 mm",
-    "limite": "não rode com folga acima de 60 mm"
-   },
-   "emenda": {
-    "texto": "Fecha a corrente. A Honda manda rebitar, com elo, placa e anéis de vedação novos. Não use emenda com presilha."
-   },
-   "pinhao": {
-    "dado": "16 dentes",
-    "texto": "Fica na saída do motor e puxa a corrente. Dente gasto ou quebrado pede troca, junto com a coroa e a corrente."
+    "medida": "folga de 20 a 30 mm"
    },
    "trava-pinhao": {
-    "texto": "Segura o pinhão no eixo.",
     "aperto": "12 N·m, 2 parafusos"
-   },
-   "coroa": {
-    "dado": "48 dentes",
-    "texto": "Fica presa na roda de trás. O pinhão dá três voltas para cada volta da coroa. Troque junto com o pinhão e a corrente."
-   },
-   "parafusos-coroa": {
-    "texto": "Prendem a coroa no cubo. As porcas travam sozinhas.",
-    "aperto": "32 N·m*",
-    "qtd": 6
    }
   },
   "suspensao-dianteira": {
-   "bujao": {
-    "texto": "Fecha a bengala em cima e segura a mola.",
-    "aperto": "22 N·m*"
+   "canela": {
+    "texto": "A parte de baixo, onde vai o eixo da roda. O código é da direita.",
+    "dado": "",
+    "medida": "180 ± 2,5 cm³ de óleo em cada lado, nível de 182 mm"
    },
-   "mola": {
-    "texto": "Segura o peso da moto e devolve a roda ao chão.",
-    "medida": "607,1 mm solta",
-    "limite": "595,0 mm"
-   },
-   "tubo": {
-    "texto": "Corre dentro da canela. Riscado ou torto, estraga o retentor e o óleo vaza."
-   },
-   "guarda-po": {
-    "texto": "Não deixa a poeira chegar no retentor de óleo."
+   "haste": {
+    "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola. A mola pequena amortece o fim do curso."
    },
    "retentor": {
-    "texto": "Segura o óleo dentro da bengala. Óleo escorrendo é vazamento. Entra novo toda vez que a bengala é aberta."
-   },
-   "canela": {
-    "texto": "Parte de baixo da bengala. Leva o óleo e segura o eixo da roda.",
-    "medida": "180 cm³ de óleo em cada lado"
-   },
-   "mesa-cima": {
-    "texto": "Prende as duas bengalas em cima.",
-    "aperto": "22 N·m, 2 parafusos"
-   },
-   "mesa-baixo": {
-    "texto": "Prende as duas bengalas embaixo e leva a coluna de direção.",
-    "aperto": "32 N·m, 4 parafusos"
+    "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Um anel trava segura ele no lugar."
    }
   },
   "suspensao-traseira": {
-   "balanca": {
-    "texto": "Liga a roda de trás ao quadro e sobe e desce com ela."
-   },
-   "eixo-balanca": {
-    "texto": "A balança gira em volta dele."
-   },
-   "porca-balanca": {
-    "texto": "Prende o eixo da balança no quadro.",
-    "aperto": "88 N·m*"
-   },
-   "rolamentos-balanca": {
-    "texto": "Deixam a balança subir e descer sem folga. Levam graxa."
-   },
-   "vedadores-balanca": {
-    "texto": "Não deixam barro e água chegar nos rolamentos."
-   },
    "amortecedor": {
-    "texto": "Controla o sobe e desce da mola. Óleo escorrendo é vazamento."
-   },
-   "mola": {
-    "texto": "Segura o peso da moto e de quem vai nela."
+    "dado": ""
    },
    "parafusos-amortecedor": {
-    "texto": "Prendem o amortecedor em cima e embaixo. O de cima é novo na montagem. O de baixo leva porca que trava sozinha.",
-    "aperto": "44 N·m*"
-   }
-  },
-  "roda-dianteira": {
-   "pneu": {
-    "dado": "90/90-19",
-    "texto": "Troque quando o indicador de desgaste (TWI) aparecer no meio da banda.",
-    "medida": "90/90-19M/C 52P"
-   },
-   "camara": {
-    "texto": "Guarda o ar. Troque junto com o pneu.",
-    "medida": "22 psi, pneu frio*"
-   },
-   "fita": {
-    "texto": "Cobre as cabeças dos raios para não furar a câmara."
-   },
-   "aro": {
-    "dado": "36 raios",
-    "texto": "Os raios seguram o aro no centro. Raio solto ou torto faz a roda balançar.",
-    "limite": "empeno de 1,0 mm*",
-    "aperto": "raios com 3,7 N·m"
-   },
-   "rolamentos": {
-    "texto": "Deixam a roda girar solta. Qualquer folga pede troca."
-   },
-   "retentores": {
-    "texto": "Não deixam água e barro chegar nos rolamentos."
-   },
-   "buchas": {
-    "texto": "Mantêm a roda no centro, entre as bengalas."
-   },
-   "eixo": {
-    "texto": "Segura a roda nas bengalas.",
-    "limite": "empeno de 0,2 mm*"
-   },
-   "porca": {
-    "texto": "Prende o eixo da roda. Ela trava sozinha.",
-    "aperto": "44 N·m"
-   }
-  },
-  "roda-traseira": {
-   "pneu": {
-    "dado": "110/90-17",
-    "texto": "Troque quando o indicador de desgaste (TWI) aparecer no meio da banda.",
-    "medida": "110/90-17M/C 60P"
-   },
-   "camara": {
-    "texto": "Guarda o ar. Troque junto com o pneu.",
-    "medida": "22 psi, ou 29 psi com garupa, pneu frio*"
-   },
-   "fita": {
-    "texto": "Cobre as cabeças dos raios para não furar a câmara."
-   },
-   "aro": {
-    "dado": "36 raios",
-    "texto": "Os raios seguram o aro no centro. Raio solto ou torto faz a roda balançar.",
-    "limite": "empeno de 1,0 mm*",
-    "aperto": "raios com 3,7 N·m"
-   },
-   "rolamentos": {
-    "texto": "Deixam a roda girar solta. Qualquer folga pede troca."
-   },
-   "retentores": {
-    "texto": "Não deixam água e barro chegar nos rolamentos."
-   },
-   "buchas": {
-    "texto": "Mantêm a roda no centro da balança."
-   },
-   "eixo": {
-    "texto": "Segura a roda na balança.",
-    "limite": "empeno de 0,2 mm*"
-   },
-   "porca": {
-    "texto": "Prende o eixo da roda. Ela trava sozinha.",
-    "aperto": "93 N·m"
+    "nome": "Parafusos do amortecedor",
+    "qtd": 2,
+    "aperto": "44 N·m, o de cima novo*",
+    "texto": "O de cima prende o amortecedor no chassi, e o de baixo na balança."
    }
   }
  },
- "confirmar": "confirmar a versão do freio (com CBS, sem CBS ou tambor atrás)"
+ "confirmar": "confirmar a versão do freio (com CBS, sem CBS ou tambor atrás)",
+ "funcionando": {
+  "freio-dianteiro": {
+   "passos": [
+    "O manete empurra o fluido do cilindro mestre pela mangueira.",
+    "Na pinça, os êmbolos empurram a pastilha de fora contra o disco.",
+    "A pinça corre nos pinos e puxa a pastilha de dentro.",
+    "As duas apertam o disco, e a roda para."
+   ],
+   "aviso": "A distância entre as pastilhas e o disco está aumentada, para dar para ver.",
+   "pedal": "O pedal empurra o fluido pela outra mangueira, a do CBS."
+  },
+  "freio-traseiro": {
+   "passos": [
+    "O pedal empurra o fluido do cilindro mestre pela mangueira.",
+    "Na pinça, o êmbolo empurra a pastilha de fora contra o disco.",
+    "A pinça corre nos pinos e puxa a pastilha de dentro.",
+    "As duas apertam o disco, e a roda para."
+   ],
+   "aviso": "Ao mesmo tempo, pelo CBS, o pedal aciona o freio da frente. A distância entre as pastilhas e o disco está aumentada, para dar para ver."
+  },
+  "relacao": {
+   "passos": [
+    "O motor gira o pinhão, de 16 dentes.",
+    "A corrente leva a força até a coroa, de 48 dentes, presa na roda de trás.",
+    "São três voltas do pinhão para uma volta da roda."
+   ]
+  },
+  "suspensao-dianteira": {
+   "passos": [
+    "A roda sobe, e a canela corre por fora do tubo interno.",
+    "A mola fecha e segura a batida.",
+    "O óleo passa por furos pequenos e freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "suspensao-traseira": {
+   "passos": [
+    "A roda sobe, e a balança gira no eixo dela.",
+    "A balança empurra o amortecedor, e a mola fecha.",
+    "O óleo dentro do amortecedor freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "roda-dianteira": {
+   "passos": [
+    "O eixo fica parado, preso nas bengalas.",
+    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os raios levam o peso até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  },
+  "roda-traseira": {
+   "passos": [
+    "O eixo fica parado, preso na balança.",
+    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os raios levam a força da coroa até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  }
+ }
 }

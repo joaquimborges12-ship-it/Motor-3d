@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Freios e rodas em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=a16415b9"><link rel="stylesheet" href="freios.css?v=1eb00306"><script>
+<link rel="stylesheet" href="../topo.css?v=a16415b9"><link rel="stylesheet" href="freios.css?v=61b8b6af"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como nas outras áreas.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=freios')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -18,12 +18,13 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
   <button type="button" class="volta-topo" id="volta" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Moto inteira</button>
   <button type="button" class="recentrar" id="recentrar" aria-label="Recentrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Recentrar</span></button>
   <div class="regua" id="regua" hidden><span aria-hidden="true">Montado</span><input type="range" min="0" max="1000" value="0" aria-label="Abrir a parte"><span aria-hidden="true">Aberto</span></div>
+  <div class="comandos" id="comandos" role="group" aria-label="Funcionando" hidden></div>
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="motos.js?v=d585a7af"></script><script>
+<script src="motos.js?v=ee19730c"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="cena.js?v=3c871feb"></script><script src="freios.js?v=062fcece"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=ec5c4d8e"></script><script src="cena.js?v=e0b98771"></script><script src="freios.js?v=2d3bb211"></script>
 </body></html>

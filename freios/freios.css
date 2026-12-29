@@ -30,6 +30,20 @@ button{font:inherit;color:inherit;cursor:pointer}
 #numeros button{position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--tinta);color:#fff;box-shadow:0 0 0 2px #fff;font:600 13px/1 var(--titulo);pointer-events:auto}
 #numeros button::after{content:"";position:absolute;inset:-6px}
 #numeros .forte{z-index:1;background:var(--destaque)}
+.comandos{position:absolute;z-index:3;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:26px;pointer-events:none}
+.comandos>*{pointer-events:auto}
+.comandos span{font-size:15px;color:var(--tinta2)}
+.comandos .principal{min-width:210px;min-height:48px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+.vistas{display:flex;gap:26px}
+:is(.vistas,.comandos)>button:not(.principal){position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
+:is(.vistas,.comandos)>button[aria-pressed=true]:not(.principal){color:var(--tinta);font-weight:600}
+.comandos>button:not(.principal){min-width:64px;color:var(--tinta);font-weight:600}
+:is(.vistas,.comandos)>button:not(.principal)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
+.comandos>button:not(.principal)::after{background:#a3a9ae;transform:none}
+:is(.vistas,.comandos)>button[aria-pressed=true]:not(.principal)::after{background:var(--destaque);transform:none}
+.passos{display:grid;gap:12px}
+.passos li{display:flex;gap:14px}
+.passos i{flex:none;width:18px;font-style:normal;color:var(--tinta2)}
 /* ---------- Painel ---------- */
 #painel{display:grid;gap:12px;align-content:start;padding:28px 32px 40px;overflow-y:auto;background:var(--papel)}
 #painel h2{font:600 var(--t-painel)/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
@@ -62,6 +76,7 @@ dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-we
 .versao summary::-webkit-details-marker{display:none}
 .versao summary::after{display:none!important}
 .versao p{margin-top:10px}
+.outros{margin-bottom:-6px;font-size:14px;color:var(--tinta2)}
 .seguranca{font-size:15px;color:var(--tinta2)}
 .areas .longo{white-space:pre}
 @media (hover:hover){.partes a:hover strong,.recentrar:hover,.pecas button:hover strong{color:var(--destaque)}}

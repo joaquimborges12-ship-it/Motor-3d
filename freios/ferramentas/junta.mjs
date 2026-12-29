@@ -1,13 +1,55 @@
 // Prepara uma moto para a tela. Uso: node freios/ferramentas/junta.mjs bros160
-// Lê <moto>/pecas.json (as peças do 3D) e <moto>/textos.json (o que se lê na tela) e grava <moto>/pecas.js. Põe em motos.js o código de cada arquivo, para o navegador não usar um antigo guardado.
+// Lê, na pasta da moto: pecas.json (todas as peças do 3D, com movimento e trocas), tela.mjs (como elas aparecem) e textos.json (o que se lê). Grava pecas.js.
+// Põe em motos.js o código de cada arquivo, para o navegador não usar um antigo guardado.
 import {readFileSync,writeFileSync} from 'node:fs';
+import {inflateRawSync} from 'node:zlib';
 import {createHash} from 'node:crypto';
 const id=process.argv[2],pasta=new URL(`../${id}/`,import.meta.url),le=n=>readFileSync(new URL(n,pasta),'utf8');
-const d=JSON.parse(le('pecas.json')),{pecas,...t}=JSON.parse(le('textos.json'));Object.assign(d,t);
-for(const p of d.partes)for(const x of p.pecas){const y=pecas[p.id]?.[x.id];if(y)Object.assign(x,y);else console.log('sem texto:',p.id,x.id)}
-for(const [k,v] of Object.entries(pecas))for(const q in v)if(!d.partes.find(p=>p.id===k)?.pecas.some(x=>x.id===q))console.log('texto sem peça:',k,q);
+const P=JSON.parse(le('pecas.json')),{pecas:TX,...T}=JSON.parse(le('textos.json')),{partes:TELA,funciona:FUN}=(await import(new URL('tela.mjs',pasta))).default,mv=P.movimento,soma=(a,b)=>a.map((v,i)=>Math.round((v+b[i])*10)/10);
+
+/* ---------- Caixa de cada malha, em mm ---------- */
+const w={};new Function('window',le('modelo.js'))(w);const M=Object.values(w.CARENAGENS)[0],bin=inflateRawSync(Buffer.from(M.bin,'base64')),existe=new Map(M.pecas.map(p=>[p.id,p]));
+const caixa=n=>{const p=existe.get(n),lo=[],hi=[];if(!p)throw Error('sem malha '+n);for(let k=0;k<3;k++){let a=0,x=1e9,y=-1e9;for(let i=0;i<p.n;i++){const o=p.p+k*p.n+i;a=((a+(bin[o]|bin[o+3*p.n]<<8))<<16)>>16;x=Math.min(x,a);y=Math.max(y,a)}lo[k]=x/20+[660,560,0][k];hi[k]=y/20+[660,560,0][k]}return [lo,hi]};
+const meio=n=>{const [a,b]=caixa(n);return a.map((v,i)=>(v+b[i])/2)};
+/* s para a direita da tela, y de altura */
+const lugar=(q,t,n)=>{const m=meio(n),c=[q.o[0]+q.r[0]*t.s,t.y,q.o[1]+q.r[1]*t.s];return c.map((v,i)=>Math.round(v-m[i]))},canto=(q,t)=>t.p||[q.o[0]+q.r[0]*t.s,t.y,q.o[1]+q.r[1]*t.s];
+const curva=(a,p,q,e,n)=>Array.from({length:n},(_,i)=>{const t=i/(n-1),u=1-t,b=soma(a,p),c=soma(e,q);return a.map((v,k)=>Math.round(u**3*v+3*u*u*t*b[k]+3*u*t*t*c[k]+t**3*e[k]))});
+
+/* a mangueira entra um pouco na peça em que prende, para não ficar solta sem o parafuso */
+const entra=(p,n,d=11)=>{const m=meio(n),v=m.map((x,i)=>x-p[i]),L=Math.hypot(...v)||1;return p.map((x,i)=>x+v[i]/L*d)};
+
+/* ---------- As partes ---------- */
+const NM=t=>typeof t==='string'?t.replace(/N\.m/g,'N·m'):t,CAMPOS=['nome','texto','outros','dado','medida','limite','aperto','qtd','codigo'];
+const partes=TELA.map(t=>{const o=P.partes.find(p=>p.id===t.de),acha=x=>o.pecas.find(p=>p.id===x)||(()=>{throw Error(t.id+': não há '+x)})();
+  const pecas=t.pecas.map(x=>{const l=x.de.map(acha),a=l[0],r={id:x.id};for(const k of CAMPOS)if(a[k])r[k]=NM(a[k]);if(/2025/.test(a.fonte||''))for(const k of ['medida','limite','aperto'])if(r[k])r[k]+='*';
+    Object.assign(r,TX[t.id]?.[x.id]);if(!r.texto)console.log('sem texto:',t.id,x.id);
+    for(const k of ['grupo','fileira','vira','numero'])if(x[k])r[k]=x[k];r.malhas=l.flatMap(p=>p.malhas);
+    const s0=x.poe?lugar(t,x.poe,a.malhas[0]):x.sai;
+    if(s0&&!x.solta)r.sai=s0;else{r.sai={};for(const [i,p] of l.entries())for(const n of p.malhas)r.sai[n]=s0?soma(s0,x.solta?.[x.de[i]]||[0,0,0]):Array.isArray(p.sai)?p.sai:p.sai?.[n]||[0,0,0]}
+    if(a.caminho)Object.assign(r,{raio:a.raio,caminho:a.caminho});return r});
+  const de=x=>{const s=pecas.find(p=>p.id===x).sai;return Array.isArray(s)?s:Object.values(s)[0]};
+  for(const [i,x] of t.pecas.entries())if(x.pontas){const c=pecas[i].caminho,[a,b]=x.pontas;pecas[i].aberto=curva(a?soma(entra(c[0],pecas.find(p=>p.id===a).malhas[0]),de(a)):canto(t,x.comeco),x.puxa[0],x.puxa[1],b?soma(entra(c.at(-1),pecas.find(p=>p.id===b).malhas[0]),de(b)):canto(t,x.fim),c.length);delete pecas[i].sai}
+  const r={id:t.id,nome:o.nome,resumo:t.resumo||o.resumo,vista:t.vista||o.olha,malhas:[...new Set(o.pecas.flatMap(p=>p.malhas))],pecas};
+  const f=FUN[t.id];if(f){const g=mv.grupos,todas=q=>P.partes.find(p=>p.id===q).pecas.flatMap(p=>p.malhas),fora=(f.fora_de||(Array.isArray(f.fora)?f.fora:[])).flatMap(x=>pecas.find(p=>p.id===x).malhas),tubos=pecas.filter(p=>p.caminho).flatMap(p=>p.malhas);
+    const F=r.funciona={tipo:f.tipo,vista:f.vista,veloz:f.veloz,roda:f.roda,vidro:f.vidro,malhas:[...new Set([...pecas.flatMap(p=>p.malhas),...(f.com||[]).flatMap(todas),...(t.id.startsWith('suspensao')||f.roda?r.malhas:[])])].filter(n=>!fora.includes(n))};
+    if(f.roda){const q=f.roda;F.faces=mv.corte.faces.filter(n=>n.includes('_'+q));F.corte=mv.corte.corta.filter(n=>n.includes('_'+q)&&!/rolamento|retentor|espacador/.test(n));F.angulos=mv.corte.angulos}
+    if(f.tipo==='freio'){const s=f.grupo==='traseiro'?'_tras':'',m=mv.freio;Object.assign(F,{comandos:f.comandos,fora:f.fora,folga:f.folga,curso:Math.abs(m[f.grupo].pastilha_fora[2]),pastilha_fora:[...g['pastilha'+s+'_fora'],...g[s?'embolo_tras':'embolos']],puxada:[...g['pastilha'+s+'_dentro'],...g['corpo_pinca'+s]],vidro:m.vidro.filter(n=>r.malhas.includes(n)),malhas:F.malhas.filter(n=>!tubos.includes(n)),lugar:{},tubos:{},fluido:f.fluido,vistaPerto:f.vistaPerto,perto:[...g['pastilha'+s+'_fora'],...g['pastilha'+s+'_dentro'],s?'r_pinca_tras':'r_pinca_diant',s?'r_suporte_pinca_tras':'r_suporte_pinca']});
+      for(const [x,l] of Object.entries(f.lugar))F.lugar[x]={sai:lugar(f,l,pecas.find(p=>p.id===x).malhas[0]),vira:l.vira};
+      for(const [x,q] of Object.entries(f.mangueiras)){const p=pecas.find(p=>p.id===x),[a,b]=t.pecas.find(p=>p.id===x).pontas,c=p.caminho,s=k=>F.lugar[k]?.sai||[0,0,0],
+        /* a peça que vira leva a ponta da mangueira junto */ponta=(k,v)=>soma(entra(v,pecas.find(p=>p.id===k).malhas[0]),s(k));F.tubos[x]=curva(a?ponta(a,c[0]):canto(f,q.comeco),q.puxa[0],q.puxa[1],b?ponta(b,c.at(-1)):canto(f,q.fim),c.length)}}}
+  return r});
+
+/* ---------- Movimento ---------- */
+const g=mv.grupos,z=p=>[p[0],p[1],0],B=mv.bengala,A=mv.amortecedor,ax=[A.baixo[0]-A.cima[0],A.baixo[1]-A.cima[1]],La=Math.hypot(...ax),noAmort=d=>[A.cima[0]+ax[0]/La*d,A.cima[1]+ax[1]/La*d,0];
+const movimento={rodas:{diant:z(mv.rodas.d),tras:z(mv.rodas.t)},pinhao:{centro:z(mv.pinhao.centro),dentes:mv.pinhao.dentes},coroa:{centro:z(mv.coroa.centro),dentes:mv.coroa.dentes},corrente:{passo:mv.corrente.passo,malhas:['r_corrente','r_emenda_corrente']},
+  bengala:{eixo:B.eixo.slice(0,2),mostra:B.curso_tela,compr:Math.round(Math.hypot(...B.mola.fixa.map((v,i)=>v-B.mola.movel[i]))),mola:[B.mola.fixa,B.mola.movel]},balanca:{pivo:z(mv.balanca.pivo),graus:mv.balanca.curso_tela},amortecedor:{cima:z(A.cima),baixo:z(A.baixo),mola:[noAmort(A.mola.de),noAmort(A.mola.ate)]},
+  comando:Object.fromEntries(['manete','pedal'].map(k=>{const {embolo,haste,...c}=mv.freio[k];return [k,{...c,extra:embolo||haste}]})),
+  grupos:{gira_diant:g.gira_diant,gira_tras:g.gira_tras,gira_pinhao:g.gira_pinhao,sobe_diant:g.sobe_diant,mola_diant:B.mola.malhas,sobe_tras:g.sobe_tras,amort_corpo:g.amortecedor_cima,amort_haste:g.amortecedor_baixo,amort_mola:[A.mola.malha]}};
+for(const [k,v] of Object.entries(TX))for(const q in v)if(!partes.find(p=>p.id===k)?.pecas.some(x=>x.id===q))console.log('texto sem peça:',k,q);
+/* ---------- Quando trocar ---------- */
+const troca=P.troca.map(t=>({...t,parte:t.parte.replace(/_/g,'-')}));
 /* número e unidade não se separam no fim da linha: "3,5 mm" */
-const texto=JSON.stringify(d).replace(/(\d) (mm|cm|km|N·m|kgf·m|dentes|elos|cm³|psi|graus)(?![\wÀ-ú])/g,'$1\u00a0$2');
+const texto=JSON.stringify({...T,partes,movimento,troca}).replace(/(\d) (mm|cm|km|N·m|kPa|dentes|elos|ml|cm³|psi|graus|pol\.)(?![\wÀ-ú])/g,'$1\u00a0$2');
 writeFileSync(new URL('pecas.js',pasta),`(window.FREIOS=window.FREIOS||{})[${JSON.stringify(id)}]=${texto};\n`);
 const h=n=>createHash('sha256').update(le(n)).digest('hex').slice(0,8),lista=new URL('../motos.js',import.meta.url);
 writeFileSync(lista,readFileSync(lista,'utf8').replace(new RegExp(`(\\{id:'${id}',[^}]*?)(?:,v:'[^']*')?(?:,vp:'[^']*')?\\}`),`$1,v:'${h('modelo.js')}',vp:'${h('pecas.js')}'}`));
