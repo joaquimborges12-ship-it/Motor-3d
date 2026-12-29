@@ -82,17 +82,7 @@ export function restoPop(c){
     add('eixo_balanca','zinco',J(cil([px,py,-zt-24],[px,py,zt+34],6,20),parafuso([px,py,-zt-23],Ze,10,8)),34);add('porca_balanca','zinco',J(torno([px,py,zt+22],Zd,[[6.1,0],[12.4,0],[12.4,1.4],[10,2]],28),torno([px,py,zt+22],Zd,[[10,1.4],[10,10],[8.8,11.2],[6.1,11.2]],6)),34);
     for(const s of LD){const l=s>0?'_d':'_e',za=ZB*s;add('esticador'+l,'zinco',J(giro([T[0],T[1],za+5.2*s],[[6.4,-2],[13,-2],[13,2],[6.4,2],[6.4,-2]],36),placa(contorno([[-36,-5],[-8,-9],[-8,9],[-36,5]],2.4),za+3.2*s-(s<0?4:0),za+3.2*s+(s>0?4:0),{ch:.8}).move(([a,b,z])=>[T[0]+a,T[1]+b,z]),cil([T[0]-34,T[1],za+5.2*s],[T[0]-78,T[1],za+5.2*s],3,14)),34);
       add('porca_esticador'+l,'zinco',J([-54.2,-62].map((x,i)=>torno([T[0]+x,T[1],za+5.2*s],[-1,0,0],[[3.1,0],[6.2,0],[6.4,.6],[6.4,i?5:6],[3.1,i?5:6]],6))),34)}}
-  /* amortecedores: mola que abre para baixo, corpo cromado embaixo, haste e batente, olhais com bucha de borracha */
-  for(const s of LD){const l=s>0?'_d':'_e',a=[amort[0][0],amort[0][1],amort[0][2]*s],b=[amort[1][0],amort[1][1],amort[1][2]*s],d=uni(sub(b,a)),L=Math.hypot(...sub(b,a)),x=uni(cruz(d,Zd)),yy=cruz(d,x),E=(id,mat,m,q)=>add(id+l,mat,m,q);
-    const olh=(o,v)=>J(giro(o,[[11.2,-12],[15,-12],[16,-11],[16,11],[15,12],[11.2,12],[11.2,-12]],40),torno(o,v,[[0,12],[12,13.5],[11,20],[12,24]],28)),bu=o=>J(giro(o,[[8,-13],[10.4,-13],[11.1,-12],[11.1,12],[10.4,13],[8,13],[8,-13]],36)),tb=o=>giro(o,[[5.4,-13.6],[7.9,-13.6],[7.9,13.6],[5.4,13.6],[5.4,-13.6]],28);
-    E('amortecedor','aluminio_cubo',J(olh(a,d),torno(a,d,[[12,23],[22,25],[25.4,28],[25.4,33],[22,35],[8,36],[5.2,37]],44)),36);
-    E('haste_amortecedor','cromado',cil(soma(a,d,34),soma(a,d,L-96),5,26),34);
-    E('batente_amortecedor','borracha',torno(a,d,[[5.2,40],[11,40],[12.6,43],[12.6,50],[10,53],[12,57],[11,64],[8,70],[5.2,70]],32),34);
-    {const p=[],n=15.5;for(let i=0;i<=n*22;i++){const k=i/(n*22),g=k*n*TAU,u=k<.5?k*.62:.31+(k-.5)*1.38;p.push(soma(soma(soma(a,d,mix(39,c.fimMola||L-92,u)),x,21.4*Math.cos(g)),yy,21.4*Math.sin(g)))}E('mola_amortecedor',c.corMola||'mola_amarela',tubo(p,3.9,{lados:10,passo:30}),50)}
-    E('corpo_amortecedor',c.corCorpo||'cromado',J(torno(a,d,[[14.4,c.boca||L-190],[15.4,(c.boca||L-190)+.6],[15.4,L-90],[25.4,L-88],[26,L-86],[26,L-78],[19,L-74],[18.4,L-70],[18.4,L-26],[17,L-21],[11,L-17],[0,L-16]],48),torno(a,d,[[5.4,c.boca||L-190],[14.4,c.boca||L-190]],40),olh(b,d.map(q=>-q))),38);
-    E('bucha_amortecedor','borracha',J(bu(a),bu(b)),36);E('tubo_bucha_amortecedor','zinco',J(tb(a),tb(b)),36);
-    add('paraf_amort_cima'+l,'zinco',J(cil(soma(a,Zd,-30*s),soma(a,Zd,16*s),5.2,18),parafuso(soma(a,Zd,14*s),[0,0,s],9,9)),34);
-    add('paraf_amort_baixo'+l,'zinco',J(torno(soma(b,Zd,13.8*s),[0,0,s],[[5.4,0],[12,0],[12,2],[5.4,2]],28),torno(soma(b,Zd,15.8*s),[0,0,s],[[0,12],[5,11],[8,8.6],[9,7],[9,0]],6)),34)}
+  doisAmortecedores(add,amort,c);
   /* ================= Rodas ================= */
   const oco=(ri,a,b,re)=>[[ri,a],[re,a],[re,b],[ri,b],[ri,a]],sela=(o,ri,re,a,b)=>giro(o,[[ri,a+.4],[ri+.4,a],[re-.6,a],[re,a+.6],[re,b-.6],[re-.6,b],[ri+.4,b],[ri,b-.4],[ri,a+.4]],44);
   const rolamento=(id,o,ri,re,a,b)=>{add('rolamento_'+id,'metal',J(sela(o,re-3.6,re,a,b),sela(o,ri,ri+3.6,a,b)),34);add('rolamento_tampa_'+id,'preto_fosco',sela(o,ri+3.5,re-3.5,a+.7,b-.7),34)};
@@ -103,7 +93,7 @@ export function restoPop(c){
     const rf=aro===220?208.6:169.6;add('fita_'+n,'borracha',giro(o,[[rf,-7],[rf+1.2,-7],[rf+1.2,7],[rf,7],[rf,-7]],100),34)}
   rolamento('diant_d',D,6.1,16,44,54);rolamento('diant_e',D,6.1,16,-12.2,-2.2);
   add('retentor_diant','borracha',sela(D,9.6,16.1,54.3,58),34);add('espacador_diant','zinco',giro(D,oco(6.3,-2,43.8,8.6),30),34);add('bucha_diant','zinco',giro(D,[[6.3,54.4],[9.4,54.4],[9.4,58.2],[11.6,58.2],[11.6,59.4],[6.3,59.4],[6.3,54.4]],32),34);
-  add('eixo_diant','zinco',J(cil([D[0],D[1],-112],[D[0],D[1],98],6,24),parafuso([D[0],D[1],97],Zd,10,8)),34);add('porca_eixo_diant','zinco',J(torno([D[0],D[1],-97.4],Ze,[[6.1,0],[13,0],[13,1.6],[10,2.2]],28),torno([D[0],D[1],-97.4],Ze,[[10,1.6],[10,10],[8.8,11.2],[6.1,11.2]],6)),34);
+  add('eixo_diant','zinco',J(cil([D[0],D[1],-98],[D[0],D[1],112],6,24),parafuso([D[0],D[1],-97],Ze,10,8)),34);add('porca_eixo_diant','zinco',J(torno([D[0],D[1],97.4],Zd,[[6.1,0],[13,0],[13,1.6],[10,2.2]],28),torno([D[0],D[1],97.4],Zd,[[10,1.6],[10,10],[8.8,11.2],[6.1,11.2]],6)),34);
   rolamento('tras_d',T,6.1,16,5.6,15.6);rolamento('tras_d2',T,6.1,16,-5.4,4.6);rolamento('tras_e',T,6.1,18.4,-75+1,-62.2);
   add('retentor_tras','borracha',sela(T,10.6,18.4,-79.6,-75),34);add('espacador_tras','zinco',giro(T,oco(6.3,-62,-5.6,9),30),34);
   add('colar_tras_e','zinco',giro(T,oco(6.3,-ZB+2.6,-74.2,10.4),32),34);add('colar_tras_d','zinco',giro(T,oco(6.3,62.3,ZB-2.6,10.4),32),34);
@@ -118,4 +108,19 @@ export function restoPop(c){
     for(const g of [false,true]){const f=fatia(n,g,{c:o,...PNEUS[n]}),x=g?'_gasta':'';add('pneu_'+n+'__fatia'+x,'pneu',f.pneu,34);add('twi_'+n+'__fatia'+x,'borracha',f.barra,34);if(g)aponta[n]=f.aponta}}
   const f1=p=>p.map(x=>+x.toFixed(4)),n1=p=>p.map(x=>Math.round(x*10)/10);
   const [a,b]=amort;return {pecas:out,dir,rel,F,T1,CAM,aponta,v:{PIN,CZ,pivo,amort,Lam:Math.hypot(...sub(b,a)),capa:c.capa||'para_barro_ex',anel:out.some(p=>p[0]==='r_anel_coluna')}};
+}
+
+/* Par de amortecedores de trás: serve para as Pop e para as CG. c.boca, c.fimMola, c.corMola, c.corCorpo, c.corTopo, c.arame, c.raio, c.voltas */
+export function doisAmortecedores(add,amort,c={}){
+  /* amortecedores: mola que abre para baixo, corpo cromado embaixo, haste e batente, olhais com bucha de borracha */
+  for(const s of LD){const l=s>0?'_d':'_e',a=[amort[0][0],amort[0][1],amort[0][2]*s],b=[amort[1][0],amort[1][1],amort[1][2]*s],d=uni(sub(b,a)),L=Math.hypot(...sub(b,a)),x=uni(cruz(d,Zd)),yy=cruz(d,x),E=(id,mat,m,q)=>add(id+l,mat,m,q);
+    const olh=(o,v)=>J(giro(o,[[11.2,-12],[15,-12],[16,-11],[16,11],[15,12],[11.2,12],[11.2,-12]],40),torno(o,v,[[0,12],[12,13.5],[11,20],[12,24]],28)),bu=o=>J(giro(o,[[8,-13],[10.4,-13],[11.1,-12],[11.1,12],[10.4,13],[8,13],[8,-13]],36)),tb=o=>giro(o,[[5.4,-13.6],[7.9,-13.6],[7.9,13.6],[5.4,13.6],[5.4,-13.6]],28);
+    E('amortecedor',c.corTopo||'aluminio_cubo',J(olh(a,d),torno(a,d,[[12,23],[22,25],[25.4,28],[25.4,33],[22,35],[8,36],[5.2,37]],44)),36);
+    E('haste_amortecedor','cromado',cil(soma(a,d,34),soma(a,d,L-96),5,26),34);
+    E('batente_amortecedor','borracha',torno(a,d,[[5.2,40],[11,40],[12.6,43],[12.6,50],[10,53],[12,57],[11,64],[8,70],[5.2,70]],32),34);
+    {const p=[],n=c.voltas||15.5;for(let i=0;i<=n*22;i++){const k=i/(n*22),g=k*n*TAU,u=k<.5?k*.62:.31+(k-.5)*1.38;p.push(soma(soma(soma(a,d,mix(39,c.fimMola||L-92,u)),x,(c.raio||21.4)*Math.cos(g)),yy,(c.raio||21.4)*Math.sin(g)))}E('mola_amortecedor',c.corMola||'mola_amarela',tubo(p,c.arame||3.9,{lados:10,passo:30}),50)}
+    E('corpo_amortecedor',c.corCorpo||'cromado',J(torno(a,d,[[14.4,c.boca||L-190],[15.4,(c.boca||L-190)+.6],[15.4,L-90],[25.4,L-88],[26,L-86],[26,L-78],[19,L-74],[18.4,L-70],[18.4,L-26],[17,L-21],[11,L-17],[0,L-16]],48),torno(a,d,[[5.4,c.boca||L-190],[14.4,c.boca||L-190]],40),olh(b,d.map(q=>-q))),38);
+    E('bucha_amortecedor','borracha',J(bu(a),bu(b)),36);E('tubo_bucha_amortecedor','zinco',J(tb(a),tb(b)),36);
+    add('paraf_amort_cima'+l,'zinco',J(cil(soma(a,Zd,-30*s),soma(a,Zd,16*s),5.2,18),parafuso(soma(a,Zd,14*s),[0,0,s],9,9)),34);
+    add('paraf_amort_baixo'+l,'zinco',J(torno(soma(b,Zd,13.8*s),[0,0,s],[[5.4,0],[12,0],[12,2],[5.4,2]],28),torno(soma(b,Zd,15.8*s),[0,0,s],[[0,12],[5,11],[8,8.6],[9,7],[9,0]],6)),34)}
 }

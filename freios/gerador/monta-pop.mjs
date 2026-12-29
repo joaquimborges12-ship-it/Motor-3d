@@ -17,7 +17,7 @@ const MOTOS={
  'pop100-2007':POP100,
  'pop100-2013':{...POP100,resto:{...POP100.resto,corMola:'mola_preta',corCorpo:'canela_pop',capa:'para_barro'}},
  'pop110-2016':{maos:{pivo:[858.4,990,217],entra:[865,980,209]},vareta:[527,251,52],pedal:pedal(-29,31),fendas:true,cabo:CABO.map(([x,y,z],i)=>i<8?[x,y,z]:[x+17*(i-7)/4,y-12*(i-7)/4,z+(i-7)]),
-   resto:{CZ:-74.5,DC:34,DP:14,ELOS:104,PIN:[506,282.8],pivo:[448,285],amort:[[103,617,130],[8,298,108]],corMola:'mola_preta',corCorpo:'canela_pop',capa:'capa_corrente para_barro',tuboDir:130}}
+   resto:{CZ:-74.5,DC:34,DP:14,ELOS:104,PIN:[506,282.8],pivo:[448,285],amort:[[103,617,130],[8,298,108]],corMola:'mola_preta',corCorpo:'canela_pop',capa:'capa_corrente para_barro',tuboDir:130,anel:null}}
 };
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
 const antigo=le(new URL(`../../carenagens/${id}.js`,import.meta.url));antigo.pecas=antigo.pecas.filter(p=>!/_v25$/.test(p.id));/* só um ano na moto branca */
