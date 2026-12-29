@@ -1,4 +1,4 @@
-/* Como as três CG 160 Titan aparecem na tela. disco = a de 2025, com disco atrás e ABS na frente; as outras têm tambor atrás e freio combinado. separado = disco na frente e tambor atrás, sem freio combinado (Titan 150 até 2014). molas = mola nas duas bengalas, que são iguais por dentro (a de 2025 e a Titan 150). O que cada campo quer dizer está em bros160/tela.mjs. raios = a moto teve roda de liga e de raios, e a pessoa escolhe; soRaios = só de raios. tamborFrente = freio da frente a tambor, igual ao das Pops. coroaNoCubo = a Titan 125: coroa presa direto no cubo, com dois rolamentos do lado direito, e braço limitador no freio de trás. Peça de pecas.json com ? no fim: nem toda moto tem */
+/* Como as três CG 160 Titan aparecem na tela. disco = a de 2025, com disco atrás e ABS na frente; as outras têm tambor atrás e freio combinado. separado = disco na frente e tambor atrás, sem freio combinado (Titan 150 até 2014). molas = mola nas duas bengalas, que são iguais por dentro (a de 2025 e a Titan 150). O que cada campo quer dizer está em bros160/tela.mjs. raios = a moto teve roda de liga e de raios, e a pessoa escolhe; soRaios = só de raios. tamborFrente = freio da frente a tambor, igual ao das Pops. coroaNoCubo = a Titan 125: coroa presa direto no cubo, com dois rolamentos do lado direito, e braço limitador no freio de trás (a Fan 125 também; a de 2009 é semBorracha). Peça de pecas.json com ? no fim: nem toda moto tem */
 import pop from './pop.mjs';
 import {eixo,fila,rolamentos} from './roda.mjs';
 const na={grupo:'Na roda'},g2=(grupo,l)=>l.map(p=>({grupo,...p})),guidao=l=>g2('No guidão',l.map(p=>({fileira:2,...p}))),pedal=l=>g2('No pedal',l.map(p=>({fileira:2,...p})));
@@ -13,7 +13,7 @@ const pinca=(sai,k,d)=>[
   {id:'pinca',de:['pinca','sangrador','tampa_sangrador?','coifa_pinca',k?'paraf_oco':'paraf_oco_pinca','arruela_oco?'],sai:sai(390)},
   /* na pinça de um êmbolo, os pinos em que ela corre */{se:1,id:'pinos-deslizantes',de:['pino_deslizante','bujao_pino_deslizante?','arruela_pino_deslizante?'],sai:sai(480),solta:{bujao_pino_deslizante:[-14,8,45],arruela_pino_deslizante:[10,-6,-34]}},
   {id:'pino-pastilhas',de:['pino_pastilha','anel_pino?'],sai:sai(480)}].map(p=>({...na,...p}));
-export default ({disco:D,molas:M=D,separado:S,raios:RA,soRaios:SR,tamborFrente:TF,coroaNoCubo:CC})=>{
+export default ({disco:D,molas:M=D,separado:S,raios:RA,soRaios:SR,tamborFrente:TF,coroaNoCubo:CC,semBorracha:SB})=>{
 const dianteiro={id:'freio-dianteiro',resumo:D?'Disco com ABS, pastilhas, pinça e manete':'Disco, pastilhas, pinça e manete',de:'freio_dianteiro',vista:[1.05,.52,1.4],r:[.8,-.6],o:[1315,58],pecas:[
   ...guidao([{id:'manete',de:['manete'],poe:{s:175,y:560},vira:-53},
   {id:'cilindro-mestre',de:['mestre','tampa_mestre','diafragma','suporte_mestre','coifa_mestre','trava_mestre','embolo_mestre','mola_mestre','paraf_oco_mestre'],poe:{s:0,y:575}},
@@ -51,7 +51,7 @@ const roda=(id,de,vista,q)=>({id,resumo:q<0?'Pneu, roda de liga e rolamentos':'P
   /* o eixo sai por um lado e a porca pelo outro: a cabeça dele não passa pela roda */
   {id:'pneu',numero:'borda',de:['pneu'],sai:eixo(360*q)},{id:'valvula',de:['valvula'],sai:eixo(190*q)},{id:'roda',de:['roda'],sai:[0,0,0]},
   {id:'espacador',de:['espacador'],sai:eixo(q<0?170:-180)},...q<0?rolamentos(['d',250],['e',-310]):/* atrás há um de cada lado da roda e outro dentro do suporte da coroa */rolamentos(['d',290],['d2',-105],['e',-425]),
-  ...q<0?[]:[{id:'coxins',de:['coxim'],sai:eixo(-265)},{id:'suporte-coroa',de:['suporte_coroa'],sai:eixo(-350)}],
+  ...q<0?[]:[{se:1,id:'coxins',de:['coxim'],sai:eixo(-265)},{id:'suporte-coroa',de:['suporte_coroa'],sai:eixo(-350)}],
   {id:'retentores',de:['retentor'],sai:q<0&&!TF?{r_retentor_diant_d:eixo(320),r_retentor_diant_e:eixo(V(q)?-460:-430)}:eixo(q<0?320:-490),dela:q<0&&!TF?1:undefined},
   ...V(q)?[{id:'retentor-veloc',de:['retentor_veloc'],sai:eixo(-400)},{id:'caixa-veloc',de:['caixa_veloc'],sai:eixo(-790)},{id:'cabo-veloc',de:['cabo_veloc'],junto:'caixa-veloc',raio:3.4,passa:1,caminho:CABO}]:q<0&&TF?[{id:'cabo-veloc',de:['cabo_veloc'],junto:[0,0,-900],raio:3.4,passa:1,caminho:CABO}]:[],
   {id:'buchas',de:['bucha'],sai:V(q)?eixo(400):q<0?{r_bucha_diant_d:eixo(400),r_bucha_diant_e:eixo(-650)}:{r_colar_tras_d:eixo(660),r_colar_tras_e:eixo(-540)},dela:V(q)?undefined:1},
@@ -62,7 +62,7 @@ const CABO=[...TF?[CC?[1263,282,-60]:[1259,289,-60],[1226,CC?288:292,-62],[1185,
 const deRaios=(id,de,vista,q)=>{const R=roda(id,de,vista,q),W=V(q),dir=(d,e)=>({r_retentor_diant_d:eixo(d),r_retentor_diant_e:eixo(e)}),sai=q<0?{espacador:eixo(125),'rolamento-d':eixo(180),'rolamento-e':eixo(TF?-130:-115),'retentor-veloc':eixo(-160),retentores:TF?eixo(240):dir(240,W?-215:-170),buchas:W||TF?eixo(300):{r_bucha_diant_d:eixo(300),/* o que fica do lado de fora do pneu sai o bastante para aparecer */r_bucha_diant_e:eixo(-1100)},eixo:eixo(480),'caixa-veloc':eixo(-1170),porca:eixo(W?-1330:TF?-1080:-1220)}:
     {'rolamento-d':eixo(125),buchas:{r_colar_tras_d:eixo(1030),r_colar_tras_e:eixo(-540)},porca:eixo(1140)};
   /* a coroa encaixa no próprio cubo: as borrachas e ela saem primeiro, e os rolamentos passam pelo meio dela */const direto=CC&&q>0;if(direto){Object.assign(sai,{'rolamento-d':eixo(190),coxins:eixo(-120),'suporte-coroa':eixo(-195),espacador:eixo(-255),'rolamento-e':eixo(-330),retentores:eixo(-395),eixo:eixo(-650)});sai.buchas={r_colar_tras_d:eixo(1090),r_colar_tras_e:eixo(-450)};sai.porca=eixo(1200)}
-  return {...R,id:SR?id:id+'-raios',resumo:q<0?'Pneu, câmara, aro, raios e rolamentos':direto?'Pneu, câmara, aro, raios, borrachas e rolamentos':'Pneu, câmara, aro, raios, coxins e rolamentos',de:SR?de:de+'_raios',pecas:[
+  return {...R,id:SR?id:id+'-raios',resumo:q<0?'Pneu, câmara, aro, raios e rolamentos':direto?SB?'Pneu, câmara, aro, raios, coroa e rolamentos':'Pneu, câmara, aro, raios, borrachas e rolamentos':'Pneu, câmara, aro, raios, coxins e rolamentos',de:SR?de:de+'_raios',pecas:[
   ...fila(q,q<0?(W?340:TF?230:290):direto?290:230),{id:'cubo',de:['cubo'],sai:[0,0,0]},
   ...R.pecas.filter(p=>!/^(pneu|valvula|roda)$/.test(p.id)).map(p=>direto&&p.id==='rolamento-d2'?rolamentos(['d2',125])[0]:direto&&p.id==='suporte-coroa'?{...p,id:'coroa',de:['coroa'],sai:sai[p.id]}:{...p,...sai[p.id]?{sai:sai[p.id]}:{}})]}};
 const lado=(grupo,l)=>g2(grupo,l.map(([id,...de])=>({id,de})));
@@ -70,7 +70,7 @@ return {
 /* na de 2022 a capa vem em duas cores, uma para cada versão, no mesmo lugar */
 esconde:['r_capa_corrente_es'],
 partes:[TF?{...pop.partes[0],o:[1315,0]}:dianteiro,D?deDisco:S?{...deTambor,...simples,pecas:deTambor.pecas.filter(p=>p.grupo!=='No pedal'||/^(pedal|vareta)$/.test(p.id)).map(p=>p.id==='pedal'?{...p,poe:{s:265,y:475}}:p)}:deTambor,
-{id:'relacao',resumo:'Corrente, coroa e pinhão',de:'relacao',pecas:[...['corrente','emenda','pinhao'].map(d=>({id:d,de:[d]})),{id:'trava-pinhao',de:['placa_pinhao','paraf_placa']},...['coroa','porca_coroa','prisioneiro'].map(d=>({id:d.replace(/_/g,'-'),de:[d]})),{se:1,id:'trava-coroa',de:['trava_coroa','arruela_coroa?']},{se:1,id:'suporte-coroa',de:['suporte_coroa']},{id:'coxins',de:['coxim','bucha_coxim?']},/* sobe, para não tapar a corrente */{id:'capa',de:['capa'],sai:[0,190,0]}]},
+{id:'relacao',resumo:'Corrente, coroa e pinhão',de:'relacao',pecas:[...['corrente','emenda','pinhao'].map(d=>({id:d,de:[d]})),{id:'trava-pinhao',de:['placa_pinhao','paraf_placa']},...['coroa','porca_coroa','prisioneiro'].map(d=>({id:d.replace(/_/g,'-'),de:[d]})),{se:1,id:'trava-coroa',de:['trava_coroa','arruela_coroa?']},{se:1,id:'suporte-coroa',de:['suporte_coroa']},{se:1,id:'coxins',de:['coxim','bucha_coxim?']},/* sobe, para não tapar a corrente */{id:'capa',de:['capa'],sai:[0,190,0]}]},
 {id:'direcao',resumo:'Caixa de direção, guarda-pó e mesas',de:'direcao',fundo:['r_caixa_quadro'],pecas:[
   ...['porca','mesa_cima','porca_ajuste','pista_coluna_cima','esferas_cima','pista_quadro_cima'].map(d=>({id:d.replace(/_/g,'-'),grupo:'Em cima',de:[d]})),
   ...['pista_quadro_baixo','esferas_baixo','pista_coluna_baixo','guarda_po_baixo','mesa_baixo'].map(d=>({id:d.replace(/_/g,'-'),grupo:'Embaixo',de:[d],soma:[125,285,0]}))]},

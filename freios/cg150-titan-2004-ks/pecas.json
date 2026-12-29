@@ -3360,7 +3360,7 @@
     0.22
    ],
    "limite": "1,5 mm de sulco, no meio da banda.",
-   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "medir": "Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com 1,5 mm ou menos, troque.",
    "cliente": "A moto escorrega mais no molhado e na areia.",
    "junto": [
     "Câmara de ar"
@@ -3389,7 +3389,7 @@
     0.22
    ],
    "limite": "2,0 mm de sulco, no meio da banda.",
-   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "medir": "Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com 2,0 mm ou menos, troque.",
    "cliente": "A moto escorrega mais no molhado e na areia.",
    "junto": [
     "Câmara de ar"
