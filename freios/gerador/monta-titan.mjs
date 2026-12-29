@@ -37,7 +37,7 @@ MOTOS['cg150-titan-2004-ks']={...MOTOS['cg150-titan-2004'],corpo:()=>import('./c
   resto:{...MOTOS['cg150-titan-2004'].resto,veloc:false,tamborD:true,semOrelhas:true,ks:true}};
 /* Titan 125, 2000 a 2004: moto branca, pneus, relação, cubo de trás e limitador próprios. LIM: onde o limitador prende na balança */
 {const LIM=[262,302],resto={...MOTOS['cg150-titan-2004'].resto,c125:true,DP:14,ELOS:116,PIN:[549,369.4],amort:[[222,652,134],[90,372,122]],am:{cega:'duas'},lD:23,lT:27,pneuD:{R:299,w:36},pneuT:{R:303,w:45},limita:[[LIMITA[0],303+LIMITA[1]],LIM]};
- const base={fichas:'./fichas-titan125.mjs',pneus:{diant:36/41,tras:45/51},raioPneu:{diant:299},capaFan:true};
+ const base={chaoProprio:true,fichas:'./fichas-titan125.mjs',pneus:{diant:36/41,tras:45/51},raioPneu:{diant:299},capaFan:true};
  MOTOS['cg125-titan-2000']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_es()),freios:freiosTitan2004,freio:{ang:158,chapa125:true,fixa:[[581,-27],[664,-41]]},resto:{...resto,fixa:[[581,-27],[664,-41]]}};
  MOTOS['cg125-titan-2000-ks']={...base,corpo:()=>import('./corpo-titan125.mjs').then(m=>m.corpo125_ks()),freios:freiosTitanKS,manetes:true,freio:{...MOTOS['cg150-titan-2004-ks'].freio,chapa125:true},resto:{...resto,veloc:false,tamborD:true,semOrelhas:true}};}
 const M=MOTOS[id];if(!M)throw new Error('moto? '+Object.keys(MOTOS));
@@ -54,12 +54,13 @@ for(const p of fica)for(const l in M.pneus||{})if(new RegExp('^r_(faixa_)?pneu_'
 for(const p of fica)for(const l in M.raioPneu||{})if(new RegExp('^r_(faixa_)?pneu_'+l).test(p.id)){const c=[1315,306],r1=M.raioPneu[l],P=p.pos;for(let i=0;i<P.length;i+=3){const x=P[i]-c[0],y=P[i+1]-c[1],r=Math.hypot(x,y),k=r>240?(240+(r-240)*(r1-240)/(c[1]-240))/r:1;P[i]=D[0]+x*k;P[i+1]=D[1]+y*k}}
 if(M.capaFan){const {fan125}=await import('./corpo-titan125.mjs');fica.splice(0,fica.length,...fica.filter(p=>!/^r_capa_corrente/.test(p.id)),...fan125(id=>id==='r_capa_corrente'))}
 const feitas=[...novas.map(([id,mat,m,a])=>({id,mat,...acabamento(m,a)})),...fica,...(M.manetes||[])];
-if(corpo&&!process.env.SO_FICHAS){const cp=[...corpo.fixo,...corpo.vira],q=await ocluir([...cp.map((p,i)=>({...p,id:'corpo'+i,pos:Array.from(p.pos),nor:Array.from(p.nor)})),...feitas.filter(p=>!/__/.test(p.id))],/^$/,/^corpo/);cp.forEach((p,i)=>p.ao=q.ao[i])}
+let chao=antigo.chao;/* sombra da 160; quem tem o pé lateral em outro lugar usa a própria */
+if(corpo&&!process.env.SO_FICHAS){const cp=[...corpo.fixo,...corpo.vira],q=await ocluir([...cp.map((p,i)=>({...p,id:'corpo'+i,pos:Array.from(p.pos),nor:Array.from(p.nor)})),...feitas.filter(p=>!/__/.test(p.id))],/^$/,/^corpo/);cp.forEach((p,i)=>p.ao=q.ao[i]);if(M.chaoProprio)chao=q.chao}
 const bases=process.env.SO_FICHAS?[]:corpo?[junta('base',corpo.fixo),junta('base_gira',corpo.vira)]:[junta('base',resto.filter(p=>!VIRA.test(p.id))),junta('base_gira',resto.filter(p=>VIRA.test(p.id)))];
 {const g=feitas.find(p=>p.id==='r_disco_diant__gasta');if(g)alisaPista(g,D,88.6,116.5)}
 {const g=feitas.find(p=>p.id==='r_disco_tras__gasta');if(g)alisaPista(g,T,75,107)}
 for(const p of feitas)if(!p.idx?.length||Array.from(p.pos).some(x=>!isFinite(x)))console.log('CONFERIR peça vazia ou com ponto inválido:',p.id);
 mkdirSync(new URL(`../${id}/`,import.meta.url),{recursive:true});
 if(!process.env.SO_FICHAS){const ao=await luz(feitas,bases),aoB=bases.map(B=>{const a=B.ao.map(x=>Math.max(x,120));delete B.ao;return a});
-  empacota(id+'-freios',[...feitas,...bases],[...ao,...aoB],antigo.chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL(`../${id}/modelo.js`,import.meta.url))}
+  empacota(id+'-freios',[...feitas,...bases],[...ao,...aoB],chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL(`../${id}/modelo.js`,import.meta.url))}
 try{const {grava,listaPastilhas}=await import(M.fichas||(M.novo?'./fichas-titan25.mjs':'./fichas-titan.mjs'));if(!process.env.SO_FICHAS){const l=listaPastilhas(id);if(l.length)await gravaLista(id,l,antigo.chao)};grava(id,new Set(feitas.map(p=>p.id)),{fr,re,D,T,feitas})}catch(e){if(e.code!=='ERR_MODULE_NOT_FOUND')throw e;console.log('sem fichas ainda')}

@@ -26,6 +26,8 @@ export function corpo125_es(){
   const B=corpo150_2014(),C=corpo150_2004();
   fixo.push(...C.fixo.filter(p=>/^r_motor_motor_partida/.test(p.id)),suporteES(1),suporteES(-1));
   vira.push(...B.vira.filter(p=>GUIDAO.test(p.id)||/^r_comando/.test(p.id)));
+  /* o pé lateral da Fan para 9 mm acima do chão nas medidas daqui: estica a ponta até encostar */
+  for(const p of fixo)if(p.id==='r_descanso')for(let i=1;i<p.pos.length;i+=3)p.pos[i]-=9.1*sv((200-p.pos[i])/190);
   return {fixo,vira}}
 /* KS: pedal de partida, sem motor de partida e sem os suportes de alumínio */
 export function corpo125_ks(){const c=corpo125_es();return {vira:c.vira,fixo:[...c.fixo.filter(p=>!/^r_(suporte_pedal|motor_motor_partida|pedaleira_garupa)/.test(p.id)),...fan125(id=>id==='r_pedal_partida')]}}
