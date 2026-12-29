@@ -222,33 +222,23 @@
    "abaixo": 355
   },
   "roda-dianteira/Pneu": {
-   "sinal": "Indicador na altura da borracha",
-   "perto": 38,
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
    "olha": [
     1,
-    0.75,
-    0.45
-   ],
-   "luz": 2.2,
-   "aponta": [
-    1659.5,
-    402,
-    0
+    0.3,
+    0.12
    ]
   },
   "roda-traseira/Pneu": {
-   "sinal": "Indicador na altura da borracha",
-   "perto": 38,
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
    "olha": [
-    -0.4,
     1,
-    0.45
-   ],
-   "luz": 2.2,
-   "aponta": [
-    -217,
-    527,
-    0
+    0.3,
+    0.12
    ]
   },
   "suspensao-dianteira/Bengala": {
