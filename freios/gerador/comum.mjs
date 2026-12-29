@@ -20,7 +20,7 @@ const m0=soma(bt,dg,-58);export const lm=o=>soma(soma(soma(m0,dg,o[2]),[1,0,0],o
 /* Relação: distância entre centros que fecha com 128 elos */
 export const PASSO=12.7,ELOS=128,DC=48,DP=16,CZ=-60,PIN=[598.6,405.7],rc=DC*PASSO/TAU,rp=DP*PASSO/TAU;
 /* Olhal de mangueira: anel no parafuso oco e gargalo até a borracha */
-export function olhal(o,eixo,para,c=20){const d=uni(para);return J(torno(o,eixo,[[5.4,-5],[9.4,-5],[9.8,-4],[9.8,4],[9.4,5],[5.4,5]],28),cil(soma(o,d,8),soma(o,d,c),4,14),torno(soma(o,d,c-4),d,[[4,0],[6.6,1],[6.9,4],[6.4,7],[6.9,10],[6.4,13],[6.9,16],[6.4,20],[5.4,21]],20))}
+export function olhal(o,eixo,para,c=20){const d=uni(para);return J(torno(o,eixo,[[5.4,-5],[9.4,-5],[9.8,-4],[9.8,4],[9.4,5],[5.4,5]],56),cil(soma(o,d,8),soma(o,d,c),4,32),torno(soma(o,d,c-4),d,[[4,0],[6.6,1],[6.9,4],[6.4,7],[6.9,10],[6.4,13],[6.9,16],[6.4,20],[5.4,21]],44))}
 export const sangrador=(o,d)=>torno(o,d,[[0,-9],[1.8,-9],[3.2,-6],[4,-5],[4,0],[5.8,0],[5.8,5.5],[3.4,6.2],[3,10],[3.8,11.4],[3.8,13],[2.8,15],[0,15]],18);
 export const tampaSangrador=(o,d)=>J(torno(o,d,[[3.8,9],[5.2,9],[5.6,11],[5.2,17],[4,18.5],[0,18.5]],20));
 /* Anel de borracha de seção redonda ou quadrada */

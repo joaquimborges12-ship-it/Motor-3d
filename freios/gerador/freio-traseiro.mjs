@@ -50,7 +50,7 @@ export function freioTraseiro(){
   add('flexivel_tras','borracha',tubo(tC,5,{lados:12}),70);add('flexivel_tras_ponta','zinco',J(olhal(pC,sobe,dC,22),olhal(pB,Zd,dB,24)),34);
   {const p=G(611,949,103),q=G(611,967,103);add('presilha_tras','zinco',J(torno(p,uni([1,.25,0]),[[5.2,-6],[7,-6],[7,6],[5.2,6]],20),placa(contorno([[q[0]-6.5,q[1]-7],[q[0]+6.5,q[1]-7],[p[0]+6,p[1]-3],[p[0]-6,p[1]-3]],3),97.4,99.6,{ch:.5}),parafuso([q[0],q[1],99],Zd,4.6,5)))}
   const oco=(o,d)=>J(torno(soma(o,d,-12),d,[[0,0],[4.4,0],[4.8,1],[4.8,18]],20),parafuso(soma(o,d,7),d,6,7)),arr=(o,d)=>J([-6,6].map(k=>anel(soma(o,d,k),d,5.2,8,-.8,.8,.2,28))),men=sobe.map(x=>-x),oc=[[pT,sobe],[pM,[0,1,0]],[pC,men],[pB,Zd]];
-  add('paraf_oco_tras','zinco',J(oc.map(p=>oco(...p))),34);add('arruela_oco_tras','polido',J(oc.map(p=>arr(...p))));
+  for(const [n,l] of [['tras',oc.slice(0,3)],['pinca_tras',oc.slice(3)]]){add('paraf_oco_'+n,'zinco',J(l.map(p=>oco(...p))),34);add('arruela_oco_'+n,'polido',J(l.map(p=>arr(...p))))}
   const tb=[soma(V(14),sobe,18),soma(V(14),sobe,30),[372,585,80],[430,650,66],[520,712,56],[640,762,50],[770,800,46],[850,828,44],[904,850,44]];
   add('tubo_cbs','aco_escuro',J(tubo(tb,2.6,{lados:10}),torno(soma(V(14),sobe,17),sobe,[[5.6,0],[5.6,9],[3,10]],6),torno([897,848,44],uni([.9,.34,0]),[[6,-8],[6,6],[4,8]],6)),60);
   return {pecas:out,camMP:[pM,...[...tT].reverse(),pT],camPC:[pC,...tC,pB],camTubo:tb};
