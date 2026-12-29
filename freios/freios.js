@@ -7,7 +7,10 @@ if(!moto)return location.replace('../index.html?area=freios');
 const painel=$('#painel'),palco=$('#palco'),regua=$('#regua'),puxa=regua.querySelector('input'),numeros=$('#numeros'),riscos=numeros.querySelector('svg'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 $('#nome-moto').textContent='Freios e rodas da '+moto.nome+', '+moto.anos;document.title='Freios e rodas da '+moto.nome;
-{const e=$('#moto-aberta'),n=document.createElement('span'),v=document.createElement('i'),a=document.createElement('small');v.textContent=', ';a.textContent=moto.anos;n.append(moto.nome,v,a);e.append(n)}
+{const e=$('#moto-aberta'),n=document.createElement('span'),v=document.createElement('i'),a=document.createElement('small');v.textContent=', ';a.textContent=moto.anos;n.append(moto.nome,v,a);
+/* Com mais de uma moto, o nome em cima vira o botão de troca, como nas outras áreas */
+if(MOTOS_FREIOS.length<2)e.append(n);else{const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';b.append(n);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome+', '+moto.anos);e.replaceWith(b);cartoesDosFreios($('#troca .fila'),{atual:moto});
+  b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}}
 const cena=criaCena({tela:$('#tela'),palco,aoTocar:k=>{const [p,q]=alvo();if(!k||cena.est.modo!=='pecas')return;vai(p?p+(q===k?'':'/'+k):k)},aoMexer:parou=>{poeSinal();parou?poeNumeros():numeros.classList.add('some')}});
 window.freios=cena;
 let D=null,anterior=null,daFicha=false;
@@ -37,7 +40,9 @@ function telaFunciona(p){const t=D.funcionando?.[p.id]||{};painel.innerHTML=`${c
 const cabeca=(p,esta,de)=>`<button type="button" class="volta"${de?` data-ficha="${de.id}"`:''}>${SETA}${esc(de?.nome||'Moto inteira')}</button><h2>${esc(p.nome)}</h2>${/^freio/.test(p.id)?versao(true):''}${abas(p,esta)}`;
 const comandos=$('#comandos'),NOMES={manete:'Manete',pedal:'Pedal'};
 function poeComandos(p){comandos.hidden=!p;comandos.classList.remove('perto');if(!p)return;const f=p.funciona;
-  comandos.innerHTML=f.tipo==='freio'?`<span>Apertar</span>${f.comandos.map(c=>`<button type="button" data-cmd="${c}" aria-pressed="${cena.mov.est.qual===c}">${NOMES[c]}</button>`).join('')}`:f.tipo==='buraco'?'<button type="button" class="principal" data-cmd="buraco">Passar no buraco</button>':`<button type="button" class="principal" data-cmd="gira">${cena.mov.est.quer?'Parar':'Girar'}</button>`}
+  comandos.innerHTML=f.tipo==='freio'?`<span>Apertar</span>${f.comandos.map(c=>`<button type="button" data-cmd="${c}" aria-pressed="${cena.mov.est.qual===c}">${NOMES[c]}</button>`).join('')}`:f.tipo==='buraco'?'<button type="button" class="principal" data-cmd="buraco">Passar no buraco</button>':f.tipo==='direcao'?`<label class="guidao"><span aria-hidden="true">Esquerda</span><input type="range" min="-1000" max="1000" value="${Math.round((cena.mov.est.vira||0)*1000)}" aria-label="Virar o guidão"><span aria-hidden="true">Direita</span></label>`:`<button type="button" class="principal" data-cmd="gira">${cena.mov.est.quer?'Parar':'Girar'}</button>`}
+/* perto do meio, o guidão volta ao meio */
+comandos.oninput=e=>{const v=+e.target.value;cena.mov.vira(Math.abs(v)<70?0:v/1000)};comandos.onchange=e=>{if(Math.abs(+e.target.value)<70)e.target.value=0};
 comandos.onclick=e=>{const b=e.target.closest('[data-cmd]');if(!b)return;const c=b.dataset.cmd;const p=parteDe(alvo()[0]);cena.mov.comanda(c);poeComandos(p);comandos.classList.toggle('perto',!!cena.mov.est.qual);
   /* apertou: a câmera chega perto da pinça; soltou: volta a mostrar tudo */if(p.funciona.tipo==='freio'){const t=D.funcionando?.[p.id];painel.querySelectorAll('.passos span').forEach((s,i)=>{s.textContent=t[cena.mov.est.qual]?.[i]||t.passos[i]});cena.enquadra({margens:margens(p),so:cena.mov.est.qual?p.funciona.perto:undefined,ate:p.funciona.ate})}comandos.querySelector(`[data-cmd="${c}"]`)?.focus({preventScroll:true})};
 const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -52,7 +57,7 @@ const GUARDA='motor3d-orcamentos',todos=()=>{try{const l=JSON.parse(localStorage
 const venda=(x,p=parteDe(alvo()[0]))=>({mec:x.jogo?p.id+'/'+x.jogo:p.id+'/'+x.id,peca:x.venda||x.nome+', '+p.nome.toLowerCase()});
 const noOrc=x=>todos()[0].itens.find(i=>i.moto===moto.carenagem&&i.mec===venda(x).mec);
 function orcar(x){return noOrc(x)?`<p class="colocada"><strong>Está no orçamento</strong><a href="../carenagens/index.html?moto=${moto.carenagem}#orcamento">Abrir</a><button type="button" data-orc="tira">Tirar</button></p>`:`<button type="button" class="principal" data-orc="poe">Colocar no orçamento</button>`}
-function mudaOrc(x,poe){const l=todos(),o=l[0],v=venda(x);if(poe){(o.motos||={})[moto.carenagem]||={ano:'',cor:''};o.itens.push({moto:moto.carenagem,...v,tipo:o.tipo||'original',...(x.codigo?{codigo:x.codigo}:{}),...(/^freio/.test(v.mec)&&D.confirmar?{aviso:D.confirmar}:{}),q:1,preco:''});delete o.pedido;delete o.enviado}else o.itens=o.itens.filter(i=>!(i.moto===moto.carenagem&&i.mec===v.mec));
+function mudaOrc(x,poe){const l=todos(),o=l[0],v=venda(x);if(poe){(o.motos||={})[moto.carenagem]||={ano:'',cor:''};o.itens.push({moto:moto.carenagem,...v,tipo:o.tipo||'original',...(x.codigo?{codigo:x.codigo,anos:D.anos_codigos}:{}),...(/^freio/.test(v.mec)&&D.confirmar?{aviso:D.confirmar}:{}),q:1,preco:''});delete o.pedido;delete o.enviado}else o.itens=o.itens.filter(i=>!(i.moto===moto.carenagem&&i.mec===v.mec));
   try{localStorage.setItem(GUARDA,JSON.stringify(l))}catch(e){}tela()}
 /* Um código corrigido aqui corrige também os orçamentos guardados */
 function confereCodigos(){const l=todos();let mudou=false;for(const o of l)for(const i of o.itens)if(i.mec&&i.moto===moto.carenagem){const [p,q]=i.mec.split('/'),c=parteDe(p)?.pecas.find(x=>x.id===q||x.jogo===q)?.codigo;if(c!==i.codigo){if(c)i.codigo=c;else delete i.codigo;mudou=true}}if(mudou)try{localStorage.setItem(GUARDA,JSON.stringify(l))}catch(e){}}
