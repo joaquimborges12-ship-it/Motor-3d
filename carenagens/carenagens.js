@@ -401,7 +401,12 @@ const pega=id=>window.CARENAGENS?.[id]?Promise.resolve():new Promise((ok,erro)=>
 let pedido=0,pedida='';
 /* O nome na barra de cima muda já no toque, antes de a moto carregar (fluidez.js) */
 const nomeia=m=>sozinha&&document.dispatchEvent(new CustomEvent('moto',{detail:m.id}));
+/* Moto que só existe em Freios e rodas, aberta pelo orçamento: no lugar do 3D fica a foto dela (motoFora está em orcamento.js) */
+let fora=null;
 async function troca(id){
+  const foto=$('#previa'),era=fora;fora=sozinha&&window.motoFora?.(id)||null;if(sozinha)document.body.classList.toggle('fora',!!fora);
+  if(fora){++pedido;pedida=id;if(alvo.length){foca(null);escolhe(null)}foto.src=`../freios/fotos/${id}.webp`;foto.hidden=false;$('#espera').hidden=true;nomeia(fora);return}
+  if(era){foto.hidden=!!alvo.length;foto.src='fotos/'+id+'.webp'}
   const m=MODELOS.find(x=>x.id===id),n=++pedido;pedida=id;[est.moto,[est.ano]]=Object.entries(m.anos)[0];nomeia(m);
   if(m===mod&&alvo.length){$('#espera').hidden=true;ficha();return}
   $('#espera').hidden=false;$('#espera').textContent='Carregando a moto…';
@@ -463,11 +468,11 @@ const clara=()=>{const b=CORES.find(x=>x.id===est.cor)?.bola||'';return /^#[0-9a
 const SEMCOR=new Set(['farol','lanterna','banco']);
 let cinza=null;const CINZA=P('#dfe2e4',.8);function destaca(ids){cinza=ids&&new Set(ids);pede=true}
 /* Endereço: ?moto=bros160-2022. Com &ano=2023, orcamento.js já marca o código desse ano. ?moto=bros150-2010 ou ?moto=biz125-2015 abre a moto que serve nesse ano */
-function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'',[,f,q,a]=e.match(/^(bros|pop|biz)(\d+)-(\d{4})$/)||[],serve=m=>Object.keys(m.anos).some(k=>(f==='bros'?k===q:k.toLowerCase().replace(/ |i$/g,'')===f+q)&&m.anos[k].includes(+a));return (MODELOS.find(m=>m.id===e)||MODELOS.find(serve)||mod).id}
+function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||'';if(location.hash==='#orcamento'&&window.motoFora?.(e))return e;const [,f,q,a]=e.match(/^(bros|pop|biz)(\d+)-(\d{4})$/)||[],serve=m=>Object.keys(m.anos).some(k=>(f==='bros'?k===q:k.toLowerCase().replace(/ |i$/g,'')===f+q)&&m.anos[k].includes(+a));return (MODELOS.find(m=>m.id===e)||MODELOS.find(serve)||mod).id}
 if(sozinha)addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
 if(sozinha)tamanho();const pronta=troca(op.moto||doEndereco());
 document.fonts?.ready.then(()=>{if(alvo.length)pinta(est.cor)});
-const eu={est,get id(){return mod.id},get itens(){return itens},get malhas(){return malhas},get resto(){return resto},pronta,troca,escolhe,marca,carenagem,foca,pinta,enquadra,distancia,caixa,acerta,destaca,tudo,VISTAS,cam,orb,cena,render,desenha:()=>{orb.update();desenha()},abreTudo(k){est.abre=est.abreAlvo=k;abre();moto.updateMatrixWorld(true)}};
+const eu={est,get id(){return fora?.id||mod.id},get itens(){return itens},get malhas(){return malhas},get resto(){return resto},pronta,troca,escolhe,marca,carenagem,foca,pinta,enquadra,distancia,caixa,acerta,destaca,tudo,VISTAS,cam,orb,cena,render,desenha:()=>{orb.update();desenha()},abreTudo(k){est.abre=est.abreAlvo=k;abre();moto.updateMatrixWorld(true)}};
 if(sozinha&&!window.PARADO)requestAnimationFrame(quadro);
 return eu};
 if(!window.COMPARAR)window.carenagens=abreMoto();

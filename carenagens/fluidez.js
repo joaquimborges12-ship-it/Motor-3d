@@ -3,8 +3,8 @@
 const $=s=>document.querySelector(s);
 /* O nome da moto, com o período, é o botão de troca. No celular o período fica embaixo do nome */
 const trocar=$('.trocar'),janela=$('#troca');let atual='';
-document.addEventListener('moto',({detail:id})=>{const g=GRUPOS_BROS.find(g=>g.id===id),t=g.nome+', '+g.periodo,nome=document.createElement('span'),vir=document.createElement('i'),anos=document.createElement('small');
-  atual=id;$('#nome-moto').textContent=t;document.title='Carenagens da '+t;vir.textContent=', ';anos.textContent=g.periodo;nome.append(g.nome,vir,anos);trocar.replaceChildren(nome);trocar.setAttribute('aria-label','Trocar moto, agora '+t)});
+document.addEventListener('moto',({detail:id})=>{const g=GRUPOS_BROS.find(g=>g.id===id)||motoFora(id),t=g.nome+', '+g.periodo,nome=document.createElement('span'),vir=document.createElement('i'),anos=document.createElement('small');
+  atual=id;$('#nome-moto').textContent=t;document.title=(g.fora?'Orçamento da ':'Carenagens da ')+t;vir.textContent=', ';anos.textContent=g.periodo;nome.append(g.nome,vir,anos);trocar.replaceChildren(nome);trocar.setAttribute('aria-label','Trocar moto, agora '+t)});
 const outraAba=e=>e.ctrlKey||e.metaKey||e.shiftKey;
 const abreJanela=(titulo,opcoes)=>{$('#troca-titulo').textContent=titulo;cartoesDeMotos(janela.querySelector('.familias'),opcoes);janela.showModal();mostraAtual(janela)};
 trocar.onclick=e=>{if(outraAba(e))return;e.preventDefault();abreJanela('Trocar moto',{atual})};

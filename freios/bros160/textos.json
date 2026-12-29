@@ -84,7 +84,8 @@
    },
    "retentor": {
     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Um anel trava segura ele no lugar."
-   }
+   },
+   "guarda-po": {}
   },
   "suspensao-traseira": {
    "amortecedor": {
@@ -95,6 +96,38 @@
     "qtd": 2,
     "aperto": "44 N·m, o de cima novo*",
     "texto": "O de cima prende o amortecedor no chassi, e o de baixo na balança."
+   }
+  },
+  "direcao": {
+   "pista-coluna-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Gira junto com a coluna, apoiada nas esferas. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "esferas-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Ficam presas numa gaiola e rolam entre as duas pistas, para a direção virar macia. Levam de 3 a 5 g de graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "pista-quadro-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "pista-quadro-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "esferas-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Ficam presas numa gaiola e aguentam o peso da frente e as pancadas da roda. Levam de 3 a 5 g de graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "pista-coluna-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Entra prensada na coluna e gira com ela. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
    }
   }
  },
@@ -155,6 +188,13 @@
     "O eixo fica parado, preso na balança.",
     "Os rolamentos deixam o cubo girar em volta dele.",
     "Os raios levam a força da coroa até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  },
+  "direcao": {
+   "passos": [
+    "O guidão vira a coluna, que gira dentro do tubo do quadro.",
+    "As esferas rolam entre a pista da coluna e a pista do quadro.",
+    "O guarda-pó segura a graxa dentro e a sujeira fora."
    ]
   }
  },
@@ -258,6 +298,17 @@
      "Limite 595,0 mm"
     ]
    }
+  },
+  "direcao/Caixa de direção": {
+   "sinal": "Marcas das esferas",
+   "aponta": [
+    999.3,
+    876.2,
+    -19.1
+   ]
+  },
+  "direcao/Guarda-pó da direção": {
+   "sinal": "Rachado"
   }
  },
  "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi.",
@@ -278,13 +329,19 @@
   "suspensao-traseira/balanca": "52200-KRE-G30",
   "roda-dianteira/aro": "44701-KRE-920",
   "roda-dianteira/cubo": "44635-KRE-G00",
-  "roda-dianteira/rolamentos": "91055-KVS-F02",
   "roda-dianteira/buchas": "44312-KRE-920 (esquerda)",
   "roda-dianteira/eixo": "44301-KRE-900",
   "roda-traseira/aro": "42701-KRE-G30",
   "roda-traseira/cubo": "42635-KRE-G30",
-  "roda-traseira/rolamentos": "91051-KPS-732",
   "roda-traseira/buchas": "42312-KPS-900",
-  "roda-traseira/eixo": "42301-KRE-G30"
+  "roda-traseira/eixo": "42301-KRE-G30",
+  "freio-traseiro/interruptor": "35350-KRE-K01 (2018 e 2019)",
+  "direcao/pista-coluna-cima": "H5321-KRE-B00",
+  "direcao/esferas-cima": "H5321-KRE-B00",
+  "direcao/pista-quadro-cima": "H5321-KRE-B00",
+  "direcao/pista-quadro-baixo": "H5321-KRE-B00",
+  "direcao/esferas-baixo": "H5321-KRE-B00",
+  "direcao/pista-coluna-baixo": "H5321-KRE-B00",
+  "direcao/guarda-po-baixo": "53214-KA4-701"
  }
 }
