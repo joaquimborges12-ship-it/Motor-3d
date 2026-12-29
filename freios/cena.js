@@ -19,7 +19,7 @@ tela.addEventListener('webglcontextrestored',()=>{cena.environment=fazLuz();pede
 const orb=new T.OrbitControls(cam,tela);orb.enableDamping=true;orb.dampingFactor=.09;orb.enablePan=false;orb.minDistance=.15;orb.maxDistance=9;orb.maxPolarAngle=1.9;
 
 /* ---------- Materiais: [cor, aspereza, metal, outros]; os nomes são os mesmos de carenagens.js ---------- */
-const MAT={borracha:['#1b1c1d',.7,0],pneu:['#28292a',.8,0],camara:['#303234',.6,0],preto:['#1d1f21',.42,0],preto_fosco:['#1f2022',.56,0],preto_brilho:['#121314',.24,0],plastico:['#1f2123',.46,0],metal:['#c3c6c9',.22,1],inox:['#cfd3d6',.22,1],disco:['#c4c4c2',.3,1],polido:['#dcdfe1',.17,1],aco_escovado:['#c9cbcc',.36,1],aco_escuro:['#77736e',.42,.9],zinco:['#c9c6b8',.28,1],fundido:['#b9bbbc',.47,.9],fundido_liso:['#c2c5c7',.38,.9],mesa:['#2f3133',.42,.3],balanca:['#b9bcbe',.4,.9],cromado:['#e6e9eb',.06,1],prata:['#c6c9cb',.33,.85],pastilha:['#66615c',.9,0],mola_aco:['#a9adb0',.3,1],mola:['#2a2c2e',.3,.2],leitoso:['#e9e6d8',.35,0]};
+const MAT={borracha:['#1b1c1d',.7,0],pneu:['#28292a',.8,0],camara:['#303234',.6,0],preto:['#1d1f21',.42,0],preto_fosco:['#1f2022',.56,0],preto_brilho:['#121314',.24,0],plastico:['#1f2123',.46,0],metal:['#c3c6c9',.22,1],inox:['#cfd3d6',.22,1],disco:['#c4c4c2',.3,1],polido:['#dcdfe1',.17,1],aco_escovado:['#c9cbcc',.36,1],aco_escuro:['#77736e',.42,.9],zinco:['#c9c6b8',.28,1],zinco_amarelo:['#c9b04a',.45,.5],fundido:['#b9bbbc',.47,.9],fundido_liso:['#c2c5c7',.38,.9],mesa:['#2f3133',.42,.3],balanca:['#b9bcbe',.4,.9],cromado:['#e6e9eb',.06,1],prata:['#c6c9cb',.33,.85],pastilha:['#66615c',.9,0],mola_aco:['#a9adb0',.3,1],mola:['#2a2c2e',.3,.2],leitoso:['#e9e6d8',.35,0]};
 /* luz = quanto cada ponto recebe com a moto montada (calculado no gerador); solta = 1 quando a peça está longe das vizinhas que faziam sombra nela */
 const SOLTA={value:0};
 const veste=m=>{m.onBeforeCompile=c=>{c.uniforms.solta=SOLTA;c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute float luz;varying float vLuz;').replace('#include <begin_vertex>','#include <begin_vertex>\nvLuz=luz;');
@@ -49,6 +49,8 @@ function monta(modelo,dados){movimento=dados.movimento||{};const le=leitor(model
   for(const p of partes)for(const n of p.malhas)if(!deQuem.has(n))deQuem.set(n,p.id);
   /* o que não é de nenhuma parte também é resto da moto */
   for(const [n,m] of malhas)if(!deQuem.has(n)&&!m.userData.gasta){m.userData.cor=BRANCO;base.push(m);malhas.delete(n)}
+  /* guidão, farol e para-lama: resto da moto, mas viram na aba Funcionando da Direção */
+  const vira=base.find(m=>m.name==='base_gira');if(vira){vira.userData.cor=BRANCO;malhas.set(vira.name,vira)}
   if(modelo.chao)poeChao(modelo.chao,le);moto.updateMatrixWorld(true)}
 /* t: 0 = no lugar, 1 = aberta */
 const LADOS=18;
@@ -65,7 +67,7 @@ function poeTubo(m,t,outro){const {caminho:a,aberto,raio:R}=m.userData.tubo,b=ou
 /* a biblioteca reduzida não traz T.Plane; basta o que o desenhista usa: normal, constante e a passagem para a câmera */
 class Plano{constructor(){this.isPlane=true;this.normal=new V();this.constant=0}copy(p){this.normal.copy(p.normal);this.constant=p.constant;return this}applyMatrix4(m,nm){const p=this.normal.clone().multiplyScalar(-this.constant).applyMatrix4(m),n=this.normal.applyMatrix3(nm).normalize();this.constant=-p.dot(n);return this}}
 const planos=[new Plano(),new Plano()],especiais=new Map();
-const especial=(cor,tipo)=>{const k=cor.uuid+tipo;if(!especiais.has(k)){const m=veste(cor.clone());if(tipo.startsWith('fantasma'))Object.assign(m,{...tipo.endsWith('_corte')?{clippingPlanes:planos,clipIntersection:true}:{},transparent:true,opacity:.2,depthWrite:false,color:new T.Color('#dfe3e6'),metalness:0,roughness:.9});else if(tipo==='vidro')Object.assign(m,{transparent:true,opacity:.14,depthWrite:false});else Object.assign(m,{clippingPlanes:planos,clipIntersection:true});especiais.set(k,m)}return especiais.get(k)};
+const especial=(cor,tipo)=>{const k=cor.uuid+tipo;if(!especiais.has(k)){const m=veste(cor.clone());if(tipo.startsWith('fantasma'))Object.assign(m,{...tipo.endsWith('_corte')?{clippingPlanes:planos,clipIntersection:true}:{},transparent:true,opacity:tipo==='fantasma_leve'?.08:.2,depthWrite:false,color:new T.Color('#dfe3e6'),metalness:0,roughness:.9});else if(tipo==='vidro')Object.assign(m,{transparent:true,opacity:.14,depthWrite:false});else Object.assign(m,{clippingPlanes:planos,clipIntersection:true});especiais.set(k,m)}return especiais.get(k)};
 /* O fluido: um tubo vermelho por cima da mangueira, que enche do cilindro mestre até a pinça */
 const tuboFluido=new T.Mesh(new T.BufferGeometry(),null);tuboFluido.visible=false;moto.add(tuboFluido);
 let doFluido=null,banhos=[];
@@ -77,7 +79,7 @@ function poeFunciona(parte){fluido.antes=null;const f=parte.funciona,c=movimento
   /* a fatia aberta da roda fica parada enquanto ela gira */
   if(c&&f.angulos)f.angulos.forEach((a,i)=>{const q=i?-1:1,n=planos[i].normal.set(Math.sin(a)*q,-Math.cos(a)*q,0);planos[i].constant=-(n.x*(c[0]-678)+n.y*c[1])/1000});
   for(const m of base)m.visible=false;if(chao)chao.visible=false;SOLTA.value=.75;
-  for(const [n,m] of malhas){const sopro=!!f.fantasma?.includes(n);m.visible=f.malhas.includes(n)||!!f.faces?.includes(n)||sopro;m.position.set(0,0,0);m.rotation.y=0;m.material=sopro?especial(BRANCO,'fantasma'):f.vidro?.includes(n)?especial(m.userData.cor,'vidro'):f.corte?.includes(n)?especial(m.userData.cor,'corte'):m.userData.cor}
+  for(const [n,m] of malhas){const sopro=!!f.fantasma?.includes(n);m.visible=f.malhas.includes(n)||!!f.faces?.includes(n)||sopro;m.position.set(0,0,0);m.rotation.y=0;m.material=sopro?especial(BRANCO,f.tipo==='direcao'?'fantasma_leve':'fantasma'):n.startsWith('r_esfera_marca')?VERMELHO:n==='r_caixa_quadro__corte'?BRANCO:f.vidro?.includes(n)?especial(m.userData.cor,'vidro'):f.corte?.includes(n)?especial(m.userData.cor,'corte'):m.userData.cor}
   for(const x of parte.pecas)if(f.tubos?.[x.id]){const m=malhas.get(x.malhas.find(n=>malhas.get(n)?.userData.tubo));m.visible=true;poeTubo(m,1,f.tubos[x.id])}
   moto.updateMatrixWorld(true)}
 /* ---------- Quando trocar: a mesma câmera olha a peça boa, à esquerda, e a gasta, à direita ---------- */
@@ -111,6 +113,8 @@ const quanto=(p,parte,t)=>{const o=parte.pecas.map(x=>x.ordem||1),max=Math.max(.
 function poe(){const parte=parteDe(est.parte);tuboFluido.visible=false;for(const b of banhos)b.visible=false;for(const m of extras.values())m.visible=false;if(parte&&est.modo==='modelos'){for(const m of [...base,...malhas.values()])m.visible=false;if(chao)chao.visible=false;SOLTA.value=1;coluna(0);pede=true;return}if(parte&&est.modo==='troca'){poeTroca();pede=true;return}if(parte&&est.modo==='funciona'){poeFunciona(parte);mov.poe();pede=true;return}
   for(const m of base){m.visible=!parte;m.material=BRANCO}if(chao)chao.visible=!parte;SOLTA.value=parte?Math.min(1,.55+est.abre):0;
   for(const [n,m] of malhas){m.position.set(0,0,0);m.rotation.y=0;m.visible=!m.userData.gasta&&!m.userData.tubo&&!parte;m.material=est.realce&&!parteDe(est.realce).malhas.includes(n)?BRANCO:m.userData.cor}
+  /* fundo: o que ajuda a entender o lugar, em branco transparente. O tubo do quadro também fica assim na moto inteira, para a caixa de direção aparecer */
+  for(const n of parte?.fundo||(parte?[]:['r_caixa_quadro'])){const m=malhas.get(n);if(m){m.visible=true;m.material=especial(BRANCO,'fantasma')}}
   if(parte)for(const p of parte.pecas)for(const n of p.malhas){const m=malhas.get(n);if(!m)continue;m.visible=!(p.mostra==='aberto'&&est.abre<.02);const k=quanto(p,parte,est.abre);if(p.caminho){const t=!!m.userData.tubo;m.visible=t===est.abre>.02;if(t&&m.visible)poeTubo(m,k)}m.position.copy(saiDe(p,n)).multiplyScalar(k);m.rotation.y=0;if(p.vira){m.rotation.y=p.vira*k*Math.PI/180;m.position.add(virada(p,zero,k))}m.material=est.peca===p.id?VERMELHO:m.userData.cor}
   moto.updateMatrixWorld(true);pede=true}
 const mostra=(parte,peca=null,modo='pecas',qual=null)=>{if(est.parte!==parte||est.modo!==modo||par!==qual){par=qual;mov.sai();est.parte=parte;est.modo=modo;est.abre=est.alvo=0;est.realce=null;if(modo==='funciona')mov.entra(parteDe(parte),movimento)}est.peca=peca;poe()};
@@ -124,7 +128,8 @@ const amostra=m=>{if(!m.userData.pts){const a=m.geometry.attributes.position,n=a
 const pontos=()=>{const parte=parteDe(est.parte);if(!parte)return [...base,...malhas.values()].filter(m=>!m.userData.gasta&&!m.userData.tubo).flatMap(amostra);
   if(est.modo==='troca'){const l=[...new Set([...par.boa,...(par.gasta||[])])].flatMap(n=>{const m=malhas.get(n);if(!par.perto)return amostra(m);const a=m.geometry.attributes.position,c=new V((par.aponta[0]-678)/1000,par.aponta[1]/1000,par.aponta[2]/1000),o=[],q=Math.max(1,Math.floor(a.count/4000)),v=new V();for(let i=0;i<a.count;i+=q)if(v.fromBufferAttribute(a,i).distanceTo(c)<par.perto/1000)o.push(v.clone());return o});return l}
   if(est.modo==='modelos')return par.modelos.flatMap(c=>c.flatMap((l,i)=>l.flatMap(n=>amostra(extras.get(n)).map(q=>q.clone().setY(q.y+(i?-1:1)*AFASTA/1000)))));
-  if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible&&(parte.funciona.tipo==='buraco'||!parte.funciona.fantasma?.includes(m.name))).flatMap(m=>{if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
+  /* foco: a câmera chega perto só destas, e o resto pode passar da tela */
+  if(est.modo==='funciona')return [...malhas.values()].filter(m=>m.visible&&(!parte.funciona.foco||parte.funciona.foco.includes(m.name))&&(parte.funciona.tipo==='buraco'||!parte.funciona.fantasma?.includes(m.name))).flatMap(m=>{if(!m.userData.tubo)return amostra(m).map(q=>q.clone().applyMatrix4(m.matrixWorld));const a=m.geometry.attributes.position;return Array.from({length:Math.ceil(a.count/40)},(_,i)=>new V().fromBufferAttribute(a,i*40))});
   return parte.pecas.flatMap(p=>p.malhas.flatMap(n=>{const m=malhas.get(n);if(!m||p.caminho&&!m.userData.tubo)return [];const s=saiDe(p,n);/* a fileira de cima vem de longe: vale só o lugar em que ela para */return [...(p.fileira?[]:amostra(m)),...amostra(m).map(q=>(p.vira?virada(p,q,1):q.clone()).add(s))]}))};
 /* margens: o que o palco tem por cima do 3D, em pontos da tela */
 function enquadra({rapido=false,margens=[24,24,24,24],dir,so,ate}={}){
