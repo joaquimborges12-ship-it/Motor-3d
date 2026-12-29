@@ -1,0 +1,4992 @@
+{
+ "moto": "CG 160 Titan, de 2025 a 2026",
+ "aviso_anos": "Aqui está a Titan com ABS. A Fan, a Start e a Cargo destes anos têm freio combinado, sem ABS, e as pastilhas são outras. Veja a versão da moto antes de separar a peça.",
+ "partes": [
+  {
+   "id": "freio_dianteiro",
+   "nome": "Freio dianteiro",
+   "resumo": "Disco com ABS, pastilhas, pinça de dois êmbolos e cilindro mestre",
+   "olha": [
+    0.75,
+    0.28,
+    0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "manete",
+     "nome": "Manete do freio",
+     "malhas": [
+      "r_manete_freio",
+      "r_pivo_manete_d"
+     ],
+     "sai": {
+      "r_manete_freio": [
+       475,
+       -420,
+       130
+      ],
+      "r_pivo_manete_d": [
+       475,
+       -375,
+       130
+      ]
+     },
+     "ordem": 21,
+     "qtd": 1,
+     "codigo": "53175-K2G-901 (2025)",
+     "texto": "Aciona só o freio da frente. Gira no pivô e empurra o êmbolo do cilindro mestre.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "mestre",
+     "nome": "Cilindro mestre",
+     "malhas": [
+      "r_cilindro_mestre",
+      "r_visor_mestre"
+     ],
+     "sai": [
+      400,
+      -420,
+      130
+     ],
+     "ordem": 30,
+     "qtd": 1,
+     "outros": "burrinho",
+     "texto": "O manete empurra o êmbolo aqui dentro e o fluido vai para a pinça. O visor mostra o nível. Use o fluido escrito na tampa.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "tampa_mestre",
+     "nome": "Tampa do reservatório",
+     "malhas": [
+      "r_tampa_mestre",
+      "r_paraf_mestre"
+     ],
+     "sai": {
+      "r_tampa_mestre": [
+       400,
+       -335,
+       130
+      ],
+      "r_paraf_mestre": [
+       400,
+       -295,
+       130
+      ]
+     },
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "Fecha o reservatório do fluido. Não deixe o fluido cair na pintura.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "diafragma",
+     "nome": "Diafragma e placa",
+     "malhas": [
+      "r_placa_diafragma_mestre",
+      "r_diafragma_mestre"
+     ],
+     "sai": {
+      "r_placa_diafragma_mestre": [
+       400,
+       -358,
+       130
+      ],
+      "r_diafragma_mestre": [
+       400,
+       -382,
+       130
+      ]
+     },
+     "ordem": 23,
+     "qtd": 1,
+     "texto": "A borracha desce junto com o fluido e não deixa entrar ar nem umidade. A placa segura ela no lugar.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "suporte_mestre",
+     "nome": "Suporte do cilindro mestre",
+     "malhas": [
+      "r_suporte_mestre",
+      "r_paraf_suporte_mestre"
+     ],
+     "sai": {
+      "r_suporte_mestre": [
+       345,
+       -420,
+       130
+      ],
+      "r_paraf_suporte_mestre": [
+       310,
+       -420,
+       130
+      ]
+     },
+     "ordem": 24,
+     "qtd": 1,
+     "texto": "Abraça o guidão e prende o cilindro mestre, com dois parafusos.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "coifa_mestre",
+     "nome": "Coifa do êmbolo",
+     "malhas": [
+      "r_coifa_mestre"
+     ],
+     "sai": [
+      354.8,
+      -429.5,
+      272.7
+     ],
+     "ordem": 25,
+     "qtd": 1,
+     "texto": "Borracha da ponta. Não deixa entrar sujeira no cilindro.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "trava_mestre",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_mestre"
+     ],
+     "sai": [
+      361.4,
+      -428.1,
+      251.8
+     ],
+     "ordem": 26,
+     "qtd": 1,
+     "texto": "Segura o êmbolo dentro do cilindro.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "embolo_mestre",
+     "nome": "Êmbolo do cilindro mestre",
+     "malhas": [
+      "r_embolo_mestre",
+      "r_copo_mestre"
+     ],
+     "sai": [
+      373.5,
+      -425.6,
+      213.7
+     ],
+     "ordem": 27,
+     "qtd": 1,
+     "texto": "Com duas gaxetas de borracha. Quando elas gastam, o manete fica borrachudo ou desce até o fim.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "mola_mestre",
+     "nome": "Mola do êmbolo",
+     "malhas": [
+      "r_mola_mestre"
+     ],
+     "sai": [
+      381.3,
+      -423.9,
+      189
+     ],
+     "ordem": 28,
+     "qtd": 1,
+     "texto": "Devolve o êmbolo e o manete quando você solta o freio.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "paraf_oco_mestre",
+     "nome": "Parafuso de óleo do cilindro",
+     "malhas": [
+      "r_paraf_oco_mestre",
+      "r_arruela_oco_mestre"
+     ],
+     "sai": {
+      "r_paraf_oco_mestre": [
+       418.7,
+       -416.1,
+       71
+      ],
+      "r_arruela_oco_mestre": [
+       410.8,
+       -417.7,
+       95.7
+      ]
+     },
+     "ordem": 29,
+     "qtd": 1,
+     "outros": "parafuso banjo, parafuso oco",
+     "texto": "Prende a mangueira no cilindro mestre, com duas arruelas novas.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "flexivel_mestre",
+     "nome": "Mangueira do manete",
+     "malhas": [
+      "r_flexivel_mestre",
+      "r_flexivel_mestre_ponta"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "mostra": "montado",
+     "outros": "flexível do freio",
+     "texto": "Leva o fluido do cilindro mestre até o módulo do ABS, que fica dentro da moto.",
+     "grupo": "No guidão",
+     "caminho": [
+      [
+       911.6,
+       1061,
+       153.6
+      ],
+      [
+       921.4,
+       1070.1,
+       152.8
+      ],
+      [
+       931.4,
+       1078.8,
+       151.4
+      ],
+      [
+       936.6,
+       1077.8,
+       142.9
+      ],
+      [
+       935.6,
+       1067.2,
+       135
+      ],
+      [
+       937,
+       1055.6,
+       128.6
+      ],
+      [
+       939.1,
+       1043.8,
+       122.8
+      ],
+      [
+       941.3,
+       1031.9,
+       117.2
+      ],
+      [
+       943.5,
+       1019.9,
+       111.7
+      ],
+      [
+       945.4,
+       1007.8,
+       106.6
+      ],
+      [
+       947,
+       995.5,
+       101.7
+      ],
+      [
+       948.1,
+       983,
+       97.4
+      ],
+      [
+       948.7,
+       970.2,
+       93.7
+      ],
+      [
+       949,
+       957.2,
+       90.7
+      ],
+      [
+       948.9,
+       944.1,
+       88
+      ],
+      [
+       948.5,
+       931,
+       85.5
+      ],
+      [
+       947.6,
+       918,
+       82.9
+      ],
+      [
+       946,
+       905.1,
+       80
+      ],
+      [
+       943.2,
+       892.5,
+       76.7
+      ],
+      [
+       938.8,
+       880.4,
+       73.4
+      ],
+      [
+       932.9,
+       869.1,
+       69.5
+      ],
+      [
+       925.6,
+       859.4,
+       64.1
+      ],
+      [
+       916.1,
+       854.4,
+       56.3
+      ],
+      [
+       906,
+       852,
+       48
+      ]
+     ],
+     "raio": 5.2,
+     "liga": [
+      "mestre",
+      null
+     ]
+    },
+    {
+     "id": "flexivel",
+     "nome": "Mangueira da pinça",
+     "malhas": [
+      "r_flexivel_diant",
+      "r_flexivel_ponta"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "mostra": "montado",
+     "outros": "flexível do freio",
+     "texto": "Traz o fluido do módulo do ABS até a pinça. Trocou, monte arruelas novas. A sangria de moto com ABS segue o manual da moto.",
+     "grupo": "No guidão",
+     "caminho": [
+      [
+       912,
+       846,
+       62
+      ],
+      [
+       935.6,
+       837.3,
+       66.1
+      ],
+      [
+       950.5,
+       816.1,
+       69.2
+      ],
+      [
+       962.9,
+       793.3,
+       72.2
+      ],
+      [
+       974.2,
+       769.9,
+       75.2
+      ],
+      [
+       985,
+       746.3,
+       78.2
+      ],
+      [
+       996.2,
+       722.8,
+       81.3
+      ],
+      [
+       1008.3,
+       699.9,
+       84.6
+      ],
+      [
+       1021.4,
+       677.6,
+       88.2
+      ],
+      [
+       1035.1,
+       655.6,
+       92
+      ],
+      [
+       1049,
+       633.7,
+       95.7
+      ],
+      [
+       1062.6,
+       611.7,
+       99.2
+      ],
+      [
+       1075.8,
+       589.3,
+       102.3
+      ],
+      [
+       1088.8,
+       566.8,
+       105.2
+      ],
+      [
+       1101.7,
+       544.2,
+       107.8
+      ],
+      [
+       1114.4,
+       521.4,
+       109.7
+      ],
+      [
+       1127.1,
+       498.6,
+       110.2
+      ],
+      [
+       1139.5,
+       475.6,
+       108.4
+      ],
+      [
+       1151.3,
+       452.4,
+       105.7
+      ],
+      [
+       1163.2,
+       429.3,
+       102.7
+      ],
+      [
+       1175,
+       406.2,
+       99.3
+      ],
+      [
+       1185.9,
+       382.7,
+       96.1
+      ],
+      [
+       1191.6,
+       357.5,
+       94.5
+      ],
+      [
+       1177.2,
+       336.8,
+       98.5
+      ]
+     ],
+     "raio": 5.2,
+     "liga": [
+      null,
+      "pinca"
+     ]
+    },
+    {
+     "id": "cabo_sensor",
+     "nome": "Fio do sensor",
+     "malhas": [
+      "r_cabo_sensor_abs"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 32,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Leva o sinal do sensor até o módulo do ABS. Sobe junto com a mangueira.",
+     "grupo": "No guidão",
+     "caminho": [
+      [
+       916,
+       858,
+       62
+      ],
+      [
+       941.8,
+       849.9,
+       69.4
+      ],
+      [
+       958.6,
+       827.6,
+       73.3
+      ],
+      [
+       972.3,
+       803,
+       76.6
+      ],
+      [
+       985.5,
+       778.1,
+       80.2
+      ],
+      [
+       998.2,
+       753,
+       83.8
+      ],
+      [
+       1011.2,
+       728,
+       87.5
+      ],
+      [
+       1024.9,
+       703.5,
+       91.4
+      ],
+      [
+       1039.5,
+       679.5,
+       95.6
+      ],
+      [
+       1054.4,
+       655.7,
+       100
+      ],
+      [
+       1069.2,
+       631.9,
+       104.2
+      ],
+      [
+       1083.7,
+       607.7,
+       107.9
+      ],
+      [
+       1097.7,
+       583.3,
+       111.6
+      ],
+      [
+       1111.5,
+       558.7,
+       115
+      ],
+      [
+       1125.3,
+       534.1,
+       117.5
+      ],
+      [
+       1139.3,
+       509.4,
+       117.8
+      ],
+      [
+       1153.3,
+       484.9,
+       115.1
+      ],
+      [
+       1167.6,
+       460.6,
+       112
+      ],
+      [
+       1181.9,
+       436,
+       111
+      ],
+      [
+       1197.3,
+       412.3,
+       110.4
+      ],
+      [
+       1216.8,
+       391.7,
+       109.5
+      ],
+      [
+       1238.9,
+       373.9,
+       108.4
+      ],
+      [
+       1261.5,
+       356.9,
+       107.1
+      ],
+      [
+       1274.9,
+       340.6,
+       99
+      ]
+     ],
+     "raio": 2.7,
+     "liga": [
+      null,
+      "sensor"
+     ]
+    },
+    {
+     "id": "presilha_mangueira",
+     "nome": "Presilha da mangueira",
+     "malhas": [
+      "r_presilha_mangueira"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 31,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Segura a mangueira e o fio do sensor atrás da bengala, longe da roda.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "sensor",
+     "nome": "Sensor do ABS",
+     "malhas": [
+      "r_sensor_abs"
+     ],
+     "sai": [
+      -150,
+      170,
+      300
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "outros": "sensor de velocidade da roda",
+     "texto": "Lê a velocidade da roda pelos furos do anel, sem encostar nele. Sujeira na ponta ou fio machucado acende a luz do ABS.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_sensor",
+     "nome": "Parafuso do sensor",
+     "malhas": [
+      "r_paraf_sensor_abs"
+     ],
+     "sai": [
+      -150,
+      170,
+      350
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Prende o sensor no suporte da pinça.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "anel_abs",
+     "nome": "Anel do ABS",
+     "malhas": [
+      "r_anel_abs"
+     ],
+     "sai": [
+      0,
+      0,
+      125
+     ],
+     "ordem": 23,
+     "qtd": 1,
+     "outros": "roda fônica, anel dentado",
+     "limite": "Furo amassado ou entupido",
+     "texto": "Gira junto com o disco. O sensor conta os furos dele para saber se a roda está travando.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_anel",
+     "nome": "Parafusos do anel",
+     "malhas": [
+      "r_paraf_anel_abs"
+     ],
+     "sai": [
+      0,
+      0,
+      170
+     ],
+     "ordem": 22,
+     "texto": "Prendem o anel do ABS na roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_disco",
+     "nome": "Parafusos do disco",
+     "malhas": [
+      "r_paraf_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      55
+     ],
+     "ordem": 24,
+     "texto": "Prendem o disco na roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "disco",
+     "nome": "Disco de freio",
+     "malhas": [
+      "r_disco_diant",
+      "r_miolo_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 25,
+     "qtd": 1,
+     "dado": "240 mm",
+     "medida": "240 mm de diâmetro",
+     "limite": "O mínimo vem gravado no disco (MIN. TH.).",
+     "fonte": "Honda, lançamento da linha 2025",
+     "texto": "Gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha_dentro",
+     "nome": "Pastilha de dentro",
+     "malhas": [
+      "r_pastilha_chapa2",
+      "r_pastilha_massa2"
+     ],
+     "sai": [
+      0,
+      0,
+      -260
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "codigo": "06455-KPP-N02",
+     "limite": "Indicador de desgaste",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-24",
+     "texto": "Termina em garfo, que encaixa no pino do suporte. Quem aperta esta é o corpo da pinça. O código é do jogo com as duas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha_fora",
+     "nome": "Pastilha de fora",
+     "malhas": [
+      "r_pastilha_chapa1",
+      "r_pastilha_massa1"
+     ],
+     "sai": [
+      0,
+      0,
+      235
+     ],
+     "ordem": 20,
+     "qtd": 1,
+     "codigo": "06455-KPP-N02",
+     "limite": "Indicador de desgaste",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-24",
+     "texto": "Termina em ponta reta. Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "mola_pastilha",
+     "nome": "Mola das pastilhas",
+     "malhas": [
+      "r_mola_pastilha"
+     ],
+     "sai": [
+      -95,
+      45,
+      210
+     ],
+     "ordem": 19,
+     "qtd": 1,
+     "texto": "Chapinha que segura as pastilhas no lugar e não deixa elas baterem.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "suporte_pinca",
+     "nome": "Suporte da pinça",
+     "malhas": [
+      "r_suporte_pinca"
+     ],
+     "sai": [
+      0,
+      0,
+      290
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "texto": "Fica preso na bengala direita. Tem dois pinos, e a pinça corre neles. O sensor do ABS também prende nele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_pinca",
+     "nome": "Parafusos da pinça",
+     "malhas": [
+      "r_paraf_pinca_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Prendem o suporte da pinça na bengala direita.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "embolo",
+     "nome": "Êmbolos da pinça",
+     "malhas": [
+      "r_embolo_pinca1",
+      "r_embolo_pinca2"
+     ],
+     "sai": [
+      0,
+      0,
+      355
+     ],
+     "ordem": 17,
+     "qtd": 2,
+     "fonte": "Honda, lançamento da linha 2025",
+     "outros": "pistões",
+     "texto": "O manete empurra os dois ao mesmo tempo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_guarda_po_embolo1",
+      "r_guarda_po_embolo2"
+     ],
+     "sai": [
+      0,
+      0,
+      390
+     ],
+     "ordem": 16,
+     "qtd": 2,
+     "texto": "O anel da boca do cilindro. Não deixa barro e água chegarem no êmbolo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "vedador",
+     "nome": "Retentores do êmbolo",
+     "malhas": [
+      "r_vedador_embolo1",
+      "r_vedador_embolo2"
+     ],
+     "sai": [
+      0,
+      0,
+      420
+     ],
+     "ordem": 15,
+     "qtd": 2,
+     "texto": "O anel de dentro do cilindro. Segura a pressão do fluido e puxa o êmbolo de volta quando você solta o freio. Desmontou, monte novos.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinca",
+     "nome": "Pinça",
+     "malhas": [
+      "r_pinca_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      470
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "outros": "caliper, cáliper",
+     "texto": "O corpo com os dois cilindros. É deslizante: os êmbolos ficam de um lado só e ela corre para apertar a outra pastilha.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "coifa_pinca",
+     "nome": "Coifas dos pinos",
+     "malhas": [
+      "r_coifa_pinca"
+     ],
+     "sai": [
+      0,
+      0,
+      545
+     ],
+     "ordem": 13,
+     "qtd": 2,
+     "texto": "Borrachas que guardam a graxa dos pinos. A sanfonada é a de cima. Rasgou, entra barro e a pinça trava.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_pastilha",
+     "nome": "Pino das pastilhas",
+     "malhas": [
+      "r_pino_pastilha"
+     ],
+     "sai": [
+      0,
+      0,
+      590
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "texto": "Atravessa a pinça e segura as duas pastilhas. É só tirar ele para trocar as pastilhas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "anel_pino",
+     "nome": "Anel do pino",
+     "malhas": [
+      "r_anel_pino_pastilha"
+     ],
+     "sai": [
+      0,
+      0,
+      522
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "Anel de borracha que veda o pino das pastilhas. Na troca, monte um novo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sangrador",
+     "nome": "Sangrador",
+     "malhas": [
+      "r_sangrador"
+     ],
+     "sai": [
+      -33.2,
+      -3.7,
+      476.5
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "texto": "Por ele sai o ar do sistema.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "tampa_sangrador",
+     "nome": "Tampa do sangrador",
+     "malhas": [
+      "r_tampa_sangrador"
+     ],
+     "sai": [
+      -60.5,
+      -6.7,
+      481.9
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "texto": "Não deixa o barro entupir o sangrador.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_oco",
+     "nome": "Parafuso de óleo da pinça",
+     "malhas": [
+      "r_paraf_oco_diant"
+     ],
+     "sai": [
+      -61.3,
+      31.4,
+      499.7
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "outros": "parafuso banjo, parafuso oco",
+     "texto": "É furado por dentro: segura a mangueira e o fluido passa por ele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "arruela_oco",
+     "nome": "Arruelas de vedação",
+     "malhas": [
+      "r_arruela_oco_diant"
+     ],
+     "sai": [
+      -36.8,
+      18.9,
+      487.8
+     ],
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "Uma de cada lado da ponta da mangueira. Use novas sempre.",
+     "grupo": "Na roda"
+    }
+   ]
+  },
+  {
+   "id": "freio_traseiro",
+   "nome": "Freio traseiro",
+   "resumo": "Disco, pastilhas, pinça de um êmbolo e cilindro mestre",
+   "olha": [
+    -0.75,
+    0.28,
+    0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "pedal",
+     "nome": "Pedal do freio",
+     "malhas": [
+      "r_pedal_freio"
+     ],
+     "sai": [
+      120,
+      -60,
+      330
+     ],
+     "ordem": 30,
+     "qtd": 1,
+     "texto": "Aciona só o freio de trás. A Titan com ABS não tem freio combinado.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "trava_pedal",
+     "nome": "Arruela do pedal",
+     "malhas": [
+      "r_trava_pedal"
+     ],
+     "sai": [
+      120,
+      -60,
+      385
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "Fica na ponta do eixo e segura o pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_pedal",
+     "nome": "Mola do pedal",
+     "malhas": [
+      "r_mola_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Puxa o pedal de volta para cima.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "eixo_pedal",
+     "nome": "Eixo do pedal",
+     "malhas": [
+      "r_eixo_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 31,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "O pedal gira nele. Leva graxa.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mestre",
+     "nome": "Cilindro mestre",
+     "malhas": [
+      "r_mestre_tras"
+     ],
+     "sai": [
+      120,
+      40,
+      330
+     ],
+     "ordem": 29,
+     "qtd": 1,
+     "outros": "burrinho",
+     "texto": "Fica atrás do apoio de pé direito. O pedal empurra a haste, a haste empurra o êmbolo e o fluido vai para a pinça.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_mestre",
+     "nome": "Mola e gaxeta",
+     "malhas": [
+      "r_mola_mestre_tras",
+      "r_copo_mestre_tras"
+     ],
+     "sai": {
+      "r_mola_mestre_tras": [
+       120,
+       -45,
+       330
+      ],
+      "r_copo_mestre_tras": [
+       120,
+       -55,
+       330
+      ]
+     },
+     "ordem": 28,
+     "qtd": 1,
+     "texto": "A gaxeta empurra o fluido. A mola devolve tudo quando você solta o pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "embolo_mestre",
+     "nome": "Êmbolo do cilindro mestre",
+     "malhas": [
+      "r_embolo_mestre_tras",
+      "r_copo2_mestre_tras"
+     ],
+     "sai": [
+      120,
+      -70,
+      330
+     ],
+     "ordem": 27,
+     "qtd": 1,
+     "texto": "Corre dentro do cilindro mestre. Com a borracha gasta, o pedal desce até o fim.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "haste",
+     "nome": "Haste e anel trava",
+     "malhas": [
+      "r_haste_mestre_tras",
+      "r_trava_mestre_tras",
+      "r_pino_haste_tras"
+     ],
+     "sai": {
+      "r_haste_mestre_tras": [
+       120,
+       -110,
+       330
+      ],
+      "r_trava_mestre_tras": [
+       120,
+       -88,
+       330
+      ],
+      "r_pino_haste_tras": [
+       120,
+       -110,
+       375
+      ]
+     },
+     "ordem": 26,
+     "qtd": 1,
+     "texto": "Liga o pedal ao cilindro. A rosca regula a altura do pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "fole",
+     "nome": "Coifa",
+     "malhas": [
+      "r_fole_mestre_tras"
+     ],
+     "sai": [
+      120,
+      -100,
+      330
+     ],
+     "ordem": 25,
+     "qtd": 1,
+     "texto": "Borracha de baixo. Não deixa entrar barro no cilindro.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "paraf_mestre",
+     "nome": "Parafusos do cilindro mestre",
+     "malhas": [
+      "r_paraf_mestre_tras"
+     ],
+     "sai": [
+      120,
+      40,
+      390
+     ],
+     "ordem": 24,
+     "qtd": 2,
+     "texto": "Prendem o cilindro no suporte do apoio de pé.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "reservatorio",
+     "nome": "Reservatório",
+     "malhas": [
+      "r_reservatorio_tras",
+      "r_tampa_reservatorio_tras",
+      "r_diafragma_tras"
+     ],
+     "sai": {
+      "r_reservatorio_tras": [
+       120,
+       100,
+       330
+      ],
+      "r_tampa_reservatorio_tras": [
+       120,
+       180,
+       330
+      ],
+      "r_diafragma_tras": [
+       120,
+       145,
+       330
+      ]
+     },
+     "ordem": 23,
+     "qtd": 1,
+     "texto": "Guarda o fluido de trás. A moto tem dois reservatórios: confira o nível deste e o do guidão. Use o fluido escrito na tampa.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mangueira_reservatorio",
+     "nome": "Mangueira do reservatório",
+     "malhas": [
+      "r_mangueira_reservatorio"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Desce o fluido do reservatório para o cilindro mestre.",
+     "grupo": "No pedal",
+     "caminho": [
+      [
+       594,
+       489,
+       128
+      ],
+      [
+       591.2,
+       478.4,
+       126.9
+      ],
+      [
+       585.4,
+       469.5,
+       124.8
+      ],
+      [
+       576.6,
+       464.2,
+       120.8
+      ],
+      [
+       567.2,
+       459.9,
+       117.1
+      ],
+      [
+       557.7,
+       455,
+       114.4
+      ],
+      [
+       548.6,
+       449.1,
+       112.7
+      ],
+      [
+       539.7,
+       442.7,
+       111.3
+      ],
+      [
+       530.9,
+       436.3,
+       110.2
+      ],
+      [
+       521.8,
+       430.1,
+       109.3
+      ],
+      [
+       512.5,
+       424.3,
+       108.5
+      ],
+      [
+       502.6,
+       419.5,
+       108.1
+      ],
+      [
+       492.1,
+       416.2,
+       108
+      ],
+      [
+       481.3,
+       414.3,
+       108.4
+      ],
+      [
+       470.3,
+       413.4,
+       109
+      ],
+      [
+       459.4,
+       413,
+       109.9
+      ],
+      [
+       448.4,
+       412.8,
+       111
+      ],
+      [
+       437.5,
+       412.2,
+       112.4
+      ],
+      [
+       426.8,
+       411.5,
+       114.6
+      ],
+      [
+       416.3,
+       411.3,
+       117.9
+      ],
+      [
+       405.5,
+       411.9,
+       120.1
+      ],
+      [
+       394.7,
+       413.5,
+       121.4
+      ],
+      [
+       383.8,
+       414.6,
+       122.2
+      ],
+      [
+       372.8,
+       414.4,
+       122
+      ]
+     ],
+     "raio": 6.4,
+     "liga": [
+      "reservatorio",
+      "mestre"
+     ]
+    },
+    {
+     "id": "paraf_oco",
+     "nome": "Parafuso de óleo do cilindro",
+     "malhas": [
+      "r_paraf_oco_tras",
+      "r_arruela_oco_tras"
+     ],
+     "sai": {
+      "r_paraf_oco_tras": [
+       120,
+       115,
+       330
+      ],
+      "r_arruela_oco_tras": [
+       120,
+       85,
+       330
+      ]
+     },
+     "ordem": 22,
+     "qtd": 1,
+     "outros": "parafuso banjo, parafuso oco",
+     "texto": "Prende a mangueira no cilindro. As duas arruelas são sempre novas.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "flexivel",
+     "nome": "Mangueira da pinça",
+     "malhas": [
+      "r_flexivel_tras",
+      "r_flexivel_tras_ponta"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "mostra": "montado",
+     "outros": "flexível do freio",
+     "texto": "Vai do cilindro mestre até a pinça, por cima da balança.",
+     "grupo": "No pedal",
+     "caminho": [
+      [
+       350,
+       480.3,
+       122
+      ],
+      [
+       337.9,
+       488.9,
+       112.5
+      ],
+      [
+       324.4,
+       496.2,
+       104
+      ],
+      [
+       308.8,
+       501,
+       98.1
+      ],
+      [
+       292,
+       497.7,
+       94.3
+      ],
+      [
+       275.9,
+       491.2,
+       91.2
+      ],
+      [
+       259.9,
+       484.2,
+       88.6
+      ],
+      [
+       243.8,
+       477.5,
+       86.4
+      ],
+      [
+       227.4,
+       471.4,
+       84.8
+      ],
+      [
+       210.9,
+       465.4,
+       83.7
+      ],
+      [
+       194.2,
+       459.6,
+       82.9
+      ],
+      [
+       177.5,
+       454.2,
+       82.2
+      ],
+      [
+       160.5,
+       449.5,
+       81.8
+      ],
+      [
+       143.3,
+       445.8,
+       81.9
+      ],
+      [
+       126,
+       442.6,
+       82
+      ],
+      [
+       108.7,
+       439.3,
+       81.9
+      ],
+      [
+       91.5,
+       435.8,
+       81.3
+      ],
+      [
+       74.2,
+       432.1,
+       80.5
+      ],
+      [
+       57,
+       428.6,
+       79.8
+      ],
+      [
+       39.8,
+       425.1,
+       79.3
+      ],
+      [
+       22.4,
+       422,
+       79.2
+      ],
+      [
+       5,
+       419.8,
+       80.6
+      ],
+      [
+       -10.1,
+       422.1,
+       88.4
+      ],
+      [
+       -17.6,
+       429.6,
+       102.2
+      ]
+     ],
+     "raio": 5.2,
+     "liga": [
+      "mestre",
+      "pinca"
+     ]
+    },
+    {
+     "id": "presilha",
+     "nome": "Presilha da mangueira",
+     "malhas": [
+      "r_presilha_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Segura a mangueira na balança.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "disco",
+     "nome": "Disco de freio",
+     "malhas": [
+      "r_disco_tras",
+      "r_miolo_disco_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "dado": "220 mm",
+     "medida": "220 mm de diâmetro",
+     "limite": "O mínimo vem gravado no disco (MIN. TH.).",
+     "fonte": "Honda, lançamento da linha 2025",
+     "texto": "Fica no lado direito da roda de trás. A Titan até 2024 tem tambor aqui.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_disco",
+     "nome": "Parafusos do disco",
+     "malhas": [
+      "r_paraf_disco_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      85
+     ],
+     "ordem": 20,
+     "texto": "Prendem o disco na roda.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha_dentro",
+     "nome": "Pastilha de dentro",
+     "malhas": [
+      "r_pastilha_tras_chapa2",
+      "r_pastilha_tras_massa2"
+     ],
+     "sai": [
+      0,
+      0,
+      -190
+     ],
+     "ordem": 19,
+     "qtd": 1,
+     "codigo": "06435-K07-902",
+     "limite": "Indicador de desgaste",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-24",
+     "texto": "Termina em garfo. Fica do lado da roda, e o corpo da pinça corre e aperta ela. O código é do jogo com as duas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pastilha_fora",
+     "nome": "Pastilha de fora",
+     "malhas": [
+      "r_pastilha_tras_chapa1",
+      "r_pastilha_tras_massa1"
+     ],
+     "sai": [
+      0,
+      0,
+      235
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "codigo": "06435-K07-902",
+     "limite": "Indicador de desgaste",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-24",
+     "texto": "Termina em ponta. Fica do lado do êmbolo. O código é do jogo com as duas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "mola_pastilha",
+     "nome": "Mola das pastilhas",
+     "malhas": [
+      "r_mola_pastilha_tras"
+     ],
+     "sai": [
+      0,
+      75,
+      200
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "texto": "Segura as pastilhas no lugar e não deixa elas baterem.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "suporte_pinca",
+     "nome": "Suporte da pinça",
+     "malhas": [
+      "r_suporte_pinca_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      300
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "Peça de alumínio. O eixo da roda passa por ela, e a pinça corre nos pinos dela.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_suporte",
+     "nome": "Parafuso do suporte",
+     "malhas": [
+      "r_paraf_suporte_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      345
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Prende o suporte da pinça na balança.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "embolo",
+     "nome": "Êmbolo da pinça",
+     "malhas": [
+      "r_embolo_pinca_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      380
+     ],
+     "ordem": 15,
+     "qtd": 1,
+     "fonte": "Honda, lançamento da linha 2025",
+     "outros": "pistão",
+     "texto": "Aqui é um só. Aperta a pastilha de fora contra o disco.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Retentor de pó",
+     "malhas": [
+      "r_guarda_po_embolo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      415
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "texto": "Não deixa barro e água chegarem no êmbolo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "vedador",
+     "nome": "Retentor do êmbolo",
+     "malhas": [
+      "r_vedador_embolo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      445
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "Segura a pressão e puxa o êmbolo de volta. Desmontou, monte novo.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pinca",
+     "nome": "Pinça",
+     "malhas": [
+      "r_pinca_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      490
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "caliper, cáliper",
+     "texto": "Também é deslizante, como a da frente.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "coifa_pinca",
+     "nome": "Coifas dos pinos",
+     "malhas": [
+      "r_pinos_pinca_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      540
+     ],
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Guardam a graxa dos pinos onde a pinça corre.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_pastilha",
+     "nome": "Pino das pastilhas",
+     "malhas": [
+      "r_pino_pastilha_tras",
+      "r_anel_pino_tras"
+     ],
+     "sai": {
+      "r_pino_pastilha_tras": [
+       0,
+       0,
+       650
+      ],
+      "r_anel_pino_tras": [
+       0,
+       0,
+       538
+      ]
+     },
+     "ordem": 3,
+     "qtd": 1,
+     "texto": "Segura as duas pastilhas. O anel de borracha é novo na troca.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sangrador",
+     "nome": "Sangrador",
+     "malhas": [
+      "r_sangrador_tras",
+      "r_tampa_sangrador_tras"
+     ],
+     "sai": {
+      "r_sangrador_tras": [
+       -25.6,
+       22.1,
+       493.5
+      ],
+      "r_tampa_sangrador_tras": [
+       -46.7,
+       40.3,
+       496.4
+      ]
+     },
+     "ordem": 6,
+     "qtd": 1,
+     "texto": "Por ele sai o ar da linha de trás.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_oco_pinca",
+     "nome": "Parafuso de óleo da pinça",
+     "malhas": [
+      "r_paraf_oco_pinca_tras",
+      "r_arruela_oco_pinca_tras"
+     ],
+     "sai": {
+      "r_paraf_oco_pinca_tras": [
+       38.8,
+       62.5,
+       504.8
+      ],
+      "r_arruela_oco_pinca_tras": [
+       23.3,
+       37.5,
+       498.9
+      ]
+     },
+     "ordem": 5,
+     "qtd": 1,
+     "outros": "parafuso banjo, parafuso oco",
+     "texto": "Prende a mangueira na pinça. As duas arruelas são sempre novas.",
+     "grupo": "Na roda"
+    }
+   ]
+  },
+  {
+   "id": "relacao",
+   "nome": "Relação",
+   "resumo": "Corrente, coroa, pinhão e coxins da roda",
+   "olha": [
+    -0.42,
+    0.2,
+    -1
+   ],
+   "pecas": [
+    {
+     "id": "corrente",
+     "nome": "Corrente",
+     "malhas": [
+      "r_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "codigo": "H0640-KVS-P00 (kit)",
+     "limite": "Folga que volta logo depois de regular",
+     "texto": "Leva a força do motor para a roda. O código é do kit com corrente, coroa e pinhão."
+    },
+    {
+     "id": "emenda",
+     "nome": "Emenda da corrente",
+     "malhas": [
+      "r_emenda_corrente"
+     ],
+     "sai": [
+      0,
+      55,
+      -70
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "elo mestre, engate",
+     "texto": "O elo que abre a corrente. A trava fica com a abertura virada para trás, contra o sentido em que a corrente anda. Ao contrário, ela pode soltar."
+    },
+    {
+     "id": "pinhao",
+     "nome": "Pinhão",
+     "malhas": [
+      "r_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "codigo": "H0640-KVS-P00 (kit)",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-20",
+     "limite": "Dente gasto ou quebrado",
+     "texto": "Gira no eixo do câmbio e puxa a corrente. Corrente nova em pinhão gasto acaba logo."
+    },
+    {
+     "id": "placa_pinhao",
+     "nome": "Trava do pinhão",
+     "malhas": [
+      "r_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -165
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Encaixa no eixo estriado e não deixa o pinhão sair."
+    },
+    {
+     "id": "paraf_placa",
+     "nome": "Parafusos da trava",
+     "malhas": [
+      "r_paraf_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -205
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "texto": "Prendem a trava no pinhão."
+    },
+    {
+     "id": "coroa",
+     "nome": "Coroa",
+     "malhas": [
+      "r_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -120
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "codigo": "H0640-KVS-P00 (kit)",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-20",
+     "limite": "Dente gasto ou quebrado",
+     "texto": "Troque junto com a corrente e o pinhão."
+    },
+    {
+     "id": "porca_coroa",
+     "nome": "Porcas da coroa",
+     "malhas": [
+      "r_porca_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -190
+     ],
+     "ordem": 2,
+     "qtd": 4,
+     "texto": "Prendem a coroa nos quatro prisioneiros do suporte."
+    },
+    {
+     "id": "prisioneiro",
+     "nome": "Prisioneiros da coroa",
+     "malhas": [
+      "r_prisioneiro_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -60
+     ],
+     "ordem": 11,
+     "qtd": 4,
+     "texto": "Pinos com rosca, presos no suporte da coroa."
+    },
+    {
+     "id": "suporte_coroa",
+     "nome": "Suporte da coroa",
+     "malhas": [
+      "r_suporte_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -60
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "flange da coroa",
+     "texto": "A coroa prende nele, e não direto na roda. Os dentes de trás entram entre os coxins."
+    },
+    {
+     "id": "coxim",
+     "nome": "Coxins da coroa",
+     "malhas": [
+      "r_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 13,
+     "qtd": 4,
+     "codigo": "41241-KRM-860 (jogo com 4)",
+     "outros": "borrachas do cubo, amortecedor de transmissão",
+     "limite": "Folga entre a coroa e a roda",
+     "texto": "Borrachas entre o suporte da coroa e a roda. Tiram o tranco da corrente. Gastas, a coroa balança e a moto dá soco ao acelerar."
+    },
+    {
+     "id": "capa",
+     "nome": "Capa da corrente",
+     "malhas": [
+      "r_capa_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Cobre a corrente por cima."
+    }
+   ]
+  },
+  {
+   "id": "direcao",
+   "nome": "Direção",
+   "resumo": "Caixa de direção, guarda-pó e mesas",
+   "olha": [
+    0.55,
+    0.2,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca da coluna",
+     "malhas": [
+      "r_porca_coluna",
+      "r_arruela_coluna"
+     ],
+     "sai": {
+      "r_porca_coluna": [
+       -151.6,
+       293.1,
+       0
+      ],
+      "r_arruela_coluna": [
+       -133.3,
+       257.6,
+       0
+      ]
+     },
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "Prende a mesa superior na coluna, com uma arruela embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "mesa_cima",
+     "nome": "Mesa superior",
+     "malhas": [
+      "r_mesa_cima"
+     ],
+     "sai": [
+      -98.8,
+      191,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Segura as bengalas em cima e o guidão, nas duas torres.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "porca_ajuste",
+     "nome": "Porca de ajuste",
+     "malhas": [
+      "r_porca_ajuste"
+     ],
+     "sai": [
+      -75.8,
+      146.5,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "outros": "contraporca da coluna",
+     "texto": "Regula a folga da caixa de direção. Depois do aperto, vire o guidão de batente a batente várias vezes. Apertada demais, a direção fica dura.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_coluna_cima",
+     "nome": "Pista da coluna, de cima",
+     "malhas": [
+      "r_pista_coluna_cima"
+     ],
+     "sai": [
+      -59.7,
+      115.5,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "outros": "pista cônica superior",
+     "codigo": "H5321-KRM-900 (jogo)",
+     "texto": "Gira junto com a coluna, apoiada nas esferas. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "esferas_cima",
+     "nome": "Esferas de cima",
+     "malhas": [
+      "r_esferas_cima",
+      "r_esfera_marca_cima"
+     ],
+     "sai": [
+      -45,
+      87,
+      0
+     ],
+     "ordem": 5,
+     "outros": "bolinhas",
+     "codigo": "H5321-KRM-900 (jogo)",
+     "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam graxa. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_quadro_cima",
+     "nome": "Pista do quadro, de cima",
+     "malhas": [
+      "r_pista_quadro_cima"
+     ],
+     "sai": [
+      -27.6,
+      53.3,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "pista externa superior",
+     "codigo": "H5321-KRM-900 (jogo)",
+     "texto": "Fica presa na boca do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "caixa_quadro",
+     "nome": "Tubo da direção",
+     "malhas": [
+      "r_caixa_quadro"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Faz parte do quadro. As duas pistas de fora entram nele, uma em cada boca.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_quadro_baixo",
+     "nome": "Pista do quadro, de baixo",
+     "malhas": [
+      "r_pista_quadro_baixo"
+     ],
+     "sai": [
+      23,
+      -44.4,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "pista externa inferior",
+     "codigo": "H5321-KRM-900 (jogo)",
+     "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "esferas_baixo",
+     "nome": "Esferas de baixo",
+     "malhas": [
+      "r_esferas_baixo",
+      "r_esfera_marca_baixo"
+     ],
+     "sai": [
+      39.5,
+      -76.4,
+      0
+     ],
+     "ordem": 9,
+     "outros": "bolinhas",
+     "codigo": "H5321-KRM-900 (jogo)",
+     "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam graxa. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "pista_coluna_baixo",
+     "nome": "Pista da coluna, de baixo",
+     "malhas": [
+      "r_pista_coluna_baixo"
+     ],
+     "sai": [
+      54.2,
+      -104.8,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "outros": "pista cônica inferior",
+     "codigo": "H5321-KRM-900 (jogo)",
+     "texto": "Entra prensada na coluna e gira com ela. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "guarda_po_baixo",
+     "nome": "Guarda-pó da direção",
+     "malhas": [
+      "r_guarda_po_direcao_baixo"
+     ],
+     "sai": [
+      68,
+      -131.4,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "outros": "retentor de pó",
+     "texto": "Fica entre a pista e a mesa de baixo, onde a roda joga água e barro. É novo na montagem.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "mesa_baixo",
+     "nome": "Mesa inferior com a coluna",
+     "malhas": [
+      "r_mesa_baixo",
+      "r_coluna_direcao",
+      "r_paraf_mesa_baixo"
+     ],
+     "sai": {
+      "r_mesa_baixo": [
+       124.1,
+       -239.8,
+       0
+      ],
+      "r_coluna_direcao": [
+       124.1,
+       -239.8,
+       0
+      ],
+      "r_paraf_mesa_baixo": [
+       164,
+       -219.1,
+       0
+      ]
+     },
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "A coluna gira dentro do tubo do quadro. Em batida de frente, confira se entortou.",
+     "grupo": "Embaixo"
+    }
+   ]
+  },
+  {
+   "id": "suspensao_dianteira",
+   "nome": "Suspensão dianteira",
+   "resumo": "Bengalas por dentro, molas e retentores",
+   "olha": [
+    -0.5,
+    0.14,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "bujao",
+     "nome": "Parafuso de cima",
+     "malhas": [
+      "r_bujao_bengala_d",
+      "r_anel_bujao_d"
+     ],
+     "sai": {
+      "r_bujao_bengala_d": [
+       45.5,
+       108,
+       0
+      ],
+      "r_anel_bujao_d": [
+       57.9,
+       84,
+       0
+      ]
+     },
+     "ordem": 1,
+     "qtd": 2,
+     "outros": "bujão da bengala",
+     "texto": "Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem."
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola_bengala_d"
+     ],
+     "sai": [
+      222,
+      114.9,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "texto": "Segura o peso e devolve a frente. Nesta moto vai uma em cada bengala. As espiras mais juntas ficam para baixo. Troque as duas."
+    },
+    {
+     "id": "tubo",
+     "nome": "Tubo interno",
+     "malhas": [
+      "r_tubo_bengala_d"
+     ],
+     "sai": [
+      79.9,
+      41.4,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 2,
+     "dado": "33 mm",
+     "medida": "33 mm de diâmetro",
+     "fonte": "Honda, lançamento da linha 2025",
+     "outros": "cilindro interno, cromado",
+     "texto": "A barra cromada que corre dentro da canela. É mais grossa que a da Titan até 2024, e a peça de uma não serve na outra. Risco no cromado corta o retentor."
+    },
+    {
+     "id": "pistao",
+     "nome": "Haste com pistão",
+     "malhas": [
+      "r_pistao_bengala_d",
+      "r_anel_pistao_bengala_d"
+     ],
+     "sai": {
+      "r_pistao_bengala_d": [
+       151,
+       78.1,
+       0
+      ],
+      "r_anel_pistao_bengala_d": [
+       138.1,
+       103,
+       0
+      ]
+     },
+     "ordem": 6,
+     "qtd": 2,
+     "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola."
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno",
+     "malhas": [
+      "r_mola_retorno_d"
+     ],
+     "sai": [
+      236,
+      -86.2,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Amortece o fim do curso quando a roda desce de uma vez."
+    },
+    {
+     "id": "trava_oleo",
+     "nome": "Trava do óleo",
+     "malhas": [
+      "r_trava_oleo_d"
+     ],
+     "sai": [
+      201.5,
+      -19.6,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 2,
+     "texto": "No fim do curso ela prende um pouco de óleo, e a bengala não bate seco."
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Guarda-pó da bengala",
+     "malhas": [
+      "r_guarda_po_d"
+     ],
+     "sai": [
+      -85,
+      164.3,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "codigo": "51490-KL8-900 (jogo)",
+     "outros": "retentor de pó",
+     "texto": "Não deixa a poeira chegar no retentor da bengala. O código é do jogo com o retentor."
+    },
+    {
+     "id": "trava",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_retentor_d"
+     ],
+     "sai": [
+      -71.7,
+      138.6,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Prende o retentor no lugar."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de óleo",
+     "malhas": [
+      "r_retentor_d"
+     ],
+     "sai": [
+      -58.8,
+      113.7,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 2,
+     "codigo": "51490-KL8-900 (jogo)",
+     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. O da bengala de 31 mm não serve."
+    },
+    {
+     "id": "arruela",
+     "nome": "Arruela de apoio",
+     "malhas": [
+      "r_arruela_retentor_d"
+     ],
+     "sai": [
+      -45,
+      87,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "Fica embaixo do retentor e apoia ele por igual."
+    },
+    {
+     "id": "bucha",
+     "nome": "Bucha guia",
+     "malhas": [
+      "r_bucha_guia_d"
+     ],
+     "sai": [
+      -26.7,
+      51.5,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 2,
+     "texto": "Luva onde o tubo corre. Com folga, a frente bate."
+    },
+    {
+     "id": "canela",
+     "nome": "Canela",
+     "malhas": [
+      "r_canela_d"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 13,
+     "qtd": 2,
+     "dado": "120 mm na roda",
+     "medida": "Curso da roda de 120 mm",
+     "fonte": "Honda, lançamento da linha 2025",
+     "outros": "cilindro externo, copo",
+     "texto": "A parte de baixo, onde vai o eixo da roda. Nesta moto é preta. A pinça do freio prende na da direita, então os dois lados são diferentes."
+    },
+    {
+     "id": "paraf_fundo",
+     "nome": "Parafuso do fundo",
+     "malhas": [
+      "r_paraf_fundo_bengala_d",
+      "r_arruela_fundo_bengala_d"
+     ],
+     "sai": {
+      "r_paraf_fundo_bengala_d": [
+       36.8,
+       -71.1,
+       0
+      ],
+      "r_arruela_fundo_bengala_d": [
+       19.3,
+       -37.3,
+       0
+      ]
+     },
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem."
+    }
+   ]
+  },
+  {
+   "id": "suspensao_traseira",
+   "nome": "Suspensão traseira",
+   "resumo": "Balança e os dois amortecedores",
+   "olha": [
+    -0.6,
+    0.3,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "amortecedor",
+     "nome": "Amortecedor",
+     "malhas": [
+      "r_amortecedor_d",
+      "r_corpo_amortecedor_d"
+     ],
+     "sai": {
+      "r_amortecedor_d": [
+       31.7,
+       89.5,
+       172.9
+      ],
+      "r_corpo_amortecedor_d": [
+       -50.1,
+       -141.3,
+       165.5
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "dado": "106 mm na roda",
+     "medida": "Curso da roda de 106 mm",
+     "fonte": "Honda, lançamento da linha 2025",
+     "texto": "É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro. Se vazar óleo ou a traseira ficar balançando, troque os dois."
+    },
+    {
+     "id": "mola",
+     "nome": "Mola do amortecedor",
+     "malhas": [
+      "r_mola_amortecedor_d"
+     ],
+     "sai": [
+      -6.7,
+      -18.8,
+      169.4
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Segura o peso e devolve a traseira."
+    },
+    {
+     "id": "haste",
+     "nome": "Haste e batente",
+     "malhas": [
+      "r_haste_amortecedor_d",
+      "r_batente_amortecedor_d"
+     ],
+     "sai": {
+      "r_haste_amortecedor_d": [
+       31.7,
+       89.5,
+       172.9
+      ],
+      "r_batente_amortecedor_d": [
+       23.4,
+       65.9,
+       172.1
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "A haste corre dentro do corpo com óleo. O batente de borracha segura a pancada no fim do curso."
+    },
+    {
+     "id": "bucha_amortecedor",
+     "nome": "Buchas do amortecedor",
+     "malhas": [
+      "r_bucha_amortecedor_d",
+      "r_tubo_bucha_amortecedor_d"
+     ],
+     "sai": {
+      "r_bucha_amortecedor_d": [
+       0,
+       0,
+       225
+      ],
+      "r_tubo_bucha_amortecedor_d": [
+       0,
+       0,
+       262
+      ]
+     },
+     "ordem": 6,
+     "qtd": 4,
+     "texto": "Borrachas dos dois olhais. Com folga, a traseira bate."
+    },
+    {
+     "id": "paraf_cima",
+     "nome": "Parafuso de cima",
+     "malhas": [
+      "r_paraf_amort_cima_d"
+     ],
+     "sai": [
+      0,
+      0,
+      300
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "texto": "Prende o amortecedor no quadro."
+    },
+    {
+     "id": "paraf_baixo",
+     "nome": "Porca de baixo",
+     "malhas": [
+      "r_paraf_amort_baixo_d"
+     ],
+     "sai": [
+      0,
+      0,
+      320
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "texto": "Prende o amortecedor na balança."
+    },
+    {
+     "id": "porca_balanca",
+     "nome": "Porca do eixo da balança",
+     "malhas": [
+      "r_porca_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      210
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "No lado direito."
+    },
+    {
+     "id": "eixo_balanca",
+     "nome": "Eixo da balança",
+     "malhas": [
+      "r_eixo_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "texto": "Atravessa o quadro e a balança, que sobe e desce girando nele."
+    },
+    {
+     "id": "bucha_balanca",
+     "nome": "Buchas da balança",
+     "malhas": [
+      "r_bucha_balanca_d",
+      "r_bucha_balanca_e",
+      "r_tubo_bucha_balanca_d",
+      "r_tubo_bucha_balanca_e"
+     ],
+     "sai": {
+      "r_bucha_balanca_d": [
+       0,
+       0,
+       90
+      ],
+      "r_bucha_balanca_e": [
+       0,
+       0,
+       -90
+      ],
+      "r_tubo_bucha_balanca_d": [
+       0,
+       0,
+       140
+      ],
+      "r_tubo_bucha_balanca_e": [
+       0,
+       0,
+       -140
+      ]
+     },
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "Borracha com um tubo de aço por dentro. Com folga, a traseira balança nas curvas."
+    },
+    {
+     "id": "esticador",
+     "nome": "Reguladores da corrente",
+     "malhas": [
+      "r_esticador_d",
+      "r_esticador_e"
+     ],
+     "sai": {
+      "r_esticador_d": [
+       -210,
+       0,
+       90
+      ],
+      "r_esticador_e": [
+       -210,
+       0,
+       -90
+      ]
+     },
+     "ordem": 10,
+     "qtd": 2,
+     "outros": "caracol, ajustador",
+     "texto": "Chapa redonda com dentes, que apoia num pino da balança. Girando, ela empurra o eixo para trás e regula a folga da corrente. Deixe os dois lados no mesmo número."
+    },
+    {
+     "id": "pino_esticador",
+     "nome": "Pinos dos reguladores",
+     "malhas": [
+      "r_pino_esticador_d",
+      "r_pino_esticador_e"
+     ],
+     "sai": {
+      "r_pino_esticador_d": [
+       -150,
+       0,
+       110
+      ],
+      "r_pino_esticador_e": [
+       -150,
+       0,
+       -110
+      ]
+     },
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Os dentes do regulador apoiam neles."
+    },
+    {
+     "id": "balanca",
+     "nome": "Balança",
+     "malhas": [
+      "r_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "braço oscilante, garfo traseiro",
+     "texto": "O braço que segura a roda de trás. Os braços são retangulares, e não redondos como na Titan até 2024. No lado direito ela segura o suporte da pinça. Em batida, confira se a roda ficou alinhada."
+    }
+   ]
+  },
+  {
+   "id": "roda_dianteira",
+   "nome": "Roda dianteira",
+   "resumo": "Roda de liga, pneu sem câmara e rolamentos",
+   "olha": [
+    0.8,
+    0.2,
+    0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "No lado esquerdo. O eixo entra pela direita."
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_diant"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa as duas bengalas e a roda."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_bucha_diant_d",
+      "r_bucha_diant_e"
+     ],
+     "sai": {
+      "r_bucha_diant_d": [
+       0,
+       0,
+       200
+      ],
+      "r_bucha_diant_e": [
+       0,
+       0,
+       -200
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_retentor_diant_d",
+      "r_retentor_diant_e"
+     ],
+     "sai": {
+      "r_retentor_diant_d": [
+       0,
+       0,
+       150
+      ],
+      "r_retentor_diant_e": [
+       0,
+       0,
+       -150
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. É novo na montagem."
+    },
+    {
+     "id": "rolamento",
+     "nome": "Rolamentos",
+     "malhas": [
+      "r_rolamento_diant_d",
+      "r_rolamento_tampa_diant_d",
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_diant_e"
+     ],
+     "sai": {
+      "r_rolamento_diant_d": [
+       0,
+       0,
+       110
+      ],
+      "r_rolamento_tampa_diant_d": [
+       0,
+       0,
+       110
+      ],
+      "r_rolamento_diant_e": [
+       0,
+       0,
+       -110
+      ],
+      "r_rolamento_tampa_diant_e": [
+       0,
+       0,
+       -110
+      ]
+     },
+     "ordem": 5,
+     "qtd": 2,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-33",
+     "texto": "Um de cada lado do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque todos."
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_diant"
+     ],
+     "sai": [
+      0,
+      130,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_diant",
+      "r_faixa_pneu_diant_d",
+      "r_faixa_pneu_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -620
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "80/100-18",
+     "medida": "80/100-18 47S, sem câmara",
+     "limite": "Indicador de desgaste aparecendo",
+     "fonte": "Honda, lançamento da linha 2025",
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Não leva câmara: o próprio pneu segura o ar."
+    },
+    {
+     "id": "valvula",
+     "nome": "Válvula",
+     "malhas": [
+      "r_valvula_diant"
+     ],
+     "sai": [
+      0,
+      -90,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "bico do pneu",
+     "texto": "Fica presa no aro. Borracha rachada deixa o pneu murchar devagar. Troque junto com o pneu."
+    },
+    {
+     "id": "roda",
+     "nome": "Roda de liga leve",
+     "malhas": [
+      "r_roda_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "limite": "Trinca, amassado ou empeno",
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios. O disco de freio prende no lado direito."
+    }
+   ]
+  },
+  {
+   "id": "roda_traseira",
+   "nome": "Roda traseira",
+   "resumo": "Roda de liga, pneu sem câmara, coroa e rolamentos",
+   "olha": [
+    -0.8,
+    0.2,
+    -0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "No lado direito. Solte ela antes de regular a corrente."
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_tras"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa a balança, os esticadores e a roda."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_colar_tras_d",
+      "r_colar_tras_e"
+     ],
+     "sai": {
+      "r_colar_tras_d": [
+       0,
+       0,
+       210
+      ],
+      "r_colar_tras_e": [
+       0,
+       0,
+       -260
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_retentor_tras_d",
+      "r_retentor_tras"
+     ],
+     "sai": {
+      "r_retentor_tras_d": [
+       0,
+       0,
+       185
+      ],
+      "r_retentor_tras": [
+       0,
+       0,
+       -215
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Um de cada lado. Não deixa água e barro entrarem no rolamento. É novo na montagem."
+    },
+    {
+     "id": "rolamento",
+     "nome": "Rolamentos",
+     "malhas": [
+      "r_rolamento_tras_d",
+      "r_rolamento_tampa_tras_d",
+      "r_rolamento_tras_d2",
+      "r_rolamento_tampa_tras_d2",
+      "r_rolamento_tras_e",
+      "r_rolamento_tampa_tras_e"
+     ],
+     "sai": {
+      "r_rolamento_tras_d": [
+       0,
+       0,
+       160
+      ],
+      "r_rolamento_tampa_tras_d": [
+       0,
+       0,
+       160
+      ],
+      "r_rolamento_tras_d2": [
+       0,
+       0,
+       110
+      ],
+      "r_rolamento_tampa_tras_d2": [
+       0,
+       0,
+       110
+      ],
+      "r_rolamento_tras_e": [
+       0,
+       0,
+       -180
+      ],
+      "r_rolamento_tampa_tras_e": [
+       0,
+       0,
+       -180
+      ]
+     },
+     "ordem": 5,
+     "qtd": 3,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-33",
+     "texto": "Dois na roda e um no suporte da coroa. Com a roda no ar, force para os lados. Se tiver folga, troque todos."
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçadores internos",
+     "malhas": [
+      "r_espacador_tras",
+      "r_espacador_suporte"
+     ],
+     "sai": {
+      "r_espacador_tras": [
+       0,
+       130,
+       0
+      ],
+      "r_espacador_suporte": [
+       0,
+       130,
+       -60
+      ]
+     },
+     "ordem": 6,
+     "qtd": 2,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_tras",
+      "r_faixa_pneu_tras_d",
+      "r_faixa_pneu_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -620
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "100/80-18",
+     "medida": "100/80-18 59S, sem câmara",
+     "limite": "Indicador de desgaste aparecendo",
+     "fonte": "Honda, lançamento da linha 2025",
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Não leva câmara: o próprio pneu segura o ar."
+    },
+    {
+     "id": "valvula",
+     "nome": "Válvula",
+     "malhas": [
+      "r_valvula_tras"
+     ],
+     "sai": [
+      0,
+      -90,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "bico do pneu",
+     "texto": "Fica presa no aro. Borracha rachada deixa o pneu murchar devagar. Troque junto com o pneu."
+    },
+    {
+     "id": "suporte_coroa",
+     "nome": "Suporte da coroa com a coroa",
+     "malhas": [
+      "r_suporte_coroa",
+      "r_coroa",
+      "r_prisioneiro_coroa",
+      "r_porca_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Sai inteiro da roda, sem soltar a corrente da coroa. O rolamento da esquerda fica dentro dele."
+    },
+    {
+     "id": "coxim",
+     "nome": "Coxins da coroa",
+     "malhas": [
+      "r_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -90
+     ],
+     "ordem": 10,
+     "qtd": 4,
+     "codigo": "41241-KRM-860 (jogo com 4)",
+     "outros": "borrachas do cubo, amortecedor de transmissão",
+     "texto": "Borrachas que tiram o tranco da corrente."
+    },
+    {
+     "id": "roda",
+     "nome": "Roda de liga leve",
+     "malhas": [
+      "r_roda_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "limite": "Trinca, amassado ou empeno",
+     "texto": "Uma peça só: aro, braços e cubo juntos, sem raios. O disco de freio prende no lado direito."
+    }
+   ]
+  }
+ ],
+ "movimento": {
+  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos do manete, do pedal, dos êmbolos e dos amortecedores são aproximados: não escrever número na tela. curso_tela = quanto mexer sem uma peça entrar na outra (mm na bengala, graus na balança). sentido -1 = em volta de z, no sentido do relógio visto do lado direito. O manete aciona só a frente e o pedal só atrás. O módulo do ABS não foi desenhado: as duas mangueiras da frente somem dentro da moto, e o fluido passa de uma para a outra.",
+  "rodas": {
+   "d": [
+    1315,
+    306
+   ],
+   "t": [
+    0,
+    303
+   ]
+  },
+  "pinhao": {
+   "centro": [
+    554,
+    372.6
+   ],
+   "dentes": 15
+  },
+  "coroa": {
+   "centro": [
+    0,
+    303
+   ],
+   "dentes": 44
+  },
+  "corrente": {
+   "passo": 12.7,
+   "elos": 118,
+   "z": -62
+  },
+  "grupos": {
+   "gira_diant": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_anel_abs",
+    "r_paraf_anel_abs",
+    "r_roda_diant",
+    "r_valvula_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e"
+   ],
+   "gira_tras": [
+    "r_disco_tras",
+    "r_miolo_disco_tras",
+    "r_paraf_disco_tras",
+    "r_coroa",
+    "r_prisioneiro_coroa",
+    "r_porca_coroa",
+    "r_suporte_coroa",
+    "r_coxim_coroa",
+    "r_roda_tras",
+    "r_valvula_tras",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_retentor_tras",
+    "r_retentor_tras_d",
+    "r_espacador_tras",
+    "r_espacador_suporte",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e"
+   ],
+   "gira_pinhao": [
+    "r_pinhao",
+    "r_placa_pinhao",
+    "r_paraf_placa_pinhao"
+   ],
+   "sobe_diant": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_anel_abs",
+    "r_paraf_anel_abs",
+    "r_roda_diant",
+    "r_valvula_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_trava_oleo_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_bucha_guia_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_guia_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_eixo_diant",
+    "r_porca_eixo_diant",
+    "r_pinca_diant",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant",
+    "r_embolo_pinca1",
+    "r_embolo_pinca2",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant",
+    "r_sensor_abs",
+    "r_paraf_sensor_abs"
+   ],
+   "sobe_tras": [
+    "r_disco_tras",
+    "r_miolo_disco_tras",
+    "r_paraf_disco_tras",
+    "r_coroa",
+    "r_prisioneiro_coroa",
+    "r_porca_coroa",
+    "r_suporte_coroa",
+    "r_coxim_coroa",
+    "r_roda_tras",
+    "r_valvula_tras",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_retentor_tras",
+    "r_retentor_tras_d",
+    "r_espacador_tras",
+    "r_espacador_suporte",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_pinca_tras",
+    "r_vedador_embolo_tras",
+    "r_guarda_po_embolo_tras",
+    "r_mola_pastilha_tras",
+    "r_pino_pastilha_tras",
+    "r_anel_pino_tras",
+    "r_pinos_pinca_tras",
+    "r_sangrador_tras",
+    "r_tampa_sangrador_tras",
+    "r_paraf_oco_pinca_tras",
+    "r_arruela_oco_pinca_tras",
+    "r_embolo_pinca_tras",
+    "r_pastilha_tras_chapa1",
+    "r_pastilha_tras_massa1",
+    "r_pastilha_tras_chapa2",
+    "r_pastilha_tras_massa2",
+    "r_suporte_pinca_tras",
+    "r_paraf_suporte_tras",
+    "r_presilha_tras",
+    "r_balanca",
+    "r_bucha_balanca_d",
+    "r_tubo_bucha_balanca_d",
+    "r_bucha_balanca_e",
+    "r_tubo_bucha_balanca_e",
+    "r_esticador_d",
+    "r_pino_esticador_d",
+    "r_esticador_e",
+    "r_pino_esticador_e",
+    "r_paraf_amort_baixo_d",
+    "r_paraf_amort_baixo_e",
+    "r_colar_tras_e",
+    "r_colar_tras_d",
+    "r_eixo_tras",
+    "r_porca_eixo_tras",
+    "r_capa_corrente"
+   ],
+   "amortecedor_baixo": [
+    "r_corpo_amortecedor_d",
+    "r_corpo_amortecedor_e"
+   ],
+   "amortecedor_cima": [
+    "r_amortecedor_d",
+    "r_haste_amortecedor_d",
+    "r_batente_amortecedor_d",
+    "r_amortecedor_e",
+    "r_haste_amortecedor_e",
+    "r_batente_amortecedor_e"
+   ],
+   "pastilha_dentro": [
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2"
+   ],
+   "pastilha_fora": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1"
+   ],
+   "embolos": [
+    "r_embolo_pinca1",
+    "r_embolo_pinca2"
+   ],
+   "corpo_pinca": [
+    "r_pinca_diant",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant"
+   ],
+   "pastilha_tras_dentro": [
+    "r_pastilha_tras_chapa2",
+    "r_pastilha_tras_massa2"
+   ],
+   "pastilha_tras_fora": [
+    "r_pastilha_tras_chapa1",
+    "r_pastilha_tras_massa1"
+   ],
+   "embolo_tras": [
+    "r_embolo_pinca_tras"
+   ],
+   "corpo_pinca_tras": [
+    "r_pinca_tras",
+    "r_vedador_embolo_tras",
+    "r_guarda_po_embolo_tras",
+    "r_mola_pastilha_tras",
+    "r_pino_pastilha_tras",
+    "r_anel_pino_tras",
+    "r_pinos_pinca_tras",
+    "r_sangrador_tras",
+    "r_tampa_sangrador_tras",
+    "r_paraf_oco_pinca_tras",
+    "r_arruela_oco_pinca_tras"
+   ]
+  },
+  "bengala": {
+   "eixo": [
+    -0.4595,
+    0.8882,
+    0
+   ],
+   "curso": 120,
+   "curso_tela": 60,
+   "mola": {
+    "malhas": [
+     "r_mola_bengala_d",
+     "r_mola_bengala_e"
+    ],
+    "fixa": [
+     988.7,
+     924.9,
+     0
+    ],
+    "movel": [
+     1194.5,
+     527,
+     0
+    ]
+   }
+  },
+  "balanca": {
+   "pivo": [
+    466,
+    370
+   ],
+   "curso": 15,
+   "curso_tela": 7,
+   "sentido": -1
+  },
+  "amortecedor": {
+   "cima": [
+    203,
+    685
+   ],
+   "baixo": [
+    92,
+    372
+   ],
+   "lados": {
+    "d": {
+     "cima": [
+      203,
+      685,
+      134
+     ],
+     "baixo": [
+      92,
+      372,
+      124
+     ]
+    },
+    "e": {
+     "cima": [
+      203,
+      685,
+      -134
+     ],
+     "baixo": [
+      92,
+      372,
+      -124
+     ]
+    }
+   },
+   "mola": {
+    "malhas": [
+     "r_mola_amortecedor_d",
+     "r_mola_amortecedor_e"
+    ],
+    "de": 92,
+    "ate": 293.2
+   }
+  },
+  "freio": {
+   "dianteiro": {
+    "embolo": [
+     0,
+     0,
+     -0.3
+    ],
+    "pastilha_fora": [
+     0,
+     0,
+     -0.3
+    ],
+    "corpo_pinca": [
+     0,
+     0,
+     0.3
+    ],
+    "pastilha_dentro": [
+     0,
+     0,
+     0.3
+    ],
+    "banho": [
+     {
+      "so": "manete",
+      "raio": 12.6,
+      "pontos": [
+       [
+        1212.7,
+        329.5,
+        96
+       ],
+       [
+        1212.7,
+        329.5,
+        91
+       ],
+       [
+        1212.7,
+        329.5,
+        86
+       ],
+       [
+        1212.7,
+        329.5,
+        82
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 12.6,
+      "pontos": [
+       [
+        1210,
+        298.6,
+        96
+       ],
+       [
+        1210,
+        298.6,
+        91
+       ],
+       [
+        1210,
+        298.6,
+        86
+       ],
+       [
+        1210,
+        298.6,
+        82
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 3.2,
+      "pontos": [
+       [
+        1190.6,
+        329.9,
+        92
+       ],
+       [
+        1198.6,
+        329.6,
+        96
+       ],
+       [
+        1208.7,
+        329.9,
+        97
+       ],
+       [
+        1212.7,
+        329.5,
+        94
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 3.2,
+      "pontos": [
+       [
+        1212.7,
+        329.5,
+        97
+       ],
+       [
+        1211.7,
+        319,
+        97
+       ],
+       [
+        1210.7,
+        307.1,
+        97
+       ],
+       [
+        1210,
+        298.6,
+        97
+       ]
+      ]
+     }
+    ]
+   },
+   "traseiro": {
+    "embolo": [
+     0,
+     0,
+     -0.3
+    ],
+    "pastilha_fora": [
+     0,
+     0,
+     -0.3
+    ],
+    "corpo_pinca": [
+     0,
+     0,
+     0.3
+    ],
+    "pastilha_dentro": [
+     0,
+     0,
+     0.3
+    ],
+    "banho": [
+     {
+      "so": "pedal",
+      "raio": 16.4,
+      "pontos": [
+       [
+        -43.1,
+        380.9,
+        102
+       ],
+       [
+        -43.1,
+        380.9,
+        97
+       ],
+       [
+        -43.1,
+        380.9,
+        92
+       ],
+       [
+        -43.1,
+        380.9,
+        88
+       ]
+      ]
+     },
+     {
+      "so": "pedal",
+      "raio": 3.2,
+      "pontos": [
+       [
+        -26.1,
+        416,
+        99
+       ],
+       [
+        -32.1,
+        406,
+        102
+       ],
+       [
+        -38.1,
+        393.8,
+        103
+       ],
+       [
+        -43.1,
+        380.9,
+        102
+       ]
+      ]
+     }
+    ]
+   },
+   "exagero": 4,
+   "manete": {
+    "malhas": [
+     "r_manete_freio"
+    ],
+    "pivo": [
+     924.8,
+     1045.7,
+     187.8
+    ],
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": -9,
+    "embolo": {
+     "malhas": [
+      "r_embolo_mestre",
+      "r_copo_mestre",
+      "r_coifa_mestre"
+     ],
+     "anda": [
+      2.41,
+      0.51,
+      -7.61
+     ]
+    }
+   },
+   "pedal": {
+    "malhas": [
+     "r_pedal_freio",
+     "r_trava_pedal"
+    ],
+    "pivo": [
+     399,
+     326,
+     122
+    ],
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": -7,
+    "haste": {
+     "malhas": [
+      "r_haste_mestre_tras",
+      "r_pino_haste_tras",
+      "r_embolo_mestre_tras",
+      "r_copo_mestre_tras",
+      "r_copo2_mestre_tras"
+     ],
+     "anda": [
+      0,
+      5.97,
+      0
+     ]
+    }
+   },
+   "aciona": {
+    "manete": [
+     "dianteiro"
+    ],
+    "pedal": [
+     "traseiro"
+    ]
+   },
+   "vidro": [
+    "r_pinca_diant",
+    "r_pinca_tras",
+    "r_cilindro_mestre",
+    "r_mestre_tras"
+   ],
+   "fluido": {
+    "manete": [
+     [
+      [
+       911.6,
+       1061,
+       153.6
+      ],
+      [
+       921.4,
+       1070.1,
+       152.8
+      ],
+      [
+       931.4,
+       1078.8,
+       151.4
+      ],
+      [
+       936.6,
+       1077.8,
+       142.9
+      ],
+      [
+       935.6,
+       1067.2,
+       135
+      ],
+      [
+       937,
+       1055.6,
+       128.6
+      ],
+      [
+       939.1,
+       1043.8,
+       122.8
+      ],
+      [
+       941.3,
+       1031.9,
+       117.2
+      ],
+      [
+       943.5,
+       1019.9,
+       111.7
+      ],
+      [
+       945.4,
+       1007.8,
+       106.6
+      ],
+      [
+       947,
+       995.5,
+       101.7
+      ],
+      [
+       948.1,
+       983,
+       97.4
+      ],
+      [
+       948.7,
+       970.2,
+       93.7
+      ],
+      [
+       949,
+       957.2,
+       90.7
+      ],
+      [
+       948.9,
+       944.1,
+       88
+      ],
+      [
+       948.5,
+       931,
+       85.5
+      ],
+      [
+       947.6,
+       918,
+       82.9
+      ],
+      [
+       946,
+       905.1,
+       80
+      ],
+      [
+       943.2,
+       892.5,
+       76.7
+      ],
+      [
+       938.8,
+       880.4,
+       73.4
+      ],
+      [
+       932.9,
+       869.1,
+       69.5
+      ],
+      [
+       925.6,
+       859.4,
+       64.1
+      ],
+      [
+       916.1,
+       854.4,
+       56.3
+      ],
+      [
+       906,
+       852,
+       48
+      ]
+     ],
+     [
+      [
+       912,
+       846,
+       62
+      ],
+      [
+       935.6,
+       837.3,
+       66.1
+      ],
+      [
+       950.5,
+       816.1,
+       69.2
+      ],
+      [
+       962.9,
+       793.3,
+       72.2
+      ],
+      [
+       974.2,
+       769.9,
+       75.2
+      ],
+      [
+       985,
+       746.3,
+       78.2
+      ],
+      [
+       996.2,
+       722.8,
+       81.3
+      ],
+      [
+       1008.3,
+       699.9,
+       84.6
+      ],
+      [
+       1021.4,
+       677.6,
+       88.2
+      ],
+      [
+       1035.1,
+       655.6,
+       92
+      ],
+      [
+       1049,
+       633.7,
+       95.7
+      ],
+      [
+       1062.6,
+       611.7,
+       99.2
+      ],
+      [
+       1075.8,
+       589.3,
+       102.3
+      ],
+      [
+       1088.8,
+       566.8,
+       105.2
+      ],
+      [
+       1101.7,
+       544.2,
+       107.8
+      ],
+      [
+       1114.4,
+       521.4,
+       109.7
+      ],
+      [
+       1127.1,
+       498.6,
+       110.2
+      ],
+      [
+       1139.5,
+       475.6,
+       108.4
+      ],
+      [
+       1151.3,
+       452.4,
+       105.7
+      ],
+      [
+       1163.2,
+       429.3,
+       102.7
+      ],
+      [
+       1175,
+       406.2,
+       99.3
+      ],
+      [
+       1185.9,
+       382.7,
+       96.1
+      ],
+      [
+       1191.6,
+       357.5,
+       94.5
+      ],
+      [
+       1177.2,
+       336.8,
+       98.5
+      ]
+     ]
+    ],
+    "pedal": [
+     [
+      [
+       350,
+       480.3,
+       122
+      ],
+      [
+       337.9,
+       488.9,
+       112.5
+      ],
+      [
+       324.4,
+       496.2,
+       104
+      ],
+      [
+       308.8,
+       501,
+       98.1
+      ],
+      [
+       292,
+       497.7,
+       94.3
+      ],
+      [
+       275.9,
+       491.2,
+       91.2
+      ],
+      [
+       259.9,
+       484.2,
+       88.6
+      ],
+      [
+       243.8,
+       477.5,
+       86.4
+      ],
+      [
+       227.4,
+       471.4,
+       84.8
+      ],
+      [
+       210.9,
+       465.4,
+       83.7
+      ],
+      [
+       194.2,
+       459.6,
+       82.9
+      ],
+      [
+       177.5,
+       454.2,
+       82.2
+      ],
+      [
+       160.5,
+       449.5,
+       81.8
+      ],
+      [
+       143.3,
+       445.8,
+       81.9
+      ],
+      [
+       126,
+       442.6,
+       82
+      ],
+      [
+       108.7,
+       439.3,
+       81.9
+      ],
+      [
+       91.5,
+       435.8,
+       81.3
+      ],
+      [
+       74.2,
+       432.1,
+       80.5
+      ],
+      [
+       57,
+       428.6,
+       79.8
+      ],
+      [
+       39.8,
+       425.1,
+       79.3
+      ],
+      [
+       22.4,
+       422,
+       79.2
+      ],
+      [
+       5,
+       419.8,
+       80.6
+      ],
+      [
+       -10.1,
+       422.1,
+       88.4
+      ],
+      [
+       -17.6,
+       429.6,
+       102.2
+      ]
+     ]
+    ],
+    "reservatorio": [
+     [
+      [
+       594,
+       489,
+       128
+      ],
+      [
+       591.2,
+       478.4,
+       126.9
+      ],
+      [
+       585.4,
+       469.5,
+       124.8
+      ],
+      [
+       576.6,
+       464.2,
+       120.8
+      ],
+      [
+       567.2,
+       459.9,
+       117.1
+      ],
+      [
+       557.7,
+       455,
+       114.4
+      ],
+      [
+       548.6,
+       449.1,
+       112.7
+      ],
+      [
+       539.7,
+       442.7,
+       111.3
+      ],
+      [
+       530.9,
+       436.3,
+       110.2
+      ],
+      [
+       521.8,
+       430.1,
+       109.3
+      ],
+      [
+       512.5,
+       424.3,
+       108.5
+      ],
+      [
+       502.6,
+       419.5,
+       108.1
+      ],
+      [
+       492.1,
+       416.2,
+       108
+      ],
+      [
+       481.3,
+       414.3,
+       108.4
+      ],
+      [
+       470.3,
+       413.4,
+       109
+      ],
+      [
+       459.4,
+       413,
+       109.9
+      ],
+      [
+       448.4,
+       412.8,
+       111
+      ],
+      [
+       437.5,
+       412.2,
+       112.4
+      ],
+      [
+       426.8,
+       411.5,
+       114.6
+      ],
+      [
+       416.3,
+       411.3,
+       117.9
+      ],
+      [
+       405.5,
+       411.9,
+       120.1
+      ],
+      [
+       394.7,
+       413.5,
+       121.4
+      ],
+      [
+       383.8,
+       414.6,
+       122.2
+      ],
+      [
+       372.8,
+       414.4,
+       122
+      ]
+     ]
+    ]
+   }
+  },
+  "direcao": {
+   "eixo": [
+    [
+     1023.1,
+     754,
+     0
+    ],
+    [
+     956.2,
+     883.3,
+     0
+    ]
+   ],
+   "graus": 42,
+   "esferas": [
+    "r_esferas_cima",
+    "r_esfera_marca_cima",
+    "r_esferas_baixo",
+    "r_esfera_marca_baixo"
+   ],
+   "corte": [
+    "r_pista_quadro_cima__corte",
+    "r_pista_quadro_baixo__corte",
+    "r_guarda_po_direcao_baixo__corte",
+    "r_caixa_quadro__corte"
+   ],
+   "gira": [
+    "base_gira",
+    "r_pista_coluna_cima",
+    "r_pista_coluna_baixo",
+    "r_guarda_po_direcao_baixo",
+    "r_coluna_direcao",
+    "r_porca_ajuste",
+    "r_arruela_coluna",
+    "r_porca_coluna",
+    "r_mesa_cima",
+    "r_mesa_baixo",
+    "r_paraf_mesa_baixo",
+    "r_tubo_bengala_d",
+    "r_bujao_bengala_d",
+    "r_anel_bujao_d",
+    "r_mola_bengala_d",
+    "r_tubo_bengala_e",
+    "r_bujao_bengala_e",
+    "r_anel_bujao_e",
+    "r_mola_bengala_e",
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_anel_abs",
+    "r_paraf_anel_abs",
+    "r_roda_diant",
+    "r_valvula_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_trava_oleo_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_bucha_guia_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_guia_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_eixo_diant",
+    "r_porca_eixo_diant",
+    "r_pinca_diant",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant",
+    "r_embolo_pinca1",
+    "r_embolo_pinca2",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant",
+    "r_sensor_abs",
+    "r_paraf_sensor_abs",
+    "r_manete_freio",
+    "r_pivo_manete_d",
+    "r_cilindro_mestre",
+    "r_visor_mestre",
+    "r_tampa_mestre",
+    "r_paraf_mestre",
+    "r_placa_diafragma_mestre",
+    "r_diafragma_mestre",
+    "r_suporte_mestre",
+    "r_paraf_suporte_mestre",
+    "r_coifa_mestre",
+    "r_trava_mestre",
+    "r_embolo_mestre",
+    "r_copo_mestre",
+    "r_mola_mestre",
+    "r_paraf_oco_mestre",
+    "r_arruela_oco_mestre"
+   ]
+  },
+  "corte": {
+   "angulos": [
+    0.5654866776461628,
+    1.7278759594743864
+   ],
+   "corta": [
+    "r_suporte_coroa",
+    "r_roda_diant",
+    "r_roda_tras",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_retentor_tras",
+    "r_retentor_tras_d",
+    "r_espacador_tras",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e"
+   ],
+   "faces": [
+    "r_pneu_diant__corte",
+    "r_aro_diant__corte",
+    "r_cubo_diant__corte",
+    "r_pneu_tras__corte",
+    "r_aro_tras__corte",
+    "r_cubo_tras__corte",
+    "r_suporte_tras__corte"
+   ]
+  }
+ },
+ "troca": [
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Pastilhas",
+   "boa": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1"
+   ],
+   "gasta": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1__gasta"
+   ],
+   "aponta": [
+    1215.4,
+    314.7,
+    71
+   ],
+   "olha": [
+    0.25,
+    0.25,
+    -1
+   ],
+   "limite": "Indicador de desgaste: chegou nele, troque.",
+   "medir": "Olhe o indicador pela pinça. Se uma pastilha chegou, troque as duas.",
+   "cliente": "O fluido baixa no reservatório e o freio fica borrachudo.",
+   "junto": [
+    "As duas pastilhas da mesma pinça",
+    "Anel do pino das pastilhas"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-24"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Disco de freio",
+   "boa": [
+    "r_disco_diant",
+    "r_miolo_disco_diant"
+   ],
+   "gasta": [
+    "r_disco_diant__gasta",
+    "r_miolo_disco_diant"
+   ],
+   "aponta": [
+    1411.6,
+    372.1,
+    68
+   ],
+   "olha": [
+    0.6,
+    0.2,
+    0.75
+   ],
+   "limite": "O mínimo vem gravado no disco (MIN. TH.). Também com trinca, risco fundo ou empeno.",
+   "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
+   "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
+   "junto": [
+    "Parafusos do disco"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 4-43"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Pastilhas",
+   "boa": [
+    "r_pastilha_tras_chapa1",
+    "r_pastilha_tras_massa1"
+   ],
+   "gasta": [
+    "r_pastilha_tras_chapa1",
+    "r_pastilha_tras_massa1__gasta"
+   ],
+   "aponta": [
+    -41.3,
+    380.7,
+    77
+   ],
+   "olha": [
+    0.25,
+    0.25,
+    -1
+   ],
+   "limite": "Indicador de desgaste: chegou nele, troque.",
+   "medir": "Olhe por trás da moto, no lado direito. Se uma pastilha chegou, troque as duas.",
+   "cliente": "O fluido baixa no reservatório de trás e o pedal fica mais fundo.",
+   "junto": [
+    "As duas pastilhas da mesma pinça",
+    "Anel do pino das pastilhas"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-24"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Disco de freio",
+   "boa": [
+    "r_disco_tras",
+    "r_miolo_disco_tras"
+   ],
+   "gasta": [
+    "r_disco_tras__gasta",
+    "r_miolo_disco_tras"
+   ],
+   "aponta": [
+    66.8,
+    387.2,
+    74
+   ],
+   "olha": [
+    0.35,
+    0.25,
+    1
+   ],
+   "limite": "O mínimo vem gravado no disco (MIN. TH.). Também com trinca, risco fundo ou empeno.",
+   "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador.",
+   "cliente": "O pedal pulsa, ou a roda fica pesada com o freio solto.",
+   "junto": [
+    "Parafusos do disco"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 4-43"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Coroa",
+   "boa": [
+    "r_coroa"
+   ],
+   "gasta": [
+    "r_coroa__gasta"
+   ],
+   "aponta": [
+    -30,
+    390.9,
+    -65
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Compare o formato do dente com o de uma coroa nova. O gasto fica fino, pontudo e torto para um lado.",
+   "cliente": "Barulho, trancos e a corrente que não aceita mais regulagem.",
+   "junto": [
+    "Corrente",
+    "Pinhão"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Pinhão",
+   "boa": [
+    "r_pinhao"
+   ],
+   "gasta": [
+    "r_pinhao__gasta"
+   ],
+   "aponta": [
+    542.9,
+    405.1,
+    -65
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Tire a tampa do pinhão e compare o formato do dente.",
+   "cliente": "Barulho e trancos ao acelerar.",
+   "junto": [
+    "Corrente",
+    "Coroa"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Corrente",
+   "boa": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "gasta": [
+    "r_corrente__gasta"
+   ],
+   "aponta": [
+    280,
+    254.2,
+    -62
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Se o regulador chegou no fim e ainda tem folga, troque. A folga certa está no manual do proprietário da moto.",
+   "medir": "A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
+   "cliente": "Barulho, movimento travado e folga que volta logo depois de regular.",
+   "junto": [
+    "Coroa",
+    "Pinhão"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20"
+  },
+  {
+   "parte": "roda_dianteira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_diant__fatia",
+    "r_twi_diant__fatia"
+   ],
+   "gasta": [
+    "r_pneu_diant__fatia_gasta",
+    "r_twi_diant__fatia_gasta"
+   ],
+   "aponta": [
+    1315,
+    600.6,
+    -0.3
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste (TWI) aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e na areia.",
+   "junto": [
+    "Válvula do pneu"
+   ],
+   "fonte": "Honda, lançamento da linha 2025"
+  },
+  {
+   "parte": "roda_traseira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_tras__fatia",
+    "r_twi_tras__fatia"
+   ],
+   "gasta": [
+    "r_pneu_tras__fatia_gasta",
+    "r_twi_tras__fatia_gasta"
+   ],
+   "aponta": [
+    0,
+    594.7,
+    -0.2
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste (TWI) aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e na areia.",
+   "junto": [
+    "Válvula do pneu"
+   ],
+   "fonte": "Honda, lançamento da linha 2025"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Caixa de direção",
+   "boa": [
+    "r_pista_quadro_baixo"
+   ],
+   "gasta": [
+    "r_pista_quadro_baixo__gasta"
+   ],
+   "aponta": [
+    1028.2,
+    752.1,
+    21.1
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Marcas das esferas na pista. O manual não dá limite em milímetros.",
+   "medir": "Com a roda da frente no ar, vire o guidão devagar: tem de andar livre, sem prender. Depois segure as bengalas embaixo e puxe para a frente e para trás: não pode ter folga. Antes, veja se nenhum cabo atrapalha.",
+   "cliente": "Direção dura, que prende ou anda irregular, ou moto puxando para um lado.",
+   "junto": [
+    "Pistas e esferas, em cima e embaixo",
+    "O guarda-pó de baixo"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-33, 4-4 e 4-27"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Guarda-pó da direção",
+   "boa": [
+    "r_guarda_po_direcao_baixo"
+   ],
+   "gasta": [
+    "r_guarda_po_direcao_baixo__gasta"
+   ],
+   "aponta": [
+    1032.9,
+    754.1,
+    26.6
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Rachado ou ressecado. Quando a direção é desmontada, ele é sempre novo.",
+   "medir": "Olhe entre a mesa de baixo e o tubo do quadro.",
+   "cliente": "Não dá sinal sozinho. Sem ele, a água entra na caixa de direção e estraga as esferas.",
+   "junto": [
+    "Graxa nova nas esferas"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 4-27"
+  },
+  {
+   "parte": "suspensao_dianteira",
+   "nome": "Bengala",
+   "boa": [
+    "r_mola_bengala_d"
+   ],
+   "olha": [
+    0.5,
+    0.14,
+    1
+   ],
+   "limite": "Vazamento de óleo, tubo riscado ou torto, ou folga entre o tubo e a canela.",
+   "medir": "Aperte o freio da frente e force o guidão para baixo algumas vezes: a frente tem de descer e voltar macia, sem barulho.",
+   "cliente": "Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.",
+   "junto": [
+    "Retentor de óleo",
+    "Guarda-pó",
+    "Anéis de vedação",
+    "Óleo, com a mesma quantidade nos dois lados"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-30"
+  },
+  {
+   "parte": "suspensao_traseira",
+   "nome": "Amortecedor",
+   "boa": [
+    "r_amortecedor_d",
+    "r_haste_amortecedor_d",
+    "r_batente_amortecedor_d",
+    "r_corpo_amortecedor_d",
+    "r_mola_amortecedor_d",
+    "r_bucha_amortecedor_d",
+    "r_tubo_bucha_amortecedor_d"
+   ],
+   "olha": [
+    0.4,
+    0.3,
+    1
+   ],
+   "limite": "O manual não dá limite em milímetros.",
+   "medir": "Procure vazamento de óleo, haste torta e buchas gastas. Aperte a traseira e veja se ela volta devagar.",
+   "cliente": "Traseira muito mole, balançando ou batendo.",
+   "junto": [
+    "Os dois amortecedores"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-31"
+  }
+ ],
+ "pastilhas": [
+  {
+   "id": "kpp",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira, com ABS",
+   "versao": "Titan com ABS, pinça de dois êmbolos",
+   "anos": "2025 e 2026",
+   "codigos": [
+    {
+     "codigo": "06455-KPP-N02",
+     "anos": "2025 e 2026"
+    }
+   ],
+   "medida": "",
+   "diferenca": "É mais comprida que a da Titan até 2024 e tem três sulcos. As duas do jogo são diferentes: uma termina em garfo e a outra em ponta reta. A da pinça de três êmbolos não serve.",
+   "fonte": "Código: loja Pernambuco Motopeças. Forma: foto da peça original",
+   "montada": true,
+   "malhas": {
+    "dentro": {
+     "lona": "r_kpp_dentro_lona",
+     "chapa": "r_kpp_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_kpp_fora_lona",
+     "chapa": "r_kpp_fora_chapa"
+    }
+   }
+  },
+  {
+   "id": "k07",
+   "parte": "freio_traseiro",
+   "nome": "Traseira",
+   "versao": "Titan com disco atrás, pinça de um êmbolo",
+   "anos": "2025 e 2026",
+   "codigos": [
+    {
+     "codigo": "06435-K07-902",
+     "anos": "2025 e 2026"
+    }
+   ],
+   "medida": "Com garfo: 110 x 42 mm. Com ponta: 94 x 39 mm",
+   "diferenca": "Tem dois sulcos e os cantos de baixo cortados. Uma termina em garfo e a outra em ponta. A Titan até 2024 tem tambor atrás e usa sapata.",
+   "fonte": "Desenho com medidas de loja. Código: loja Pernambuco Motopeças",
+   "montada": true,
+   "malhas": {
+    "dentro": {
+     "lona": "r_k07_dentro_lona",
+     "chapa": "r_k07_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_k07_fora_lona",
+     "chapa": "r_k07_fora_chapa"
+    }
+   }
+  }
+ ]
+}
