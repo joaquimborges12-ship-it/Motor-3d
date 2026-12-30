@@ -1,6 +1,6 @@
 // Honda Bros 160, carenagem de 2015 a 2021. Gera ../bros160-2015.js
 // Contornos medidos em cima da foto lateral oficial (px); larguras pela foto de frente; divisão das peças pelo catálogo.
-import {allen,curva,campo,painel,grade,torno,placa,Malha,mix,lim,suave,uni} from './geo.mjs';
+import {allen,curva,campo,painel,grade,torno,placa,tubo,caixa,parafuso,Malha,mix,lim,suave,uni} from './geo.mjs';
 import {nova,grava} from './base.mjs';
 import {rolante} from './resto.mjs';
 import {frente160,TROCA} from './frente160.mjs';
@@ -10,6 +10,7 @@ import {tras160,TROCA_TRAS} from './tras160.mjs';
 import {baixo160,TROCA_BAIXO} from './baixo160.mjs';
 import {bico160,tela160,friso160,lente160,refletor160,capa160,paralama160} from './frente-plastico160.mjs';
 import {aba160,abaInferior160,tampaLateral160} from './lados-plastico160.mjs';
+import {casco} from './casco.mjs';
 import {bocal160} from './bocal160.mjs';
 import {traseira160} from './traseira160.mjs';
 export const E=2.262,X=u=>(u-215)*E,Y=(u,v)=>(621+.02*(u-215)-v)*E,U=x=>x/E+215;
@@ -20,7 +21,10 @@ const {pecas,poe,par,solta}=nova();
 const uvFoto=([x,y])=>{const u=U(x);return [u,621+.02*(u-215)-y/E]};
 par('aba','pintura',aba160(p3,uvFoto),42);
 par('aba_inferior','textura',abaInferior160(p3));
-par('tampa_lateral','lateral',tampaLateral160(p3,uvFoto));
+poe('tampa_lateral_d','lateral',tampaLateral160(p3,uvFoto));poe('tampa_lateral_e','lateral',tampaLateral160(p3,uvFoto,true).espelhada());
+/* Cobertura dos conectores: só do lado esquerdo, entre a tampa lateral e o cilindro, por fora do tubo do chassi. Em mm, medida nas duas fotos do lado esquerdo */
+{const v={o1:[678,714,90],o2:[669,682,88],o3:[638,599,88],o4:[610,571,90],o5:[562,560,97],o6:[512,556,113],R1:[513,578,121],R2:[523,604,121],R3:[552,658,119],R4:[600,706,114],R5:[610,717,107],i1:[652,702,111],i2:[646,677,113],i3:[621,608,115],i4:[600,588,116],i5:[557,579,118]};
+  poe('cobertura_conectores','plastico_preto',casco({pontos:v,nivel:4,aba:4,fora:()=>[0,.1,1],faces:'o1 o2 i2 i1,o2 o3 i3 i2,o3 o4 i4 i3,o4 o5 i5 i4,o5 o6 R1 i5,o1 i1 R4 R5,i1 i2 R3 R4,i2 i3 R2 R3,i3 i4 i5 R2,i5 R1 R2'.split(',').map(f=>f.split(' ')),vincos:[[['i1','i2','i3','i4','i5','R1'],1.7],[['i1','R4'],1.4]],cantos:{o1:2,o6:2,R5:2,R1:1}}).espelhada())}
 const zpl=138;par('paraf_lateral','inox',allen([X(433),Y(433,393),zpl+.5],[0,0,1],6.5));
 
 /* ---------- Frente ---------- */
@@ -41,7 +45,7 @@ poe('tras_farol','fosco',tr);
 {const pf=new Malha();for(const s of [1,-1])pf.junta(allen([X(698),Y(698,223),(zT(698,223)-3)*s],[0,0,s],5));poe('paraf_tras_farol','preto',pf)}
 
 /* ---------- Para-lama dianteiro ---------- */
-{const pl=paralama160();poe('paralama_dianteiro','pintura2',pl,42);poe('furos_paralama','furo',pl.furos)}
+{const pl=paralama160();poe('paralama_dianteiro','pintura2',pl,42);poe('furos_paralama','furo',pl.furos);poe('r_paraf_paralama_dianteiro','zinco',pl.parafusos)}
 
 /* ---------- Tanque ---------- */
 const tt=curva([[440,296],[455,283],[466,269],[480,243],[493,221],[517,204],[540,191.5],[553,190],[572,191.4],[596,195.4],[618,204],[640,222],[652,244]]),tb=curva([[440,305],[466,309],[480,310],[518,309],[560,306],[600,304],[625,296],[652,270]]),tw=curva([[440,80],[466,88],[480,95],[510,113],[545,134],[585,146],[620,138],[640,116],[652,80]]);
@@ -52,15 +56,25 @@ const encosta=(u,v,z)=>{if(u<500)return z;const c=cl(u),b=Math.max(bl(u),c+4),q=
   const w=suave(.5,.97,z/tw(u))*suave(500,530,u)*(1-suave(626,651,u)),d=t-z;return z+w*(d>12?d:d<-12?0:(d+12)**2/48)};
 const tanque=(s,t)=>{const u=mix(440,652,s),a=mix(-1,1,t)*Math.PI/2*1.12,c=Math.cos(a),n=Math.sin(a),T=Y(u,tt(u)),B=Y(u,tb(u));const y=c>0?mix(B+(T-B)*.3,T,c**.62):B+(T-B)*.3*(1+c*2.6);return [X(u),y,encosta(u,(621+.02*(u-215)-y/E),tw(u)*Math.abs(n)**.6)*Math.sign(n)]};
 /* o lado esquerdo usa outro pedaço do desenho (400 px à frente), para o nome sair legível dos dois lados */
-const mt=new Malha().junta(grade(tanque,150,150,{tampa:true}));mt.uv=mt.v.map(p=>{const [u,v]=uvFoto(p);return [u+(p[2]<-1e-6?400:0),v]});
+const mt=new Malha().junta(grade(tanque,150,150));mt.uv=mt.v.map(p=>{const [u,v]=uvFoto(p);return [u+(p[2]<-1e-6?400:0),v]});
 /* No meio do tanque os pontos se repetem, um para cada lado: senão o desenho inteiro da textura se espremia num fio em cima da emenda */
 {const par=new Map();mt.t=mt.t.map(f=>f.some(i=>mt.v[i][2]<-1e-6)?f.map(i=>{if(mt.v[i][2]<-1e-6)return i;if(!par.has(i)){par.set(i,mt.ponto(mt.v[i],[mt.uv[i][0]+400,mt.uv[i][1]]));mt.n[mt.v.length-1]=mt.n[i]}return par.get(i)}):f)}
 poe('tanque','tanque',mt,50);
+/* Por baixo o tanque é fechado, com o túnel por onde passam a viga do chassi, o chicote e os cabos. `tunel` devolve o ponto de dentro que fica de frente para o ponto de fora */
+{const vigaY=curva([[440,745],[472,768],[500,783],[540,806],[584,858],[616,905],[652,960]]),tunel=(s,t)=>{const u=mix(440,652,s),q=mix(-1,1,t),b=Math.abs(q),e=tanque(s,t<.5?0:1),ze=Math.abs(e[2]),ye=e[1],yT=Math.max(ye+6,Math.min(vigaY(u)+46,Y(u,tt(u))-16)),w=Math.min(64,ze*.74);
+    let z,y;if(b>.7){const k=(b-.7)/.3;z=mix(w+6,ze,k);y=mix(ye+3,ye,k)}else if(b>.36){const k=(b-.36)/.34,h=yT-ye;z=w+6*k**6;y=mix(yT-Math.min(22,h*.45),ye+3,k)}else{const g=b/.36*Math.PI/2;z=w*Math.sin(g);y=yT-Math.min(22,(yT-ye)*.45)*(1-Math.cos(g))}
+    return [X(u),y,z*Math.sign(q)]},f=new Malha().junta(grade((s,t)=>tunel(s,1-t),70,60));
+  for(const s of [0,1])f.junta(grade((t,k)=>{const a=tanque(s,t),b=tunel(s,t);return [0,1,2].map(i=>mix(a[i],b[i],s?1-k:k))},80,3));
+  poe('fundo_tanque','tanque',f,45);
+  /* Base da bomba de combustível, por baixo, à direita, com a alimentação, o retorno e o conector; dreno e respiro à esquerda. O manual diz que saem por baixo; o ponto exato é estimado */
+  const ub=522,yb=tanque((ub-440)/212,1)[1]+2,c=[X(ub),yb,94];
+  poe('r_bomba_base','preto_fosco',new Malha().junta(torno([c[0],c[1]+4,c[2]],[0,-1,0],[[0,0],[24.5,0],[24.5,5],[22,7],[18,7],[18,15],[0,15]],44)).junta(caixa([c[0]-6,c[1]-15,c[2]-8],[16,12,13],1.5)).junta(tubo([[c[0]+8,c[1]-10,c[2]+4],[c[0]+8,c[1]-17,c[2]+4],[c[0]+13,c[1]-19,c[2]+4],[c[0]+32,c[1]-19,c[2]+4]],3.6,{lados:14})).junta(tubo([[c[0]-4,c[1]-10,c[2]+9],[c[0]-4,c[1]-17,c[2]+9],[c[0]-9,c[1]-19,c[2]+9],[c[0]-26,c[1]-19,c[2]+9]],3.6,{lados:14})),34);
+  poe('r_bomba_aro','zinco',new Malha().junta(torno([c[0],c[1]+1,c[2]],[0,-1,0],[[22,2],[28,2],[28,4.4],[22,4.4]],44)).junta([0,1,2,3].map(i=>parafuso([c[0]+25*Math.cos(.8+i*Math.PI/2),c[1]-3.4,c[2]+25*Math.sin(.8+i*Math.PI/2)],[0,-1,0],3.6,4)).reduce((m,x)=>m.junta(x),new Malha())),34);
+  const d=[X(535),tanque((535-440)/212,0)[1]+2,-84];poe('r_tanque_bicos','zinco',new Malha().junta(tubo([[d[0],d[1]+3,d[2]],[d[0],d[1]-14,d[2]]],4,{lados:14})).junta(tubo([[d[0]-18,d[1]+3,d[2]],[d[0]-18,d[1]-14,d[2]]],3,{lados:14})),40);
+  console.log('bomba',c.map(Math.round),'dreno',d.map(Math.round),'respiro x-18')}
 bocal160(poe,[X(566),Y(566,191.2),0],uni([-.05,1,0]));
 
 traseira160({X,Y,E,p3,poe,par});
-/* Fundo preto debaixo do banco e atrás do vão da tampa lateral: na moto real não se vê o outro lado por ali */
-{const cx=(l,z)=>placa(l.map(([u,v])=>[X(u),Y(u,v)]),-z,z,{ch:3});poe('r_miolo_banco','preto_fosco',new Malha().junta(cx([[258,262],[300,272],[345,290],[392,304],[424,301],[425,318],[392,324],[340,308],[290,287]],98)).junta(cx([[414,322],[458,318],[446,350],[437,384],[424,378]],62)))}
 /* Resto da moto, com a frente e as laterais peça por peça no lugar das comuns. Quem tem dois lados termina em _d ou _e. */
 pecas.push(...rolante({X,Y,p3,poe:solta,colo:-34,apoioGarupa:false,eixoBalanca:false}).filter(p=>!TROCA.test(p.id)&&!TROCA_LAT.test(p.id)&&!TROCA_ESC.test(p.id)&&!TROCA_TRAS.test(p.id)&&!TROCA_BAIXO.test(p.id)).map(p=>({...p,id:p.id.replace(/^(r_(?:haste|espelho_capa|espelho|pisca_\w+_f))(-?)1$/,(_,n,m)=>n+(m?'_e':'_d'))})),...[...frente160(),...laterais160(),...escape160(p3),...tras160(),...baixo160()].map(a=>solta(...a)));
 await grava('bros160-2015',pecas,/^aba|^tampa_lateral|^bico|^tanque$/,true);
