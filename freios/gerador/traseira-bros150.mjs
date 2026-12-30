@@ -16,13 +16,15 @@ const T=CT,G=Math.PI/180,DZ=8,r1=p=>p.map(x=>Math.round(x*10)/10),pol=(r,g,z)=>[
 export const CZ=-60.4,DC=49,DP=17,ELOS=128,g6=i=>.35+i/6*TAU;
 /* contorno inteiro do cubo, sem a estrela: [raio, z] */
 export const CUBO=[[58.7,3],[58.7,38.4],[67.4,38.4],[67.6,41],[69,42],[77,42],[78.8,40.6],[78.8,38.4],[73.4,27],[70,21.4],[66,19],[65,16],[66.6,15],[66.6,13],[65,12],[65,8],[66.6,7],[66.6,5],[65,4],[65,0],[63,-5],[56,-9],[40,-11.6],[31,-16],[27.6,-23],[28.6,-31],[34,-38],[44,-42.6],[55,-46],[62,-48.4],[62,-57],[58,-57],[52,-51],[40,-47],[32,-45.6],[29.6,-48],[29.6,-58],[28.4,-59],[23.6,-59],[23.6,-38],[14,-37],[14,6],[20.1,7],[20.1,19.4],[24.6,19.4],[26,15],[27,1],[54,0]];
-export function traseira150(){
+/* v160: a mesma traseira a tambor na Bros 160 ESD de 2015 a 2017, com a relação de 48 e 16, o pedal preto e o amortecedor da 160 (que vem de fora) */
+export function traseira150({v160=false}={}){const DC=v160?48:49,DP=v160?16:17;
   const out=[],add=(id,mat,m,a=34)=>out.push(['r_'+id,mat,m,a]),fora=/^r_(coroa|pinhao|placa_pinhao|paraf_coroa|corrente|emenda|cubo_tras|raios_tras|niples_tras|rolamento_tras|retentor_tras|colar_tras|espacador_tras|balanca|mola$|amortecedor|coxim_amort|disco|miolo_disco|paraf_disco|suporte_pinca|pinca|pinos_pinca|sangrador|pastilha|flexivel|presilha|mestre|fole|paraf_mestre|haste_mestre|reservatorio|tampa_reservatorio|paraf_reservatorio|mangueira|abracadeira)/;
   for(const p of tras160())if(!fora.test(p[0]))out.push(p);
   /* ---------- Relação: 17 e 49 dentes; a distância entre centros fecha com 128 elos ---------- */
   const dir=uni([598.6,405.7-T[1],0]);let PIN,a=560,b=640;const fz=p=>fabrica({CT:T,PIN:p,CZ,DC,DP,ELOS}).caminho().elos;for(let i=0;i<24;i++){const m=(a+b)/2;PIN=[dir[0]*m,T[1]+dir[1]*m];fz(PIN)>ELOS?b=m:a=m}
+  if(v160)PIN=[598.6,405.7];
   const rasgo=i=>{const g=g6(i)+TAU/12,l=[],q=(r,e)=>l.push(pol(r,g+e,0).slice(0,2));for(let k=0;k<=10;k++)q(86.4,mix(-.27,.27,k/10));for(let k=1;k<4;k++)q(81+5.4*Math.cos(k/4*Math.PI),.27+.066*Math.sin(k/4*Math.PI));for(let k=0;k<=10;k++)q(75.6,mix(.27,-.27,k/10));for(let k=1;k<4;k++)q(81-5.4*Math.cos(k/4*Math.PI),-.27-.066*Math.sin(k/4*Math.PI));return l};
-  const rel=fabrica({CT:T,PIN,CZ,DC,DP,ELOS,folga:30,trava:1,furos:()=>[circulo(T[0],T[1],62.4,96),...Array.from({length:6},(_,i)=>rasgo(i)),...Array.from({length:6},(_,i)=>circulo(...pol(81,g6(i),0).slice(0,2),4.3,18))],
+  const rel=fabrica({CT:T,PIN,CZ,DC,DP,ELOS,...(v160?{}:{folga:30,trava:1}),furos:()=>[circulo(T[0],T[1],62.4,96),...Array.from({length:6},(_,i)=>rasgo(i)),...Array.from({length:6},(_,i)=>circulo(...pol(81,g6(i),0).slice(0,2),4.3,18))],
     parafusos:ad=>{ad('paraf_coroa','zinco',J(Array.from({length:6},(_,i)=>J(parafuso(pol(81,g6(i),CZ-3.2),Ze,6.4,5.4),cil(pol(81,g6(i),CZ-3.2),pol(81,g6(i),-37.5),4,16)))),34);
       ad('porca_coroa','zinco',J(Array.from({length:6},(_,i)=>J(torno(pol(81,g6(i),-47.8),Zd,[[4.1,0],[8.6,0],[8.6,1.2],[7,1.9]],24),torno(pol(81,g6(i),-47.8),Zd,[[7,1.2],[7,7],[6,8.2],[4.1,8.2]],6)))),34)}});
   out.push(...rel.relacao());console.log('corrente:',rel.caminho().elos.toFixed(2),'elos; pinhão em',PIN.map(x=>x.toFixed(1)).join(','));
@@ -53,7 +55,7 @@ export function traseira150(){
     tubo([soma(fr,d,-22),soma(fr,d,-8),soma(soma(fr,d,-2.4),Zd,2.2),[fr[0],fr[1],fr[2]+9],[fr[0],fr[1],fr[2]+30]],3.4,{lados:16,passo:2})),40);
   add('mola_vareta','zinco',mola(soma(pr,d,8),soma(pr,d,83),5,1.05,16),60);
   add('porca_regulagem_tras','zinco',(()=>{const x=d.map(q=>-q),o=soma(pr,d,-6.4),m=certo(torno(o,x,[[3.2,0],[7.6,0],[7.8,.6],[7.8,9],[6,11],[3.2,11],[3.2,0]],28));for(const s of [-1,1])m.junta(placa(contorno([[2,5.6],[9,6.4],[12,9.4],[12,15],[9,16],[2,12]],3),-2,2,{ch:.8}).move(([a,b,c])=>[o[0]+x[0]*a,o[1]+s*b+x[1]*a,o[2]+c]));return m})());
-  {const ped=[];freio150((id,mat,m,a2)=>ped.push([id,mat,m,a2]));out.push(['r_pedal_freio','prata',ped.find(p=>p[0]==='pedal_freio')[2],34])}
+  {const ped=[];freio150((id,mat,m,a2)=>ped.push([id,mat,m,a2]));const m=ped.find(p=>p[0]==='pedal_freio')[2];if(v160)m.junta(placa(contorno([[542,338],[556,338],[555,362],[552,365],[546,365],[543,362]],3),107.4,111,{ch:.6}));/* orelha da mola do interruptor */out.push(['r_pedal_freio',v160?'preto':'prata',m,34])}
   add('cupilha_vareta','zinco',cupilha([lv[0],lv[1],lv[2]+23],[0,1,0],11),60);
   add('trava_pedal','zinco',J(torno([pv[0],pv[1],122.6],Zd,[[6.2,0],[12,0],[12,1.6],[6.2,1.6],[6.2,0]],32),cupilha([pv[0],pv[1],126.4],[0,1,0],17)),50);
   add('eixo_pedal','preto',cil([pv[0],pv[1],84],[pv[0],pv[1],129],6,28));
@@ -63,7 +65,7 @@ export function traseira150(){
       p[2].junta(placa(contorno([[94,-8.2],[120,-8.2],[122,-6.4],[122,6.4],[120,8.2],[94,8.2],[92,6.4],[92,-6.4]].map(k=>q(...k)),3),50,76,{ch:1.6}))}
     else p[2].junta(chapa(circulo(...Gb(493,1001,97).slice(0,2),7.4,28),[],98,99.7));/* furo redondo do braço direito */out.push(p)}
   /* ---------- Amortecedor: olhal e corpo cromado embaixo, capa preta na metade de baixo da mola, tampa prata em cima ---------- */
-  {const A=AM,B=AMC,u=uni(sub(B,A)),L=Math.hypot(B[0]-A[0],B[1]-A[1]),x=[-u[1],u[0],0];
+  if(!v160){const A=AM,B=AMC,u=uni(sub(B,A)),L=Math.hypot(B[0]-A[0],B[1]-A[1]),x=[-u[1],u[0],0];
     add('amortecedor','fundido_liso',J(anel(A,Zd,12.1,19.4,-17,17,1,40),torno(A,u,[[0,13],[14,15],[17.4,20],[17.8,30],[17.8,L*.5],[16.6,L*.5+2],[6.4,L*.5+2],[6.4,L*.5-6],[14.6,L*.5-6],[14.6,26],[0,24]],48),torno(A,u,[[17.8,34],[30,36],[31,37.4],[31,41],[30,42],[17.8,42]],48)),36);
     add('capa_mola','preto',torno(A,u,[[31.4,37],[34.6,37],[35.4,38],[35.4,L*.55],[34.6,L*.55+1.2],[33,L*.55+1.2],[33,43],[31.4,43],[31.4,37]],56),36);
     add('haste_amortecedor','cromado',cil(soma(A,u,L*.3),soma(A,u,L-20),6,28));

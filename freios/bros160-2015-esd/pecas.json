@@ -1,0 +1,3874 @@
+{
+ "moto": "Bros 160 ESD, disco na frente e tambor atrás, de 2015 a 2017",
+ "aviso_anos": "Esta versão não tem freio combinado. A ESDD dos mesmos anos tem disco nas duas rodas. Confira sempre no balcão.",
+ "partes": [
+  {
+   "id": "freio_dianteiro",
+   "nome": "Freio dianteiro",
+   "resumo": "Disco, pastilhas, pinça de dois êmbolos e cilindro mestre",
+   "olha": [
+    0.75,
+    0.28,
+    -0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "paraf_disco",
+     "nome": "Parafusos do disco",
+     "malhas": [
+      "r_paraf_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -70
+     ],
+     "ordem": 1,
+     "qtd": 5,
+     "aperto": "20 N.m, parafuso novo",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Prendem o disco no cubo. São pré-revestidos com trava: tirou, monte novos."
+    },
+    {
+     "id": "disco",
+     "nome": "Disco de freio",
+     "malhas": [
+      "r_disco_diant",
+      "r_miolo_disco_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 20,
+     "qtd": 1,
+     "medida": "Espessura de 3,8 a 4,2 mm",
+     "limite": "3,5 mm de espessura; empeno de 0,30 mm",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-11. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.",
+     "codigo": "45351-KRE-J10",
+     "dado": "240 mm"
+    },
+    {
+     "id": "pastilha_dentro",
+     "nome": "Pastilha de dentro",
+     "malhas": [
+      "r_pastilha_chapa2",
+      "r_pastilha_massa2"
+     ],
+     "sai": [
+      0,
+      0,
+      260
+     ],
+     "ordem": 19,
+     "qtd": 1,
+     "limite": "Ranhura de desgaste",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 59",
+     "texto": "Fica do lado da roda. Quem aperta esta é o corpo da pinça, que corre nos pinos. O código é do jogo com as duas.",
+     "codigo": "06455-KHA-942"
+    },
+    {
+     "id": "pastilha_fora",
+     "nome": "Pastilha de fora",
+     "malhas": [
+      "r_pastilha_chapa1",
+      "r_pastilha_massa1"
+     ],
+     "sai": [
+      0,
+      0,
+      -175
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "limite": "Ranhura de desgaste",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 59",
+     "texto": "Fica do lado dos êmbolos, que empurram ela direto. O código é do jogo com as duas.",
+     "codigo": "06455-KHA-942"
+    },
+    {
+     "id": "mola_pastilha",
+     "nome": "Mola das pastilhas",
+     "malhas": [
+      "r_mola_pastilha"
+     ],
+     "sai": [
+      -44.3,
+      62,
+      -150
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "texto": "Chapinha que segura as pastilhas no lugar e não deixa elas baterem."
+    },
+    {
+     "id": "suporte_pinca",
+     "nome": "Suporte da pinça",
+     "malhas": [
+      "r_suporte_pinca"
+     ],
+     "sai": [
+      0,
+      0,
+      -235
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "Fica preso na bengala. Tem dois pinos, e a pinça corre neles."
+    },
+    {
+     "id": "paraf_pinca",
+     "nome": "Parafusos da pinça",
+     "malhas": [
+      "r_paraf_pinca_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -275
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "aperto": "30 N.m, parafuso novo",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-55. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Prendem a pinça na bengala esquerda. O manual manda montar com parafusos novos."
+    },
+    {
+     "id": "embolo",
+     "nome": "Êmbolos da pinça",
+     "malhas": [
+      "r_embolo_pinca1",
+      "r_embolo_pinca2"
+     ],
+     "sai": [
+      0,
+      0,
+      -300
+     ],
+     "ordem": 15,
+     "qtd": 2,
+     "outros": "pistões",
+     "texto": "Dois, lado a lado e do mesmo tamanho. O manete empurra os dois juntos contra a pastilha de fora. Com risco ou ferrugem, o fluido vaza."
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Retentores de pó",
+     "malhas": [
+      "r_guarda_po_embolo1",
+      "r_guarda_po_embolo2"
+     ],
+     "sai": [
+      0,
+      0,
+      -335
+     ],
+     "ordem": 14,
+     "qtd": 2,
+     "texto": "O anel da boca do cilindro. Não deixa barro e água chegarem no êmbolo. Leva graxa de silicone na montagem."
+    },
+    {
+     "id": "vedador",
+     "nome": "Retentores do êmbolo",
+     "malhas": [
+      "r_vedador_embolo1",
+      "r_vedador_embolo2"
+     ],
+     "sai": [
+      0,
+      0,
+      -370
+     ],
+     "ordem": 13,
+     "qtd": 2,
+     "texto": "O anel de dentro do cilindro. Segura a pressão do fluido e puxa o êmbolo de volta quando você solta o freio. Desmontou, monte novos."
+    },
+    {
+     "id": "pinca",
+     "nome": "Pinça",
+     "malhas": [
+      "r_pinca_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -430
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "caliper, cáliper",
+     "texto": "O corpo com os dois cilindros. É deslizante: os êmbolos ficam de um lado só e ela corre para apertar a outra pastilha."
+    },
+    {
+     "id": "coifa_pinca",
+     "nome": "Coifas dos pinos",
+     "malhas": [
+      "r_coifa_pinca"
+     ],
+     "sai": [
+      0,
+      0,
+      -505
+     ],
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Borrachas que guardam a graxa dos pinos. Rasgou, entra barro e a pinça trava."
+    },
+    {
+     "id": "pino_pastilha",
+     "nome": "Pino das pastilhas",
+     "malhas": [
+      "r_pino_pastilha"
+     ],
+     "sai": [
+      0,
+      0,
+      -550
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa a pinça e segura as duas pastilhas. Por fora vai um bujão: na troca das pastilhas, tire o bujão e depois o pino."
+    },
+    {
+     "id": "anel_pino",
+     "nome": "Anel do pino",
+     "malhas": [
+      "r_anel_pino_pastilha"
+     ],
+     "sai": [
+      0,
+      0,
+      -482
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "texto": "Anel de borracha que veda o pino das pastilhas. Na troca, monte um novo."
+    },
+    {
+     "id": "sangrador",
+     "nome": "Sangrador",
+     "malhas": [
+      "r_sangrador"
+     ],
+     "sai": [
+      -6,
+      33.5,
+      -430
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Por ele sai o ar do sistema."
+    },
+    {
+     "id": "tampa_sangrador",
+     "nome": "Tampa do sangrador",
+     "malhas": [
+      "r_tampa_sangrador"
+     ],
+     "sai": [
+      -11,
+      61,
+      -430
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "texto": "Não deixa o barro entupir o sangrador."
+    },
+    {
+     "id": "paraf_oco",
+     "nome": "Parafuso de óleo da pinça",
+     "malhas": [
+      "r_paraf_oco_diant"
+     ],
+     "sai": [
+      -52.9,
+      -9.5,
+      -482.3
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "aperto": "34 N.m",
+     "outros": "parafuso banjo, parafuso oco",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-55. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "É furado por dentro: segura a mangueira e o fluido passa por ele."
+    },
+    {
+     "id": "arruela_oco",
+     "nome": "Arruelas de vedação",
+     "malhas": [
+      "r_arruela_oco_diant"
+     ],
+     "sai": [
+      -31.8,
+      -5.7,
+      -461.4
+     ],
+     "ordem": 7,
+     "qtd": 2,
+     "texto": "Uma de cada lado da ponta da mangueira. O manual manda usar novas sempre.",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-55"
+    },
+    {
+     "id": "flexivel",
+     "nome": "Mangueira do freio",
+     "malhas": [
+      "r_flexivel_diant",
+      "r_flexivel_ponta"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "mostra": "montado",
+     "outros": "flexível do freio",
+     "texto": "Uma só, do cilindro mestre até a pinça. Trocou, monte arruelas novas e faça a sangria.",
+     "caminho": [
+      [
+       885.1,
+       1129.7,
+       182.4
+      ],
+      [
+       928.3,
+       1157.3,
+       169.5
+      ],
+      [
+       960.2,
+       1174.9,
+       127.7
+      ],
+      [
+       984.4,
+       1193.6,
+       81.5
+      ],
+      [
+       998.2,
+       1201.5,
+       28.2
+      ],
+      [
+       1005.5,
+       1196.5,
+       -26.4
+      ],
+      [
+       1006.1,
+       1172.8,
+       -76.3
+      ],
+      [
+       1005.9,
+       1129.1,
+       -110
+      ],
+      [
+       1003.2,
+       1076.6,
+       -127.8
+      ],
+      [
+       994.2,
+       1021.9,
+       -133.1
+      ],
+      [
+       991.1,
+       966.5,
+       -134
+      ],
+      [
+       1003.1,
+       912.3,
+       -133.1
+      ],
+      [
+       1022.5,
+       860.2,
+       -130.7
+      ],
+      [
+       1043.4,
+       808.6,
+       -129.2
+      ],
+      [
+       1065.9,
+       757.8,
+       -128.1
+      ],
+      [
+       1089,
+       707.1,
+       -126.9
+      ],
+      [
+       1111,
+       656,
+       -125.4
+      ],
+      [
+       1130.3,
+       603.9,
+       -122.9
+      ],
+      [
+       1156.9,
+       555.2,
+       -120.4
+      ],
+      [
+       1179.3,
+       505.6,
+       -113.5
+      ],
+      [
+       1171.9,
+       454.3,
+       -93.7
+      ],
+      [
+       1174.7,
+       399.6,
+       -93.8
+      ],
+      [
+       1201.1,
+       350.9,
+       -91.3
+      ],
+      [
+       1217.6,
+       299.1,
+       -88.8
+      ]
+     ],
+     "raio": 5.2,
+     "liga": [
+      "mestre",
+      "pinca"
+     ]
+    },
+    {
+     "id": "presilha_mangueira",
+     "nome": "Guia da mangueira",
+     "malhas": [
+      "r_presilha_mangueira"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Prende a mangueira na bengala esquerda, para ela não pegar na roda."
+    },
+    {
+     "id": "manete",
+     "nome": "Manete do freio",
+     "malhas": [
+      "r_manete_freio",
+      "r_pivo_manete_d"
+     ],
+     "sai": {
+      "r_manete_freio": [
+       505,
+       -560,
+       -500
+      ],
+      "r_pivo_manete_d": [
+       505,
+       -515,
+       -500
+      ]
+     },
+     "ordem": 21,
+     "qtd": 1,
+     "texto": "Aciona só o freio da frente. Gira no pivô e empurra o êmbolo do cilindro mestre.",
+     "codigo": "53175-KV2-900 (confira pelo chassi)"
+    },
+    {
+     "id": "tampa_mestre",
+     "nome": "Tampa do reservatório",
+     "malhas": [
+      "r_tampa_mestre",
+      "r_paraf_mestre"
+     ],
+     "sai": {
+      "r_tampa_mestre": [
+       430,
+       -475,
+       -500
+      ],
+      "r_paraf_mestre": [
+       430,
+       -435,
+       -500
+      ]
+     },
+     "ordem": 22,
+     "qtd": 1,
+     "aperto": "1,5 N.m nos dois parafusos",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-49. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Fecha o reservatório do fluido. Não deixe o fluido cair na pintura."
+    },
+    {
+     "id": "diafragma",
+     "nome": "Diafragma e placa",
+     "malhas": [
+      "r_placa_diafragma_mestre",
+      "r_diafragma_mestre"
+     ],
+     "sai": {
+      "r_placa_diafragma_mestre": [
+       430,
+       -498,
+       -500
+      ],
+      "r_diafragma_mestre": [
+       430,
+       -522,
+       -500
+      ]
+     },
+     "ordem": 23,
+     "qtd": 1,
+     "texto": "A borracha desce junto com o fluido e não deixa entrar ar nem umidade. A placa segura ela no lugar."
+    },
+    {
+     "id": "mestre",
+     "nome": "Cilindro mestre",
+     "malhas": [
+      "r_cilindro_mestre",
+      "r_visor_mestre"
+     ],
+     "sai": [
+      430,
+      -560,
+      -500
+     ],
+     "ordem": 30,
+     "qtd": 1,
+     "dado": "DOT 4",
+     "outros": "burrinho",
+     "medida": "Fluido DOT 4",
+     "limite": "Trocar o fluido a cada 2 anos",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-20. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "O manete empurra o êmbolo aqui dentro e o fluido vai para a pinça. O visor mostra o nível: não pode ficar abaixo da marca LWR.",
+     "codigo": "45510-KRE-A71"
+    },
+    {
+     "id": "suporte_mestre",
+     "nome": "Suporte do cilindro mestre",
+     "malhas": [
+      "r_suporte_mestre",
+      "r_paraf_suporte_mestre"
+     ],
+     "sai": {
+      "r_suporte_mestre": [
+       375,
+       -560,
+       -500
+      ],
+      "r_paraf_suporte_mestre": [
+       340,
+       -560,
+       -500
+      ]
+     },
+     "ordem": 24,
+     "qtd": 1,
+     "aperto": "12 N.m, primeiro o de cima",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-54. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Abraça o guidão. A marca UP fica virada para cima."
+    },
+    {
+     "id": "coifa_mestre",
+     "nome": "Coifa do êmbolo",
+     "malhas": [
+      "r_coifa_mestre"
+     ],
+     "sai": [
+      384.8,
+      -569.5,
+      -357.3
+     ],
+     "ordem": 25,
+     "qtd": 1,
+     "texto": "Borracha da ponta. Não deixa entrar sujeira no cilindro."
+    },
+    {
+     "id": "trava_mestre",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_mestre"
+     ],
+     "sai": [
+      391.4,
+      -568.1,
+      -378.2
+     ],
+     "ordem": 26,
+     "qtd": 1,
+     "texto": "Segura o êmbolo dentro do cilindro."
+    },
+    {
+     "id": "embolo_mestre",
+     "nome": "Êmbolo do cilindro mestre",
+     "malhas": [
+      "r_embolo_mestre",
+      "r_copo_mestre"
+     ],
+     "sai": [
+      403.5,
+      -565.6,
+      -416.3
+     ],
+     "ordem": 27,
+     "qtd": 1,
+     "texto": "Com duas gaxetas de borracha. Quando elas gastam, o manete fica borrachudo ou desce até o fim."
+    },
+    {
+     "id": "mola_mestre",
+     "nome": "Mola do êmbolo",
+     "malhas": [
+      "r_mola_mestre"
+     ],
+     "sai": [
+      411.3,
+      -563.9,
+      -441
+     ],
+     "ordem": 28,
+     "qtd": 1,
+     "texto": "Devolve o êmbolo e o manete quando você solta o freio."
+    },
+    {
+     "id": "paraf_oco_mestre",
+     "nome": "Parafuso de óleo do cilindro",
+     "malhas": [
+      "r_paraf_oco_mestre",
+      "r_arruela_oco_mestre"
+     ],
+     "sai": {
+      "r_paraf_oco_mestre": [
+       448.7,
+       -556.1,
+       -559
+      ],
+      "r_arruela_oco_mestre": [
+       440.8,
+       -557.7,
+       -534.3
+      ]
+     },
+     "ordem": 29,
+     "qtd": 1,
+     "aperto": "34 N.m",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-54. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Prende a mangueira no cilindro mestre, com duas arruelas novas."
+    }
+   ]
+  },
+  {
+   "id": "freio_traseiro",
+   "nome": "Freio traseiro",
+   "resumo": "Tambor, sapatas, vareta e pedal",
+   "olha": [
+    -0.75,
+    0.28,
+    0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "pedal",
+     "nome": "Pedal do freio",
+     "malhas": [
+      "r_pedal_freio"
+     ],
+     "sai": [
+      0,
+      0,
+      520
+     ],
+     "ordem": 23,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "texto": "Aciona só o freio de trás. Esta moto não tem freio combinado."
+    },
+    {
+     "id": "trava_pedal",
+     "nome": "Arruela do pedal",
+     "malhas": [
+      "r_trava_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      580
+     ],
+     "ordem": 1,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "texto": "Fica na ponta do eixo e segura o pedal."
+    },
+    {
+     "id": "mola_pedal",
+     "nome": "Mola do pedal",
+     "malhas": [
+      "r_mola_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Puxa o pedal de volta para cima."
+    },
+    {
+     "id": "eixo_pedal",
+     "nome": "Eixo do pedal",
+     "malhas": [
+      "r_eixo_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 24,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "O pedal gira nele. Leva graxa."
+    },
+    {
+     "id": "vareta",
+     "nome": "Vareta do freio",
+     "malhas": [
+      "r_vareta"
+     ],
+     "sai": [
+      0,
+      -70,
+      520
+     ],
+     "ordem": 8,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "outros": "tirante do freio",
+     "texto": "Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular."
+    },
+    {
+     "id": "cupilha_vareta",
+     "nome": "Cupilha da vareta",
+     "malhas": [
+      "r_cupilha_vareta"
+     ],
+     "sai": [
+      0,
+      -70,
+      560
+     ],
+     "ordem": 2,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "texto": "Prende a vareta no pedal. É nova a cada montagem."
+    },
+    {
+     "id": "mola_vareta",
+     "nome": "Mola da vareta",
+     "malhas": [
+      "r_mola_vareta"
+     ],
+     "sai": [
+      0,
+      -70,
+      520
+     ],
+     "ordem": 7,
+     "grupo": "No pedal",
+     "qtd": 1,
+     "texto": "Empurra o braço de volta quando você solta o pedal."
+    },
+    {
+     "id": "porca_regulagem",
+     "nome": "Porca de regulagem",
+     "malhas": [
+      "r_porca_regulagem_tras"
+     ],
+     "sai": [
+      -55,
+      0,
+      520
+     ],
+     "ordem": 3,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "texto": "Regula a folga do pedal. Apertar diminui a folga. O recorte dela tem de ficar bem assentado no pino do braço. Depois, confira a luz do freio."
+    },
+    {
+     "id": "pino_conexao",
+     "nome": "Pino do braço",
+     "malhas": [
+      "r_pino_conexao_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      520
+     ],
+     "ordem": 4,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "texto": "Fica na ponta do braço. A vareta passa por dentro dele."
+    },
+    {
+     "id": "sapatas",
+     "nome": "Sapatas de freio",
+     "malhas": [
+      "r_sapata1_tras",
+      "r_lona1_tras",
+      "r_sapata2_tras",
+      "r_lona2_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      170
+     ],
+     "ordem": 20,
+     "grupo": "Na roda",
+     "qtd": 2,
+     "outros": "patins, lonas de freio",
+     "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. Troque sempre as duas.",
+     "limite": "Seta do braço na marca do espelho, com o freio apertado",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 62",
+     "codigo": "H0643-GCE-900"
+    },
+    {
+     "id": "molas_sapata",
+     "nome": "Molas das sapatas",
+     "malhas": [
+      "r_molas_sapata_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      215
+     ],
+     "ordem": 19,
+     "grupo": "Na roda",
+     "qtd": 2,
+     "texto": "Fecham as sapatas quando você solta o freio. Mola fraca deixa a lona raspando no tambor."
+    },
+    {
+     "id": "came",
+     "nome": "Came do freio",
+     "malhas": [
+      "r_came_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      265
+     ],
+     "ordem": 18,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "outros": "excêntrico, eixo do came",
+     "texto": "Eixo de ponta achatada. Quando o braço gira, ele abre as duas sapatas. Leva pouca graxa: se sobrar, ela suja a lona."
+    },
+    {
+     "id": "espelho",
+     "nome": "Espelho do freio",
+     "malhas": [
+      "r_espelho_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 17,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "outros": "flange, prato do freio",
+     "texto": "Tampa que segura as sapatas e o came. Não gira: a ranhura dele encaixa no ressalto da balança. Na montagem, confira esse encaixe."
+    },
+    {
+     "id": "feltro",
+     "nome": "Vedação de feltro",
+     "malhas": [
+      "r_feltro_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      372
+     ],
+     "ordem": 16,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "texto": "Não deixa a poeira entrar no came."
+    },
+    {
+     "id": "placa_indicadora",
+     "nome": "Placa indicadora de desgaste",
+     "malhas": [
+      "r_placa_indicadora_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      414
+     ],
+     "ordem": 14,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "outros": "seta do desgaste",
+     "texto": "Gira junto com o came. A seta dela mostra por fora quanto a lona já gastou. Na montagem, o dente mais largo entra na ranhura mais larga do came."
+    },
+    {
+     "id": "braco",
+     "nome": "Braço do freio",
+     "malhas": [
+      "r_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      440
+     ],
+     "ordem": 13,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "texto": "A vareta puxa a ponta dele, e ele gira o came. Encaixa no came pelas marcas: montado fora, o freio fica fraco."
+    },
+    {
+     "id": "paraf_braco",
+     "nome": "Parafuso do braço",
+     "malhas": [
+      "r_paraf_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      478
+     ],
+     "ordem": 1,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "texto": "Aperta o braço no came, com uma porca do outro lado."
+    },
+    {
+     "id": "tambor",
+     "nome": "Tambor de freio",
+     "malhas": [
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      85
+     ],
+     "ordem": 21,
+     "grupo": "Na roda",
+     "qtd": 1,
+     "texto": "O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver.",
+     "dado": "110 mm",
+     "medida": "De 110,0 a 110,2 mm por dentro",
+     "limite": "111,0 mm por dentro",
+     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 14-3. Valor do manual da Bros 150 de 2009 a 2011; confira o da sua moto."
+    },
+    {
+     "id": "interruptor",
+     "nome": "Interruptor da luz do freio",
+     "malhas": [
+      "r_interruptor_freio",
+      "r_mola_interruptor"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "mostra": "montado",
+     "outros": "cebolinha",
+     "texto": "Acende a luz do freio quando o pedal desce.",
+     "grupo": "No pedal"
+    }
+   ]
+  },
+  {
+   "id": "relacao",
+   "nome": "Relação",
+   "resumo": "Corrente, coroa de 48 e pinhão de 16 dentes",
+   "olha": [
+    -0.42,
+    0.2,
+    -1
+   ],
+   "pecas": [
+    {
+     "id": "corrente",
+     "nome": "Corrente",
+     "malhas": [
+      "r_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "dado": "428, 128 elos",
+     "medida": "Passo 428; folga de 20 a 30 mm",
+     "limite": "Não rode com folga acima de 60 mm",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 64. Número de elos: Manual do proprietário Honda NXR 160 Bros 2018, página 111. Valor do manual de 2018; confira o do ano da moto.",
+     "texto": "Leva a força do motor para a roda. Lubrifique a cada 1.000 km.",
+     "codigo": "H0640-KRE-G00 (kit)"
+    },
+    {
+     "id": "emenda",
+     "nome": "Emenda da corrente",
+     "malhas": [
+      "r_emenda_corrente"
+     ],
+     "sai": [
+      0,
+      -55,
+      -55
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "texto": "O elo que fecha a corrente. A Honda manda rebitar, com elo e placa novos. Não use emenda com presilha.",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-18 e 2-19"
+    },
+    {
+     "id": "pinhao",
+     "nome": "Pinhão",
+     "malhas": [
+      "r_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "dado": "16 dentes",
+     "medida": "16 dentes",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2018, página 111. Valor do manual de 2018; confira o do ano da moto.",
+     "limite": "Dente gasto ou quebrado",
+     "texto": "Gira no eixo do câmbio e puxa a corrente. A coroa dá uma volta a cada três do pinhão.",
+     "codigo": "H0640-KRE-G00 (kit)"
+    },
+    {
+     "id": "placa_pinhao",
+     "nome": "Trava do pinhão",
+     "malhas": [
+      "r_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -165
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Encaixa no eixo estriado e não deixa o pinhão sair."
+    },
+    {
+     "id": "paraf_placa",
+     "nome": "Parafusos da trava",
+     "malhas": [
+      "r_paraf_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -205
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "aperto": "12 N.m",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-41. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Prendem a trava no pinhão."
+    },
+    {
+     "id": "coroa",
+     "nome": "Coroa",
+     "malhas": [
+      "r_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "dado": "48 dentes",
+     "medida": "48 dentes; relação final 3,000",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2018, página 111. Valor do manual de 2018; confira o do ano da moto.",
+     "limite": "Dente gasto ou quebrado",
+     "texto": "Presa direto no cubo da roda de trás, sem borrachas. Troque sempre junto com a corrente e o pinhão.",
+     "codigo": "H0640-KRE-G00 (kit)"
+    },
+    {
+     "id": "paraf_coroa",
+     "nome": "Parafusos e porcas da coroa",
+     "malhas": [
+      "r_paraf_coroa",
+      "r_porca_coroa"
+     ],
+     "sai": {
+      "r_paraf_coroa": [
+       0,
+       0,
+       -190
+      ],
+      "r_porca_coroa": [
+       0,
+       0,
+       -40
+      ]
+     },
+     "ordem": 7,
+     "qtd": 6,
+     "aperto": "32 N.m nas porcas",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "As porcas são autotravantes, por dentro do cubo."
+    },
+    {
+     "id": "capa",
+     "nome": "Capa da corrente",
+     "malhas": [
+      "r_capa_corrente",
+      "r_paraf_capa_corrente"
+     ],
+     "sai": {
+      "r_capa_corrente": [
+       0,
+       130,
+       -60
+      ],
+      "r_paraf_capa_corrente": [
+       0,
+       130,
+       -105
+      ]
+     },
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Plástico que cobre a corrente por cima e protege o garupa.",
+     "codigo": "40510-MCG-000"
+    },
+    {
+     "id": "guia",
+     "nome": "Guia da corrente",
+     "malhas": [
+      "r_guia_corrente",
+      "r_paraf_guia_corrente"
+     ],
+     "sai": {
+      "r_guia_corrente": [
+       0,
+       -120,
+       -40
+      ],
+      "r_paraf_guia_corrente": [
+       0,
+       -120,
+       -85
+      ]
+     },
+     "ordem": 3,
+     "qtd": 1,
+     "texto": "Não deixa a corrente sair da coroa por baixo."
+    },
+    {
+     "id": "deslizador",
+     "nome": "Deslizador",
+     "malhas": [
+      "r_deslizador",
+      "r_paraf_deslizador"
+     ],
+     "sai": {
+      "r_deslizador": [
+       0,
+       35,
+       -120
+      ],
+      "r_paraf_deslizador": [
+       0,
+       35,
+       -155
+      ]
+     },
+     "ordem": 4,
+     "qtd": 1,
+     "limite": "Ranhura de limite",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2018, página 70",
+     "texto": "A corrente raspa nele, e não na balança. Gastou até a ranhura, troque."
+    },
+    {
+     "id": "rolete",
+     "nome": "Rolete da corrente",
+     "malhas": [
+      "r_rolete",
+      "r_paraf_rolete"
+     ],
+     "sai": {
+      "r_rolete": [
+       0,
+       -95,
+       -40
+      ],
+      "r_paraf_rolete": [
+       0,
+       -95,
+       -95
+      ]
+     },
+     "ordem": 5,
+     "qtd": 1,
+     "texto": "Rodinha que apoia a corrente quando a suspensão trabalha."
+    }
+   ]
+  },
+  {
+   "id": "direcao",
+   "nome": "Direção",
+   "resumo": "Caixa de direção, guarda-pós e mesas",
+   "olha": [
+    0.55,
+    0.2,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "bujao",
+     "nome": "Bujão da coluna",
+     "malhas": [
+      "r_bujao_coluna"
+     ],
+     "sai": [
+      -179.7,
+      362.9,
+      0
+     ],
+     "ordem": 1,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Tampa de plástico que fecha a coluna em cima."
+    },
+    {
+     "id": "porca",
+     "nome": "Porca da coluna",
+     "malhas": [
+      "r_porca_coluna",
+      "r_arruela_coluna"
+     ],
+     "sai": {
+      "r_porca_coluna": [
+       -157.5,
+       318.1,
+       0
+      ],
+      "r_arruela_coluna": [
+       -137.6,
+       277.8,
+       0
+      ]
+     },
+     "ordem": 2,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "aperto": "103 N.m, depois de montar as bengalas",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Prende a mesa superior na coluna, com uma arruela embaixo."
+    },
+    {
+     "id": "mesa_cima",
+     "nome": "Mesa superior",
+     "malhas": [
+      "r_mesa_cima",
+      "r_paraf_mesa_cima"
+     ],
+     "sai": {
+      "r_mesa_cima": [
+       -99.8,
+       201.6,
+       0
+      ],
+      "r_paraf_mesa_cima": [
+       -59.5,
+       221.6,
+       0
+      ]
+     },
+     "ordem": 3,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "aperto": "22 N.m nos parafusos das bengalas",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-44. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Segura as bengalas em cima, o guidão e a chave de ignição."
+    },
+    {
+     "id": "porca_ajuste",
+     "nome": "Porca de ajuste",
+     "malhas": [
+      "r_porca_ajuste"
+     ],
+     "sai": [
+      -82.1,
+      165.8,
+      0
+     ],
+     "ordem": 4,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "outros": "contraporca da coluna",
+     "aperto": "27 N.m, soltar, 2,5 N.m e voltar cerca de 45°",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Regula a folga da caixa de direção. Entre um aperto e outro, vire a coluna de batente a batente várias vezes para assentar as esferas. Apertada demais, a direção fica dura."
+    },
+    {
+     "id": "guarda_po_cima",
+     "nome": "Guarda-pó da direção, de cima",
+     "malhas": [
+      "r_guarda_po_direcao_cima",
+      "r_chapa_po_direcao_cima"
+     ],
+     "sai": [
+      -68.8,
+      138.9,
+      0
+     ],
+     "ordem": 5,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "outros": "retentor de pó",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Não deixa a água e a poeira chegarem nas esferas. É novo na montagem, com graxa no lábio."
+    },
+    {
+     "id": "pista_coluna_cima",
+     "nome": "Pista da coluna, de cima",
+     "malhas": [
+      "r_pista_coluna_cima"
+     ],
+     "sai": [
+      -56.8,
+      114.7,
+      0
+     ],
+     "ordem": 6,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "outros": "pista cônica superior",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Gira junto com a coluna, apoiada nas esferas. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "codigo": "H5321-KRE-B00 (jogo)"
+    },
+    {
+     "id": "esferas_cima",
+     "nome": "Esferas de cima",
+     "malhas": [
+      "r_esferas_cima",
+      "r_esfera_marca_cima",
+      "r_gaiola_direcao_cima"
+     ],
+     "sai": [
+      -43.5,
+      87.8,
+      0
+     ],
+     "ordem": 7,
+     "grupo": "Em cima",
+     "outros": "bolinhas, gaiola de esferas",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Ficam presas numa gaiola e rolam entre as duas pistas, para a direção virar macia. Levam de 3 a 5 g de graxa. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "codigo": "H5321-KRE-B00 (jogo)"
+    },
+    {
+     "id": "pista_quadro_cima",
+     "nome": "Pista do quadro, de cima",
+     "malhas": [
+      "r_pista_quadro_cima"
+     ],
+     "sai": [
+      -27.5,
+      55.6,
+      0
+     ],
+     "ordem": 8,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "outros": "pista externa superior",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Fica presa na boca do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "codigo": "H5321-KRE-B00 (jogo)"
+    },
+    {
+     "id": "caixa_quadro",
+     "nome": "Tubo da direção",
+     "malhas": [
+      "r_caixa_quadro"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "grupo": "Em cima",
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Faz parte do quadro. As duas pistas de fora entram nele, uma em cada boca. A chapa da frente é o batente, que limita o quanto o guidão vira."
+    },
+    {
+     "id": "pista_quadro_baixo",
+     "nome": "Pista do quadro, de baixo",
+     "malhas": [
+      "r_pista_quadro_baixo"
+     ],
+     "sai": [
+      22.2,
+      -44.8,
+      0
+     ],
+     "ordem": 10,
+     "grupo": "Embaixo",
+     "qtd": 1,
+     "outros": "pista externa inferior",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "codigo": "H5321-KRE-B00 (jogo)"
+    },
+    {
+     "id": "esferas_baixo",
+     "nome": "Esferas de baixo",
+     "malhas": [
+      "r_esferas_baixo",
+      "r_esfera_marca_baixo",
+      "r_gaiola_direcao_baixo"
+     ],
+     "sai": [
+      37.3,
+      -75.3,
+      0
+     ],
+     "ordem": 11,
+     "grupo": "Embaixo",
+     "outros": "bolinhas, gaiola de esferas",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Ficam presas numa gaiola e aguentam o peso da frente e as pancadas da roda. Levam de 3 a 5 g de graxa. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "codigo": "H5321-KRE-B00 (jogo)"
+    },
+    {
+     "id": "pista_coluna_baixo",
+     "nome": "Pista da coluna, de baixo",
+     "malhas": [
+      "r_pista_coluna_baixo"
+     ],
+     "sai": [
+      49.7,
+      -100.4,
+      0
+     ],
+     "ordem": 12,
+     "grupo": "Embaixo",
+     "qtd": 1,
+     "outros": "pista cônica inferior",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Entra prensada na coluna e gira com ela. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "codigo": "H5321-KRE-B00 (jogo)"
+    },
+    {
+     "id": "guarda_po_baixo",
+     "nome": "Guarda-pó da direção, de baixo",
+     "malhas": [
+      "r_guarda_po_direcao_baixo",
+      "r_chapa_po_direcao_baixo"
+     ],
+     "sai": [
+      61.2,
+      -123.7,
+      0
+     ],
+     "ordem": 13,
+     "grupo": "Embaixo",
+     "qtd": 1,
+     "outros": "retentor de pó",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23",
+     "texto": "Fica entre a pista e a mesa de baixo, onde a roda joga água e barro. É novo na montagem, com graxa no lábio.",
+     "codigo": "53214-KA4-701"
+    },
+    {
+     "id": "mesa_baixo",
+     "nome": "Mesa inferior com a coluna",
+     "malhas": [
+      "r_mesa_baixo",
+      "r_coluna_direcao",
+      "r_paraf_mesa_baixo"
+     ],
+     "sai": {
+      "r_mesa_baixo": [
+       110.9,
+       -224,
+       0
+      ],
+      "r_coluna_direcao": [
+       110.9,
+       -224,
+       0
+      ],
+      "r_paraf_mesa_baixo": [
+       151.3,
+       -204.1,
+       0
+      ]
+     },
+     "ordem": 14,
+     "grupo": "Embaixo",
+     "qtd": 1,
+     "aperto": "32 N.m nos parafusos das bengalas",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-44. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "A coluna gira dentro do tubo do quadro. Em batida de frente, confira se entortou."
+    }
+   ]
+  },
+  {
+   "id": "suspensao_dianteira",
+   "nome": "Suspensão dianteira",
+   "resumo": "Bengalas por dentro, molas e retentores",
+   "olha": [
+    -0.5,
+    0.14,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "bujao",
+     "nome": "Bujão de cima",
+     "malhas": [
+      "r_bujao_bengala_d",
+      "r_anel_bujao_d"
+     ],
+     "sai": {
+      "r_bujao_bengala_d": [
+       65.3,
+       116,
+       0
+      ],
+      "r_anel_bujao_d": [
+       78.6,
+       89.1,
+       0
+      ]
+     },
+     "ordem": 1,
+     "qtd": 2,
+     "aperto": "22 N.m",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem."
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola_bengala_d"
+     ],
+     "sai": [
+      277.8,
+      137.6,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "texto": "Segura o peso e devolve a frente. Mola cansada deixa a frente baixa e mole. Troque as duas."
+    },
+    {
+     "id": "tubo",
+     "nome": "Tubo interno",
+     "malhas": [
+      "r_tubo_bengala_d"
+     ],
+     "sai": [
+      98.6,
+      48.8,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 2,
+     "outros": "cilindro interno, cromado",
+     "texto": "A barra cromada que corre dentro da canela. Risco no cromado corta o retentor, e batida entorta ela.",
+     "codigo": "51410-KRE-851"
+    },
+    {
+     "id": "pistao",
+     "nome": "Haste com pistão",
+     "malhas": [
+      "r_pistao_bengala_d",
+      "r_anel_pistao_bengala_d"
+     ],
+     "sai": {
+      "r_pistao_bengala_d": [
+       188.2,
+       93.2,
+       0
+      ],
+      "r_anel_pistao_bengala_d": [
+       174,
+       121.9,
+       0
+      ]
+     },
+     "ordem": 7,
+     "qtd": 2,
+     "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola."
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno",
+     "malhas": [
+      "r_mola_retorno_d"
+     ],
+     "sai": [
+      303.6,
+      -139.8,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 2,
+     "texto": "Amortece o fim do curso quando a roda desce de uma vez."
+    },
+    {
+     "id": "trava_oleo",
+     "nome": "Trava do óleo",
+     "malhas": [
+      "r_trava_oleo_d"
+     ],
+     "sai": [
+      254.8,
+      -41.2,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "No fim do curso ela prende um pouco de óleo, e a bengala não bate seco."
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Guarda-pó da bengala",
+     "malhas": [
+      "r_guarda_po_d"
+     ],
+     "sai": [
+      -82.1,
+      165.8,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "outros": "retentor de pó",
+     "texto": "Não deixa a poeira chegar no retentor da bengala. O código é do jogo com o retentor.",
+     "codigo": "51490-KRM-852"
+    },
+    {
+     "id": "trava",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_retentor_d"
+     ],
+     "sai": [
+      -66.6,
+      134.4,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Prende o retentor no lugar."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de óleo",
+     "malhas": [
+      "r_retentor_d"
+     ],
+     "sai": [
+      -51,
+      103.1,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando.",
+     "codigo": "51490-KRM-852"
+    },
+    {
+     "id": "arruela",
+     "nome": "Arruela de apoio",
+     "malhas": [
+      "r_arruela_retentor_d"
+     ],
+     "sai": [
+      -35.5,
+      71.7,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 2,
+     "texto": "Fica embaixo do retentor e apoia ele por igual."
+    },
+    {
+     "id": "canela",
+     "nome": "Canela",
+     "malhas": [
+      "r_canela_d"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 2,
+     "outros": "cilindro externo, copo",
+     "texto": "A parte de baixo, onde vai o eixo da roda. A outra bengala é igual e fica montada, para comparar."
+    },
+    {
+     "id": "paraf_fundo",
+     "nome": "Parafuso do fundo",
+     "malhas": [
+      "r_paraf_fundo_bengala_d",
+      "r_arruela_fundo_bengala_d"
+     ],
+     "sai": {
+      "r_paraf_fundo_bengala_d": [
+       37.7,
+       -76.2,
+       0
+      ],
+      "r_arruela_fundo_bengala_d": [
+       20,
+       -40.3,
+       0
+      ]
+     },
+     "ordem": 11,
+     "qtd": 2,
+     "aperto": "20 N.m, com trava química",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem."
+    }
+   ]
+  },
+  {
+   "id": "suspensao_traseira",
+   "nome": "Suspensão traseira",
+   "resumo": "Balança e amortecedor",
+   "olha": [
+    0.55,
+    0.5,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "amortecedor",
+     "nome": "Amortecedor",
+     "malhas": [
+      "r_amortecedor",
+      "r_haste_amortecedor",
+      "r_embolo_amortecedor",
+      "r_amortecedor_corpo",
+      "r_mola",
+      "r_coxim_amortecedor"
+     ],
+     "sai": [
+      71.8,
+      218.5,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "outros": "monoamortecedor, monochoque",
+     "dado": "150 mm na roda",
+     "medida": "Curso da roda de 150 mm",
+     "fonte": "Ficha técnica da Honda de 2014",
+     "texto": "A mola segura o peso, e o óleo de dentro freia o movimento. É vendido montado. Se vazar óleo ou a traseira ficar balançando, troque."
+    },
+    {
+     "id": "paraf_cima",
+     "nome": "Parafuso de cima",
+     "malhas": [
+      "r_paraf_amort_cima"
+     ],
+     "sai": [
+      71.8,
+      218.5,
+      95
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "aperto": "44 N.m, parafuso novo",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Prende o amortecedor no chassi."
+    },
+    {
+     "id": "paraf_baixo",
+     "nome": "Parafuso de baixo",
+     "malhas": [
+      "r_paraf_amort_baixo"
+     ],
+     "sai": [
+      0,
+      80,
+      130
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "aperto": "44 N.m",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Prende o amortecedor na balança."
+    },
+    {
+     "id": "bucha_amortecedor",
+     "nome": "Rolamento de baixo do amortecedor",
+     "malhas": [
+      "r_rolamento_amortecedor",
+      "r_vedador_amortecedor1",
+      "r_vedador_amortecedor2"
+     ],
+     "sai": {
+      "r_rolamento_amortecedor": [
+       71.8,
+       218.5,
+       62
+      ],
+      "r_vedador_amortecedor1": [
+       71.8,
+       218.5,
+       85
+      ],
+      "r_vedador_amortecedor2": [
+       71.8,
+       218.5,
+       -40
+      ]
+     },
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Rolamento de agulhas com um vedador de cada lado. Com folga, a traseira bate."
+    },
+    {
+     "id": "porca_balanca",
+     "nome": "Porca do eixo da balança",
+     "malhas": [
+      "r_porca_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      300
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "aperto": "88 N.m",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-15. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Porca com trava, no lado direito."
+    },
+    {
+     "id": "eixo_balanca",
+     "nome": "Eixo da balança",
+     "malhas": [
+      "r_eixo_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "texto": "A balança sobe e desce girando nele."
+    },
+    {
+     "id": "bucha_balanca",
+     "nome": "Bucha da balança",
+     "malhas": [
+      "r_bucha_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      245
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "outros": "tubo interno",
+     "texto": "O tubo onde os rolamentos trabalham."
+    },
+    {
+     "id": "vedador_balanca",
+     "nome": "Vedadores da balança",
+     "malhas": [
+      "r_vedador_balanca_d",
+      "r_vedador_balanca_e"
+     ],
+     "sai": {
+      "r_vedador_balanca_d": [
+       0,
+       0,
+       60
+      ],
+      "r_vedador_balanca_e": [
+       0,
+       0,
+       -75
+      ]
+     },
+     "ordem": 8,
+     "qtd": 2,
+     "texto": "Não deixam entrar barro nos rolamentos."
+    },
+    {
+     "id": "rolamento_balanca",
+     "nome": "Rolamentos da balança",
+     "malhas": [
+      "r_rolamento_balanca_d",
+      "r_rolamento_balanca_e"
+     ],
+     "sai": {
+      "r_rolamento_balanca_d": [
+       0,
+       0,
+       42
+      ],
+      "r_rolamento_balanca_e": [
+       0,
+       0,
+       -45
+      ]
+     },
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "De agulhas. Folga aqui faz a traseira balançar."
+    },
+    {
+     "id": "esticador",
+     "nome": "Esticadores da corrente",
+     "malhas": [
+      "r_esticador_d",
+      "r_esticador_e",
+      "r_porca_esticador_d",
+      "r_porca_esticador_e"
+     ],
+     "sai": {
+      "r_esticador_d": [
+       -123,
+       -22.1,
+       0
+      ],
+      "r_esticador_e": [
+       -123,
+       -22.1,
+       0
+      ],
+      "r_porca_esticador_d": [
+       -211.6,
+       -38.1,
+       0
+      ],
+      "r_porca_esticador_e": [
+       -211.6,
+       -38.1,
+       0
+      ]
+     },
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Puxam o eixo para trás e regulam a folga da corrente. Deixe os dois lados iguais."
+    },
+    {
+     "id": "tampa_balanca",
+     "nome": "Tampas da ponta",
+     "malhas": [
+      "r_tampa_balanca_d",
+      "r_tampa_balanca_e"
+     ],
+     "sai": [
+      -167.3,
+      -30.1,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 2,
+     "texto": "Fecham a ponta dos braços."
+    },
+    {
+     "id": "balanca",
+     "nome": "Balança",
+     "malhas": [
+      "r_balanca",
+      "r_balanca_rasgo"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "braço oscilante, garfo traseiro",
+     "texto": "O braço que segura a roda de trás. Em batida, confira se a roda ficou alinhada. Nas fotos de 2015 desta versão ela é prata, como aqui."
+    }
+   ]
+  },
+  {
+   "id": "roda_dianteira",
+   "nome": "Roda dianteira",
+   "resumo": "Pneu, câmara, aro, raios, cubo e rolamentos",
+   "olha": [
+    0.8,
+    0.2,
+    0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "dado": "44 N.m",
+     "aperto": "44 N.m",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2017, página 74",
+     "texto": "No lado esquerdo."
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_diant"
+     ],
+     "sai": [
+      0,
+      -190,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "limite": "Empeno de 0,2 mm",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Entra pelo lado direito e atravessa as duas bengalas.",
+     "codigo": "44301-KRE-900"
+    },
+    {
+     "id": "bucha",
+     "nome": "Buchas laterais",
+     "malhas": [
+      "r_bucha_diant_d",
+      "r_bucha_diant_e"
+     ],
+     "sai": {
+      "r_bucha_diant_d": [
+       0,
+       0,
+       150
+      ],
+      "r_bucha_diant_e": [
+       0,
+       0,
+       -240
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, uma de cada lado, e mantêm a roda no meio.",
+     "codigo": "44312-KRE-920 (esquerda, 2016 e 2017)"
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentores",
+     "malhas": [
+      "r_retentor_diant_d",
+      "r_retentor_diant_e"
+     ],
+     "sai": {
+      "r_retentor_diant_d": [
+       0,
+       0,
+       110
+      ],
+      "r_retentor_diant_e": [
+       0,
+       0,
+       -175
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Não deixam água e barro entrarem nos rolamentos."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
+     "malhas": [
+      "r_rolamento_diant_d",
+      "r_rolamento_tampa_d"
+     ],
+     "sai": [
+      0,
+      0,
+      125
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "6301",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "texto": "No lado direito do cubo da roda. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6301",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "texto": "No lado esquerdo do cubo da roda. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_diant"
+     ],
+     "sai": [
+      0,
+      150,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os dois rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_diant",
+      "r_faixa_pneu_diant_d",
+      "r_faixa_pneu_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      1400
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "90/90-19",
+     "medida": "90/90-19M/C 52P",
+     "limite": "Indicador de desgaste (TWI) aparecendo",
+     "fonte": "Ficha técnica da Honda de 2014; desgaste: manual do proprietário Honda NXR 160 Bros 2015, página 49",
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Trocou o pneu, troque a câmara."
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_diant",
+      "r_valvula_tampa"
+     ],
+     "sai": [
+      0,
+      0,
+      950
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "medida": "Pressão, pneu frio: 150 kPa (22 psi)",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Segura o ar. Câmara velha não deve ir em pneu novo."
+    },
+    {
+     "id": "fita",
+     "nome": "Fita do aro",
+     "malhas": [
+      "r_fita_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      740
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Protege a câmara das pontas dos raios."
+    },
+    {
+     "id": "aro",
+     "nome": "Aro",
+     "malhas": [
+      "r_aro_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "dado": "19 pol.",
+     "limite": "Empeno de 1,0 mm, para o lado e para cima",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Só o aro, sem raios e sem cubo.",
+     "codigo": "44701-KRE-920"
+    },
+    {
+     "id": "raios",
+     "nome": "Raios e niples",
+     "malhas": [
+      "r_raios_fora",
+      "r_niples_fora",
+      "r_raios_dentro",
+      "r_niples_dentro"
+     ],
+     "sai": [
+      0,
+      0,
+      290
+     ],
+     "ordem": 11,
+     "qtd": 36,
+     "aperto": "3,7 N.m, em duas ou três etapas",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-45. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Raio solto ou torto deixa a roda balançando. Confira a cada 12.000 km."
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo",
+     "malhas": [
+      "r_cubo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "No meio da roda. Os raios e o disco prendem nele, e os rolamentos entram um de cada lado.",
+     "codigo": "44635-KRE-G00"
+    }
+   ]
+  },
+  {
+   "id": "roda_traseira",
+   "nome": "Roda traseira",
+   "resumo": "Pneu, câmara, aro, raios, cubo e rolamentos",
+   "olha": [
+    -0.8,
+    0.2,
+    -0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_tras",
+      "r_arruela_eixo_tras"
+     ],
+     "sai": {
+      "r_porca_eixo_tras": [
+       0,
+       0,
+       360
+      ],
+      "r_arruela_eixo_tras": [
+       0,
+       0,
+       320
+      ]
+     },
+     "ordem": 1,
+     "qtd": 1,
+     "dado": "93 N.m",
+     "aperto": "93 N.m",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 65",
+     "texto": "No lado direito, com a arruela que encosta na balança."
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_tras"
+     ],
+     "sai": [
+      0,
+      -190,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "limite": "Empeno de 0,2 mm",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Entra pelo lado esquerdo e atravessa a balança, os esticadores e o cubo."
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_colar_tras_d",
+      "r_colar_tras_e"
+     ],
+     "sai": {
+      "r_colar_tras_d": [
+       0,
+       0,
+       260
+      ],
+      "r_colar_tras_e": [
+       0,
+       0,
+       -160
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de pó",
+     "malhas": [
+      "r_retentor_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -115
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "No lado da coroa. Não deixa água e barro entrarem no rolamento."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito",
+     "malhas": [
+      "r_rolamento_tras_d",
+      "r_rolamento_tras_tampa_d"
+     ],
+     "sai": [
+      0,
+      0,
+      130
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "dado": "6203",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "texto": "No lado direito do cubo, perto do tambor de freio. Confira a medida gravada no rolamento velho antes de comprar. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6203, 17 x 40 x 12 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
+      "r_rolamento_tras_e",
+      "r_rolamento_tras_tampa_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -85
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "dado": "6303",
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "texto": "No lado esquerdo do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "medida": "6303, 17 x 47 x 14 mm (furo, fora, largura)"
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_tras"
+     ],
+     "sai": [
+      0,
+      150,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os dois rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_tras",
+      "r_faixa_pneu_tras_d",
+      "r_faixa_pneu_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -1400
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "dado": "110/90-17",
+     "medida": "110/90-17M/C 60P",
+     "limite": "Indicador de desgaste (TWI) aparecendo",
+     "fonte": "Ficha técnica da Honda de 2014; desgaste: manual do proprietário Honda NXR 160 Bros 2015, página 49",
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Trocou o pneu, troque a câmara."
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_tras",
+      "r_valvula_tampa_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -950
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "medida": "Pressão, pneu frio: 150 kPa (22 psi) sozinho e 200 kPa (29 psi) com garupa",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Segura o ar. Câmara velha não deve ir em pneu novo."
+    },
+    {
+     "id": "fita",
+     "nome": "Fita do aro",
+     "malhas": [
+      "r_fita_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -740
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Protege a câmara das pontas dos raios."
+    },
+    {
+     "id": "aro",
+     "nome": "Aro",
+     "malhas": [
+      "r_aro_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -560
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "dado": "17 pol.",
+     "limite": "Empeno de 1,0 mm, para o lado e para cima",
+     "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "texto": "Só o aro, sem raios e sem cubo."
+    },
+    {
+     "id": "raios",
+     "nome": "Raios e niples",
+     "malhas": [
+      "r_raios_tras",
+      "r_niples_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -290
+     ],
+     "ordem": 11,
+     "qtd": 36,
+     "aperto": "3,7 N.m, em duas ou três etapas",
+     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-45. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "texto": "Raio solto ou torto deixa a roda balançando. Confira a cada 12.000 km."
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo com tambor",
+     "malhas": [
+      "r_cubo_tras",
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "No meio da roda. A coroa prende no lado esquerdo, e o tambor de freio fica no direito.",
+     "codigo": "H4260-KPS-900"
+    }
+   ]
+  }
+ ],
+ "movimento": {
+  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos do manete, do pedal, do cabo, dos êmbolos, da vareta e do amortecedor são aproximados: não escrever número na tela. curso_tela = quanto mexer sem uma peça entrar na outra (mm na bengala, graus na balança). sentido -1 = em volta de z, no sentido do relógio visto do lado direito. A vareta e as peças do freio de trás vão junto com a balança. Freio da frente a disco, uma mangueira só. Sem freio combinado: o pedal só puxa a vareta do tambor.",
+  "rodas": {
+   "d": [
+    1356,
+    321
+   ],
+   "t": [
+    0,
+    310
+   ]
+  },
+  "pinhao": {
+   "centro": [
+    598.6,
+    405.7
+   ],
+   "dentes": 16
+  },
+  "coroa": {
+   "centro": [
+    0,
+    310
+   ],
+   "dentes": 48
+  },
+  "corrente": {
+   "passo": 12.7,
+   "elos": 128,
+   "z": -60
+  },
+  "grupos": {
+   "gira_diant": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
+    "r_aro_diant",
+    "r_raios_fora",
+    "r_niples_fora",
+    "r_raios_dentro",
+    "r_niples_dentro",
+    "r_cubo_diant",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_camara_diant",
+    "r_valvula_tampa",
+    "r_fita_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e"
+   ],
+   "gira_tras": [
+    "r_coroa",
+    "r_paraf_coroa",
+    "r_porca_coroa",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_e",
+    "r_aro_tras",
+    "r_raios_tras",
+    "r_niples_tras",
+    "r_cubo_tras",
+    "r_retentor_tras_e",
+    "r_espacador_tras",
+    "r_camara_tras",
+    "r_valvula_tampa_tras",
+    "r_fita_tras",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_tambor_tras"
+   ],
+   "gira_pinhao": [
+    "r_pinhao",
+    "r_placa_pinhao",
+    "r_paraf_placa_pinhao"
+   ],
+   "sobe_diant": [
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
+    "r_aro_diant",
+    "r_raios_fora",
+    "r_niples_fora",
+    "r_raios_dentro",
+    "r_niples_dentro",
+    "r_cubo_diant",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_camara_diant",
+    "r_valvula_tampa",
+    "r_fita_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_trava_oleo_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_eixo_diant",
+    "r_porca_eixo",
+    "r_pinca_diant",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_embolo_pinca1",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_embolo_pinca2",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant"
+   ],
+   "sobe_tras": [
+    "r_coroa",
+    "r_paraf_coroa",
+    "r_porca_coroa",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_e",
+    "r_aro_tras",
+    "r_raios_tras",
+    "r_niples_tras",
+    "r_cubo_tras",
+    "r_retentor_tras_e",
+    "r_espacador_tras",
+    "r_camara_tras",
+    "r_valvula_tampa_tras",
+    "r_fita_tras",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_balanca",
+    "r_balanca_rasgo",
+    "r_colar_tras_d",
+    "r_colar_tras_e",
+    "r_eixo_tras",
+    "r_porca_eixo_tras",
+    "r_arruela_eixo_tras",
+    "r_capa_corrente",
+    "r_paraf_capa_corrente",
+    "r_guia_corrente",
+    "r_paraf_guia_corrente",
+    "r_deslizador",
+    "r_paraf_deslizador",
+    "r_bucha_balanca",
+    "r_rolamento_balanca_d",
+    "r_vedador_balanca_d",
+    "r_esticador_d",
+    "r_tampa_balanca_d",
+    "r_porca_esticador_d",
+    "r_rolamento_balanca_e",
+    "r_vedador_balanca_e",
+    "r_esticador_e",
+    "r_tampa_balanca_e",
+    "r_porca_esticador_e",
+    "r_rolamento_amortecedor",
+    "r_vedador_amortecedor1",
+    "r_vedador_amortecedor2",
+    "r_paraf_amort_baixo",
+    "r_tambor_tras",
+    "r_sapata1_tras",
+    "r_lona1_tras",
+    "r_sapata2_tras",
+    "r_lona2_tras",
+    "r_molas_sapata_tras",
+    "r_came_tras",
+    "r_feltro_tras",
+    "r_placa_indicadora_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_espelho_freio_tras"
+   ],
+   "amortecedor_baixo": [
+    "r_amortecedor",
+    "r_haste_amortecedor",
+    "r_embolo_amortecedor"
+   ],
+   "amortecedor_cima": [
+    "r_amortecedor_corpo",
+    "r_coxim_amortecedor"
+   ],
+   "pastilha_dentro": [
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2"
+   ],
+   "pastilha_fora": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1"
+   ],
+   "embolos": [
+    "r_embolo_pinca1",
+    "r_embolo_pinca2"
+   ],
+   "corpo_pinca": [
+    "r_pinca_diant",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant"
+   ]
+  },
+  "bengala": {
+   "eixo": [
+    -0.4437,
+    0.8962,
+    0
+   ],
+   "curso": 180,
+   "curso_tela": 85,
+   "mola": {
+    "malhas": [
+     "r_mola_bengala_d",
+     "r_mola_bengala_e"
+    ],
+    "fixa": [
+     983.9,
+     1010.4,
+     0
+    ],
+    "movel": [
+     1239,
+     495.1,
+     0
+    ]
+   }
+  },
+  "balanca": {
+   "pivo": [
+    526.3,
+    381.7
+   ],
+   "curso": 16.5,
+   "curso_tela": 8,
+   "sentido": -1
+  },
+  "amortecedor": {
+   "cima": [
+    473.6,
+    621.8
+   ],
+   "baixo": [
+    400,
+    398
+   ],
+   "mola": {
+    "malha": "r_mola",
+    "de": 45,
+    "ate": 173.5
+   }
+  },
+  "freio": {
+   "dianteiro": {
+    "embolo": [
+     0,
+     0,
+     0.3
+    ],
+    "pastilha_fora": [
+     0,
+     0,
+     0.3
+    ],
+    "corpo_pinca": [
+     0,
+     0,
+     -0.3
+    ],
+    "pastilha_dentro": [
+     0,
+     0,
+     -0.3
+    ],
+    "empurra": {
+     "manete": [
+      "r_embolo_pinca1",
+      "r_embolo_pinca2"
+     ]
+    },
+    "banho": [
+     {
+      "so": "manete",
+      "raio": 12.9,
+      "pontos": [
+       [
+        1250.9,
+        317.8,
+        -84
+       ],
+       [
+        1250.9,
+        317.8,
+        -79
+       ],
+       [
+        1250.9,
+        317.8,
+        -74
+       ],
+       [
+        1250.9,
+        317.8,
+        -68
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 12.9,
+      "pontos": [
+       [
+        1256.2,
+        288.3,
+        -84
+       ],
+       [
+        1256.2,
+        288.3,
+        -79
+       ],
+       [
+        1256.2,
+        288.3,
+        -74
+       ],
+       [
+        1256.2,
+        288.3,
+        -68
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 3.2,
+      "pontos": [
+       [
+        1230.5,
+        301.4,
+        -79
+       ],
+       [
+        1238.8,
+        306,
+        -82
+       ],
+       [
+        1245.6,
+        313.3,
+        -83
+       ],
+       [
+        1250.9,
+        317.8,
+        -81
+       ]
+      ]
+     },
+     {
+      "so": "manete",
+      "raio": 3.2,
+      "pontos": [
+       [
+        1250.9,
+        317.8,
+        -83
+       ],
+       [
+        1252.8,
+        307.5,
+        -83
+       ],
+       [
+        1254.5,
+        297.6,
+        -83
+       ],
+       [
+        1256.2,
+        288.3,
+        -83
+       ]
+      ]
+     }
+    ]
+   },
+   "traseiro": {
+    "tipo": "tambor",
+    "came": {
+     "malhas": [
+      "r_came_tras",
+      "r_placa_indicadora_tras",
+      "r_braco_freio_tras",
+      "r_paraf_braco_freio_tras"
+     ],
+     "pivo": [
+      -40.9,
+      307.9,
+      8
+     ],
+     "eixo": [
+      0,
+      0,
+      1
+     ],
+     "graus": -10.2
+    },
+    "sapatas": [
+     {
+      "malhas": [
+       "r_sapata1_tras",
+       "r_lona1_tras"
+      ],
+      "pivo": [
+       41.9,
+       312.2,
+       8
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": -0.92
+     },
+     {
+      "malhas": [
+       "r_sapata2_tras",
+       "r_lona2_tras"
+      ],
+      "pivo": [
+       41.9,
+       312.2,
+       8
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": 0.92
+     }
+    ]
+   },
+   "exagero": 4,
+   "manete": {
+    "malhas": [
+     "r_manete_freio"
+    ],
+    "pivo": [
+     898.3,
+     1114.4,
+     216.6
+    ],
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": -9,
+    "embolo": {
+     "malhas": [
+      "r_embolo_mestre",
+      "r_copo_mestre",
+      "r_coifa_mestre"
+     ],
+     "anda": [
+      2.41,
+      0.51,
+      -7.61
+     ]
+    }
+   },
+   "pedal": {
+    "malhas": [
+     "r_pedal_freio"
+    ],
+    "pivo": [
+     453.4,
+     354.3,
+     112
+    ],
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": -12.8,
+    "haste": {
+     "malhas": [
+      "r_vareta",
+      "r_mola_vareta",
+      "r_porca_regulagem_tras",
+      "r_cupilha_vareta",
+      "r_pino_conexao_tras"
+     ],
+     "anda": [
+      17.35,
+      0.72,
+      0
+     ]
+    }
+   },
+   "aciona": {
+    "manete": [
+     "dianteiro"
+    ],
+    "pedal": [
+     "traseiro"
+    ]
+   },
+   "vidro": [
+    "r_pinca_diant",
+    "r_cilindro_mestre",
+    "r_espelho_freio_tras"
+   ],
+   "fluido": {
+    "manete": [
+     [
+      [
+       885.1,
+       1129.7,
+       182.4
+      ],
+      [
+       928.3,
+       1157.3,
+       169.5
+      ],
+      [
+       960.2,
+       1174.9,
+       127.7
+      ],
+      [
+       984.4,
+       1193.6,
+       81.5
+      ],
+      [
+       998.2,
+       1201.5,
+       28.2
+      ],
+      [
+       1005.5,
+       1196.5,
+       -26.4
+      ],
+      [
+       1006.1,
+       1172.8,
+       -76.3
+      ],
+      [
+       1005.9,
+       1129.1,
+       -110
+      ],
+      [
+       1003.2,
+       1076.6,
+       -127.8
+      ],
+      [
+       994.2,
+       1021.9,
+       -133.1
+      ],
+      [
+       991.1,
+       966.5,
+       -134
+      ],
+      [
+       1003.1,
+       912.3,
+       -133.1
+      ],
+      [
+       1022.5,
+       860.2,
+       -130.7
+      ],
+      [
+       1043.4,
+       808.6,
+       -129.2
+      ],
+      [
+       1065.9,
+       757.8,
+       -128.1
+      ],
+      [
+       1089,
+       707.1,
+       -126.9
+      ],
+      [
+       1111,
+       656,
+       -125.4
+      ],
+      [
+       1130.3,
+       603.9,
+       -122.9
+      ],
+      [
+       1156.9,
+       555.2,
+       -120.4
+      ],
+      [
+       1179.3,
+       505.6,
+       -113.5
+      ],
+      [
+       1171.9,
+       454.3,
+       -93.7
+      ],
+      [
+       1174.7,
+       399.6,
+       -93.8
+      ],
+      [
+       1201.1,
+       350.9,
+       -91.3
+      ],
+      [
+       1217.6,
+       299.1,
+       -88.8
+      ]
+     ]
+    ]
+   }
+  },
+  "direcao": {
+   "eixo": [
+    [
+     1010.1,
+     881,
+     0
+    ],
+    [
+     966.7,
+     968.4,
+     0
+    ]
+   ],
+   "graus": 40,
+   "esferas": [
+    "r_esferas_cima",
+    "r_esfera_marca_cima",
+    "r_gaiola_direcao_cima",
+    "r_esferas_baixo",
+    "r_esfera_marca_baixo",
+    "r_gaiola_direcao_baixo"
+   ],
+   "corte": [
+    "r_pista_quadro_cima__corte",
+    "r_pista_quadro_baixo__corte",
+    "r_guarda_po_direcao_cima__corte",
+    "r_chapa_po_direcao_cima__corte",
+    "r_guarda_po_direcao_baixo__corte",
+    "r_chapa_po_direcao_baixo__corte",
+    "r_caixa_quadro__corte"
+   ],
+   "gira": [
+    "base_gira",
+    "r_pista_coluna_cima",
+    "r_pista_coluna_baixo",
+    "r_guarda_po_direcao_cima",
+    "r_chapa_po_direcao_cima",
+    "r_guarda_po_direcao_baixo",
+    "r_chapa_po_direcao_baixo",
+    "r_coluna_direcao",
+    "r_porca_ajuste",
+    "r_arruela_coluna",
+    "r_porca_coluna",
+    "r_bujao_coluna",
+    "r_mesa_cima",
+    "r_paraf_mesa_cima",
+    "r_mesa_baixo",
+    "r_paraf_mesa_baixo",
+    "r_bujao_bengala_d",
+    "r_anel_bujao_d",
+    "r_mola_bengala_d",
+    "r_tubo_bengala_d",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_trava_oleo_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_canela_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_tubo_bengala_e",
+    "r_bujao_bengala_e",
+    "r_anel_bujao_e",
+    "r_mola_bengala_e",
+    "r_disco_diant",
+    "r_miolo_disco_diant",
+    "r_paraf_disco_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
+    "r_aro_diant",
+    "r_raios_fora",
+    "r_niples_fora",
+    "r_raios_dentro",
+    "r_niples_dentro",
+    "r_cubo_diant",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_camara_diant",
+    "r_valvula_tampa",
+    "r_fita_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_diant_d",
+    "r_bucha_diant_e",
+    "r_eixo_diant",
+    "r_porca_eixo",
+    "r_pinca_diant",
+    "r_sangrador",
+    "r_tampa_sangrador",
+    "r_embolo_pinca1",
+    "r_vedador_embolo1",
+    "r_guarda_po_embolo1",
+    "r_embolo_pinca2",
+    "r_vedador_embolo2",
+    "r_guarda_po_embolo2",
+    "r_mola_pastilha",
+    "r_pino_pastilha",
+    "r_anel_pino_pastilha",
+    "r_coifa_pinca",
+    "r_suporte_pinca",
+    "r_paraf_pinca_diant",
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1",
+    "r_pastilha_chapa2",
+    "r_pastilha_massa2",
+    "r_paraf_oco_diant",
+    "r_arruela_oco_diant",
+    "r_manete_freio",
+    "r_pivo_manete_d",
+    "r_tampa_mestre",
+    "r_paraf_mestre",
+    "r_placa_diafragma_mestre",
+    "r_diafragma_mestre",
+    "r_cilindro_mestre",
+    "r_visor_mestre",
+    "r_suporte_mestre",
+    "r_paraf_suporte_mestre",
+    "r_coifa_mestre",
+    "r_trava_mestre",
+    "r_embolo_mestre",
+    "r_copo_mestre",
+    "r_mola_mestre",
+    "r_paraf_oco_mestre",
+    "r_arruela_oco_mestre",
+    "r_presilha_mangueira"
+   ]
+  },
+  "corte": {
+   "angulos": [
+    0.5654866776461628,
+    1.7278759594743864
+   ],
+   "corta": [
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_e",
+    "r_rolamento_tras_d",
+    "r_rolamento_tras_tampa_d",
+    "r_rolamento_tras_e",
+    "r_rolamento_tras_tampa_e",
+    "r_aro_diant",
+    "r_cubo_diant",
+    "r_retentor_diant_d",
+    "r_retentor_diant_e",
+    "r_espacador_diant",
+    "r_camara_diant",
+    "r_fita_diant",
+    "r_aro_tras",
+    "r_cubo_tras",
+    "r_retentor_tras_e",
+    "r_espacador_tras",
+    "r_camara_tras",
+    "r_fita_tras",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_tambor_tras"
+   ],
+   "faces": [
+    "r_pneu_diant__corte",
+    "r_camara_diant__corte",
+    "r_aro_diant__corte",
+    "r_cubo_diant__corte",
+    "r_pneu_tras__corte",
+    "r_camara_tras__corte",
+    "r_aro_tras__corte",
+    "r_cubo_tras__corte",
+    "r_tambor_tras__corte"
+   ]
+  }
+ },
+ "troca": [
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Pastilhas",
+   "boa": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1"
+   ],
+   "gasta": [
+    "r_pastilha_chapa1",
+    "r_pastilha_massa1__gasta"
+   ],
+   "aponta": [
+    1249.1,
+    305.3,
+    -57.3
+   ],
+   "olha": [
+    0.25,
+    0.25,
+    1
+   ],
+   "limite": "Ranhura de desgaste: chegou nela, troque.",
+   "medir": "Olhe a ranhura pela pinça. Se uma pastilha chegou, troque as duas.",
+   "cliente": "O fluido baixa no reservatório e o freio fica borrachudo.",
+   "junto": [
+    "As duas pastilhas da mesma pinça",
+    "Anel do pino das pastilhas"
+   ],
+   "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 59"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Disco de freio",
+   "boa": [
+    "r_disco_diant",
+    "r_miolo_disco_diant"
+   ],
+   "gasta": [
+    "r_disco_diant__gasta",
+    "r_miolo_disco_diant"
+   ],
+   "aponta": [
+    1452.6,
+    387.1,
+    -56
+   ],
+   "olha": [
+    0.6,
+    0.2,
+    -0.75
+   ],
+   "limite": "3,5 mm de espessura e 0,30 mm de empeno.",
+   "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
+   "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
+   "junto": [
+    "Parafusos do disco",
+    "As duas pastilhas"
+   ],
+   "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-11. Valor do manual de 2025; confira o do ano da moto. Como medir: Manual de serviços Honda, parte Básico, página 4-45"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Sapatas de freio",
+   "boa": [
+    "r_sapata1_tras",
+    "r_lona1_tras"
+   ],
+   "gasta": [
+    "r_sapata1_tras",
+    "r_lona1_tras__gasta"
+   ],
+   "aponta": [
+    -1.6,
+    350.3,
+    20.5
+   ],
+   "olha": [
+    0.3,
+    0.45,
+    1
+   ],
+   "limite": "Seta do braço na marca do espelho. O manual não dá espessura em milímetros.",
+   "medir": "Aperte o pedal até o fim e olhe a seta por fora. Chegou na marca, abra o freio e olhe também o tambor.",
+   "cliente": "Freio fraco, mesmo regulado.",
+   "junto": [
+    "As duas sapatas",
+    "Molas das sapatas, se estiverem fracas"
+   ],
+   "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 62"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Seta do desgaste",
+   "boa": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_placa_indicadora_tras"
+   ],
+   "gasta": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras__gasta",
+    "r_paraf_braco_freio_tras__gasta",
+    "r_placa_indicadora_tras__gasta"
+   ],
+   "aponta": [
+    -40.9,
+    312.8,
+    62.4
+   ],
+   "olha": [
+    -0.15,
+    0.25,
+    1
+   ],
+   "limite": "Seta alinhada com a marca do espelho, com o freio apertado.",
+   "medir": "Peça para alguém segurar o pedal apertado e compare a seta com a marca em relevo.",
+   "cliente": "O pedal fica cada vez mais longo.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 62"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Tambor de freio",
+   "boa": [
+    "r_tambor_tras"
+   ],
+   "gasta": [
+    "r_tambor_tras__gasta"
+   ],
+   "aponta": null,
+   "olha": [
+    0.35,
+    0.25,
+    1
+   ],
+   "limite": "111,0 mm por dentro (novo, de 110,0 a 110,2 mm).",
+   "medir": "Passe o dedo na parede e meça por dentro com paquímetro, em mais de um lugar.",
+   "cliente": "Freio fraco, mesmo com sapata nova.",
+   "junto": [
+    "Sapatas de freio",
+    "Cubo da roda, porque o tambor não sai dele"
+   ],
+   "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 14-3 e 14-12. Valor do manual da Bros 150 de 2009 a 2011; confira o da sua moto."
+  },
+  {
+   "parte": "relacao",
+   "nome": "Coroa",
+   "boa": [
+    "r_coroa"
+   ],
+   "gasta": [
+    "r_coroa__gasta"
+   ],
+   "aponta": [
+    -61.5,
+    390.1,
+    -63
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Compare o formato do dente com o de uma coroa nova. O gasto fica fino, pontudo e torto para um lado.",
+   "cliente": "Barulho, trancos e a corrente que não aceita mais regulagem.",
+   "junto": [
+    "Corrente",
+    "Pinhão"
+   ],
+   "fonte": "Manual de serviços Honda, parte Básico, página 2-19; manual do proprietário 2020, página 48"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Pinhão",
+   "boa": [
+    "r_pinhao"
+   ],
+   "gasta": [
+    "r_pinhao__gasta"
+   ],
+   "aponta": [
+    584.6,
+    438.9,
+    -63
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Tire a tampa do pinhão e compare o formato do dente.",
+   "cliente": "Barulho e trancos ao acelerar.",
+   "junto": [
+    "Corrente",
+    "Coroa"
+   ],
+   "fonte": "Manual de serviços Honda, parte Básico, página 2-19; manual do proprietário 2020, página 48"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Corrente",
+   "boa": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "gasta": [
+    "r_corrente__gasta"
+   ],
+   "aponta": [
+    320,
+    264,
+    -60
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Folga certa de 20 a 30 mm. Não rode acima de 60 mm. Se o esticador chegou no fim e ainda tem folga, troque.",
+   "medir": "Moto no cavalete lateral, em neutro. Meça no meio do trecho de baixo, em vários pontos da corrente.",
+   "cliente": "Barulho, movimento travado e folga que volta logo depois de regular.",
+   "junto": [
+    "Coroa",
+    "Pinhão"
+   ],
+   "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, páginas 64 e 66"
+  },
+  {
+   "parte": "roda_dianteira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_diant__fatia",
+    "r_twi_diant__fatia"
+   ],
+   "gasta": [
+    "r_pneu_diant__fatia_gasta",
+    "r_twi_diant__fatia_gasta"
+   ],
+   "aponta": [
+    1356,
+    630.3,
+    -0.2
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste (TWI) aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e no barro.",
+   "junto": [
+    "Câmara de ar"
+   ],
+   "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 49"
+  },
+  {
+   "parte": "roda_traseira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_tras__fatia",
+    "r_twi_tras__fatia"
+   ],
+   "gasta": [
+    "r_pneu_tras__fatia_gasta",
+    "r_twi_tras__fatia_gasta"
+   ],
+   "aponta": [
+    0,
+    612.8,
+    -0.2
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste (TWI) aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e no barro.",
+   "junto": [
+    "Câmara de ar"
+   ],
+   "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 49"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Caixa de direção",
+   "boa": [
+    "r_pista_quadro_baixo"
+   ],
+   "gasta": [
+    "r_pista_quadro_baixo__gasta"
+   ],
+   "aponta": [
+    1014.7,
+    879.9,
+    21.1
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Marcas das esferas na pista. O manual não dá limite em milímetros.",
+   "medir": "Com a roda da frente no ar, vire o guidão devagar: tem de andar livre, sem prender. Depois segure as bengalas embaixo e puxe para a frente e para trás: não pode ter folga. Antes, veja se nenhum cabo atrapalha.",
+   "cliente": "Direção dura, que prende ou anda irregular, ou moto puxando para um lado.",
+   "junto": [
+    "Pistas e esferas, em cima e embaixo",
+    "Os dois guarda-pós da direção"
+   ],
+   "fonte": "Manual de serviços Honda, parte Básico, página 2-32, 4-4 e 4-27"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Guarda-pó da direção",
+   "boa": [
+    "r_guarda_po_direcao_baixo",
+    "r_chapa_po_direcao_baixo"
+   ],
+   "gasta": [
+    "r_guarda_po_direcao_baixo__gasta",
+    "r_chapa_po_direcao_baixo"
+   ],
+   "aponta": [
+    1019.5,
+    881.8,
+    26.6
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Rachado ou ressecado. Quando a direção é desmontada, ele é sempre novo.",
+   "medir": "Olhe entre a mesa de baixo e o tubo do quadro.",
+   "cliente": "Não dá sinal sozinho. Sem ele, a água entra na caixa de direção e estraga as esferas.",
+   "junto": [
+    "Graxa nova nas esferas"
+   ],
+   "fonte": "Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 3-23"
+  },
+  {
+   "parte": "suspensao_dianteira",
+   "nome": "Bengala",
+   "boa": [
+    "r_mola_bengala_d"
+   ],
+   "olha": [
+    0.5,
+    0.14,
+    1
+   ],
+   "limite": "Óleo escorrendo no tubo, risco no cromado ou frente baixa.",
+   "medir": "Olhe os dois tubos e os guarda-pós. Aperte a frente e veja se ela desce macia e volta devagar.",
+   "cliente": "Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.",
+   "junto": [
+    "Retentor de óleo",
+    "Guarda-pó",
+    "Anéis de vedação",
+    "Óleo, com a mesma quantidade nos dois lados"
+   ],
+   "fonte": "Manual de serviços Honda, parte Básico, páginas 2-29 e 4-4"
+  },
+  {
+   "parte": "suspensao_traseira",
+   "nome": "Amortecedor",
+   "boa": [
+    "r_amortecedor",
+    "r_haste_amortecedor",
+    "r_amortecedor_corpo",
+    "r_mola",
+    "r_coxim_amortecedor"
+   ],
+   "olha": [
+    0.4,
+    0.3,
+    1
+   ],
+   "limite": "O manual não dá limite em milímetros.",
+   "medir": "Procure vazamento de óleo, haste torta e buchas gastas. Aperte a traseira e veja se ela volta devagar.",
+   "cliente": "Traseira muito mole, balançando ou batendo.",
+   "junto": [],
+   "fonte": "Manual de serviços Honda, parte Básico, página 2-30 e 4-33"
+  }
+ ],
+ "pastilhas": [
+  {
+   "id": "sem_cbs",
+   "parte": "freio_dianteiro",
+   "nome": "Dianteira",
+   "versao": "Bros 160 sem CBS, pinça de dois êmbolos",
+   "anos": "2015 a 2017",
+   "codigos": [
+    {
+     "codigo": "06455-KHA-942",
+     "anos": "2015 a 2017"
+    }
+   ],
+   "medida": "94 x 34 mm. Espessura nova de 7,5 mm",
+   "diferenca": "É a mesma da Bros 150 com disco: não tem garfo e a ponta é uma lingueta reta. A da moto com CBS, de 2018 em diante, é maior e não serve.",
+   "paralelas": "Cobreq N-917, Diafrag DFP-20801",
+   "fonte": "Desenho com medidas da loja Havanna Moto Parts. Código: loja Endomoto",
+   "montada": true,
+   "malhas": {
+    "dentro": {
+     "lona": "r_sem_cbs_dentro_lona",
+     "chapa": "r_sem_cbs_dentro_chapa"
+    },
+    "fora": {
+     "lona": "r_sem_cbs_fora_lona",
+     "chapa": "r_sem_cbs_fora_chapa"
+    }
+   }
+  }
+ ]
+}

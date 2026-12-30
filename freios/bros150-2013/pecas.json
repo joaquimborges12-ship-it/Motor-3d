@@ -11,7 +11,7 @@
     0.28,
     -0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
    "pecas": [
     {
      "id": "paraf_disco",
@@ -703,7 +703,7 @@
     0.28,
     0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o pedal até ficar firme e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
    "pecas": [
     {
      "id": "pedal",

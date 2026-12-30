@@ -2,6 +2,7 @@
 // Não há manual de serviços de 2015 a 2017: número do suplemento de 2018 a 2019 ou do manual de 2025 leva sempre a nota do ano.
 import {readFileSync,writeFileSync} from 'fs';
 import {linhaDoMeio} from './comum.mjs';
+import {MISTO} from './fichas.mjs';
 import {par,limpa} from './pastilhas-soltas.mjs';
 const ID='bros160-2015-semcbs',le=id=>JSON.parse(readFileSync(new URL(`../${id}/pecas.json`,import.meta.url))),R=l=>l.split(' ').map(x=>'r_'+x),r1=q=>q.map(x=>+(+x).toFixed(1));
 const NOTA18='. Valor do suplemento de 2018 a 2019; confira o do ano da moto.',P15='Manual do proprietário Honda NXR 160 Bros 2015, página ';
@@ -53,7 +54,9 @@ export function gravaSemCbs(tem,{fd,ft},feitas){
   const SD=P(B,'suspensao_dianteira');põe(SD,'mola',{...limpaN});põe(SD,'canela',{...limpaN,texto:q(SD,'canela').texto.replace('O código é da direita. ','')});
   põe(P(B,'suspensao_traseira'),'amortecedor',{fonte:'Ficha técnica da Honda de 2014'});põe(P(B,'suspensao_traseira'),'balanca',{texto:q(P(B,'suspensao_traseira'),'balanca').texto+' Em 2015 e 2016 ela é prata, como aqui. Na 2017 é preta.'});
   for(const i of ['roda_dianteira','roda_traseira'])põe(P(B,i),'pneu',{fonte:'Ficha técnica da Honda de 2014; desgaste: '+P15.replace('Manual','manual')+'49'});
-  const rl=P(B,'relacao');põe(rl,'corrente',{fonte:q(rl,'corrente').fonte.replace('Manuais do proprietário Honda NXR 160 Bros 2018, página 67, e 2020, página 64.',P15+'64.')});
+  const rl=P(B,'relacao');
+  const P18='Manual do proprietário Honda NXR 160 Bros 2018, página ',N18='. Valor do manual de 2018; confira o do ano da moto.';
+  põe(rl,'corrente',{fonte:P15+'64. Número de elos: '+P18+'111'+N18});for(const i of ['pinhao','coroa'])põe(rl,i,{fonte:P18+'111'+N18});põe(rl,'deslizador',{fonte:P18+'70'});
   põe(P(B,'roda_dianteira'),'porca',{fonte:'Manual do proprietário Honda NXR 160 Bros 2017, página 74'});põe(P(B,'roda_traseira'),'porca',{fonte:P15+'65'});
   /* ---------- Quando trocar ---------- */
   for(const x of troca){const f=x.parte.startsWith('freio_')&&x.nome==='Pastilhas';if(f)x.fonte=P15+'59';else x.fonte=x.fonte.replace(/Manual do proprietário 2020, página 51/i,P15+'49').replace(/Manual do proprietário 2020, páginas 48, 64 e 66/,P15.replace('página ','páginas ')+'64 e 66');
@@ -71,6 +74,41 @@ export function gravaSemCbs(tem,{fd,ft},feitas){
   for(const x of troca)for(const k of [...x.boa,...(x.gasta||[])])if(!tem.has(k))falta.push('troca: '+k);for(const k of tem)if(!us.has(k)&&!/__|(bengala|bujao|retorno|oleo|canela|po|retentor)_e$/.test(k))falta.push('sem ficha: '+k);
   const tx=JSON.stringify([partes,troca]);for(const w of ['CBS/ABS'])void w;for(const w of [/PCV/,/três êmbolos/,/undefined|NaN/,/KRE-K0|22-7|31,948|607|17,2/,/página 62|página 51/,/Bros 150|NXR150/,/do CBS|\(CBS\)|com CBS/])if(w.test(tx))falta.push('texto '+w+': '+tx.slice(Math.max(0,tx.search(w)-90),tx.search(w)+40));
   if(falta.length)console.log('CONFERIR',falta.join('\n  | '));
-  writeFileSync(new URL(`../${ID}/pecas.json`,import.meta.url),JSON.stringify({moto:'Bros 160 ESDD sem freio combinado, de 2015 a 2017',aviso_anos:'De 2018 em diante a ESDD tem CBS, e a pinça e as pastilhas da frente são outras. Para saber, conte as mangueiras que chegam na pinça da frente: uma é sem CBS, duas é com CBS. Confira sempre no balcão.',partes,movimento:mv,troca,pastilhas:limpa(PADS)},null,1));
+  writeFileSync(new URL(`../${ID}/pecas.json`,import.meta.url),JSON.stringify({moto:'Bros 160 ESDD sem freio combinado, de 2015 a 2017',aviso_anos:'De 2018 em diante a ESDD tem CBS, e a pinça e as pastilhas da frente são outras. Para saber, conte as mangueiras que chegam na pinça da frente: uma é sem CBS, duas é com CBS. Moto fabricada no fim de 2017 já pode ser linha 2018. Confira sempre no balcão.',partes,movimento:mv,troca,pastilhas:limpa(PADS)},null,1));
+  console.log('fichas',partes.map(x=>x.id+' '+x.pecas.length).join(', '));
+}
+
+/* ================= ESD de 2015 a 2017: a mesma frente; atrás, tambor com vareta, como na Bros 150 ================= */
+export function gravaEsd(tem,{fd,ft},feitas){
+  const S=le('bros160-2015-semcbs'),V=le('bros150-2013'),{movimento:mv}=S,falta=[],P=(J,i)=>J.partes.find(x=>x.id===i),MSV='Manual de serviços Honda NXR150 Bros (2009 a 2011), página ',N150='. Valor do manual da Bros 150 de 2009 a 2011; confira o da sua moto.';
+  const q=(Q,i)=>{const x=Q.pecas.find(e=>e.id===i);if(!x)throw new Error(Q.id+' '+i);return x},põe=(Q,i,y)=>{const x=q(Q,i);Object.assign(x,y);for(const k in x)if(x[k]===undefined)delete x[k];return x};
+  /* freio de trás: nomes, saídas e textos da Bros 150; números e fontes, só os que valem aqui */
+  const T=P(V,'freio_traseiro'),W=P(V,'roda_traseira'),R0=P(S,'roda_traseira');for(const x of T.pecas)for(const k of ['dado','medida','limite','aperto','fonte','codigo'])delete x[k];
+  T.pecas.push(q(P(S,'freio_traseiro'),'interruptor'));
+  T.aviso=P(S,'freio_dianteiro').aviso=MISTO;
+  põe(T,'sapatas',{limite:'Seta do braço na marca do espelho, com o freio apertado',fonte:P15+'62',codigo:'H0643-GCE-900'});
+  põe(T,'tambor',{dado:'110 mm',medida:'De 110,0 a 110,2 mm por dentro',limite:'111,0 mm por dentro',fonte:MSV+'14-3'+N150});
+  /* roda de trás: cubo com tambor, um retentor só e os espaçadores do cubo a tambor */
+  for(const i of ['bucha','retentor','rolamento_d','rolamento_e','cubo','eixo'])Object.assign(q(R0,i),{malhas:q(W,i).malhas,sai:q(W,i).sai,texto:q(W,i).texto,nome:q(W,i).nome,qtd:q(W,i).qtd});
+  for(const i of ['bucha','aro','eixo'])delete q(R0,i).codigo;q(R0,'cubo').codigo='H4260-KPS-900';
+  for(const i of ['rolamento_d','rolamento_e'])Object.assign(q(R0,i),{dado:q(W,i).dado,medida:q(W,i).medida});
+  const bl=P(S,'suspensao_traseira');põe(bl,'balanca',{codigo:undefined,texto:q(bl,'balanca').texto.replace(/ Em 2015 e 2016.*$/,' Nas fotos de 2015 desta versão ela é prata, como aqui.')});
+  T.pecas.splice(T.pecas.findIndex(x=>x.id==='interruptor'),1,{...q(T,'interruptor'),grupo:'No pedal'});
+  põe(P(S,'relacao'),'coroa',{texto:q(P(V,'relacao'),'coroa').texto});
+  const partes=S.partes.map(x=>x.id==='freio_traseiro'?T:x);
+  const troca=[...S.troca.filter(x=>x.parte!=='freio_traseiro')];troca.splice(2,0,...V.troca.filter(x=>x.parte==='freio_traseiro'&&x.nome!=='Tambor de freio').map(x=>({...x,fonte:P15+'62'})),
+    {...V.troca.find(x=>x.nome==='Tambor de freio'&&x.parte==='freio_traseiro'),fonte:MSV+'14-3 e 14-12'+N150});
+  /* movimento */
+  const L=re=>[...tem].filter(k=>re.test(k)&&!/__/.test(k)),g=mv.grupos,noEsp=L(/^r_((sapata|lona)\d|molas_sapata|came|espelho_freio|feltro|mola_retorno|placa_indicadora|braco_freio|paraf_braco_freio)_tras$/);
+  for(const k of Object.keys(g)){g[k]=g[k].filter(x=>tem.has(x));if(!g[k].length)delete g[k]}g.gira_tras.push('r_tambor_tras');g.sobe_tras=[...new Set([...g.sobe_tras,'r_tambor_tras',...noEsp])];
+  for(const k of ['pastilha_tras_dentro','pastilha_tras_fora','embolo_tras','corpo_pinca_tras'])delete g[k];
+  mv.nota=V.movimento.nota;mv.freio.traseiro=ft.mov;mv.freio.pedal=ft.pedal;mv.freio.vidro=R('pinca_diant cilindro_mestre espelho_freio_tras');delete mv.freio.fluido.pedal;
+  mv.corte.corta=[...new Set([...mv.corte.corta.filter(x=>tem.has(x)),'r_tambor_tras'])];mv.corte.faces=[...tem].filter(k=>/_(diant|tras)__corte$/.test(k));
+  const us=new Set();for(const Q of partes)for(const x of Q.pecas)for(const k of x.malhas){us.add(k);if(!tem.has(k))falta.push(Q.id+': '+k);if(x.sai&&!Array.isArray(x.sai)&&!x.sai[k])falta.push(Q.id+': sai de '+k)}
+  for(const x of troca)for(const k of [...x.boa,...(x.gasta||[])])if(!tem.has(k))falta.push('troca: '+k);for(const k of tem)if(!us.has(k)&&!/__|(bengala|bujao|retorno|oleo|canela|po|retentor)_e$/.test(k))falta.push('sem ficha: '+k);
+  const tx=JSON.stringify([partes,troca]);for(const w of [/PCV/,/undefined|NaN/,/KRE-G30/,/disco atrás/])if(w.test(tx))falta.push('texto '+w+': '+tx.slice(Math.max(0,tx.search(w)-90),tx.search(w)+40));
+  if(falta.length)console.log('CONFERIR',falta.join('\n  | '));
+  const pads=limpa(PADS.slice(0,1));
+  writeFileSync(new URL('../bros160-2015-esd/pecas.json',import.meta.url),JSON.stringify({moto:'Bros 160 ESD, disco na frente e tambor atrás, de 2015 a 2017',aviso_anos:'Esta versão não tem freio combinado. A ESDD dos mesmos anos tem disco nas duas rodas. Confira sempre no balcão.',partes,movimento:mv,troca,pastilhas:pads},null,1));
   console.log('fichas',partes.map(x=>x.id+' '+x.pecas.length).join(', '));
 }

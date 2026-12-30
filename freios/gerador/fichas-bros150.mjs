@@ -121,6 +121,18 @@ export async function grava(id,tem,{fr,tr,dir,feitas}){
   /* a ficha única some e entram as separadas; o texto e o formato são os das outras motos */
   for(const Q of [rodaD,rodaT]){const l=Q.pecas,i=l.findIndex(x=>x.id==='rolamento_d');l[i]={...l[i],id:'rolamento',sai:{}};for(const k of ['e'])l.splice(l.findIndex(x=>x.id==='rolamento_'+k),1)}
   separaRodas(id,partes,'bros');
+  /* 2003 a 2005: suplemento da ESD (00X6B-KRE-001), dados-bros150.md, seção 6. Os dois períodos na mesma linha */
+  const v3=id==='bros150-2003',S3='Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12',dois=(x,a,b)=>`De 2003 a 2005, ${a}; de 2006 a 2008, ${b}`,com=x=>S3+'. '+x.fonte;
+  if(v3){let x;
+    x=q(relacao,'pinhao');põe(relacao,'pinhao',{dado:'17 dentes',medida:'17 dentes',fonte:com(x)});
+    x=q(relacao,'coroa');põe(relacao,'coroa',{dado:'50 ou 49 dentes',medida:dois(x,'50 dentes, relação final 2,941','49 dentes, relação final 2,882'),fonte:com(x)});
+    x=q(relacao,'corrente');põe(relacao,'corrente',{dado:'130 ou 128 elos',medida:dois(x,'428 de 130 elos','428H de 128 elos')+'. Folga de 20 a 30 mm',fonte:com(x)});
+    x=q(suspD,'mola');põe(suspD,'mola',{dado:undefined,medida:'Comprimento livre. '+dois(x,'602 mm','608,9 mm'),limite:dois(x,'588,5 mm','596,7 mm'),fonte:com(x)});
+    x=q(suspD,'canela');põe(suspD,'canela',{dado:undefined,medida:'Óleo em cada lado. '+dois(x,'171,0 ± 2,5 cm³ e nível de 186 mm','176 ± 2,5 cm³ e nível de 184 mm'),fonte:com(x)});
+    x=q(freioD,'disco');põe(freioD,'disco',{limite:'3,5 mm de espessura. Empeno: '+dois(x,'0,15 mm','0,10 mm').replace('De','de'),fonte:com(x)});
+    x=q(freioD,'paraf_disco');põe(freioD,'paraf_disco',{aperto:dois(x,'15 N.m nas porcas','20 N.m nos parafusos'),fonte:com(x)});
+    x=q(freioD,'embolo');põe(freioD,'embolo',{medida:dois(x,'de 26,900 a 26,950 mm','de 26,918 a 26,968 mm'),limite:dois(x,'26,89 mm','26,91 mm'),fonte:com(x)});
+    for(const Q of [rodaD,rodaT]){x=q(Q,'aro');põe(Q,'aro',{limite:'Empeno para o lado e para cima. '+dois(x,'2,0 mm','1,0 mm'),fonte:com(x)})}}
   /* ---------- Quando trocar ---------- */
   const T=(J,parte,nome)=>{const x=J.troca.find(t=>t.parte===parte&&t.nome===nome);if(!x)throw new Error('troca '+parte+' '+nome);return JSON.parse(JSON.stringify(x))},meio=k=>{const f=feitas.find(x=>x.id==='r_'+k),c=[0,1,2].map(i=>{let a=1e9,b=-1e9;for(let j=i;j<f.pos.length;j+=3){a=Math.min(a,f.pos[j]);b=Math.max(b,f.pos[j])}return (a+b)/2});return c};
   const dt=parte=>{const fS=q(parte===freioD?freioD:freioT,'sapatas').fonte,s=parte===freioD?'diant':'tras';const l1=meio('lona1_'+s),pi=meio('placa_indicadora_'+s);return [
@@ -131,10 +143,12 @@ export async function grava(id,tem,{fr,tr,dir,feitas}){
    {...T(B,'relacao','Corrente'),limite:'511 mm em 41 pinos, com a corrente esticada (nova, 508 mm). Folga certa de 20 a 30 mm. Com 60 mm ou mais, ela pode sair da coroa.',medir:'Tire a corrente, estique e meça 41 pinos, que são 40 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.',fonte:fCor},pn(true),pn(false),
    {...T(B,'direcao','Caixa de direção'),fonte:MS+'4-25 e 13-39'},{...T(B,'direcao','Guarda-pó da direção'),fonte:MS+'13-42 e 13-43'},
    {...T(B,'suspensao_dianteira','Bengala'),limite:'Mola: 596,7 mm de comprimento livre (nova, 608,9 mm). Tubo: empeno de 0,20 mm.',fonte:m('13-4')},{...T(B,'suspensao_traseira','Amortecedor'),boa:q(suspT,'amortecedor').malhas,junto:[],fonte:BAS+'página 2-30 e 4-33'}];
+  if(v3){Object.assign(troca.find(x=>x.nome==='Bengala'),{limite:'Comprimento livre da mola: de 2003 a 2005, 588,5 mm (nova, 602 mm); de 2006 a 2008, 596,7 mm (nova, 608,9 mm). Tubo: empeno de 0,20 mm.',fonte:S3+'. '+m('13-4')});
+    Object.assign(troca.find(x=>x.nome==='Disco de freio'),{limite:'3,5 mm de espessura (novo, de 3,8 a 4,2 mm). Empeno: de 2003 a 2005, 0,15 mm; de 2006 a 2008, 0,10 mm.',fonte:S3+'. '+m('15-3 e 15-8')})}
   /* ---------- Conferência ---------- */
   const falta=[],usadas=new Set();for(const Q of partes)for(const x of Q.pecas)for(const k of x.malhas){usadas.add(k);if(!tem.has(k))falta.push(Q.id+': '+k);if(!Array.isArray(x.sai)&&!x.sai[k])falta.push(Q.id+': sai de '+k)}
   for(const x of troca)for(const k of [...x.boa,...(x.gasta||[])])if(!tem.has(k))falta.push('troca: '+k);for(const k of tem)if(!usadas.has(k)&&!/__|_(bengala|bujao|retorno|oleo|retentor|po|canela)_e$|^r_(canela|retentor|guarda_po|trava_retentor)_e$/.test(k)&&!/^base/.test(k))falta.push('sem ficha: '+k);
-  const tx=JSON.stringify([partes,troca]);for(const w of ['NXR 160','NXR160','Bros 160','CG 1','Titan','CBS','sem informação','undefined','NaN','suplemento'])if(tx.toLowerCase().includes(w.toLowerCase()))falta.push('texto com "'+w+'": '+tx.slice(Math.max(0,tx.toLowerCase().indexOf(w.toLowerCase())-60),tx.toLowerCase().indexOf(w.toLowerCase())+30));
+  const tx=JSON.stringify([partes,troca]);for(const w of ['NXR 160','NXR160','Bros 160','CG 1','Titan','CBS','sem informação','undefined','NaN',...(v3?[]:['suplemento'])])if(tx.toLowerCase().includes(w.toLowerCase()))falta.push('texto com "'+w+'": '+tx.slice(Math.max(0,tx.toLowerCase().indexOf(w.toLowerCase())-60),tx.toLowerCase().indexOf(w.toLowerCase())+30));
   if(falta.length)console.log('CONFERIR',falta.join(' | '));
   /* ---------- Movimento: o da Bros 160, com o tambor de trás (e o da frente na KS e ES) ---------- */
   const L=re=>[...tem].filter(k=>re.test(k)&&!/__/.test(k)),r2=l=>l.map(r1),f=c=>linhaDoMeio(c),mv=JSON.parse(JSON.stringify(B.movimento)),u=l=>[...new Set(l)];
@@ -153,7 +167,7 @@ export async function grava(id,tem,{fr,tr,dir,feitas}){
     gira:u(['base_gira',...L(/^r_(mesa|paraf_mesa|coluna_direcao|porca_ajuste|porca_coluna|arruela_coluna|bujao_coluna|pista_coluna|guarda_po_direcao|chapa_po_direcao|tubo_bengala|bujao_bengala|anel_bujao|mola_bengala)/),...girD,...baixoD,...fD,...freioD.pecas.filter(x=>x.mostra!=='montado').flatMap(x=>x.malhas),...L(/^r_(cabo_veloc|presilha_veloc|presilha_mangueira)$/)])};
   mv.corte={angulos:ANG,corta:L(/^r_((pneu|faixa_pneu|aro|camara|fita|cubo|rolamento|retentor|espacador|tambor)_(diant|tras)|rolamento_tampa)/),faces:[...tem].filter(k=>/_(diant|tras)__corte$/.test(k))};
   const anos={2003:tambor?'de 2006 a 2008':'de 2003 a 2008',2009:'de 2009 a 2012',2013:'2013 e 2014'}[+id.slice(8,12)];
-  const aviso=(id==='bros150-2003'?'De 2003 a 2005 a relação é outra: não use os dentes e os elos daqui. ':'')+(a03||a13?'Quase todas as medidas são do manual de serviços de 2009 a 2011. ':'')+(tambor?'A versão ESD tem disco na frente.':a13?'A versão ES tem tambor na frente.':a03?'De 2006 em diante, as versões KS e ES têm tambor na frente.':'As versões KS e ES têm tambor na frente.')+' Confira sempre no balcão.';
+  const aviso=(id==='bros150-2003'?'De 2003 a 2005 a coroa e a corrente são outras: veja os dois números na relação. ':'')+(a03||a13?'Quase todas as medidas são do manual de serviços de 2009 a 2011. ':'')+(tambor?'A versão ESD tem disco na frente.':a13?'A versão ES tem tambor na frente.':a03?'De 2006 em diante, as versões KS e ES têm tambor na frente.':'As versões KS e ES têm tambor na frente.')+' Confira sempre no balcão.';
   writeFileSync(new URL(`../${id}/pecas.json`,import.meta.url),JSON.stringify({moto:nome+', '+anos,aviso_anos:aviso,partes,movimento:mv,troca,pastilhas:limpa(listaPastilhas(id))},null,1));
   console.log('fichas',partes.map(x=>x.id+' '+x.pecas.length).join(', '));
 }
