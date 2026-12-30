@@ -58,7 +58,7 @@ def quadro():
     for z in((-42,-36),(43,49)):L.append(chapa(h,*z,4,[(SUP[0],SUP[1],5.3)]))
     L.append(caixa((578,466,-42),(628,476,49)))
     # suporte da buzina e da bobina: peça em C embaixo da espinha
-    L.append(uniao(caixa((818,540,-17),(866,543.5,17)),caixa((818,540,-17),(822,572,17)),caixa((862.5,498,-8),(866,543,8)),caixa((800,512,-10),(822,515.5,10)),caixa((818,512,-10),(822,545,10)))-cil((850,505,0),(880,505,0),4.2))
+    L.append(uniao(caixa((818,540,-17),(866,543.5,17)),caixa((818,540,-17),(822,572,17)),caixa((862.5,498,-8),(866,543,8)))-cil((850,505,0),(880,505,0),4.2))
     # travessas que seguram bateria, caixa de ar e tanque
     L.append(tubo([(618,549,-54),(618,512,-34),(618,512,34),(618,549,54)],6,12,raio=14)-caixa((595,518,-47),(618,640,47)))
     L.append(tubo([(396,506,-90),(390,488,-62),(390,488,62),(396,506,90)],6,12,raio=12))
@@ -110,12 +110,12 @@ def tanque():
     c=[(222,528),(262,512),(300,503),(366,503),(374,512),(374,628),(366,640),(300,652),(236,655),(222,646)]
     corpo=arred(poli(c),12).extrude(128).translate((0,0,-64));cun=CrossSection.batch_hull([CrossSection.circle(16,28).translate((x,z)) for x,z in((238,-48),(238,48),(358,-48),(358,48))]).extrude(200)
     cun=cun.transform(np.array([[1,0,0,0],[0,0,1,490],[0,-1,0,0]],float));t=(corpo^cun)
-    aba=arred(poli(c).offset(5,m3.JoinType.Round,2,20),8).extrude(4).translate((0,0,-2));boca=cil((263,640,0),(262,657,0),27)
+    aba=arred(poli(c).offset(5,m3.JoinType.Round,2,20),8).extrude(4).translate((0,0,-2));boca=cil((255,640,0),(254,657,0),27)
     t=uniao(t,aba,boca)+uniao(*[caixa((x-9,540,s*60),(x+9,560,s*74)) for x in() for s in(1,-1)])
     # orelhas presas nas travessas do quadro
     t=t+uniao(caixa((180,654,-22),(246,657,22)),caixa((352,494,-20),(366,512,20)),caixa((352,494,-20),(393,497,20)))
     poe('n_tanque','preto',t)
-    o=np.array([262.,656.,0.]);d=np.array([-.047,.9989,0.]);g=[]
+    o=np.array([254.,656.4,0.]);d=np.array([-.047,.9989,0.]);g=[]
     for k in range(14):a=2*np.pi*k/14;g.append(cil(o+d*1+np.array([.9989*np.cos(a),.047*np.cos(a),np.sin(a)])*31,o+d*11+np.array([.9989*np.cos(a),.047*np.cos(a),np.sin(a)])*31,3,n=8))
     poe('n_tampa_tanque','preto_fosco',uniao(cil(o,o+d*11,31,n=48),cil(o+d*11,o+d*13.5,31,27,n=48),cil(o+d*13.5,o+d*15,14,12,n=24),*g))
 # ---------- Caixa do filtro de ar e da bateria ----------
@@ -142,7 +142,7 @@ def filtro():
     co=[(16.6,598)]+[p for k in range(4) for p in((21,604+k*5),(17.5,606.5+k*5))]+[(22,625),(22,629),(17,629),(14.5,620),(14,598)]
     poe('n_condutor_ar','borracha',Manifold.revolve(poli(co),36).transform(np.array([[1,0,0,462],[0,0,1,0],[0,-1,0,20]],float)))
     # compartimento da bateria
-    b0,b1,w=499,614,44;f=arred(CrossSection.square((b1-b0,2*w)).translate((b0,-w)),6)
+    b0,b1,w=498,617,44;f=arred(CrossSection.square((b1-b0,2*w)).translate((b0,-w)),6)
     cb=g(f,532,611)-g(f.offset(-2.6),534.5,640)
     cb=cb+uniao(caixa((484,606,-14),(502,609,14)),*[caixa((x,536,s*(w-1)),(x+3,606,s*(w+2.4))) for x in(520,545) for s in(1,-1)])
     poe('n_caixa_bateria','preto_fosco',cb);poe('n_cinta_bateria','borracha',tubo([(538,540,47.5),(538,619,47.5),(538,622,30),(538,622,-30),(538,619,-47.5),(538,540,-47.5)],2.5,10,raio=6))
@@ -175,7 +175,7 @@ def cabos():
         poe('n_cabo_acel_'+id,'borracha',ext([(824-3*d,960-6*d,222),(848-3*d,946-7*d,180),(868-4*d,929-7*d,150),(883-3*d,907-8*d,120),(895-2*d,882-8*d,90),(904+1*d,858-5*d,68+4*d),(911+6*d,830,63+5*d),(908+6*d,795,63+6*d),(900+3*d,755,58+7*d),(886+3*d,712,50+8*d),(868+4*d,655,45+8*d),(836+4*d,600,45+8*d),(796,528,40+6*d),(766,484,30),(756,462,z),(753,452,z)],3))
     # embreagem: do manete esquerdo ao braço no motor, com regulagem no suporte
     a,b=np.array(R(-32,102,77)),np.array(R(-79,82,118))
-    poe('n_cabo_embreagem','borracha',ext([(831,968,-216),(862,960,-180),(879,944,-150),(893,921,-120),(903,893,-90),(907,863,-66),(912,830,-64),(909,795,-62),(898,762,-54),(882,734,-26),(868,712,8),(854,682,42),(838,640,62),(818,600,66),(776,535,66),(706,470,72),(650,408,80),(a+(a-b)*.24).tolist()],3.4))
+    poe('n_cabo_embreagem','borracha',ext([(831,968,-216),(862,960,-180),(879,944,-150),(893,921,-120),(903,893,-90),(907,863,-66),(912,830,-64),(909,795,-62),(899,764,-52),(886,746,-26),(877,741,6),(868,726,46),(852,686,59),(838,640,63),(818,600,66),(776,535,66),(706,470,72),(650,408,80),(a+(a-b)*.24).tolist()],3.4))
     u=(b-a)/np.linalg.norm(b-a);poe('n_ponta_embreagem','zinco',uniao(cil(a-u*14,a+u*12,3.4,n=14),cil(a-u*8,a-u*4,7,n=6),cil(a+u*4,a+u*8,7,n=6),cil(a,b,1,n=8),cil(b-(0,5,0),b+np.array((0,5,0)),3.2,n=14)));poe('n_sanfona_embreagem','borracha',uniao(*[cil(a+u*(12+k*4),a+u*(16+k*4),4.6,3.4,n=14) for k in range(5)]))
     # velocímetro
     poe('n_cabo_velocimetro','borracha',ext([(946,853,-36),(957,834,-38),(970,805,-40),(977,768,-39),(974,728,-37),(970,690,-45),(969,643,-52),(972,600,-60),(980,540,-66),(992,470,-70),(1015,390,-73),(1050,320,-77),(1133,287,-74),(1178,284,-62),(1212,281,-46)],3.4))

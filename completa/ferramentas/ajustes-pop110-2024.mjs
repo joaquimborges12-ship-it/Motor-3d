@@ -94,10 +94,63 @@ pecas:[
 ['freios','Freio dianteiro','d_cabo','Cabo do freio dianteiro',['r_cabo_diant','r_terminal_cabo_manete','n_ponta_cabo_manete'],[0,0,0],'Vai do manete até o braço do freio da frente, com a porca de regulagem na ponta de baixo. Desfiado, dobrado ou duro para correr, tem de ser trocado.'],
 ['freios','Freio traseiro','t_vareta','Vareta do freio',['n_vareta'],[0,-30,300],'Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular.',{outros:'tirante do freio'}],
 ['freios','Freio dianteiro','d_guia_cabos','Guia dos cabos',['n_guia_cabos'],[0,0,-330],'Presa no espelho. Segura a capa dos dois cabos do freio.'],
-['eletrica','Bateria e carga','caixa_bateria','Suporte da bateria',['n_caixa_bateria','n_cinta_bateria'],[-40,120,0],'Caixa de plástico embaixo do banco, na frente da caixa do filtro de ar. A cinta de borracha segura a bateria.',{outros:'caixa da bateria'}],
-['eletrica','Luzes e buzina','buzina','Buzina',['r_buzina_e'],[140,-60,0],'Fica na frente do motor, presa embaixo do quadro.'],
+['eletrica','Bateria e fusíveis','caixa_bateria','Suporte da bateria',['n_caixa_bateria','n_cinta_bateria'],[-40,120,0],'Caixa de plástico embaixo do banco, na frente da caixa do filtro de ar. A cinta de borracha segura a bateria.',{outros:'caixa da bateria'}],
+['eletrica','Luzes e sinais','buzina','Buzina',['r_buzina_e'],[140,-60,0],'Fica na frente do motor, presa embaixo do quadro. Toca quando recebe 12 V.'],
 ['relacao','Relação','capa','Capa da corrente',['n_capa_corrente'],[0,40,-260],'Cobre a corrente por cima.'],
 ],
+/* ---------- A elétrica é a de eletrica/pop110. Destas peças fica a malha das Carenagens, que é a mesma e mais detalhada ---------- */
+foraDaEletrica:/^c_(painel|luz_|interruptor_ignicao|interruptor_setas|comutador_farol|interruptor_buzina|farol|lanterna|seta_|buzina($|__suporte))/,
+/* o cachimbo e o cabo da vela da casca do motor saem quando chega a elétrica: o cabo tem de chegar na bobina */
+saem:/^r_motor_(cachimbo|cabo_vela)_v16$/,
+/* dentro do motor ou do manete: na moto inteira quem aparece é a casca do motor */
+soEletrica:/^c_(alternador|sensor_(ckp|tp|eot|oxigenio)|vela$|interruptor_neutro|interruptor_freio_diant|injetor)/,
+/* [grupo, [[componente da Elétrica, malhas, para onde sai em mm, trocas]]] */
+eletrica:[
+['Bateria e fusíveis',[
+  ['bateria',['c_bateria*'],[-20,260,0]],
+  ['fusivel_principal',['c_fusivel_principal*'],[-60,240,140]],
+  ['fusivel_secundario',['c_fusivel_secundario*'],[60,200,140]]]],
+['Carga e ignição',[
+  ['alternador',['c_alternador'],[20,-60,-300]],
+  ['regulador_retificador',['c_regulador_retificador*'],[60,220,160]],
+  ['interruptor_ignicao',['r_chave_*','n_chave','n_chave_lamina'],[-240,220,60],{nome:'Chave de ignição',outros:'contato, miolo'}],
+  ['bobina',['c_bobina*'],[80,-60,220]],
+  ['vela',['c_vela*','cabo_vela'],[180,-60,200],{nome:'Vela, cachimbo e cabo'}]]],
+['Injeção e sensores',[
+  ['ecm',['c_ecm*'],[60,60,260],{outros:'módulo de injeção, central'}],
+  ['injetor',['c_injetor'],[60,140,120]],
+  ['bomba_combustivel',['c_bomba_combustivel*','c_sensor_nivel'],[0,300,0],{nome:'Bomba de combustível e boia',texto:'A bomba manda a gasolina com pressão para o bico. A boia presa nela mostra quando está na reserva.'}],
+  ['sensor_ckp',['c_sensor_ckp'],[-100,40,-280]],
+  ['sensor_tp',['c_sensor_tp'],[60,80,-200]],
+  ['sensor_eot',['c_sensor_eot'],[60,-60,-240]],
+  ['sensor_oxigenio',['c_sensor_oxigenio'],[80,-100,200]],
+  ['interruptor_neutro',['c_interruptor_neutro'],[-80,-60,-240]],
+  ['sensor_inclinacao',['c_sensor_inclinacao*'],[100,160,120]],
+  ['dlc',['c_dlc'],[-100,240,140]]]],
+['Luzes e sinais',[
+  ['farol',['farol_*'],[320,20,0]],
+  ['setas',['r_pisca_f_d','r_pisca_f_lente_d','r_pisca_f_frisos_d','r_pisca_f_e','r_pisca_f_lente_e','r_pisca_f_frisos_e'],[200,-40,0],{nome:'Setas dianteiras',outros:'piscas',texto:'Uma de cada lado, com lâmpada de 12 V e 10 W.',onde:'Na frente, uma de cada lado'}],
+  ['setas_tras',['r_pisca_t_d','r_pisca_t_lente_d','r_pisca_t_frisos_d','r_pisca_t_e','r_pisca_t_lente_e','r_pisca_t_frisos_e'],[-240,-20,0],{nome:'Setas traseiras',outros:'piscas',texto:'Uma de cada lado, com lâmpada de 12 V e 10 W.',onde:'Na traseira, uma de cada lado'}],
+  ['rele_setas',['c_rele_setas*'],[-60,160,200]],
+  ['lanterna',['r_lanterna_*'],[-360,20,0]],
+  ['interruptor_freio_diant',['c_interruptor_freio_diant'],[60,60,220]],
+  ['interruptor_freio_tras',['c_interruptor_freio_tras*'],[-20,60,260]]]],
+['Painel e comandos',[
+  ['painel',['r_mostrador*','r_ponteiro*'],[-160,220,0],{texto:'O velocímetro é por cabo, sem fio. As luzes são lâmpadas pequenas: ponto morto, setas, farol alto, reserva e injeção.'}],
+  ['punho_esquerdo',['r_comando_e','r_botoes_e'],[-200,430,-160],{nome:'Comandos do punho esquerdo',outros:'chave de luz',texto:'Farol alto e baixo, setas e buzina.',onde:'No guidão, no punho esquerdo'}]]],
+['Chicote',[
+  ['chicote',['fios','x_con_*','c_buzina__terminais','c_bobina__terminais','c_terra_chassi__terminais','c_bateria__capa_mais'],[0,0,0],{nome:'Chicote',outros:'chicote principal, fiação',texto:'Leva a energia e os sinais para a moto inteira. Quase todo ele corre escondido dentro de capas pretas.'}],
+  ['conectores',['x_con_*'],[0,0,0],{nome:'Conectores',outros:'plugues',texto:'Ligam o chicote a cada peça. Mau contato aqui parece defeito da peça.'}],
+  ['terra_chassi',['c_terra_chassi*'],[60,120,200]]]]],
+/* o terra da lanterna não passa pelo conector de trás */longe:['f_lanterna_terra'],
+/* rabicho: o pedaço de fio que vem preso na peça e termina no conector do chicote. [nome, ponta do fio, conector, peça da Elétrica que é dona, malha que o leva junto quando é tirada] */
+rabichos:[
+  ['seta_dd',/^seta_diant_dir/,'seta_diant_dir','setas','r_pisca_f_d'],['seta_de',/^seta_diant_esq/,'seta_diant_esq','setas','r_pisca_f_e'],
+  ['seta_td',/^seta_tras_dir/,'seta_tras_dir','setas_tras','r_pisca_t_d'],['seta_te',/^seta_tras_esq/,'seta_tras_esq','setas_tras','r_pisca_t_e'],
+  ['lanterna',/^lanterna\./,'traseiro','lanterna','r_lanterna_lente'],['ignicao',/^interruptor_ignicao/,'ignicao','interruptor_ignicao','r_chave_miolo'],
+  ['punho_e',/^(comutador_farol|interruptor_(setas|buzina))/,'guidao','punho_esquerdo','r_comando_e'],['painel',/^luz_|^e_painel_|^e_az_1$/,'painel','painel','r_mostrador'],
+  ['alternador',/^alternador/,'alternador','alternador','MOTOR:estator'],['ckp',/^sensor_ckp/,'ckp','sensor_ckp','MOTOR:sensor_pulso'],['neutro',/^interruptor_neutro/,'neutro','interruptor_neutro','MOTOR:interruptor_marcha'],
+  ['o2',/^sensor_oxigenio/,'o2','sensor_oxigenio','MOTOR:sensor_oxigenio'],['freio_diant',/^interruptor_freio_diant/,'freio_diant','interruptor_freio_diant','r_manete_d'],['freio_tras',/^interruptor_freio_tras/,'freio_tras','interruptor_freio_tras','e_c_interruptor_freio_tras']],
 /* o que muda no texto das peças de Freios e rodas. null = não entra (outra no lugar) */
 textos:{
 'freios/d_cabo':null,'freios/d_porca_regulagem':null,'freios/d_pino_conexao':null,'freios/d_mola_cabo':null,'freios/d_braco':{texto:'São duas chapas compridas, para baixo. Nele prendem os dois cabos: o do manete e o do pedal.'},'freios/t_pedal':null,'freios/t_trava_pedal':null,'freios/t_mola_pedal':null,'freios/t_eixo_pedal':null,'freios/t_vareta':null,'freios/t_cupilha_vareta':null,'relacao/capa':null,

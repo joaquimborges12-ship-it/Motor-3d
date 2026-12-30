@@ -1,7 +1,7 @@
 // Junta tudo o que o site já tem sobre a Pop 110i de 2024 na lista da Moto completa. Uso, na pasta do site: node completa/ferramentas/junta-pop.mjs     Grava pecas.js e extras.js em completa/pop110-2024.
 // Antes, se o motor mudou: motor-pop.mjs. Se mudou uma malha só desta tela: python3 completa/ferramentas/pop110/novas.py. Depois: versao.mjs. O que é só desta moto está em ajustes-pop110-2024.mjs.
-import {readFileSync,writeFileSync,existsSync} from 'node:fs';
-import A from './ajustes-pop110-2024.mjs';
+import {readFileSync,writeFileSync} from 'node:fs';
+import A from './ajustes-pop110-2024.mjs';import {fazExtras} from './extras.mjs';
 const PASTA='completa/pop110-2024/',FREIO='pop110-2016',le=f=>readFileSync(f,'utf8'),janela=f=>{const w={};new Function('window',le(f))(w);return w},malhasDe=f=>Object.values(Object.values(janela(f))[0])[0].pecas||Object.values(janela(f))[0].pecas,falta=[];
 const NOVAS=janela(PASTA+'novas.js').COMPLETA_NOVAS.pecas.map(p=>p.id),CAR=Object.values(janela('carenagens/pop110-2016.js').CARENAGENS)[0].pecas.map(p=>p.id).filter(n=>!A.fora.test(n)),FRE=Object.values(janela(`freios/${FREIO}/modelo.js`).CARENAGENS)[0].pecas.map(p=>p.id).filter(n=>!/^base|__/.test(n)&&!A.foraDosFreios.test(n));
 const nC=new Set([...CAR,...NOVAS]),nF=new Set(FRE),MOTOR=janela(PASTA+'motor.js').COMPLETA_MOTOR,PF=JSON.parse(le(`freios/${FREIO}/pecas.json`));
@@ -25,6 +25,14 @@ for(const q of PF.partes)for(const p of q.pecas){const [s,g,pre='']=A.partes[q.i
   const cods=(p.codigo||'').split(';').map(c=>c.trim().replace(/ \(.*/,'')).filter(c=>A.valem.includes(c)).map(c=>[c]),b={nome:A.nomes[id0]||p.nome,outros:p.outros,texto:p.texto,dado:p.dado,codigos:cods.length?cods:undefined,...t};
   const un=A.porLado[id0];if(!un){poe(s,g,{id:pre+p.id,...b,malhas});continue}
   for(const d of ['d','e'])poe(s,g,{id:pre+p.id+'_'+d,...b,nome:un+LADO[d],malhas:Object.fromEntries(Object.entries(malhas).filter(([n])=>ladoDe(n)===d))})}
+/* ---------- Elétrica: eletrica/pop110 ---------- */
+const separadas=new Set(partidas.flatMap(n=>[n+'_d',n+'_e'])),EM=Object.values(janela('eletrica/pop110/modelo.js').CARENAGENS)[0],dadosE=Object.values(janela('eletrica/pop110/dados.js').ELETRICA)[0],comp=dadosE.dados.componentes,nE=new Set([...EM.pecas.map(p=>p.id).filter(n=>/^[cx]_/.test(n)&&!A.foraDaEletrica.test(n)),'fios','cabo_vela',...A.rabichos.map(r=>'rabo_'+r[0])]),usa=new Set();
+for(const [g,l] of A.eletrica)for(const [id,ms,sai,extra] of l){const c=comp.find(c=>c.id===id)||{},o={};
+  for(const n0 of ms){const base=n0.replace(/\*$/,''),e=[...nE].filter(n=>n===n0||n0.endsWith('*')&&(base.endsWith('_')?n.startsWith(base):n===base||n.startsWith(base+'__')));if(e.length){for(const n of e){usa.add(n);o['e_'+n]=sai}continue}const m=n0.endsWith('*')?[...nC].filter(n=>n.startsWith(base)&&!partidas.includes(n)):nC.has(n0)||nF.has(n0)||separadas.has(n0)?[n0]:[];if(!m.length)falta.push('elétrica: não há '+n0);for(const n of m)o[n]=sai}
+  for(const r of A.rabichos)if(r[3]===id){usa.add('rabo_'+r[0]);o['e_rabo_'+r[0]]=Object.values(o)[0]||sai}
+  poe('eletrica',g,{id,nome:c.nome,texto:c.texto||c.funcao,onde:c.onde||c.local,malhas:o,...extra})}
+for(const n of nE)if(!usa.has(n))falta.push('elétrica sem dono: '+n);
+fazExtras({PASTA,EM,dadosE,A,usa,falta,direto:{ecm:'ecm',regulador_retificador:'regulador',injetor:'injetor',sensor_tp:'tp',sensor_eot:'eot',sensor_inclinacao:'inclinacao',dlc:'dlc',bomba_combustivel:'bomba',sensor_nivel:'bomba',rele_setas:'rele_setas',farol:'farol'}});
 /* ---------- O motor por fora (r_motor_*, de novas.js) aponta para a peça do motor inteiro ---------- */
 const casca={...A.casca},donos=new Set(pecas.flatMap(p=>Object.keys(p.malhas)));for(const n of nC)if(/^r_motor_/.test(n)&&!donos.has(n)){const b='m_'+n.slice(8).replace(/__.*|_v16$/g,'').replace('.','#'),m=MOTOR.pecas.find(p=>p.id===b||p.id.startsWith(b+'#'));if(m)casca[n]='motor/'+m.x;else falta.push('casca sem dono '+n)}
 for(const [n,id] of Object.entries(casca)){if(!pecas.some(p=>p.id===id))falta.push('casca '+n+' aponta para '+id);if(!nC.has(n))falta.push('casca que não há '+n)}
@@ -33,5 +41,5 @@ for(const n of [...nC,...nF])if(!donos.has(n)&&!casca[n]&&!partidas.includes(n))
 const simples=Object.keys(A.casca).filter(n=>nC.has(n)&&!nF.has(n)&&!/_pedal_/.test(n));
 for(const p of pecas)for(const k of ['texto','nome','outros'])if(/N\.m|Biz|\?/.test(p[k]||''))falta.push('conferir '+p.id+': '+p[k]);
 const ordem=A.sistemas.map(s=>sis[s.id]).filter(s=>s.grupos.length);
-writeFileSync(PASTA+'pecas.js','window.COMPLETA='+JSON.stringify({moto:'pop110-2016',id:'pop110-2024',nome:'Pop 110i',anos:'2024',cor:A.cor,freio:FREIO,fora:A.fora.source,foraDosFreios:A.foraDosFreios.source,desloca:A.desloca,partidas,simples,pintar:[],escondeComMotor:[],repetidas:A.repetidas,encaixe:[],saem:'^$',rabichos:{},soEletrica:[],casca,sistemas:ordem,pecas})+';\n');
+writeFileSync(PASTA+'pecas.js','window.COMPLETA='+JSON.stringify({moto:'pop110-2016',id:'pop110-2024',nome:'Pop 110i',anos:'2024',cor:A.cor,freio:FREIO,fora:A.fora.source,foraDosFreios:A.foraDosFreios.source,desloca:A.desloca,partidas,simples,pintar:[],escondeComMotor:[],repetidas:A.repetidas,encaixe:[],saem:A.saem.source,rabichos:Object.fromEntries(A.rabichos.map(r=>['e_rabo_'+r[0],r[4].replace('MOTOR:','m_')])),soEletrica:[...nE].filter(n=>A.soEletrica.test(n)).map(n=>'e_'+n),casca,sistemas:ordem,pecas})+';\n');
 console.log(ordem.map(s=>s.nome+' '+s.grupos.reduce((a,g)=>a+g.pecas.length,0)).join(', '));console.log(falta.join('\n'));
