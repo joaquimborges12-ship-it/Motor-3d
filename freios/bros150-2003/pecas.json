@@ -1,6 +1,6 @@
 {
  "moto": "Bros 150 ESD, disco na frente, de 2003 a 2008",
- "aviso_anos": "De 2003 a 2005 a relação é outra: não use os dentes e os elos daqui. Quase todas as medidas são do manual de serviços de 2009 a 2011. De 2006 em diante, as versões KS e ES têm tambor na frente. Confira sempre no balcão.",
+ "aviso_anos": "De 2003 a 2005 a coroa e a corrente são outras: veja os dois números na relação. Quase todas as medidas são do manual de serviços de 2009 a 2011. De 2006 em diante, as versões KS e ES têm tambor na frente. Confira sempre no balcão.",
  "partes": [
   {
    "id": "freio_dianteiro",
@@ -11,7 +11,7 @@
     0.28,
     -0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
    "pecas": [
     {
      "id": "paraf_disco",
@@ -27,8 +27,8 @@
      "ordem": 1,
      "qtd": 5,
      "texto": "Prendem o disco no cubo, no lado esquerdo.",
-     "aperto": "20 N.m",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-5. Valor do manual de 2009 a 2011; confira o do ano da moto."
+     "aperto": "De 2003 a 2005, 15 N.m nas porcas; de 2006 a 2008, 20 N.m nos parafusos",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-5. Valor do manual de 2009 a 2011; confira o do ano da moto."
     },
     {
      "id": "disco",
@@ -46,8 +46,8 @@
      "qtd": 1,
      "texto": "Gira junto com a roda. As pastilhas apertam as duas faces dele para parar a moto.",
      "medida": "Espessura de 3,8 a 4,2 mm",
-     "limite": "3,5 mm de espessura; empeno de 0,10 mm",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 15-3. Valor do manual de 2009 a 2011; confira o do ano da moto."
+     "limite": "3,5 mm de espessura. Empeno: de 2003 a 2005, 0,15 mm; de 2006 a 2008, 0,10 mm",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 15-3. Valor do manual de 2009 a 2011; confira o do ano da moto."
     },
     {
      "id": "pastilha_dentro",
@@ -151,9 +151,9 @@
      "outros": "pistões",
      "texto": "Dois, lado a lado e do mesmo tamanho. O manete empurra os dois juntos contra a pastilha de fora. Com risco ou ferrugem, o fluido vaza.",
      "dado": "27 mm",
-     "medida": "De 26,918 a 26,968 mm de diâmetro",
-     "limite": "26,91 mm",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 15-3. Valor do manual de 2009 a 2011; confira o do ano da moto."
+     "medida": "De 2003 a 2005, de 26,900 a 26,950 mm; de 2006 a 2008, de 26,918 a 26,968 mm",
+     "limite": "De 2003 a 2005, 26,89 mm; de 2006 a 2008, 26,91 mm",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 15-3. Valor do manual de 2009 a 2011; confira o do ano da moto."
     },
     {
      "id": "guarda_po",
@@ -700,7 +700,7 @@
     0.28,
     0.65
    ],
-   "aviso": "Depois de mexer no freio, aperte o pedal até ficar firme e teste antes de sair.",
+   "aviso": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
    "pecas": [
     {
      "id": "pedal",
@@ -1043,10 +1043,10 @@
      "ordem": 12,
      "qtd": 1,
      "texto": "Leva a força do motor para a roda. Lubrifique a cada 1.000 km.",
-     "dado": "428H",
-     "medida": "De 2006 a 2008, 428H de 128 elos. Folga de 20 a 30 mm",
+     "dado": "130 ou 128 elos",
+     "medida": "De 2003 a 2005, 428 de 130 elos; de 2006 a 2008, 428H de 128 elos. Folga de 20 a 30 mm",
      "limite": "511 mm em 41 pinos, com a corrente esticada (nova, 508 mm). Com 60 mm de folga ou mais, ela pode sair da coroa",
-     "fonte": "Manual do proprietário Honda NXR150 Bros 2006, página 53 e 54; Manual de serviços Honda NXR150 Bros (2009 a 2011), página 4-16. Valor do manual de 2009 a 2011; confira o do ano da moto.",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual do proprietário Honda NXR150 Bros 2006, página 53 e 54; Manual de serviços Honda NXR150 Bros (2009 a 2011), página 4-16. Valor do manual de 2009 a 2011; confira o do ano da moto.",
      "codigo": "H0640-KRE-900 (kit, 2003 a 2005); H0640-KRE-851 (kit, 2006 a 2008)"
     },
     {
@@ -1080,10 +1080,11 @@
      "ordem": 10,
      "qtd": 1,
      "texto": "Gira no eixo do câmbio e puxa a corrente. Não ponha corrente nova em pinhão gasto.",
-     "medida": "De 2006 a 2008, 17 dentes",
+     "medida": "17 dentes",
      "limite": "Dente gasto ou quebrado",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 1-6. Valor do manual de 2009 a 2011; confira o do ano da moto.",
-     "codigo": "H0640-KRE-900 (kit, 2003 a 2005); H0640-KRE-851 (kit, 2006 a 2008)"
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 1-6. Valor do manual de 2009 a 2011; confira o do ano da moto.",
+     "codigo": "H0640-KRE-900 (kit, 2003 a 2005); H0640-KRE-851 (kit, 2006 a 2008)",
+     "dado": "17 dentes"
     },
     {
      "id": "placa_pinhao",
@@ -1131,10 +1132,11 @@
      "ordem": 8,
      "qtd": 1,
      "texto": "Presa direto no cubo da roda de trás, sem borrachas. Troque sempre junto com a corrente e o pinhão.",
-     "medida": "De 2006 a 2008, 49 dentes; relação final 2,882",
+     "medida": "De 2003 a 2005, 50 dentes, relação final 2,941; de 2006 a 2008, 49 dentes, relação final 2,882",
      "limite": "Dente gasto ou quebrado",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 1-6. Valor do manual de 2009 a 2011; confira o do ano da moto.",
-     "codigo": "H0640-KRE-900 (kit, 2003 a 2005); H0640-KRE-851 (kit, 2006 a 2008)"
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 1-6. Valor do manual de 2009 a 2011; confira o do ano da moto.",
+     "codigo": "H0640-KRE-900 (kit, 2003 a 2005); H0640-KRE-851 (kit, 2006 a 2008)",
+     "dado": "50 ou 49 dentes"
     },
     {
      "id": "paraf_coroa",
@@ -1609,10 +1611,9 @@
      "ordem": 2,
      "qtd": 2,
      "texto": "Segura o peso e devolve a frente. Mola cansada deixa a frente baixa e mole. Troque as duas.",
-     "dado": "608,9 mm",
-     "medida": "Comprimento livre de 608,9 mm",
-     "limite": "596,7 mm",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto."
+     "medida": "Comprimento livre. De 2003 a 2005, 602 mm; de 2006 a 2008, 608,9 mm",
+     "limite": "De 2003 a 2005, 588,5 mm; de 2006 a 2008, 596,7 mm",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto."
     },
     {
      "id": "tubo",
@@ -1762,9 +1763,8 @@
      "qtd": 2,
      "outros": "cilindro externo, copo",
      "texto": "A parte de baixo, onde vai o eixo da roda. A esquerda tem as orelhas da pinça. Aqui a direita está aberta, e a outra fica montada para comparar.",
-     "dado": "176 ± 2,5 cm³",
-     "medida": "Óleo: 176 ± 2,5 cm³ em cada lado, nível de 184 mm",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto."
+     "medida": "Óleo em cada lado. De 2003 a 2005, 171,0 ± 2,5 cm³ e nível de 186 mm; de 2006 a 2008, 176 ± 2,5 cm³ e nível de 184 mm",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto."
     },
     {
      "id": "paraf_fundo",
@@ -2306,8 +2306,8 @@
      "qtd": 1,
      "texto": "Só o aro, sem raios e sem cubo.",
      "dado": "19 pol.",
-     "limite": "Empeno de 1,0 mm, para o lado e para cima",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto.",
+     "limite": "Empeno para o lado e para cima. De 2003 a 2005, 2,0 mm; de 2006 a 2008, 1,0 mm",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto.",
      "codigo": "H4470-KRM-850 (confira pelo chassi)"
     },
     {
@@ -2563,8 +2563,8 @@
      "qtd": 1,
      "texto": "Só o aro, sem raios e sem cubo.",
      "dado": "17 pol.",
-     "limite": "Empeno de 1,0 mm, para o lado e para cima",
-     "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 14-3. Valor do manual de 2009 a 2011; confira o do ano da moto.",
+     "limite": "Empeno para o lado e para cima. De 2003 a 2005, 2,0 mm; de 2006 a 2008, 1,0 mm",
+     "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 14-3. Valor do manual de 2009 a 2011; confira o do ano da moto.",
      "codigo": "H4270-KRE-A70"
     },
     {
@@ -3546,14 +3546,14 @@
     0.2,
     -0.75
    ],
-   "limite": "3,5 mm de espessura (novo, de 3,8 a 4,2 mm) e 0,10 mm de empeno.",
+   "limite": "3,5 mm de espessura (novo, de 3,8 a 4,2 mm). Empeno: de 2003 a 2005, 0,15 mm; de 2006 a 2008, 0,10 mm.",
    "medir": "Micrômetro em vários pontos. O empeno se mede com relógio comparador, depois de ver a folga dos rolamentos da roda.",
    "cliente": "O manete pulsa, ou a roda fica pesada com o freio solto.",
    "junto": [
     "Parafusos do disco",
     "As duas pastilhas"
    ],
-   "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 15-3 e 15-8. Valor do manual de 2009 a 2011; confira o do ano da moto."
+   "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 15-3 e 15-8. Valor do manual de 2009 a 2011; confira o do ano da moto."
   },
   {
    "parte": "freio_traseiro",
@@ -3725,7 +3725,7 @@
     "Coroa",
     "Pinhão"
    ],
-   "fonte": "Manual do proprietário Honda NXR150 Bros 2006, página 53 e 54; Manual de serviços Honda NXR150 Bros (2009 a 2011), página 4-16. Valor do manual de 2009 a 2011; confira o do ano da moto."
+   "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual do proprietário Honda NXR150 Bros 2006, página 53 e 54; Manual de serviços Honda NXR150 Bros (2009 a 2011), página 4-16. Valor do manual de 2009 a 2011; confira o do ano da moto."
   },
   {
    "parte": "roda_dianteira",
@@ -3853,7 +3853,7 @@
     0.14,
     1
    ],
-   "limite": "Mola: 596,7 mm de comprimento livre (nova, 608,9 mm). Tubo: empeno de 0,20 mm.",
+   "limite": "Comprimento livre da mola: de 2003 a 2005, 588,5 mm (nova, 602 mm); de 2006 a 2008, 596,7 mm (nova, 608,9 mm). Tubo: empeno de 0,20 mm.",
    "medir": "Meça a mola fora da bengala, deitada e sem carga.",
    "cliente": "Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.",
    "junto": [
@@ -3862,7 +3862,7 @@
     "Anéis de vedação",
     "Óleo, com a mesma quantidade nos dois lados"
    ],
-   "fonte": "Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto."
+   "fonte": "Suplemento de serviço Honda NXR150 Bros ESD de 2003, páginas 21-3, 21-8 e 21-12. Manual de serviços Honda NXR150 Bros (2009 a 2011), página 13-4. Valor do manual de 2009 a 2011; confira o do ano da moto."
   },
   {
    "parte": "suspensao_traseira",

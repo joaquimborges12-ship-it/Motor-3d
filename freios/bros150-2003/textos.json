@@ -1,6 +1,6 @@
 {
  "seguranca": "Depois de mexer no freio, aperte o manete até ficar firme, regule a folga do pedal e teste antes de sair.",
- "nota": "Valor do manual de 2009 a 2011. Confira o do ano da moto.",
+ "nota": "Valores dos manuais de 2003 e de 2009 a 2011. Confira o do ano da moto.",
  "pecas": {
   "freio-dianteiro": {
    "pastilha-dentro": {
@@ -45,8 +45,8 @@
    "corrente": {
     "jogo": "kit-relacao",
     "venda": "Kit de relação (corrente, coroa e pinhão)",
-    "dado": "428H",
-    "texto": "Leva a força do motor para a roda. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos. De 2003 a 2005 o código do kit é outro: H0640-KRE-900."
+    "dado": "130 ou 128 elos",
+    "texto": "Leva a força do motor para a roda. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
    },
    "coroa": {
     "jogo": "kit-relacao",
@@ -65,7 +65,6 @@
   "suspensao-dianteira": {
    "canela": {
     "dado": "",
-    "medida": "176 ± 2,5 cm³ de óleo em cada lado, nível de 184 mm*",
     "texto": "A parte de baixo, onde vai o eixo da roda. A da esquerda é diferente: a pinça do freio prende nela."
    },
    "haste": {
@@ -80,9 +79,6 @@
     "jogo": "retentores",
     "venda": "Jogo de retentores das bengalas",
     "texto": "Não deixa a poeira chegar no retentor. Nesta moto ele é curto, sem sanfona. No balcão vai o jogo, com o retentor."
-   },
-   "mola": {
-    "dado": "nova, 608,9 mm"
    }
   },
   "suspensao-traseira": {
@@ -160,8 +156,9 @@
   },
   "relacao": {
    "passos": [
-    "O motor gira o pinhão.",
-    "A corrente leva a força até a coroa, presa na roda de trás."
+    "O motor gira o pinhão, de 17 dentes.",
+    "A corrente leva a força até a coroa, presa na roda de trás: 50 dentes de 2003 a 2005, 49 de 2006 a 2008.",
+    "São quase três voltas do pinhão para uma volta da roda."
    ]
   },
   "suspensao-dianteira": {
@@ -291,8 +288,8 @@
      95
     ],
     "textos": [
-     "Nova 608,9 mm",
-     "Limite 596,7 mm"
+     "Nova 602 ou 608,9 mm",
+     "Limite 588,5 ou 596,7 mm"
     ]
    }
   },
@@ -333,9 +330,9 @@
  },
  "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2003 a 2008. Confira no balcão pelo chassi.",
  "codigos": {
-  "relacao/corrente": "H0640-KRE-851 (2006 a 2008)",
-  "relacao/coroa": "H0640-KRE-851 (2006 a 2008)",
-  "relacao/pinhao": "H0640-KRE-851 (2006 a 2008)",
+  "relacao/corrente": "H0640-KRE-900 (2003 a 2005); H0640-KRE-851 (2006 a 2008)",
+  "relacao/coroa": "H0640-KRE-900 (2003 a 2005); H0640-KRE-851 (2006 a 2008)",
+  "relacao/pinhao": "H0640-KRE-900 (2003 a 2005); H0640-KRE-851 (2006 a 2008)",
   "direcao/pista-coluna-cima": "H5321-KRE-B00",
   "direcao/esferas-cima": "H5321-KRE-B00",
   "direcao/pista-quadro-cima": "H5321-KRE-B00",
@@ -353,13 +350,15 @@
   "direcao/mesa-cima": "53300-KRE-850 (2006 a 2008)"
  },
  "versao_em": [
-  "relacao"
+  "relacao",
+  "suspensao-dianteira"
  ],
  "confirmar": "",
- "versao": "De 2003 a 2005 o kit de relação é outro",
+ "versao": "De 2003 a 2005 a relação e a mola da bengala são outras",
  "outras": [
-  "O desenho tem os dentes do kit de 2006 a 2008. Veja o ano da moto antes de pedir o kit."
+  "A coroa, a corrente, a mola e o óleo da bengala mudaram em 2006. Cada peça diz os dois números. Veja o ano da moto antes de pedir."
  ],
  "nota_se": "confira o do ano da moto",
- "anos_codigos": "2003 a 2008"
+ "anos_codigos": "2003 a 2008",
+ "linhas": 1
 }

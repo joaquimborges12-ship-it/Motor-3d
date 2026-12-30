@@ -1,5 +1,5 @@
 {
- "versao": "ESDD, sem freio combinado",
+ "versao": "Sem freio combinado",
  "outras": [
   "Conte as mangueiras que chegam na pinça da frente: uma é sem freio combinado, duas é com. Moto fabricada em 2017 pode ser modelo 2018, já com ele.",
   "ESD: disco na frente e tambor atrás."
@@ -65,15 +65,24 @@
   "relacao": {
    "corrente": {
     "dado": "428",
-    "medida": "folga de 20 a 30 mm"
+    "medida": "folga de 20 a 30 mm",
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Leva a força do motor para a roda. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
    },
    "trava-pinhao": {
     "aperto": "12 N·m, 2 parafusos*"
    },
    "pinhao": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Gira no eixo do câmbio e puxa a corrente. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos.",
     "medida": "16 dentes"
    },
    "coroa": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Presa direto no cubo da roda de trás, por seis parafusos e porcas, sem borrachas. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos.",
     "medida": "48 dentes; relação final 3,000"
    }
   },
@@ -334,7 +343,7 @@
   "suspensao-traseira/balanca": "52200-KRE-G30 (2016 e 2017)",
   "roda-dianteira/aro": "44701-KRE-920",
   "roda-dianteira/cubo": "44635-KRE-G00",
-  "roda-dianteira/buchas": "44312-KRE-920 (2016 e 2017)",
+  "roda-dianteira/buchas": "44312-KRE-920 (esquerda, 2016 e 2017)",
   "roda-dianteira/eixo": "44301-KRE-900",
   "roda-traseira/aro": "42701-KRE-G30",
   "roda-traseira/cubo": "42635-KRE-G30",
@@ -346,7 +355,10 @@
   "direcao/pista-quadro-baixo": "H5321-KRE-B00",
   "direcao/esferas-baixo": "H5321-KRE-B00",
   "direcao/pista-coluna-baixo": "H5321-KRE-B00",
-  "direcao/guarda-po-baixo": "53214-KA4-701"
+  "direcao/guarda-po-baixo": "53214-KA4-701",
+  "relacao/corrente": "H0640-KRE-G00",
+  "relacao/coroa": "H0640-KRE-G00",
+  "relacao/pinhao": "H0640-KRE-G00"
  },
  "nota_se": "confira o do ano da moto",
  "anos_codigos": "2015 a 2017"
