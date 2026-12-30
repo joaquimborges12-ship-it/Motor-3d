@@ -10,7 +10,7 @@ const nC=new Set(bloco('carenagens/bros160-2015.js').pecas.map(p=>p.id)),nF=new 
 /* para onde cada carenagem sai: a mesma lista de carenagens.js */
 const SAI=new Function('return '+le('carenagens/carenagens.js').match(/const SAI=(\{.*?\});/s)[1])();
 const mm=s=>s.map(v=>Math.round(v*1000)),soma=(a,b)=>a.map((v,i)=>v+b[i]),lado=(s,l)=>l==='e'?[s[0],s[1],-s[2]]:s,falta=[];
-const pecas=[],noAr=!new RegExp("id:'"+FREIO+"'[^}]*previa").test(le('freios/motos.js')),sis=Object.fromEntries(A.sistemas.map(s=>[s.id,{...s,...(/freios\/index/.test(s.url)&&!noAr?{area:undefined,url:undefined}:{}),grupos:[]}]));
+const pecas=[],noAr=u=>{const [,a,id]=(u||'').match(/(freios|eletrica)\/index\.html\?moto=(.+)/)||[];if(!a)return true;const l=le(a+'/motos.js').match(new RegExp("\\{id:'"+id+"'[^\\n]*"));return !!l&&!/previa/.test(l[0])},sis=Object.fromEntries(A.sistemas.map(s=>[s.id,{...s,...(!noAr(s.url)?{area:undefined,url:undefined}:{}),grupos:[]}]));
 function poe(sistema,grupo,p){const S=sis[sistema];let g=S.grupos.find(g=>g.nome===grupo);if(!g)S.grupos.push(g={nome:grupo,pecas:[]});p.sis=sistema;p.id=sistema+'/'+p.id;const t=A.textos[p.id];if(t===null)return;Object.assign(p,A.nomes[p.id]?{nome:A.nomes[p.id]}:{},t);
   for(const k in p)if(p[k]===undefined||p[k]==='')delete p[k];if(!Object.keys(p.malhas).length)falta.push('sem malha '+p.id);if(!p.texto)falta.push('sem texto '+p.id);if(pecas.some(q=>q.id===p.id))throw Error('repetida '+p.id);pecas.push(p);g.pecas.push(p.id)}
 /* ---------- Códigos: só os anos de 2015 a 2017; o que muda com a cor fica na área Carenagens ---------- */

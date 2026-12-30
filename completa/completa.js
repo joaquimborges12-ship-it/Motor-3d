@@ -28,7 +28,9 @@ function telaMoto(){painel.innerHTML=`<div><h2>${esc(D.nome)}</h2><p class="vers
   painel.querySelector('.busca input').oninput=e=>{busca=e.target.value;$('#resultado').innerHTML=busca.trim()?achadas():lista()}}
 /* um grupo aberto por vez em cada sistema: a câmera chega nele, e o resto do sistema fica transparente */
 const grupo={},idsDe=s=>grupo[s]&&sisDe.get(s).grupos.find(g=>g.nome===grupo[s])?.pecas;
-function abreGrupo(s,g){grupo[s]=g;for(const d of painel.querySelectorAll('details'))d.open=d.dataset.grupo===g;if(pronta&&cena.est.sis===s){cena.mostra(s,null,idsDe(s));cena.enquadra({margens:margens(s)})}}
+function abreGrupo(s,g){grupo[s]=g;for(const d of painel.querySelectorAll('details'))d.open=d.dataset.grupo===g;
+  /* o nome do grupo aberto fica logo abaixo de "Moto inteira" */const d=g&&painel.querySelector('details[open]'),v=painel.querySelector('.volta');if(d){const r=d.getBoundingClientRect().top,alto=pequena.matches?palco.getBoundingClientRect().bottom+v.offsetHeight:painel.getBoundingClientRect().top+(getComputedStyle(v).position==='sticky'?v.offsetHeight:0);if(r<alto||r>innerHeight-120)(pequena.matches?window:painel).scrollBy(0,r-alto)}
+  if(pronta&&cena.est.sis===s){cena.mostra(s,null,idsDe(s));cena.enquadra({margens:margens(s)})}}
 function telaSistema(s){const n=dele(s).length,pl=g=>`<ul class="pecas">${g.pecas.map(id=>linha(pecaDe.get(id))).join('')}</ul>`,num=n<=15;
   painel.innerHTML=`${volta('Moto inteira')}<h2>${esc(s.nome)}</h2>${s.nota?`<p class="versao">${esc(s.nota)}</p>`:''}<div class="linha-acao">${toda(s)?`<button type="button" data-mostra="${s.id}">Mostrar</button>`:`<button type="button" data-oculta="${s.id}">Ocultar ${esc(s.nome.toLowerCase())}</button>`}</div>
   ${n>20?`<div class="grupos">${s.grupos.map(g=>`<details data-grupo="${esc(g.nome)}"${grupo[s.id]===g.nome?' open':''}><summary>${esc(g.nome)}<small>${g.pecas.length}</small></summary>${pl(g)}</details>`).join('')}</div>`:num?`<ol class="pecas">${dele(s).map((id,i)=>linha(pecaDe.get(id)).replace('<strong>',`<i>${i+1}</i><strong>`)).join('')}</ol>`:s.grupos.map(g=>`<div>${s.grupos.length>1?`<h3>${esc(g.nome)}</h3>`:''}${pl(g)}</div>`).join('')}
