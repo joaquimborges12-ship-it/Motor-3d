@@ -69,7 +69,7 @@ mangueiras:{'freios/d_flexivel':['freios/d_mestre','freios/d_pinca'],'freios/t_f
 /* no lugar do cachimbo e do pedal do motor solto, os da moto */
 doChassi:{cachimbo:['e_c_vela__cachimbo'],cabo_vela:['e_cabo_vela'],pedal:['r_pedal_cambio','r_paraf_cambio','r_borracha_cambio']},
 /* com o motor inteiro à vista na moto: o miolo que tapa o vão sai, e o que a moto já tem não aparece duas vezes */
-escondeComMotor:['r_miolo'],repetidas:['m_pinhao_saida','m_placa_pinhao','m_placa_pinhao#0','m_placa_pinhao#1'],
+escondeComMotor:['r_miolo'],curtas:{m_estator:[735,404,78]},repetidas:['m_pinhao_saida','m_placa_pinhao','m_placa_pinhao#0','m_placa_pinhao#1'],
 semDono:['r_miolo'],
 /* malhas simples das Carenagens que somem quando chega o 3D detalhado, e a peça a que correspondem */
 casca:{r_rebites_disco:'freios/d_disco',r_pinos_pinca:'freios/d_pinca',r_capa_manete_d:'freios/d_manete',r_rolamento_coluna:'direcao/esferas_cima',r_rolamento_coluna2:'direcao/esferas_baixo',r_motor_tb_tampa1:'motor/tb_tampa',r_motor_tb_paraf_sensores:'motor/tb_sensores',r_motor_tb_paraf_conexao:'motor/tb_conexao'},
@@ -83,6 +83,7 @@ soEletrica:/^c_(alternador|sensor_|motor_partida|vela$|interruptor_neutro|interr
 eletrica:[
 ['Bateria e partida',[
   ['bateria',['c_bateria*'],[-20,40,-330]],
+  ['compartimento_bateria',['f_compartimento_bateria*'],[-20,-60,-120],{nome:'Compartimento da bateria',outros:'suporte da bateria, caixa da bateria',texto:'Peça de plástico presa no quadro, do lado esquerdo. Segura a bateria, o módulo e os relés. A forma segue o manual de 2025.'}],
   ['rele_partida',['c_rele_partida*'],[-150,120,-260]],
   ['fusivel_principal',['c_fusivel_principal'],[-190,200,-280],{texto:'Protege o sistema elétrico. O cabo do motor de partida não passa por ele.'}],
   ['fusiveis',['c_fusivel_secundario*','c_fusivel_painel'],[-60,260,-240],{nome:'Fusíveis secundários (10 A)',texto:'São dois. O 1 protege o painel, as setas, a buzina e a luz de freio. O 2 mantém o relógio e a memória do painel com a chave desligada.',onde:'Na caixa de fusíveis, em cima da bateria, atrás da tampa lateral esquerda'}],
