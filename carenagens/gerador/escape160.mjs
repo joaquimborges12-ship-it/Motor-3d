@@ -37,7 +37,7 @@ export function escape160(p3,{sobe=false}={}){ // sobe: na 2025 o tubo sobe atr�
     for(const [t,g] of [[62,1],[215,.5]])m.junta(torno(EE(t,g,RB-2),uni(sub(EE(t,g,60),EE(t,g,50))),[[9,0],[9,6],[7,7],[0,7]],24));
     add('escape_solda','preto',m,40);
     const c=soma(soma(soma(e0,ed,150),en,61),ez,-24);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-6.2,6.2,1.4,32),anel(c,Zd,6,9.5,-10.5,10.5,1,32)));
-    add('paraf_escape','zinco',J(anel(c,Zd,4.4,6,-13.5,13.5,.4,24),parafuso([c[0],c[1],c[2]+13.5],Zd,5.5,6),cil([c[0],c[1],c[2]-16],[c[0],c[1],c[2]+14],4,14)),36)}
+    add('paraf_escape','zinco',J(anel(c,Zd,4.4,6,-13.5,13.5,.4,24),parafuso([c[0],c[1],c[2]+13.5],Zd,5.5,6),cil([c[0],c[1],c[2]-13.2],[c[0],c[1],c[2]+14],4,14)),36)}
   /* Protetor feito de faixas ao comprido: cada fila é um vinco da foto, cada coluna uma posição; `vao` diz onde a chapa é aberta */
   const faixas=(filas,z,{vao=()=>false,vincos,cantos,aba=12})=>{const v={},f=[],n=filas.length,m=filas[0].length,k=(i,j)=>'p'+i+'_'+j;
     filas.forEach((l,i)=>l.forEach((q,j)=>v[k(i,j)]=p3(q[0],q[1],q[2]??z(i,j,q))));for(let i=0;i<n-1;i++)for(let j=0;j<m-1;j++)if(!vao(i,j))f.push([k(i,j),k(i,j+1),k(i+1,j+1),k(i+1,j)]);
