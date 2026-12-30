@@ -30,7 +30,7 @@ function anosDe(txt){const n=txt.match(/\d{4}/g).map(Number);return / a /.test(t
 const modeloDe=id=>MODELOS.find(m=>m.id===id),/* fora = moto que só existe na área Freios e rodas: vieram de lá o nome e os anos */grupoDe=id=>GRUPOS_BROS.find(g=>g.id===id)||(orc.motos?.[id]?.nome?{nome:orc.motos[id].nome,periodo:orc.motos[id].anos,id,fora:1}:undefined),nomeDe=q=>/^\d/.test(q)?'Bros '+q:q;
 window.motoFora=id=>{const g=grupoDe(id);return g?.fora?g:null};
 /* As motos e os anos que cabem naquela carenagem: "160|2019" */
-const opcoes=id=>{const g=grupoDe(id);if(g?.fora)return anosDe(g.periodo).map(ano=>({v:'|'+ano,q:'',ano,texto:String(ano)}));const a=modeloDe(id)?.anos||{};return Object.keys(a).flatMap(q=>a[q].map(ano=>({v:q+'|'+ano,q,ano,texto:Object.keys(a).length>1?nomeDe(q)+', '+ano:String(ano)})))};
+const opcoes=id=>{const g=grupoDe(id);if(g?.fora)return anosDe(g.periodo).map(ano=>({v:'|'+ano,q:'',ano,texto:String(ano)}));const a=modeloDe(id)?.anos||{},mais=orc.motos?.[id]?.mais;/* mais = anos em que só os freios são os mesmos (freios/motos.js) */return Object.keys(a).flatMap((q,k)=>[...a[q],...(mais&&!k?anosDe(mais).filter(x=>!a[q].includes(x)):[])].map(ano=>({v:q+'|'+ano,q,ano,texto:Object.keys(a).length>1?nomeDe(q)+', '+ano:String(ano)})))};
 const linhas=(codigos,id)=>{const dela=Object.keys(modeloDe(id)?.anos||{})[0];return codigos.map(c=>({q:String(c.moto||dela),anos:anosDe(c.anos),periodo:c.anos,freio:c.freio,cor:c.cor,diz:c.diz,menos:c.menos,cods:c.codigo.split('<br>')}))};
 /* Na Biz a capa do farol muda com o freio da frente. Em modelos.js: freio:{capa_farol:[anos em que muda]}, e o código diz de qual freio ele é.
    O freio é perguntado uma vez por moto, e só com uma peça dessas no orçamento */

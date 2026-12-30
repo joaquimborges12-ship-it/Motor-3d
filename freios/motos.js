@@ -11,14 +11,14 @@ window.MOTOS_FREIOS=[
   {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'07bd4fcd',vp:'3cd40bf0',vm:'02dad9f0'},
   {id:'cg160-titan-2022',nome:'CG 160 Titan',anos:'2022 a 2024',carenagem:'cg160-titan-2022',v:'857c6880',vp:'a9b18c24',vm:'71b608b2'},
   {id:'cg160-titan-2025',nome:'CG 160 Titan',anos:'2025 e 2026',carenagem:'cg160-titan-2025',v:'7fe9c129',vp:'1280d7ac',vm:'76eebb57'},
-  {id:'cg160-fan-2016-semcbs',nome:'CG 160 Fan',frente:'disco',anos:'2016 e 2017',carenagem:'cg160-fan-2016',previa:1,v:'e2fa165d',vp:'9d9b0632',vm:'b0a57df5'},
-  {id:'cg160-fan-2016',nome:'CG 160 Fan',frente:'disco',anos:'2018 a 2021',carenagem:'cg160-fan-2016',previa:1,v:'a797c1d9',vp:'7ef1e723',vm:'012420a6'},
-  {id:'cg160-fan-2022',nome:'CG 160 Fan',frente:'disco',anos:'2022 a 2024',carenagem:'cg160-fan-2022',previa:1,v:'40dde06e',vp:'be963e9e',vm:'8ebedbb2'},
-  {id:'cg160-fan-2025',nome:'CG 160 Fan',frente:'disco',anos:'2025 e 2026',carenagem:'cg160-fan-2025',previa:1,v:'6b9cfc2d',vp:'b6d2c5df',vm:'1b281229'},
-  {id:'cg160-start-2016-semcbs',nome:'CG 160 Start',frente:'tambor',anos:'2016 e 2017',carenagem:'cg160-start-2016',previa:1,v:'87d4b52b',vp:'3361134f'},
-  {id:'cg160-start-2016',nome:'CG 160 Start',frente:'tambor',anos:'2018 a 2021',carenagem:'cg160-start-2016',previa:1,v:'573a0b94',vp:'2ba66e1b'},
-  {id:'cg160-start-2022',nome:'CG 160 Start',frente:'tambor',anos:'2022 a 2024',carenagem:'cg160-start-2022',previa:1,v:'e4357f5d',vp:'578af80d'},
-  {id:'cg160-start-2025',nome:'CG 160 Start',frente:'disco',anos:'2025 e 2026',carenagem:'cg160-start-2025',previa:1,v:'232500b4',vp:'6b47f8d4',vm:'f3340107'},
+  {id:'cg160-fan-2016-semcbs',nome:'CG 160 Fan',frente:'disco',anos:'2016 e 2017',carenagem:'cg160-fan-2016',v:'e2fa165d',vp:'9d9b0632',vm:'b0a57df5'},
+  {id:'cg160-fan-2016',nome:'CG 160 Fan',frente:'disco',anos:'2018 a 2021',carenagem:'cg160-fan-2016',v:'a797c1d9',vp:'7ef1e723',vm:'012420a6'},
+  {id:'cg160-fan-2022',nome:'CG 160 Fan',frente:'disco',anos:'2022 a 2024',carenagem:'cg160-fan-2022',v:'40dde06e',vp:'be963e9e',vm:'8ebedbb2'},
+  {id:'cg160-fan-2025',nome:'CG 160 Fan',frente:'disco',anos:'2025 e 2026',carenagem:'cg160-fan-2025',v:'6b9cfc2d',vp:'40b7fe8a',vm:'1b281229'},
+  {id:'cg160-start-2016-semcbs',nome:'CG 160 Start',frente:'tambor',anos:'2016 e 2017',carenagem:'cg160-start-2016',v:'87d4b52b',vp:'3361134f'},
+  {id:'cg160-start-2016',nome:'CG 160 Start',frente:'tambor',anos:'2018 a 2021',carenagem:'cg160-start-2016',v:'573a0b94',vp:'2ba66e1b'},
+  {id:'cg160-start-2022',nome:'CG 160 Start',frente:'tambor',anos:'2022 a 2024',carenagem:'cg160-start-2022',v:'e4357f5d',vp:'578af80d'},
+  {id:'cg160-start-2025',nome:'CG 160 Start',frente:'disco',anos:'2025 e 2026',carenagem:'cg160-start-2025',v:'232500b4',vp:'e0632814',vm:'f3340107'},
   {id:'biz125-2006-ks',nome:'Biz 125',versao:'KS e ES',frente:'tambor',anos:'2006 a 2010',carenagem:'biz125-2006',v:'3c3340a2',vp:'cce29485'},
   {id:'biz125-2006',nome:'Biz 125',versao:'+',frente:'disco',anos:'2006 a 2010',carenagem:'biz125-2006',v:'7100fe3f',vp:'08b839e4',vm:'d0801173'},
   {id:'biz125-2011-ks',nome:'Biz 125',versao:'KS e ES',frente:'tambor',anos:'2011 a 2015',carenagem:'biz125-2011',v:'674ac6c9',vp:'4497aa20'},
@@ -35,6 +35,7 @@ window.MOTOS_FREIOS=[
   {id:'bros150-2009-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2009 a 2012',carenagem:'bros150-2009',v:'e9c006ec',vp:'8fcb9e43'},
   {id:'bros150-2013',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2013 e 2014',carenagem:'bros150-2013',v:'cdbdd0c0',vp:'feabf22a',vm:'67116c02'},
   {id:'bros150-2013-es',nome:'Bros 150',versao:'ES',frente:'tambor',anos:'2013 e 2014',carenagem:'bros150-2013',v:'26e7fea7',vp:'cf648df9'},
+  {id:'bros160-2015-semcbs',nome:'Bros 160',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',previa:1,v:'42db58cf',vp:'0dad16a0',vm:'13445d03'},
   {id:'bros160',nome:'Bros 160',anos:'2015 a 2021',carenagem:'bros160-2015',v:'0f3cffda',vp:'bcccdf95',vm:'f513afc3'}];
 /* a que ainda está em conferência só abre no computador de quem programa */
 if(location.hostname!=='localhost')MOTOS_FREIOS=MOTOS_FREIOS.filter(m=>!m.previa);
@@ -44,7 +45,8 @@ window.freiosEmOrdem=()=>{const LINHAS=['CG','Bros','Pop','Biz'],VERSOES=['Titan
   return MOTOS_FREIOS.map(m=>[chave(m),m]).sort(([a],[b])=>{const i=a.findIndex((v,k)=>v!==b[k]);return i<0?0:a[i]-b[i]}).map(([,m])=>m)};
 /* versao = quando duas motos têm o mesmo nome e os mesmos anos, e muda o freio */
 /* frente = o freio da frente, dito no quadro quando duas motos do mesmo modelo têm anos em comum */
+/* diz = o que distingue a moto das outras do mesmo modelo, embaixo dos anos; mais = anos que a moto da área Carenagens não tem, para o orçamento aceitar */
 window.nomeDosFreios=m=>m.nome+(m.versao?' '+m.versao:'');
 /* A escolha em dois passos (../escolha.js), na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; titulo = o h2 que muda com o passo; atual = a moto aberta */
 window.cartoesDosFreios=(caixa,{raiz='',titulo,atual}={})=>escolhaPorModelo(caixa,{lista:freiosEmOrdem(),area:'freios',titulo,atual,escolha:(atual?'../':'')+'index.html?area=freios',
-  versao:m=>(m.versao==='+'?m.nome.split(' ')[0]+' +':m.versao)+(m.frente?', '+m.frente+' na frente':''),detalhe:m=>/^Pop /.test(m.nome)?m.nome:'',endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'});
+  versao:m=>(m.versao==='+'?m.nome.split(' ')[0]+' +':m.versao)+(m.frente?', '+m.frente+' na frente':''),detalhe:m=>/^Pop /.test(m.nome)?m.nome:m.diz||'',endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'});
