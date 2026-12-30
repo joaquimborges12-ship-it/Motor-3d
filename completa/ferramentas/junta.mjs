@@ -21,7 +21,8 @@ const anosDe=t=>{const n=t.match(/\d{4}/g).map(Number);return / a /.test(t)?[201
 const codigosDe=(l,lados)=>{l=(l||[]).filter(c=>anosDe(c.anos).length);if(!l.length||l.some(c=>c.cor))return undefined;return l.map(c=>[c.codigo,[lados&&c.lado?(c.lado==='d'?'direito':'esquerdo'):'',escreve(anosDe(c.anos))].filter(Boolean).join(', ')].filter(Boolean))};
 /* ---------- Carenagens e o que elas mostram do resto da moto ---------- */
 const nomesDe=p=>p.malhas.flatMap(n=>p.par?[n+'_d',n+'_e']:[n]).filter(n=>nC.has(n));
-for(const p of [...CAR.pecas,...A.novas]){const onde=A.grupos[p.id]||A.grupos[p.grupo];if(!onde)continue;const [s,g,mais]=onde,base=mm((CAR.sai||{})[p.id]||p.sai||SAI[p.id]||[0,0,0]),malhas={};if(p.junto){const j=MOTOR.pecas.find(q=>q.x===p.junto).sai;base.forEach((v,i)=>base[i]=v+j[i])}
+/* a malha do banco é de duas peças: no toque vale o banco completo, que vem primeiro */
+for(const p of [...CAR.pecas.filter(p=>p.id!=='capa_banco'),...CAR.pecas.filter(p=>p.id==='capa_banco'),...A.novas]){const onde=A.grupos[p.id]||A.grupos[p.grupo];if(!onde)continue;const [s,g,mais]=onde,base=mm((CAR.sai||{})[p.id]||p.sai||SAI[p.id]||[0,0,0]),malhas={};if(p.junto){const j=MOTOR.pecas.find(q=>q.x===p.junto).sai;base.forEach((v,i)=>base[i]=v+j[i])}
   for(const n of [...nomesDe(p),...(A.junto[p.id]||[])]){if(A.separadas[p.id]?.includes(n))continue;if(!nC.has(n)){falta.push('não há '+n);continue}malhas[n]=soma(lado(base,p.par&&n.endsWith('_e')?'e':''),mais||[0,0,0])}
   poe(s,g||p.grupo,{id:p.id,nome:p.nome,outros:p.outros,texto:p.texto,codigos:p.codigo?[[p.codigo]]:codigosDe(CAR.codigos[p.id],p.par),malhas,olha:p.dentro?1:undefined,fora:p.fora})}
 /* ---------- Freios, relação, rodas, suspensão e direção: o 3D detalhado, sem freio combinado ---------- */

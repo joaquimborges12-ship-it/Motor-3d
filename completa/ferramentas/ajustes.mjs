@@ -33,7 +33,7 @@ porLado:{'carenagens/aba':1,'carenagens/aba_inferior':1,'carenagens/tampa_latera
   'suspensao/d_bujao':1,'suspensao/d_mola':1,'suspensao/d_tubo':1,'suspensao/d_pistao':1,'suspensao/d_mola_retorno':1,'suspensao/d_trava_oleo':1,'suspensao/d_canela':1,'suspensao/d_paraf_fundo':1,'suspensao/t_esticador':'Esticador da corrente','suspensao/t_tampa_balanca':'Tampa da ponta da balança',
   'rodas/d_bucha':'Bucha lateral do eixo','rodas/t_bucha':'Espaçador lateral do eixo','eletrica/setas':'Seta dianteira','eletrica/setas_tras':'Seta traseira'},
 /* malhas que nas Carenagens vão junto e aqui são peça à parte (tampa do tanque) */
-separadas:{tanque:['tampa_tanque','tampa_tanque_meio','paraf_bocal']},
+separadas:{tanque:['tampa_tanque','tampa_tanque_meio','paraf_bocal'],tampa_tanque:['paraf_bocal']},
 novas:[
   /* caixa do filtro de ar: filtro.mjs. fora: não sai junto com o motor */
   {id:'elemento_filtro',nome:'Filtro de ar',outros:'elemento do filtro, refil',texto:'Papel sanfonado que segura a poeira antes de o ar entrar no motor. Filtro sujo prende o ar, e a moto gasta mais e perde força. Fica embaixo do banco e da tampa da caixa.',malhas:['q_papel','q_vedacao'],sai:[0,.13,0],codigo:'17211-KWG-B00',fora:1},
@@ -49,7 +49,6 @@ novas:[
   {id:'mangueira_filtro',nome:'Mangueira do filtro de ar',outros:'mangote, duto de ar',texto:'Leva o ar limpo da caixa até o corpo do acelerador. Rasgada ou solta, deixa entrar poeira no motor.',malhas:['q_mangueira','q_ressonador'],sai:[.02,-.14,.08],fora:1},
   {id:'abracadeira_filtro',nome:'Abraçadeira da mangueira do filtro',texto:'Aperta a mangueira no corpo do acelerador.',malhas:['q_abracadeiras'],sai:[.02,-.2,.12],fora:1},
   {id:'dreno_filtro',nome:'Dreno da caixa do filtro',outros:'mangueirinha da caixa',texto:'Junta a água e o óleo que entram na caixa. Tire o tampão para esvaziar.',malhas:['q_dreno','q_dreno_presilha'],sai:[-.03,-.14,0],fora:1},
-  {id:'tampa_tanque',grupo:'Tanque e banco',nome:'Tampa do tanque',outros:'tampa de combustível, bocal',texto:'Fecha a boca do tanque e abre com a chave da moto. É uma peça separada do tanque.',malhas:['tampa_tanque','tampa_tanque_meio'],sai:[0,.34,0]},
   {id:'paraf_bocal',grupo:'Tanque e banco',nome:'Parafusos da tampa do tanque',texto:'Prendem o aro da tampa no tanque.',malhas:['paraf_bocal'],sai:[0,.44,0]},
   {id:'pisca_traseiro',grupo:'Traseira',nome:'Piscas traseiros',outros:'setas',texto:'Lente clara com lâmpada âmbar de 12 V e 10 W, um de cada lado.',malhas:['r_pisca_haste_t1','r_pisca_fundo_t1','r_pisca_lente_t1','r_pisca_lampada_t1','r_pisca_haste_t-1','r_pisca_fundo_t-1','r_pisca_lente_t-1','r_pisca_lampada_t-1'],sai:[-.42,-.08,0]},
   {id:'luz_placa',grupo:'Traseira',nome:'Luz da placa',texto:'Ilumina a placa. Lâmpada de 12 V e 5 W.',malhas:['luz_placa'],sai:[-.44,-.04,0]},

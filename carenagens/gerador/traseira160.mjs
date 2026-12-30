@@ -10,6 +10,13 @@ const bb=curva([[158,208],[200,221],[235,240],[262,258],[300,276],[340,293],[370
 const bw=curva([[158,70],[166,88],[185,101],[240,116],[290,118],[330,112],[390,99],[440,88],[475,80],[497,66]]);
 const bc=banco({de:158,ate:497,topo:bt,baixo:bb,larg:bw,P:p3});
 poe('banco','banco',bc,60);
+/* Por dentro da capa: a espuma, 3 mm menor em toda a volta, e a base de plástico com nervuras e quatro borrachas */
+poe('r_espuma_banco','espuma',banco({de:163,ate:492,topo:u=>bt(u)+1.6,baixo:u=>Math.max(bt(u)+3,bb(u)-3.4),larg:u=>bw(u)-4,P:p3}),60);
+{const F=(u,q,h)=>{const v=Math.max(bt(u)+4.5,bb(u)-1.6),p=p3(u,v,q*(bw(u)-5));return [p[0],p[1]+h+7*(1-q*q),p[2]]},cp=(h0,h1,u0=164,u1=489,q0=1)=>{const g=(s,t,h)=>F(mix(u0,u1,s),mix(-q0,q0,t),h),m=new Malha().junta(grade((s,t)=>g(s,t,h1),60,20)).junta(grade((s,t)=>g(s,t,h0),60,20));
+  for(const t of [0,1])m.junta(grade((s,k)=>g(s,t,mix(h0,h1,k)),60,1));for(const s of [0,1])m.junta(grade((t,k)=>g(s,t,mix(h0,h1,k)),20,1));return m},bs=cp(-1.6,1.6);
+  for(const u of [200,245,290,335,380,425])bs.junta(cp(-6,-1.6,u-.8,u+.8,.86));
+  poe('r_base_banco','preto_fosco',bs,40);
+  poe('r_borrachas_banco','borracha',new Malha().junta(caixa([X(215),F(215,.6,-6)[1],.6*bw(215)],[22,9,14],3)).junta(caixa([X(215),F(215,.6,-6)[1],-.6*bw(215)],[22,9,14],3)).junta(caixa([X(400),F(400,.6,-6)[1],.6*bw(400)],[22,9,14],3)).junta(caixa([X(400),F(400,.6,-6)[1],-.6*bw(400)],[22,9,14],3)))}
 
 /* ---------- Rabeta ---------- */
 poe('rabeta','rabeta',rabeta160(p3,braco,lentePlana),40);if(lentePlana)poe('rabeta_m','rabeta_fosca',mRabeta160(p3),30);
