@@ -100,8 +100,8 @@ window.DIFERENCAS={
   paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."]
  },
  'biz125-2011|biz125-2025':{
-  capa_farol:["mudou","O código é outro nos dois freios. Na 2025 a ES é tambor e a EX é disco."],
-  paralama_dianteiro:["nao-conferido","Formas diferentes nas fotos. Falta confirmar o código da 2025."],
+  capa_farol:["mudou","Os códigos conferidos são outros. Na 2025 a ES é tambor e a EX é disco."],
+  paralama_dianteiro:["mudou","Formas diferentes nas fotos, e o código é outro."],
   escudo:["so-a","Na 2025 a frente tem três peças: o bico e um painel de cada lado."],
   bico:["so-b","Na 2011 a frente é uma peça só, o escudo."],
   painel_frente:["so-b","Na 2011 a frente é uma peça só, o escudo."]
@@ -123,17 +123,17 @@ window.DIFERENCAS={
   bico:["so-b","Na 2011 a frente é uma peça só, o escudo."],
   painel_frente:["so-b","Na 2011 a frente é uma peça só, o escudo."],
   paralama_dianteiro:["mudou","Na 2018 tem um vinco marcado do lado."],
-  paralama_dentro:["nao-conferido","Há loja que vende a mesma de 2011 a 2021. Confirme o código."],
+  paralama_dentro:["","O mesmo código de 2017 a 2022."],
   paralama_traseiro:["nao-conferido","Há loja que vende o mesmo de 2011 a 2018. Confirme o código."],
-  tampa_lateral:["mudou","Os códigos conferidos são outros. Falta o da direita da 2018."],
+  tampa_lateral:["mudou","Os códigos conferidos são outros."],
   capa_quadro:["nao-conferido"],
   tampa_inferior:["nao-conferido"],
   lateral_dentro:["nao-conferido"],
   carcaca_lanterna:["nao-conferido"]
  },
  'biz125-2018|biz125-2025':{
-  tampa_lateral:["mudou","Os códigos conferidos são outros. Falta o da direita da 2018."],
-  painel_frente:["mudou","Os códigos conferidos são outros. Falta o da esquerda da 2018."],
+  tampa_lateral:["mudou","Os códigos conferidos são outros."],
+  painel_frente:["mudou","Os códigos conferidos são outros."],
   lateral_dentro:["nao-conferido","Não aparece separada na 2025."]
  },
  'pop100-2007|pop100-2013':{
@@ -141,9 +141,13 @@ window.DIFERENCAS={
   visor:["","Código visto de 2011 em diante. De 2007 a 2010 falta conferir."]
  },
  'pop100-2013|pop110-2016':{
+  paralama_dianteiro:["","Na moto branca o código é o mesmo. Nas outras cores falta conferir."],
   lateral:["mudou","As lojas vendem cada uma para a sua moto."],
   rabeta:["so-b"],
   rabeta_central:["so-b"]
+ },
+ 'cg125-fan-2008|cg125-fan-2009':{
+  paralama_dianteiro:["","Vale para a azul e a preta de 2009. Na vermelha falta conferir."]
  }
 };
 /* Compara as peças de duas motos. anoA e anoB são opcionais: sem o ano, só diz que serve se o código for o mesmo em todos os anos conferidos.
