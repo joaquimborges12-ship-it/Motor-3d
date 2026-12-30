@@ -17,11 +17,11 @@ export function meiaCana(q,folga,abre,esp=1.8){
   for(const t of [0,1])m.junta(grade((s,k)=>P(s,t,k*esp),n,1));for(const s of [0,1])m.junta(grade((t,k)=>P(s,t,k*esp),36,1));return m;
 }
 /* Saída do cabeçote, medida no motor: centro da junta, para onde ela olha (15 graus para baixo) e os dois prisioneiros [altura, lado]. S(n,y,z): n para fora do motor */
-const SO=[853,532.7,0],SD=[Math.cos(Math.PI/12),-Math.sin(Math.PI/12),0],PRIS=[[14.55,19.95],[-7.96,-21.05]],S=(n,y=0,z=0)=>[SO[0]+SD[0]*n-SD[1]*y,SO[1]+SD[1]*n+SD[0]*y,z];
+const SO=[840.9,573.1,0],SD=[Math.cos(Math.PI/12),-Math.sin(Math.PI/12),0],PRIS=[[14.55,19.95],[-7.96,-21.05]],S=(n,y=0,z=0)=>[SO[0]+SD[0]*n-SD[1]*y,SO[1]+SD[1]*n+SD[0]*y,z];
 /* meia volta por fora de um prisioneiro, em (z, y) */
 const orelha=([y,z],r=8.6)=>{const g=Math.atan2(y,z);return [-1.45,-.8,0,.8,1.45].map(k=>[z+r*Math.cos(g+k),y+r*Math.sin(g+k)])};
 /* A curva sai do cabeçote, desvia do tubo da frente do quadro, passa ao lado do cilindro, entra por dentro do quadro e sobe até o silencioso */
-export const CURVA=[[...S(1.4),14],[859.5,530.2,3,14],[862,527.7,11,13.6],[867.5,525,21.5,13.7],[876.5,522.5,32.5,14.2],[887,521.5,43,14.6],[896,524,57,15],[899,529,72,15.4],[895,534,88,15.5],[884,538,101,15.5],[868,541,110,15.5],[843,545,117,15.5],[776,556,119,15.5],[722,568,117,15.5],[675,575,111,15.5],[637,570,101,15.5],[604,553,86,15.5],[575,534,70,16],[545,526,60,17],[486,528,58,17.5],[417,542,62,18]];
+export const CURVA=[[...S(1.4),14],[856,569,1,14],[866,564.5,6,14],[874.5,558,17,14],[883,550,32,14.4],[890,542.5,50,15],[891,537.5,68,15.4],[884,535.5,86,15.5],[869,537,102,15.5],[848,541.5,112,15.5],[820,547.5,118,15.5],[776,556,119,15.5],[722,568,117,15.5],[675,575,111,15.5],[637,570,101,15.5],[604,553,86,15.5],[575,534,70,16],[545,526,60,17],[486,528,58,17.5],[417,542,62,18]];
 /* modelo '2003': silencioso mais baixo e mais fino atrás, protetor curto e a chapinha de dois parafusos na curva */
 export function escape150({protetor='escudo',modelo='2009'}={}){
   const v03=modelo==='2003';
