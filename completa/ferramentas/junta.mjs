@@ -61,7 +61,7 @@ for(const n of nE)if(!usa.has(n))falta.push('elétrica sem dono: '+n);
 /* ---------- O motor por fora (r_motor_*, das Carenagens) aponta para a peça do motor inteiro ---------- */
 const casca={...A.casca};for(const n of nC)if(/^r_motor_/.test(n)&&!casca[n]){const b=n.slice(8),m=[...nM.values()].find(p=>[b,b+'.0',b+'#0',b.replace(/(\d)$/,'.$1')].includes(p.id.slice(2)));if(m?.x)casca[n]='motor/'+m.x;else if(!/batente/.test(b))falta.push('casca sem dono '+n)}casca.r_motor_tb_batente='motor/tb_corpo';
 const donos=new Set(pecas.flatMap(p=>Object.keys(p.malhas)));for(const n of [...nC,...nF])if(!donos.has(n)&&!casca[n]&&!A.semDono.includes(n)&&!A.saem.test(n))falta.push('ninguém é dono de '+n);
-for(const p of pecas){for(const k of ['texto','nome','outros'])if(/CBS|combinad|2018|2019|20[2-9]\d(?<!manual de 2025)|LED|N\.m/.test(p[k]||''))falta.push('conferir '+p.id+': '+p[k]);delete p.caminho0}
+for(const p of pecas){for(const k of ['texto','nome','outros'])if(/CBS|combinad|2018(?<!manual de 2018)|2019|20[2-9]\d(?<!manual de 2025)|LED|N\.m/.test(p[k]||''))falta.push('conferir '+p.id+': '+p[k]);delete p.caminho0}
 /* quem prende o quê, para o Desmontar */
 for(const [s,l] of Object.entries(A.prende))for(const [a,b] of Object.entries(l)){const p=pecas.find(p=>p.id===s+'/'+a),q=b.split(' ').map(x=>x.includes('/')?x:s+'/'+x);for(const id of [s+'/'+a,...q])if(!pecas.some(p=>p.id===id))falta.push('prende: não há '+id);if(p)p.prende=q}
 const ordem=A.sistemas.map(s=>sis[s.id]);

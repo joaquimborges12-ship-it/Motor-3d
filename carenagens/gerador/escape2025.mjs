@@ -11,7 +11,7 @@ export function escape2025(p3){
   /* eixo do silencioso: e = para a frente e para baixo, n = para cima, z = para fora */
   const o=[-140,806,118],e=uni([.815,-.58,.035]),n=uni([.58,.815,0]),z=cruz(e,n)[2]>0?cruz(e,n):cruz(n,e),P=(t,a,b)=>soma(soma(soma(o,e,t),n,a),z,b),EE=(t,g,r)=>P(t,r*Math.sin(g),r*Math.cos(g));
   const R=47.5;
-  add('escape','preto',varre([...[62,120,220,300,336].map(t=>[...P(t,0,0),R]),[...P(356,-1,0),R-5],[...P(385,-3,1),32],[...P(404,-4,1),21],[268,566,121,19.5],[298,565,111,19.5],[...EMENDA,19.5]],{lados:64}),40);
+  add('escape','preto',varre([...[62,120,220,300,336].map(t=>[...P(t,0,0),R]),[...P(356,-1,0),R-5],[...P(385,-3,1),32],[...P(404,-4,1),21],[268,568,124,19.5],[298,568,117,19.5],[...EMENDA,19.5]],{lados:64}),40);
   {const cord=(a,d,r,w=2.4)=>torno(a,d,Array.from({length:7},(_,i)=>[r-.6+2*Math.sin(i/6*Math.PI),mix(-w,w,i/6)]),64),m=J(cord(P(338,0,0),e,R-.4),cord(P(404,-4,1),e,21,2));
     m.junta(J(...[1,-1].map(q=>placa([[-24,R-3,1],[24,R-3,1],[9,72],[-9,72]],q*10-1.5,q*10+1.5,{ch:.5}).move(p=>P(210+p[0],p[1],-38+p[2])))));add('escape_solda','preto',m,40);
     const c=P(210,62,-38);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-9,9,1.6,32),anel(c,Zd,6,9.5,-13,13,1,32)));
