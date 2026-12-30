@@ -7,7 +7,7 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160 e CG 125 Fan: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=c4504e04">
+<link rel="stylesheet" href="topo.css?v=c6ee39a4">
 <link rel="stylesheet" href="estilo.css?v=18501ffa">
 <link rel="stylesheet" href="comandos.css?v=1ea009fc">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
@@ -72,14 +72,14 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <!-- ====== Escolha da moto, na área Elétrica (os cartões saem de eletrica/motos.js) ====== -->
 <section class="inicio" id="qual-eletrica" aria-labelledby="eletrica-titulo" hidden>
   <h2 id="eletrica-titulo">Qual é a moto?</h2>
-  <div class="fila eletricas"></div>
+  <div class="passos"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 
 <!-- ====== Escolha da moto, na área Freios e rodas (os cartões saem de freios/motos.js) ====== -->
 <section class="inicio" id="qual-freios" aria-labelledby="freios-titulo" hidden>
   <h2 id="freios-titulo">Qual é a moto?</h2>
-  <div class="familias"></div>
+  <div class="passos"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
 
@@ -242,10 +242,10 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 
 <noscript><p class="carregando">Este site precisa de JavaScript para mostrar o motor.</p></noscript>
 <script src="carenagens/grupos.js?v=3901f133"></script>
-<script src="escolha.js?v=7219bf2b"></script>
-<script src="eletrica/motos.js?v=7fd2fe22"></script>
-<script src="freios/motos.js?v=1cda7d63"></script>
-<script src="moto.js?v=9bd2ab42"></script>
+<script src="escolha.js?v=29477aac"></script>
+<script src="eletrica/motos.js?v=92b017bc"></script>
+<script src="freios/motos.js?v=f032df14"></script>
+<script src="moto.js?v=7891fa8b"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{
