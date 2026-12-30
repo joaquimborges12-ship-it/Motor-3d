@@ -70,14 +70,17 @@ def quadro():
     L.append(uniao(cil((468,190,77),(468,190,88),7),cil((430,214,77),(430,214,104),3.5,n=16)))
     # olhais da dobradiça do banco
     L.append(uniao(*[tira([(601,556),(590,628)],15,*sorted((s*32.6,s*36.6)),[(590,628,4.2)]) for s in(1,-1)]))
-    # chapinhas soldadas que seguram o relé das setas, o conector da lanterna e o fusível secundário
+    # chapinha soldada que segura o relé das setas (lugar: manual, p. 1-19; a chapinha é estimada). O fusível secundário vai no suporte do sensor de inclinação
     liga=lambda a,b:Manifold.batch_hull([caixa(*a),caixa(*b)])
-    L+=[liga(((399,590,70),(413,597,75)),((399,577,81),(413,585,84.2))),liga(((350,542,77),(362,548,81)),((360,562,95),(376,574,98.2))),liga(((714,556,-12),(732,563,-6)),((711,574,-20),(727,580,-16.9)))]
+    L+=[liga(((399,590,70),(413,597,75)),((399,577,81),(413,585,84.2)))]
     poe('n_quadro','preto_brilho',uniao(L))
     # talão do pneu de trás, encostado na aba do aro; arruela do eixo da balança; garfo e pino do manete da embreagem
     ta=Manifold.revolve(poli([(176,25.3),(185,25.3),(184.6,28.4),(178.5,30)]),96).translate((0,259,0));poe('n_talao_tras','borracha',uniao(ta,ta.mirror((0,0,1))))
     poe('n_arruela_balanca','zinco',cil((448,285,-123.6),(448,285,-116.8),13,n=36)-cil((448,285,-130),(448,285,-110),7.2,n=24))
-    poe('n_garfo_manete_e','preto_fosco',uniao(*[Manifold.batch_hull([cil((860.3,y,-216),(860.3,y+3,-216),8.6,n=24),cil((840,y0,-214),(840,y0+4,-214),7,n=20)]) for y,y0 in((985.2,984),(956.6,966))],cil((860.3,956.6,-216),(860.3,988,-216),3.6,n=16)))
+    for l,s in(('e',-1),('d',1)):poe('n_garfo_manete_'+l,'preto_fosco',uniao(*[Manifold.batch_hull([cil((860.3,y,s*216),(860.3,y+3,s*216),8.6,n=24),cil((840,y0,s*214),(840,y0+4,s*214),7,n=20)]) for y,y0 in((985.2,984),(956.6,966))],cil((860.3,956.6,s*216),(860.3,988,s*216),3.6,n=16)))
+    # o lado direito tem ainda a ponta do manete em volta do pino e a orelha onde rosqueia o terminal do cabo do freio
+    u=np.array((-.15,.59,.79));u/=np.linalg.norm(u);p=np.array((866.,975.1,203.));g=N['n_garfo_manete_d'];poe('n_garfo_manete_d','preto_fosco',soma((g['v'],g['i']),malha(cil((860.3,966,216),(860.3,984,216),7.6,n=24)),malha(Manifold.batch_hull([cil(p-u,p+u*5,7.6,n=24),caixa((838,968,205.5),(858,986,211))]))))
+    poe('n_suporte_fusivel','zinco',uniao(liga(((672,556,37.5),(688,570,39.9)),((694,580,20),(697,592,24))),liga(((694,580,20),(697,592,24)),((716,604,2),(727,616,4)))))
     # parafusos do motor
     f=[]
     f.append(uniao(paraf((SUP[0],SUP[1],-42),(0,0,-1),102,5,8.5,6),porca((SUP[0],SUP[1],49),(0,0,1),5)))
@@ -161,7 +164,7 @@ def cabos():
     # freio combinado: do suporte no lado direito, por baixo da espinha, até o braço do freio da frente
     poe('n_cabo_cbs','borracha',ext([(478,262,95),(479,300,98),(484,352,99),(498,402,93),(524,436,83),(560,455,76),(600,467,72),(650,478,67),(700,493,54),(738,493,14),(766,498,-30),(806,535,-50),(860,600,-56),(900,680,-58),(934,712,-60),(960,692,-62),(966,645,-63),(968,600,-70),(973,540,-75),(985,470,-80),(1005,400,-87),(1034,334,-89),(1074,276,-88),(1118,234,-78),(1166,215.1,-62.5)],3.2))
     # do manete da frente: desce com os cabos do acelerador e passa por trás do tubo da direção
-    poe('n_cabo_manete','borracha',ext([(870,958,186),(872,944,163),(883,917,130),(897,892,101),(909,866,84),(919,832,76),(908,802,80),(886,782,68),(871,770,40),(868,766,10),(874,757,-18),(896,732,-45),(925,716,-64),(948,688,-74),(956,645,-75),(961,600,-80),(966,540,-86),(979,470,-91),(999,400,-98),(1028,334,-98),(1066,296,-99),(1112,258,-74),(1174,240.7,-48.7)],3.2))
+    poe('n_cabo_manete','borracha',ext([(868.4,966,197),(870,957,183),(872,944,163),(883,917,130),(897,892,101),(909,866,84),(919,832,76),(908,802,80),(886,782,68),(871,770,40),(868,766,10),(874,757,-18),(896,732,-45),(925,716,-64),(948,688,-74),(956,645,-75),(961,600,-80),(966,540,-86),(979,470,-91),(999,400,-98),(1028,334,-98),(1066,296,-99),(1112,258,-74),(1174,240.7,-48.7)],3.2))
 # ---------- Freio combinado na roda da frente: braço duplo, com os dois cabos ----------
 def freio_frente():
     c=(1256.8,320.4);p1,p2=(1284,246),(1290,213);cor=[(c[0]-13,c[1]+4),(c[0]-4,c[1]+13),(c[0]+10,c[1]+8),(1277,287),(1290,263),(1299,237),(1300,209),(1294,201),(1283,202),(1277,212),(1275,240),(1267,264),(c[0]-10,c[1]-10)]
