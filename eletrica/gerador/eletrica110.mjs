@@ -69,15 +69,15 @@ export function eletrica110(){
     add('c_bateria__capa_mais','vermelho',J(caixa([529,583,37],[22,6,19],2.5),caixa([520,578,37],[7,13,17],2.5)),40)}
   /* os fios da bateria e do fusível passam por trás da caixa, por cima do tubo, e descem entre o tubo e a lateral direita */
   ch.liga('FP','N9',[nela(470,598,89),nela(472,572,91)]);
-  pn('bateria.mais',[526,580,39],'FP',[nela(489,612,42),nela(478,613,52),nela(471,611,66)]);
-  pn('bateria.menos',[526,578,-36],'FP',[nela(489,610,-28),nela(486.5,611,-8),nela(486,611,20),nela(485,612,46),nela(478,614,64)]);
+  pn('bateria.mais',[526,580,39],'FP',[nela(489,612,42),nela(484,611,48),nela(473,611,54),nela(470,612,67)]);
+  pn('bateria.menos',[526,578,-36],'FP',[nela(489,610,-28),nela(486.5,611,-8),nela(486,611,20),nela(484,613,38),nela(472,614,51),nela(469,614,68)]);
   const fus=(id,p,cor,[d,u]=[Yc,[1,0,0]])=>{const f=leva(p,eixos(d,u));
     add('c_'+id,'preto_fosco',J(caixa([0,0,0],[26,15,20],1.6),caixa([-15,0,0],[8,11,16],1.4),caixa([2,-9,0],[18,4,10],1)).move(f),36);
     add('c_'+id+'__fusivel',cor,J(caixa([19,0,0],[8,6,17],.8),caixa([24,0,0],[3,7,18],.6)).move(f),36);
     return s=>f([-20,0,3.4*s])};
-  /* deitado em cima do tubo do quadro, logo à direita do positivo (manual, p. 1-19); fios saindo para trás */
-  {const f=fus('fusivel_principal',nela(508,608.5,71),'fusivel',[[1,0,0],Yc]);
-    pn('fusivel_principal.bateria',f(-1),'FP',[nela(479,608,69)]);pn('fusivel_principal.saida',f(1),'FP',[nela(479,608,75)]);
+  /* em pé, com a tampa para cima e os fios por baixo, no canto de trás da caixa da bateria, em cima do tubo do quadro (manual, p. 1-19) */
+  {const f=fus('fusivel_principal',nela(487,625,62.5),'fusivel',[Yc,[0,0,1]]);
+    pn('fusivel_principal.bateria',f(1),'FP',[nela(481,601.5,66),nela(475,606,74)]);pn('fusivel_principal.saida',f(-1),'FP',[nela(487,601.5,69),nela(478,606,77)]);
     const g=fus('fusivel_secundario',[752,592,-8],'fusivel2');add('c_fusivel_secundario__suporte','preto_fosco',placa([[738,548],[752,548],[752,580],[738,580]],-20,-17,{ch:.6}));
     pn('fusivel_secundario.entrada',g(1),'S',[[752,560,-2],[742,556,16],[728,572,32]]);pn('fusivel_secundario.saida',g(-1),'S',[[754,556,-12],[748,546,10],[734,562,34]])}
   add('c_dlc','vermelho',J(caixa([455,595,51],[24,20,20],2.5),caixa([440,595,51],[8,16,18],2)),36);
