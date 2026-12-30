@@ -84,6 +84,22 @@ poe('q_ressonador','preto_fosco',caixa([531,723,37],[30,25,36],6).junta(cil([529
 {const m=new Malha(),d=i=>uni(sub(H[i+1],H[i])),arco=(o,e)=>torno(o,e,[[20.6,-4],[22.3,-4],[22.3,4],[20.6,4],[20.6,-4]],40);m.junta(arco(soma(H.at(-1),d(6),-6),d(6)));/* só esta: na caixa, a mangueira entra no bocal e não leva abraçadeira (p. 2-9) */
  for(const [o] of [[soma(H.at(-1),d(6),-6)]])m.junta(cil([o[0],o[1]-24.5,o[2]-7],[o[0],o[1]-24.5,o[2]+9],2.4,12)).junta(caixa([o[0],o[1]-23.5,o[2]-4],[7,6,1.6],.4)).junta(caixa([o[0],o[1]-23.5,o[2]+3],[7,6,1.6],.4));poe('q_abracadeiras','zinco',m)}
 
+/* ---------- combustível: filtro de fora do tanque e as mangueiras, pelo caminho do suplemento de 2018 (p. 22-13 a 22-17) ---------- */
+const mang=(l,r=4.6)=>tubo(l,r,{lados:14,passo:5,fecha:true}),anelM=(l,i,r=4.6)=>{/* braçadeira de mola perto da ponta i */const a=l[i],b=l[i?i-1:1],d=uni(sub(b,a));return torno(soma(a,d,9),d,[[r+.1,-3],[r+1.5,-3],[r+1.5,3],[r+.1,3],[r+.1,-3]],20).junta(caixa(soma(soma(a,d,9),[0,1,0],r+2.6),[4,3.4,5],.6))};
+const FB=[518,602,-84],FT=[533.6,661,-84],fe=uni(sub(FT,FB)),COT=[517,580,-80];/* eixo do filtro, encostado no tubo do quadro */
+{const L=Math.hypot(...sub(FT,FB));poe('q_filtro_comb','aco',torno(FB,fe,[[0,-1],[9,-1],[16,2],[17,5],[17,L-5],[16,L-2],[9,L+1],[5.2,L+2],[5.2,L+13],[4.2,L+15],[0,L+15]],36).junta(torno(FB,[-fe[0],-fe[1],-fe[2]],[[0,0],[5.2,0],[5.2,12],[0,12]],24)));
+ const c=soma(FB,fe,L*.52);poe('q_filtro_comb_suporte','borracha',torno(c,fe,[[17,-11],[19.4,-11],[19.4,11],[17,11]],36).junta(caixa(soma(c,[14,0,8]),[14,14,10],2)));
+ poe('q_filtro_comb_ponta','preto',caixa(soma(FB,fe,-15),[15,13,15],2.5).junta(cil(soma(FB,fe,-15),[527,582,-72],5,16)))}
+const ALI1=[[590,767,16],[584,752,12],[574,740,-4],[562,728,-20],[554,714,-34],[549,698,-46],[546,686,-57],[542,681,-70],[539,679,-79],soma(FT,fe,12),soma(FT,fe,3)],ALI2=[[524,583,-74],[536,581,-64],[556,584,-59],[580,597,-58],[602,622,-58],[622,645,-60],[642,660,-70],[660,671,-83],[675,671.5,-82],[675.4,670.8,-66]],
+ RET=[[626,767,-20],[618,752,-22],[606,738,-26],[600,716,-32],[598,692,-42],[592,662,-50],[576,622,-52],[552,598,-56],[534,591,-66],[524,589,-74]];
+const canto=(a,b)=>torno(a,uni(sub(b,a)),[[0,-3],[6.4,-3],[7.4,-1],[7.4,14],[6,16],[0,16]],20);
+poe('q_alimentacao_1','borracha',mang(ALI1).junta(canto(ALI1[0],ALI1[1])));poe('q_alimentacao_2','borracha',mang(ALI2).junta(canto(ALI2.at(-1),ALI2.at(-2))));poe('q_retorno','borracha',mang(RET,4.2).junta(canto(RET[0],RET[1])));
+const DRE=[[866,771,-88],[846,771,-88],[822,766,-92],[790,757,-98],[740,750,-101],[700,747,-101],[650,742,-102],[618,728,-104],[600,702,-104],[598,672,-107],[596,640,-110],[592,605,-108],[586,575,-108],[576,545,-109],[565,510,-111],[558,460,-112],[560,420,-108],[564,380,-101],[568,330,-97],[569,309,-94]],
+ RESP=[[866,771,88],[846,771,88],[826,766,84],[812,754,68],[808,742,45],[814,733,15],[824,726,-20],[832,718,-48],[828,706,-70],[808,692,-88],[775,670,-101],[735,640,-103],[700,613,-101],[668,590,-101],[636,568,-104],[606,548,-108],[586,515,-111],[570,460,-112],[571,420,-108],[575,380,-105],[579,330,-98],[580,314,-95]];
+poe('q_dreno_tanque','borracha',mang(DRE,4.2));poe('q_respiro_tanque','borracha',mang(RESP,4.2));
+const CAR=[[616,488,30],[616,520,32],[610,556,42],[580,580,50],[530,584,52],[470,592,52],[430,606,50],[406,622,42],[396,626,38]];poe('q_respiro_carcaca','borracha',mang(CAR,6.2));
+{const m=new Malha();for(const [l,r] of [[ALI1,4.6],[ALI2,4.6],[RET,4.2],[DRE,4.2],[RESP,4.2],[CAR,6.2]]){if(l===ALI1)m.junta(anelM(l,l.length-1,r));else if(l===CAR)m.junta(anelM(l,0,r)).junta(anelM(l,l.length-1,r));else if(l===DRE||l===RESP)m.junta(anelM(l,0,r))}poe('q_presilhas_comb','zinco',m)}
+
 /* ---------- grava ---------- */
 /* o que fica embaixo da tampa recebe a luz como se ela estivesse fora: é assim que a pessoa vê, depois de tirar a tampa */
 const DENTRO=/q_(papel|moldura|vedacao|suporte|tela|paraf_elemento|paraf_caixa)/,LT=(await ocluir(pecas,/^nunca$/)).ao,LD=(await ocluir(pecas,/q_(tampa|entrada|paraf_tampa)$/)).ao,ao=pecas.map((p,j)=>DENTRO.test(p.id)?LD[j].map(x=>Math.round(x*.8+50)):LT[j]),blocos=[];let onde=0,tri=0;
