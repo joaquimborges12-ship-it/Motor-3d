@@ -5,11 +5,11 @@ cor:'vermelha',
 /* malhas simples das Carenagens que saem quando chega o 3D detalhado dos freios */
 simples:['r_rebites_disco','r_pinos_pinca','r_capa_manete_d','r_rolamento_coluna','r_rolamento_coluna2'],
 /* de 2015 a 2017 o chassi é cinza chumbo */
-pintar:[{malhas:['q_orelha_quadro','r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
+pintar:[{malhas:['r_mesa_cima','r_fixador_guidao'],cor:'#34363a',aspero:.42,metal:.55},{malhas:['q_orelha_quadro','r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
 /* os links para Freios e rodas e Elétrica só entram quando esta moto estiver no ar lá (em motos.js, sem previa) */
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
-  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'O caminho das mangueiras de combustível segue o manual de 2018. A caixa do filtro de ar tem a forma do manual de 2025.'},
+  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'Mangueiras de combustível de 2018 e caixa do filtro de ar de 2025. Na sua moto pode mudar um pouco.'},
   {id:'eletrica',nome:'Elétrica',resumo:'Bateria, partida, injeção, luzes e chicote',vista:[.35,.3,-1],precisa:['extras'],area:'Abrir a área Elétrica',url:'../eletrica/index.html?moto=bros160_2015',nota:'O caminho de alguns fios e a altura da bomba são aproximados.'},
   {id:'freios',nome:'Freios',resumo:'Discos, pinças, pastilhas e mangueiras',area:'Abrir a área Freios e rodas',url:'../freios/index.html?moto=bros160-2015-semcbs#freio-dianteiro',vista:[.35,.3,-1],precisa:['freios']},
   {id:'relacao',nome:'Relação',resumo:'Corrente, coroa e pinhão',area:'Abrir a área Freios e rodas',url:'../freios/index.html?moto=bros160-2015-semcbs#relacao',vista:[.1,.2,-1],precisa:['freios']},
@@ -110,7 +110,7 @@ eletrica:[
   ['injetor',['c_injetor'],[-80,120,-200]],
   ['iacv',['c_iacv*'],[-120,200,-140]],
   ['unidade_sensores',['c_unidade_sensores*'],[-150,100,-260]],
-  ['bomba_combustivel',['c_bomba_combustivel*','c_sensor_nivel'],[0,300,0],{nome:'Bomba de combustível e boia',texto:'A bomba manda o combustível com pressão para o bico. A boia presa nela mostra o nível no painel.'}],
+  ['bomba_combustivel',['c_bomba_combustivel*','c_sensor_nivel*'],[0,300,0],{nome:'Bomba de combustível e boia',texto:'A bomba manda o combustível com pressão para o bico. A boia presa nela mostra o nível no painel.'}],
   ['sensor_ckp',['c_sensor_ckp'],[140,20,-280]],
   ['sensor_eot',['c_sensor_eot'],[60,60,-220]],
   ['sensor_oxigenio',['c_sensor_oxigenio'],[180,0,-80]],
