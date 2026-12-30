@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Elétrica em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
+<link rel="stylesheet" href="../topo.css?v=fe0c5261"><link rel="stylesheet" href="eletrica.css?v=d2777610"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como em Motor e em Carenagens.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=eletrica')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -9,9 +9,10 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </head><body>
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../completa/index.html">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica" aria-current="page">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../index.html?area=completa">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica" aria-current="page">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
   <h1 id="nome-moto"></h1><span class="moto-aberta" id="moto-aberta" aria-hidden="true"></span>
 </header>
+<script src="../barra.js?v=4618f9a2"></script>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="passos"></div></dialog>
 <main id="palco">
   <canvas id="tela" tabindex="0" aria-label="Moto transparente em 3D com a parte elétrica. Arraste para girar. Toque em um fio ou em uma peça para saber o que é."></canvas>

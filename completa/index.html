@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Moto completa em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="../freios/freios.css?v=084bc4f4"><link rel="stylesheet" href="completa.css?v=42de57ac">
+<link rel="stylesheet" href="../topo.css?v=fe0c5261"><link rel="stylesheet" href="../freios/freios.css?v=084bc4f4"><link rel="stylesheet" href="completa.css?v=c4e5a982">
 <!-- Os arquivos de cada moto, com o código que versao.mjs põe. cena.js lê daqui; só o primeiro (moto) e a lista de peças chegam junto com a página -->
 <link data-moto="bros160-2015" data-arquivo="pecas" href="bros160-2015/pecas.js?v=a741c02d"><link data-moto="bros160-2015" data-arquivo="locais" href="bros160-2015/locais.js?v=aa891085"><link data-moto="bros160-2015" data-arquivo="moto" href="../carenagens/bros160-2015.js?v=62c1db00"><link data-moto="bros160-2015" data-arquivo="filtro" href="bros160-2015/filtro.js?v=5cef5bf4"><link data-moto="bros160-2015" data-arquivo="extras" href="bros160-2015/extras.js?v=d7509eeb"><link data-moto="bros160-2015" data-arquivo="freios" href="../freios/bros160-2015-semcbs/modelo.js?v=dbed971f"><link data-moto="bros160-2015" data-arquivo="motor" href="bros160-2015/motor.js?v=7ad35f3f">
 <link data-moto="pop110-2024" data-arquivo="pecas" href="pop110-2024/pecas.js?v=9bafe38f"><link data-moto="pop110-2024" data-arquivo="locais" href="pop110-2024/locais.js?v=fa73aa59"><link data-moto="pop110-2024" data-arquivo="moto" href="../carenagens/pop110-2016.js?v=b7407ab9"><link data-moto="pop110-2024" data-arquivo="novas" href="pop110-2024/novas.js?v=1dd878d2"><link data-moto="pop110-2024" data-arquivo="extras" href="pop110-2024/extras.js?v=da4b8276"><link data-moto="pop110-2024" data-arquivo="freios" href="../freios/pop110-2016/modelo.js?v=f256f4b9"><link data-moto="pop110-2024" data-arquivo="motor" href="pop110-2024/motor.js?v=59c87306">
@@ -15,9 +15,11 @@ const p=document.createElement('link');p.rel='preload';p.as='script';p.href=ARQU
 </head><body class="completa">
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="index.html" aria-current="page">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
-  <h1>Moto completa</h1>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../index.html?area=completa" aria-current="page">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
+  <h1>Moto completa</h1><button type="button" class="trocar" id="trocar" aria-haspopup="dialog"></button>
 </header>
+<script src="../barra.js?v=4618f9a2"></script>
+<dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="passos"></div></dialog>
 <main id="palco">
   <canvas id="tela" tabindex="0" aria-label="Moto inteira em 3D"></canvas>
   <div id="numeros" aria-hidden="true"><svg></svg></div>
@@ -32,5 +34,5 @@ const p=document.createElement('link');p.rel='preload';p.as='script';p.href=ARQU
 </main>
 <aside id="painel" aria-live="polite"></aside>
 <script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="../carenagens/adesivos.js?v=e57fe115"></script><script src="../carenagens/modelos.js?v=16bbf7f2"></script><script src="../carenagens/carenagens.js?v=0d7fed73"></script>
-<script>for(const k of ['pecas','locais'])if(ARQUIVOS[k])document.write('<script src="'+ARQUIVOS[k]+'"><\/script>')</script><script src="../edicoes.js?v=5303c281"></script><script src="edicoes-completa.js?v=e6000711"></script><script src="cena.js?v=2e059cfa"></script><script src="completa.js?v=01a44163"></script>
+<script>for(const k of ['pecas','locais'])if(ARQUIVOS[k])document.write('<script src="'+ARQUIVOS[k]+'"><\/script>')</script><script src="../edicoes.js?v=5303c281"></script><script src="edicoes-completa.js?v=e6000711"></script><script src="motos.js?v=add41cea"></script><script src="cena.js?v=2e059cfa"></script><script src="completa.js?v=9e4c5475"></script>
 </body></html>

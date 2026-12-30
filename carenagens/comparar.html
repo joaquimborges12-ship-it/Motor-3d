@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparar duas motos</title>
-<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="comparar.css?v=e0258b34"><script>
+<link rel="stylesheet" href="../topo.css?v=fe0c5261"><link rel="stylesheet" href="comparar.css?v=e0258b34"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 window.COMPARAR=1; // carenagens.js não abre a moto sozinho nesta página
@@ -8,9 +8,10 @@ window.COMPARAR=1; // carenagens.js não abre a moto sozinho nesta página
 </head><body>
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../completa/index.html">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../index.html?area=completa">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
   <h1>Comparar duas motos</h1>
 </header>
+<script src="../barra.js?v=4618f9a2"></script>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
 <div class="tela">
   <main class="duplo"><div class="nomes"></div>

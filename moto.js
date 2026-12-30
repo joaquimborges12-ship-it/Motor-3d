@@ -244,7 +244,7 @@ function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v=''] of ORDEM
 const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
 
 if(!id){
-  // Sem motor no endereço: a entrada com as quatro áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens e ?area=eletrica e ?area=freios).
+  // Sem motor no endereço: a entrada com as quatro áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=completa, ?area=carenagens, ?area=eletrica e ?area=freios).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'))}
   else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');
     // ?comparar pergunta a primeira moto, e ?comparar=bros160-2015 pergunta a segunda
@@ -255,6 +255,7 @@ if(!id){
     let todos=[],guardados=[];try{todos=JSON.parse(localStorage.getItem('motor3d-orcamentos'))||[];guardados=todos.filter(o=>o.itens.length)}catch(e){}
     const aberto=guardados[0]===todos[0]&&guardados[0],moto=guardados.flatMap(o=>o.itens).find(i=>i.moto)?.moto;
     if(moto&&comparar===null){const a=$('orc-guardado');a.href='carenagens/index.html?moto='+moto+'#orcamento';a.textContent=guardados.length>1?guardados.length+' orçamentos guardados':'Continuar o orçamento'+(aberto?.cliente?' de '+aberto.cliente:'');a.hidden=false}}
+  else if(area==='completa'){$('qual-completa').hidden=false;$('ir-completa').setAttribute('aria-current','page');cartoesCompletos($('qual-completa').querySelector('.passos'),{raiz:'completa/'})}
   else if(area==='eletrica'){$('qual-eletrica').hidden=false;$('ir-eletrica').setAttribute('aria-current','page');cartoesDaEletrica($('qual-eletrica').querySelector('.passos'),{raiz:'eletrica/',titulo:$('eletrica-titulo')})}
   else if(area==='freios'){$('qual-freios').hidden=false;$('ir-freios').setAttribute('aria-current','page');cartoesDosFreios($('qual-freios').querySelector('.passos'),{raiz:'freios/',titulo:$('freios-titulo')})}
   else{$('familias-prontas').textContent=familiasProntas()+' por ano, peça por peça, e orçamento';$('entrada').hidden=false}}
