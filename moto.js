@@ -166,7 +166,7 @@ const MOTOS={
 },
 2009:{
   // Ponto na lenta: 10 graus (manual, p. 15-7). O manual não dá o avanço em rotação alta.
-  queima:{lenta:10,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
+  queima:{lenta:10,vela:[-18,-37,139],voo:55,cabeca:14,tubo:11,nevoa:[[82,194],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],entra:[[89,197],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],sai:[[-57,142],[-69,145],[-88,149],[-108,145],[-129,138]],vista:{c:[0,-14,147],r:95}},
   nome:'CG 125 Fan 2009', curto:'CG 125 Fan', dados:'124,7 cc, 2009 a 2011, com carburador, partida elétrica', quadro:'2009 a 2011, carburador',
   manual:'CG 125 Fan de 2009 a 2011',   // o manual de serviço que as telas citam
   carburador:true, carbInclinado:true,
@@ -177,7 +177,7 @@ const MOTOS={
   partida:[-58/15,58/15*5.3],
   sobe:0,
   fotos:'fotos2009/',
-  vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
+  vistas:{tempos:{c:[0,-6,103],r:195},motor:{c:[0,-11,69],r:250},cambio:{c:[-10,48,8],r:165}},
   casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 tubo_ar oring_tubo_ar parafusos_tubo_ar parafuso_tampa_lateral arruela_tampa_lateral parafuso_carcaca_dir',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
