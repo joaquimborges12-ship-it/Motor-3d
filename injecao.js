@@ -12,8 +12,8 @@ function geo(f){const g=new T.BufferGeometry(),q=abre(bruto,f.p,f.v,3,2,Int16Arr
   g.setIndex(new T.BufferAttribute(abre(bruto,f.i,f.t,1,f.w,f.w===4?Uint32Array:Uint16Array),1));return g}
 // O corpo do acelerador fica no lugar dele no motor, inclinado com o cilindro.
 const gCorpo=new T.Group(),gMotor=new T.Group();motor.add(gCorpo,gMotor);
-// Na Bros 160 o cabeçote fica mais alto: tudo sobe na direção do cilindro, que é inclinado 15 graus.
-const SOBE=window.MOTO.sobe,sobeY=-SOBE*.2588190,sobeZ=SOBE*.9659258;gMotor.position.set(0,sobeY,sobeZ);
+// Na Bros 160 e na 150 o cabeçote fica mais alto que no desenho de origem: tudo sobe na direção do cilindro, que é inclinado 15 graus.
+const SOBE=window.MOTO.sobe,sobeY=-SOBE*.2588190,sobeZ=SOBE*.9659258,sobeO2=window.MOTO.sobeEscape??SOBE;gMotor.position.set(0,-sobeO2*.2588190,sobeO2*.9659258);   // na 150 a saída do escape sobe mais
 const INCL=17.3*GR;gCorpo.position.set(0,79.75+sobeY,185.35+sobeZ);gCorpo.rotation.x=INCL;
 const ACA={...ACAB,t:[.1,.3],l:[0,.2],v:[0,.25],m:[0,.4]},Q={};
 for(const d of D.pecas){const fora=new T.Group();(d.conj==='moto'?gMotor:gCorpo).add(fora);const q={d,fora,ps:[]};Q[d.id]=q;
