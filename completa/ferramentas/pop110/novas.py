@@ -5,6 +5,7 @@ O motor desta tela tem o virabrequim em (640, 276): 26 mm à frente e 6,6 mm aba
 import sys,os,numpy as np,trimesh,manifold3d as m3
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)));import moto
 from forma import *
+import fotos
 N={};X,Y=640.,276.
 A=moto.abre('carenagens/pop110-2016.js');F=moto.abre('freios/pop110-2016/modelo.js')
 def poe(id,mat,m,quina=35):
@@ -80,8 +81,8 @@ def pedaleiras():
     L=[]
     for s in(1,-1):
         # no lado esquerdo a barra vai mais para a frente, para o descanso ter lugar
-        c=[(538,160,0),(538,160,96),(551,160,150),(560,164,160),(580,200,174),(588,222,184),(588,222,262)] if s>0 else [(538,160,0),(538,160,-46),(568,160,-88),(572,164,-158),(582,200,-174),(588,222,-184),(588,222,-262)]
-        L.append(tubo(c,10.5,18,raio=[40,40,20,20,16]));L.append(cil((588,222,s*197),(588,222,s*200),18))
+        c=[(538,160,0),(538,160,96),(551,160,150),(560,164,160),(580,200,174),(588,222,184),(588,222,199),(584.3,214.6,291)] if s>0 else [(538,160,0),(538,160,-46),(568,160,-88),(572,164,-158),(582,200,-174),(588,222,-184),(588,222,-199),(584.3,214.6,-291)]
+        L.append(tubo(c,10.5,18,raio=[40,40,20,20,16,16]));L.append(cil((588,222,s*197),(588,222,s*200),18))
     # chapa que prende embaixo do motor, com o apoio do descanso
     L.append(uniao(caixa((512,168,-60),(566,172,44))-caixa((526,160,-34),(552,180,20)),*[cz(x,0,0,1,1) if 0 else cil((x,168,z),(x,y,z),9) for x,z,y in((524,-48,183),(556,-48,183),(524,34,183),(556,34,183))]))
     L.append(uniao(caixa((516,160,-62),(560,172,-56)),caixa((516,158,20),(560,172,24)),caixa((522,154,-88),(552,166,-83))))
@@ -89,24 +90,6 @@ def pedaleiras():
     L.append(chapa([(508,156),(512,200),(536,204),(548,186),(552,152)],-88,-83.4,5,[(526,184.5,5)]))
     poe('r_barra_pedaleira','preto_brilho',uniao(L))
     poe('n_paraf_barra','zinco',uniao(*[paraf((x,168,z),(0,-1,0),17,4,7,5) for x in(524,556) for z in(-48,34)]))
-    # borracha da pedaleira: estriada
-    for s,n in((1,'d'),(-1,'e')):
-        b=varre([(588,222,s*(200+k)) for k in np.linspace(0,64,3)],roda(16.5,28))-cil((588,222,s*195),(588,222,s*262.4),10.7)
-        r=uniao(*[cil((588,222,s*z),(588,222,s*(z+4)),18.6,n=28)-cil((588,222,s*(z-1)),(588,222,s*(z+5)),15) for z in range(205,258,8)])
-        poe('r_pedaleira_'+n,'borracha',b+r)
-# ---------- Pedaleiras do garupa: suporte preso na balança, e a pedaleira que dobra para cima ----------
-def garupa():
-    for s,n in((1,'d'),(-1,'e')):
-        z=lambda a:s*a
-        k=lambda p,a,b,r=0,f=():chapa(p,*sorted((s*a,s*b)),r,f)
-        sup=uniao(k([(278,284),(280,292),(262,298),(228,392),(206,392),(214,352),(238,292),(244,284)],128,133,4,[(217,380,5)]),
-            caixa((244,284,z(98)),(278,289,z(133))),
-            k([(203,372),(214,396),(231,390),(224,364)],108,112,3,[(217,380,5)]),caixa((206,366,z(108)),(229,370,z(133))))
-        poe('n_suporte_garupa_'+n,'preto_brilho',sup)
-        a=np.array([217.,380.,z(120)]);d=np.array([-.62,.785,0.]);d/=np.linalg.norm(d);b=a+d*118;p=lambda t:a+d*t
-        pino=cil((217,380,z(105)),(217,380,z(136)),4.6,n=16)+cil((217,380,z(133)),(217,380,z(136)),8,n=20)
-        poe('n_garupa_'+n,'borracha',uniao(cil(p(14),b,12,n=20),*[cil(p(t),p(t+5),15.5,14.5,n=20) for t in range(20,112,9)]))
-        poe('n_garupa_ferro_'+n,'preto_brilho',uniao(cil(p(-6),p(16),8,n=16),pino)-cil((217,380,z(90)),(217,380,z(104.9)),5))
 # ---------- Tanque, tampa e mangueira ----------
 def tanque():
     c=[(222,528),(262,512),(300,503),(366,503),(374,512),(374,628),(366,640),(300,652),(236,655),(222,646)]
@@ -151,23 +134,9 @@ def filtro():
     poe('n_caixa_bateria','preto_fosco',cb);poe('n_cinta_bateria','borracha',tubo([(545,534,60),(545,609,60),(545,613,48),(545,613,-48),(545,609,-60),(545,534,-60)],2.2,10,raio=6))
 # ---------- Mangueira do filtro ao corpo do acelerador ----------
 def mangueira():
-    P=[R(76,138,0),R(58,138,0),R(44,140,-4),(660,424,-34),(638,436,-55),(606,447,-62),(560,455,-63),(520,460,-62),(490,464,-54),(474,470,-46),(469.5,474,-38.2),(467,488,-34.5)];L=suave(P,5)
-    def pf(e):
-        def f(t):
-            k=np.clip((t-.09)/.12,0,1)*np.clip((.93-t)/.08,0,1);k=k*k*(3-2*k);a=np.arange(28)*2*np.pi/28;c,s=np.cos(a),np.sin(a);r=24.6-(1-np.clip(t/.09,0,1))*0
-            w=(1-k)*24.6+k*12;h=(1-k)*24.6+k*20;q=2/(2+2.2*k);return np.stack([(w+e)*np.sign(c)*abs(c)**q,(h+e)*np.sign(s)*abs(s)**q],1)
-        return f
-    s=np.r_[0,np.cumsum(np.linalg.norm(np.diff(L,axis=0),axis=1))];S=s/s[-1];m=varre(L,pf(0));E=L.copy();E[0]+=(L[0]-L[1])/np.linalg.norm(L[0]-L[1])*2;E[-1]+=(L[-1]-L[-2])/np.linalg.norm(L[-1]-L[-2])*2;ani=[]
-    for t in np.arange(.2,.88,.052):
-        k=np.searchsorted(S,t);ani.append(varre(L[k:k+2],lambda u,t=t:pf(2.2)(t)))
-    poe('n_mangueira_ar','borracha',uniao(m,*ani)-varre(E,pf(-2.6)))
-    br=[]
-    for a,b in((L[1],L[3]),(L[-4],L[-2])):
-        d=(b-a)/np.linalg.norm(b-a);c=(a+b)/2;u,v,w=base(d);br.append(cil(c-d*4,c+d*4,26.6,n=40)-cil(c-d*5,c+d*5,24.8,n=40));br.append(cil(c+u*30-v*9,c+u*30+v*9,3,n=10)+cil(c+u*30+v*9,c+u*30+v*12,5,n=6)+uniao(*[Manifold.cube((9,3,8),True).transform(np.hstack([np.stack([u,v,w],1),(c+u*29+v*q).reshape(3,1)])) for q in(-6,6)]))
-    poe('n_bracadeira_ar','zinco',uniao(br))
     # câmara de ressonância, em cima da mangueira, e a ligação com ela
     h=Manifold.batch_hull([bola((x,y,z),q,20) for x,y,z,q in((722,488,-44,9),(722,497,-44,9),(700,476,-40,8),(700,503,-40,8),(700,476,-62,8),(700,503,-62,8),(640,480,-50,8),(640,505,-50,8),(640,480,-68,8),(640,505,-68,8),(628,486,-60,7))])
-    poe('n_ressonador','preto_fosco',uniao(h,cil((664,480,-56),(656,452,-52),8.5,n=20)));poe('n_bracadeira_ressonador','zinco',cil((661.2,470.3,-54.6),(659.4,464,-53.7),10.5,n=24)-cil((662,473,-55),(658.6,461,-53.3),8.6,n=24))
+    poe('n_ressonador','plastico_tras',uniao(h,cil((664,480,-56),(656,452,-52),8.5,n=20)));poe('n_bracadeira_ressonador','zinco',cil((661.2,470.3,-54.6),(659.4,464,-53.7),10.5,n=24)-cil((662,473,-55),(658.6,461,-53.3),8.6,n=24))
 def cabos():
     # mangueira de combustível: da bomba, por fora da caixa de ar, até o bico injetor
     poe('n_mangueira_comb','borracha',tubo([(349.2,657.3,42),(350.5,658.5,50),(357,664,58),(367,670,55),(376,674.5,38),(379,675,12),(379,674.5,-20),(382,655,-48),(384,610,-61),(385,560,-64),(392,515,-66),(420,492,-67),(470,489,-74),(540,488,-72),(600,484,-59),(630,473,-55),(646,467,-48),(662,461,-34),(690,460,-17),(735,455,2),(758,453.2,7.6),(782,453,8.3)],5.6,12,suav=True,passo=9))
@@ -266,13 +235,6 @@ def corrente():
     p,q,t=normais(np.concatenate(V),np.concatenate(I),30);N['n_corrente']=dict(v=p,q=q,i=t,mat='aco_escuro')
     k=min([j for j in range(1,n,2)],key=lambda j:abs((Q[j]+Q[(j+1)%n])[0]/2-330)+(1e3 if (Q[j]+Q[(j+1)%n])[1]/2<285 else 0));p0,p1=Q[k],Q[(k+1)%n];w=(p1-p0)/np.linalg.norm(p1-p0)
     poe('n_emenda','zinco',uniao(elo(p0,p1,z-9.6,z-8.3,6.2),elo(p0,p1,z-10.9,z-9.7,4.4),cz(*p0,z-11,z-8,2.2,10),cz(*p1,z-11,z-8,2.2,10)).translate((0,0,Z(p0[0]))))
-    # capa de cima: acompanha a corrente por fora, do pinhão até atrás da coroa, por dentro do amortecedor
-    def linha2(k):
-        t=np.linspace(np.pi*.86,t1+np.arctan2(u[1],u[0]),30);arco=[b+np.array((np.cos(x),np.sin(x)))*(rb+k) for x in t];n_=g(t1);return arco+[S0+(S1-S0)*f_+n_*k for f_ in np.linspace(.05,(424.-S0[0])/(S1[0]-S0[0]),14)]
-    fo,de,di=linha2(12),linha2(10.4),linha2(-14);cx=lambda a,b_:poli(list(a)+list(b_)[::-1])
-    m=uniao(cx(fo,di).extrude(1.5).translate((0,0,-88.3)),cx(fo,de).extrude(25).translate((0,0,-88.3)))
-    for x,y in((120,281),(372,294)):m=m+chapa([(x-7,y),(x+7,y),(x+7,y+34),(x-7,y+34)],-88.3,-86.8)+caixa((x-7,y,-104),(x+7,y+2,-86.8))+cil((x,y+1,-98),(x,y+6,-98),5,n=6)
-    poe('n_capa_corrente','preto',m)
 # ---------- Cobertura do corpo central: as duas abas pretas embaixo do banco ----------
 def cobertura():
     q=[(505,441),(445,443),(438,452),(418,464),(378,492),(338,522),(308,545),(290,532),(305,505),(340,468),(380,436),(410,418),(431,411),(470,425)]
@@ -298,22 +260,28 @@ def fecha_vao():
     for _ in range(5):t=t.subdivide() if t.edges_unique_length.max()>5 and len(t.faces)<60000 else t
     c=t.triangles_center;dx=np.maximum(abs(c[:,0]-926)-44,0);dz=np.maximum(abs(c[:,2])-50,0);t.update_faces(np.hypot(dx,dz)>22);t.remove_unreferenced_vertices();p,q,i=normais(np.array(t.vertices),np.array(t.faces),35);N['n_fecha_vao']=dict(v=p,q=q,i=i,mat=m['mat'])
 # ---------- Peças das Carenagens com um acerto só para esta tela ----------
+def pelas_fotos():
+    # a volta da tampa do motor, com 1,6 mm de folga: o contorno dela em várias alturas
+    t=A['r_motor_tampa_esq'];t=trimesh.Trimesh(t['v']+(26,-6.6,0),t['i'],process=False);L=[]
+    for z in(-76,-84,-92,-100,-108):
+        p=trimesh.intersections.mesh_plane(t,(0,0,1),(0,0,z)).reshape(-1,3)[:,:2];L.append(CrossSection.hull_points(p.tolist()).offset(1.6,m3.JoinType.Round,2,24).extrude(8.1).translate((0,0,z-(4 if z>-108 else 8))))
+    folga=uniao(L)
+    fotos.tampa_pinhao(poe,folga);poe('n_paraf_tampa_pinhao','zinco',uniao(paraf((523,343,-92.5),(0,0,-1),38,3,5.2,4)));fotos.capa_corrente(poe);fotos.para_barro(poe);fotos.pedal_marcha(poe);fotos.borracha(poe);fotos.garupa(poe);fotos.admissao(poe)
+    # guarda-pó preto na metade de cima do amortecedor
+    for s,n in((1,'d'),(-1,'e')):
+        a,b=np.array((94.3,588,s*128.)),np.array((61.,470,s*120.));poe('n_capa_amort_'+n,'preto',cil(b,a,17.6,n=36)-cil(b-(a-b)*.1,b+(a-b)*.93,16.4,n=36))
 def acertos():
     w=lambda a,z,x:np.clip((x-a)/(z-a),0,1)**2*(3-2*np.clip((x-a)/(z-a),0,1))
-    m=dict(A['r_para_barro']);v=m['v'].copy();k=v[:,2]<0;v[k,2]*=1-.33*w(405,345,v[k,1]);N['n_para_barro']=dict(m,v=v)      # o lado da corrente entra: ela passa por fora
-    m=dict(A['r_pedal_marcha']);v=m['v'].copy()+(20,-6.6,0);v[:,1]-=10*w(610,636,v[:,0]);N['n_pedal_marcha']=dict(m,v=v)     # o pedal passa por baixo da tampa do motor
     # os dois parafusos da frente do para-lama descem até ele
     m=A['r_paraf_paralama'];v=m['v'].copy();v[v[:,0]>1075]+=(3.5,-15,0);N['n_paraf_paralama']=dict(m,v=v)
-    # retrovisor: a base rosqueada no suporte do manete. Placa: os calços até o para-lama. Para-barro: as abas presas no quadro
+    # retrovisor: a base rosqueada no suporte do manete. Placa: os calços até o para-lama. 
     for l,s in(('d',1),('e',-1)):poe('n_base_espelho_'+l,'preto_fosco',uniao(cil((815,978,s*206),(813.6,997,s*203.8),8.2,n=6),cil((813.6,997,s*203.8),(812,1014,s*203.9),5.6,n=20)))
     poe('n_apoio_placa','preto_fosco',uniao(*[cil((-219,612.5,z),(-203,606,z),6,n=20) for z in(-66,66)]))
-    aba=lambda z:(lambda a,b:Manifold.batch_hull([caixa((a[0]-1.5,a[1]-1.5,z-9),(a[0]+1.5,a[1]+1.5,z+9)),caixa((b[0]-1.5,b[1]-1.5,z-9),(b[0]+1.5,b[1]+1.5,z+9))]))((401,322),(431,303))
-    poe('n_aba_para_barro','preto_fosco',uniao(aba(-62),aba(62)))
     # pedal de partida: a ponta de baixo entra no eixo, com o cubo, o corte e o parafuso que apertam
     v,i=A['r_pedal_partida_v16']['v'].copy(),A['r_pedal_partida_v16']['i'];k=w(245,385,v[:,1]);v+=np.stack([0*k-17,0*k+1,26-20*k],1);u=(506.,227.9)
     hub=uniao(cil((*u,131.8),(*u,152),13.5,n=36),caixa((506,216,133.5),(524,240,150.5)))-cil((*u,120),(*u,160),9.6,n=30)-caixa((506,226.7,120),(530,229.1,160));hub=hub+cil((518.5,213,142),(518.5,218,142),6.5,n=6)+cil((518.5,215,142),(518.5,243,142),3.2,n=14)
     poe('n_pedal_partida',A['r_pedal_partida_v16']['mat'],soma((v,i),malha(hub)))
-FAZ=[acertos,fecha_vao,quadro,pedaleiras,garupa,tanque,filtro,mangueira,cabos,freio_frente,freio_pe,escape,corrente,cobertura,chave,banco]
+FAZ=[acertos,fecha_vao,quadro,pedaleiras,pelas_fotos,tanque,filtro,mangueira,cabos,freio_frente,freio_pe,escape,corrente,cobertura,chave,banco]
 if __name__=='__main__':
     for f in FAZ:f()
     moto.grava('completa/pop110-2024/novas.js','COMPLETA_NOVAS',N)
