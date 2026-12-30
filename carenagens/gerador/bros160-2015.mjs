@@ -1,6 +1,6 @@
 // Honda Bros 160, carenagem de 2015 a 2021. Gera ../bros160-2015.js
 // Contornos medidos em cima da foto lateral oficial (px); larguras pela foto de frente; divisão das peças pelo catálogo.
-import {allen,curva,campo,painel,grade,torno,placa,tubo,caixa,parafuso,Malha,mix,lim,suave,uni} from './geo.mjs';
+import {allen,curva,campo,painel,grade,torno,placa,tubo,caixa,parafuso,Malha,mix,lim,suave,soma,uni} from './geo.mjs';
 import {nova,grava} from './base.mjs';
 import {rolante} from './resto.mjs';
 import {frente160,TROCA} from './frente160.mjs';
@@ -61,17 +61,20 @@ const mt=new Malha().junta(grade(tanque,150,150));mt.uv=mt.v.map(p=>{const [u,v]
 {const par=new Map();mt.t=mt.t.map(f=>f.some(i=>mt.v[i][2]<-1e-6)?f.map(i=>{if(mt.v[i][2]<-1e-6)return i;if(!par.has(i)){par.set(i,mt.ponto(mt.v[i],[mt.uv[i][0]+400,mt.uv[i][1]]));mt.n[mt.v.length-1]=mt.n[i]}return par.get(i)}):f)}
 poe('tanque','tanque',mt,50);
 /* Por baixo o tanque é fechado, com o túnel por onde passam a viga do chassi, o chicote e os cabos. `tunel` devolve o ponto de dentro que fica de frente para o ponto de fora */
-{const vigaY=curva([[440,745],[472,768],[500,783],[540,806],[584,858],[616,905],[652,960]]),tunel=(s,t)=>{const u=mix(440,652,s),q=mix(-1,1,t),b=Math.abs(q),e=tanque(s,t<.5?0:1),ze=Math.abs(e[2]),ye=e[1],yT=Math.max(ye+6,Math.min(vigaY(u)+46,Y(u,tt(u))-16)),w=Math.min(64,ze*.74);
-    let z,y;if(b>.7){const k=(b-.7)/.3;z=mix(w+6,ze,k);y=mix(ye+3,ye,k)}else if(b>.36){const k=(b-.36)/.34,h=yT-ye;z=w+6*k**6;y=mix(yT-Math.min(22,h*.45),ye+3,k)}else{const g=b/.36*Math.PI/2;z=w*Math.sin(g);y=yT-Math.min(22,(yT-ye)*.45)*(1-Math.cos(g))}
+{const tetoBomba=x=>799+(x-579)*.16,vigaY=curva([[440,745],[472,768],[500,783],[540,806],[584,858],[616,905],[652,960]]),tunel=(s,t)=>{const u=mix(440,652,s),q=mix(-1,1,t),b=Math.abs(q),e=tanque(s,t<.5?0:1),ze=Math.abs(e[2]),ye=e[1],pl=suave(462,471,u)*(1-suave(521,532,u)),/* teto chato onde a bomba parafusa */yT=mix(Math.max(ye+6,Math.min(vigaY(u)+46,Y(u,tt(u))-16)),tetoBomba(X(u)),pl),w=Math.min(64+4*pl,ze*.74),qd=mix(22,5,pl);
+    let z,y;if(b>.7){const k=(b-.7)/.3;z=mix(w+6,ze,k);y=mix(ye+3,ye,k)}else if(b>.36){const k=(b-.36)/.34,h=yT-ye;z=w+6*k**6;y=mix(yT-Math.min(qd,h*.45),ye+3,k)}else{const g=b/.36*Math.PI/2;z=w*Math.sin(g);y=yT-Math.min(qd,(yT-ye)*.45)*(1-Math.cos(g))}
     return [X(u),y,z*Math.sign(q)]},f=new Malha().junta(grade((s,t)=>tunel(s,1-t),70,60));
   for(const s of [0,1])f.junta(grade((t,k)=>{const a=tanque(s,t),b=tunel(s,t);return [0,1,2].map(i=>mix(a[i],b[i],s?1-k:k))},80,3));
   poe('fundo_tanque','tanque',f,45);
-  /* Base da bomba de combustível, por baixo, à direita, com a alimentação, o retorno e o conector; dreno e respiro à esquerda. O manual diz que saem por baixo; o ponto exato é estimado */
-  const ub=522,yb=tanque((ub-440)/212,1)[1]+2,c=[X(ub),yb,94];
-  poe('r_bomba_base','preto_fosco',new Malha().junta(torno([c[0],c[1]+4,c[2]],[0,-1,0],[[0,0],[24.5,0],[24.5,5],[22,7],[18,7],[18,15],[0,15]],44)).junta(caixa([c[0]-6,c[1]-15,c[2]-8],[16,12,13],1.5)).junta(tubo([[c[0]+8,c[1]-10,c[2]+4],[c[0]+8,c[1]-17,c[2]+4],[c[0]+13,c[1]-19,c[2]+4],[c[0]+32,c[1]-19,c[2]+4]],3.6,{lados:14})).junta(tubo([[c[0]-4,c[1]-10,c[2]+9],[c[0]-4,c[1]-17,c[2]+9],[c[0]-9,c[1]-19,c[2]+9],[c[0]-26,c[1]-19,c[2]+9]],3.6,{lados:14})),34);
-  poe('r_bomba_aro','zinco',new Malha().junta(torno([c[0],c[1]+1,c[2]],[0,-1,0],[[22,2],[28,2],[28,4.4],[22,4.4]],44)).junta([0,1,2,3].map(i=>parafuso([c[0]+25*Math.cos(.8+i*Math.PI/2),c[1]-3.4,c[2]+25*Math.sin(.8+i*Math.PI/2)],[0,-1,0],3.6,4)).reduce((m,x)=>m.junta(x),new Malha())),34);
-  const d=[X(535),tanque((535-440)/212,0)[1]+2,-84];poe('r_tanque_bicos','zinco',new Malha().junta(tubo([[d[0],d[1]+3,d[2]],[d[0],d[1]-14,d[2]]],4,{lados:14})).junta(tubo([[d[0]-18,d[1]+3,d[2]],[d[0]-18,d[1]-14,d[2]]],3,{lados:14})),40);
-  console.log('bomba',c.map(Math.round),'dreno',d.map(Math.round),'respiro x-18')}
+  /* Bomba de combustível por baixo, no meio, logo atrás do túnel: prato de 115 mm com quatro porcas, a chapa de cima, o conector, a saída para o filtro e o retorno. Dreno na ponta do lóbulo esquerdo e respiro na do direito, em L para trás. Lugares do suplemento, medidos na proporção do tanque */
+  const c=[636,tetoBomba(636)-1,0],no=uni([.16,-1,0]),nx=[-no[1],no[0],0],B=(x,h,z)=>soma(soma(soma(c,nx,x),no,h),[0,0,1],z),na=m=>m.move(p=>B(...p)),pn=(x,z)=>B(x,2,z);
+  poe('r_bomba_base','preto_fosco',new Malha().junta(torno(B(0,0,0),no,[[0,2.4],[20,2.4],[22,4],[30,4],[32,2],[48,2],[48,0]],64)).junta(na(caixa([17,9,24],[24,13,17],2)))
+    .junta(tubo([B(-20,2,33),B(-20,12,33),B(-25,15,34),B(-48,15,37)],4,{lados:14})).junta(tubo([B(4,2,-5),B(4,7,-5.5),B(1.5,9,-12),B(-6,11,-38)],4,{lados:14})),34);
+  poe('r_bomba_aro','zinco',new Malha().junta(torno(B(0,0,0),no,[[47,.4],[47,2.6],[57.5,2.6],[57.5,.2]],72)).junta(na(placa([[-9,-50,1],[9,-50,1],[9,50,1],[-9,50,1]],2.6,4.2,{ch:.5}).move(p=>[p[0]-34,p[2],p[1]])))
+    .junta([[51,0],[-51,0],[0,51],[0,-51]].map(([x,z])=>parafuso(pn(x,z),no,5,5)).reduce((m,x)=>m.junta(x),new Malha())),34);
+  const bico=z=>{const y=tanque((866/E+215-440)/212,z>0?1:0)[1];return tubo([[866,y+3,z],[866,y-10,z],[862,y-15,z],[855,y-17,z],[832,y-17,z]],4,{lados:14}).junta(torno([866,y+1,z],[0,-1,0],[[4,0],[15,0],[15,1.6],[4,1.6]],28))};
+  poe('r_tanque_bicos','zinco',bico(-88).junta(bico(88)),40);
+  console.log('bomba',c.map(Math.round),'filtro',B(-48,15,37).map(Math.round),'retorno',B(-6,11,-38).map(Math.round),'conector',B(17,15.5,24).map(Math.round),'bicos',[832,tanque((866/E+215-440)/212,1)[1]-17])}
 bocal160(poe,[X(566),Y(566,191.2),0],uni([-.05,1,0]));
 
 traseira160({X,Y,E,p3,poe,par});
