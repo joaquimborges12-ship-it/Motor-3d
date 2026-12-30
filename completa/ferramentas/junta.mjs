@@ -31,7 +31,7 @@ for(const [id,[a,b]] of Object.entries(A.mangueiras)){const p=pecas.find(p=>p.id
 const limpa=t=>t.replace(/ ?(Aperto do (manual|parafuso): [\d,]+ N\.m\.|Solta, mede [\d,]+ mm\.|Novo, tem [^.]*mm\.|Medida( da rosca)?: [^.]*?mm\.)/g,'').replace(', com aperto de 14,5 N.m','').trim();
 for(const c of janela('textos-pecas-160.js').PECAS)for(const i of c.itens){const x=i.ids.split(' ')[0],malhas={};for(const p of MOTOR.pecas)if(p.x===x||(x==='tb_corpo'&&p.id.startsWith('m_tb_batente')))malhas[p.id]=p.sai;
   const troca=A.doChassi[x];if(troca){const s=Object.values(malhas)[0];for(const k in malhas)delete malhas[k];for(const n of troca)malhas[n]=s}
-  poe('motor',c.conjunto,{id:x,nome:i.n.replace(/^(5ª .*?) \(\d+ dentes\)/,'$1'),outros:i.outros,texto:/^rol_/.test(x)?i.t:limpa(i.t),malhas,ficha:x})}
+  poe('motor',c.conjunto,{id:x,nome:i.n.replace(/^(5ª .*?) \(\d+ dentes\)/,'$1'),outros:i.outros,texto:/^rol_/.test(x)?i.t:limpa(i.t),malhas})}
 /* ---------- Elétrica: ELETRICA=pasta de eletrica/bros160_2015, se ela não estiver no site ---------- */
 const PE=process.env.ELETRICA||'eletrica/bros160_2015',EM=Object.values(janela(PE+'/modelo.js').CARENAGENS)[0],dadosE=Object.values(janela(PE+'/dados.js').ELETRICA)[0],eDaqui=n=>/^[cx]_/.test(n)&&!A.foraDaEletrica.test(n),nE=new Set([...EM.pecas.map(p=>p.id).filter(eDaqui),'fios','cabo_vela']),usa=new Set();
 for(const [g,l] of A.eletrica)for(const [id,malhas,sai,extra] of l){const c=EL.find(c=>c.id===id)||{},o={};for(const n0 of malhas)for(const n of n0.endsWith('*')?[...nE].filter(n=>n===n0.slice(0,-1)||n.startsWith(n0.slice(0,-1).replace(/_$/,'')+(n0.endsWith('_*')?'_':'__'))):[n0]){if(nE.has(n)){usa.add(n);o['e_'+n]=sai}else if(nC.has(n))o[n]=sai;else falta.push('elétrica: não há '+n)}

@@ -4,7 +4,7 @@ export default {
 cor:'vermelha',
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
-  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras']},
+  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'O filtro e as mangueiras de combustível não aparecem no desenho.'},
   {id:'eletrica',nome:'Elétrica',resumo:'Bateria, partida, injeção, luzes e chicote',vista:[.35,.3,-1],precisa:['extras'],nota:'O caminho de alguns fios e a altura da bomba são aproximados.'},
   {id:'freios',nome:'Freios',resumo:'Discos, pinças, pastilhas e mangueiras',vista:[.35,.3,-1],precisa:['freios']},
   {id:'relacao',nome:'Relação',resumo:'Corrente, coroa e pinhão',vista:[.1,.2,-1],precisa:['freios']},
@@ -93,6 +93,14 @@ eletrica:[
 codigoEletrica:{bateria:'bateria',rele_partida:'rele_partida',ecm:'modulo',bobina:'bobina',regulador_retificador:'regulador',rele_setas:'rele_pisca',sensor_inclinacao:'sensor_inclinacao',interruptor_ignicao:'chave_ignicao',vela:'cachimbo_vela'},
 /* id: o que muda. null = não mostra */
 textos:{
+'motor/prisioneiro1':{texto:'Haste comprida presa na carcaça. As quatro atravessam o cilindro e o cabeçote. As duas da direita são mais longas.'},
+'motor/sensor_temperatura':{onde:'No cabeçote, atrás, no lado esquerdo'},
+'eletrica/sensor_eot':{onde:'No cabeçote, atrás, no lado esquerdo'},
+'eletrica/vela':{codigos:[['30700-K13-901','cachimbo']]},
+'chassi/porcas_escape':{texto:'Duas porcas de 8 mm que prendem o tubo no cabeçote.'},
+'chassi/paraf_motor_cabecote':{texto:'Dois parafusos 8 x 80.'},
+'chassi/paraf_motor_frente':{texto:'São três: dois de 8 x 73 e um de 8 x 88.'},
+'chassi/paraf_motor_tras':{texto:'O parafuso maior é o 10 x 110.'},
 /* o pedal do freio e o interruptor ficam em Freios; o pedal de câmbio, em Chassi e escape */
 'chassi/pedal_freio':null,'chassi/vedador_pedal':null,'chassi/mola_freio':null,'chassi/interruptor_freio':null,'chassi/mola_interruptor':null,'motor/pedal':null,
 'chassi/chassi':{texto:'É a peça que leva o número gravado, e a troca precisa ser regularizada no Detran. Nesta moto é cinza chumbo. Em batida de frente, confira o tubo da coluna de direção.'},
