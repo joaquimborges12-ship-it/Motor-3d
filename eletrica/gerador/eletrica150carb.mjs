@@ -1,7 +1,7 @@
 // Parte elétrica da Bros 150 ESD com carburador (2003 a 2005): componentes (c_), conectores (x_) e o caminho de cada fio (fios.json).
 // Lugares: figuras do suplemento da Honda, p. 21-16 a 21-21 e 21-82. Medidas a olho por essas figuras. Quem liga em quem vem do dados.json do eletricista.
 import {readFileSync} from 'fs';
-import {tubo,cil,torno,placa,caixa,soma,uni} from '../../carenagens/gerador/geo.mjs';
+import {tubo,cil,torno,placa,caixa,parafuso,soma,uni} from '../../carenagens/gerador/geo.mjs';
 import {J,LD} from './comum.mjs';
 import {motor} from './fundo150carb.mjs';
 import {abreMoto,leve} from './pronta.mjs';
@@ -13,9 +13,10 @@ export function eletrica150carb(){
   const moto=abreMoto('carenagens/bros150-2003.js'),pega=(de,id,mat,erro=.3,a=36)=>{const p=moto.find(p=>p.id===de);if(!p)throw new Error('sem peça '+de);add('c_'+id,mat,leve(p.m,erro),a)};
   const nos=N=>{for(const k in N)ch.no(k,N[k])};
   /* ================= Tronco: do suporte do farol, pelo lado esquerdo do quadro, até a rabeta ================= */
-  nos({F0:[1062,936,-32],F1:[1000,922,-52],F2:[935,890,-48],F3:[880,836,-44],F4:[800,794,-44],F5:[720,750,-44],F6:[650,712,-76],F7:[590,692,-101],F8:[530,668,-96],F9:[470,664,-97],A1:[400,666,-93],A2:[330,686,-104],A3:[260,708,-112],A4:[190,742,-110],A5:[110,775,-106],A6:[30,818,-98],T1:[-34,838,-104],T2:[-92,896,-36]});
-  tronco('F0','F1','F2','F3','F4','F5','F6','F7','F8','F9','A1','A2','A3','A4','A5','A6','T1');ch.liga('T1','T2',[[-84,862,-90],[-104,884,-66]]);
-  sem('F0','F1',['e_vd_3','e_vd_10','e_vd_2','e_lr_2','e_ac_2','e_az','e_pt','e_mr']);sem('F1','F2',['e_ac_1','e_lr_1','e_ptmr_1','e_vd_4']);sem('F2','F3',['e_am','e_ptmr_2','e_vd_1']);
+  nos({F0:[1062,936,-32],F1:[1003,886,-68],F2:[996,784,-52],F3:[896,786,-44],F4:[806,780,-44],F5:[720,750,-44],F6:[650,712,-76],F7:[590,692,-101],F8:[530,668,-96],F9:[470,664,-97],A1:[400,666,-93],A2:[330,686,-104],A3:[260,708,-112],A4:[190,742,-110],A5:[110,775,-106],A6:[30,818,-98],T1:[-34,838,-104],T2:[-92,896,-36]});
+  /* desce atrás da coluna, do lado esquerdo, passa por baixo da borda da frente do tanque e só então vai para trás (p. 21-18 e 21-20) */
+  ch.liga('F0','F1',[[1036,922,-48],[1008,906,-64]]);ch.liga('F1','F2',[[1022,848,-70],[1026,802,-68],[1019,777,-60]]);tronco('F2','F3','F4','F5','F6','F7','F8','F9','A1','A2','A3','A4','A5','A6','T1');ch.liga('T1','T2',[[-84,862,-90],[-104,884,-66]]);
+  sem('F0','F1',['e_vd_3','e_vd_10','e_vd_2','e_lr_2','e_ac_2','e_az','e_pt','e_mr']);sem('F2','F3',['e_ac_1','e_lr_1','e_ptmr_1','e_vd_4']);sem('F3','F4',['e_am','e_ptmr_2','e_vd_1']);
   sem('F4','F5',['e_vdam','e_vd_5','e_vd_7']);sem('F5','F6',['e_vd_8','e_vd_6']);sem('F7','F8',['e_vcvm']);sem('F9','A1',['e_vdvm']);sem('A6','T1',['e_vd_9','e_vd_11']);
   /* ================= Atrás da tampa lateral esquerda ================= */
   const B=bateria([374,606,-46],[62,106,113],1,-1,true);
@@ -40,16 +41,19 @@ export function eletrica150carb(){
   grosso('G5','G6',[[424,668,-82],[438,652,-84],[438,610,-80],[440,556,-62],[474,530,-46],[530,546,-36],[560,556,0],[590,548,28],[630,552,36],[669,562,44]]);pn('bateria.menos',bn,'G5');
   {const f=terra('terra_bateria',[683,522,52],Zc,Yc,1,[.5],placa([[671,510],[695,510],[695,534],[671,534]],46,51,{ch:2}));pn('terra_bateria.cabo',f(0),'G6',[f(0,10)])}
   /* ================= Debaixo do tanque ================= */
-  /* regulador na frente, no lado esquerdo, com o conector para baixo */
-  {const R=regulador('regulador_retificador',[912,914,-72],[.12,.1,-1],[.2,1,0]);add('c_regulador_retificador__suporte','preto',J(caixa([912,914,-40],[18,40,20],1.5)),36);
-    con('con_regulador',R([-4,-44,0]),[.2,1,0],{cima:Zc,h:R([-2,-76,0])});ch.liga('con_regulador.h','F3',[[888,824,-62]])}
+  /* regulador em pé, logo atrás da coluna, do lado esquerdo e embaixo do tanque: aletas para cima, conector embaixo (p. 21-18) */
+  {const pl=(w,y0,y1,k,z0,z1)=>placa([[942-w,y0],[942+w,y0],[942+w,y1-k],[942+w-k,y1],[942-w+k,y1],[942-w,y1-k]],z0,z1,{ch:1.2});
+    add('c_regulador_retificador','fundido',J(pl(20,838,882,11,-48,-40),...Array.from({length:7},(_,i)=>caixa([926.5+i*5.2,857,-51],[2,24,7],.4))),34);
+    add('c_regulador_retificador__corpo','preto_fosco',pl(17,841,878,9,-41,-33),36);add('c_regulador_retificador__parafusos','zinco',parafuso([942,875,-48],[0,0,-1],4,3.5));
+    add('c_regulador_retificador__suporte','preto',J(caixa([942,872,-30],[16,14,8],1)),36);
+    con('con_regulador',[942,828,-42],[0,1,0],{cima:Zc,h:[941,806,-43]});ch.liga('con_regulador.h','F3',[[934,794,-43]])}
   {const f=bobina([826,868,48],[-.62,-.78,0],Zc);add('c_bobina__suporte','preto',J(caixa([830,858,26],[40,26,10],1.5)),36);
-    con('con_bobina',[872,892,34],[-1,-.3,.1],{cima:Yc,L:22,h:[894,882,30],c:[856,890,44]});ch.liga('con_bobina.h','F3',[[900,850,24],[898,838,-8]]);pn('bobina.comando',f([-30,0,8]),'con_bobina.c',[f([-42,2,7])]);
+    con('con_bobina',[872,892,34],[-1,-.3,.1],{cima:Yc,L:22,h:[894,882,30],c:[856,890,44]});ch.liga('con_bobina.h','F3',[[900,850,24],[900,804,-10]]);pn('bobina.comando',f([-30,0,8]),'con_bobina.c',[f([-42,2,7])]);
     /* a bobina se aterra pelo parafuso do suporte: é o mesmo ponto do terminal verde */
     pn('bobina.terra',[826,842,20],'con_bobina.c');
     const a=f([44,0,0]);ch.no('V0',f([66,0,2]));ch.no('V1',[774,672,82]);ch.liga('V0','V1',[[770,792,46],[768,748,47],[772,712,72]]);pn('bobina.alta',a,'V0');pn('vela.terminal',[771,648,81],'V1',[[773,660,82]])}
   {const f=terra('terra_chassi',[820,848,31],[0,0,-1],Yc,1,[Math.PI*1.25],placa([[806,834],[834,834],[834,862],[806,862]],31,37,{ch:2}));ch.no('TC',[811,796,-34]);tronco('TC','F4');pn('terra_chassi.t1',f(0),'TC',[f(0,8),[798,832,24],[798,812,32],[800,790,24],[804,780,-6]])}
-  {const f=buzina([960,745,58],uni([.55,0,.84]));add('c_buzina__suporte','preto',tubo([f([-18,0,0]),f([-30,8,0]),[946,764,16]],4,{lados:8}),36);ch.no('BZ',[942,806,46]);ch.liga('BZ','F3',[[930,834,42],[912,842,28],[896,838,-6]]);pn('buzina.mais',f([-14,31,9]),'BZ',[f([-18,40,6])]);pn('buzina.terra',f([-14,31,-9]),'BZ',[f([-18,40,-4])])}
+  {const f=buzina([960,745,58],uni([.55,0,.84]));add('c_buzina__suporte','preto',tubo([f([-18,0,0]),f([-30,8,0]),[946,764,16]],4,{lados:8}),36);ch.no('BZ',[942,806,46]);ch.liga('BZ','F3',[[932,806,38],[914,804,22],[900,796,-10]]);pn('buzina.mais',f([-14,31,9]),'BZ',[f([-18,40,6])]);pn('buzina.terra',f([-14,31,-9]),'BZ',[f([-18,40,-4])])}
   /* ---------- Capa de borracha atrás do cilindro, no lado esquerdo ---------- */
   ch.no('CB',[646,692,-70]);tronco('CB','F6');
   con('con_motor',[628,646,-62],[.1,-1,0],{cima:Zc,mat:'leitoso',L:20,h:[628,672,-64],c:[634,616,-66]});con('con_pulso',[652,646,-62],[.1,-1,0],{cima:Zc,L:22,h:[650,672,-64],c:[656,616,-70]});

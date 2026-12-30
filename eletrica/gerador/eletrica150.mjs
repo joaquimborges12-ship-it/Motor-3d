@@ -13,9 +13,10 @@ export function eletrica150(){
   const moto=abreMoto('carenagens/bros150-2009.js'),pega=(de,id,mat,erro=.3,a=36)=>{const p=moto.find(p=>p.id===de);if(!p)throw new Error('sem peça '+de);add('c_'+id,mat,leve(p.m,erro),a)};
   const nos=N=>{for(const k in N)ch.no(k,N[k])};
   /* ================= Tronco: do suporte do farol, pelo lado esquerdo do quadro, até a rabeta ================= */
-  nos({F0:[1062,936,-20],F1:[1000,922,-52],F2:[935,890,-48],F3:[880,836,-44],F4:[800,794,-44],F5:[720,750,-44],F6:[650,712,-76],F7:[590,692,-108],F8:[530,668,-92],F9:[470,664,-90],A1:[400,666,-92],A2:[330,686,-104],A3:[260,708,-112],A4:[190,742,-110],A5:[110,775,-106],A6:[30,818,-98],T1:[-34,838,-104],T2:[-92,896,-36]});
-  tronco('F0','F1','F2','F3','F4','F5','F6','F7','F8','F9','A1','A2','A3','A4','A5','A6','T1');ch.liga('T1','T2',[[-84,862,-90],[-104,884,-66]]);
-  sem('F0','F1',['e_ptc','e_az','e_ac','e_lr','e_vdam','e_vd_6']);sem('F1','F2',['e_am_2','e_pt_3','e_vd_1','e_vmbr','e_pt_2']);sem('F2','F3',['e_am_1','e_vd_2']);sem('F3','F4',['e_amvm','e_vdbr_2']);
+  nos({F0:[1062,936,-20],F1:[1005,896,-60],F2:[980,792,-46],F3:[896,794,-44],F4:[806,784,-44],F5:[720,750,-44],F6:[650,712,-76],F7:[590,692,-108],F8:[530,668,-92],F9:[470,664,-90],A1:[400,666,-92],A2:[330,686,-104],A3:[260,708,-112],A4:[190,742,-110],A5:[110,775,-106],A6:[30,818,-98],T1:[-34,838,-104],T2:[-92,896,-36]});
+  /* desce atrás da coluna, do lado esquerdo, passa por baixo da borda da frente do tanque e só então vai para trás (p. 1-22 e 1-28) */
+  ch.liga('F0','F1',[[1034,916,-31]]);ch.liga('F1','F2',[[1002,866,-64],[1008,822,-60],[1002,794,-54]]);tronco('F2','F3','F4','F5','F6','F7','F8','F9','A1','A2','A3','A4','A5','A6','T1');ch.liga('T1','T2',[[-84,862,-90],[-104,884,-66]]);
+  sem('F0','F1',['e_ptc','e_az','e_ac','e_lr','e_vdam','e_vd_6']);sem('F2','F3',['e_am_2','e_pt_3','e_vd_1','e_vmbr','e_pt_2']);sem('F3','F4',['e_am_1','e_vd_2','e_amvm','e_vdbr_2']);
   sem('F5','F6',['e_ptaz_2','e_vdbr_1','e_vd_3']);sem('F7','F8',['e_vcvm','e_vdvm']);sem('F9','A1',['e_ptaz_1']);sem('A2','A3',['e_pt_1']);sem('A6','T1',['e_vd_4','e_vd_5']);
   /* ================= Atrás da tampa lateral esquerda ================= */
   const B=bateria([374,606,-46],[62,106,113],1,-1,true);
@@ -39,13 +40,13 @@ export function eletrica150(){
   {const f=terra('terra_motor',[683,522,52],Zc,Yc,1,[.5],placa([[671,510],[695,510],[695,534],[671,534]],46,51,{ch:2}));pn('terra_motor.cabo',f(0),'G6',[f(0,10)])}
   /* ================= Debaixo do tanque ================= */
   {const R=regulador('regulador_retificador',[912,742,62],[.12,.1,1],[.35,1,0]);add('c_regulador_retificador__suporte','preto',J(caixa([924,744,32],[18,46,20],1.5)),36);
-    con('con_regulador',R([-4,-46,0]),[.35,1,0],{cima:Zc,h:R([-6,-82,-4])});ch.no('RG',[888,822,0]);ch.liga('RG','F3',[[884,826,-24]]);ch.liga('con_regulador.h','RG',[[874,668,50],[862,700,40],[868,770,34],[880,806,20]])}
+    con('con_regulador',R([-4,-46,0]),[.35,1,0],{cima:Zc,h:R([-6,-82,-4])});ch.no('RG',[888,822,0]);ch.liga('RG','F3',[[886,806,-22]]);ch.liga('con_regulador.h','RG',[[874,668,50],[862,700,40],[868,770,34],[880,806,20]])}
   {const f=bobina([826,868,48],[-.62,-.78,0],Zc);add('c_bobina__suporte','preto',J(caixa([830,858,26],[40,26,10],1.5)),36);
-    ch.no('BO',[866,914,10]);ch.liga('BO','F3',[[876,926,-14],[890,914,-42],[886,860,-44]]);pn('bobina.mais',f([-30,0,8]),'BO',[f([-44,2,6])]);pn('bobina.comando',f([-30,0,-8]),'BO',[f([-44,0,-8])]);
+    ch.no('BO',[866,914,10]);ch.liga('BO','F3',[[876,926,-14],[890,914,-42],[888,850,-44]]);pn('bobina.mais',f([-30,0,8]),'BO',[f([-44,2,6])]);pn('bobina.comando',f([-30,0,-8]),'BO',[f([-44,0,-8])]);
     const a=f([44,0,0]);ch.no('V0',f([66,0,2]));ch.no('V1',[774,672,82]);ch.liga('V0','V1',[[770,792,46],[768,748,47],[772,712,72]]);pn('bobina.alta',a,'V0');pn('vela.terminal',[771,648,81],'V1',[[773,660,82]])}
-  inclinacao([898,928,0],[1,0,0],Yc);add('c_sensor_inclinacao__suporte','zinco',caixa([886,920,0],[3,34,66],.6),36);con('con_inclinacao',[898,956,0],[0,-1,0],{cima:Xc,L:18,h:[893,972,-12]});ch.liga('con_inclinacao.h','F2',[[893,962,-28],[904,934,-42]]);
+  inclinacao([898,928,0],[1,0,0],Yc);add('c_sensor_inclinacao__suporte','zinco',caixa([886,920,0],[3,34,66],.6),36);con('con_inclinacao',[898,956,0],[0,-1,0],{cima:Xc,L:18,h:[893,972,-12]});ch.liga('con_inclinacao.h','F3',[[893,962,-28],[902,934,-42],[900,850,-44]]);
   {const f=terra('terra_chassi',[762,822,-28],[0,0,-1],Yc,5,[-.9,-.45,0,.45,.9].map(a=>a+Math.PI),placa([[748,808],[776,808],[776,836],[748,836]],-27,-21,{ch:2}));ch.no('TC',[752,780,-46]);tronco('TC','F5');tronco('TC','F4');[0,1,2,3,4].forEach(i=>pn('terra_chassi.t'+(i+1),f(i),'TC',[f(i,8)]))}
-  {const f=buzina([960,745,-58],uni([.55,0,-.84]));add('c_buzina__suporte','preto',tubo([f([-18,0,0]),f([-30,8,0]),[946,764,-16]],4,{lados:8}),36);ch.no('BZ',[944,806,-46]);ch.liga('BZ','F2',[[940,850,-46]]);pn('buzina.mais',f([-14,31,9]),'BZ',[f([-18,40,6])]);pn('buzina.menos',f([-14,31,-9]),'BZ',[f([-18,40,-4])])}
+  {const f=buzina([960,745,-58],uni([.55,0,-.84]));add('c_buzina__suporte','preto',tubo([f([-18,0,0]),f([-30,8,0]),[946,764,-16]],4,{lados:8}),36);ch.no('BZ',[934,794,-54]);ch.liga('BZ','F3');pn('buzina.mais',f([-14,31,9]),'BZ',[f([-18,40,6])]);pn('buzina.menos',f([-14,31,-9]),'BZ',[f([-18,40,-4])])}
   con('con_o2',[800,764,-60],Xc,{cima:Yc,L:20,h:[772,762,-56],c:[828,764,-60]});tronco('con_o2.h','F5');ch.no('O2',[875,612,-42]);ch.liga('con_o2.c','O2',[[874,756,-56],[900,726,-52],[897,672,-46]]);pn('sensor_oxigenio.sinal',[857,587,-37],'O2',[[867,594,-39]]);
   /* sensor de nível: a bóia fica dentro do tanque, a placa por baixo */
   {const c=[716,724,-96],f=leva(c,eixos(Yc,Xc));add('c_sensor_nivel','zinco',J(torno(c,Yc,[[0,-3],[22,-3],[22,2],[0,2]],30),cil(f([2,0,0]),f([50,0,0]),4,12)),36);add('c_sensor_nivel__boia','preto_fosco',J(tubo([f([48,0,0]),f([54,-14,0]),f([44,-40,4])],1.4,{lados:6}),caixa([672,768,-92],[26,14,20],4)),38);
