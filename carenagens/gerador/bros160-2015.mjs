@@ -23,8 +23,10 @@ par('aba','pintura',aba160(p3,uvFoto),42);
 par('aba_inferior','textura',abaInferior160(p3));
 poe('tampa_lateral_d','lateral',tampaLateral160(p3,uvFoto));poe('tampa_lateral_e','lateral',tampaLateral160(p3,uvFoto,true).espelhada());
 /* Cobertura dos conectores: só do lado esquerdo, entre a tampa lateral e o cilindro, por fora do tubo do chassi. Em mm, medida nas duas fotos do lado esquerdo */
-{const v={o1:[678,714,90],o2:[669,682,88],o3:[638,599,88],o4:[610,571,90],o5:[562,560,97],o6:[512,556,113],R1:[513,578,121],R2:[523,604,121],R3:[552,658,119],R4:[600,706,114],R5:[610,717,107],i1:[652,702,111],i2:[646,677,113],i3:[621,608,115],i4:[600,588,116],i5:[557,579,118]};
-  poe('cobertura_conectores','plastico_preto',casco({pontos:v,nivel:4,aba:4,fora:()=>[0,.1,1],faces:'o1 o2 i2 i1,o2 o3 i3 i2,o3 o4 i4 i3,o4 o5 i5 i4,o5 o6 R1 i5,o1 i1 R4 R5,i1 i2 R3 R4,i2 i3 R2 R3,i3 i4 i5 R2,i5 R1 R2'.split(',').map(f=>f.split(' ')),vincos:[[['i1','i2','i3','i4','i5','R1'],1.7],[['i1','R4'],1.4]],cantos:{o1:2,o6:2,R5:2,R1:1}}).espelhada())}
+{const v={o1:[660,714,88],o2:[667,655,88],o3:[656,606,88],o4:[627,563,88],o5:[590,546,98],o6:[512,543,113],
+    i1:[651,708,100],i2:[661,653,104],i3:[648,606,105],i4:[618,569,106],i5:[588,554,109],i6:[513,549,118],
+    n1:[631,706,109],n2:[637,652,122],n3:[602,583,125],n4:[539,602,125],R1:[506,600,122],R2:[523,640,120],R3:[552,682,113],R4:[592,708,107]};
+  poe('cobertura_conectores','plastico_acetinado',casco({pontos:v,nivel:4,aba:4,fora:()=>[0,.1,1],faces:'o1 o2 i2 i1,o2 o3 i3 i2,o3 o4 i4 i3,o4 o5 i5 i4,o5 o6 i6 i5,i1 i2 n2 n1,i2 i3 n3 n2,i3 i4 n3,i4 i5 n3,i5 i6 n4 n3,i6 R1 n4,n1 n2 R3 R4,n2 n3 n4 R3,n4 R1 R2 R3'.split(',').map(f=>f.split(' ')),vincos:[[['i1','i2','i3','i4','i5','i6'],2.6],[['n1','n2','n3','n4','R1'],2.8],[['n2','R3'],2.2]],cantos:{o1:2,o3:2,o4:2,o5:2,i3:2,i4:2,i5:2,o6:2,i1:2,n1:3,n2:2,n3:2,i2:2,R4:2,i6:2,R1:2}}).espelhada())}
 const zpl=138;par('paraf_lateral','inox',allen([X(433),Y(433,393),zpl+.5],[0,0,1],6.5));
 
 /* ---------- Frente ---------- */

@@ -1,8 +1,9 @@
 // Carenagens da CG 160 Titan e Fan de 2025 e 2026. O tanque de metal fica escondido embaixo de três capas de plástico.
 // Medidas em mm. U(u,v,z) é um ponto da foto lateral da edição especial de 2026, a uma distância z do meio; V, da foto de três quartos da Titan de 2025. Os pontos escritos direto em mm saíram do cruzamento das duas (fotocg.mjs).
+import {PONTA,saida160} from './saida-cg160.mjs';
 import {casco as liso} from './casco.mjs';
 import {naFoto} from './fotocg.mjs';
-import {allen,caixa,chapa,cil,contorno,curva,grade,Malha,mix,parafuso,placa,soma,torno,tubo,uni} from './geo.mjs';
+import {allen,caixa,chapa,cil,contorno,curva,grade,Malha,mix,parafuso,placa,soma,suave,torno,tubo,uni} from './geo.mjs';
 import {cunha,linhas,naChapa,painel160,pisca,seq,uvLado} from './plasticos-titan160.mjs';
 import {uvPara} from './plasticos-titan160-2016.mjs';
 const TAU=Math.PI*2,fora=p=>[0,0,p[2]>=0?1:-1];
@@ -278,11 +279,11 @@ export function escape(add){
   const pt=(a,b,f)=>{const [S,g]=no(a,b);return EE(S,g,f)},q=[[1150,1296],[1161,1316],[1168,1360],[1158,1346]].map(p=>no(...p)),fr=grade((s,t)=>{const w=[0,1].map(k=>mix(mix(q[0][k],q[1][k],t),mix(q[3][k],q[2][k],t),s));return EE(w[0],w[1],8.5+salta(w[0])*.8+3.4*Math.exp(-Math.abs((w[1]-vin(w[0]))/Math.max(.05,cima(w[0])-vin(w[0])))*4)+.8)},24,8);add('rasgo_protetor','furo',fr);
   { const o=pt(1250,1413,9),nn=uni([0,1,2].map(k=>pt(1250,1413,30)[k]-o[k])),p=soma(o,nn,2.4);add('furo_protetor','furo',torno(p,nn,[[13,0],[0,.1]],32));add('paraf_protetor','inox',allen(soma(p,nn,.3),nn,7)) }
   /* cano: do cilindro desce pelo catalisador e segue por baixo do motor */
-  const cano=[[1290,1462,160],[1345,1482,152],[1420,1495,144],[1500,1498,135],[1600,1502,126],[1720,1503,117],[1772,1500,112],[1815,1478,108],[1846,1434,104],[1895,1364,98],[1926,1312,92],[1948,1255,82],[1941,1205,66],[1912,1174,48],[1872,1160,32]].map(p=>U(...p));cano.push([812,523,24],[800,524,20]);
+  const cano=[[1290,1462,160],[1345,1482,152],[1420,1495,144],[1500,1498,135],[1600,1502,126],[1720,1503,117],[1772,1500,112],[1815,1478,108],[1846,1434,104],[1895,1364,98],[1926,1312,92],[1948,1255,82]].map(p=>U(...p));cano.push(...PONTA.slice(1));
   const seg=(a,b,r)=>tubo(cano.slice(a,b+1),r,{lados:28,passo:5}),luva=(p,d,r)=>torno(p,uni(d),[[r-4,-5],[r+1.4,-4],[r+1.4,4],[r-4,5]],32),D=(i)=>[0,1,2].map(k=>cano[i+1][k]-cano[i-1][k]);
-  add('escape_curva','preto_fosco',J(tubo(cano,s=>s<.03?20:16.5,{lados:26,passo:9}),seg(4,5,s=>s<.04||s>.96?18:23),luva(cano[4],D(4),20),luva(cano[5],D(5),20),luva([0,1,2].map(k=>mix(cano[3][k],cano[4][k],.75)),D(4),17),
+  add('escape_curva','preto_fosco',J(tubo(cano,s=>s<.03?20:mix(16.5,14.3,suave(.9,.985,s)),{lados:26,passo:9}),seg(4,5,s=>s<.04||s>.96?18:23),luva(cano[4],D(4),20),luva(cano[5],D(5),20),luva([0,1,2].map(k=>mix(cano[3][k],cano[4][k],.75)),D(4),17),
     seg(8,10,s=>s<.1?mix(18,27,s/.1):s>.8?mix(30,18,(s-.8)/.2):mix(27,31,s)),luva(cano[8],D(8),20)),40);
-  add('flange_escape','preto',J(torno([808,523,24],uni([-28,3,-16]),[[27,-8],[30,-6],[30,2],[20,4]],32),parafuso([820,556,34],[.7,0,.7],7,8)));
+  saida160(add);
 }
 /* ---------- Freio a disco de trás, com a pinça em cima da balança ---------- */
 export function freioTras(add){
