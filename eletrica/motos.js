@@ -10,7 +10,7 @@ window.MOTOS_ELETRICA=[
   {id:'biz125',nome:'Biz 125 ES',anos:'2009 e 2010',cor:'#c1121c',pintada:'escudo tampa_lateral_d tampa_lateral_e rabeta paralama_dianteiro capa_farol_es capa_tras',v:'d7fa58d3',vd:'cc3ad7c6'},
   {id:'bros150carb',nome:'Bros 150 ESD carburador',curto:'Bros 150 ESD',anos:'2003 a 2005',tipo:'Carburador',cor:'#c1121c',pintada:'aba_d aba_e bico paralama_dianteiro rabeta tampa_lateral_d tampa_lateral_e',v:'9dccf5dc',vd:'d574cb88'},
   {id:'bros150',nome:'Bros 150 ESD',anos:'2009 e 2010',tipo:'Injeção eletrônica',cor:'#f0b400',pintada:'aba_d aba_e bico paralama_dianteiro',v:'c1681241',vd:'d2ff2abf'},
-  {id:'bros160_2015',nome:'Bros 160 ESD e ESDD',topo:'Bros 160',anos:'2015 a 2017',cor:'#c30b17',pintada:'aba_d aba_e bico paralama_dianteiro rabeta',preta:'tanque aba_inferior_d aba_inferior_e tampa_lateral_d tampa_lateral_e paralama_traseiro',v:'91b9cbd0',vd:'4279661f'},
+  {id:'bros160_2015',nome:'Bros 160 ESD e ESDD',topo:'Bros 160',anos:'2015 a 2017',cor:'#c30b17',pintada:'aba_d aba_e bico paralama_dianteiro rabeta',preta:'tanque aba_inferior_d aba_inferior_e tampa_lateral_d tampa_lateral_e paralama_traseiro',v:'d81a2f9d',vd:'e408d3fe'},
   {id:'bros160',nome:'Bros 160 CBS',anos:'2025',cor:'#3b4248',pintada:'tanque cobertura_tanque_d cobertura_tanque_e cobertura_central bico paralama_dianteiro tampa_dianteira_d tampa_dianteira_e aba_d aba_e',v:'7a8516d9',vd:'64627167'}];
 /* previa:1 = ainda em conferência: abre só no computador de quem programa. modelo = o título do grupo, quando não é o nome sem a versão; topo = o nome no alto, no celular */
 if(location.hostname!=='localhost')MOTOS_ELETRICA=MOTOS_ELETRICA.filter(m=>!m.previa);

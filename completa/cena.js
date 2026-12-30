@@ -16,7 +16,7 @@ const moto=new T.Group();cena.add(moto);
 const malhas=new Map(),pecaDe=new Map(D.pecas.map(p=>[p.id,p])),sisDe=new Map(D.sistemas.map(s=>[s.id,s])),dono=new Map(),donos=new Map(),tem={};
 /* na moto inteira, a peça tocada é a do sistema a que ela pertence; a Elétrica repete várias, por isso fica por último */
 for(const p of [...D.pecas].sort((a,b)=>(a.sis==='eletrica')-(b.sis==='eletrica')))for(const n in p.malhas){if(!dono.has(n))dono.set(n,p.id);donos.has(n)?donos.get(n).push(p):donos.set(n,[p])}
-for(const [n,id] of Object.entries(D.casca))if(!dono.has(n)){dono.set(n,id);donos.set(n,[pecaDe.get(id)])}
+const cascas=new Map();for(const [n,id] of Object.entries(D.casca))if(!dono.has(n)){dono.set(n,id);donos.set(n,[pecaDe.get(id)]);cascas.set(id,[...(cascas.get(id)||[]),n])}
 const poeMalha=(m,origem)=>{const era=malhas.get(m.name);if(era){era.parent.remove(era);era.geometry.dispose()}m.userData.origem=origem;m.geometry.computeBoundingSphere();malhas.set(m.name,m);if(!m.parent||era)moto.add(m)};
 const tinta=new Map(),NOVOS={lona:['#5b4a42',.92,0],mola_amarela:['#d8a312',.38,0],zinco_amarelo:['#c9b04a',.45,.5],plastico_claro:['#d9d6c8',.5,0],aco:['#c9ccd0',.25,1],papel_filtro:['#efc95a',.85,0],vedacao_laranja:['#d9531e',.6,0],marrom:['#5a4632',.5,0]};
 const material=n=>M[n]||(M[n]=veste(new T.MeshPhysicalMaterial({color:(NOVOS[n]||['#1d1f21'])[0],roughness:(NOVOS[n]||[0,.45])[1],metalness:(NOVOS[n]||[0,0,0])[2],side:T.DoubleSide})));
@@ -72,7 +72,7 @@ const precisa=l=>Promise.all([l||[]].flat().map(umDeles)),umDeles=k=>tem[k]||!ca
 function encaixa(){for(const {parafusos,placas,furos} of D.encaixe){const de=(n,f)=>{const m=malhas.get(n);if(!m)return false;const a=m.geometry.attributes.position;let mexeu=false;for(let i=0;i<a.count;i++){const d=f(a.getX(i),a.getY(i),a.getZ(i)<0?4:5);if(d){a.setXYZ(i,a.getX(i)+d[0],a.getY(i)+d[1],a.getZ(i)+d[2]);mexeu=true}}a.needsUpdate=true;m.geometry.computeBoundingSphere();return mexeu};
   const foi=de(parafusos,(x,y,l)=>{const f=furos.find(f=>Math.hypot(x-f[0],y-f[1])<.016);return f&&[f[2]-f[0],f[3]-f[1],f[l]||0]});if(!foi)continue;const [A,B=A]=furos,dx=B[0]-A[0],dy=B[1]-A[1],q=dx*dx+dy*dy||1;
   for(const n of placas)de(n,(x,y,l)=>{const t=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/q));return [...[0,1].map(e=>(A[e+2]-A[e])*(1-t)+(B[e+2]-B[e])*t),(A[l]||0)*(1-suave(t))]})}}
-const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* peças que nesta moto têm outra cor que nas Carenagens */for(const {malhas:l,cor,aspero,metal} of D.pintar){const m=veste(new T.MeshPhysicalMaterial({color:cor,roughness:aspero,metalness:metal,side:T.DoubleSide}));for(const n of l)if(eu.malhas[n])eu.malhas[n].material=m;else tinta.set(n,m)/* chega depois, com outro arquivo */}for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS[D.moto];if(eu.chao)eu.chao.layers.set(0)});
+const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* peças que nesta moto têm outra cor que nas Carenagens */for(const {malhas:l,cor,aspero,metal} of D.pintar){const m=veste(new T.MeshPhysicalMaterial({color:cor,roughness:aspero,metalness:metal,side:T.DoubleSide}));for(const n of l){if(eu.malhas[n])eu.malhas[n].material=m;const v=malhas.get(n);if(v)v.material=m;tinta.set(n,m)/* pode chegar depois, com outro arquivo */}}for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS[D.moto];if(eu.chao)eu.chao.layers.set(0)});
 
 /* ---------- O que aparece ---------- */
 const est={sis:null,peca:null,grupo:null,abre:0,modo:false},ocultas=new Set();/* a caixa do filtro de ar está no sistema Motor, mas não faz parte dele: fica quando o motor sai */const doMotorMesmo=new Set(D.pecas.filter(p=>p.sis==='motor'&&!p.fora).map(p=>p.id));let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
@@ -80,7 +80,7 @@ const oculta=n=>donos.get(n)?.some(p=>ocultas.has(p.id)),repetida=new Set(D.repe
 /* na moto inteira o motor é a casca, leve; quando se tira uma peça dele, entra o motor de verdade */
 function poe(){const S=est.sis,P=pecaDe.get(est.peca),G=est.grupo&&new Set(est.grupo.flatMap(id=>Object.keys(pecaDe.get(id).malhas)));comMotor=!!tem.motor&&[...ocultas].some(id=>doMotorMesmo.has(id))&&![...doMotorMesmo].every(id=>ocultas.has(id));
   const doSis=S&&new Set(sisDe.get(S).grupos.flatMap(g=>g.pecas).flatMap(id=>Object.keys(pecaDe.get(id).malhas)));
-  prepara2();for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
+  prepara2();encurta();for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
     if(S){const d=doSis.has(n);cor=d&&(P?n in P.malhas:!G||G.has(n));if(!d&&(o==='e'&&soEle.has(n)||o==='m'||casca&&S==='motor'))v=false;if(P&&n in P.malhas)v=true;m.userData.doSis=d;/* desmontando um sistema, só ele fica à vista */if(est.modo){v=d&&!oculta(n);cor=true}}
     else if(o==='e')v=v&&!soEle.has(n)&&!(D.rabichos[n]&&oculta(D.rabichos[n]));else if(o==='m')v=v&&comMotor&&dono.has(n)&&!repetida.has(n);else if(casca&&comMotor||some.has(n)&&ocultas.size/* o miolo só tapa os vãos da moto montada */)v=false;
     m.visible=v;m.userData.cor=cor;m.layers.set(cor?0:1)}
@@ -136,6 +136,8 @@ function unidades(id){const P=pecaDe.get(id);if(!PARAFUSO.test(P.original||P.nom
   const l=ms.flatMap(pedacos);/* cabeça, haste e arruela do mesmo parafuso se encostam */for(let mudou=true;mudou;){mudou=false;for(let i=0;i<l.length;i++)for(let j=l.length-1;j>i;j--)if(l[i].caixa.clone().expandByScalar(.0003).intersectsBox(l[j].caixa)){l[i].caixa.union(l[j].caixa);for(const [m,t] of l[j].tri)l[i].tri.set(m,(l[i].tri.get(m)||[]).concat(t));l.splice(j,1);mudou=true}}
   const r=ms.length&&l.length>1&&l.length<33?l:null;divide.set(id,{ms,l:r});return r}
 const corte=(m,tri)=>{const g=m.userData.inteira||m.geometry,I=g.index.array,n=new T.BufferGeometry();for(const k in g.attributes)n.setAttribute(k,g.attributes[k]);n.setIndex(tri.flatMap(i=>[I[i],I[i+1],I[i+2]]));n.boundingSphere=g.boundingSphere;return n};
+/* na moto montada, o rabicho do motor solto some: no lugar dele está o da Elétrica. curtas: malha -> [x, y, raio], em mm, do que fica */
+function encurta(){for(const [n,[x,y,raio]] of Object.entries(D.curtas||{})){const m=malhas.get(n);if(!m)continue;const u=m.userData;if(!u.curta){u.toda=m.geometry;const p=u.toda.attributes.position,I=u.toda.index.array,w=new V(),t=[];for(let i=0;i<I.length;i+=3){let longe=0;for(let j=0;j<3;j++){w.fromBufferAttribute(p,I[i+j]);if(u.lugar)w.applyMatrix4(u.lugar);if(Math.hypot(w.x*1000+678-x,w.y*1000-y)>raio)longe++}if(!longe)t.push(i)}u.curta=corte(m,t)}m.geometry=est.sis?u.toda:u.curta}}
 /* tira da malha os parafusos que já saíram */
 function prepara2(){for(const p of parafusos){const M=meias.get(p.id);if(!M&&!Object.keys(p.malhas).some(n=>malhas.get(n)?.userData.inteira))continue;const us=M&&unidades(p.id);
   for(const n in p.malhas){const m=malhas.get(n);if(!m)continue;const chave=us?[...M].sort().join():'';if((m.userData.tirados||'')===chave)continue;m.userData.inteira||=m.geometry;m.userData.tirados=chave;if(m.geometry!==m.userData.inteira)m.geometry.setIndex(null);
@@ -145,7 +147,7 @@ function despinta(){for(const [m,x] of era)m.material=x;era.clear();for(const c 
 /* itens: [{id,u}], u = número do parafuso, ou nada para a peça inteira */
 function pinta(itens=escolha?[escolha]:[]){despinta();for(const {id,u} of itens){const us=u!==undefined&&unidades(id);
     if(us)for(const [m,t] of us[u]?.tri||[]){if(!m.visible)continue;const c=new T.Mesh(corte(m,t),VERM);c.matrixAutoUpdate=false;c.matrix.copy(m.userData.lugar||m.matrix);c.layers.set(0);m.parent.add(c);c.updateMatrixWorld(true);capas.push(c)}
-    else for(const n in pecaDe.get(id).malhas){const m=malhas.get(n);if(m?.visible&&!era.has(m)){era.set(m,m.material);m.material=VERM}}}pede=true}
+    else for(const n of [...Object.keys(pecaDe.get(id).malhas),.../* a moto por fora mostra a casca do motor no lugar da peça */(cascas.get(id)||[])]){const m=malhas.get(n);if(m?.visible&&!era.has(m)){era.set(m,m.material);m.material=VERM}}}pede=true}
 function marca(x){escolha=x;pinta()}
 /* o vermelho apaga em 180 ms, e só então a peça sai de vez */
 function some180(itens,fim){if(saindo)saindo.fim();escolha=null;if(calmo.matches)return fim();pinta(itens);VERM.transparent=true;VERM.depthWrite=false;VERM.needsUpdate=true;
