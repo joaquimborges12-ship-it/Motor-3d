@@ -255,8 +255,8 @@ if(!id){
     let todos=[],guardados=[];try{todos=JSON.parse(localStorage.getItem('motor3d-orcamentos'))||[];guardados=todos.filter(o=>o.itens.length)}catch(e){}
     const aberto=guardados[0]===todos[0]&&guardados[0],moto=guardados.flatMap(o=>o.itens).find(i=>i.moto)?.moto;
     if(moto&&comparar===null){const a=$('orc-guardado');a.href='carenagens/index.html?moto='+moto+'#orcamento';a.textContent=guardados.length>1?guardados.length+' orçamentos guardados':'Continuar o orçamento'+(aberto?.cliente?' de '+aberto.cliente:'');a.hidden=false}}
-  else if(area==='eletrica'){$('qual-eletrica').hidden=false;$('ir-eletrica').setAttribute('aria-current','page');cartoesDaEletrica($('qual-eletrica').querySelector('.fila'),{raiz:'eletrica/'})}
-  else if(area==='freios'){$('qual-freios').hidden=false;$('ir-freios').setAttribute('aria-current','page');cartoesDosFreios($('qual-freios').querySelector('.familias'),{raiz:'freios/'})}
+  else if(area==='eletrica'){$('qual-eletrica').hidden=false;$('ir-eletrica').setAttribute('aria-current','page');cartoesDaEletrica($('qual-eletrica').querySelector('.passos'),{raiz:'eletrica/',titulo:$('eletrica-titulo')})}
+  else if(area==='freios'){$('qual-freios').hidden=false;$('ir-freios').setAttribute('aria-current','page');cartoesDosFreios($('qual-freios').querySelector('.passos'),{raiz:'freios/',titulo:$('freios-titulo')})}
   else{$('familias-prontas').textContent=familiasProntas()+' por ano, peça por peça, e orçamento';$('entrada').hidden=false}}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.

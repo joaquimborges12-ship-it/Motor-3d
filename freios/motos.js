@@ -1,16 +1,24 @@
-/* As motos da área Freios e rodas. Cada uma tem uma pasta com modelo.js (o 3D) e pecas.js (peças, textos e medidas). carenagem = o id dela na área Carenagens; sem isso, a moto só existe aqui.  = ainda em conferência: abre só em localhost e não aparece na escolha. v e vp são escritos por ferramentas/junta.mjs. */
+/* As motos da área Freios e rodas. Cada uma tem uma pasta com modelo.js (o 3D) e pecas.js (peças, textos e medidas). carenagem = o id dela na área Carenagens; sem isso, a moto só existe aqui. previa:1 = ainda em conferência: abre só em localhost e não aparece na escolha. v e vp são escritos por ferramentas/junta.mjs. */
 window.MOTOS_FREIOS=[
   {id:'cg125-titan-2000',nome:'CG 125 Titan',versao:'ES',frente:'disco',anos:'2000 a 2004',v:'4e60a69d',vp:'1f9ad0e7',vm:'685f6e39'},
   {id:'cg125-titan-2000-ks',nome:'CG 125 Titan',versao:'KS',frente:'tambor',anos:'2000 a 2004',v:'6cece30b',vp:'c93452b3'},
   {id:'cg125-fan-2008',nome:'CG 125 Fan',anos:'2008',carenagem:'cg125-fan-2008',v:'e7712081',vp:'ab1f3846'},
   {id:'cg125-fan-2009',nome:'CG 125 Fan',anos:'2009',carenagem:'cg125-fan-2009',v:'50a766dc',vp:'0da609d0'},
-  {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',frente:'disco',anos:'2004 a 2010',v:'242b5729',vp:'18da2bb0',vm:'ac5540c7'},
-  {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',frente:'tambor',anos:'2004 a 2010',v:'f8851cf3',vp:'6b5ae639'},
-  {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'4e35bf6b',vp:'9754545b',vm:'90acd185'},
-  {id:'cg150-titan-2015',nome:'CG 150 Titan',anos:'2015',v:'cda41c52',vp:'d823308d',vm:'5166b60b'},
-  {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'07bd4fcd',vp:'b87cabfc',vm:'02dad9f0'},
-  {id:'cg160-titan-2022',nome:'CG 160 Titan',anos:'2022 a 2024',carenagem:'cg160-titan-2022',v:'857c6880',vp:'ccdd4d80',vm:'71b608b2'},
-  {id:'cg160-titan-2025',nome:'CG 160 Titan',anos:'2025 e 2026',carenagem:'cg160-titan-2025',v:'7fe9c129',vp:'6c1de085',vm:'76eebb57'},
+  {id:'cg150-titan-2004',nome:'CG 150 Titan',versao:'ESD',frente:'disco',anos:'2004 a 2010',v:'242b5729',vp:'a5823efa',vm:'ac5540c7'},
+  {id:'cg150-titan-2004-ks',nome:'CG 150 Titan',versao:'KS e ES',frente:'tambor',anos:'2004 a 2010',v:'f8851cf3',vp:'b94da9bd'},
+  {id:'cg150-titan-2011',nome:'CG 150 Titan',anos:'2011 a 2014',v:'4e35bf6b',vp:'ac9d297f',vm:'90acd185'},
+  {id:'cg150-titan-2015',nome:'CG 150 Titan',anos:'2015',v:'cda41c52',vp:'c34dd829',vm:'5166b60b'},
+  {id:'cg160-titan-2016',nome:'CG 160 Titan',anos:'2016 a 2021',carenagem:'cg160-titan-2016',v:'07bd4fcd',vp:'3cd40bf0',vm:'02dad9f0'},
+  {id:'cg160-titan-2022',nome:'CG 160 Titan',anos:'2022 a 2024',carenagem:'cg160-titan-2022',v:'857c6880',vp:'a9b18c24',vm:'71b608b2'},
+  {id:'cg160-titan-2025',nome:'CG 160 Titan',anos:'2025 e 2026',carenagem:'cg160-titan-2025',v:'7fe9c129',vp:'1280d7ac',vm:'76eebb57'},
+  {id:'cg160-fan-2016-semcbs',nome:'CG 160 Fan',frente:'disco',anos:'2016 e 2017',carenagem:'cg160-fan-2016',previa:1,v:'e2fa165d',vp:'9d9b0632',vm:'b0a57df5'},
+  {id:'cg160-fan-2016',nome:'CG 160 Fan',frente:'disco',anos:'2018 a 2021',carenagem:'cg160-fan-2016',previa:1,v:'a797c1d9',vp:'7ef1e723',vm:'012420a6'},
+  {id:'cg160-fan-2022',nome:'CG 160 Fan',frente:'disco',anos:'2022 a 2024',carenagem:'cg160-fan-2022',previa:1,v:'40dde06e',vp:'be963e9e',vm:'8ebedbb2'},
+  {id:'cg160-fan-2025',nome:'CG 160 Fan',frente:'disco',anos:'2025 e 2026',carenagem:'cg160-fan-2025',previa:1,v:'6b9cfc2d',vp:'b6d2c5df',vm:'1b281229'},
+  {id:'cg160-start-2016-semcbs',nome:'CG 160 Start',frente:'tambor',anos:'2016 e 2017',carenagem:'cg160-start-2016',previa:1,v:'87d4b52b',vp:'db47b871'},
+  {id:'cg160-start-2016',nome:'CG 160 Start',frente:'tambor',anos:'2018 a 2021',carenagem:'cg160-start-2016',previa:1,v:'573a0b94',vp:'cecf3d35'},
+  {id:'cg160-start-2022',nome:'CG 160 Start',frente:'tambor',anos:'2022 a 2024',carenagem:'cg160-start-2022',previa:1,v:'e4357f5d',vp:'d732de60'},
+  {id:'cg160-start-2025',nome:'CG 160 Start',frente:'disco',anos:'2025 e 2026',carenagem:'cg160-start-2025',previa:1,v:'232500b4',vp:'6b47f8d4',vm:'f3340107'},
   {id:'biz125-2006-ks',nome:'Biz 125',versao:'KS e ES',frente:'tambor',anos:'2006 a 2010',carenagem:'biz125-2006',v:'3c3340a2',vp:'cce29485'},
   {id:'biz125-2006',nome:'Biz 125',versao:'+',frente:'disco',anos:'2006 a 2010',carenagem:'biz125-2006',v:'7100fe3f',vp:'08b839e4',vm:'d0801173'},
   {id:'biz125-2011-ks',nome:'Biz 125',versao:'KS e ES',frente:'tambor',anos:'2011 a 2015',carenagem:'biz125-2011',v:'674ac6c9',vp:'4497aa20'},
@@ -37,6 +45,6 @@ window.freiosEmOrdem=()=>{const LINHAS=['CG','Bros','Pop','Biz'],VERSOES=['Titan
 /* versao = quando duas motos têm o mesmo nome e os mesmos anos, e muda o freio */
 /* frente = o freio da frente, dito no quadro quando duas motos do mesmo modelo têm anos em comum */
 window.nomeDosFreios=m=>m.nome+(m.versao?' '+m.versao:'');
-/* Os cartões com foto, por modelo (../escolha.js), na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; atual = a moto aberta */
-window.cartoesDosFreios=(caixa,{raiz='',atual}={})=>{const modelo=m=>/^Pop /.test(m.nome)?'Pop':m.nome,lista=freiosEmOrdem(),/* anos iguais, ou que se cruzam: o quadro diz a versão e o freio da frente */faixa=m=>{const a=m.anos.match(/\d{4}/g).map(Number);return [a[0],a[a.length-1]]},igual=m=>lista.some(o=>o!==m&&o.nome===m.nome&&faixa(o)[0]<=faixa(m)[1]&&faixa(m)[0]<=faixa(o)[1]);
-  escolhaPorModelo(caixa,{lista,modelo,atual,quadro:m=>[m.anos,modelo(m)!==m.nome?m.nome:igual(m)&&m.versao?(m.versao==='+'?m.nome.split(' ')[0]+' +':m.versao)+(m.frente?', '+m.frente+' na frente':''):''],endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'})};
+/* A escolha em dois passos (../escolha.js), na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; titulo = o h2 que muda com o passo; atual = a moto aberta */
+window.cartoesDosFreios=(caixa,{raiz='',titulo,atual}={})=>escolhaPorModelo(caixa,{lista:freiosEmOrdem(),area:'freios',titulo,atual,escolha:(atual?'../':'')+'index.html?area=freios',
+  versao:m=>(m.versao==='+'?m.nome.split(' ')[0]+' +':m.versao)+(m.frente?', '+m.frente+' na frente':''),detalhe:m=>/^Pop /.test(m.nome)?m.nome:'',endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'});

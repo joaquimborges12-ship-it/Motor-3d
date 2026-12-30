@@ -19,8 +19,6 @@ window.eletricasEmOrdem=()=>{const LINHAS=['CG','Bros','Pop','Biz'],VERSOES=['Ti
   return MOTOS_ELETRICA.map(m=>[chave(m),m]).sort(([a],[b])=>{const i=a.findIndex((v,k)=>v!==b[k]);return i<0?0:a[i]-b[i]}).map(([,m])=>m)};
 /* O nome sem a versão: "CG 125 Fan ES" vira "CG 125 Fan" */
 window.modeloDaEletrica=m=>m.modelo||m.nome.split(' ').slice(0,/^CG /.test(m.nome)?3:2).join(' ');
-/* Os cartões com foto, na escolha da área (index.html do site) e na janela Trocar moto. raiz = caminho até a pasta eletrica; atual = a moto aberta */
-window.cartoesDaEletrica=(caixa,{raiz='',atual})=>{const lista=eletricasEmOrdem();
-  /* com dez motos ou mais, separadas por modelo, como em Freios e rodas (../escolha.js) */
-  if(lista.length>=10){const modelo=m=>/^Pop /.test(m.nome)?'Pop':modeloDaEletrica(m);return escolhaPorModelo(caixa,{lista,modelo,atual,quadro:m=>{const versao=m.nome===modelo(m)?'':modelo(m)==='Pop'?m.nome:(m.curto||m.nome).slice(modelo(m).length+1);return [m.anos,[versao,versao&&m.tipo?m.tipo.toLowerCase():m.tipo].filter(Boolean).join(', ')]},endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'})}
-  caixa.innerHTML=eletricasEmOrdem().map(m=>`<a href="${raiz}index.html?moto=${m.id}"${m===atual?' aria-current="true"':''}><span class="foto"><img src="${raiz}fotos/${m.id}.webp" alt=""${atual?' loading="lazy"':''}></span><strong>${m.curto||m.nome}</strong><small>${m.tipo?`<b>${m.tipo}</b>`:''}${m.anos}${m===atual?'<i>Aberta agora</i>':''}</small></a>`).join('')};
+/* A escolha em dois passos (../escolha.js), na escolha da área (index.html do site) e na janela Trocar moto. raiz = caminho até a pasta eletrica; titulo = o h2 que muda com o passo; atual = a moto aberta */
+window.cartoesDaEletrica=(caixa,{raiz='',titulo,atual}={})=>{const dizeres=m=>{const v=(m.curto||m.nome).slice(modeloDaEletrica(m).length+1);return [v,v&&m.tipo?m.tipo.toLowerCase():m.tipo].filter(Boolean).join(', ')};
+  escolhaPorModelo(caixa,{lista:eletricasEmOrdem(),modelo:modeloDaEletrica,area:'eletrica',titulo,atual,escolha:(atual?'../':'')+'index.html?area=eletrica',versao:dizeres,detalhe:m=>/^Pop /.test(m.nome)?m.nome:dizeres(m),endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'})};
