@@ -1,31 +1,35 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Moto completa em 3D: Bros 160, 2015 a 2017</title>
-<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="../freios/freios.css?v=084bc4f4"><link rel="stylesheet" href="completa.css?v=5c13bac5">
-<!-- O 3D: cena.js lê daqui o endereço de cada arquivo pesado, com o código que versao.mjs põe. Só o primeiro chega junto com a página -->
-<link data-arquivo="moto" rel="preload" as="script" href="../carenagens/bros160-2015.js?v=4d6485c5"><link data-arquivo="extras" href="bros160-2015/extras.js?v=b2730318"><link data-arquivo="freios" href="../freios/bros160-2015-semcbs/modelo.js?v=42db58cf"><link data-arquivo="motor" href="bros160-2015/motor.js?v=7ad35f3f">
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Moto completa em 3D</title>
+<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="../freios/freios.css?v=084bc4f4"><link rel="stylesheet" href="completa.css?v=42de57ac">
+<!-- Os arquivos de cada moto, com o código que versao.mjs põe. cena.js lê daqui; só o primeiro (moto) e a lista de peças chegam junto com a página -->
+<link data-moto="bros160-2015" data-arquivo="pecas" href="bros160-2015/pecas.js?v=a741c02d"><link data-moto="bros160-2015" data-arquivo="locais" href="bros160-2015/locais.js?v=aa891085"><link data-moto="bros160-2015" data-arquivo="moto" href="../carenagens/bros160-2015.js?v=62c1db00"><link data-moto="bros160-2015" data-arquivo="filtro" href="bros160-2015/filtro.js?v=5cef5bf4"><link data-moto="bros160-2015" data-arquivo="extras" href="bros160-2015/extras.js?v=d7509eeb"><link data-moto="bros160-2015" data-arquivo="freios" href="../freios/bros160-2015-semcbs/modelo.js?v=1e668e77"><link data-moto="bros160-2015" data-arquivo="motor" href="bros160-2015/motor.js?v=7ad35f3f">
 <script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 window.COMPARAR=true; // carenagens.js não abre a moto sozinho: quem chama é cena.js
-window.ARQUIVOS=Object.fromEntries([...document.querySelectorAll('link[data-arquivo]')].map(l=>[l.dataset.arquivo,l.getAttribute('href')]));
+{const pedida=new URLSearchParams(location.search).get('moto'),l=[...document.querySelectorAll('link[data-arquivo]')],moto=l.some(x=>x.dataset.moto===pedida)?pedida:l[0].dataset.moto;
+window.ARQUIVOS=Object.fromEntries(l.filter(x=>x.dataset.moto===moto).map(x=>[x.dataset.arquivo,x.getAttribute('href')]));
+const p=document.createElement('link');p.rel='preload';p.as='script';p.href=ARQUIVOS.moto;document.head.append(p)}
 </script>
 </head><body class="completa">
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
   <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="index.html" aria-current="page">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
-  <h1>Moto completa: Bros 160, 2015 a 2017</h1>
+  <h1>Moto completa</h1>
 </header>
 <main id="palco">
-  <canvas id="tela" tabindex="0" aria-label="Bros 160 inteira em 3D. Arraste para girar. Toque em uma peça para ver o nome."></canvas>
+  <canvas id="tela" tabindex="0" aria-label="Moto inteira em 3D"></canvas>
   <div id="numeros" aria-hidden="true"><svg></svg></div>
   <button type="button" class="recentrar" id="recentrar" aria-label="Recentrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Recentrar</span></button>
   <div class="regua" id="regua" hidden><span aria-hidden="true">Montado</span><input type="range" min="0" max="1000" value="0" aria-label="Abrir o sistema"><span aria-hidden="true">Aberto</span></div>
-  <div id="ocultas" role="status" hidden><span></span><button type="button">Mostrar tudo</button></div>
+  <div id="cima" hidden><button type="button">Desfazer</button><button type="button">Montar tudo</button></div>
+  <div id="pe" hidden><button type="button">Tirar</button><strong></strong></div>
+  <div id="ocultas" role="status" hidden><span></span><button type="button">Montar tudo</button></div>
   <span id="nome-peca" aria-hidden="true" hidden></span>
   <p id="carrega" role="status" hidden></p>
   <p id="espera" role="status">Carregando a moto…</p>
 </main>
 <aside id="painel" aria-live="polite"></aside>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="../carenagens/adesivos.js?v=e57fe115"></script><script src="../carenagens/modelos.js?v=335209a1"></script><script src="../carenagens/carenagens.js?v=78447f77"></script>
-<script src="bros160-2015/pecas.js?v=293d71c0"></script><script src="bros160-2015/locais.js?v=aa891085"></script><script src="../edicoes.js?v=5303c281"></script><script src="edicoes-completa.js?v=e6000711"></script><script src="cena.js?v=41890023"></script><script src="completa.js?v=d772f4b3"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="../carenagens/adesivos.js?v=e57fe115"></script><script src="../carenagens/modelos.js?v=16bbf7f2"></script><script src="../carenagens/carenagens.js?v=0d7fed73"></script>
+<script>for(const k of ['pecas','locais'])if(ARQUIVOS[k])document.write('<script src="'+ARQUIVOS[k]+'"><\/script>')</script><script src="../edicoes.js?v=5303c281"></script><script src="edicoes-completa.js?v=e6000711"></script><script src="cena.js?v=ac0cbdfd"></script><script src="completa.js?v=d810890e"></script>
 </body></html>
