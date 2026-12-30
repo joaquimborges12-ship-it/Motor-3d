@@ -70,7 +70,7 @@ export function abreKit(dados,ladoPeca=[]){
   /* Luz do painel: soquete com a lâmpada. f: eixos do painel */
   const luz=(id,f,d,u,s,cor,parte='')=>add('c_'+id+parte,cor,torno(f([-2,u,s]),d,[[0,9.5],[4.5,9],[5.5,7],[5.5,-4],[4,-6],[4,-16],[0,-16]],18),40);
   const cotovelo=(f,ps)=>ps.map(f);
-  function fecha(motorPecas,raio=()=>1.1){
+  function fecha(motorPecas,raio=()=>1.1,luvas=0){/* luvas: folga da capa grossa; liga as luvas pretas dos ramais */
     const conPino=(k,n)=>({p:cons[k].meio(n),no:cons[k].h,via:[cons[k].ponto(n),cons[k].pino_(n,-8)]});
     const acha=(t,f)=>{if(pontas[t])return {p:ch.nos[t],no:t};if(pino[t])return pino[t];const [a,b]=t.split('.');
       if(cons[a]){const k=cons[a];return LADO_C.has(f.id)?{p:k.meio(+b),no:k.c,via:[soma(k.meio(+b),k.fora,-26),soma(k.meio(+b),k.fora,-20)].reverse()}:conPino(a,+b)}
@@ -81,6 +81,6 @@ export function abreKit(dados,ladoPeca=[]){
     for(const id in pontas)emendas[id]=r(ch.nos[id]);
     for(const c of dados.componentes)for(const n of c.pinos){const t=c.id+'.'+n,k=compCon[c.id];if(pino[t])pinos[t]=r(pino[t].p);else if(k){const f=dados.fios.find(f=>f.de===t||f.para===t),q=f&&cons[k].numero(f.id);if(q)pinos[t]=r(cons[k].ponto(q))}}
     for(const k of dados.conectores)for(const n in cons[k.id].n)pinos[k.id+'.'+n]=r(cons[k.id].ponto(+n));
-    return {pecas:out,motor:motorPecas,fios:{fios,emendas,pinos,capas:ch.capas()}}}
+    return {pecas:out,motor:motorPecas,fios:{fios,emendas,pinos,capas:luvas?ch.emendadas(luvas):ch.capas().map(({raio,pontos})=>({raio,pontos})),...(luvas?{luvas:ch.luvas(fios,Object.values(cons),luvas)}:{})}}}
   return {add,ch,con,pn,sem,emenda,tronco,fusivel,bateria,terra,rele,regulador,modulo,bobina,inclinacao,buzina,freioTras,luz,fecha,cons,pontas};
 }
