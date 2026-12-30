@@ -660,7 +660,7 @@ window.MODELOS=[
  codigos:{
   lateral:[...lados('61405','61406',[['2007 a 2011','GFP-B20']]),{lado:'d',anos:'2012',codigo:'61405-GFP-B20 ou 61405-GFP-750'},{lado:'e',anos:'2012',codigo:'61406-GFP-B20'}],visor:um(['2011 e 2012','61300-GFP-B20ZA'])}},
 {id:'bros160-2022',dentroPintado:1,titulo:'Bros 160, 2022 a 2024',anos:{160:faixa(2022,2024)},
- muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral nova, sem o braço preto da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba com código novo, por causa do adesivo. O da tampa lateral falta conferir.','Rabeta, alças, lanterna e para-lama traseiro são os mesmos da 2015 a 2021.'],
+ muda:['Carenagem do farol em duas peças pintadas, uma de cada lado. Dá para trocar só um lado.','Aba do tanque grande, com a perna que desce na frente do motor.','Tampa lateral nova, sem o braço preto da 2015 a 2021.','Bengalas com sanfona de borracha.','2024: aba com código novo, por causa do adesivo. O da tampa lateral falta conferir.','Rabeta, alça direita e para-lama traseiro são os mesmos da 2015 a 2021. Falta confirmar a alça esquerda e a lanterna.'],
  sai:{bico:[.16,.1,.3],aba:[.1,.03,.4]},
  pecas:lista(['bico',{par:1,outros:'aplique do farol, lateral da máscara',texto:'São duas peças pintadas, uma de cada lado do farol. Cada lado tem o seu código.'}],['moldura',{texto:'A carenagem preta do meio: o para-brisa, a testa em cima da lente e as laterais de baixo são uma peça só.'}],'farol','tras_farol',['paralama_dianteiro',{malhas:['paralama_dianteiro','furos_paralama'],texto:'Peça única, mais larga e com vincos mais altos que a da 2015 a 2021. O código é outro.'}],
   ['aba',{texto:'Peça pintada grande: a asa com o nome BROS e a perna com o 160. Vem com o adesivo aplicado.'}],['aba_inferior',{texto:'Plástico preto sem pintura, entre o tanque e a aba. O respiro da frente faz parte dele.'}],'tampa_lateral',['rabeta',{malhas:['rabeta','rabeta_m']}],'coxim','alca','tampa_lanterna','lanterna','paralama_traseiro',['tanque',{texto:'Tanque de aço, de 12 litros. Aqui a lateral dele aparece e é pintada.'}],'banco'),
@@ -826,7 +826,7 @@ window.MODELOS=[
   tampa_lateral:[{lado:'d',anos:'2025',codigo:'83500-K1S-900'},{lado:'e',anos:'2025 e 2026',codigo:'83600-K1S-900'}],
   rabeta:[{anos:'2026',codigo:'80200-K1S-900'}],
   alca:[{lado:'d',anos:'2025 e 2026',codigo:'50315-K1S-900'},{lado:'e',anos:'2025 e 2026',codigo:'50325-K1S-900'}]}},
-{id:'bros150-2009',titulo:'Bros 150, 2009 a 2012, e Bros 125, 2013 a 2015',anos:{150:faixa(2009,2012),125:faixa(2013,2015)},
+{id:'bros150-2009',coresSem3D:['Laranja'],titulo:'Bros 150, 2009 a 2012, e Bros 125, 2013 a 2015',anos:{150:faixa(2009,2012),125:faixa(2013,2015)},
  muda:['Carenagem do farol numa peça só. O para-brisa é pintado e faz parte dela.','Aba do tanque em V: um braço por cima e outro por baixo, com o tanque aparecendo no meio.','Aba com desenho de colmeia na frente e o nome BROS na beira de baixo.','Lateral em duas peças: a dianteira cinza e a traseira pintada.','A Bros 125 de 2013 a 2015 usa este desenho. A Bros 150 dos mesmos anos é diferente na frente.'],
  sai:{tampa_dianteira:[0,-.1,.24]},
  pecas:lista(['bico',{texto:'Peça única: o para-brisa pintado, os dois lados do farol e o vão da lente.'}],['farol',{malhas:['farol_lente','farol_refletor','farol_lampada','farol_borda'],texto:'Farol com uma lâmpada só. Não é carenagem, mas costuma quebrar junto.'}],['tras_farol',{nome:'Carenagem interna do farol',outros:'tampa de trás do farol, suporte da carenagem'}],['paralama_dianteiro',{texto:'Peça única, da ponta até a parte que desce atrás das bengalas.'}],
@@ -839,14 +839,17 @@ window.MODELOS=[
   {id:'laranja',nome:'Laranja e prata, 2010',bola:'#f08a12',bola2:'#b9bcbf',pintura:'#ee8008',pintura2:'#ee8008',bico:'#ee8008',lateral:'#ee8008',rabeta:'#a4a7aa',lateralPintada:1,alca:'#b4b7ba',banco:ASSENTO,tanque:'#a9acaf',escudo:'#b2b5b8',adesivo:'10',letra:'#f2f3f4',contorno:'#1a1513',colmeia:'#141416'},
   {id:'vermelha-2012',nome:'Vermelha e grafite, 2012',bola:'#c8101b',bola2:'#3c3d40',pintura:'#c30b17',pintura2:'#c30b17',bico:'#c30b17',lateral:'#c30b17',rabeta:'#a4a7aa',lateralPintada:1,alca:'#b4b7ba',banco:ASSENTO,tanque:'#3a3b3e',escudo:'#3a3b3e',adesivo:'12',letra:'#e9ebec',letra2:'#eef0f1',contorno:'#1d1e22',faixa:'#2a3160',sombra:'#33363b',faixa2:'#2b4aa8'},
   {id:'preta-2012',nome:'Preta e dourada, 2012',bola:'#141416',bola2:'#d2a51e',pintura:PRETO,pintura2:PRETO,bico:PRETO,lateral:PRETO,rabeta:'#a4a7aa',lateralPintada:1,alca:'#b4b7ba',banco:ASSENTO,tanque:'#1f2023',escudo:'#232427',adesivo:'12',letra:'#c4c7ca',letra2:'#d2a51e',contorno:'#33353a',faixa:'#d2a51e',sombra:'#3a3c40',faixa2:'#d2a51e'}],
- codigos:da('150',{
-  bico:um(['2012','61300-KRE-B01','61300-KRE-B30']),farol:um(['2012','33120-KRE-B01']),tras_farol:um(['2012','61305-KRE-B00']),paralama_dianteiro:um(['2012','61100-KRE-B00']),
-  aba:lados('19100','19200',[['2009','KRE-B00'],['2011','KRE-C00'],['2012','KRE-B30']]),tampa_lateral:lados('83510','83610',[['2009','KRE-B00'],['2011','KRE-C00'],['2012','KRE-B30']]),
-  tampa_dianteira:[...lados('83520','83620',[['2009 a 2011','KRE-B00']]),{lado:'d',anos:'2012',codigo:'83520-KRE-B01'},{lado:'e',anos:'2012',codigo:'83620-KRE-B00'}],
-  rabeta:um(['2009 a 2012','80200-KRE-B00']),coxim:lados('81301','81302',[['2009 a 2011','KRE-B00']]),alca:lados('50315','50325',[['2009','KRE-B00'],['2011','KRE-D30'],['2012','KRE-B00']]),
-  lanterna:um(['2009','33700-KRE-B01']),paralama_traseiro:um(['2009 a 2011','84701-KRE-B00']),tanque:um(['2009','17500-KRE-B00']),banco:um(['2009','77200-KRE-B00'])})},
-{id:'bros150-2013',titulo:'Bros 150, 2013 e 2014',anos:{150:[2013,2014]},
- muda:['Carenagem do farol mais pontuda, com a lente do farol maior e mais para a frente.','Aba do tanque com um degrau na ponta de baixo e o nome BROS na beira de cima.','Para-lama dianteiro com vincos mais altos e ponta mais fina. O código é outro.','Lateral dianteira, protetor do escapamento e tanque pretos (na azul, a lateral dianteira e o tanque são azuis).','Banco, rabeta, alças e coxins são os mesmos da 2009 a 2012.'],
+ codigos:{
+  /* Só os códigos que o mecânico confirmou um a um em 29/12/2026. Os outros ficam "não conferido" até aparecer uma segunda fonte */
+  farol:[{anos:'2009 a 2012',codigo:'33120-KRE-B01',moto:'150'}],
+  aba:[{lado:'d',anos:'2009',codigo:'19100-KRE-B20',moto:'150',cor:['Preta'],diz:'só na moto preta'},{lado:'d',anos:'2011',codigo:'19100-KRE-C10',moto:'150',cor:['Preta'],diz:'só na moto preta',versao:'ES'},{lado:'d',anos:'2012',codigo:'19100-KRE-R40',moto:'150',cor:['Vermelha e grafite'],diz:'só na moto vermelha',versao:'ES'},{lado:'e',anos:'2009',codigo:'19200-KRE-B20',moto:'150',cor:['Vermelha e prata'],diz:'só na moto vermelha'},{lado:'e',anos:'2010',codigo:'19200-KRE-B30',moto:'150',versao:'ESD'},{lado:'e',anos:'2012',codigo:'19200-KRE-R40',moto:'150',versao:'KS'}],
+  tampa_lateral:[{lado:'d',anos:'2010',codigo:'83510-KRE-B60',moto:'150',cor:['Preta'],diz:'só na moto preta'},{lado:'d',anos:'2012',codigo:'83510-KRE-R30',moto:'150'},{lado:'e',anos:'2009',codigo:'83610-KRE-B00',moto:'150'},{lado:'e',anos:'2012',codigo:'83610-KRE-R30',moto:'150',cor:['Laranja'],diz:'só na moto laranja'}],
+  tampa_dianteira:[{lado:'d',anos:'2010',codigo:'83520-KRE-B00',moto:'150'}],
+  lanterna:[{anos:'2009 a 2012',codigo:'33700-KRE-B01',moto:'150'}],
+  paralama_traseiro:[{anos:'2009 a 2012',codigo:'84701-KRE-B00',moto:'150'},{anos:'2013 a 2015',codigo:'84701-KRE-B00',moto:'125'}],
+  banco:[{anos:'2009 a 2012',codigo:'77200-KRE-B00',moto:'150'}]}},
+{id:'bros150-2013',coresSem3D:['Branca e vermelha'],titulo:'Bros 150, 2013 e 2014',anos:{150:[2013,2014]},
+ muda:['Carenagem do farol mais pontuda, com a lente do farol maior e mais para a frente.','Aba do tanque com um degrau na ponta de baixo e o nome BROS na beira de cima.','Para-lama dianteiro com vincos mais altos e ponta mais fina.','Lateral dianteira, protetor do escapamento e tanque pretos (na azul, a lateral dianteira e o tanque são azuis).','O banco é o mesmo da 2009 a 2012. Falta confirmar a rabeta, as alças e os coxins.'],
  sai:{tampa_dianteira:[0,-.1,.24]},
  pecas:lista(['bico',{texto:'Peça única: o para-brisa pintado, os dois lados do farol e o vão da lente. Não é igual à da 2009 a 2012.'}],['farol',{malhas:['farol_lente','farol_refletor','farol_lampada','farol_borda'],texto:'Farol com uma lâmpada só. Não é carenagem, mas costuma quebrar junto.'}],['tras_farol',{nome:'Carenagem interna do farol',outros:'tampa de trás do farol, suporte da carenagem'}],['paralama_dianteiro',{texto:'Peça única, com vincos dos dois lados e ponta fina.'}],
   ['aba',{malhas:['aba','forro_aba'],texto:'Peça em V, pintada, com um degrau na ponta de baixo. Vem com o adesivo aplicado.'}],['tampa_dianteira',{outros:'lateral de dentro',texto:'Peça preta embaixo da frente do banco. A tampa pintada encaixa por cima dela.'}],['tampa_lateral',{nome:'Tampa lateral traseira',texto:'Peça pintada, comprida, do meio da moto até embaixo da alça. Vem com o adesivo aplicado.'}],
@@ -858,8 +861,14 @@ window.MODELOS=[
   {id:'toda-preta',nome:'Preta',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,rabeta:'#a4a7aa',lateral:PRETO,lateralPintada:1,tanque:'#161719',escudo:'#1c1d1f',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#c8101b',friso:'#d9d5cf',faixa:'#c8101b',filete:'#e2e3e4',fundo:'#d6d4de',tinta:'#121114',cauda:'#c8101b',num:'#f1f2f3',vao:'#c9ccd0'},
   {id:'azul',nome:'Azul e branca',bola:'#1b2fa0',bola2:'#eceeef',pintura:'#e4e6e7',pintura2:'#122583',bico:'#122583',rabeta:'#a4a7aa',lateral:'#e4e6e7',lateralPintada:1,tanque:'#122583',escudo:'#122583',alca:'#b4b7ba',banco:ASSENTO,letra:'#eef0f1',contorno:'#1b2c86',friso:'#b0202c',faixa:'#1b2c86',rabo:'#b0202c',tinta:'#f1f2f3',borda:'#141416',num:'#8f1f2c',vao:'#161719'}],
  codigos:{
-  paralama_dianteiro:um(['2013','61100-KRE-E30']),aba:lados('19100','19200',[['2013','KRE-E30']]),tampa_lateral:lados('83510','83610',[['2013','KRE-E30']]),
-  rabeta:um(['2013','80200-KRE-B00']),coxim:lados('81301','81302',[['2013','KRE-B00']]),alca:lados('50315','50325',[['2013','KRE-D30']]),lanterna:um(['2013','33700-KRE-E31']),paralama_traseiro:um(['2013','84701-KRE-E30']),banco:um(['2013','77200-KRE-B00'])}},
+  /* Só os códigos que o mecânico confirmou um a um em 29/12/2026. Os outros ficam "não conferido" até aparecer uma segunda fonte */
+  bico:[{anos:'2014',codigo:'61300-KRE-H10',cor:['Branca e vermelha'],diz:'só na moto branca e vermelha'}],
+  farol:[{anos:'2013 e 2014',codigo:'33120-KRE-E31'}],
+  aba:[{lado:'d',anos:'2014',codigo:'19100-KRE-H10',versao:'ES e ESD'},{lado:'e',anos:'2013',codigo:'19200-KRE-E30',cor:['Preta'],diz:'só na moto preta'},{lado:'e',anos:'2014',codigo:'19200-KRE-H10',versao:'ES e ESD'}],
+  tampa_lateral:[{lado:'d',anos:'2014',codigo:'83510-KRE-H10',versao:'ESD'}],
+  tampa_dianteira:[{lado:'d',anos:'2014',codigo:'83520-KRE-H10'}],
+  lanterna:[{anos:'2013 e 2014',codigo:'33700-KRE-E31'}],
+  banco:[{anos:'2013 e 2014',codigo:'77200-KRE-B00'}]}},
 {id:'bros150-2003',titulo:'Bros 125, 2003 a 2005, e Bros 150, 2003 a 2008',anos:{125:faixa(2003,2005),150:faixa(2003,2008)},
  muda:['Rabeta pintada e comprida, que forma a ponta de trás da moto.','Alça traseira fina e escura, rente à lateral, abaixo da linha do banco.','Lateral traseira larga e arredondada.','Aba do tanque com dois parafusos à vista e a parte de baixo reta.','Para-lama dianteiro arredondado, sem os vincos das mais novas.'],
  nota:'O motor desenhado é o da Bros 150 de 2006 a 2008. A Bros 125 e a Bros 150 de 2003 a 2005 têm outro motor: as carenagens servem, mas não use este desenho para as peças do motor.',
@@ -874,8 +883,10 @@ window.MODELOS=[
   {id:'amarela',nome:'Amarela e preta, 2006',versao:'ex',bola:'#f4e30a',bola2:'#141416',pintura:'#f2e000',pintura2:'#f2e000',bico:'#f2e000',rabeta:PRETO,lateral:'#f2e000',lateralPintada:1,tanque:PRETO,escudo:'#1c1d1f',alca:'#232527',banco:ASSENTO,letra:'#b2b5b8',contorno:'#141416',faixa1:'#141416',friso:'#8b8f90',linha:'#b3231c',tampa:'#cfd1cf',esd:'#b3231c'},
   {id:'branca',nome:'Branca, 2007',versao:'ex',bola:'#f1f2f2',bola2:'#141416',pintura:'#eceeee',pintura2:'#eceeee',bico:'#eceeee',rabeta:'#eceeee',lateral:'#eceeee',lateralPintada:1,tanque:PRETO,escudo:'#1c1d1f',alca:'#232527',banco:ASSENTO,letra:'#d3261c',contorno:'#141416',faixa1:'#141416',friso:'#b9bdc0',linha:'#d3261c',tampa:'#f1f2f2',esd:'#eceeee'},
   {id:'preta',nome:'Preta',versao:'es',bola:'#141416',pintura:PRETO,pintura2:PRETO,bico:PRETO,rabeta:PRETO,lateral:PRETO,lateralPintada:1,tanque:PRETO,escudo:'#1c1d1f',alca:'#232527',banco:ASSENTO,letra:'#f2f3f4',contorno:'#6d1016',faixa1:'#3c3f41',faixa2:'#8b8f90',linha:'#e0392f'}],
- codigos:da('125',{
-  aba:lados('19100','19200',[['2003','KSM-900']]),tampa_lateral:[{lado:'d',anos:'2003',codigo:'83510-KRE-900'},{lado:'e',anos:'2003',codigo:'83600-KRE-900'}],tampa_dianteira:lados('83501','83601',[['2003','KRE-900']]),
-  rabeta:um(['2003','80100-KSM-900']),alca:um(['2003','50310-KSM-900']),lanterna:um(['2003','33700-KPE-901']),paralama_traseiro:um(['2003','84701-KPE-900']),tanque:um(['2003','17510-KRE-900']),banco:um(['2003','77200-KRE-900'])})}
+ codigos:{
+  /* Só os códigos que o mecânico confirmou um a um em 29/12/2026. Os outros ficam "não conferido" até aparecer uma segunda fonte */
+  tras_farol:[{anos:'2004 e 2005',codigo:'61305-KRE-900',moto:'125'}],
+  aba:[{lado:'d',anos:'2008',codigo:'19100-KRE-760',moto:'150'},{lado:'e',anos:'2008',codigo:'19200-KRE-760',moto:'150',cor:['Preta'],diz:'só na moto preta'}],
+  tampa_lateral:[{lado:'d',anos:'2008',codigo:'83510-KRE-760',moto:'150',versao:'ESD'}]}}
 ];
 })();
