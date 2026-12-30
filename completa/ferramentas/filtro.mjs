@@ -41,9 +41,9 @@ const S0=planta([[287,-33,12],[330,-37,16],[498,-40,14],[498,46,18],[440,64,34],
 {const m=anel(S0,janela,715,719);m.junta(anel(S0,para(S0,2.4),719,741)).junta(anel(para(janela,-7),para(janela,-4),719,724)).junta(anel(janela,para(janela,2.4),706,715));
  for(const [x,z] of [[312,-30],[492,-34],[492,40],[312,60]])m.junta(orelha(x>400?x-4:x-4,719,741,z*.96,5));
  /* bandeja de trás, por cima da travessa do quadro */
- const B0=planta([[130,-62,14],[266,-62,8],[266,62,8],[130,62,14]]),B1=planta([[136,-58,14],[262,-58,8],[262,58,8],[136,58,14]]);m.junta(cuba([[800,B0],[772,B1],[768,para(B1,4)]]));m.junta(anel(para(B0,-3.5),para(B0,1),797,800));m.junta(cuba([[798,planta([[200,-54,4],[204,-54,4],[204,54,4],[200,54,4]])],[770,planta([[200,-54,4],[204,-54,4],[204,54,4],[200,54,4]])]],.3));
+ const B0=planta([[130,-62,14],[266,-62,8],[266,62,8],[130,62,14]]),B1=planta([[136,-58,14],[262,-58,8],[262,58,8],[136,58,14]]);m.junta(cuba([[806,B0],[779,B1],[776,para(B1,4)]]));m.junta(anel(para(B0,-3.5),para(B0,1),803,806));m.junta(cuba([[804,planta([[200,-54,4],[204,-54,4],[204,54,4],[200,54,4]])],[777,planta([[200,-54,4],[204,-54,4],[204,54,4],[200,54,4]])]],.3));
  /* a parede que liga a bandeja à caixa */
- for(const z of [-28,56])m.junta(caixa([276,756,z],[24,40,4],1));m.junta(grade((s,t)=>[mix(264,290,s),mix(778,738,s),mix(-30,58,t)],6,8)).junta(grade((s,t)=>[mix(264,290,s),mix(775,735,s),mix(-30,58,t)],6,8));
+ for(const z of [-28,56])m.junta(caixa([276,756,z],[24,40,4],1));m.junta(grade((s,t)=>[mix(264,290,s),mix(784,738,s),mix(-30,58,t)],6,8)).junta(grade((s,t)=>[mix(264,290,s),mix(781,735,s),mix(-30,58,t)],6,8));
  poe('q_suporte','preto_fosco',m)}
 /* tela atrás da janela */
 {const m=new Malha();for(let i=1;i<13;i++)m.junta(cil([318+i*10,709,-7],[318+i*10,709,39],.7,5));for(let i=1;i<6;i++)m.junta(cil([325,709.6,-11+i*9],[439,709.6,-11+i*9],.7,5));poe('q_tela','aco_escuro',m)}
@@ -69,7 +69,7 @@ const T0=para(S0,-1.5),T1=para(S0,3),T2=para(S0,7),A0=planta([[300,-26,12],[360,
  m.junta(caixa([304,787,7],[5,32,64],3));poe('q_entrada','preto_fosco',m)}
 
 /* ---------- mangueira até o corpo do acelerador, com o ressonador e as abraçadeiras ---------- */
-const H=[[386,610.5,52],[410,607,55],[440,603,56],[472,600,54],[505,599,46],[535,600,33],[562,604,18],[588,610,5],[612,615,-1],[626,616.5,-1]];
+const H=[[386,610.5,52],[410,607,55],[440,603,56],[472,600,57],[505,599,53],[535,600,38],[562,604,18],[588,610,5],[612,615,-1],[626,616.5,-1]];
 {const n=26;poe('q_mangueira','borracha',tubo(H,s=>s<.05||s>.93?20.5:19+(((s-.05)/.88*n)%1<.42?1.9:0),{lados:32,passo:1.7,fecha:true}).junta(tubo(H,17,{lados:24,passo:8,fecha:true})).junta(cil([432,618,54],[432,630,53],9,20)),50)}
 poe('q_ressonador','preto_fosco',caixa([432,641,51],[42,20,28],5).junta(cil([432,628,53],[432,633,52.5],11,20)));
 {const m=new Malha(),d=i=>uni(sub(H[i+1],H[i])),arco=(o,e)=>torno(o,e,[[20.6,-4],[22.3,-4],[22.3,4],[20.6,4],[20.6,-4]],40);m.junta(arco(soma(H[0],d(0),5),d(0))).junta(arco(soma(H[9],d(8),-6),d(8)));
