@@ -9,10 +9,21 @@ function destaca(ids=[]){const tem=L.some(n=>ids.includes(n.id));for(const n of 
 /* Alturas mais perto das desejadas, sem um nome encostar no outro */
 function espalha(l,de,ate){l.sort((a,b)=>a.p.y-b.p.y);let y=de;for(const n of l){n.vy=Math.max(y,n.p.y-n.h/2);y=n.vy+n.h+FOLGA}
   let fim=ate;for(const n of [...l].reverse()){if(n.vy+n.h>fim)n.vy=fim-n.h;fim=n.vy-FOLGA}}
+/* Celular: o número vai para o lugar livre mais perto, sem tapar outra peça nem fio aceso e sem cruzar linhas. O lugar de antes vale um pouco mais, para ele não pular enquanto a moto gira */
+const LUGARES=[[0,-16]];for(const r of [30,44,60,78,98])for(let a=0;a<16;a++)LUGARES.push([Math.cos(a*Math.PI/8)*r,Math.sin(a*Math.PI/8)*r]);
+function noCelular(l,W,H){const fios=[];for(const f of cena.fios.values()){if(f.estado==='apagado')continue;for(let i=0;i<f.linha.length;i+=8)fios.push(cena.naTela(f.linha[i],{}))}
+  for(const n of l){n.perto=l.filter(o=>o!==n&&Math.hypot(o.p.x-n.p.x,o.p.y-n.p.y)<40).length;n.k??=0;n.q=null}
+  for(const n of l)n.op=LUGARES.map(([dx,dy],k)=>{const x=n.p.x+dx,y=n.p.y+dy;if(x<15||x>W-15||y<68||y>H-15)return null;let c=Math.hypot(dx,dy)*.5-(k===n.k?8:0);
+    for(const o of l)if(o!==n)c+=Math.max(0,24-Math.hypot(o.p.x-x,o.p.y-y))*2;let t=0;for(const f of fios)if(Math.abs(f.x-x)<13&&Math.abs(f.y-y)<13)t++;return {x,y,k,c:c+Math.min(t,8)*3}}).filter(Boolean);
+  const custo=(n,q)=>{let c=q.c;for(const o of l){if(o===n||!o.q)continue;c+=Math.max(0,30-Math.hypot(o.q.x-q.x,o.q.y-q.y))*12;if(cruza(q,n.p,o.q,o.p))c+=45;if(raspa(q,n.p,o.q))c+=45;if(raspa(o.q,o.p,q))c+=45}return c};
+  l=l.filter(n=>n.op.length||(n.b.hidden=true,n.l.style.display='none',false)).sort((a,b)=>b.perto-a.perto);
+  for(let volta=0;volta<4;volta++)for(const n of l){let m=1e9;for(const q of n.op){if(q.c>=m)continue;const c=custo(n,q);if(c<m){m=c;n.q=q}}}
+  for(const {b,l:risco,p,q} of l){b.style.transform=`translate(${q.x-12}px,${q.y-12}px)`;linha(risco,q.x,q.y,p.x,p.y)}for(const n of l)n.k=n.q.k}
+/* A linha de p até a passa por cima do número o? */
+const raspa=(p,a,o)=>{const dx=a.x-p.x,dy=a.y-p.y,t=Math.max(0,Math.min(1,((o.x-p.x)*dx+(o.y-p.y)*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p.x+dx*t-o.x,p.y+dy*t-o.y)<14};
 function atualiza(){const W=palco.clientWidth,H=palco.clientHeight,celular=W<620;caixa.classList.toggle('estreito',celular);if(!L.length)return;const vivos=[];
   for(const n of L){const m=cena.meio(n.id);if(m)cena.naTela(m,n.p);const ok=!!m&&n.p.z<1&&n.p.x>0&&n.p.x<W&&n.p.y>0&&n.p.y<H;n.b.hidden=!ok;n.l.style.display=ok?'':'none';if(ok)vivos.push(n)}
-  if(celular){const postos=[];for(const n of vivos){let x,y,k=0;do{const r=k?16+k*1.6:0,g=k*2.4;x=Math.max(14,Math.min(W-14,n.p.x+Math.cos(g)*r));y=Math.max(68,Math.min(H-14,n.p.y-16+Math.sin(g)*r))}while(postos.some(q=>Math.hypot(q[0]-x,q[1]-y)<29)&&++k<90);postos.push([x,y]);
-      n.b.style.transform=`translate(${x-12}px,${y-12}px)`;linha(n.l,x,y,n.p.x,n.p.y)}return}
+  if(celular){noCelular(vivos,W,H);return}
   for(const n of vivos){n.h=n.b.offsetHeight;n.w=n.b.offsetWidth;const c=n.p.x-W/2;n.lado=c<0?-1:1}
   /* lado cheio demais: os mais perto do meio passam para o outro */
   for(const s of [-1,1]){const q=vivos.filter(n=>n.lado===s).sort((a,b)=>Math.abs(a.p.x-W/2)-Math.abs(b.p.x-W/2));for(let k=q.length*2-vivos.length;k>2&&q.length&&Math.abs(q[0].p.x-W/2)<W*.2;k-=2)q.shift().lado=-s}

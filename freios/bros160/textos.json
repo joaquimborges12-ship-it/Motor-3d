@@ -1,0 +1,347 @@
+{
+ "versao": "ESDD, com freio combinado (CBS)",
+ "outras": [
+  "Conte as mangueiras que chegam na pinça da frente: duas é com freio combinado, uma é sem. A sem freio combinado é de 2015 a 2017 e está em Trocar moto.",
+  "ESD: disco na frente e tambor atrás."
+ ],
+ "seguranca": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+ "nota": "Valor do manual de 2025. Confira o do ano da moto.",
+ "pecas": {
+  "freio-dianteiro": {
+   "pastilha-dentro": {
+    "jogo": "pastilhas",
+    "venda": "Jogo de pastilhas do freio dianteiro"
+   },
+   "pastilha-fora": {
+    "jogo": "pastilhas",
+    "venda": "Jogo de pastilhas do freio dianteiro"
+   },
+   "suporte-pinca": {
+    "aperto": "30 N·m, com 2 parafusos novos"
+   },
+   "embolos": {
+    "nome": "Êmbolos e retentores",
+    "dado": "3 êmbolos",
+    "texto": "O fluido empurra os êmbolos contra a pastilha de fora. Cada um tem dois retentores: um segura o fluido, o outro barra o barro. Desmontou, monte retentores novos."
+   },
+   "pinca": {
+    "aperto": "34 N·m nas mangueiras, 5,4 N·m nos sangradores"
+   },
+   "cilindro-mestre": {
+    "aperto": "12 N·m no suporte, o de cima primeiro"
+   },
+   "mangueira": {
+    "aperto": "34 N·m, com arruelas novas"
+   },
+   "mangueira-cbs": {
+    "aperto": "34 N·m, com arruelas novas"
+   },
+   "pino-pastilhas": {
+    "texto": "Atravessa a pinça e segura as duas pastilhas. É só tirar ele para trocar as pastilhas. O anel de borracha é novo na montagem."
+   }
+  },
+  "freio-traseiro": {
+   "pastilha-dentro": {
+    "jogo": "pastilhas",
+    "venda": "Jogo de pastilhas do freio traseiro"
+   },
+   "pastilha-fora": {
+    "jogo": "pastilhas",
+    "venda": "Jogo de pastilhas do freio traseiro"
+   },
+   "embolos": {
+    "nome": "Êmbolo e retentores",
+    "dado": "1 êmbolo",
+    "texto": "Aqui é um só, maior que os da frente. Um retentor segura o fluido, o outro barra o barro. Desmontou, monte retentores novos."
+   },
+   "pinca": {
+    "aperto": "34 N·m na mangueira, 5,4 N·m no sangrador"
+   },
+   "mangueira": {
+    "aperto": "34 N·m, com arruelas novas"
+   },
+   "mangueira-mestre": {
+    "aperto": "34 N·m, com arruelas novas"
+   }
+  },
+  "relacao": {
+   "corrente": {
+    "dado": "428",
+    "medida": "folga de 20 a 30 mm"
+   },
+   "trava-pinhao": {
+    "aperto": "12 N·m, 2 parafusos"
+   }
+  },
+  "suspensao-dianteira": {
+   "canela": {
+    "texto": "A parte de baixo, onde vai o eixo da roda. O código é da direita.",
+    "dado": "",
+    "medida": "180 ± 2,5 cm³ de óleo em cada lado, nível de 182 mm"
+   },
+   "haste": {
+    "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola. A mola pequena amortece quando a bengala abre toda."
+   },
+   "retentor": {
+    "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Um anel trava segura ele no lugar."
+   },
+   "guarda-po": {}
+  },
+  "suspensao-traseira": {
+   "amortecedor": {
+    "dado": ""
+   },
+   "parafusos-amortecedor": {
+    "nome": "Parafusos do amortecedor",
+    "qtd": 2,
+    "aperto": "44 N·m, o de cima novo*",
+    "texto": "O de cima prende o amortecedor no chassi, e o de baixo na balança."
+   }
+  },
+  "direcao": {
+   "pista-coluna-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Gira junto com a coluna, apoiada nas esferas. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "esferas-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Ficam presas numa gaiola e rolam entre as duas pistas, para a direção virar macia. Levam de 3 a 5 g de graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "pista-quadro-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "pista-quadro-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "esferas-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Ficam presas numa gaiola e aguentam o peso da frente e as pancadas da roda. Levam de 3 a 5 g de graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   },
+   "pista-coluna-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Entra prensada na coluna e gira com ela. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo. Confira se o guarda-pó vem junto."
+   }
+  }
+ },
+ "confirmar": "confirmar a versão do freio (com freio combinado, sem ele ou tambor atrás)",
+ "funcionando": {
+  "freio-dianteiro": {
+   "passos": [
+    "O manete empurra o fluido do cilindro mestre pela mangueira.",
+    "Na pinça, os dois êmbolos das pontas empurram a pastilha de fora contra o disco.",
+    "A pinça corre nos pinos e puxa a pastilha de dentro.",
+    "As duas apertam o disco, e a roda para."
+   ],
+   "aviso": "A distância entre as pastilhas e o disco está aumentada, para dar para ver.",
+   "pedal": [
+    "O pedal empurra o fluido pela outra mangueira, a do CBS.",
+    "Na pinça, o êmbolo do meio empurra a pastilha de fora contra o disco."
+   ]
+  },
+  "freio-traseiro": {
+   "passos": [
+    "O pedal empurra o fluido do cilindro mestre até a PCV, e dela para a pinça.",
+    "Na pinça, o êmbolo empurra a pastilha de fora contra o disco.",
+    "A pinça corre nos pinos e puxa a pastilha de dentro.",
+    "As duas apertam o disco, e a roda para."
+   ],
+   "aviso": "Ao mesmo tempo, pelo CBS, o pedal aciona o freio da frente. A distância entre as pastilhas e o disco está aumentada, para dar para ver."
+  },
+  "relacao": {
+   "passos": [
+    "O motor gira o pinhão, de 16 dentes.",
+    "A corrente leva a força até a coroa, de 48 dentes, presa na roda de trás.",
+    "São três voltas do pinhão para uma volta da roda."
+   ]
+  },
+  "suspensao-dianteira": {
+   "passos": [
+    "A roda sobe, e a canela corre por fora do tubo interno.",
+    "A mola fecha e segura a batida.",
+    "O óleo passa por furos pequenos e freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "suspensao-traseira": {
+   "passos": [
+    "A roda sobe, e a balança gira no eixo dela.",
+    "A balança empurra o amortecedor, e a mola fecha.",
+    "O óleo dentro do amortecedor freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "roda-dianteira": {
+   "passos": [
+    "O eixo fica parado, preso nas bengalas.",
+    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os raios levam o peso até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  },
+  "roda-traseira": {
+   "passos": [
+    "O eixo fica parado, preso na balança.",
+    "Os rolamentos deixam o cubo girar em volta dele.",
+    "Os raios levam a força da coroa até o aro, e a câmara segura o ar dentro do pneu."
+   ]
+  },
+  "direcao": {
+   "passos": [
+    "O guidão vira a coluna, que gira dentro do tubo do quadro.",
+    "As esferas rolam entre a pista da coluna e a pista do quadro.",
+    "O guarda-pó segura a graxa dentro e a sujeira fora."
+   ]
+  }
+ },
+ "sinais": {
+  "freio-dianteiro/Pastilhas": {
+   "sinal": "Gasta até a ranhura",
+   "olha": [
+    1,
+    0.4,
+    0.55
+   ]
+  },
+  "freio-traseiro/Pastilhas": {
+   "sinal": "Gasta até a ranhura",
+   "olha": [
+    -1,
+    0.4,
+    -0.55
+   ]
+  },
+  "freio-dianteiro/Disco de freio": {
+   "sinal": "Fino e riscado",
+   "perto": 75
+  },
+  "freio-traseiro/Disco de freio": {
+   "sinal": "Fino e riscado",
+   "perto": 75
+  },
+  "relacao/Coroa": {
+   "sinal": "Dente fino e torto",
+   "perto": 60
+  },
+  "relacao/Pinhão": {
+   "sinal": "Dente fino e torto"
+  },
+  "relacao/Corrente": {
+   "sinal": "Corrente frouxa",
+   "perto": 85,
+   "olha": [
+    0,
+    0,
+    -1
+   ],
+   "aponta": [
+    320,
+    280,
+    -60
+   ],
+   "mede": [
+    [
+     320,
+     296,
+     -60
+    ],
+    [
+     320,
+     264,
+     -60
+    ]
+   ],
+   "sombra": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "abaixo": 355
+  },
+  "roda-dianteira/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "roda-traseira/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "suspensao-dianteira/Bengala": {
+   "regua": {
+    "de": [
+     984,
+     1011,
+     95
+    ],
+    "ate": [
+     1240,
+     495,
+     95
+    ],
+    "textos": [
+     "Nova 607,1 mm",
+     "Limite 595,0 mm"
+    ]
+   }
+  },
+  "direcao/Caixa de direção": {
+   "sinal": "Marcas das esferas",
+   "aponta": [
+    999.3,
+    876.2,
+    -19.1
+   ]
+  },
+  "direcao/Guarda-pó da direção": {
+   "sinal": "Rachado"
+  }
+ },
+ "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2018 a 2021. Confira no balcão pelo chassi.",
+ "codigos": {
+  "freio-dianteiro/manete": "53175-KV2-900",
+  "freio-dianteiro/cilindro-mestre": "45510-KRE-K01",
+  "freio-dianteiro/disco": "45351-KRE-J10 (2018 e 2019)",
+  "freio-dianteiro/pastilha-dentro": "06455-KRE-K01",
+  "freio-dianteiro/pastilha-fora": "06455-KRE-K01",
+  "freio-traseiro/pedal": "46500-KRE-G30",
+  "freio-traseiro/cilindro-mestre": "43510-KRE-K01",
+  "freio-traseiro/pastilha-dentro": "06435-KRE-G31",
+  "freio-traseiro/pastilha-fora": "06435-KRE-G31",
+  "relacao/capa": "40510-MCG-000",
+  "suspensao-dianteira/tubo": "51410-KRE-851",
+  "suspensao-dianteira/guarda-po": "51490-KRM-852",
+  "suspensao-dianteira/retentor": "51490-KRM-852",
+  "suspensao-traseira/balanca": "52200-KRE-G30",
+  "roda-dianteira/aro": "44701-KRE-920",
+  "roda-dianteira/cubo": "44635-KRE-G00",
+  "roda-dianteira/buchas": "44312-KRE-920 (esquerda)",
+  "roda-dianteira/eixo": "44301-KRE-900",
+  "roda-traseira/aro": "42701-KRE-G30",
+  "roda-traseira/cubo": "42635-KRE-G30",
+  "roda-traseira/buchas": "42312-KPS-900",
+  "roda-traseira/eixo": "42301-KRE-G30",
+  "freio-traseiro/interruptor": "35350-KRE-K01 (2018 e 2019)",
+  "direcao/pista-coluna-cima": "H5321-KRE-B00",
+  "direcao/esferas-cima": "H5321-KRE-B00",
+  "direcao/pista-quadro-cima": "H5321-KRE-B00",
+  "direcao/pista-quadro-baixo": "H5321-KRE-B00",
+  "direcao/esferas-baixo": "H5321-KRE-B00",
+  "direcao/pista-coluna-baixo": "H5321-KRE-B00",
+  "direcao/guarda-po-baixo": "53214-KA4-701"
+ }
+}

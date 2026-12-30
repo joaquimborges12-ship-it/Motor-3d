@@ -7,13 +7,13 @@
 const $=s=>document.querySelector(s),painel=$('#painel'),palco=$('#palco'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const moto=MOTOS_ELETRICA.find(m=>m.id===new URLSearchParams(location.search).get('moto'))||MOTOS_ELETRICA[0];
-document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica da '+moto.nome;$('#moto-aberta').textContent=moto.nome;
+document.title='Elétrica da '+moto.nome;$('#nome-moto').textContent='Elétrica da '+moto.nome+', '+moto.anos;$('#moto-aberta').textContent=moto.nome+', '+moto.anos;
 /* Com mais de uma moto, o nome em cima vira o botão de troca, como nas Carenagens */
-if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';const nome=document.createElement('span');nome.textContent=moto.curto||moto.nome;b.append(nome);
-  /* o que vem depois do nome curto ("carburador") desce para a segunda linha no celular */
-  if(moto.curto){const resto=document.createElement('small');resto.textContent=moto.nome.slice(moto.curto.length);nome.append(resto)}b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome);$('#moto-aberta').replaceWith(b);
-  cartoesDaEletrica($('#troca .fila'),{atual:moto});
-  b.onclick=()=>janela.showModal();$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
+if(MOTOS_ELETRICA.length>1){const b=document.createElement('button'),janela=$('#troca');b.type='button';b.className='trocar';const nome=document.createElement('span'),parte=(tag,t,c)=>{const e=document.createElement(tag);e.textContent=t;if(c)e.className=c;nome.append(e)};b.append(nome);
+  /* no celular, o nome sem a versão, e os anos embaixo */
+  parte('em',moto.nome,'longo');parte('em',moto.topo||modeloDaEletrica(moto),'curto');parte('i',', ');parte('small',moto.anos);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-label','Trocar moto, agora '+moto.nome+', '+moto.anos);$('#moto-aberta').replaceWith(b);
+  const motos=$('#troca .passos');cartoesDaEletrica(motos,{titulo:$('#troca-titulo'),atual:moto});
+  b.onclick=()=>{janela.showModal();motos.mostraAtual()};$('#troca-fecha').onclick=()=>janela.close();janela.onclick=e=>{if(e.target===janela||e.target.closest('[aria-current]')&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();janela.close()}}}
 
 let D,peca,con,fio,emenda,circuitos,cena,nomes,versaoVista=null;
 const NOME_COR={azul_claro:'azul claro',verde_claro:'verde claro'},nomeCor=c=>NOME_COR[c]||c,maiuscula=t=>t[0].toUpperCase()+t.slice(1);
@@ -74,7 +74,9 @@ function caminho(c){if(c.lista)return c.lista;const l=[],usados=new Set(),numero
   const nome=t=>{const a=dono(t);return emenda.has(t)?'':semParenteses((peca.get(a)||con.get(a)).nome).replace(/, \d+ vias?$/,'')};
   l.forEach((x,i)=>{if(!x.fio)return;const a=nome(x.sai),b=nome(x.ate),antes=l.slice(0,i).findLast(q=>q.peca)?.peca,depois=l[i+1]?.peca;if(!x.nota&&b&&depois!==dono(x.ate))x.nota=antes===dono(x.sai)||!a?'Até '+comArtigo(b):'D'+comArtigo(a)+' até '+comArtigo(b)});
   return c.lista=l}
-const aceso=c=>({pecas:new Set(caminho(c).filter(x=>x.peca).map(x=>x.peca)),fios:new Map(c.passos.flatMap(p=>p.fios||[]).map(x=>[x.id,x]))});
+/* Os conectores por onde um fio passa e o da peça em cada ponta: acesos junto com ele, para o fio não parecer solto */
+const conectoresDe=f=>f?[...(f.passa||[]),...D.conectores.filter(k=>[f.de,f.para].some(t=>[k.id,k.componente].includes(dono(t)))&&(dono(f.de)===k.id||dono(f.para)===k.id||(k.pinos||[]).some(p=>p.fio===f.id))).map(k=>k.id)]:[];
+const aceso=c=>{const fios=new Map(c.passos.flatMap(p=>p.fios||[]).map(x=>[x.id,x]));return {pecas:new Set([...caminho(c).filter(x=>x.peca).map(x=>x.peca),...[...fios.keys()].flatMap(id=>conectoresDe(fio.get(id)))]),fios}};
 /* O item da lista que tem esta peça ou este fio */
 const itemDe=(c,id)=>caminho(c).find(x=>x.peca===id||x.ids?.includes(id));
 /* A letra grande é para número com unidade; frase fica menor */
@@ -110,7 +112,7 @@ function telaConector(id,n){const mod=id==='modulo',k=mod?{...con.get(D.modulo.c
 function telaVer(ids){const l=ids.map(i=>fio.get(i)||peca.get(i)).filter(Boolean),o=l[0],um=l.length===1;if(!o)return telaLista();const usa=circuitos.filter(c=>itemDe(c,o.id));
   painel.innerHTML=volta('Voltar')+aviso()+(um?`<h2>${esc(o.cores?maiuscula(fioCom(o)):o.nome)}</h2>${o.cores&&!o.cor_estimada?`<p class="cor">${amostra(o)}${o.sigla?`<span class="fraco">No manual: ${esc(o.sigla)}</span>`:''}</p>`:''}${o.cores?detalheFio(o):detalhePeca(o)}${usa.length?`<h3>${usa.length>1?'Circuitos':'Circuito'}</h3><ul class="lista">${usa.map(c=>linhaDe(c.id+'/'+o.id,desenho(c.id),c.nome,'')).join('')}</ul>`:''}`
     :`<h2>Fios neste ponto</h2><p>Escolha pela cor.</p><ul class="lista">${l.map(f=>linhaDe('ver/'+f.id,amostra(f),corDoFio(f),ponta(f.de)+' até '+ponta(f.para))).join('')}</ul>`);
-  cena.pinta(um?{pecas:new Set(o.cores?[o.de.split('.')[0],o.para.split('.')[0]]:[o.id]),fios:new Map(o.cores?[]:D.fios.filter(f=>[f.de,f.para].some(t=>t.split('.')[0]===o.id)).map(f=>[f.id,{parado:true}]))}:{pecas:new Set(),fios:new Map(l.map(f=>[f.id,{parado:true}]))},um?o.id:null);nomes.poe([])}
+  cena.pinta(um?{pecas:new Set(o.cores?[o.de.split('.')[0],o.para.split('.')[0],...conectoresDe(o)]:[o.id,...D.fios.filter(f=>[f.de,f.para].some(t=>dono(t)===o.id)).flatMap(conectoresDe)]),fios:new Map(o.cores?[]:D.fios.filter(f=>[f.de,f.para].some(t=>t.split('.')[0]===o.id)).map(f=>[f.id,{parado:true}]))}:{pecas:new Set(),fios:new Map(l.map(f=>[f.id,{parado:true}]))},um?o.id:null);nomes.poe([])}
 
 /* ---------- Pontas do multímetro em cima do 3D ---------- */
 let teste=null;const mostraPontas=t=>{teste=t;posicionaPontas()};
@@ -124,7 +126,7 @@ function mostra(){const [a,b,c]=alvoDe(),circ=circuitos.find(x=>x.id===a),mesma=
   else if(a==='modulo'&&temModulo()||con.has(a)){telaConector(a,b);const k=a==='modulo'?null:con.get(a),f=b&&fio.get(((a==='modulo'||a===D.modulo?.conector?D.modulo.pinos:k.pinos)||[]).find(p=>+p.n===+b)?.fio);const K=a==='modulo'?con.get(D.modulo.conector||D.modulo.pinos[0].conector):k;dir=cena.frenteDe(K.id,K.componente);alvo=f?{ids:[f.id],nomes:[K.id]}:{nomes:a==='modulo'?[K.id,K.componente]:[K.id],longe:true}}
   else if(a==='ver'&&b){const ids=b.split(',');telaVer(ids);alvo=ids.length===1&&!fio.has(ids[0])?{nomes:ids}:ids.length===1?{ids}:null;if(ids.length>1)alvo=undefined}
   else telaLista();
-  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.062:alvo?.nomes&&!alvo.ids?.length?.11:.06,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
+  if(alvo!==undefined)cena.enquadra(alvo,{dir,min:dir?.062:.11,folga:folga(alvo)});ultimo=alvo;ultimoLado=dir;
   if(chave)painel.querySelector(`[data-${chave[0]}="${chave[1]}"]`)?.focus({preventScroll:true});
   /* outra camada abre do começo; a lista de circuitos volta para onde estava */
   if(!mesma){const y=a?0:lugarLista;painel.scrollTop=y;if(pequena.matches&&versaoVista!==null)scrollTo(0,y)}
@@ -166,7 +168,7 @@ const pronta=(async()=>{
   peca=mapa(D.componentes);con=mapa(D.conectores);fio=mapa(D.fios);emenda=mapa(D.emendas);circuitos=D.circuitos.filter(c=>c.passos?.length&&!c.escondido);
   cena=criaCena({tela:$('#tela'),palco,aoTocar:tocou});cena.monta(window.CARENAGENS[moto.id+'-eletrica'],traco,D.fios);
   nomes=criaNomesEletrica({caixa:$('#nomes'),palco,cena,aoTocar:id=>tocou({peca:id})});
-  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.062:.08});
-  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.062:.08})})();
+  cena.aoDesenhar=()=>{nomes.atualiza();posicionaPontas()};cena.aoMudarTamanho=()=>cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.062:.11});
+  cena.enquadra(null,{dir:DE_LADO,rapido:true});$('#espera').hidden=true;mostra();cena.enquadra(ultimo,{rapido:true,folga:folga(ultimo),dir:ultimoLado,min:ultimoLado?.062:.11})})();
 window.eletrica={get cena(){return cena},pronta,vai};
 })();

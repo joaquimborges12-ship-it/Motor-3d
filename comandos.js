@@ -5,8 +5,8 @@
 const M=window.__motor;if(!M)return;
 const F=M.S.func,MOTO=window.MOTO,$=id=>document.getElementById(id),num=(v,c=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:c,maximumFractionDigits:c});
 const PEDAL=MOTO.pedalKS||MOTO.cambio4&&!MOTO.centrifuga,   // as Pop e a Bros 150 KS só pegam no pedal de partida; as outras têm partida elétrica
-  ULTIMA=MOTO.cambio4?4:5,LENTA=MOTO.lenta||1400,ROTATIVO=!!(MOTO.cambio4&&MOTO.cambio4.rotativo),   // Biz: depois da 4ª vem o neutro, só com a moto parada
-  CORTE=8500,acel=$('f-acel'),emPe=matchMedia(MOTO.EM_PE),deitado=matchMedia(MOTO.DEITADO);
+  ULTIMA=Object.keys(MOTO.marchas).length,LENTA=MOTO.lenta||1400,ROTATIVO=!!(MOTO.cambio4&&MOTO.cambio4.rotativo),   // Biz: depois da 4ª vem o neutro, só com a moto parada
+  CORTE=MOTO.corte||8500,acel=$('f-acel'),emPe=matchMedia(MOTO.EM_PE),deitado=matchMedia(MOTO.DEITADO);
 // liga: o que a pessoa pediu, que vale antes de o motor pegar. marcha: a que ela tocou durante a partida, para entrar logo depois.
 const C={liga:false,marcha:null,som:true};
 const diz=t=>{$('f-aviso').textContent=t},daVez=()=>C.marcha??F.marcha;

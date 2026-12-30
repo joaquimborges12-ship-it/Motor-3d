@@ -1,0 +1,158 @@
+/* Tela Freios e rodas. Cores, letra e barra de cima ficam em ../topo.css */
+*{box-sizing:border-box;border-radius:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 440px;background:var(--fundo);color:var(--tinta);font:16px/1.5 var(--titulo);font-variant-numeric:tabular-nums}
+.topo{grid-column:1/-1}
+.trocar.parado::after{display:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+/* ---------- 3D ---------- */
+#palco{position:relative;min-width:0;min-height:0;overflow:hidden;background:radial-gradient(90% 75% at 50% 42%,#fff,#eceef0)}
+#tela{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#tela:focus-visible{outline-offset:-3px}
+#espera{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-weight:600;white-space:nowrap}
+.recentrar{position:absolute;z-index:3;right:12px;top:12px;min-height:44px;padding:0 12px;border:0;background:#f3f5f6d9;box-shadow:0 0 8px 3px #f3f5f6d9;font-size:15px;font-weight:600}
+.recentrar svg{display:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.regua{position:absolute;z-index:3;left:32px;right:32px;bottom:14px;display:flex;align-items:center;gap:20px}
+.regua span{flex:none;font-size:15px;font-weight:600}
+:is(.regua,.guidao) input{flex:1;min-width:0;height:44px;margin:0;touch-action:none;appearance:none;-webkit-appearance:none;background:linear-gradient(#a3a9ae,#a3a9ae) center/100% 2px no-repeat}
+:is(.regua,.guidao) input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border:0;border-radius:50%;background:var(--destaque)}
+:is(.regua,.guidao) input::-moz-range-thumb{width:24px;height:24px;border:0;border-radius:50%;background:var(--destaque)}
+#numeros,#numeros svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#numeros{z-index:2;overflow:hidden;transition:opacity .15s}
+#numeros.some{opacity:0}
+#numeros.some button{pointer-events:none}
+#numeros line{stroke:#a3a9ae;stroke-width:1.2}
+#numeros button{position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:var(--tinta);color:#fff;box-shadow:0 0 0 2px #fff;font:600 13px/1 var(--titulo);pointer-events:auto}
+#numeros button::after{content:"";position:absolute;inset:-6px}
+#numeros .forte{z-index:1;background:var(--destaque)}
+.comandos{position:absolute;z-index:3;left:0;right:0;bottom:12px;display:flex;justify-content:center;align-items:center;gap:26px;pointer-events:none}
+.comandos>*{pointer-events:auto}
+.comandos span{font-size:15px;color:var(--tinta2)}
+.comandos.perto span{display:none}
+/* Direção: o mesmo controle do Montado e Aberto, com o meio marcado */
+.guidao{display:flex;align-items:center;gap:18px;width:min(560px,calc(100% - 64px))}
+.comandos .guidao span{flex:none;font-weight:600;color:var(--tinta)}
+.guidao input{background:linear-gradient(#6b7075,#6b7075) center/2px 14px no-repeat,linear-gradient(#a3a9ae,#a3a9ae) center/100% 2px no-repeat}
+.comandos .principal{min-width:210px;min-height:48px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+.vistas{display:flex;gap:26px}
+:is(.vistas,.comandos)>button:not(.principal){position:relative;min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:16px;font-weight:500;white-space:nowrap}
+:is(.vistas,.comandos)>button[aria-pressed=true]:not(.principal){color:var(--tinta);font-weight:600}
+.comandos :is(i,b){font:inherit}
+.comandos>button:not(.principal){min-width:64px;color:var(--tinta);font-weight:600}
+:is(.vistas,.comandos)>button:not(.principal)::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:3px;background:var(--destaque);transform:scaleX(0);transition:transform .18s ease-out}
+.comandos>button:not(.principal)::after{background:#a3a9ae;transform:none}
+:is(.vistas,.comandos)>button[aria-pressed=true]:not(.principal)::after{background:var(--destaque);transform:none}
+.comandos.perto{gap:12px}.comandos.perto>button:not(.principal){padding:0 10px;background:rgba(255,255,255,.9)}
+.passos{display:grid;gap:12px}
+.passos li{display:flex;gap:14px}
+.passos i{flex:none;width:18px;font-style:normal;color:var(--tinta2)}
+/* ---------- Quando trocar ---------- */
+.lados{position:absolute;z-index:2;inset:0;pointer-events:none}
+.lados::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--linha)}
+.lados span{position:absolute;bottom:12px;left:25%;transform:translateX(-50%);padding:2px 10px;background:#fff;font-weight:600}
+.lados span+span{left:75%}
+.lados small{display:block;font-size:13px;font-weight:500;color:var(--tinta2);text-align:center;white-space:nowrap}
+.lados:is(.uma,.mais)::before{display:none}
+.lados.uma span{left:50%}
+.lados [hidden]{display:none}
+/* Modelos de pastilha */
+.modelo{padding:14px 0;border-top:1px solid var(--linha)}
+.modelo h4{margin:0;font:600 17px/1.3 var(--titulo)}
+.modelo p{margin:6px 0 0}
+.modelo .outros{margin:2px 0 0}
+.modelo dl{margin-top:12px}
+.lados svg{position:absolute;inset:0;width:100%;height:100%}
+.lados polyline{fill:none;stroke:var(--destaque);stroke-width:1.5}
+.lados text{fill:var(--destaque);font:600 15px var(--titulo)}
+.lados text.trena{text-anchor:middle;paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
+.lados line{stroke:var(--destaque);stroke-width:1.5}
+.lados circle{fill:none;stroke:var(--destaque);stroke-width:1.5}
+.lados b{position:absolute;left:52%;right:2%;top:64px;margin:0 auto;width:fit-content;font-size:15px;font-weight:600;line-height:1.3;text-align:center;text-wrap:balance;color:var(--destaque);padding:3px 8px;background:#fff}
+#painel h3{margin-top:6px;font-size:17px;font-weight:600}
+.quais{display:flex;flex-wrap:wrap;gap:4px 22px}
+.quais button{min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-weight:500}
+.quais button[aria-pressed=true]{color:var(--destaque);font-weight:600}
+dl.conta{display:block}
+.conta dt{margin-top:14px;font-size:14.5px}
+.conta dt:first-child{margin-top:0}
+.conta dd{font-weight:400;text-align:left}
+.conta dd:nth-of-type(1){font-weight:600}
+.junto li{padding:10px 0;border-top:1px solid var(--linha)}
+.junto{border-bottom:1px solid var(--linha)}
+/* ---------- Painel ---------- */
+#painel{display:grid;gap:12px;align-content:start;padding:28px 32px 40px;overflow-y:auto;background:var(--papel)}
+#painel h2{font:600 var(--t-painel)/1.15 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+.partes{margin-top:4px;border-bottom:1px solid var(--linha)}
+.partes a{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 0;border-top:1px solid var(--linha);color:inherit;text-decoration:none}
+.partes strong{display:block;font-size:17px;font-weight:600;line-height:1.3}
+.partes small{display:block;margin-top:2px;font-size:14px;line-height:1.4;color:var(--tinta2)}
+.pecas{border-bottom:1px solid var(--linha)}
+.pecas li{border-top:1px solid var(--linha)}
+.pecas button{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0;border:0;background:none;text-align:left}
+.pecas i{flex:none;width:18px;font-style:normal;font-size:14px;color:var(--tinta2)}
+.pecas strong{font-weight:500}
+.pecas button small{margin-left:auto;font-size:14.5px;color:var(--tinta2);white-space:nowrap}
+.pecas .grupo{padding:14px 0 6px;border:0;font-size:14px;color:var(--tinta2)}
+.pecas .grupo:first-child{padding-top:0}
+.pecas .ficha button{width:auto;min-height:44px}
+.pecas .ficha .principal{display:block;width:100%;min-height:48px;background:var(--destaque);color:#fff;font-weight:600;text-align:center}
+.colocada{display:flex;align-items:center;gap:18px}
+.colocada strong{margin-right:auto;font-weight:600}
+.colocada :is(a,button){padding:10px 0;color:var(--destaque);font-size:15px;font-weight:600;text-decoration:none}
+.este>button :is(strong,i){color:var(--destaque);font-weight:600}
+.ficha{display:grid;gap:12px;padding:0 0 18px 32px;font-size:15.5px}
+.ficha:empty{display:none}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}
+dt{color:var(--tinta2)}
+dd{font-weight:600;text-align:right;white-space:pre-line}
+dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--tinta2)}
+/* Liga leve ou raios, embaixo do nome da roda */
+.rodas{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:-8px}
+.rodas button{min-height:44px;padding:0;border:0;background:none;color:var(--tinta2);font-size:15px;font-weight:500}
+.rodas button[aria-pressed=true]{color:var(--tinta);font-weight:600;background:linear-gradient(var(--destaque),var(--destaque)) 0 calc(100% - 8px)/100% 2px no-repeat}
+.versao{margin-top:-6px;font-size:14.5px;color:var(--tinta2)}
+.versao summary{display:inline-block;padding:8px 0;margin:-8px 0;cursor:pointer;list-style:none;text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:4px}
+.versao summary::-webkit-details-marker{display:none}
+.versao summary::after{display:none!important}
+.versao p{margin-top:10px}
+.outros{margin-bottom:-6px;font-size:14px;color:var(--tinta2)}
+.seguranca{font-size:15px;color:var(--tinta2)}
+/* de perto, o aro e os raios passam por trás dos botões */.de-perto .regua{left:20px;right:20px;padding:0 12px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6}
+@media (hover:hover){.partes a:hover strong,.recentrar:hover,.pecas button:hover strong{color:var(--destaque)}}
+@media (max-width:1100px){body{grid-template-columns:minmax(0,1fr) 380px}}
+@media (max-width:860px){
+/* medida ou limite de mais de uma linha: rótulo em cima, texto embaixo */
+.longo,.longo+dd{grid-column:1/-1;text-align:left}.longo+dd{margin-top:-4px}
+  body{display:block;height:auto}
+  #palco{position:sticky;top:0;z-index:5;height:56svh;min-height:300px}
+  #painel{overflow:visible;padding:20px 16px 40px}
+  #painel:has(>.volta){padding-top:0}
+  /* a volta fica presa logo abaixo do 3D; a linha fina só aparece com a lista rolada */
+  #painel>.volta{position:sticky;z-index:4;top:max(56svh,300px);width:calc(100% + 32px);margin:0 -16px -4px;padding:0 8px;background:#fff;border-bottom:1px solid transparent}
+  .rolou #painel>.volta{border-color:var(--linha)}
+  .recentrar{background:none;box-shadow:none;right:4px;top:4px;display:grid;place-items:center;width:44px;padding:0}
+  /* contorno claro: o desenho aparece também por cima do pneu */.recentrar svg{display:block;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff)}
+  .recentrar span{display:none}
+  .de-perto .recentrar{background:#f3f5f6e6}
+  .de-perto .regua{left:6px;right:6px;padding:0 10px}
+  :has(>.comandos.perto:not([hidden]))>.recentrar{background:rgba(255,255,255,.9)}
+  .comandos .cede{display:none}.comandos b{display:inline-block;text-transform:capitalize}
+  .lados span{bottom:8px;font-size:15px}
+  .lados b{top:52px;font-size:14px}
+  /* três modelos de pastilha: cada nome cabe na coluna dele */.lados.mais span{width:31%;padding:2px 0;font-size:13px;line-height:1.25;text-align:center}
+  .lados.mais small{font-size:12px}
+  .regua{left:16px;right:16px;bottom:4px;gap:14px}
+  :is(.regua,.comandos .guidao) span{font-size:14px}
+  .guidao{width:calc(100% - 32px);gap:14px}
+}
+/* Celular deitado: o 3D à esquerda, na altura toda, e o painel à direita, rolando sozinho */
+@media (max-height:480px) and (min-width:560px) and (orientation:landscape){
+  body{display:grid;grid-template:48px minmax(0,1fr)/minmax(0,1fr) 340px;height:100svh}
+  #palco{position:relative;height:auto;min-height:0}
+  #painel{overflow-y:auto;padding:16px max(16px,env(safe-area-inset-right)) 24px 16px;border-left:1px solid var(--linha)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}

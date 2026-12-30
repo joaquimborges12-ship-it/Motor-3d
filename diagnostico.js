@@ -30,7 +30,7 @@ function codigos(){volta('Todos os sintomas',()=>vaiPara(null));cria('h2',painel
   const ex=cria('div',painel,null,'d-exemplo');piscadas(ex,21);cria('span',ex,'Duas longas e uma curta: 21');
   const caixa=cria('div',painel,null,'d-codigos');
   for(const x of CODIGOS){const b=botao(caixa,'',()=>vaiPara(atual,x));cria('b',b,x.num);cria('span',b,x.n)}
-  cria('p',painel,'Se a luz fica acesa sem piscar, ou se a falha já passou, é preciso ligar o conector de serviço da Honda (070PZ-ZY30100) para ela mostrar o código.'+(MOTO.id==='110'||MOTO.id==='160'?' No scanner o código aparece com mais um número, como 7-1: use só o primeiro.':''),'nota')}
+  cria('p',painel,'Se a luz fica acesa sem piscar, ou se a falha já passou, é preciso ligar o conector de serviço da Honda (070PZ-ZY30100) para ela mostrar o código.'+(MOTO.id==='110'||MOTO.id==='160'||MOTO.id==='1000'?' No scanner o código aparece com mais um número, como 7-1: use só o primeiro.':''),'nota')}
 function piscadas(pai,n){const l=cria('div',pai,null,'d-pisca');l.setAttribute('aria-hidden','true');for(let i=0;i<Math.floor(n/10);i++)cria('i',l,null,'longa');for(let i=0;i<n%10;i++)cria('i',l)}
 
 /* ---------- Um sintoma, teste por teste ---------- */

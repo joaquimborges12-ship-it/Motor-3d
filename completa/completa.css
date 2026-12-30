@@ -1,0 +1,68 @@
+/* Moto completa. O painel, a régua e os números são os de Freios e rodas (../freios/freios.css) */
+#painel{align-content:start}
+.busca{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--linha);min-height:48px}
+.busca:focus-within{border-color:var(--tinta)}
+.busca svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--tinta2);stroke-width:1.8}
+.busca input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:0;appearance:none;-webkit-appearance:none}
+.busca input::placeholder{color:var(--tinta2);opacity:1}
+/* uma linha da lista: o nome e, à direita, a seta ou Pôr de volta */
+.partes li,.pecas li{display:flex;align-items:center;gap:12px}
+.partes li>a{flex:1;min-width:0}
+.pecas li>button:first-child{flex:1;min-width:0}
+.pecas strong{line-height:1.3}
+.mostrar{flex:none;width:auto!important;min-height:44px;padding:0;border:0;background:none;color:var(--destaque)!important;font-size:15px;font-weight:600}
+.partes li:has(.mostrar) .seta-vai::after{display:none}
+.partes li{border-top:1px solid var(--linha)}.partes li>a{border-top:0}
+.fora strong{color:#9a9ea3!important;font-weight:500!important}
+.grupos{border-bottom:1px solid var(--linha)}
+.grupos summary{min-height:52px;border-top:1px solid var(--linha);font-weight:600}
+.grupos summary small{margin-left:auto;font-size:14px;font-weight:400;color:var(--tinta2)}
+.grupos summary::after{margin-left:0}
+.grupos .pecas{margin:0;border:0}
+.grupos .pecas button:first-child{padding-left:14px}
+.achadas small{display:block;margin:1px 0 0!important;font-size:14px;color:var(--tinta2);font-weight:400}
+.achadas button{display:block!important;padding:9px 0!important}
+.nada{color:var(--tinta2)}
+.linha-acao{display:flex;gap:26px;margin-top:-6px}
+.linha-acao button,.vai-ficha{display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600;text-decoration:none}
+.vai-area{display:flex;align-items:center;min-height:56px;color:inherit;font-weight:600;text-decoration:none;border-bottom:1px solid var(--linha)}
+.texto{font-size:16.5px}
+.painel-ficha dl{margin-top:4px}
+#ocultas{position:absolute;z-index:3;left:32px;bottom:14px;display:flex;align-items:center;gap:14px;min-height:44px;font-size:15px}
+#ocultas{margin-left:-10px;padding:0 10px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6}#ocultas[hidden]{display:none}
+#ocultas button{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
+.regua:not([hidden])~#ocultas{bottom:auto;top:10px}
+#nome-peca{position:absolute;z-index:3;left:0;top:0;padding:5px 10px;background:var(--tinta);color:#fff;font-size:14.5px;font-weight:600;line-height:1.25;white-space:nowrap;pointer-events:none}
+#carrega{position:absolute;z-index:4;left:50%;top:18px;transform:translateX(-50%);padding:8px 14px;background:#fffffff0;font-size:15px;font-weight:600;white-space:nowrap}
+@media (max-width:860px){
+  #ocultas{left:16px;bottom:4px}.regua:not([hidden])~#ocultas{top:4px}
+  #painel:has(>.volta){padding-top:0}}
+@media (hover:hover){.partes a:hover strong,.vai-area:hover,.grupos summary:hover{color:var(--destaque)}}
+.busca input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:44px;height:44px;margin-right:-13px;background:linear-gradient(45deg,#0000 calc(50% - 1px),currentColor 0 calc(50% + 1px),#0000 0) center/14px 14px no-repeat,linear-gradient(-45deg,#0000 calc(50% - 1px),currentColor 0 calc(50% + 1px),#0000 0) center/14px 14px no-repeat;cursor:pointer}
+.grupos details[open]>summary{color:var(--destaque)}
+/* nome e localização da peça (edicoes-completa.js) */
+.ed-local,.ed-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ed-local span{color:var(--tinta2);font-size:15px}
+.ed-local strong{font-size:19px;overflow-wrap:anywhere}
+.ed-local .vazio{color:var(--tinta2);font-weight:400;font-size:16px}
+.ed-local button,.ed-botoes button{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
+.ed-botoes{gap:8px 24px}
+.ed-botoes .principal{padding:0 20px;background:var(--destaque);color:#fff}
+.ed-form label{display:block;margin-bottom:12px;font-weight:600;font-size:15px}
+.ed-form input{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--linha);background:#fff;color:inherit;font:inherit;font-size:16px;font-weight:400}
+.ed-erro{margin-bottom:10px;color:var(--destaque)}
+.ed-copias{padding-top:6px}.ed-copias p{color:var(--tinta2);font-size:15px}
+/* ---------- Desmontar ---------- */
+.contorno{width:100%;min-height:48px;border:1px solid var(--tinta);background:none;font-weight:600}
+.escolhida{display:grid;gap:10px;justify-items:start}
+.escolhida h3{font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.escolhida .principal{min-height:48px;padding:0 34px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+.conjunto{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600;text-align:left}
+.conjunto+.conjunto{margin-top:-8px}
+.saiu li{justify-content:space-between;min-height:48px;border-top:1px solid var(--linha)}.saiu span{line-height:1.3}
+#cima{position:absolute;z-index:4;left:20px;top:12px;display:flex;gap:20px;padding:0 10px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6}
+#cima button{min-height:44px;padding:0;border:0;background:none;font-weight:600}
+#pe{position:absolute;z-index:4;left:32px;bottom:18px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 64px)}
+#pe button{flex:none;min-height:46px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+#pe strong{padding:2px 6px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:860px){.escolhida .principal{display:none}/* no celular, o Tirar é o do pé do 3D */#cima{left:6px;top:4px;gap:16px}#pe{left:16px;bottom:12px;max-width:calc(100% - 32px)}}

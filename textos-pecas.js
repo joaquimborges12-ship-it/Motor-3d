@@ -41,7 +41,7 @@ window.PECAS=[
  {n:'Porca de regulagem da válvula',ids:'porca_reg_adm',outras:'porca_reg_esc',t:'Trava o parafuso depois que a folga foi acertada.'},
  {n:'Engrenagem do comando',ids:'coroa',t:'Tem o dobro de dentes do pinhão do virabrequim. Por isso o comando gira na metade da velocidade.'},
  {n:'Pinhão da corrente de comando',ids:'pinhao',t:'Fica no virabrequim e puxa a corrente de comando.'},
- {n:'Corrente de comando',ids:'corrente',t:'Liga o virabrequim ao comando, para as válvulas abrirem na hora certa.'},
+ {n:'Corrente de comando',ids:'corrente',t:'Tem 94 elos. Liga o virabrequim ao comando, para as válvulas abrirem na hora certa.'},
  {n:'Guia da corrente',ids:'guia',t:'Mantém reto o lado da corrente que está sendo puxado.'},
  {n:'Tensor da corrente',ids:'tensor',t:'Lâmina que aperta a corrente e tira a folga.'},
  {n:'Placa do tensor',ids:'placa_tensor',t:'Prende o tensor da corrente no lugar.'},

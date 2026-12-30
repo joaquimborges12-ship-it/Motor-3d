@@ -1,0 +1,3603 @@
+{
+ "moto": "CG 125 Titan KS, de 2000 a 2004",
+ "aviso_anos": "O desenho mostra a KS, com partida no pedal e tambor na frente. A ES, com partida elétrica, tem disco na frente.",
+ "partes": [
+  {
+   "id": "freio_dianteiro",
+   "nome": "Freio dianteiro",
+   "resumo": "Tambor, sapatas, came e cabo",
+   "olha": [
+    0.75,
+    0.28,
+    -0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "manete",
+     "nome": "Manete do freio",
+     "malhas": [
+      "r_manete_d"
+     ],
+     "sai": [
+      505,
+      -560,
+      -500
+     ],
+     "ordem": 23,
+     "qtd": 1,
+     "dado": "10 a 20 mm",
+     "medida": "Folga: de 10 a 20 mm na ponta do manete",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-17",
+     "texto": "Puxa o cabo do freio da frente. Não freia a roda de trás.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "suporte_manete",
+     "nome": "Suporte do manete",
+     "malhas": [
+      "r_suporte_manete_d"
+     ],
+     "sai": [
+      430,
+      -560,
+      -500
+     ],
+     "ordem": 24,
+     "qtd": 1,
+     "texto": "Abraça o guidão. O manete gira num parafuso preso nele.",
+     "grupo": "No guidão"
+    },
+    {
+     "id": "cabo",
+     "nome": "Cabo do freio",
+     "malhas": [
+      "r_cabo_diant",
+      "r_terminal_cabo_diant",
+      "r_terminal_cabo_manete",
+      "r_ponta_cabo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "mostra": "montado",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-17",
+     "texto": "Vai do manete até o braço do freio. Leva lubrificação. Cabo desfiado, dobrado ou duro para correr tem de ser trocado.",
+     "grupo": "No guidão",
+     "caminho": [
+      [
+       1400.6,
+       240.7,
+       -62.6
+      ],
+      [
+       1347,
+       234,
+       -62.6
+      ],
+      [
+       1293.4,
+       227.2,
+       -62.6
+      ],
+      [
+       1241.1,
+       229.7,
+       -64.3
+      ],
+      [
+       1191.5,
+       249.6,
+       -71.1
+      ],
+      [
+       1156.8,
+       290.1,
+       -78.4
+      ],
+      [
+       1134.3,
+       338.7,
+       -83.9
+      ],
+      [
+       1121.5,
+       391.1,
+       -87.3
+      ],
+      [
+       1113.3,
+       444.5,
+       -88.5
+      ],
+      [
+       1108.3,
+       498.3,
+       -88.2
+      ],
+      [
+       1102.2,
+       552,
+       -87.6
+      ],
+      [
+       1094.8,
+       605.5,
+       -86.4
+      ],
+      [
+       1082.3,
+       658,
+       -84.6
+      ],
+      [
+       1066.7,
+       709.7,
+       -82.1
+      ],
+      [
+       1051,
+       761.3,
+       -78.8
+      ],
+      [
+       1036.8,
+       813.4,
+       -75.2
+      ],
+      [
+       1026.4,
+       866.3,
+       -71.9
+      ],
+      [
+       1018,
+       918.9,
+       -63.1
+      ],
+      [
+       1010.6,
+       969.2,
+       -45.4
+      ],
+      [
+       1003.5,
+       1013.6,
+       -15.4
+      ],
+      [
+       994.4,
+       1047.3,
+       25.3
+      ],
+      [
+       981.9,
+       1067.2,
+       73.9
+      ],
+      [
+       964.5,
+       1078.1,
+       123.7
+      ],
+      [
+       942,
+       1070,
+       172
+      ]
+     ],
+     "raio": 4.2,
+     "liga": [
+      "manete",
+      "braco"
+     ]
+    },
+    {
+     "id": "porca_regulagem",
+     "nome": "Porca de regulagem",
+     "malhas": [
+      "r_porca_regulagem_diant"
+     ],
+     "sai": [
+      70,
+      -20,
+      -440
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-17",
+     "texto": "Regula a folga do manete. Apertar diminui a folga. O rebaixo dela tem de ficar assentado no pino do braço.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_conexao",
+     "nome": "Pino do braço",
+     "malhas": [
+      "r_pino_conexao_diant"
+     ],
+     "sai": [
+      0,
+      -45,
+      -440
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Fica na ponta do braço. O cabo passa por dentro dele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "mola_cabo",
+     "nome": "Mola do cabo",
+     "malhas": [
+      "r_mola_cabo_diant"
+     ],
+     "sai": [
+      0,
+      -40,
+      -440
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "texto": "Empurra o braço de volta e deixa o cabo sempre esticado.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sapatas",
+     "nome": "Sapatas de freio",
+     "malhas": [
+      "r_sapata1_diant",
+      "r_lona1_diant",
+      "r_sapata2_diant",
+      "r_lona2_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -170
+     ],
+     "ordem": 20,
+     "qtd": 2,
+     "codigo": "H0643-GBJ-K20",
+     "outros": "patins, lonas de freio",
+     "limite": "Seta do braço na marca do espelho, com o freio apertado",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-16",
+     "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. Troque sempre as duas.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "molas_sapata",
+     "nome": "Molas das sapatas",
+     "malhas": [
+      "r_molas_sapata_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -215
+     ],
+     "ordem": 19,
+     "qtd": 2,
+     "texto": "Fecham as sapatas quando você solta o freio. Mola fraca deixa a lona raspando no tambor.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "came",
+     "nome": "Came do freio",
+     "malhas": [
+      "r_came_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -265
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "outros": "excêntrico, eixo do came",
+     "texto": "Eixo de ponta achatada. Quando o braço gira, ele abre as duas sapatas. Leva pouca graxa: se sobrar, ela suja a lona.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "espelho",
+     "nome": "Espelho do freio",
+     "malhas": [
+      "r_espelho_freio_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "outros": "flange, prato do freio",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-15",
+     "texto": "Tampa que segura as sapatas, o came e a engrenagem do velocímetro. Na montagem, encaixe a ranhura dele no ressalto da bengala esquerda: é isso que não deixa ele girar.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "engrenagem_veloc",
+     "nome": "Engrenagem do velocímetro",
+     "malhas": [
+      "r_engrenagem_veloc",
+      "r_arruela_veloc"
+     ],
+     "sai": {
+      "r_engrenagem_veloc": [
+       0,
+       0,
+       -275
+      ],
+      "r_arruela_veloc": [
+       0,
+       0,
+       -250
+      ]
+     },
+     "ordem": 11,
+     "qtd": 1,
+     "outros": "com o calço",
+     "texto": "O cubo gira ela, e ela gira o cabo do velocímetro. Leva graxa na montagem. O calço fica entre ela e o espelho.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "retentor_espelho",
+     "nome": "Retentor de pó do espelho",
+     "malhas": [
+      "r_retentor_espelho"
+     ],
+     "sai": [
+      0,
+      0,
+      -225
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "texto": "Não deixa água e barro entrarem na engrenagem. É novo na montagem, com graxa no lábio.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "feltro",
+     "nome": "Retentor de feltro",
+     "malhas": [
+      "r_feltro_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -372
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "É novo na montagem e leva óleo. Não deixa a poeira entrar no came.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno do braço",
+     "malhas": [
+      "r_mola_retorno_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -392
+     ],
+     "ordem": 15,
+     "qtd": 1,
+     "texto": "Puxa o braço de volta quando você solta o manete.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "placa_indicadora",
+     "nome": "Indicador de desgaste",
+     "malhas": [
+      "r_placa_indicadora_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -414
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "outros": "seta do desgaste, placa indicadora",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-16",
+     "texto": "Gira junto com o came. A seta dela mostra por fora quanto a lona já gastou. Na montagem, o dente mais largo entra na ranhura mais larga do came.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "braco",
+     "nome": "Braço do freio",
+     "malhas": [
+      "r_braco_freio_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -440
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "O cabo puxa a ponta dele, e ele gira o came. Encaixa no came pelas marcas de punção: montado fora, o freio fica fraco.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_braco",
+     "nome": "Parafuso do braço",
+     "malhas": [
+      "r_paraf_braco_freio_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -478
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "aperto": "10 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1",
+     "texto": "Aperta o braço no came, com uma porca do outro lado.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "tambor",
+     "nome": "Tambor de freio",
+     "malhas": [
+      "r_tambor_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -85
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "dado": "130 mm",
+     "medida": "130,0 mm por dentro",
+     "limite": "131,0 mm por dentro",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1",
+     "texto": "O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo da roda",
+     "malhas": [
+      "r_cubo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "O meio da roda da frente. O tambor vem preso dentro dele, e os raios prendem nas duas abas.",
+     "grupo": "Na roda"
+    }
+   ]
+  },
+  {
+   "id": "freio_traseiro",
+   "nome": "Freio traseiro",
+   "resumo": "Tambor, sapatas, vareta, pedal e braço limitador",
+   "olha": [
+    -0.75,
+    0.28,
+    0.65
+   ],
+   "aviso": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
+   "pecas": [
+    {
+     "id": "trava_pedal",
+     "nome": "Arruela do pedal",
+     "malhas": [
+      "r_trava_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      580
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "Fica na ponta do eixo e segura o pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "paraf_braco",
+     "nome": "Parafuso do braço",
+     "malhas": [
+      "r_paraf_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      478
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Aperta o braço no came, com uma porca do outro lado.",
+     "grupo": "Na roda",
+     "aperto": "10 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "cupilha_limitador",
+     "nome": "Cupilhas do limitador",
+     "malhas": [
+      "r_cupilha_limitador"
+     ],
+     "sai": [
+      0,
+      0,
+      560
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-3 e 13-12",
+     "texto": "Travam as duas porcas do limitador. São novas a cada montagem."
+    },
+    {
+     "id": "cupilha_vareta",
+     "nome": "Cupilha da vareta",
+     "malhas": [
+      "r_cupilha_vareta"
+     ],
+     "sai": [
+      0,
+      -70,
+      560
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "Prende a vareta no pedal. É nova a cada montagem.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "porca_regulagem",
+     "nome": "Porca de regulagem",
+     "malhas": [
+      "r_porca_regulagem_tras"
+     ],
+     "sai": [
+      -55,
+      0,
+      520
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "texto": "Regula a folga do pedal. Apertar diminui a folga. Depois, gire a roda: ela tem de rodar livre.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "pino_conexao",
+     "nome": "Pino do braço",
+     "malhas": [
+      "r_pino_conexao_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      520
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "texto": "Fica na ponta do braço. A vareta passa por dentro dele.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "paraf_limitador",
+     "nome": "Parafuso de trás do limitador",
+     "malhas": [
+      "r_paraf_limitador"
+     ],
+     "sai": [
+      0,
+      0,
+      500
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "aperto": "22 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1",
+     "texto": "Prende o limitador no espelho, com porca e arruela. Entra por dentro."
+    },
+    {
+     "id": "paraf_limitador_frente",
+     "nome": "Parafuso da frente do limitador",
+     "malhas": [
+      "r_paraf_limitador_frente"
+     ],
+     "sai": [
+      0,
+      0,
+      520
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "aperto": "22 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1",
+     "texto": "Prende o limitador na balança, com porca e arruela."
+    },
+    {
+     "id": "mola_vareta",
+     "nome": "Mola da vareta",
+     "malhas": [
+      "r_mola_vareta"
+     ],
+     "sai": [
+      0,
+      -70,
+      520
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Empurra o braço de volta quando você solta o pedal.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "vareta",
+     "nome": "Vareta do freio",
+     "malhas": [
+      "r_vareta"
+     ],
+     "sai": [
+      0,
+      -70,
+      520
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "outros": "tirante do freio",
+     "texto": "Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "mola_pedal",
+     "nome": "Mola do pedal",
+     "malhas": [
+      "r_mola_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Puxa o pedal de volta para cima.",
+     "grupo": "No pedal"
+    },
+    {
+     "id": "braco_limitador",
+     "nome": "Braço limitador",
+     "malhas": [
+      "r_braco_limitador"
+     ],
+     "sai": [
+      0,
+      0,
+      420
+     ],
+     "ordem": 12,
+     "qtd": 1,
+     "outros": "tirante do espelho",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-3 e 13-8",
+     "texto": "Vai do espelho do freio até a balança. É ele que não deixa o espelho girar quando você freia."
+    },
+    {
+     "id": "borracha_limitador",
+     "nome": "Borracha do limitador",
+     "malhas": [
+      "r_borracha_limitador"
+     ],
+     "sai": [
+      0,
+      0,
+      385
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "texto": "Fica entre o limitador e o espelho."
+    },
+    {
+     "id": "braco",
+     "nome": "Braço do freio",
+     "malhas": [
+      "r_braco_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      440
+     ],
+     "ordem": 14,
+     "qtd": 1,
+     "fonte": "Manual de Serviços Básico Honda (2017), página 4-33",
+     "texto": "A vareta puxa a ponta dele, e ele gira o came. Encaixa no came pelas marcas: montado fora, o freio fica fraco.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "placa_indicadora",
+     "nome": "Placa indicadora de desgaste",
+     "malhas": [
+      "r_placa_indicadora_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      414
+     ],
+     "ordem": 15,
+     "qtd": 1,
+     "outros": "seta do desgaste",
+     "texto": "Gira junto com o came. A seta dela mostra por fora quanto a lona já gastou, sem abrir o freio.",
+     "grupo": "Na roda",
+     "fonte": "Manual de Serviços Básico Honda (2017), página 2-25"
+    },
+    {
+     "id": "feltro",
+     "nome": "Vedação de feltro",
+     "malhas": [
+      "r_feltro_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      372
+     ],
+     "ordem": 16,
+     "qtd": 1,
+     "texto": "Não deixa a poeira entrar no came.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "espelho",
+     "nome": "Espelho do freio",
+     "malhas": [
+      "r_espelho_freio_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 17,
+     "qtd": 1,
+     "outros": "flange, prato do freio",
+     "texto": "Tampa que segura as sapatas e o came. Não gira: o braço limitador prende ele na balança.",
+     "grupo": "Na roda",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-8 a 13-10"
+    },
+    {
+     "id": "came",
+     "nome": "Came do freio",
+     "malhas": [
+      "r_came_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      265
+     ],
+     "ordem": 18,
+     "qtd": 1,
+     "outros": "excêntrico, eixo do came",
+     "texto": "Eixo de ponta achatada. Quando o braço gira, ele abre as duas sapatas. Leva pouca graxa: se sobrar, ela suja a lona.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "molas_sapata",
+     "nome": "Molas das sapatas",
+     "malhas": [
+      "r_molas_sapata_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      215
+     ],
+     "ordem": 19,
+     "qtd": 2,
+     "texto": "Fecham as sapatas quando você solta o freio. Mola fraca deixa a lona raspando no tambor.",
+     "grupo": "Na roda"
+    },
+    {
+     "id": "sapatas",
+     "nome": "Sapatas de freio",
+     "malhas": [
+      "r_sapata1_tras",
+      "r_lona1_tras",
+      "r_sapata2_tras",
+      "r_lona2_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      170
+     ],
+     "ordem": 20,
+     "qtd": 2,
+     "outros": "patins, lonas de freio",
+     "texto": "Abrem e encostam a lona na parede do tambor para frear a roda. Troque sempre as duas.",
+     "grupo": "Na roda",
+     "codigo": "H0643-KGA-900",
+     "limite": "Seta do braço na marca do espelho, com o freio apertado",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "tambor",
+     "nome": "Tambor de freio",
+     "malhas": [
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      85
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "texto": "O anel de ferro onde a lona encosta. Faz parte da roda e não sai dela: aqui aparece separado só para você ver.",
+     "grupo": "Na roda",
+     "dado": "130 mm",
+     "medida": "130,0 mm por dentro",
+     "limite": "131,0 mm por dentro",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "pedal",
+     "nome": "Pedal do freio",
+     "malhas": [
+      "r_pedal_freio"
+     ],
+     "sai": [
+      0,
+      0,
+      520
+     ],
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "Aciona só o freio de trás. Esta moto não tem freio combinado.",
+     "grupo": "No pedal",
+     "dado": "20 a 30 mm",
+     "medida": "Folga: de 20 a 30 mm na ponta do pedal",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-17"
+    },
+    {
+     "id": "eixo_pedal",
+     "nome": "Eixo do pedal",
+     "malhas": [
+      "r_eixo_pedal"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 23,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "O pedal gira nele. Leva graxa.",
+     "grupo": "No pedal"
+    }
+   ]
+  },
+  {
+   "id": "relacao",
+   "nome": "Relação",
+   "resumo": "Corrente, coroa de 44 e pinhão de 14 dentes",
+   "olha": [
+    -0.42,
+    0.2,
+    -1
+   ],
+   "pecas": [
+    {
+     "id": "paraf_placa",
+     "nome": "Parafusos da trava",
+     "malhas": [
+      "r_paraf_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -205
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "texto": "Prendem a trava no pinhão."
+    },
+    {
+     "id": "porca_coroa",
+     "nome": "Porcas da coroa",
+     "malhas": [
+      "r_porca_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -190
+     ],
+     "ordem": 2,
+     "qtd": 4,
+     "texto": "Prendem a coroa nos quatro prisioneiros."
+    },
+    {
+     "id": "trava_coroa",
+     "nome": "Anel elástico da coroa",
+     "malhas": [
+      "r_trava_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -430
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6",
+     "texto": "Entra num canal do cubo e não deixa a coroa sair. Tire ele com alicate de anel."
+    },
+    {
+     "id": "arruela_coroa",
+     "nome": "Arruela da coroa",
+     "malhas": [
+      "r_arruela_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -385
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6",
+     "texto": "Fica entre o anel elástico e a coroa."
+    },
+    {
+     "id": "capa",
+     "nome": "Capa da corrente",
+     "malhas": [
+      "r_capa_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Cobre a corrente por cima."
+    },
+    {
+     "id": "placa_pinhao",
+     "nome": "Trava do pinhão",
+     "malhas": [
+      "r_placa_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -165
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "texto": "Encaixa no eixo estriado e não deixa o pinhão sair."
+    },
+    {
+     "id": "pinhao",
+     "nome": "Pinhão",
+     "malhas": [
+      "r_pinhao"
+     ],
+     "sai": [
+      0,
+      0,
+      -110
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Gira no eixo do câmbio e puxa a corrente. Corrente nova em pinhão gasto acaba logo.",
+     "codigo": "H0640-KGA-901 (kit, 2000 a 2008)",
+     "dado": "14 dentes",
+     "medida": "14 dentes",
+     "limite": "Dente gasto ou quebrado",
+     "fonte": "Loja Moto Clube Honda, kit de 2000 a 2008"
+    },
+    {
+     "id": "emenda",
+     "nome": "Emenda da corrente",
+     "malhas": [
+      "r_emenda_corrente"
+     ],
+     "sai": [
+      0,
+      55,
+      -70
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "elo mestre, engate",
+     "texto": "O elo que abre a corrente. A trava fica com a abertura virada para trás, contra o sentido em que a corrente anda. Ao contrário, ela pode soltar."
+    },
+    {
+     "id": "corrente",
+     "nome": "Corrente",
+     "malhas": [
+      "r_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "texto": "Leva a força do motor para a roda. O código é do kit com corrente, coroa e pinhão.",
+     "codigo": "H0640-KGA-901 (kit, 2000 a 2008)",
+     "dado": "428, 116 elos",
+     "medida": "Passo 428, 116 elos; folga de 10 a 20 mm",
+     "limite": "511 mm em 41 pinos esticados (nova, 508 mm)",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-13 e 3-14"
+    },
+    {
+     "id": "coroa",
+     "nome": "Coroa",
+     "malhas": [
+      "r_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -120
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "texto": "Troque junto com a corrente e o pinhão.",
+     "codigo": "H0640-KGA-901 (kit, 2000 a 2008)",
+     "dado": "44 dentes",
+     "medida": "44 dentes; relação final 3,142",
+     "limite": "Dente gasto ou quebrado",
+     "fonte": "Loja Moto Clube Honda, kit de 2000 a 2008"
+    },
+    {
+     "id": "prisioneiro",
+     "nome": "Prisioneiros da coroa",
+     "malhas": [
+      "r_prisioneiro_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -60
+     ],
+     "ordem": 11,
+     "qtd": 4,
+     "texto": "Pinos com rosca, presos na coroa. A outra ponta deles entra nas borrachas do cubo.",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6"
+    },
+    {
+     "id": "bucha_coxim",
+     "nome": "Buchas das borrachas",
+     "malhas": [
+      "r_bucha_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -150
+     ],
+     "ordem": 12,
+     "qtd": 4,
+     "texto": "Tubos de aço no meio das borrachas. O prisioneiro entra neles."
+    },
+    {
+     "id": "coxim",
+     "nome": "Borrachas da coroa",
+     "malhas": [
+      "r_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 13,
+     "qtd": 4,
+     "outros": "coxins da coroa, borrachas amortecedoras",
+     "texto": "Quatro borrachas redondas dentro do cubo. Os prisioneiros da coroa entram nelas. Tiram o tranco da corrente. Gastas, a coroa balança e a moto dá soco ao acelerar.",
+     "limite": "Gastas ou com folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6"
+    }
+   ]
+  },
+  {
+   "id": "direcao",
+   "nome": "Direção",
+   "resumo": "Caixa de direção, guarda-pó e mesas",
+   "olha": [
+    0.55,
+    0.2,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca da coluna",
+     "malhas": [
+      "r_porca_coluna",
+      "r_arruela_coluna"
+     ],
+     "sai": {
+      "r_porca_coluna": [
+       -151.6,
+       293.1,
+       0
+      ],
+      "r_arruela_coluna": [
+       -133.3,
+       257.6,
+       0
+      ]
+     },
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "Prende a mesa superior na coluna, com uma arruela embaixo.",
+     "grupo": "Em cima",
+     "aperto": "74 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "mesa_cima",
+     "nome": "Mesa superior",
+     "malhas": [
+      "r_mesa_cima"
+     ],
+     "sai": [
+      -98.8,
+      191,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Segura as bengalas em cima e o guidão, nas duas torres.",
+     "grupo": "Em cima",
+     "aperto": "27 N.m nos parafusos das bengalas",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "porca_ajuste",
+     "nome": "Porca de ajuste",
+     "malhas": [
+      "r_porca_ajuste"
+     ],
+     "sai": [
+      -75.8,
+      146.5,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "outros": "contraporca da coluna",
+     "texto": "Regula a folga da caixa de direção. Depois do aperto, vire o guidão de batente a batente várias vezes. Apertada demais, a direção fica dura.",
+     "grupo": "Em cima",
+     "aperto": "1 N.m, duas vezes",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1 e 12-26"
+    },
+    {
+     "id": "pista_coluna_cima",
+     "nome": "Pista da coluna, de cima",
+     "malhas": [
+      "r_pista_coluna_cima"
+     ],
+     "sai": [
+      -59.7,
+      115.5,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "outros": "pista cônica superior",
+     "texto": "Gira junto com a coluna, apoiada nas esferas. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima",
+     "codigo": "H5321-KRM-900 (jogo)"
+    },
+    {
+     "id": "esferas_cima",
+     "nome": "Esferas de cima",
+     "malhas": [
+      "r_esferas_cima",
+      "r_esfera_marca_cima"
+     ],
+     "sai": [
+      -45,
+      87,
+      0
+     ],
+     "ordem": 5,
+     "outros": "bolinhas",
+     "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam graxa. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima",
+     "qtd": 18,
+     "codigo": "H5321-KRM-900 (jogo)",
+     "dado": "18 esferas",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-23 a 12-26"
+    },
+    {
+     "id": "pista_quadro_cima",
+     "nome": "Pista do quadro, de cima",
+     "malhas": [
+      "r_pista_quadro_cima"
+     ],
+     "sai": [
+      -27.6,
+      53.3,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "pista externa superior",
+     "texto": "Fica presa na boca do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Em cima",
+     "codigo": "H5321-KRM-900 (jogo)"
+    },
+    {
+     "id": "caixa_quadro",
+     "nome": "Tubo da direção",
+     "malhas": [
+      "r_caixa_quadro"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Faz parte do quadro. As duas pistas de fora entram nele, uma em cada boca.",
+     "grupo": "Em cima"
+    },
+    {
+     "id": "pista_quadro_baixo",
+     "nome": "Pista do quadro, de baixo",
+     "malhas": [
+      "r_pista_quadro_baixo"
+     ],
+     "sai": [
+      23,
+      -44.4,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "outros": "pista externa inferior",
+     "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo",
+     "codigo": "H5321-KRM-900 (jogo)"
+    },
+    {
+     "id": "esferas_baixo",
+     "nome": "Esferas de baixo",
+     "malhas": [
+      "r_esferas_baixo",
+      "r_esfera_marca_baixo"
+     ],
+     "sai": [
+      39.5,
+      -76.4,
+      0
+     ],
+     "ordem": 9,
+     "outros": "bolinhas",
+     "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam graxa. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo",
+     "qtd": 18,
+     "codigo": "H5321-KRM-900 (jogo)",
+     "dado": "18 esferas",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-23 a 12-26"
+    },
+    {
+     "id": "pista_coluna_baixo",
+     "nome": "Pista da coluna, de baixo",
+     "malhas": [
+      "r_pista_coluna_baixo"
+     ],
+     "sai": [
+      54.2,
+      -104.8,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 1,
+     "outros": "pista cônica inferior",
+     "texto": "Entra prensada na coluna e gira com ela. Faz parte do jogo da caixa de direção. Troque sempre pistas e esferas juntas, em cima e embaixo.",
+     "grupo": "Embaixo",
+     "codigo": "H5321-KRM-900 (jogo)"
+    },
+    {
+     "id": "guarda_po_baixo",
+     "nome": "Guarda-pó da direção",
+     "malhas": [
+      "r_guarda_po_direcao_baixo"
+     ],
+     "sai": [
+      68,
+      -131.4,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "outros": "retentor de pó",
+     "texto": "Fica entre a pista e a mesa de baixo, onde a roda joga água e barro. É novo na montagem.",
+     "grupo": "Embaixo"
+    },
+    {
+     "id": "mesa_baixo",
+     "nome": "Mesa inferior com a coluna",
+     "malhas": [
+      "r_mesa_baixo",
+      "r_coluna_direcao",
+      "r_paraf_mesa_baixo"
+     ],
+     "sai": {
+      "r_mesa_baixo": [
+       124.1,
+       -239.8,
+       0
+      ],
+      "r_coluna_direcao": [
+       124.1,
+       -239.8,
+       0
+      ],
+      "r_paraf_mesa_baixo": [
+       164,
+       -219.1,
+       0
+      ]
+     },
+     "ordem": 12,
+     "qtd": 1,
+     "texto": "A coluna gira dentro do tubo do quadro. Em batida de frente, confira se entortou.",
+     "grupo": "Embaixo",
+     "aperto": "32 N.m nos parafusos das bengalas",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    }
+   ]
+  },
+  {
+   "id": "suspensao_dianteira",
+   "nome": "Suspensão dianteira",
+   "resumo": "Bengalas por dentro, molas e retentores",
+   "olha": [
+    -0.5,
+    0.14,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "bujao",
+     "nome": "Parafuso de cima",
+     "malhas": [
+      "r_bujao_bengala_d",
+      "r_anel_bujao_d"
+     ],
+     "sai": {
+      "r_bujao_bengala_d": [
+       45.5,
+       108,
+       0
+      ],
+      "r_anel_bujao_d": [
+       57.9,
+       84,
+       0
+      ]
+     },
+     "ordem": 1,
+     "qtd": 2,
+     "outros": "bujão da bengala",
+     "texto": "Fecha o tubo em cima e aperta a mola. Leva um anel de vedação, que é novo na montagem.",
+     "aperto": "44 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "mola",
+     "nome": "Mola",
+     "malhas": [
+      "r_mola_bengala_d"
+     ],
+     "sai": [
+      222,
+      114.9,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "texto": "Segura o peso e devolve a frente. Vai uma em cada bengala. A ponta cônica fica para baixo. Troque as duas.",
+     "dado": "461 mm",
+     "medida": "Comprimento livre de 461 mm",
+     "limite": "457,2 mm",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1 e 12-22"
+    },
+    {
+     "id": "guarda_po",
+     "nome": "Guarda-pó da bengala",
+     "malhas": [
+      "r_guarda_po_d"
+     ],
+     "sai": [
+      -85,
+      164.3,
+      0
+     ],
+     "ordem": 3,
+     "qtd": 2,
+     "outros": "retentor de pó",
+     "texto": "Não deixa a poeira chegar no retentor da bengala."
+    },
+    {
+     "id": "trava",
+     "nome": "Anel trava",
+     "malhas": [
+      "r_trava_retentor_d"
+     ],
+     "sai": [
+      -71.7,
+      138.6,
+      0
+     ],
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "Prende o retentor no lugar."
+    },
+    {
+     "id": "mola_retorno",
+     "nome": "Mola de retorno",
+     "malhas": [
+      "r_mola_retorno_d"
+     ],
+     "sai": [
+      236,
+      -86.2,
+      0
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Amortece o fim do curso quando a roda desce de uma vez."
+    },
+    {
+     "id": "pistao",
+     "nome": "Haste com pistão",
+     "malhas": [
+      "r_pistao_bengala_d",
+      "r_anel_pistao_bengala_d"
+     ],
+     "sai": {
+      "r_pistao_bengala_d": [
+       151,
+       78.1,
+       0
+      ],
+      "r_anel_pistao_bengala_d": [
+       138.1,
+       103,
+       0
+      ]
+     },
+     "ordem": 6,
+     "qtd": 2,
+     "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola."
+    },
+    {
+     "id": "tubo",
+     "nome": "Tubo interno",
+     "malhas": [
+      "r_tubo_bengala_d"
+     ],
+     "sai": [
+      79.9,
+      41.4,
+      0
+     ],
+     "ordem": 7,
+     "qtd": 2,
+     "outros": "cilindro interno, cromado",
+     "texto": "A barra cromada que corre dentro da canela. Risco no cromado corta o retentor, e batida entorta ele.",
+     "limite": "Empeno de 0,20 mm",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de óleo",
+     "malhas": [
+      "r_retentor_d"
+     ],
+     "sai": [
+      -58.8,
+      113.7,
+      0
+     ],
+     "ordem": 8,
+     "qtd": 2,
+     "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Desmontou, monte novo."
+    },
+    {
+     "id": "arruela",
+     "nome": "Arruela de apoio",
+     "malhas": [
+      "r_arruela_retentor_d"
+     ],
+     "sai": [
+      -45,
+      87,
+      0
+     ],
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "Fica embaixo do retentor e apoia ele por igual."
+    },
+    {
+     "id": "bucha",
+     "nome": "Bucha guia",
+     "malhas": [
+      "r_bucha_guia_d"
+     ],
+     "sai": [
+      -26.7,
+      51.5,
+      0
+     ],
+     "ordem": 10,
+     "qtd": 2,
+     "texto": "Luva onde o tubo corre. Com folga, a frente bate."
+    },
+    {
+     "id": "paraf_fundo",
+     "nome": "Parafuso do fundo",
+     "malhas": [
+      "r_paraf_fundo_bengala_d",
+      "r_arruela_fundo_bengala_d"
+     ],
+     "sai": {
+      "r_paraf_fundo_bengala_d": [
+       36.8,
+       -71.1,
+       0
+      ],
+      "r_arruela_fundo_bengala_d": [
+       19.3,
+       -37.3,
+       0
+      ]
+     },
+     "ordem": 11,
+     "qtd": 2,
+     "texto": "Parafuso Allen que prende a haste por baixo. A arruela de vedação é nova na montagem.",
+     "aperto": "20 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "trava_oleo",
+     "nome": "Trava do óleo",
+     "malhas": [
+      "r_trava_oleo_d"
+     ],
+     "sai": [
+      201.5,
+      -19.6,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 2,
+     "texto": "No fim do curso ela prende um pouco de óleo, e a bengala não bate seco."
+    },
+    {
+     "id": "canela",
+     "nome": "Canela",
+     "malhas": [
+      "r_canela_d"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 13,
+     "qtd": 2,
+     "outros": "cilindro externo, copo",
+     "texto": "A parte de baixo, onde vai o eixo da roda. O espelho do freio encaixa num ressalto da esquerda, então os dois lados são diferentes.",
+     "dado": "75,0 ± 2,5 cm³",
+     "medida": "Óleo ATF, 75,0 ± 2,5 cm³ em cada lado, nível de 166 mm",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    }
+   ]
+  },
+  {
+   "id": "suspensao_traseira",
+   "nome": "Suspensão traseira",
+   "resumo": "Balança e os dois amortecedores",
+   "olha": [
+    -0.6,
+    0.3,
+    1
+   ],
+   "pecas": [
+    {
+     "id": "paraf_cima",
+     "nome": "Porca de cima",
+     "malhas": [
+      "r_paraf_amort_cima_d"
+     ],
+     "sai": [
+      0,
+      0,
+      300
+     ],
+     "ordem": 1,
+     "qtd": 2,
+     "texto": "Prende o amortecedor no quadro, com arruela.",
+     "outros": "porca-cega",
+     "aperto": "34 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1 e 13-11"
+    },
+    {
+     "id": "paraf_baixo",
+     "nome": "Porca de baixo",
+     "malhas": [
+      "r_paraf_amort_baixo_d"
+     ],
+     "sai": [
+      0,
+      0,
+      320
+     ],
+     "ordem": 2,
+     "qtd": 2,
+     "texto": "Prende o amortecedor na balança, com arruela.",
+     "outros": "porca-cega",
+     "aperto": "34 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1 e 13-11"
+    },
+    {
+     "id": "amortecedor",
+     "nome": "Amortecedor",
+     "malhas": [
+      "r_amortecedor_d",
+      "r_corpo_amortecedor_d"
+     ],
+     "sai": {
+      "r_amortecedor_d": [
+       40.5,
+       85.9,
+       173.7
+      ],
+      "r_corpo_amortecedor_d": [
+       -63.9,
+       -135.6,
+       164.2
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro. Se vazar óleo ou a traseira ficar balançando, troque os dois."
+    },
+    {
+     "id": "haste",
+     "nome": "Haste e batente",
+     "malhas": [
+      "r_haste_amortecedor_d",
+      "r_batente_amortecedor_d"
+     ],
+     "sai": {
+      "r_haste_amortecedor_d": [
+       40.5,
+       85.9,
+       173.7
+      ],
+      "r_batente_amortecedor_d": [
+       29.8,
+       63.3,
+       172.7
+      ]
+     },
+     "ordem": 4,
+     "qtd": 2,
+     "texto": "A haste corre dentro do corpo com óleo. O batente de borracha segura a pancada no fim do curso."
+    },
+    {
+     "id": "mola",
+     "nome": "Mola do amortecedor",
+     "malhas": [
+      "r_mola_amortecedor_d"
+     ],
+     "sai": [
+      -8.5,
+      -18.1,
+      169.2
+     ],
+     "ordem": 5,
+     "qtd": 2,
+     "texto": "Segura o peso e devolve a traseira."
+    },
+    {
+     "id": "bucha_amortecedor",
+     "nome": "Buchas do amortecedor",
+     "malhas": [
+      "r_bucha_amortecedor_d",
+      "r_tubo_bucha_amortecedor_d"
+     ],
+     "sai": {
+      "r_bucha_amortecedor_d": [
+       0,
+       0,
+       225
+      ],
+      "r_tubo_bucha_amortecedor_d": [
+       0,
+       0,
+       262
+      ]
+     },
+     "ordem": 6,
+     "qtd": 4,
+     "texto": "Borrachas dos dois olhais. Com folga, a traseira bate."
+    },
+    {
+     "id": "porca_balanca",
+     "nome": "Porca do eixo da balança",
+     "malhas": [
+      "r_porca_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      210
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "No lado direito.",
+     "aperto": "88 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "eixo_balanca",
+     "nome": "Eixo da balança",
+     "malhas": [
+      "r_eixo_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 8,
+     "qtd": 1,
+     "texto": "Atravessa o quadro e a balança, que sobe e desce girando nele.",
+     "codigo": "90121-KGA-940"
+    },
+    {
+     "id": "bucha_balanca",
+     "nome": "Espaçadores da balança",
+     "malhas": [
+      "r_tubo_bucha_balanca_d",
+      "r_tubo_bucha_balanca_e"
+     ],
+     "sai": {
+      "r_tubo_bucha_balanca_d": [
+       0,
+       0,
+       140
+      ],
+      "r_tubo_bucha_balanca_e": [
+       0,
+       0,
+       -160
+      ]
+     },
+     "ordem": 9,
+     "qtd": 2,
+     "texto": "Tubos de aço onde a balança gira. Levam graxa. Com folga, a traseira balança nas curvas.",
+     "outros": "buchas da balança",
+     "limite": "Gasto ou danificado",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-12 e 13-13"
+    },
+    {
+     "id": "capa_balanca",
+     "nome": "Capas de pó da balança",
+     "malhas": [
+      "r_capa_balanca_d",
+      "r_capa_balanca_e"
+     ],
+     "sai": {
+      "r_capa_balanca_d": [
+       0,
+       0,
+       75
+      ],
+      "r_capa_balanca_e": [
+       0,
+       0,
+       -75
+      ]
+     },
+     "ordem": 10,
+     "qtd": 3,
+     "outros": "capas dos retentores de pó",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-12 e 13-13",
+     "texto": "Fecham as pontas da articulação e seguram a graxa. São duas na direita e uma na esquerda, por fora."
+    },
+    {
+     "id": "guia_corrente",
+     "nome": "Guia da corrente",
+     "malhas": [
+      "r_guia_corrente"
+     ],
+     "sai": [
+      0,
+      0,
+      110
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-12 e 13-13",
+     "texto": "Anel de borracha na ponta de dentro, do lado esquerdo. A corrente passa por cima dele."
+    },
+    {
+     "id": "paraf_deslizador",
+     "nome": "Parafusos do deslizador",
+     "malhas": [
+      "r_paraf_deslizador"
+     ],
+     "sai": [
+      -60,
+      70,
+      0
+     ],
+     "ordem": 12,
+     "qtd": 2,
+     "aperto": "6 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-13",
+     "texto": "Um em cima e um embaixo da chapa da balança."
+    },
+    {
+     "id": "deslizador",
+     "nome": "Deslizador da corrente",
+     "malhas": [
+      "r_deslizador_corrente"
+     ],
+     "sai": [
+      150,
+      0,
+      0
+     ],
+     "ordem": 13,
+     "qtd": 1,
+     "limite": "Gasto ou danificado",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-12 e 13-13",
+     "texto": "Borracha presa na balança. Não deixa a corrente roer o metal."
+    },
+    {
+     "id": "esticador",
+     "nome": "Esticadores da corrente",
+     "malhas": [
+      "r_esticador_d",
+      "r_esticador_e",
+      "r_porca_esticador_d",
+      "r_porca_esticador_e"
+     ],
+     "sai": {
+      "r_esticador_d": [
+       -125,
+       0,
+       0
+      ],
+      "r_esticador_e": [
+       -125,
+       0,
+       0
+      ],
+      "r_porca_esticador_d": [
+       -200,
+       0,
+       0
+      ],
+      "r_porca_esticador_e": [
+       -200,
+       0,
+       0
+      ]
+     },
+     "ordem": 14,
+     "qtd": 2,
+     "outros": "ajustador",
+     "texto": "Puxam o eixo para trás e regulam a folga da corrente. Deixe os dois lados na mesma marca."
+    },
+    {
+     "id": "balanca",
+     "nome": "Balança",
+     "malhas": [
+      "r_balanca"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 15,
+     "qtd": 1,
+     "outros": "braço oscilante, garfo traseiro",
+     "texto": "O braço que segura a roda de trás. As duas abas embaixo do lado direito prendem o braço limitador do freio. Em batida, confira se a roda ficou alinhada."
+    }
+   ]
+  },
+  {
+   "id": "roda_dianteira",
+   "nome": "Roda dianteira",
+   "resumo": "Pneu, câmara, aro, raios, cubo e rolamentos",
+   "olha": [
+    0.8,
+    0.2,
+    0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "No lado esquerdo. O eixo entra pela direita.",
+     "dado": "62 N.m",
+     "aperto": "62 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_diant"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa as duas bengalas e a roda.",
+     "limite": "Empeno de 0,20 mm",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçador lateral",
+     "malhas": [
+      "r_bucha_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      200
+     ],
+     "ordem": 3,
+     "qtd": 1,
+     "texto": "Fica no eixo, só no lado direito. No esquerdo, o próprio espelho do freio encosta na bengala.",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-15"
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de pó",
+     "malhas": [
+      "r_retentor_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      150
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "No lado direito. Não deixa água e barro entrarem no rolamento. É novo na montagem, com graxa no lábio.",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-15"
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento dianteiro direito",
+     "malhas": [
+      "r_rolamento_diant_d",
+      "r_rolamento_tampa_diant_d"
+     ],
+     "sai": [
+      0,
+      0,
+      125
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-13",
+     "texto": "No lado direito do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "dado": "6301",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento dianteiro esquerdo",
+     "malhas": [
+      "r_rolamento_diant_e",
+      "r_rolamento_tampa_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -125
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-13",
+     "texto": "No lado esquerdo do cubo da roda. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
+     "dado": "6301",
+     "medida": "6301, 12 x 37 x 12 mm (furo, fora, largura)"
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_diant"
+     ],
+     "sai": [
+      0,
+      130,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda."
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_diant",
+      "r_faixa_pneu_diant_d",
+      "r_faixa_pneu_diant_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -1150
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Trocou o pneu, troque a câmara.",
+     "dado": "2.75-18",
+     "medida": "2.75-18 42P",
+     "limite": "Indicador de desgaste aparecendo",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-20 e 12-1"
+    },
+    {
+     "id": "cabo_veloc",
+     "nome": "Cabo do velocímetro",
+     "malhas": [
+      "r_cabo_veloc"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 11,
+     "qtd": 1,
+     "mostra": "montado",
+     "texto": "Sai do espelho do freio e sobe até o painel. Cabo partido ou solto deixa o velocímetro parado.",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-15"
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_diant",
+      "r_valvula_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -860
+     ],
+     "ordem": 20,
+     "qtd": 1,
+     "texto": "Segura o ar. Câmara velha não deve ir em pneu novo.",
+     "medida": "Pressão, pneu frio: 175 kPa (25 psi)",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-20"
+    },
+    {
+     "id": "fita",
+     "nome": "Fita do aro",
+     "malhas": [
+      "r_fita_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -690
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "texto": "Protege a câmara das pontas dos raios."
+    },
+    {
+     "id": "aro",
+     "nome": "Aro",
+     "malhas": [
+      "r_aro_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -530
+     ],
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "Só o aro, sem raios e sem cubo.",
+     "codigo": "H4470-KRM-850",
+     "dado": "18 pol.",
+     "limite": "Empeno de 2,0 mm, para o lado e para cima",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "raios",
+     "nome": "Raios e niples",
+     "malhas": [
+      "r_raios_fora_diant",
+      "r_raios_dentro_diant",
+      "r_niples_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      -380
+     ],
+     "ordem": 23,
+     "qtd": 36,
+     "texto": "Raio solto ou torto deixa a roda balançando.",
+     "aperto": "4 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo com tambor",
+     "malhas": [
+      "r_cubo_diant",
+      "r_tambor_diant"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 24,
+     "qtd": 1,
+     "texto": "No meio da roda. O tambor de freio vem dentro dele, no lado esquerdo."
+    }
+   ]
+  },
+  {
+   "id": "roda_traseira",
+   "nome": "Roda traseira",
+   "resumo": "Pneu, câmara, aro, raios, cubo, coroa e rolamentos",
+   "olha": [
+    -0.8,
+    0.2,
+    -0.62
+   ],
+   "pecas": [
+    {
+     "id": "porca",
+     "nome": "Porca do eixo",
+     "malhas": [
+      "r_porca_eixo_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      330
+     ],
+     "ordem": 1,
+     "qtd": 1,
+     "texto": "No lado direito. Solte ela antes de regular a corrente.",
+     "dado": "88 N.m",
+     "aperto": "88 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "eixo",
+     "nome": "Eixo da roda",
+     "malhas": [
+      "r_eixo_tras"
+     ],
+     "sai": [
+      0,
+      -170,
+      0
+     ],
+     "ordem": 2,
+     "qtd": 1,
+     "texto": "Atravessa a balança, os esticadores e a roda.",
+     "limite": "Empeno de 0,20 mm",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "bucha",
+     "nome": "Espaçadores laterais",
+     "malhas": [
+      "r_colar_tras_d",
+      "r_colar_tras_e"
+     ],
+     "sai": {
+      "r_colar_tras_d": [
+       0,
+       0,
+       210
+      ],
+      "r_colar_tras_e": [
+       0,
+       0,
+       -260
+      ]
+     },
+     "ordem": 3,
+     "qtd": 2,
+     "texto": "Ficam no eixo, um de cada lado, e mantêm a roda no meio."
+    },
+    {
+     "id": "retentor",
+     "nome": "Retentor de pó",
+     "malhas": [
+      "r_retentor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -215
+     ],
+     "ordem": 4,
+     "qtd": 1,
+     "texto": "No lado da coroa. Não deixa água e barro entrarem no rolamento. É novo na montagem."
+    },
+    {
+     "id": "rolamento_d",
+     "nome": "Rolamento traseiro direito de fora",
+     "malhas": [
+      "r_rolamento_tras_d",
+      "r_rolamento_tampa_tras_d"
+     ],
+     "sai": [
+      0,
+      0,
+      185
+     ],
+     "ordem": 5,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6",
+     "texto": "No lado direito do cubo, perto do tambor de freio. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três juntos, nunca um só.",
+     "dado": "6302",
+     "medida": "6302, 15 x 42 x 13 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_d2",
+     "nome": "Rolamento traseiro direito de dentro",
+     "malhas": [
+      "r_rolamento_tras_d2",
+      "r_rolamento_tampa_tras_d2"
+     ],
+     "sai": [
+      0,
+      0,
+      120
+     ],
+     "ordem": 5.1,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6",
+     "texto": "No lado direito, encostado no de fora. O lado com borracha fica para dentro. Com a roda no ar, force para os lados. Se tiver folga, troque os três juntos, nunca um só.",
+     "dado": "6302",
+     "medida": "6302, 15 x 42 x 13 mm (furo, fora, largura)"
+    },
+    {
+     "id": "rolamento_e",
+     "nome": "Rolamento traseiro esquerdo",
+     "malhas": [
+      "r_rolamento_tras_e",
+      "r_rolamento_tampa_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -180
+     ],
+     "ordem": 5.2,
+     "qtd": 1,
+     "limite": "Qualquer folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6",
+     "texto": "No lado esquerdo do cubo, junto da coroa. O lado com borracha fica para fora. Com a roda no ar, force para os lados. Se tiver folga, troque os três juntos, nunca um só.",
+     "dado": "6302",
+     "medida": "6302, 15 x 42 x 13 mm (furo, fora, largura)"
+    },
+    {
+     "id": "espacador",
+     "nome": "Espaçador interno",
+     "malhas": [
+      "r_espacador_tras"
+     ],
+     "sai": [
+      0,
+      130,
+      0
+     ],
+     "ordem": 6,
+     "qtd": 1,
+     "outros": "bucha central",
+     "texto": "Fica entre os rolamentos. Sem ele, o aperto do eixo trava a roda.",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5"
+    },
+    {
+     "id": "pneu",
+     "nome": "Pneu",
+     "malhas": [
+      "r_pneu_tras",
+      "r_faixa_pneu_tras_d",
+      "r_faixa_pneu_tras_e"
+     ],
+     "sai": [
+      0,
+      0,
+      -1150
+     ],
+     "ordem": 7,
+     "qtd": 1,
+     "texto": "Olhe o indicador no fundo dos sulcos, no meio da banda. Trocou o pneu, troque a câmara.",
+     "dado": "90/90-18",
+     "medida": "90/90-18 57P",
+     "limite": "Indicador de desgaste aparecendo",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-20 e 13-1"
+    },
+    {
+     "id": "coroa",
+     "nome": "Coroa com os prisioneiros",
+     "malhas": [
+      "r_coroa",
+      "r_prisioneiro_coroa",
+      "r_porca_coroa",
+      "r_arruela_coroa",
+      "r_trava_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -330
+     ],
+     "ordem": 9,
+     "qtd": 1,
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6",
+     "texto": "Sai do cubo depois do anel elástico e da arruela. Os quatro prisioneiros saem das borrachas junto com ela."
+    },
+    {
+     "id": "coxim",
+     "nome": "Borrachas da coroa",
+     "malhas": [
+      "r_coxim_coroa",
+      "r_bucha_coxim_coroa"
+     ],
+     "sai": [
+      0,
+      0,
+      -90
+     ],
+     "ordem": 10,
+     "qtd": 4,
+     "outros": "coxins da coroa, borrachas amortecedoras",
+     "texto": "Quatro borrachas redondas dentro do cubo. Tiram o tranco da corrente.",
+     "limite": "Gastas ou com folga",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-5 e 13-6"
+    },
+    {
+     "id": "camara",
+     "nome": "Câmara de ar",
+     "malhas": [
+      "r_camara_tras",
+      "r_valvula_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -860
+     ],
+     "ordem": 20,
+     "qtd": 1,
+     "texto": "Segura o ar. Câmara velha não deve ir em pneu novo.",
+     "medida": "Pressão, pneu frio: 200 kPa (28 psi) sozinho e 225 kPa (33 psi) com garupa",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-20"
+    },
+    {
+     "id": "fita",
+     "nome": "Fita do aro",
+     "malhas": [
+      "r_fita_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -690
+     ],
+     "ordem": 21,
+     "qtd": 1,
+     "texto": "Protege a câmara das pontas dos raios."
+    },
+    {
+     "id": "aro",
+     "nome": "Aro",
+     "malhas": [
+      "r_aro_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -530
+     ],
+     "ordem": 22,
+     "qtd": 1,
+     "texto": "Só o aro, sem raios e sem cubo.",
+     "codigo": "H4270-KRM-860",
+     "dado": "18 pol.",
+     "limite": "Empeno de 2,0 mm, para o lado e para cima",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "raios",
+     "nome": "Raios e niples",
+     "malhas": [
+      "r_raios_fora_tras",
+      "r_raios_dentro_tras",
+      "r_niples_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      -380
+     ],
+     "ordem": 23,
+     "qtd": 36,
+     "texto": "Raio solto ou torto deixa a roda balançando.",
+     "aperto": "4 N.m",
+     "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+    },
+    {
+     "id": "cubo",
+     "nome": "Cubo com tambor",
+     "malhas": [
+      "r_cubo_tras",
+      "r_tambor_tras"
+     ],
+     "sai": [
+      0,
+      0,
+      0
+     ],
+     "ordem": 24,
+     "qtd": 1,
+     "texto": "No meio da roda. O tambor de freio fica no lado direito. No esquerdo entram as borrachas e a coroa.",
+     "limite": "Trinca"
+    }
+   ]
+  }
+ ],
+ "movimento": {
+  "nota": "Medidas em mm da moto: x para a frente, y para cima, z para a direita. Os cursos do manete, do pedal, do cabo, da vareta e dos amortecedores são aproximados: não escrever número na tela. curso_tela = quanto mexer sem uma peça entrar na outra (mm na bengala, graus na balança). sentido -1 = em volta de z, no sentido do relógio visto do lado direito. A vareta e as peças do freio de trás vão junto com a balança. Freio da frente a tambor, puxado por cabo: o formato de freio.dianteiro e de freio.manete é o mesmo das Pop.",
+  "rodas": {
+   "d": [
+    1318.6,
+    299
+   ],
+   "t": [
+    0,
+    303
+   ]
+  },
+  "pinhao": {
+   "centro": [
+    549,
+    369.4
+   ],
+   "dentes": 14
+  },
+  "coroa": {
+   "centro": [
+    0,
+    303
+   ],
+   "dentes": 44
+  },
+  "corrente": {
+   "passo": 12.7,
+   "elos": 116,
+   "z": -62
+  },
+  "grupos": {
+   "gira_diant": [
+    "r_tambor_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_espacador_diant",
+    "r_aro_diant",
+    "r_raios_fora_diant",
+    "r_raios_dentro_diant",
+    "r_niples_diant",
+    "r_cubo_diant",
+    "r_camara_diant",
+    "r_fita_diant",
+    "r_valvula_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_engrenagem_veloc"
+   ],
+   "gira_tras": [
+    "r_tambor_tras",
+    "r_coroa",
+    "r_prisioneiro_coroa",
+    "r_porca_coroa",
+    "r_coxim_coroa",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_retentor_tras",
+    "r_espacador_tras",
+    "r_aro_tras",
+    "r_raios_fora_tras",
+    "r_raios_dentro_tras",
+    "r_niples_tras",
+    "r_cubo_tras",
+    "r_camara_tras",
+    "r_fita_tras",
+    "r_valvula_tras",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_bucha_coxim_coroa",
+    "r_arruela_coroa",
+    "r_trava_coroa"
+   ],
+   "gira_pinhao": [
+    "r_pinhao",
+    "r_placa_pinhao",
+    "r_paraf_placa_pinhao"
+   ],
+   "sobe_diant": [
+    "r_tambor_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_espacador_diant",
+    "r_aro_diant",
+    "r_raios_fora_diant",
+    "r_raios_dentro_diant",
+    "r_niples_diant",
+    "r_cubo_diant",
+    "r_camara_diant",
+    "r_fita_diant",
+    "r_valvula_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_trava_oleo_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_bucha_guia_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_guia_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_bucha_diant_d",
+    "r_eixo_diant",
+    "r_porca_eixo_diant",
+    "r_engrenagem_veloc",
+    "r_sapata1_diant",
+    "r_lona1_diant",
+    "r_sapata2_diant",
+    "r_lona2_diant",
+    "r_molas_sapata_diant",
+    "r_came_diant",
+    "r_feltro_diant",
+    "r_mola_retorno_diant",
+    "r_placa_indicadora_diant",
+    "r_braco_freio_diant",
+    "r_paraf_braco_freio_diant",
+    "r_pino_conexao_diant",
+    "r_arruela_veloc",
+    "r_retentor_espelho",
+    "r_espelho_freio_diant",
+    "r_ponta_cabo_diant",
+    "r_mola_cabo_diant",
+    "r_porca_regulagem_diant",
+    "r_terminal_cabo_diant"
+   ],
+   "sobe_tras": [
+    "r_tambor_tras",
+    "r_coroa",
+    "r_prisioneiro_coroa",
+    "r_porca_coroa",
+    "r_coxim_coroa",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_retentor_tras",
+    "r_espacador_tras",
+    "r_aro_tras",
+    "r_raios_fora_tras",
+    "r_raios_dentro_tras",
+    "r_niples_tras",
+    "r_cubo_tras",
+    "r_camara_tras",
+    "r_fita_tras",
+    "r_valvula_tras",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e",
+    "r_sapata1_tras",
+    "r_lona1_tras",
+    "r_sapata2_tras",
+    "r_lona2_tras",
+    "r_molas_sapata_tras",
+    "r_came_tras",
+    "r_feltro_tras",
+    "r_placa_indicadora_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_espelho_freio_tras",
+    "r_balanca",
+    "r_tubo_bucha_balanca_d",
+    "r_tubo_bucha_balanca_e",
+    "r_esticador_d",
+    "r_porca_esticador_d",
+    "r_esticador_e",
+    "r_porca_esticador_e",
+    "r_paraf_amort_baixo_d",
+    "r_paraf_amort_baixo_e",
+    "r_colar_tras_e",
+    "r_colar_tras_d",
+    "r_eixo_tras",
+    "r_porca_eixo_tras",
+    "r_capa_corrente",
+    "r_bucha_coxim_coroa",
+    "r_arruela_coroa",
+    "r_trava_coroa",
+    "r_capa_balanca_d",
+    "r_capa_balanca_e",
+    "r_guia_corrente",
+    "r_deslizador_corrente",
+    "r_paraf_deslizador",
+    "r_braco_limitador",
+    "r_paraf_limitador",
+    "r_borracha_limitador",
+    "r_cupilha_limitador",
+    "r_paraf_limitador_frente"
+   ],
+   "amortecedor_baixo": [
+    "r_corpo_amortecedor_d",
+    "r_corpo_amortecedor_e"
+   ],
+   "amortecedor_cima": [
+    "r_amortecedor_d",
+    "r_haste_amortecedor_d",
+    "r_batente_amortecedor_d",
+    "r_amortecedor_e",
+    "r_haste_amortecedor_e",
+    "r_batente_amortecedor_e"
+   ]
+  },
+  "bengala": {
+   "eixo": [
+    -0.4595,
+    0.8882,
+    0
+   ],
+   "curso": 135,
+   "curso_tela": 60,
+   "mola": {
+    "malhas": [
+     "r_mola_bengala_d",
+     "r_mola_bengala_e"
+    ],
+    "fixa": [
+     988.7,
+     924.9,
+     0
+    ],
+    "movel": [
+     1194.5,
+     527,
+     0
+    ]
+   }
+  },
+  "balanca": {
+   "pivo": [
+    466,
+    370
+   ],
+   "curso": 15,
+   "curso_tela": 7,
+   "sentido": -1
+  },
+  "amortecedor": {
+   "cima": [
+    222,
+    652
+   ],
+   "baixo": [
+    90,
+    372
+   ],
+   "lados": {
+    "d": {
+     "cima": [
+      222,
+      652,
+      134
+     ],
+     "baixo": [
+      90,
+      372,
+      122
+     ]
+    },
+    "e": {
+     "cima": [
+      222,
+      652,
+      -134
+     ],
+     "baixo": [
+      90,
+      372,
+      -122
+     ]
+    }
+   },
+   "mola": {
+    "malhas": [
+     "r_mola_amortecedor_d",
+     "r_mola_amortecedor_e"
+    ],
+    "de": 92,
+    "ate": 270.8
+   }
+  },
+  "freio": {
+   "dianteiro": {
+    "tipo": "tambor",
+    "came": {
+     "malhas": [
+      "r_came_diant",
+      "r_placa_indicadora_diant",
+      "r_braco_freio_diant",
+      "r_paraf_braco_freio_diant"
+     ],
+     "pivo": [
+      1365.4,
+      311.5,
+      -13
+     ],
+     "eixo": [
+      0,
+      0,
+      1
+     ],
+     "graus": -10.2
+    },
+    "sapatas": [
+     {
+      "malhas": [
+       "r_sapata1_diant",
+       "r_lona1_diant"
+      ],
+      "pivo": [
+       1270.6,
+       286.1,
+       -13
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": -0.92
+     },
+     {
+      "malhas": [
+       "r_sapata2_diant",
+       "r_lona2_diant"
+      ],
+      "pivo": [
+       1270.6,
+       286.1,
+       -13
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": 0.92
+     }
+    ]
+   },
+   "traseiro": {
+    "tipo": "tambor",
+    "came": {
+     "malhas": [
+      "r_came_tras",
+      "r_placa_indicadora_tras",
+      "r_braco_freio_tras",
+      "r_paraf_braco_freio_tras"
+     ],
+     "pivo": [
+      -46.6,
+      316.4,
+      0
+     ],
+     "eixo": [
+      0,
+      0,
+      1
+     ],
+     "graus": 10.2
+    },
+    "sapatas": [
+     {
+      "malhas": [
+       "r_sapata1_tras",
+       "r_lona1_tras"
+      ],
+      "pivo": [
+       47.7,
+       289.3,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": -0.92
+     },
+     {
+      "malhas": [
+       "r_sapata2_tras",
+       "r_lona2_tras"
+      ],
+      "pivo": [
+       47.7,
+       289.3,
+       0
+      ],
+      "eixo": [
+       0,
+       0,
+       1
+      ],
+      "graus": 0.92
+     }
+    ]
+   },
+   "manete": {
+    "malhas": [
+     "r_manete_d"
+    ],
+    "pivo": [
+     889,
+     1046,
+     198
+    ],
+    "eixo": [
+     0,
+     1,
+     0
+    ],
+    "graus": -12,
+    "cabo": {
+     "malhas": [
+      "r_ponta_cabo_diant",
+      "r_porca_regulagem_diant",
+      "r_pino_conexao_diant"
+     ],
+     "anda": [
+      -14.01,
+      -1.77,
+      0
+     ]
+    }
+   },
+   "pedal": {
+    "malhas": [
+     "r_pedal_freio",
+     "r_trava_pedal"
+    ],
+    "pivo": [
+     430,
+     300,
+     113
+    ],
+    "eixo": [
+     0,
+     0,
+     1
+    ],
+    "graus": -25.4,
+    "haste": {
+     "malhas": [
+      "r_vareta",
+      "r_mola_vareta",
+      "r_porca_regulagem_tras",
+      "r_cupilha_vareta",
+      "r_pino_conexao_tras"
+     ],
+     "anda": [
+      17.3,
+      4.54,
+      0
+     ]
+    }
+   },
+   "exagero": 4,
+   "aciona": {
+    "manete": [
+     "dianteiro"
+    ],
+    "pedal": [
+     "traseiro"
+    ]
+   },
+   "vidro": [
+    "r_espelho_freio_diant",
+    "r_espelho_freio_tras"
+   ]
+  },
+  "direcao": {
+   "eixo": [
+    [
+     1023.1,
+     754,
+     0
+    ],
+    [
+     956.2,
+     883.3,
+     0
+    ]
+   ],
+   "graus": 42,
+   "esferas": [
+    "r_esferas_cima",
+    "r_esfera_marca_cima",
+    "r_esferas_baixo",
+    "r_esfera_marca_baixo"
+   ],
+   "corte": [
+    "r_pista_quadro_cima__corte",
+    "r_pista_quadro_baixo__corte",
+    "r_guarda_po_direcao_baixo__corte",
+    "r_caixa_quadro__corte"
+   ],
+   "gira": [
+    "base_gira",
+    "r_pista_coluna_cima",
+    "r_pista_coluna_baixo",
+    "r_guarda_po_direcao_baixo",
+    "r_coluna_direcao",
+    "r_porca_ajuste",
+    "r_arruela_coluna",
+    "r_porca_coluna",
+    "r_mesa_cima",
+    "r_mesa_baixo",
+    "r_paraf_mesa_baixo",
+    "r_tubo_bengala_d",
+    "r_bujao_bengala_d",
+    "r_anel_bujao_d",
+    "r_mola_bengala_d",
+    "r_tubo_bengala_e",
+    "r_bujao_bengala_e",
+    "r_anel_bujao_e",
+    "r_mola_bengala_e",
+    "r_tambor_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_espacador_diant",
+    "r_aro_diant",
+    "r_raios_fora_diant",
+    "r_raios_dentro_diant",
+    "r_niples_diant",
+    "r_cubo_diant",
+    "r_camara_diant",
+    "r_fita_diant",
+    "r_valvula_diant",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pistao_bengala_d",
+    "r_anel_pistao_bengala_d",
+    "r_mola_retorno_d",
+    "r_trava_oleo_d",
+    "r_paraf_fundo_bengala_d",
+    "r_arruela_fundo_bengala_d",
+    "r_bucha_guia_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_pistao_bengala_e",
+    "r_anel_pistao_bengala_e",
+    "r_mola_retorno_e",
+    "r_trava_oleo_e",
+    "r_paraf_fundo_bengala_e",
+    "r_arruela_fundo_bengala_e",
+    "r_bucha_guia_e",
+    "r_canela_e",
+    "r_guarda_po_e",
+    "r_trava_retentor_e",
+    "r_retentor_e",
+    "r_arruela_retentor_e",
+    "r_bucha_diant_d",
+    "r_eixo_diant",
+    "r_porca_eixo_diant",
+    "r_manete_d",
+    "r_suporte_manete_d",
+    "r_cabo_veloc",
+    "r_engrenagem_veloc",
+    "r_sapata1_diant",
+    "r_lona1_diant",
+    "r_sapata2_diant",
+    "r_lona2_diant",
+    "r_molas_sapata_diant",
+    "r_came_diant",
+    "r_feltro_diant",
+    "r_mola_retorno_diant",
+    "r_placa_indicadora_diant",
+    "r_braco_freio_diant",
+    "r_paraf_braco_freio_diant",
+    "r_pino_conexao_diant",
+    "r_arruela_veloc",
+    "r_retentor_espelho",
+    "r_espelho_freio_diant",
+    "r_ponta_cabo_diant",
+    "r_mola_cabo_diant",
+    "r_porca_regulagem_diant",
+    "r_terminal_cabo_diant"
+   ]
+  },
+  "corte": {
+   "angulos": [
+    0.5654866776461628,
+    1.7278759594743864
+   ],
+   "corta": [
+    "r_tambor_tras",
+    "r_tambor_diant",
+    "r_rolamento_diant_d",
+    "r_rolamento_tampa_diant_d",
+    "r_rolamento_diant_e",
+    "r_rolamento_tampa_diant_e",
+    "r_retentor_diant_d",
+    "r_espacador_diant",
+    "r_rolamento_tras_d",
+    "r_rolamento_tampa_tras_d",
+    "r_rolamento_tras_d2",
+    "r_rolamento_tampa_tras_d2",
+    "r_rolamento_tras_e",
+    "r_rolamento_tampa_tras_e",
+    "r_retentor_tras",
+    "r_espacador_tras",
+    "r_aro_diant",
+    "r_cubo_diant",
+    "r_camara_diant",
+    "r_fita_diant",
+    "r_aro_tras",
+    "r_cubo_tras",
+    "r_camara_tras",
+    "r_fita_tras",
+    "r_pneu_diant",
+    "r_faixa_pneu_diant_d",
+    "r_faixa_pneu_diant_e",
+    "r_pneu_tras",
+    "r_faixa_pneu_tras_d",
+    "r_faixa_pneu_tras_e"
+   ],
+   "faces": [
+    "r_pneu_diant__corte",
+    "r_pneu_tras__corte",
+    "r_tambor_tras__corte",
+    "r_aro_diant__corte",
+    "r_cubo_diant__corte",
+    "r_tambor_diant__corte",
+    "r_camara_diant__corte",
+    "r_aro_tras__corte",
+    "r_cubo_tras__corte",
+    "r_camara_tras__corte"
+   ]
+  }
+ },
+ "troca": [
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Sapatas de freio",
+   "boa": [
+    "r_sapata1_diant",
+    "r_lona1_diant"
+   ],
+   "gasta": [
+    "r_sapata1_diant",
+    "r_lona1_diant__gasta"
+   ],
+   "aponta": [
+    1334.5,
+    239.7,
+    -37.7
+   ],
+   "olha": [
+    0.3,
+    0.45,
+    -1
+   ],
+   "limite": "Seta do braço na marca do espelho. O manual não dá espessura em milímetros.",
+   "medir": "Aperte o manete até o fim e olhe a seta por fora. Chegou na marca, abra o freio e meça o tambor. Se ele estiver dentro do limite, troque só as duas sapatas.",
+   "cliente": "Freio fraco, mesmo regulado.",
+   "junto": [
+    "As duas sapatas",
+    "Molas das sapatas, se estiverem fracas"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-16"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Seta do desgaste",
+   "boa": [
+    "r_espelho_freio_diant",
+    "r_braco_freio_diant",
+    "r_paraf_braco_freio_diant",
+    "r_placa_indicadora_diant"
+   ],
+   "gasta": [
+    "r_espelho_freio_diant",
+    "r_braco_freio_diant__gasta",
+    "r_paraf_braco_freio_diant__gasta",
+    "r_placa_indicadora_diant__gasta"
+   ],
+   "aponta": [
+    1382.1,
+    334.5,
+    -65.4
+   ],
+   "olha": [
+    0.15,
+    0.25,
+    -1
+   ],
+   "limite": "Seta alinhada com a marca do espelho, com o freio apertado.",
+   "medir": "Peça para alguém segurar o manete apertado e compare a seta com a marca em relevo.",
+   "cliente": "O manete chega cada vez mais perto do punho.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-16"
+  },
+  {
+   "parte": "freio_dianteiro",
+   "nome": "Tambor de freio",
+   "boa": [
+    "r_tambor_diant"
+   ],
+   "gasta": [
+    "r_tambor_diant__gasta"
+   ],
+   "aponta": null,
+   "olha": [
+    0.35,
+    0.25,
+    -1
+   ],
+   "limite": "131,0 mm por dentro (novo, 130,0 mm).",
+   "medir": "Paquímetro por dentro, em mais de um lugar.",
+   "cliente": "Freio fraco, mesmo com sapata nova.",
+   "junto": [
+    "Sapatas de freio",
+    "Cubo da roda, porque o tambor não sai dele"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Sapatas de freio",
+   "boa": [
+    "r_sapata1_tras",
+    "r_lona1_tras"
+   ],
+   "gasta": [
+    "r_sapata1_tras",
+    "r_lona1_tras__gasta"
+   ],
+   "aponta": [
+    16.9,
+    362,
+    24.7
+   ],
+   "olha": [
+    0.3,
+    0.45,
+    1
+   ],
+   "limite": "Seta do braço na marca do espelho. O manual não dá espessura em milímetros.",
+   "medir": "Aperte o pedal até o fim e olhe a seta por fora. Chegou na marca, abra o freio e olhe também o tambor.",
+   "cliente": "Freio fraco, mesmo regulado.",
+   "junto": [
+    "As duas sapatas",
+    "Molas das sapatas, se estiverem fracas"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Seta do desgaste",
+   "boa": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras",
+    "r_paraf_braco_freio_tras",
+    "r_placa_indicadora_tras"
+   ],
+   "gasta": [
+    "r_espelho_freio_tras",
+    "r_braco_freio_tras__gasta",
+    "r_paraf_braco_freio_tras__gasta",
+    "r_placa_indicadora_tras__gasta"
+   ],
+   "aponta": [
+    -50,
+    344.5,
+    55
+   ],
+   "olha": [
+    -0.15,
+    0.25,
+    1
+   ],
+   "limite": "Seta alinhada com a marca do espelho, com o freio apertado.",
+   "medir": "Peça para alguém segurar o pedal apertado e compare a seta com a marca em relevo.",
+   "cliente": "O pedal fica cada vez mais longo.",
+   "junto": [
+    "Sapatas de freio"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1 e 13-8 a 13-10"
+  },
+  {
+   "parte": "freio_traseiro",
+   "nome": "Tambor de freio",
+   "boa": [
+    "r_tambor_tras"
+   ],
+   "gasta": [
+    "r_tambor_tras__gasta"
+   ],
+   "aponta": null,
+   "olha": [
+    0.35,
+    0.25,
+    1
+   ],
+   "limite": "131,0 mm por dentro (novo, 130,0 mm).",
+   "medir": "Passe o dedo na parede e meça por dentro com paquímetro, em mais de um lugar.",
+   "cliente": "Freio fraco, mesmo com sapata nova.",
+   "junto": [
+    "Sapatas de freio",
+    "Roda de trás, porque o tambor não sai dela"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 13-1"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Coroa",
+   "boa": [
+    "r_coroa"
+   ],
+   "gasta": [
+    "r_coroa__gasta"
+   ],
+   "aponta": [
+    -30,
+    390.9,
+    -65
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Compare o formato do dente com o de uma coroa nova. O gasto fica fino, pontudo e torto para um lado.",
+   "cliente": "Barulho, trancos e a corrente que não aceita mais regulagem.",
+   "junto": [
+    "Corrente",
+    "Pinhão"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Pinhão",
+   "boa": [
+    "r_pinhao"
+   ],
+   "gasta": [
+    "r_pinhao__gasta"
+   ],
+   "aponta": [
+    538.6,
+    400,
+    -65
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "Dente gasto ou quebrado. O manual não dá limite em milímetros.",
+   "medir": "Tire a tampa do pinhão e compare o formato do dente.",
+   "cliente": "Barulho e trancos ao acelerar.",
+   "junto": [
+    "Corrente",
+    "Coroa"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-20"
+  },
+  {
+   "parte": "relacao",
+   "nome": "Corrente",
+   "boa": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "gasta": [
+    "r_corrente__gasta"
+   ],
+   "aponta": [
+    280,
+    253.6,
+    -62
+   ],
+   "olha": [
+    -0.2,
+    0.1,
+    -1
+   ],
+   "limite": "511 mm em 41 pinos, com a corrente esticada (nova, 508 mm). Folga certa de 10 a 20 mm.",
+   "medir": "Tire a corrente, estique e meça 41 pinos, que são 40 elos. A folga se mede no meio do trecho de baixo, em neutro, em vários pontos da corrente.",
+   "cliente": "Barulho, movimento travado e folga que volta logo depois de regular.",
+   "junto": [
+    "Coroa",
+    "Pinhão"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-13 e 3-14"
+  },
+  {
+   "parte": "roda_dianteira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_diant__fatia",
+    "r_twi_diant__fatia"
+   ],
+   "gasta": [
+    "r_pneu_diant__fatia_gasta",
+    "r_twi_diant__fatia_gasta"
+   ],
+   "aponta": [
+    1318.6,
+    586.6,
+    -0.4
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e na areia.",
+   "junto": [
+    "Câmara de ar"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-20 e 12-1"
+  },
+  {
+   "parte": "roda_traseira",
+   "nome": "Pneu",
+   "boa": [
+    "r_pneu_tras__fatia",
+    "r_twi_tras__fatia"
+   ],
+   "gasta": [
+    "r_pneu_tras__fatia_gasta",
+    "r_twi_tras__fatia_gasta"
+   ],
+   "aponta": [
+    0,
+    594.7,
+    -0.2
+   ],
+   "olha": [
+    1,
+    0.42,
+    0.22
+   ],
+   "limite": "Indicador de desgaste aparecendo.",
+   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "cliente": "A moto escorrega mais no molhado e na areia.",
+   "junto": [
+    "Câmara de ar"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 3-20 e 13-1"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Caixa de direção",
+   "boa": [
+    "r_pista_quadro_baixo"
+   ],
+   "gasta": [
+    "r_pista_quadro_baixo__gasta"
+   ],
+   "aponta": [
+    1028.2,
+    752.1,
+    21.1
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Marcas das esferas na pista. O manual não dá limite em milímetros.",
+   "medir": "Com a roda da frente no ar, vire o guidão devagar: tem de andar livre, sem prender. Depois segure as bengalas embaixo e puxe para a frente e para trás: não pode ter folga. Antes, veja se nenhum cabo atrapalha.",
+   "cliente": "Direção dura, que prende ou anda irregular, ou moto puxando para um lado.",
+   "junto": [
+    "Pistas e esferas, em cima e embaixo",
+    "O guarda-pó de baixo"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-33, 4-4 e 4-27"
+  },
+  {
+   "parte": "direcao",
+   "nome": "Guarda-pó da direção",
+   "boa": [
+    "r_guarda_po_direcao_baixo"
+   ],
+   "gasta": [
+    "r_guarda_po_direcao_baixo__gasta"
+   ],
+   "aponta": [
+    1032.9,
+    754.1,
+    26.6
+   ],
+   "olha": [
+    0.35,
+    -0.75,
+    0.8
+   ],
+   "limite": "Rachado ou ressecado. Quando a direção é desmontada, ele é sempre novo.",
+   "medir": "Olhe entre a mesa de baixo e o tubo do quadro.",
+   "cliente": "Não dá sinal sozinho. Sem ele, a água entra na caixa de direção e estraga as esferas.",
+   "junto": [
+    "Graxa nova nas esferas"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 4-27"
+  },
+  {
+   "parte": "suspensao_dianteira",
+   "nome": "Bengala",
+   "boa": [
+    "r_mola_bengala_d"
+   ],
+   "olha": [
+    0.5,
+    0.14,
+    1
+   ],
+   "limite": "Mola: 457,2 mm de comprimento livre (nova, 461 mm).",
+   "medir": "Meça a mola fora da bengala, deitada e sem carga. Óleo escorrendo no tubo é retentor vazando.",
+   "cliente": "Frente mole ou barulhenta. Óleo escorrendo no tubo é retentor vazando.",
+   "junto": [
+    "Retentor de óleo",
+    "Guarda-pó",
+    "Anéis de vedação",
+    "Óleo, com a mesma quantidade nos dois lados"
+   ],
+   "fonte": "Manual de serviços Honda CG 125 Titan 2000 a 2004, página 12-1"
+  },
+  {
+   "parte": "suspensao_traseira",
+   "nome": "Amortecedor",
+   "boa": [
+    "r_amortecedor_d",
+    "r_haste_amortecedor_d",
+    "r_batente_amortecedor_d",
+    "r_corpo_amortecedor_d",
+    "r_mola_amortecedor_d",
+    "r_bucha_amortecedor_d",
+    "r_tubo_bucha_amortecedor_d"
+   ],
+   "olha": [
+    0.4,
+    0.3,
+    1
+   ],
+   "limite": "O manual não dá limite em milímetros.",
+   "medir": "Procure vazamento de óleo, haste torta e buchas gastas. Aperte a traseira e veja se ela volta devagar.",
+   "cliente": "Traseira muito mole, balançando ou batendo.",
+   "junto": [
+    "Os dois amortecedores"
+   ],
+   "fonte": "Manual de Serviços Básico Honda (2017), página 2-31"
+  }
+ ],
+ "pastilhas": []
+}

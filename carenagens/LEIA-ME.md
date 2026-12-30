@@ -51,6 +51,9 @@ Os seis grupos da Bros por ano. Entra pelo botão Carenagens da página inicial 
 - `deLoja:1` no modelo: a ficha avisa que o código foi visto em loja, e não no catálogo Honda.
 - `freio:{capa_farol:[anos]}` no modelo: nesses anos o orçamento pergunta o freio da frente. Nos códigos: `{anos:'2011 a 2017',freio:'tambor',codigo:'...'}` e outro com `freio:'disco'`.
 - `avisos:{protetor:[{anos:'2009 e 2010',texto:'modelo com rasgo fino, sem janela triangular'}]}` no modelo: vai na linha da peça e na mensagem ao distribuidor.
+- Nos códigos, `cor:['Azul','Cinza'],diz:'só na moto azul ou cinza'` é o código só daquelas cores, e `menos:'Vermelha Special Edition'` é o de todas as cores menos ela. O nome é o da cor em `cores`, sem os anos.
+- `versao:'ES e ESD'` num código: ele só vale nessas versões. O texto "só na versão ..." sai na ficha, no comparar e no pedido.
+- `coresSem3D:['Prata']` no modelo: a cor aparece no orçamento, mas não nos botões de cor, porque ainda não tem desenho (falta foto da moto inteira).
 - Código só entra nos anos em que foi visto. Nos outros o orçamento escreve "Não conferido para este ano".
 - Nomes das peças para as sugestões (`JUNTOS_DA_FAMILIA`, em `juntos.js`). Pop: lateral, visor, farol, paralama_dianteiro, rabeta, lanterna, paralama_traseiro. Biz: bico, escudo, capa_farol, capa_tras, painel_frente, paralama_dianteiro, protetor, interna, tampa_lateral, paralama_traseiro.
 - Peça pintada vai sem o final da cor no código: `61405-K62-B00`, e não `61405-K62-B00ZA`. O orçamento já pede o final ao distribuidor.

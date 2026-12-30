@@ -1,7 +1,7 @@
 // Carenagem do farol da Bros 160 de 2015 a 2021, moldura preta e farol. Medidas: foto lateral oficial (u,v em px) e fotos das peças soltas vistas de frente (z em mm).
 import {casco} from './casco.mjs';
 import {vidro,espelho,capa,aro} from './farol.mjs';
-import {Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
+import {allen,Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
 /* As larguras saem da foto de frente do farol completo (câmera achada pelos pontos do meio): na frente a peça é larga em cima, faz cintura e abre de novo na aba de trás (H, H2) */
 export function bico160(p3){
   const v={U0:[718,160,0],U1:[715,158.2,45],U2:[704,152,84],U3:[695.5,147,96],U4:[684.5,141,105],U5:[675,136,111],T:[671.5,139,138],
@@ -10,7 +10,7 @@ export function bico160(p3){
     E4:[725,187,103],E5:[733,200,89.5],E6:[740,215,76],E7:[743.5,232,71.5],E8:[743,243,70.5],C3:[713,182.5,117],C4:[722.5,193,108],C5:[730.5,206,95],C6:[736.8,221,81],C7:[739.5,237,75.5],
     R2:[686,188,150],R3:[697,207,128],R4:[710,219,106],N:[717,227,95],H:[699,232,111],H2:[704,240.5,107],G1:[718,244.5,94],T0:[736,249,74]};
   const pontos=Object.fromEntries(Object.entries(v).map(([k,[a,b,z]])=>[k,p3(a,b,z)]));
-  return casco({pontos,espelha:true,meio:0,nivel:4,aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
+  return casco({pontos,espelha:true,meio:0,nivel:4,uv:p=>[p[2],1100-p[1]],aba:3,fora:p=>[1,.2,Math.sign(p[2])*.6],
     faces:['U0 U1 M1 M0','M0 M1 L1 L0','U1 U2 M2 M1','M1 M2 L2 L1','M2 K3 K2 L2','U2 U3 K3 M2','U3 U4 K4 K3','U4 U5 T K4','T B4 S K4','B4 B3 S','B3 O1 O2 S','K4 S O2 K3','K3 O2 O3 K2','O1 R2 O2','O2 R2 R3 O3','O3 R3 R4 O4','O4 R4 N O5','R4 H H2 N','N H2 G1 O6','O5 N O6','O6 G1 T0 C7','K2 C3 E4','K2 O3 C3','C3 O3 O4 C4','C3 C4 E4','C4 O4 O5 C5','C5 O5 O6 C6','C6 O6 C7','E4 C4 C5 E5','E5 C5 C6 E6','E6 C6 C7 E7','E7 C7 T0 E8'].map(s=>s.split(' ')),
     vincos:[[['T','K4','K3','K2'],2.4],[['O1','O2','O3'],2.6],[['O3','O4'],1.6],[['O4','O5','O6'],1],[['K2','C3','C4','C5','C6','C7'],1.8],[['R4','N','G1'],1]],
     cantos:{U0:2,U2:1,U5:3,T:2,L0:1.6,K2:1.6,O1:2.5,H:2.6,R4:1.6,H2:2,T0:1.4,E8:1}});
@@ -102,12 +102,13 @@ export function gaiolaInteira(F,T,{fundo=15}={}){
 export function paralamaInteiro(F,T,o){
   const m=casco({...gaiolaInteira(F,T,o),espelha:true,nivel:3,aba:5,fio:.7,fora:()=>[.35,1,0]});
   /* assentos dos quatro parafusos: arruela em relevo com o furo no meio, encostada na sela */
-  const furos=new Malha(),perto=(x,z)=>m.base.reduce((a,p)=>Math.hypot(p[0]-x,p[2]-z)<Math.hypot(a[0]-x,a[2]-z)&&p[1]>T[2][0][1]-30?p:a,[1e6,0,0]);
+  const furos=new Malha(),parafs=new Malha(),perto=(x,z)=>m.base.reduce((a,p)=>Math.hypot(p[0]-x,p[2]-z)<Math.hypot(a[0]-x,a[2]-z)&&p[1]>T[2][0][1]-30?p:a,[1e6,0,0]);
   for(const x of [mix(T[0][0][0],T[1][0][0],.35),mix(T[1][0][0],T[2][0][0],.6)])for(const s of [1,-1]){
     const c=perto(x,s*27),a=perto(x+14,s*27),b=perto(x-14,s*27),l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=[(b[1]-a[1])/l,(a[0]-b[0])/l];
     m.junta(torno([(a[0]+b[0])/2,Math.max(c[1],(a[1]+b[1])/2),c[2]],[n[0],n[1],0],[[14,-6],[13.4,2],[12.4,3],[6,3],[5.4,2.4],[5.2,-7]],32));
     furos.junta(torno([(a[0]+b[0])/2,Math.max(c[1],(a[1]+b[1])/2),c[2]],[n[0],n[1],0],[[5.3,1],[0,1]],24));
+    parafs.junta(allen([(a[0]+b[0])/2+n[0]*3,Math.max(c[1],(a[1]+b[1])/2)+n[1]*3,c[2]],[n[0],n[1],0],7.4));
   }
-  m.furos=furos;
+  m.furos=furos;m.parafusos=parafs;
   return m;
 }

@@ -10,26 +10,33 @@ export function varre(pts,{lados=48,passo=7}={}){
   c.push(pts[n-1]);let a=[0,0,1];const q=c.map((p,i)=>{const d=uni(sub(c[Math.min(i+1,c.length-1)].slice(0,3),c[Math.max(i-1,0)].slice(0,3)));a=uni(soma(a,d,-dot(a,d)));return [p,a,cruz(d,a)]});
   return grade((s,t)=>{const [p,x,y]=q[Math.round(s*(c.length-1))],g=t*TAU;return soma(soma(p.slice(0,3),x,p[3]*Math.cos(g)),y,p[3]*Math.sin(g))},c.length-1,lados,{tampa:true});
 }
-export function escape160(p3){
+/* onde o tubo entra no silencioso, em mm */
+export const EMENDA=[328,568,114];
+/* meia volta por fora de um prisioneiro [altura, lado], em (z, y) */
+const orelha=([y,z],r=8.6)=>{const g=Math.atan2(y,z);return [-1.45,-.8,0,.8,1.45].map(k=>[z+r*Math.cos(g+k),y+r*Math.sin(g+k)])};
+export function escape160(p3,{sobe=false}={}){ // sobe: na 2025 o tubo sobe atrás do protetor e desce para dentro do quadro
   const K=2.262,out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]);
   /* ---------- Eixo do silencioso: do encaixe da ponteira até onde o corpo começa a afinar ---------- */
   const a0=[153.3,273],e0=p3(...a0,117),e1=p3(262,336.7,126),ed=uni(sub(e1,e0)),en=uni([-ed[1],ed[0],0]),ez=cruz(ed,en)[2]>0?cruz(ed,en):cruz(en,ed),EE=(t,g,r)=>soma(soma(soma(e0,ed,t),en,r*Math.sin(g)),ez,r*Math.cos(g));
   const RB=46.5,L=278;
-  const boca=[[616.5,383,42],[614.5,391,70],[607,396.5,94],[595,398.5,108],[575,396.5,117],[545,392.5,121],[500,389.5,119],[480,390.5,103],[464,393,80],[448,396,61],[425,398.8,56],[400,397.8,68],[385,395,83],[372,392.5,97]];
-  const frente=[[600,371.5,0],[607,372,2],[613.5,376,18],...boca].map(p=>p3(...p));
+  /* Em mm: passa por dentro do pé do quadro e por cima da chapa que prende o motor, e só depois abre para fora, por cima do suporte da garupa */
+  const volta=[[618,541,98],[590,547,74],[560,551,61],[530,553,60.5],[500,555,71],[468,557.5,89],[435,560,104],[395,563.5,112],[355,567,115]];
+  /* Saída do cabeçote, medida no motor: centro da junta, para onde ela olha (15 graus para baixo) e os dois prisioneiros [altura, lado]. S(n,y,z): n para fora do motor */
+  const so=[857.4,549.2,0],sd=[Math.cos(Math.PI/12),-Math.sin(Math.PI/12),0],S=(n,y=0,z=0)=>[so[0]+sd[0]*n-sd[1]*y,so[1]+sd[1]*n+sd[0]*y,z],PRIS=[[14.55,19.95],[-7.96,-21.05]];
+  const frente=[S(1.4),[864,546.6,1],[870,541,9],[876,536.5,20.5],[884,533.5,34],[891,532,50],[899,531,67],[901,529.5,84],...(sobe?[[889,528,100],[866,531,111],[828,547,117],[784,571,118],[735,586,117],[682,586,111],[632,572,97],[592,557,76],...volta.slice(2)]:[[889,527,100],[866,524,111],p3(575,396.5,117),p3(545,392.5,121),p3(500,389.5,119),...volta])];
   /* corpo: chapa enrolada, com a costura da frente, o cone e o tubo de entrada que desce */
-  const corpo=varre([[...EE(2,0,0),RB],[...EE(90,0,0),RB],[...EE(180,0,0),RB],[...EE(L-30,0,0),RB],[...EE(L-6,0,0),RB-.4],[...EE(L+12,0,0),RB-7],[...p3(284,358,128),29],[...p3(299,371,129),20.5],[...p3(314,378.6,129),19.5],[...p3(330,383,129),19.5],[...p3(347,387,121.5),19.5],[...p3(360,390,110),19.5]],{lados:64});
+  const corpo=varre([[...EE(2,0,0),RB],[...EE(90,0,0),RB],[...EE(180,0,0),RB],[...EE(L-30,0,0),RB],[...EE(L-6,0,0),RB-.4],[...EE(L+12,0,0),RB-7],[...p3(284,358,128),29],[...p3(299,371,129),20.5],[224,562,130,19.5],[262,566.5,124,19.5],[298,568,117,19.5],[...EMENDA,19.5]],{lados:64});
   add('escape','preto',J(corpo),40);
   /* ponteira de alumínio: ombro redondo, boca funda com o lábio virado para dentro */
   add('ponteira','aco_escovado',torno(e0,ed,[[RB-1,5],[RB+1.4,4.4],[RB+1.6,2],[RB+1.6,-5],[RB+.8,-11],[44.6,-19],[41.4,-28],[37,-36.5],[32,-43],[28,-46.4],[25,-47.4],[22.6,-46.8],[20.8,-44.6],[20,-41],[20,-26]],84),34);
   add('boca_escape','furo',J(torno(e0,ed,[[20,-34],[19.4,-10],[0,-10]],48),torno(e0,ed,[[10,-12],[10,-33],[11.4,-34.4],[13,-33],[13,-12]],40),anel(e0,ed,15.4,19.6,-26,-23,.8,48)),36);
   add('rebites','zinco',J(...[1.7,-1.45,3.2].map(g=>torno(EE(-3,g,RB+.6),uni(sub(EE(-3,g,60),EE(-3,g,50))),[[5,0],[5,1.6],[3.6,3],[2.4,3],[2.4,1.6],[0,1.6]],20))));
   /* cordões de solda, duas orelhas do suporte e os apoios do protetor */
-  {const cord=(o,d,r,w=2.4)=>torno(o,d,Array.from({length:7},(_,i)=>[r-.6+2*Math.sin(i/6*Math.PI),mix(-w,w,i/6)]),64),m=J(cord(EE(L-4,0,0),ed,RB-.6),cord(p3(326,382,129),uni(sub(p3(330,383,129),p3(314,378.6,129))),19.6,2));
-    m.junta(J(...LD.map(q=>placa([[-24,RB-3,1],[24,RB-3,1],[9,70],[-9,70]],q*10-1.5,q*10+1.5,{ch:.5}).move(p=>soma(soma(soma(soma(e0,ed,150),ed,p[0]),en,p[1]),ez,-40+p[2])))));
+  {const cord=(o,d,r,w=2.4)=>torno(o,d,Array.from({length:7},(_,i)=>[r-.6+2*Math.sin(i/6*Math.PI),mix(-w,w,i/6)]),64),m=J(cord(EE(L-4,0,0),ed,RB-.6),cord([240,563,125],uni([38,3.5,-8]),19.6,2));
+    m.junta(J(...LD.map(q=>placa([[-24,RB-10,1],[24,RB-10,1],[9,70],[-9,70]],q*8-1.5,q*8+1.5,{ch:.5}).move(p=>soma(soma(soma(soma(e0,ed,150),ed,p[0]),en,p[1]),ez,-24+p[2])))));
     for(const [t,g] of [[62,1],[215,.5]])m.junta(torno(EE(t,g,RB-2),uni(sub(EE(t,g,60),EE(t,g,50))),[[9,0],[9,6],[7,7],[0,7]],24));
     add('escape_solda','preto',m,40);
-    const c=soma(soma(soma(e0,ed,150),en,61),ez,-40);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-9,9,1.6,32),anel(c,Zd,6,9.5,-13,13,1,32)));
+    const c=soma(soma(soma(e0,ed,150),en,61),ez,-24);add('coxim_escape','borracha',J(anel(c,Zd,6,13,-6.2,6.2,1.4,32),anel(c,Zd,6,9.5,-10.5,10.5,1,32)));
     add('paraf_escape','zinco',J(anel(c,Zd,4.4,6,-13.5,13.5,.4,24),parafuso([c[0],c[1],c[2]+13.5],Zd,5.5,6),cil([c[0],c[1],c[2]-22],[c[0],c[1],c[2]+14],4,14)),36)}
   /* Protetor feito de faixas ao comprido: cada fila é um vinco da foto, cada coluna uma posição; `vao` diz onde a chapa é aberta */
   const faixas=(filas,z,{vao=()=>false,vincos,cantos,aba=12})=>{const v={},f=[],n=filas.length,m=filas[0].length,k=(i,j)=>'p'+i+'_'+j;
@@ -45,19 +52,21 @@ export function escape160(p3){
     add('protetor_escape','plastico_preto',m,32);
     const w=p3(327,361,158.5);add('paraf_protetor','zinco',J(allen(w,Zd,6.5),anel([w[0],w[1],w[2]-1.5],Zd,6,11,-1,1,.4,30)))}
   /* protetor de dentro: calha rente ao corpo, por baixo, do lado do pneu */
-  {const P=(s,t,k)=>{const x=mix(196,268,s),b=Math.min(1,Math.min(s,1-s)*9),e=.1*(1-b),g=mix(-3.3+e,-2-e,t);return EE(x,g,RB+4.5+k)},m=J(grade((s,t)=>P(s,t,1.8),20,26),grade((s,t)=>P(s,t,0),20,26));
+  {const P=(s,t,k)=>{const x=mix(196,268,s),b=Math.min(1,Math.min(s,1-s)*9),e=.1*(1-b),g=mix(-3.3+e,-2-e,t);return EE(x,g,RB+.9+k)},m=J(grade((s,t)=>P(s,t,1.8),20,26),grade((s,t)=>P(s,t,0),20,26));
     for(const t of [0,1])m.junta(grade((s,k)=>P(s,t,k*1.8),20,1));for(const s of [0,1])m.junta(grade((t,k)=>P(s,t,k*1.8),26,1));add('protetor_frente','preto',m,40);
-    add('paraf_protetor_frente','zinco',J(...[[208,-2.6],[256,-2.6]].map(([t,g])=>allen(EE(t,g,RB+6.2),uni(sub(EE(t,g,60),EE(t,g,50))),4.5))))}
+    add('paraf_protetor_frente','zinco',J(...[[208,-2.6],[256,-2.6]].map(([t,g])=>allen(EE(t,g,RB+2.6),uni(sub(EE(t,g,60),EE(t,g,50))),4.5))))}
   /* ---------- Tubo que sai do cabeçote, dá a volta pela frente e passa ao lado do motor ---------- */
-  const curvaPt=[...frente,p3(360,390,110)];
-  {const m=J(varre(curvaPt.map((p,i)=>[...p,i<3?17:i<6?17.6:i<11?19:17.4]),{lados:36,passo:6}));
-    const f=frente[0],fl=contorno([[-34,0],[-28,-9],[-16,-17],[0,-21],[16,-17],[28,-9],[34,0],[28,9],[16,17],[0,21],[-16,17],[-28,9]],3);
-    m.junta(chapa(fl,[circulo(0,0,17,36),circulo(-26,0,4,14),circulo(26,0,4,14)],-3.5,3.5).move(p=>[f[0]+6+p[2],f[1]+p[1],p[0]]));
-    for(const [u,v,z] of [[492,388,119],[570,393,118]]){const a=p3(u,v,z);m.junta(cil([a[0],a[1],z+8],[a[0],a[1],z+20],7,20))}
+  const curvaPt=[...frente,EMENDA];
+  {const m=J(varre(curvaPt.map((p,i)=>[...p,[14.3,14.3,14.6,14.8,15.2,15.8,16.8,17.4,17.8][i]||(i<14?19:17.4)]),{lados:36,passo:6}));
+    /* flange: chapa em volta do tubo com uma orelha em cada prisioneiro, e o colarinho que aperta a junta. Desenhada em (z, y) */
+    const fl=contorno([...orelha(PRIS[0]),[0,19.5],[-12,15.5],...orelha(PRIS[1]),[0,-19.5],[12,-15.5]],2.5);
+    m.junta(chapa(fl,[circulo(0,0,14.6,40),...PRIS.map(q=>circulo(q[1],q[0],4.5,18))],3.4,9).move(p=>S(p[2],p[1],p[0]))).junta(anel(so,sd,14.4,16.6,1.4,4,.5,44));
+    for(const a of sobe?[[776,576,119],[690,588,113]]:[p3(492,388,119),p3(570,393,118)]){const z=a[2];m.junta(cil([a[0],a[1],z+8],[a[0],a[1],z+20],7,20))}
     add('escape_curva','preto',m,48);
-    add('junta_escape','metal',J(torno([f[0]-1,f[1],0],[1,0,0],Array.from({length:17},(_,i)=>[19+2.6*Math.cos(i/16*TAU),2.6*Math.sin(i/16*TAU)]),40)));
-    add('porcas_escape','zinco',J(...LD.map(q=>J(cil([f[0]-14,f[1],26*q],[f[0]+20,f[1],26*q],3.8,14),torno([f[0]+9.5,f[1],26*q],[1,0,0],[[8,0],[8,1.5],[6.2,2]],20),torno([f[0]+9.5,f[1],26*q],[1,0,0],[[6.4,1],[6.4,8],[5.4,9.4],[0,9.4]],6)))),36);
-    const a=p3(372,392.5,97),b=p3(360,390,110),e=uni(sub(a,b)),c=soma(b,e,6);
+    add('junta_escape','metal',anel(so,sd,13.6,16.5,-1.4,1.4,.5,44));
+    /* arruela e porca em cada prisioneiro do motor, com a ponta da rosca para fora */
+    add('porcas_escape','zinco',J(...PRIS.map(([y,z])=>J(anel(S(0,y,z),sd,4,7.4,10,11.4,.4,24),torno(S(0,y,z),sd,[[3.9,11.4],[6.9,11.4],[6.9,18],[6,19],[3.9,19]],6)))),36);
+    const a=[355,567,115],b=EMENDA,e=uni(sub(a,b)),c=soma(b,e,6);
     add('vedante_escape','grafite',anel(c,e,17.4,19.4,-11,11,.4,36));
     const lado=uni(cruz(e,Zd));add('abracadeira','preto',J(anel(c,e,19.6,22,-9,9,.6,44),...LD.map(q=>placa([[20,-8,1],[34,-8,1],[34,8,1],[20,8,1]],q*5-1.3,q*5+1.3,{ch:.4}).move(p=>soma(soma(soma(c,lado,p[0]),e,p[1]),cruz(e,lado),p[2])))),36);
     add('paraf_abracadeira','zinco',J(parafuso(soma(soma(c,lado,28),cruz(e,lado),6.5),cruz(e,lado),5,5),cil(soma(soma(c,lado,28),cruz(e,lado),-14),soma(soma(c,lado,28),cruz(e,lado),8),3,12)),36)}

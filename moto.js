@@ -1,4 +1,4 @@
-/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160, CG 125 Fan 2008 ou CG 125 Fan 2009.
+/* Qual moto o site mostra: Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160, CG 125 Fan 2008, CG 125 Fan 2009 ou Africa Twin.
    Aqui ficam os números e os textos que mudam de uma moto para a outra. As peças ficam em:
      Bros 150: motor-modelo.js,     textos-pecas.js,     textos-injecao.js     e pasta fotos/
      Bros 160: motor-modelo-160.js, textos-pecas-160.js, textos-injecao-160.js e pasta fotos160/
@@ -7,6 +7,7 @@
      Biz 125:  motor-modelo-125.js, textos-pecas-125.js, textos-injecao-125.js e pasta fotos125/
      Fan 2008: motor-modelo-2008.js, textos-pecas-2008.js, textos-injecao-2008.js e pasta fotos2008/
      Fan 2009: motor-modelo-2009.js, textos-pecas-2009.js, textos-injecao-2009.js e pasta fotos2009/
+     Africa Twin: motor-modelo-1000.js, textos-pecas-1000.js, textos-injecao-1000.js e pasta fotos1000/
    Só os arquivos da moto escolhida são baixados. */
 (function(){
 'use strict';
@@ -88,7 +89,7 @@ const MOTOS={
   resumo:'Explore em 3D um motor de moto de 125 cilindradas: os quatro tempos em corte, o motor funcionando com embreagem centrífuga, quatro marchas e partida elétrica ou a pedal, a injeção eletrônica e cada peça com o nome.'
 },
 150:{
-  queima:{lenta:8,vela:[-18,-36,135],voo:30,cabeca:14,tubo:11,bico:[[51,186],[47,176],[32,168],[11,162],[-8,157],[-20,149]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
+  queima:{lenta:8,vela:[-18,-37,139],voo:30,cabeca:14,tubo:11,bico:[[48,198],[44,188],[29,180],[8,174],[-10,165],[-21,155]],entra:[[89,197],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],sai:[[-57,142],[-69,145],[-88,149],[-108,145],[-129,138]],vista:{c:[0,-14,147],r:95}},
   nome:'Bros 150', dados:'149,2 cc, 2009 a 2011, injeção eletrônica, partida elétrica', quadro:'2009 a 2011, injeção',
   marchas:{1:[14,39],2:[16,30],3:[22,31],4:[25,28],5:[32,30]},   // dentes: eixo primário, eixo secundário
   primaria:[20,67], pinhao:17, coroa:49, raioRoda:.315,
@@ -96,9 +97,9 @@ const MOTOS={
   escalaValvula:8,               // topo do gráfico das válvulas, em mm
   bomba:-.625, rotorBomba:-.5,   // voltas da bomba de óleo para cada volta do motor
   partida:[-58/15,58/15*5.3],    // engrenagem intermediária e pinhão da partida, para cada volta da movida
-  sobe:0,                        // quanto o cabeçote fica mais alto que o da 150, em mm
+  sobe:12.7, sobeEscape:19,      // quanto o comando (e a admissão) e a saída do escape ficam acima do primeiro desenho da 150, em mm
   fotos:'fotos/',
-  vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
+  vistas:{tempos:{c:[0,-6,103],r:195},motor:{c:[0,-11,69],r:250},cambio:{c:[-10,48,8],r:165}},
   // Peças de fora e do câmbio que ficam depois da lista antiga do modelo.
   casca:'medidor_oleo oring_medidor parafusos_carcaca parafuso_carcaca_dir tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 parafuso_tampa_lateral arruela_tampa_lateral',
   fica:'placas_rol_vira',
@@ -107,7 +108,7 @@ const MOTOS={
   // A versão KS tem endereço próprio (?moto=150&versao=ks). É a de 2006 a 2008, com carburador e partida a pedal. As peças e os textos dela ficam em versoes-150.js e textos-injecao-ks.js.
   // Sem "bico", a queima mostra a névoa contínua do carburador e não corta a gasolina com o acelerador solto. Ponto na lenta: 8 graus, manual da CG 150 Titan, motor de mesma medida.
   versoes:{ks:{nome:'Bros 150 KS',dados:'149,2 cc, 2006 a 2008, com carburador, partida a pedal',quadro:'2006 a 2008, carburador',pedalKS:true,carburador:true,carbInclinado:true,
-    queima:{lenta:8,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
+    queima:{lenta:8,vela:[-18,-37,139],voo:55,cabeca:14,tubo:11,nevoa:[[82,194],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],entra:[[89,197],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],sai:[[-57,142],[-69,145],[-88,149],[-108,145],[-129,138]],vista:{c:[0,-14,147],r:95}},
     fotosMudam:'inicio-func inicio-injecao inicio-tempos inicio-desmontar inicio-dentro inicio-explodida',
     aba:{nome:'Ver o carburador',cartao:'Cuba, boia, agulha e giclês'},
     textos:{'m-rodape':'Projeto educativo independente, sem ligação com a Honda. Bros 150 KS de 2006 a 2008, com carburador. O motor foi modelado a partir da Bros 150 de 2009 a 2011, de mesma medida. O carburador segue a CG 150 Titan e fotos da peça da Bros. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'},
@@ -165,7 +166,7 @@ const MOTOS={
 },
 2009:{
   // Ponto na lenta: 10 graus (manual, p. 15-7). O manual não dá o avanço em rotação alta.
-  queima:{lenta:10,vela:[-18,-36,135],voo:55,cabeca:14,tubo:11,nevoa:[[85,182],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],entra:[[92,185],[74,179],[32,167],[11,162],[-8,158],[-21,151],[-25,141]],sai:[[-56,137],[-67,139],[-84,135],[-103,127],[-124,120]],vista:{c:[0,-12,140],r:92}},
+  queima:{lenta:10,vela:[-18,-37,139],voo:55,cabeca:14,tubo:11,nevoa:[[82,194],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],entra:[[89,197],[71,191],[29,179],[8,174],[-10,166],[-23,157],[-26,145]],sai:[[-57,142],[-69,145],[-88,149],[-108,145],[-129,138]],vista:{c:[0,-14,147],r:95}},
   nome:'CG 125 Fan 2009', curto:'CG 125 Fan', dados:'124,7 cc, 2009 a 2011, com carburador, partida elétrica', quadro:'2009 a 2011, carburador',
   manual:'CG 125 Fan de 2009 a 2011',   // o manual de serviço que as telas citam
   carburador:true, carbInclinado:true,
@@ -176,7 +177,7 @@ const MOTOS={
   partida:[-58/15,58/15*5.3],
   sobe:0,
   fotos:'fotos2009/',
-  vistas:{tempos:{c:[0,-4,97],r:186},motor:{c:[0,-10,63],r:240},cambio:{c:[-10,48,8],r:165}},
+  vistas:{tempos:{c:[0,-6,103],r:195},motor:{c:[0,-11,69],r:250},cambio:{c:[-10,48,8],r:165}},
   casca:'medidor_oleo oring_medidor parafusos_carcaca tampao_32 tampao_14 oring_32 oring_14 tampa_pinhao paraf_tampa_pinhao suporte_cabo parafuso_lat1 parafuso_lat2 pino_dir1 pino_dir2 pino_esq1 pino_esq2 pino_carc1 pino_carc2 tubo_ar oring_tubo_ar parafusos_tubo_ar parafuso_tampa_lateral arruela_tampa_lateral parafuso_carcaca_dir',
   fica:'placas_rol_vira',
   cambio:'guia_pinhao mola_seletor pino_seletor arruela_embreagem mola_retorno_braco retentor_braco retentor_saida trava_varao_a trava_varao_b mola_posicionador arruela_ponta anel_ponta',
@@ -186,6 +187,37 @@ const MOTOS={
     'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor é o da CG 125 Fan ES de 2009 a 2011, de 124,7 cc, com carburador e partida elétrica. A versão KS, de partida a pedal, não está neste desenho. Ele foi modelado a partir da Bros 150, que tem a mesma família de motor, com as medidas do manual de serviço da Fan. Várias formas e medidas são aproximadas: serve para estudar, não para fabricar peças.'
   },
   resumo:'Explore em 3D o motor da CG 125 Fan de 2009 a 2011, com comando no cabeçote, carburador e partida elétrica: os quatro tempos em corte, o motor funcionando com embreagem e cinco marchas, o carburador por dentro e cada peça com o nome.'
+},
+// Africa Twin CRF1000L: dois cilindros em linha, 6 marchas, arrefecida a água.
+1000:{
+  // Ponto na lenta: 10 graus (manual, p. 5-7). O manual não dá o avanço em rotação alta.
+  queima:{lenta:10,vela:[0,-77,184],voo:34,cabeca:15,tubo:16,bico:[[-7,289],[-5,273],[-13,256],[-26,239],[-42,227],[-64,213],[-62,199]],entra:[[46,307],[27,289],[9,272],[-11,254],[-26,240],[-42,227],[-64,213],[-62,199],[-60,189]],sai:[[-98,179],[-107,192],[-127,187],[-142,181],[-154,174],[-170,159]],vista:{c:[0,-70,190],r:125}},
+  nome:'Africa Twin', dados:'999,1 cc, 2 cilindros, 6 marchas, injeção eletrônica', quadro:'2 cilindros, 6 marchas',
+  manual:'CRF1000L Africa Twin',
+  // Os dois cilindros: a distância de cada um até o primeiro (o da esquerda) e em que ângulo do primeiro começa a admissão dele.
+  cilindros:[{x:0,atraso:0},{x:-101.7,atraso:270}],
+  marchas:{1:[15,43],2:[18,34],3:[25,37],4:[26,32],5:[30,33],6:[32,31]},
+  pecasMarcha:{4:['motora3','movida4'],6:['motora6','movida6']},   // no eixo primário, a 3ª e a 4ª são uma peça só
+  primaria:[45,78], pinhao:17, coroa:42, raioRoda:.325,
+  // Quanto cada garfo anda e quanto o tambor gira na 1ª, neutro, 2ª, 3ª, 4ª, 5ª e 6ª, a engrenagem que vai junto e as que giram soltas no eixo.
+  cambio6:{garfos:{m:[0,0,0,0,0,-4.3,4.3],c5:[-4.3,0,0,4.3,0,0,0],c6:[0,0,4.3,0,-4.3,0,0]},leva:{m:'motora3',c5:'movida5',c6:'movida6'},soltas:{movida:[1,2,3,4],motora:[5,6]},tambor:[-30,0,30,90,150,210,270]},
+  molaValvula:33.4, escalaValvula:10, taxa:'10', lenta:1250, corte:8000,
+  bomba:20/24, rotorBomba:20/24*.8,
+  partida:[-75/18,-75/18*29/18*58/12,75/18*29/18],   // primeira engrenagem redutora, pinhão do motor de partida e segunda redutora, para cada volta da movida
+  sobe:0,
+  fotos:'fotos1000/', nomeFoto:n=>({carcaca_dir:'carcaca_inf',mola_adm1:'mola_adm'})[n]||n,
+  inteiras:'valvula_adm mola_adm prato_adm trava1_adm trava2_adm calco_adm valvula_esc mola_esc prato_esc trava1_esc trava2_esc balancim_esc rolete_esc regulagem_esc porca_reg_esc',
+  vistas:{tempos:{c:[0,-60,122],r:308},motor:{c:[-50,-5,60],r:330},cambio:{c:[-60,70,20],r:230}},
+  casca:'carcaca_inf carter junta_carter parafusos_carter parafusos_carcaca tampa_virabrequim tampa_ponto oring_virabrequim oring_ponto vareta_oleo oring_vareta tampa_abastecimento oring_abastecimento tampa_fiacao parafusos_fiacao capa_traseira_dir parafusos_capa_traseira cotovelo_agua tampa_pinhao parafusos_tampa_pinhao parafusos_tampa_dir parafusos_tampa_esq parafusos_tampa_cabecote borrachas_tampa guias_tampa_esq guias_tampa_dir suporte_eixo_pedal parafusos_eixo_pedal suporte_cabo suporte_fiacao tampa_pair parafusos_pair palhetas_pair defletoras_pair parafusos_galeria conexoes_oleo filtro_oleo parafuso_filtro prisioneiros_escape retentores_vela corpo_bomba_agua parafusos_bomba_agua oring_bomba_agua oring_saida_bomba dreno_agua pinos_carcaca pinos_bomba_agua junta_dir conexoes_carter oring_carter aneis_apoio_carter',
+  fica:'biela_2 capa_biela capa_biela_2 parafusos_biela parafusos_biela_2 pistao_2 pino_2 anel1_2 anel2_2 anel3_2 trava_pino1_2 trava_pino2_2 bronzina1 bronzina2 bronzina3 bronzina_biela bronzina_biela_2 chaveta1 eng_primaria_b mola_primaria arruela_primaria parafuso_primaria eng_movida_b mola_balanceiro contrapeso_a parafuso_balanceiro balanceiro_tras eixo_balanceiro_tras rol_bal_tras rol_encosto_bal arruela_bal_b bucha_bal pinos_suporte_bal placa_rol_bal parafusos_placa_bal suporte_balanceiro parafusos_suporte_bal',
+  cambio:'suporte_eixo_pedal parafusos_eixo_pedal contato_marcha capa_sensor_marcha oring_contato parafusos_contato interruptor_neutro interruptor_eixo arruelas_interruptores porcas_interruptores came_embreagem agulhas_alavanca mola_braco',
+  aba:{nome:'Ver a injeção',cartao:'Corpo do acelerador e bicos'},
+  textos:{
+    'm-primaria':'45 e 78 dentes',
+    'm-nota-vel':'Os números de dentes vêm do manual de serviço. A velocidade usa uma coroa de 42 dentes e o raio da roda estimado em 325 mm. A rotação máxima, de 8.000 rpm, também é estimada.',
+    'm-rodape':'Projeto educativo independente, sem ligação com a Honda. O motor foi modelado do zero para a CRF1000L Africa Twin, de 999,1 cc, com dois cilindros e câmbio manual de 6 marchas. As medidas principais vêm do manual de serviço. Várias formas e posições são aproximadas: serve para estudar, não para fabricar peças.'
+  },
+  resumo:'Explore em 3D o motor da CRF1000L Africa Twin, de dois cilindros: os quatro tempos em corte, o motor funcionando com embreagem e seis marchas, a injeção eletrônica e cada peça com o nome.'
 }};
 
 // Cada motor tem o próprio endereço (?moto=160). Sem motor no endereço, abre a escolha.
@@ -200,9 +232,9 @@ window.MOTO=Object.assign({id,versao,
 const fotoDe=(x,v,n)=>x.fotos+((x.fotosMudam||'').split(' ').includes(n)?v+'-':'')+n+'.webp';
 
 // Na escolha, todos os motores ocupam quase a mesma área: quanto da largura livre cada foto usa. Trocou uma foto? largura = raiz(largura ÷ altura) ÷ 1,22
-const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715,2008:.71,2009:.71};
+const LARGURA={100:.94,110:1,125:.95,150:.69,ks:.96,160:.715,2008:.71,2009:.71,1000:.8};
 // A ordem na escolha, a mesma das Carenagens e da Elétrica. Moto nova entra aqui.
-const ORDEM=['2008','2009','150 ks','150','160','100','110','125'].map(o=>o.split(' '));
+const ORDEM=['2008','2009','150 ks','150','160','100','110','125','1000'].map(o=>o.split(' '));
 // Os cartões da escolha. Dentro de um motor, a troca abre o outro na mesma tela e, em Mostrar ao cliente, no mesmo serviço.
 function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v=''] of ORDEM){const x=v?{...MOTOS[k],...MOTOS[k].versoes[v]}:MOTOS[k],a=document.createElement('a'),i=document.createElement('img'),t=document.createElement('span'),n=document.createElement('strong'),d=document.createElement('small');
   a.href=endereco(k,v)+(tela||'');i.src=fotoDe(x,v,'inicio-func');i.alt='';i.style.setProperty('--l',LARGURA[v||k]);n.textContent=tela==null&&x.curto||x.nome;if(tela==null)d.append(x.dados.split(' cc')[0]+' cc',document.createElement('br'),x.quadro);else d.textContent=x.dados;t.append(n,d);a.append(i,t);
@@ -212,7 +244,7 @@ function cartoes(caixa,tela){caixa.replaceChildren();for(const [k,v=''] of ORDEM
 const area=(/[?&]area=(\w+)/.exec(location.search)||[])[1];
 
 if(!id){
-  // Sem motor no endereço: a entrada com as três áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens e ?area=eletrica).
+  // Sem motor no endereço: a entrada com as quatro áreas, a escolha do motor (?area=motor) ou a escolha da moto (?area=carenagens e ?area=eletrica e ?area=freios).
   if(area==='motor'){$('escolha').hidden=false;$('ir-inicio').setAttribute('aria-current','page');cartoes($('escolha').querySelector('.motores'))}
   else if(area==='carenagens'){$('qual-bros').hidden=false;$('ir-carenagens').setAttribute('aria-current','page');
     // ?comparar pergunta a primeira moto, e ?comparar=bros160-2015 pergunta a segunda
@@ -223,7 +255,8 @@ if(!id){
     let todos=[],guardados=[];try{todos=JSON.parse(localStorage.getItem('motor3d-orcamentos'))||[];guardados=todos.filter(o=>o.itens.length)}catch(e){}
     const aberto=guardados[0]===todos[0]&&guardados[0],moto=guardados.flatMap(o=>o.itens).find(i=>i.moto)?.moto;
     if(moto&&comparar===null){const a=$('orc-guardado');a.href='carenagens/index.html?moto='+moto+'#orcamento';a.textContent=guardados.length>1?guardados.length+' orçamentos guardados':'Continuar o orçamento'+(aberto?.cliente?' de '+aberto.cliente:'');a.hidden=false}}
-  else if(area==='eletrica'){$('qual-eletrica').hidden=false;$('ir-eletrica').setAttribute('aria-current','page');cartoesDaEletrica($('qual-eletrica').querySelector('.fila'),{raiz:'eletrica/'})}
+  else if(area==='eletrica'){$('qual-eletrica').hidden=false;$('ir-eletrica').setAttribute('aria-current','page');cartoesDaEletrica($('qual-eletrica').querySelector('.passos'),{raiz:'eletrica/',titulo:$('eletrica-titulo')})}
+  else if(area==='freios'){$('qual-freios').hidden=false;$('ir-freios').setAttribute('aria-current','page');cartoesDosFreios($('qual-freios').querySelector('.passos'),{raiz:'freios/',titulo:$('freios-titulo')})}
   else{$('familias-prontas').textContent=familiasProntas()+' por ano, peça por peça, e orçamento';$('entrada').hidden=false}}
 else{
   // O nome, as fotos e os textos entram antes de o 3D carregar, para nunca aparecer o nome de outro motor.

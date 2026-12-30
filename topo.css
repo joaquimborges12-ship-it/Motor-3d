@@ -77,7 +77,8 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
 .areas a[aria-current]{background:none;color:#fff}
 .areas a[aria-current]::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--destaque)}
 /* na área Carenagens o nome leva o período, que no celular desce para a segunda linha */
-.trocar i,.trocar small{font:inherit}
+.trocar :is(i,small,em){font:inherit}
+.trocar .curto{display:none}
 .trocar::after{content:"";width:8px;height:8px;margin:-4px 2px 0 4px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
 @media (prefers-reduced-motion:no-preference){
   dialog{opacity:0;transition:opacity .16s ease-out,transform .16s ease-out,overlay .16s allow-discrete,display .16s allow-discrete}
@@ -104,21 +105,13 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   .logo img{height:20px}
   .areas{order:3;flex:0 0 100%;align-self:auto;height:44px;gap:24px}
   .trocar{height:48px;padding:0;font-size:15px}
-  .trocar i{display:none}
+  .trocar :is(i,.longo){display:none}
+  .trocar .curto{display:inline}
   .trocar small{display:block;margin-top:4px;font-size:12px;font-weight:500;color:#c9ccd0}
 }
 @media (max-width:379px){
   .areas a,.trocar{font-size:14px}
 }
-/* As motos da Elétrica, na escolha e na janela Trocar moto: a moto de lado, enchendo o quadro, e embaixo o nome e o que a distingue das parecidas */
-.eletricas{gap:26px 14px}
-.eletricas .foto{height:auto;aspect-ratio:3/2;margin-bottom:12px;padding:3.5% 4%}
-.eletricas strong{font-size:19px}
-.eletricas small{font-size:15px}
-.eletricas b{display:block;font-weight:500;color:var(--tinta)}
-.eletricas i{margin-left:10px;font-style:normal;font-weight:600;color:var(--destaque)}
-@media (max-width:860px){.eletricas{gap:20px 12px}.eletricas .foto{margin-bottom:8px;padding:4%}.eletricas strong{font-size:16px}.eletricas small{font-size:14px}.eletricas i{display:block;margin:2px 0 0}}
-@media (min-width:1200px){#troca:has(.eletricas){width:min(1320px,calc(100vw - 48px))}.eletricas{grid-template-columns:repeat(4,minmax(0,1fr))}}   /* quatro por linha: todas as motos aparecem sem rolar */
 /* Cada modelo da área Carenagens numa fileira só: com quatro motos, quatro no computador e 2 e 2 no celular */
 @media (min-width:861px){
   .familias .fila:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -154,3 +147,92 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   body:not([data-tela=escolha],[data-tela=inicio]) .areas{gap:12px}
   body:not([data-tela=escolha],[data-tela=inicio]) :is(.areas a,.trocar){font-size:13.5px}
 }
+/* Com a quarta área (Freios e rodas), os nomes ficam um pouco menores e mais juntos no celular, e o nome comprido encurta */
+.areas .longo{white-space:pre}
+@media (max-width:860px){.areas .longo{display:none}}
+@media (max-width:759px){
+  body:not([data-tela=escolha],[data-tela=inicio]) .areas:has(>:nth-child(4)){gap:13px}
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) :is(.areas a,.trocar){font-size:13.5px}
+  /* nome comprido em duas linhas */
+  .topo:has(.areas>:nth-child(4)) .trocar span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;line-height:1.25;text-wrap:balance}
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) .trocar{padding-left:14px}
+}
+@media (max-width:379px){
+  body:not([data-tela=escolha],[data-tela=inicio]) .areas:has(>:nth-child(4)){gap:10px}
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) :is(.areas a,.trocar){font-size:13px}
+  /* o nome numa linha só e os anos sempre à vista embaixo */
+  body:not([data-tela=escolha],[data-tela=inicio]) .topo:has(.areas>:nth-child(4)) .trocar:has(.curto){gap:4px;padding-left:9px;font-size:12.5px;letter-spacing:-.01em}
+  .topo:has(.areas>:nth-child(4)) .trocar span:has(.curto){display:block}
+  .trocar .curto{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+/* A escolha da moto em dois passos, em Freios e rodas e na Elétrica (escolha.js): a linha, e depois o modelo e o período */
+.linhas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.linhas a,.periodo{display:block;color:inherit;text-decoration:none}
+.passos .foto{display:grid;place-items:center;background:var(--palco)}
+.passos img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;transition:scale .25s ease-out}
+.passos strong{display:block;font:600 19px/1.3 var(--titulo)}
+.passos small{display:block;margin-top:3px;font-size:15px;line-height:1.35;color:var(--tinta2)}
+.passos .aberta{color:var(--destaque);font-weight:600}
+.linhas .foto{height:clamp(220px,21vw,320px);padding:20px}
+.linhas strong{margin-top:14px;font-size:26px;line-height:1.2;font-stretch:106%}
+.volta-linhas{display:inline-flex;align-items:center;align-self:flex-start;gap:10px;min-height:44px;margin:-14px 0 -18px;color:var(--destaque);font:600 16px/1.3 var(--titulo);text-decoration:none}
+.volta-linhas::before{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 0 2px 2px;rotate:45deg}
+.modelos{display:flex;flex-wrap:wrap;gap:0 30px;margin-bottom:24px;box-shadow:inset 0 -1px var(--linha)}
+.modelos button{min-height:48px;padding:0;border:0;background:none;color:var(--tinta2);font-size:17px}
+.modelos [aria-pressed=true]{color:var(--tinta);font-weight:600;box-shadow:inset 0 -3px var(--destaque)}
+.periodos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 4px}
+.periodo .foto{height:clamp(190px,18vw,280px);padding:16px}
+.periodo[aria-current] .foto{box-shadow:inset 0 -3px var(--destaque)}
+.dizeres{padding:12px 12px 0 0}
+.uma-versao{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;box-shadow:inset 0 -1px var(--linha);color:inherit;text-decoration:none;font-size:16px}
+.uma-versao::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--tinta2);border-width:2px 2px 0 0;rotate:45deg}
+.uma-versao span{padding:4px 0}
+.uma-versao small{margin:0;font-size:14px}
+.uma-versao[aria-current]{font-weight:600}
+.uma-versao[aria-current] small:not(.aberta){font-weight:400}
+@media (hover:hover){.passos a:hover img{scale:1.03}.passos a:hover strong,.uma-versao:hover{color:var(--destaque)}}
+/* na janela, "Todas as motos" fica ao lado de Fechar e o título embaixo */
+#troca:has(.passos){width:min(1320px,calc(100vw - 48px))}
+#troca .troca-topo:has(.volta-linhas){flex-wrap:wrap;gap:4px 16px}
+#troca .volta-linhas{margin:0}
+#troca .volta-linhas~h2{order:1;flex:0 0 100%}
+#troca h2:focus{outline:0}
+@media (max-width:860px){
+  .linhas,.periodos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  #troca:has(.passos){width:calc(100vw - 32px)}
+  .linhas{gap:20px 4px}
+  .linhas .foto{height:150px;padding:8px}
+  .linhas strong{margin-top:10px;font-size:21px}
+  .volta-linhas{margin:-10px 0 -14px}
+  .modelos{gap:0 24px;margin-bottom:6px}
+  .modelos button{min-height:44px;font-size:16px}
+  .modelos.tres{display:grid;grid-template-columns:repeat(3,1fr);justify-items:start}
+  .periodos{display:block}
+  .periodo{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 0;box-shadow:inset 0 -1px var(--linha)}
+  div.periodo{grid-template-columns:132px minmax(0,1fr)}
+  a.periodo::after{content:"";width:8px;height:8px;margin-right:4px;border:solid var(--tinta2);border-width:2px 2px 0 0;rotate:45deg}
+  .periodo .foto{height:92px;padding:6px}
+  .dizeres{padding:0}
+  .passos .dizeres strong{font-size:17px}
+  .uma-versao{min-height:44px;font-size:15px}
+  .uma-versao:last-child{box-shadow:none}
+  /* a janela é mais estreita que a página: a foto encolhe para o freio caber numa linha */
+  #troca .periodo{grid-template-columns:104px minmax(0,1fr) auto;gap:10px}
+  #troca div.periodo{grid-template-columns:104px minmax(0,1fr)}
+  #troca .periodo .foto{height:76px}
+  #troca .uma-versao{gap:4px;font-size:14.5px;letter-spacing:-.01em}
+}
+@media (max-width:379px){
+  .periodo{grid-template-columns:112px minmax(0,1fr) auto;gap:12px}
+  div.periodo{grid-template-columns:112px minmax(0,1fr)}
+  .periodo .foto{height:80px}
+  #troca .periodo{grid-template-columns:84px minmax(0,1fr) auto}
+  #troca div.periodo{grid-template-columns:84px minmax(0,1fr)}
+  #troca .periodo .foto{height:62px;padding:4px}
+}
+/* No celular, dentro das outras áreas não cabe um quinto nome: a Moto completa fica na entrada, na escolha e nela mesma */
+@media (max-width:860px){body:not([data-tela=escolha],[data-tela=inicio],.completa) .areas .ir-moto{display:none}}
+@media (max-width:389px){.areas:has(.ir-moto){gap:12px}.areas:has(.ir-moto) a{font-size:13px;letter-spacing:-.01em}}
+@media (max-width:360px){.completa .areas:has(.ir-moto){gap:10px!important}}

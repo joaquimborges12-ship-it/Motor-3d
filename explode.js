@@ -24,13 +24,14 @@ const PARTES=[
  ['cabecote','Cabeçote e válvulas',/^Cabeçote/],['comando',P.haste_adm?'Comando e varetas':'Comando e corrente',/^Comando/],['alimentacao','Alimentação',/^(Alimentação|Injeção|Carburador)/],
  ['cilindro','Cilindro, pistão e virabrequim',/^Cilindro/],['balanceiro','Balanceiro',/^Balanceiro/],['embreagem','Embreagem',/^Embreagem/],['cambio','Câmbio',/^Câmbio/],
  ['partida','Partida e parte elétrica',/^(Partida|Alternador)/],['lubrificacao','Lubrificação',/^Lubrificação/],['carcaca','Carcaça e tampas',/^Carcaça/]];
+if(window.PECAS.some(c=>/^Arrefecimento/.test(c.conjunto)))PARTES.splice(-1,0,['arrefecimento','Arrefecimento',/^Arrefecimento/]);   // só nos motores com água
 
 /* ---------- Ordem das peças ---------- */
 // O câmbio de cada moto já está em ordem no passo a passo: o que sai por último fica mais perto do eixo.
 function doEixo(peca,lado){for(const s of window.PASSOS.servicos.find(s=>s.id==='cambio').passos){const t=typeof s==='object'&&s.s||'',g=t.split('|').map(x=>x.trim());
   if(g.length>5&&new RegExp('\\b'+peca+'\\b').test(t)&&!/eixo_/.test(t))return g.filter(x=>x.startsWith(lado+'>')).map(x=>x.slice(2)).reverse().join(' | ')}return ''}
 const SO_PEDAL=DEITADO?[0,170,0]:[0,250,0];   // na parte Câmbio, o eixo e o pedal ficam fora da linha dos dois eixos
-const FILAS=[
+const FILAS=window.FILAS_MOTO?window.FILAS_MOTO({doEixo}):[   // a Africa Twin tem a ordem dela em explode-1000.js
  // Virabrequim no meio, com as duas metades da carcaça
  {l:'virabrequim biela rolamento_biela chaveta chaveta1 chaveta2'},
  {de:'virabrequim',d:'E',l:'rol_vira1 | '+(P.haste_adm?'':'mola_empuxo pino_empuxo | placa_empuxo ')+'placas_rol_vira | junta_carcaca pino_carc* | carcaca_esq batente_oleo paraf_batente pressao_rolamento retentor_pedal tampao_borracha'},
