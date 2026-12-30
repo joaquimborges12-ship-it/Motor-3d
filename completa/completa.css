@@ -40,3 +40,15 @@
 @media (hover:hover){.partes a:hover strong,.vai-area:hover,.grupos summary:hover{color:var(--destaque)}}
 .busca input::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:44px;height:44px;margin-right:-13px;background:linear-gradient(45deg,#0000 calc(50% - 1px),currentColor 0 calc(50% + 1px),#0000 0) center/14px 14px no-repeat,linear-gradient(-45deg,#0000 calc(50% - 1px),currentColor 0 calc(50% + 1px),#0000 0) center/14px 14px no-repeat;cursor:pointer}
 .grupos details[open]>summary{color:var(--destaque)}
+/* nome e localização da peça (edicoes-completa.js) */
+.ed-local,.ed-botoes{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}
+.ed-local span{color:var(--tinta2);font-size:15px}
+.ed-local strong{font-size:19px;overflow-wrap:anywhere}
+.ed-local .vazio{color:var(--tinta2);font-weight:400;font-size:16px}
+.ed-local button,.ed-botoes button{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600}
+.ed-botoes{gap:8px 24px}
+.ed-botoes .principal{padding:0 20px;background:var(--destaque);color:#fff}
+.ed-form label{display:block;margin-bottom:12px;font-weight:600;font-size:15px}
+.ed-form input{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--linha);background:#fff;color:inherit;font:inherit;font-size:16px;font-weight:400}
+.ed-erro{margin-bottom:10px;color:var(--destaque)}
+.ed-copias{padding-top:6px}.ed-copias p{color:var(--tinta2);font-size:15px}

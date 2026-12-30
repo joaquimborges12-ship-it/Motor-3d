@@ -1,8 +1,8 @@
-/* Nomes e localizações mudados na aba Peças. Ficam guardados só neste navegador.
+/* Nomes e localizações mudados na aba Peças e na Moto completa. Ficam guardados só neste navegador.
    O nome original está em textos-pecas.js e a localização original em locais-pecas.js. */
 (function(){
 'use strict';
-const CHAVE='motor3d-edicoes',moto=window.MOTO.id,locais=(window.LOCAIS||{})[moto]||{};
+const CHAVE='motor3d-edicoes',moto=(window.COMPLETA||window.MOTO).id,locais=(window.LOCAIS||{})[moto]||{};
 const objeto=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{};
 const le=()=>{try{return objeto(JSON.parse(localStorage.getItem(CHAVE)))}catch(e){return {}}};
 const grava=t=>{try{localStorage.setItem(CHAVE,JSON.stringify(t));return true}catch(e){return false}};
@@ -19,7 +19,7 @@ window.EDICOES={
   copia(){return JSON.stringify({tipo:CHAVE,motos:le()},null,1)},
   // Junta a cópia com o que já existe aqui; na mesma peça vale a cópia. Devolve quantas peças entraram.
   abre(arquivo){const c=JSON.parse(arquivo);if(!c||c.tipo!==CHAVE)throw Error('outro arquivo');const t=le();let n=0;
-    for(const m of Object.keys(objeto(c.motos)).filter(m=>/^\d+$/.test(m))){const de=objeto(objeto(c.motos)[m]);for(const id of Object.keys(de)){const v=objeto(de[id]),e={};if(texto(v.n)&&v.n)e.n=v.n;if(texto(v.l))e.l=v.l;
+    for(const m of Object.keys(objeto(c.motos)).filter(m=>/^[a-z0-9-]+$/.test(m))){const de=objeto(objeto(c.motos)[m]);for(const id of Object.keys(de)){const v=objeto(de[id]),e={};if(texto(v.n)&&v.n)e.n=v.n;if(texto(v.l))e.l=v.l;
       if(Object.keys(e).length){(t[m]=objeto(t[m]))[id]=e;n++}}}
     if(!grava(t))throw Error('sem espaço');return n}
 };
