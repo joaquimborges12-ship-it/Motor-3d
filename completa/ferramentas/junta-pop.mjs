@@ -40,6 +40,8 @@ for(const n of [...nC,...nF])if(!donos.has(n)&&!casca[n]&&!partidas.includes(n))
 /* o que o 3D detalhado dos freios substitui: sai quando ele chega */
 const simples=Object.keys(A.casca).filter(n=>nC.has(n)&&!nF.has(n)&&!/_pedal_/.test(n));
 for(const p of pecas)for(const k of ['texto','nome','outros'])if(/N\.m|Biz|\?/.test(p[k]||''))falta.push('conferir '+p.id+': '+p[k]);
+/* quem prende o quê, para o Desmontar */
+for(const [s,l] of Object.entries(A.prende))for(const [a,b] of Object.entries(l)){const p=pecas.find(p=>p.id===s+'/'+a),q=b.split(' ').map(x=>x.includes('/')?x:s+'/'+x);for(const id of [s+'/'+a,...q])if(!pecas.some(p=>p.id===id))falta.push('prende: não há '+id);if(p)p.prende=q}
 const ordem=A.sistemas.map(s=>sis[s.id]).filter(s=>s.grupos.length);
 writeFileSync(PASTA+'pecas.js','window.COMPLETA='+JSON.stringify({moto:'pop110-2016',id:'pop110-2024',nome:'Pop 110i',anos:'2024',cor:A.cor,freio:FREIO,fora:A.fora.source,foraDosFreios:A.foraDosFreios.source,desloca:A.desloca,partidas,simples,pintar:[],escondeComMotor:[],repetidas:A.repetidas,encaixe:[],saem:A.saem.source,rabichos:Object.fromEntries(A.rabichos.map(r=>['e_rabo_'+r[0],r[4].replace('MOTOR:','m_')])),soEletrica:[...nE].filter(n=>A.soEletrica.test(n)).map(n=>'e_'+n),casca,sistemas:ordem,pecas})+';\n');
 console.log(ordem.map(s=>s.nome+' '+s.grupos.reduce((a,g)=>a+g.pecas.length,0)).join(', '));console.log(falta.join('\n'));
