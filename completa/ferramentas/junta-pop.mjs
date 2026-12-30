@@ -30,7 +30,7 @@ const casca={...A.casca},donos=new Set(pecas.flatMap(p=>Object.keys(p.malhas)));
 for(const [n,id] of Object.entries(casca)){if(!pecas.some(p=>p.id===id))falta.push('casca '+n+' aponta para '+id);if(!nC.has(n))falta.push('casca que não há '+n)}
 for(const n of [...nC,...nF])if(!donos.has(n)&&!casca[n]&&!partidas.includes(n))falta.push('ninguém é dono de '+n);
 /* o que o 3D detalhado dos freios substitui: sai quando ele chega */
-const simples=Object.keys(A.casca).filter(n=>nC.has(n)&&!nF.has(n));
+const simples=Object.keys(A.casca).filter(n=>nC.has(n)&&!nF.has(n)&&!/_pedal_/.test(n));
 for(const p of pecas)for(const k of ['texto','nome','outros'])if(/N\.m|Biz|\?/.test(p[k]||''))falta.push('conferir '+p.id+': '+p[k]);
 const ordem=A.sistemas.map(s=>sis[s.id]).filter(s=>s.grupos.length);
 writeFileSync(PASTA+'pecas.js','window.COMPLETA='+JSON.stringify({moto:'pop110-2016',id:'pop110-2024',nome:'Pop 110i',anos:'2024',cor:A.cor,freio:FREIO,fora:A.fora.source,foraDosFreios:A.foraDosFreios.source,desloca:A.desloca,partidas,simples,pintar:[],escondeComMotor:[],repetidas:A.repetidas,encaixe:[],saem:'^$',rabichos:{},soEletrica:[],casca,sistemas:ordem,pecas})+';\n');

@@ -65,7 +65,7 @@ function poeFios(X){feitoMotor||=[doMotor(0),doMotor(1)];const grupo={},cor=c=>n
 
 /* ---------- Carga ---------- */
 const pega=src=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();erro(Error(src))};document.head.append(s)}),vindo={};
-const foraF=D.foraDosFreios&&RegExp(D.foraDosFreios),CHEGA={freios(){poeBloco(CARENAGENS[D.freio+'-freios'],'f',n=>!/^base|__/.test(n)&&!foraF?.test(n));desloca('f');delete CARENAGENS[D.freio+'-freios'];for(const n of D.simples){const m=malhas.get(n);if(m){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}},
+const foraF=D.foraDosFreios&&RegExp(D.foraDosFreios),CHEGA={freios(){poeBloco(CARENAGENS[D.freio+'-freios'],'f',n=>!/^base|__/.test(n)&&!foraF?.test(n));leva('f');delete CARENAGENS[D.freio+'-freios'];for(const n of D.simples){const m=malhas.get(n);if(m){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}},
   motor(){poeMotor(COMPLETA_MOTOR);delete window.COMPLETA_MOTOR},extras(){poeBloco(COMPLETA_EXTRAS,'e',()=>true);poeFios(COMPLETA_EXTRAS);const fora=RegExp(D.saem);for(const [n,m] of malhas)if(fora.test(n)&&m.userData.origem!=='f'){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}delete window.COMPLETA_EXTRAS}};
 const precisa=l=>Promise.all([l||[]].flat().map(umDeles)),umDeles=k=>tem[k]?0:!caminhos[k]?(tem[k]=true,0):vindo[k]||=pega(caminhos[k]).then(()=>{CHEGA[k]();tem[k]=true}).catch(e=>{delete vindo[k];throw e});
 /* cada parafuso vai inteiro para o furo dele; a placa acompanha, e estica se os furos dela andaram diferente */
@@ -77,9 +77,9 @@ function reparte(n){const m=malhas.get(n);if(!m)return;malhas.delete(n);m.parent
 /* só os pontos usados: sem isso o enquadramento conta os dois lados */
 function compacta(q){const v=new Map(),I=q.index.array,A=q.attributes,novo=[];for(const i of I)if(!v.has(i)){v.set(i,novo.length);novo.push(i)}q.setIndex(Array.from(I,i=>v.get(i)));for(const k in A){const a=A[k],L=a.itemSize,o=new a.array.constructor(novo.length*L);novo.forEach((i,j)=>{for(let e=0;e<L;e++)o[j*L+e]=a.array[i*L+e]});q.setAttribute(k,new T.BufferAttribute(o,L,a.normalized))}return q.attributes.position}
 /* peças que nesta tela ficam noutro lugar (o motor da Pop, medido na foto sem carenagem) */
-function desloca(o){for(const [re,d] of D.desloca||[]){const f=RegExp(re);for(const [n,m] of malhas)if(m.userData.origem===o&&!m.userData.andou&&f.test(n)){m.geometry.translate(d[0]/1000,d[1]/1000,d[2]/1000);m.userData.andou=true}}}
+function leva(o){for(const [re,d] of D.desloca||[]){const f=RegExp(re);for(const [n,m] of malhas)if(m.userData.origem===o&&!m.userData.andou&&f.test(n)){m.geometry.translate(d[0]/1000,d[1]/1000,d[2]/1000);m.userData.andou=true}}}
 /* o que esta moto não usa das Carenagens (outros anos, peças refeitas) sai, e entram as malhas feitas só para esta tela */
-function ajusta(){if(D.fora){const f=RegExp(D.fora);for(const [n,m] of malhas)if(f.test(n)){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}desloca('c');
+function ajusta(){if(D.fora){const f=RegExp(D.fora);for(const [n,m] of malhas)if(f.test(n)){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}leva('c');
   if(window.COMPLETA_NOVAS){poeBloco(COMPLETA_NOVAS,'c',()=>true);delete window.COMPLETA_NOVAS}for(const n of D.partidas||[])reparte(n)}
 const pronta=Promise.all([eu.pronta,caminhos.novas&&pega(caminhos.novas)]).then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* peças que nesta moto têm outra cor que nas Carenagens */for(const {malhas:l,cor,aspero,metal} of D.pintar){const m=veste(new T.MeshPhysicalMaterial({color:cor,roughness:aspero,metalness:metal,side:T.DoubleSide}));for(const n of l)eu.malhas[n].material=m}for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}ajusta();encaixa();delete CARENAGENS[D.moto];if(eu.chao)eu.chao.layers.set(0)});
 
