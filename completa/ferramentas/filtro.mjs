@@ -26,13 +26,13 @@ const orelha=(x,y0,y1,z,r=7)=>cil([x,y0,z],[x,y1,z],r,20);
 /* ---------- caixa de baixo: rasa na frente, por cima do amortecedor, e funda atrás, do lado direito ---------- */
 const C0=planta([[342,-4,10],[494,-4,10],[494,48,10],[468,61,13],[342,61,10]]),C1=planta([[344,-2,10],[490,-2,10],[490,46,10],[464,59,13],[344,59,10]]),C2=planta([[345,-1,10],[424,-1,10],[424,50,5],[414,58,5],[345,58,10]]),C3=planta([[347,2,12],[404,2,12],[404,46,5],[394,56,5],[347,56,12]]);
 /* os cinco parafusos que juntam as duas partes, por fora da parede; e o que prende a caixa no quadro */
-const JUNTA=[[504,6],[504,38],[448,67.5],[372,67.5],[352,-9.5]],QUADRO=[300,731,-43];
+const JUNTA=[[504,6],[484,63],[440,67.5],[372,67.5],[352,-9.5]],QUADRO=[300,731,-43];
 {const m=cuba([[714,C0],[700,para(C0,.6)],[662,C1],[658,para(C1,3)],[656,C2],[650,para(C2,.5)],[596,C3],[592,para(C3,4)]]);
  m.junta(anel(para(C0,-4),para(C0,1),709,714));
  for(const x of [358,376,394])m.junta(tubo([[x,700,60.2],[x,650,59]],1.6,{lados:8}));for(const x of [424,448])m.junta(tubo([[x,704,60.5],[x,664,59]],1.6,{lados:8}));
  for(const y of [678,694])m.junta(tubo([[347,y,61],[458,y,60.6]],1.4,{lados:8}));
  for(const [x,z] of JUNTA){m.junta(orelha(x,703,714.5,z,4.8));m.junta(caixa([x>500?x-6:x,709,z>60?z-5:z<0?z+4:z],[x>500?12:9,7,z>60?10:z<0?9:9],1))}
- m.junta(torno([408,619,38],uni([1,-.36,.5]),[[17,-8],[17,6],[21,6],[21,9],[17,9],[17,16]],36));// bocal da mangueira
+ m.junta(torno([496,687,36],uni([1,0,.02]),[[17,-8],[17,6],[21,6],[21,9],[17,9],[17,16]],36));// bocal da mangueira
  poe('q_caixa','preto_fosco',m)}
 /* mangueirinha do dreno, com o tampão */
 poe('q_dreno','borracha',tubo([[364,594,40],[363,580,42],[360,560,45],[357,540,46]],5,{lados:14}).junta(torno([357,541,46],[-.12,-1,.02],[[6.5,-6],[6.5,6],[4.5,9],[0,9.5]],20)));
@@ -78,11 +78,11 @@ const T0=para(S0,-1.5),T1=para(S0,3),T2=para(S0,7),A0=planta([[350,-24,12],[400,
  m.junta(caixa([352,764,9],[5,28,60],3));poe('q_entrada','preto_fosco',m)}
 
 /* ---------- mangueira até o corpo do acelerador, com o ressonador e as abraçadeiras ---------- */
-const H=[[414,616.5,41],[430,611,48.5],[450,605,55],[474,600.5,57],[505,599,53],[535,600,38],[562,604,18],[588,610,5],[612,615,-1],[626,616.5,-1]];
-{const n=26;poe('q_mangueira','borracha',tubo(H,s=>s<.05||s>.93?20.5:19+(((s-.05)/.88*n)%1<.42?1.9:0),{lados:32,passo:1.7,fecha:true}).junta(tubo(H,17,{lados:24,passo:8,fecha:true})).junta(cil([512,612,51],[513,628,50],9,20)),50)}
-poe('q_ressonador','preto_fosco',caixa([512,655,49],[30,54,32],7).junta(cil([513,622,50],[513,632,50],11,20)));
-{const m=new Malha(),d=i=>uni(sub(H[i+1],H[i])),arco=(o,e)=>torno(o,e,[[20.6,-4],[22.3,-4],[22.3,4],[20.6,4],[20.6,-4]],40);m.junta(arco(soma(H[9],d(8),-6),d(8)));/* só esta: na caixa, a mangueira entra no bocal e não leva abraçadeira (p. 2-9) */
- for(const [o] of [[soma(H[9],d(8),-6)]])m.junta(cil([o[0],o[1]-24.5,o[2]-7],[o[0],o[1]-24.5,o[2]+9],2.4,12)).junta(caixa([o[0],o[1]-23.5,o[2]-4],[7,6,1.6],.4)).junta(caixa([o[0],o[1]-23.5,o[2]+3],[7,6,1.6],.4));poe('q_abracadeiras','zinco',m)}
+const H=[[501,687,36],[516,687,36.5],[534,686,36],[556,680,31],[578,663,20],[597,640,8],[612,619,0],[626,616.5,-1]];
+{const n=17;poe('q_mangueira','borracha',tubo(H,s=>s<.05||s>.93?20.5:19+(((s-.05)/.88*n)%1<.42?1.9:0),{lados:32,passo:1.7,fecha:true}).junta(tubo(H,17,{lados:24,passo:8,fecha:true})).junta(cil([529,692,36],[529,712,36],8,20)),50)}
+poe('q_ressonador','preto_fosco',caixa([531,723,37],[30,25,36],6).junta(cil([529,705,36],[529,713,36],10.5,20)));
+{const m=new Malha(),d=i=>uni(sub(H[i+1],H[i])),arco=(o,e)=>torno(o,e,[[20.6,-4],[22.3,-4],[22.3,4],[20.6,4],[20.6,-4]],40);m.junta(arco(soma(H.at(-1),d(6),-6),d(6)));/* só esta: na caixa, a mangueira entra no bocal e não leva abraçadeira (p. 2-9) */
+ for(const [o] of [[soma(H.at(-1),d(6),-6)]])m.junta(cil([o[0],o[1]-24.5,o[2]-7],[o[0],o[1]-24.5,o[2]+9],2.4,12)).junta(caixa([o[0],o[1]-23.5,o[2]-4],[7,6,1.6],.4)).junta(caixa([o[0],o[1]-23.5,o[2]+3],[7,6,1.6],.4));poe('q_abracadeiras','zinco',m)}
 
 /* ---------- grava ---------- */
 /* o que fica embaixo da tampa recebe a luz como se ela estivesse fora: é assim que a pessoa vê, depois de tirar a tampa */
