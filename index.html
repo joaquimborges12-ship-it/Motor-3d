@@ -28,7 +28,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <header class="topo">
   <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="fotos/logo-celular.svg"><img src="fotos/logo.svg" width="733" height="144" alt=""></picture></a>
   <!-- As áreas do site -->
-  <nav class="areas" aria-label="Áreas do site"><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a><a id="ir-eletrica" href="index.html?area=eletrica">Elétrica</a><a id="ir-freios" href="index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="completa/index.html">Moto<span class="longo"> completa</span></a><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a><a id="ir-eletrica" href="index.html?area=eletrica">Elétrica</a><a id="ir-freios" href="index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
   <h1 id="nome-motor">Motos em 3D</h1>
   <!-- O nome da moto é o botão de troca; moto.js escreve -->
   <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden></button>
@@ -53,6 +53,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <section class="inicio" id="entrada" aria-labelledby="entrada-titulo" hidden>
   <h2 id="entrada-titulo">O que você quer ver?</h2>
   <div class="duas">
+    <a href="completa/index.html"><img src="completa/fotos/entrada.webp" alt=""><span><strong>Moto completa</strong><small>A Bros 160 inteira, peça por peça</small></span></a>
     <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
     <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small id="familias-prontas">Bros e CG por ano, peça por peça, e orçamento</small></span></a>
     <a href="index.html?area=eletrica"><img src="eletrica/fotos/entrada.webp" alt=""><span><strong>Elétrica</strong><small>Circuitos, fios e módulo de cada moto</small></span></a>

@@ -1,0 +1,105 @@
+// O que é só da Moto completa: sistemas, onde entra cada grupo, peças que nas Carenagens não têm nome e textos trocados para 2015 a 2017.
+const GUIDAO=[-180,370,0];
+export default {
+cor:'vermelha',
+sistemas:[
+  {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
+  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras']},
+  {id:'eletrica',nome:'Elétrica',resumo:'Bateria, partida, injeção, luzes e chicote',vista:[.35,.3,-1],precisa:['extras'],nota:'O caminho de alguns fios e a altura da bomba são aproximados.'},
+  {id:'freios',nome:'Freios',resumo:'Discos, pinças, pastilhas e mangueiras',vista:[.35,.3,-1],precisa:['freios']},
+  {id:'relacao',nome:'Relação',resumo:'Corrente, coroa e pinhão',vista:[.1,.2,-1],precisa:['freios']},
+  {id:'rodas',nome:'Rodas',resumo:'Pneus, aros, raios, cubos e eixos',vista:[.75,.3,.9],precisa:['freios']},
+  {id:'suspensao',nome:'Suspensão',resumo:'Bengalas, balança e amortecedor',vista:[.5,.25,-1],precisa:['freios'],nota:'Na 2017 a balança é preta.'},
+  {id:'direcao',nome:'Direção',resumo:'Guidão, comandos, mesas e rolamentos',vista:[.85,.35,.8],precisa:['freios']},
+  {id:'chassi',nome:'Chassi e escape',resumo:'Quadro, pedaleiras, cavalete e escapamento',vista:[.4,.3,1]}],
+/* grupo (ou peça) das Carenagens: [sistema, grupo, quanto sai a mais]. O que não está aqui vem do 3D detalhado de Freios e rodas ou da Elétrica */
+grupos:{
+  'Frente':['carenagens'],'Meio':['carenagens'],'Traseira':['carenagens'],'Tanque e banco':['carenagens'],
+  'Pedaleiras, pedais e cavalete':['chassi'],'Escapamento':['chassi'],'Chassi':['chassi'],
+  ...Object.fromEntries(['guidao','fixador_guidao','manopla','manete_embreagem','suporte_manete','interruptor_d','interruptor_e','cabo_acelerador_a','cabo_acelerador_b','cabo_embreagem','retrovisor','painel_instrumentos','chave_ignicao'].map(k=>[k,['direcao','Guidão e comandos',GUIDAO]])),
+  pisca_dianteiro:['carenagens','Frente'],capa_polia:['motor','Alimentação'],duto_ar:['motor','Alimentação']},
+/* malhas soltas das Carenagens que vão com uma peça */
+junto:{painel_instrumentos:['r_abas_painel','r_tampas_painel','r_fundo_painel'],chassi:['r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],pedal_cambio:['r_eixo_cambio'],banco:['r_miolo_banco'],paralama_traseiro:['placa']},
+novas:[
+  {id:'pisca_traseiro',grupo:'Traseira',nome:'Piscas traseiros',outros:'setas',texto:'Lente clara com lâmpada âmbar de 12 V e 10 W, um de cada lado.',malhas:['r_pisca_haste_t1','r_pisca_fundo_t1','r_pisca_lente_t1','r_pisca_lampada_t1','r_pisca_haste_t-1','r_pisca_fundo_t-1','r_pisca_lente_t-1','r_pisca_lampada_t-1'],sai:[-.42,-.08,0]},
+  {id:'luz_placa',grupo:'Traseira',nome:'Luz da placa',texto:'Ilumina a placa. Lâmpada de 12 V e 5 W.',malhas:['luz_placa'],sai:[-.44,-.04,0]},
+  {id:'refletor',grupo:'Traseira',nome:'Refletor traseiro',outros:'olho de gato',texto:'Devolve a luz do farol de quem vem atrás.',malhas:['refletor'],sai:[-.46,-.16,0]},
+  {id:'capa_polia',grupo:'x',nome:'Capa da polia do acelerador',texto:'Capa de plástico que cobre a ponta dos cabos, do lado direito.',malhas:['r_capa_polia','r_paraf_capa_polia'],junto:'tb_corpo',sai:[0,0,.09]},
+  {id:'duto_ar',grupo:'x',nome:'Duto de ar',outros:'mangote do filtro',texto:'Leva o ar do filtro até o corpo do acelerador.',malhas:['r_duto_ar'],junto:'tb_corpo',sai:[-.12,0,0]}],
+partes:{freio_dianteiro:['freios','Freio dianteiro','d_'],freio_traseiro:['freios','Freio traseiro','t_'],relacao:['relacao','Relação'],direcao:['direcao','Mesas e rolamentos'],suspensao_dianteira:['suspensao','Bengalas','d_'],suspensao_traseira:['suspensao','Balança e amortecedor','t_'],roda_dianteira:['rodas','Roda dianteira','d_'],roda_traseira:['rodas','Roda traseira','t_']},
+mangueiras:{'freios/d_flexivel':['freios/d_mestre','freios/d_pinca'],'freios/t_flexivel':['freios/t_mestre','freios/t_pinca'],'freios/t_mangueira_reservatorio':['freios/t_reservatorio','freios/t_mestre']},
+/* no lugar do cachimbo e do pedal do motor solto, os da moto */
+doChassi:{cachimbo:['e_c_vela__cachimbo'],cabo_vela:['e_cabo_vela'],pedal:['r_pedal_cambio','r_paraf_cambio','r_borracha_cambio']},
+/* com o motor inteiro à vista na moto: o miolo que tapa o vão sai, e o que a moto já tem não aparece duas vezes */
+escondeComMotor:['r_miolo'],repetidas:['m_pinhao_saida','m_placa_pinhao','m_placa_pinhao#0','m_placa_pinhao#1'],
+semDono:['r_miolo'],
+/* malhas simples das Carenagens que somem quando chega o 3D detalhado, e a peça a que correspondem */
+casca:{r_rebites_disco:'freios/d_disco',r_pinos_pinca:'freios/d_pinca',r_capa_manete_d:'freios/d_manete',r_rolamento_coluna:'direcao/esferas_cima',r_rolamento_coluna2:'direcao/esferas_baixo',r_motor_tb_tampa1:'motor/tb_tampa',r_motor_tb_paraf_sensores:'motor/tb_sensores',r_motor_tb_paraf_conexao:'motor/tb_conexao'},
+/* A elétrica é a de eletrica/bros160_2015 (lugares do desenho da Honda, fios de verdade). Destas peças fica a das Carenagens, que é a mesma e mais detalhada */
+foraDaEletrica:/^c_(painel|interruptor_ignicao|interruptor_partida|interruptor_motor|interruptor_setas|comutador_farol|interruptor_buzina|farol|seta_|lanterna|luz_placa)/,
+/* e estas das Carenagens somem quando a elétrica chega, porque o lugar certo é o da elétrica */
+saem:/^r_(bateria|caixa_bateria|cinta_bateria|paraf_cinta_bateria|rele_|borracha_rele|fusivel|caixa_fusivel|cabo_positivo|capa_terminal|cabo_partida|cabo_terra|cabo_vela|cachimbo_vela|chicote|bobina|paraf_bobina|modulo|regulador|paraf_regulador|buzina|sensor_inclinacao|interruptor_fio_|interruptor_freio|mola_interruptor)/,
+/* dentro do motor ou do tanque: na moto inteira quem aparece é a casca do motor */
+soEletrica:/^c_(alternador|sensor_|motor_partida|vela$|interruptor_neutro|interruptor_embreagem|interruptor_freio_diant|injetor|iacv|unidade_sensores|bomba_combustivel|diodo)/,
+/* [componente da Elétrica, malhas (das Carenagens, ou da área Elétrica), para onde sai em mm, trocas] */
+eletrica:[
+['Bateria e partida',[
+  ['bateria',['c_bateria*'],[-20,40,-330]],
+  ['rele_partida',['c_rele_partida*'],[-150,120,-260]],
+  ['fusivel_principal',['c_fusivel_principal'],[-190,200,-280],{texto:'Protege o sistema elétrico. O cabo do motor de partida não passa por ele.'}],
+  ['fusiveis',['c_fusivel_secundario*','c_fusivel_painel'],[-60,260,-240],{nome:'Fusíveis secundários (10 A)',texto:'São dois. O 1 protege o painel, as setas, a buzina e a luz de freio. O 2 mantém o relógio e a memória do painel com a chave desligada.',onde:'Na caixa de fusíveis, em cima da bateria, atrás da tampa lateral esquerda'}],
+  ['motor_partida',['c_motor_partida*'],[-40,40,-240]],
+  ['interruptor_partida',['r_interruptor_botao0_d'],[-60,150,160]]]],
+['Carga e ignição',[
+  ['alternador',['c_alternador'],[20,-60,-300]],
+  ['regulador_retificador',['c_regulador_retificador*'],[-200,60,-160]],
+  ['interruptor_ignicao',['r_chave_corpo','r_chave_miolo','r_chave'],[-40,300,0]],
+  ['bobina',['c_bobina*'],[60,160,-200]],
+  ['vela',['c_vela*','cabo_vela'],[180,-20,160],{nome:'Vela, cachimbo e cabo'}]]],
+['Injeção e sensores',[
+  ['ecm',['c_ecm*'],[60,260,-160]],
+  ['injetor',['c_injetor'],[-80,120,-200]],
+  ['iacv',['c_iacv*'],[-120,200,-140]],
+  ['unidade_sensores',['c_unidade_sensores*'],[-150,100,-260]],
+  ['bomba_combustivel',['c_bomba_combustivel*','c_sensor_nivel'],[0,300,0],{nome:'Bomba de combustível e boia',texto:'A bomba manda o combustível com pressão para o bico. A boia presa nela mostra o nível no painel.'}],
+  ['sensor_ckp',['c_sensor_ckp'],[140,20,-280]],
+  ['sensor_eot',['c_sensor_eot'],[60,60,-220]],
+  ['sensor_oxigenio',['c_sensor_oxigenio'],[180,0,-80]],
+  ['sensor_vs',['c_sensor_vs'],[-120,-60,-200]],
+  ['interruptor_neutro',['c_interruptor_neutro'],[-60,-140,-240]],
+  ['sensor_inclinacao',['c_sensor_inclinacao*'],[100,180,60]],
+  ['dlc',['c_dlc'],[-100,330,-160]],
+  ['diodo',['c_diodo'],[-160,260,-120]]]],
+['Luzes e sinais',[
+  ['farol',['farol_lente','farol_refletor','farol_lampada'],[380,20,0]],
+  ['setas',['r_pisca_haste_f_d','r_pisca_fundo_f_d','r_pisca_lente_f_d','r_pisca_lampada_f_d','r_pisca_haste_f_e','r_pisca_fundo_f_e','r_pisca_lente_f_e','r_pisca_lampada_f_e'],[260,-60,0],{nome:'Setas dianteiras',texto:'Uma de cada lado, com lâmpada de 12 V e 10 W.'}],
+  ['setas_tras',['r_pisca_haste_t1','r_pisca_fundo_t1','r_pisca_lente_t1','r_pisca_lampada_t1','r_pisca_haste_t-1','r_pisca_fundo_t-1','r_pisca_lente_t-1','r_pisca_lampada_t-1'],[-260,-60,0],{nome:'Setas traseiras',texto:'Uma de cada lado, com lâmpada de 12 V e 10 W.'}],
+  ['rele_setas',['c_rele_setas'],[-120,320,-200],{onde:'Perto da caixa de fusíveis. Este lugar não está confirmado.'}],
+  ['lanterna',['lanterna_lente','lanterna_fundo'],[-300,40,0]],
+  ['luz_placa',['luz_placa'],[-300,-120,0]],
+  ['buzina',['c_buzina*'],[180,-80,-100]],
+  ['interruptor_freio_diant',['c_interruptor_freio_diant'],[140,60,220]],
+  ['interruptor_freio_tras',['c_interruptor_freio_tras*'],[40,-60,180]]]],
+['Painel e comandos',[
+  ['painel',['r_painel','r_painel_botoes','r_painel_selo','r_visor_painel','r_suporte_painel','r_abas_painel','r_tampas_painel','r_fundo_painel'],[160,230,0]],
+  ['punho_direito',['r_interruptor_d','r_interruptor_botao1_d'],[-60,120,160],{nome:'Interruptor do motor',outros:'corta-corrente, punho direito',texto:'Na posição desligada, corta a energia do módulo, do bico e do botão de partida.',onde:'No punho direito'}],
+  ['punho_esquerdo',['r_interruptor_e','r_interruptor_botao0_e','r_interruptor_botao1_e','r_interruptor_botao2_e'],[-60,120,-160],{nome:'Comandos do punho esquerdo',outros:'chave de luz',texto:'Farol alto e baixo, setas e buzina.',onde:'No guidão, no punho esquerdo'}],
+  ['interruptor_embreagem',['c_interruptor_embreagem'],[140,60,-220]]]],
+['Chicote',[
+  ['chicote',['fios'],[0,0,0],{nome:'Chicote',outros:'chicote principal, fiação',texto:'Leva a energia e os sinais para a moto inteira. Cada fio tem a cor do diagrama da Honda.'}],
+  ['conectores',['x_con_*'],[0,0,0],{nome:'Conectores',outros:'plugues',texto:'Ligam o chicote a cada peça. Mau contato aqui parece defeito da peça.'}],
+  ['terra_motor',['c_terra_motor*'],[-20,-60,-120],{nome:'Terra do motor',texto:'Ponto onde o negativo da bateria prende no motor.'}],
+  ['terra_chassi',['c_terra_chassi*'],[100,200,-160]]]]],
+codigoEletrica:{bateria:'bateria',rele_partida:'rele_partida',ecm:'modulo',bobina:'bobina',regulador_retificador:'regulador',rele_setas:'rele_pisca',sensor_inclinacao:'sensor_inclinacao',interruptor_ignicao:'chave_ignicao',vela:'cachimbo_vela'},
+/* id: o que muda. null = não mostra */
+textos:{
+'chassi/chassi':{texto:'É a peça que leva o número gravado, e a troca precisa ser regularizada no Detran. Nesta moto é cinza chumbo. Em batida de frente, confira o tubo da coluna de direção.'},
+'motor/interruptor_marcha':{nome:'Interruptor de ponto morto',texto:'Avisa que a moto está em ponto morto: acende a luz do painel e libera a partida.'},
+'motor/contato_marcha':{nome:'Contato do interruptor de ponto morto'},
+'motor/pedal':{texto:'O pé esquerdo move o pedal para trocar de marcha.'},
+'motor/tb_corpo':{texto:'Controla quanto ar entra no motor quando você gira o acelerador.'},
+'motor/cachimbo':{texto:'Encaixa na vela e leva a faísca do cabo até ela. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
+'motor/cabo_vela':{texto:'Leva a alta tensão da bobina de ignição até o cachimbo.'},
+'motor/sensor_velocidade':{texto:'Conta a velocidade para o painel.'}
+}
+};

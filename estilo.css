@@ -278,14 +278,14 @@ body[data-tela=injecao] .aviso-fase::before{background:#ff7a1a}
 h2,.inicio h2,.cabeca h2{font-weight:600;font-stretch:112%;letter-spacing:-.015em;text-wrap:balance}
 h3,#entrada .duas strong,.t-capa h3,.d-teste h3,.p-corpo .p-tit{letter-spacing:0;font-stretch:106%;font-weight:600}
 .inicio h2,.cabeca h2,.partes .painel h2:first-child{font-size:var(--t-pagina);line-height:1.1}
-#entrada .duas{grid-template-columns:repeat(4,minmax(0,1fr));flex:1;gap:4px;min-height:440px;max-height:720px}
+#entrada .duas{grid-template-columns:repeat(5,minmax(0,1fr));flex:1;gap:4px;min-height:440px;max-height:720px}
 #entrada .duas a{position:relative;justify-content:flex-end;gap:0;padding:0;border:0;background:var(--palco);overflow:hidden}
 #entrada .duas img{position:absolute;inset:36px 4% 124px;width:92%;height:calc(100% - 160px)}
-#entrada .duas a>span{padding:0 28px 28px}
+#entrada .duas a>span{padding:0 22px 28px}
 #entrada .duas small{min-height:2.7em}
-#entrada .duas strong{font:600 34px/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
+#entrada .duas strong{font:600 clamp(22px,1.9vw,30px)/1.1 var(--titulo);font-stretch:112%;letter-spacing:-.015em}
 #entrada .duas small{font-size:16px}
-@media (min-width:861px) and (max-width:1199px){#entrada .duas{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(300px,1fr);max-height:none}}
+@media (min-width:861px) and (max-width:1199px){#entrada .duas{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(300px,1fr);max-height:none}#entrada .duas a:first-child{grid-column:1/-1}}
 #entrada .duas img,.funcoes img,.cartoes img{transition:scale .25s ease-out}
 #inicio .busca{width:min(400px,100%);height:50px}
 .funcoes button:nth-child(-n+3){grid-column:span 14}
@@ -373,13 +373,13 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
   .grade button{font-size:12.5px}
   .painel .volta{display:none}
   /* uma linha para cada área: o nome à esquerda e a foto à direita */
-  #entrada .duas{flex:none;grid-template-columns:1fr;min-height:0;max-height:none;grid-auto-rows:clamp(119px,calc((100svh - 188px)/4),170px);gap:4px}
+  #entrada .duas{flex:none;grid-template-columns:1fr;min-height:0;max-height:none;grid-auto-rows:clamp(104px,calc((100svh - 192px)/5),170px);gap:4px}
   #entrada .duas a{flex-direction:row;align-items:center;justify-content:flex-start;padding:0}
   #entrada .duas a>span{flex:0 0 46%;padding:0 0 0 18px}
   #entrada .duas strong{font-size:clamp(21px,6.2vw,25px)}
   #entrada .duas small{font-size:14px}
   #entrada .duas img{inset:10px 6px 10px 47%;width:calc(53% - 6px);height:calc(100% - 20px)}
-  #entrada .duas a:nth-child(2) img{left:50%;width:calc(50% - 8px)}
+  #entrada .duas a:nth-child(3) img{left:50%;width:calc(50% - 8px)}
   .funcoes{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 4px;grid-auto-rows:auto}
   .funcoes button,.funcoes button:nth-child(-n+3){grid-column:span 1}
   .funcoes button:nth-child(-n+2) img{flex:none;height:168px;padding:10px}
@@ -421,8 +421,8 @@ button,a,input{transition:background-color .12s,border-color .12s,color .12s,tra
 }
 /* Celular estreito: as quatro áreas cabem na primeira vista */
 @media (max-width:379px){
-  #entrada .duas{grid-auto-rows:clamp(108px,calc((100svh - 188px)/4),170px)}
+  #entrada .duas{grid-auto-rows:clamp(104px,calc((100svh - 192px)/5),170px)}
   #entrada .duas a>span{flex-basis:60%;padding-left:14px}
   #entrada .duas small{min-height:0;font-size:13px;line-height:1.3}
-  #entrada .duas img,#entrada .duas a:nth-child(2) img{left:62%;width:calc(38% - 6px)}
+  #entrada .duas img,#entrada .duas a:nth-child(3) img{left:62%;width:calc(38% - 6px)}
 }
