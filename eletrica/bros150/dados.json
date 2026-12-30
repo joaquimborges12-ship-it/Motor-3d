@@ -284,7 +284,7 @@
   {
    "id": "unidade_sensores",
    "nome": "Unidade de sensores (MAP, TP e IAT)",
-   "onde": "No corpo do acelerador, no lado direito",
+   "onde": "No corpo do acelerador, no lado esquerdo",
    "texto": "São três sensores numa peça só: pressão do ar, posição do acelerador e temperatura do ar.",
    "pinos": [
     "terra",
@@ -293,7 +293,7 @@
     "map",
     "tp"
    ],
-   "fonte": "p. 1-26, 6-6, 6-9 e 6-14"
+   "fonte": "p. 2-2, 6-9, 6-14, 6-40 a 6-42 e 6-50"
   },
   {
    "id": "sensor_eot",
@@ -1390,8 +1390,8 @@
    "id": "con_sensores",
    "nome": "Conector da unidade de sensores, 5 vias",
    "vias": 5,
-   "onde": "No corpo do acelerador, no lado direito",
-   "fonte": "p. 1-26, 6-9, 6-14 e p. 20-4",
+   "onde": "No corpo do acelerador, embaixo, no lado esquerdo",
+   "fonte": "p. 1-26, 6-9, 6-14, 6-40 e p. 20-4",
    "componente": "unidade_sensores",
    "cor": "preto",
    "pinos": [

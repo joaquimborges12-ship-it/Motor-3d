@@ -4,6 +4,7 @@ import {readFileSync} from 'fs';
 import {tubo,cil,torno,placa,caixa,soma,uni} from '../../carenagens/gerador/geo.mjs';
 import {J,LD} from './comum.mjs';
 import {motor} from './fundo150.mjs';
+import {corpoInjecao} from './corpoinj.mjs';
 import {abreMoto,leve} from './pronta.mjs';
 import {abreKit,eixos,leva,Yc,Zc} from './kit.mjs';
 const dados=JSON.parse(readFileSync(new URL('../bros150/dados.json',import.meta.url),'utf8')),Xc=[1,0,0];
@@ -64,12 +65,9 @@ export function eletrica150(){
   ch.no('CR',[684,722,16]);ch.liga('F5','CR',[[699,732,-36],[690,724,-14]]);
   con('con_corpo',[663,706,58],[-1,0,0],{cima:Yc,L:20,h:[691,708,46],c:[637,704,60]});tronco('con_corpo.h','CR');
   con('con_bomba',[617,690,86],[-.6,-.8,0],{cima:Zc,L:20,h:[643,704,78],c:[599,666,84]});ch.liga('con_bomba.h','CR',[[673,692,64]]);
-  add('f_corpo_acelerador','fundido',J(torno([595,640,18],Xc,[[0,0],[27,0],[27,8],[22,12],[22,46],[27,50],[27,58],[0,58]],30),caixa([625,640,48],[44,52,18],3)),36);
-  add('c_unidade_sensores','preto_fosco',J(caixa([625,640,64],[38,44,14],2.5),cil([625,640,70],[625,640,76],11,20)),36);
-  con('con_sensores',[655,634,66],[-1,0,0],{cima:Yc,L:20,h:[677,646,72]});ch.liga('con_sensores.h','CR',[[691,664,66],[695,690,40]]);
-  {const a=[667,650,10],b=[651,614,8],d=uni([16,36,2]);add('c_injetor','preto_fosco',J(torno(b,d,[[0,-8],[5,-8],[5,2],[10,4],[10,24],[8,26],[8,40],[0,40]],20)),36);con('con_injetor',soma(b,d,56),[-16,-36,-2],{cima:Zc,L:18,h:[687,692,12]});tronco('con_injetor.h','CR');
-    ch.liga('con_corpo.c','con_injetor.h',[[623,694,42],[647,688,26],[673,690,16]])}
-  {add('c_iacv','preto_fosco',J(torno([609,662,14],Yc,[[0,0],[14,0],[14,16],[10,18],[10,24],[0,24]],24),caixa([609,664,14],[42,5,18],1.5)),36);con('con_iacv',[634,677,20],[-1,0,0],{cima:Zc,L:18,h:[656,686,28]});ch.liga('con_iacv.h','con_corpo.c',[[654,700,46]])}
+  /* unidade de sensores na esquerda do corpo, com o conector embaixo; tambor do cabo e válvula da marcha lenta na direita (p. 6-40 a 6-42 e 6-50) */
+  corpoInjecao({moto,add,con,m:p=>[p[0]-22,p[1]+5.5,p[2]]});ch.liga('con_sensores.h','F7',[[602,548,-82],[596,584,-97],[592,640,-103]]);
+  ch.liga('con_corpo.c','con_iacv.h');ch.liga('con_iacv.h','con_injetor.h',[[632,715,16]]);
   /* bomba de combustível: fora do tanque, atrás do motor */
   add('c_bomba_combustivel','leitoso',J(torno([510,468,14],Yc,[[0,0],[16,0],[20,4],[20,72],[0,72]],32)),36);add('c_bomba_combustivel__tampa','preto_fosco',J(torno([510,540,14],Yc,[[0,0],[24,0],[24,12],[14,16],[0,16]],32),cil([510,550,14],[510,560,32],5,12)),36);
   add('c_bomba_combustivel__suporte','preto',J(caixa([510,504,36],[34,40,3],1),caixa([510,504,43],[20,12,14],1)),36);
