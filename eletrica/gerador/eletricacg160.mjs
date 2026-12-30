@@ -4,6 +4,7 @@ import {readFileSync} from 'fs';
 import {tubo,cil,torno,placa,caixa,soma,sub,uni} from '../../carenagens/gerador/geo.mjs';
 import {J,LD} from './comum.mjs';
 import {motor} from './fundocg160.mjs';
+import {corpoInjecao} from './corpoinj.mjs';
 import {abreMoto,leve} from './pronta.mjs';
 import {abreKit,eixos,leva,Yc,Zc} from './kit.mjs';
 const Xc=[1,0,0],DA_PECA=/^(interruptor_|comutador_|sensor_(oxigenio|nivel)|bomba_|e_pt_p|luz_placa|lanterna|seta_)/;
@@ -70,11 +71,9 @@ export function eletricacg160(moto,corpo){
   con('con_vs',M([592,506,38]),[0,-1,0],{cima:Xc,L:18,h:[514,494,24]});ch.liga('con_vs.h','CB',[[516,520,-6],[514,546,-44],[504,590,-62],[506,630,-66]]);
   /* ---------- Corpo do acelerador, pelo lado direito da viga ---------- */
   ch.no('CR',[600,722,34]);ch.no('CQ',[570,706,34]);tronco('CR','CQ');ch.liga('CQ','F9',[[552,722,26],[540,724,0],[532,720,-26]]);ch.liga('BO','CR',[[640,734,40]]);tronco('con_bomba.h','CQ');ch.no('CD',M([660,696,40]));ch.liga('CR','CD',[[598,700,44]]);
-  add('f_corpo_acelerador_duto','fundido',torno(M([612,632,18]),Xc,[[24,0],[27,0],[27,8],[25,12],[25,30],[22,34]],30),36);
-  if(ES){add('c_sensor_tp','preto_fosco',J(caixa(M([670,614,45]),[26,26,12],2.5),cil(M([670,614,50]),M([670,614,56]),9,20)),36);con('con_tp',M([668,588,46]),Yc,{cima:Zc,L:18,h:M([656,562,56])});ch.liga('con_tp.h','CD',[[636,572,74],[626,620,76],[632,664,60]].map(M))}
-  else{add('c_unidade_sensores','preto_fosco',J(caixa(M([670,620,46]),[36,40,14],2.5),cil(M([670,622,52]),M([670,622,58]),11,20)),36);con('con_sensores',M([668,586,48]),Yc,{cima:Zc,L:20,h:M([656,560,58])});ch.liga('con_sensores.h','CD',[[636,572,74],[626,620,76],[632,664,60]].map(M));}
-  {const b=M([692,624,8]),d=uni([-10,36,2]);add('c_injetor','preto_fosco',torno(b,d,[[0,-8],[5,-8],[5,2],[10,4],[10,24],[8,26],[8,40],[0,40]],20),36);con('con_injetor',soma(b,d,52),[10,-36,-2],{cima:Zc,L:18,h:M([664,698,20])});tronco('con_injetor.h','CD')}
-  if(!ES){add('c_iacv','preto_fosco',J(torno(M([654,648,22]),Yc,[[0,0],[13,0],[13,14],[9,16],[9,22],[0,22]],24),caixa(M([654,650,22]),[38,5,18],1.5)),36);con('con_iacv',M([650,682,26]),[.1,-1,0],{cima:Zc,L:16,h:M([644,700,28])});tronco('con_iacv.h','CD');}
+  /* unidade de sensores (na Start, só o sensor TP) na esquerda, com o conector embaixo; tambor do cabo e válvula da marcha lenta na direita (p. 2-11 e 7-12) */
+  corpoInjecao({moto:abreMoto('carenagens/bros160-2025.js'),add,con,m:M,move:M,so_tp:ES});ch.liga(ES?'con_tp.h':'con_sensores.h','CB',[[546,500,-72],[528,528,-104],[534,590,-104],[536,636,-92]]);
+  tronco('con_injetor.h','CD');if(!ES)tronco('con_iacv.h','CD');
   /* freio de trás: no quadro, do lado direito, puxado pelo pedal */
   {const a=[500,456,104];ch.no('FT',soma(a,[2,14,-3]));ch.liga('con_freio_tras.c','FT',[[522,556,-40],[514,540,10],[504,524,56],[500,498,86]]);freioTras(a,[492,316,128]);pn('interruptor_freio_tras.entrada',soma(a,[-1.5,0,0]),'FT');pn('interruptor_freio_tras.saida',soma(a,[1.5,0,0]),'FT')}
   /* ================= Debaixo do banco e na rabeta ================= */
