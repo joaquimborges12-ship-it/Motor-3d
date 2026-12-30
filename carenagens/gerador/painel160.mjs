@@ -11,7 +11,7 @@ const raio=l=>{const n=360,r=[];for(let i=0;i<=n;i++){const g=i/n*2*Math.PI,dx=M
 const aneis=(l,sub=4)=>{const A=l.map(([c,h,e=1])=>[raio(c),h,e]);return grade((s,t)=>{const x=s*(A.length-1),i=Math.min(A.length-2,Math.floor(x)),f=x-i,g=t*2*Math.PI,r=mix(A[i][0](t)*A[i][2],A[i+1][0](t)*A[i+1][2],f),H=a=>typeof a==='function'?a(g):a;return [r*Math.cos(g),r*Math.sin(g),mix(H(A[i][1]),H(A[i+1][1]),f)]},(l.length-1)*sub,240)};
 
 /* ---------- 2015 a 2024 ---------- */
-export function painelKre({centro,inclina=-.8,aba='redonda',fundo=0}){
+export function painelKre({centro,inclina=-.8,aba='redonda',fundo=0,semBaixo=false}){ // semBaixo: a chapa de trás para antes da chave
   const P=rampa(centro,inclina),de=naRampa(P),out=[],add=(id,mat,m,a)=>out.push([id,mat,m,a]);
   const borda=contorno(px([[40,190],[60,164],[88,112],[150,80],[230,63],[312,57],[400,63],[490,84],[560,114],[584,158],[606,198],[606,238],[588,306],[562,335],[484,343],[432,386],[402,406],[290,424],[238,424],[112,392],[86,370],[40,222]].map(p=>[...p,1])),4);
   const J1=contorno(px([[134,176],[512,186],[508,293],[140,288]].map(p=>[...p,1])),4),JE=contorno(px([[64,184],[80,178],[112,180],[118,188],[118,286],[108,291],[88,288],[80,276]].map(p=>[...p,1])),4),JD=contorno(px([[534,187],[564,184],[586,190],[582,240],[570,284],[558,292],[534,290]].map(p=>[...p,1])),4);
@@ -34,7 +34,7 @@ export function painelKre({centro,inclina=-.8,aba='redonda',fundo=0}){
     tp.junta(e((aba==='redonda'?torno([107,6,-20],[-.1,0,1],[[13,-3],[13,1.6],[11.5,3],[0,3]],32):placa([[94,16],[118,14],[119,-6],[96,-10]].map(p=>[...p,1]),-24,-17,{ch:1.6,passo:6}))))}
   add('abas_painel','fosco',de(ab),34);add('tampas_painel','preto',de(tp),36);
   /* chapa escura atrás: de cima não se vê o farol nem o para-lama */
-  if(fundo)add('fundo_painel','preto_fosco',de(grade((s,t)=>{const a=mix(-1,1,t),y=mix(-44,fundo,s);return [a*mix(104,86,suave(.5,1,s)),y,-44-10*(1-a*a)-suave(.62,1,s)*8]},14,24).junta(grade((s,t)=>{const a=mix(-1,1,t);return [a*104,-44-10*s*(1-a*a),mix(-44,-14,s)]},3,24))),40);
+  if(fundo)add('fundo_painel','preto_fosco',de(grade((s,t)=>{const a=mix(-1,1,t),y=mix(semBaixo?-24:-44,fundo,s);return [a*mix(104,86,suave(.5,1,s)),y,-44-10*(1-a*a)-suave(.62,1,s)*8]},14,24).junta(semBaixo?new Malha():grade((s,t)=>{const a=mix(-1,1,t);return [a*104,-44-10*s*(1-a*a),mix(-44,-14,s)]},3,24))),40);
   return out}
 
 /* ---------- 2025 em diante: retângulo largo de cantos cortados, numa capa preta que fecha tudo ---------- */

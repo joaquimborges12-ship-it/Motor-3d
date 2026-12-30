@@ -5,7 +5,7 @@
 .busca svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--tinta2);stroke-width:1.8}
 .busca input{flex:1;min-width:0;height:48px;padding:0;border:0;background:none;color:inherit;font:inherit;font-size:16px;outline:0;appearance:none;-webkit-appearance:none}
 .busca input::placeholder{color:var(--tinta2);opacity:1}
-/* uma linha da lista: o nome e, à direita, a seta ou Mostrar */
+/* uma linha da lista: o nome e, à direita, a seta ou Pôr de volta */
 .partes li,.pecas li{display:flex;align-items:center;gap:12px}
 .partes li>a{flex:1;min-width:0}
 .pecas li>button:first-child{flex:1;min-width:0}
@@ -52,3 +52,17 @@
 .ed-form input{display:block;width:100%;min-height:46px;margin-top:4px;padding:8px 12px;border:1px solid var(--linha);background:#fff;color:inherit;font:inherit;font-size:16px;font-weight:400}
 .ed-erro{margin-bottom:10px;color:var(--destaque)}
 .ed-copias{padding-top:6px}.ed-copias p{color:var(--tinta2);font-size:15px}
+/* ---------- Desmontar ---------- */
+.contorno{width:100%;min-height:48px;border:1px solid var(--tinta);background:none;font-weight:600}
+.escolhida{display:grid;gap:10px;justify-items:start}
+.escolhida h3{font-size:21px;line-height:1.25;overflow-wrap:anywhere}
+.escolhida .principal{min-height:48px;padding:0 34px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+.conjunto{min-height:44px;padding:0;border:0;background:none;color:var(--destaque);font-weight:600;text-align:left}
+.conjunto+.conjunto{margin-top:-8px}
+.saiu li{justify-content:space-between;min-height:48px;border-top:1px solid var(--linha)}.saiu span{line-height:1.3}
+#cima{position:absolute;z-index:4;left:20px;top:12px;display:flex;gap:20px;padding:0 10px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6}
+#cima button{min-height:44px;padding:0;border:0;background:none;font-weight:600}
+#pe{position:absolute;z-index:4;left:32px;bottom:18px;display:flex;align-items:center;gap:14px;max-width:calc(100% - 64px)}
+#pe button{flex:none;min-height:46px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
+#pe strong{padding:2px 6px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6;line-height:1.25;overflow-wrap:anywhere}
+@media (max-width:860px){.escolhida .principal{display:none}/* no celular, o Tirar é o do pé do 3D */#cima{left:6px;top:4px;gap:16px}#pe{left:16px;bottom:12px;max-width:calc(100% - 32px)}}

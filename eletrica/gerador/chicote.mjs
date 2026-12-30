@@ -41,7 +41,16 @@ export class Chicote{
       denso.push({id:f.id,raio:raio(f),...amacia(pts,duro)})}
     afasta(denso);this.plano=plano;return Object.fromEntries(denso.map(w=>[w.id,{raio:w.raio,pontos:poda(w.p)}]));
   }
-  capas(folga=1.2,min=4){return this.trechos.filter(x=>x.fios.length>=min).map(x=>({raio:+(Math.max(...x.fios.map(f=>Math.hypot(...x.vaga[f])))+1.1+folga).toFixed(1),pontos:poda(x.linha.map(p=>[...p]))}))}
+  capas(folga=1.2,min=4,max=1e9){return this.trechos.filter(x=>x.fios.length>=min&&x.fios.length<=max).map(x=>({fios:x.fios,raio:+(Math.max(...x.fios.map(f=>Math.hypot(...x.vaga[f])))+1.1+folga).toFixed(1),pontos:poda(x.linha.map(p=>[...p]))}))}
+  /* Capas que entram uma na outra nos nós, para o chicote não parecer cortado */
+  emendadas(folga){return this.capas(folga).map(c=>{const l=c.pontos,n=l.length,k=c.raio*.6,a=soma(l[0],uni(sub(l[0],l[1])),k),b=soma(l[n-1],uni(sub(l[n-1],l[n-2])),k),f=p=>p.map(v=>+v.toFixed(1));return {raio:c.raio,pontos:[f(a),...l,f(b)]}})}
+  /* Luvas pretas: onde não há capa grossa. Ramal de 2 ou 3 fios ganha uma só; o resto do fio ganha a dele, até `nu` mm dos conectores e das pontas */
+  luvas(fios,cons,folga,nu=1){const uma=this.capas(1,2,3),todas=[...this.emendadas(folga),...uma],o=[...uma],nada=[];
+    for(const c of cons)for(const n in c.n){const f=c.pino_(n,-nu-2),g=c.meio(n);nada.push([f,soma(g,sub(g,f))])}
+    const longe=(p,l)=>{let m=1e9;for(let i=1;i<l.length;i++){const d=sub(l[i],l[i-1]),k=dot(sub(p,l[i-1]),d)/(dot(d,d)||1),t=Math.max(0,Math.min(1,k));/* depois da boca da capa o fio já está de fora */if((i===1&&k<0)||(i===l.length-1&&k>1))continue;m=Math.min(m,norma(sub(p,soma(l[i-1],d,t))))}return m};
+    for(const [id,f] of Object.entries(fios)){/* em linha reta entre os pontos do fio, para a luva fazer as mesmas curvas que ele */const q=f.pontos.flatMap((p,i)=>{if(!i)return [p];const a=f.pontos[i-1],k=Math.max(1,Math.round(norma(sub(p,a))/3));return Array.from({length:k},(_,j)=>a.map((v,e)=>mix(v,p[e],(j+1)/k)))}),n=q.length;let r=[];const fecha=()=>{if(r.length>2)o.push({fios:[id],raio:+(f.raio*1.05+.8).toFixed(2),pontos:poda(r,.02)});r=[]};
+      q.forEach((p,i)=>{if(todas.some(c=>longe(p,c.pontos)+f.raio<c.raio*.9)||nada.some(l=>longe(p,l)<2)){if(r.length)r.push(p);fecha();r=[p]}else r.push(p)});fecha()}
+    return o}
 }
 /* Reparte em passos iguais e alisa, sem mexer nas pontas nem nos trechos duros (dentro dos conectores) */
 function amacia(pts,duro){let p=[],d=[];for(let i=0;i<pts.length;i++){if(i){const L=norma(sub(pts[i],pts[i-1])),k=Math.floor(L/5);for(let j=1;j<k;j++){p.push(pts[i-1].map((v,e)=>mix(v,pts[i][e],j/k)));d.push(duro[i]&&duro[i-1]?1:0)}if(L<.3&&!duro[i]&&i<pts.length-1)continue}p.push(pts[i]);d.push(duro[i])}

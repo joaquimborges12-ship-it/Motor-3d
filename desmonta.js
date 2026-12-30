@@ -1,4 +1,4 @@
-/* Tela "Desmontar": tocar em uma peça pinta ela de vermelho e o botão Ocultar tira ela do motor. Vale para cada parafuso.
+/* Tela "Desmontar": tocar em uma peça pinta ela de vermelho e o botão Tirar tira ela do motor. Vale para cada parafuso.
    Usa o espaço das telas a mais de app.js. As cores e tamanhos ficam em desmonta.css. Endereço: #desmontar
    No modelo, muitos parafusos vêm presos na tampa ou juntos em uma peça só. separa() acha cada um pela cor e faz dele uma peça à parte. */
 (window.TELAS_EXTRA=window.TELAS_EXTRA||[]).push({id:'desmontar',cria(app){
@@ -115,14 +115,14 @@ tela.addEventListener('touchend',e=>{if(document.body.dataset.tela==='desmontar'
 const bot=(pai,txt,cl,f)=>{const b=cria('button',pai,txt,cl);b.type='button';b.onclick=f;return b};
 const painel=cria('div',null,null,'desmonta');
 cria('h2',painel,'Desmontar o motor');
-cria('p',painel,'Toque em uma peça ou em um parafuso. A peça fica vermelha e você pode ocultar.');
+cria('p',painel,'Toque em uma peça ou em um parafuso. A peça fica vermelha e você pode tirar.');
 const modo=cria('div',painel,null,'vistas');modo.setAttribute('role','group');modo.setAttribute('aria-label','O que o toque faz');
-const mEsc=bot(modo,'Tocar e escolher','',()=>{direto=false;desenha()}),mDir=bot(modo,'Tocar e ocultar','',()=>{direto=true;sel=null;pinta();desenha()});
+const mEsc=bot(modo,'Tocar e escolher','',()=>{direto=false;desenha()}),mDir=bot(modo,'Tocar e tirar','',()=>{direto=true;sel=null;pinta();desenha()});
 const ficha=cria('div',painel,null,'dz-ficha');ficha.setAttribute('aria-live','polite');
 const listaT=cria('h3',painel,''),lista=cria('ul',painel,null,'dz-lista');
-// Sobre o 3D: a peça escolhida, com o botão de ocultar, e o desfazer sempre à mão.
+// Sobre o 3D: a peça escolhida, com o botão de tirar, e o desfazer sempre à mão.
 const cima=cria('div',palco,null,'dz-cima'),bDes=bot(cima,'Desfazer','',desfaz),bTudo=bot(cima,'Montar tudo','',tudo);
-const barra=cria('div',palco,null,'dz-barra'),bNome=cria('strong',barra),bOc=bot(barra,'Ocultar','principal',()=>sel&&tira([sel]));
+const barra=cria('div',palco,null,'dz-barra'),bNome=cria('strong',barra),bOc=bot(barra,'Tirar','principal',()=>sel&&tira([sel]));
 
 function desenha(){
   mEsc.setAttribute('aria-pressed',!direto);mDir.setAttribute('aria-pressed',direto);cima.hidden=!fora.size;bDes.disabled=!feitos.length;
@@ -130,7 +130,7 @@ function desenha(){
   ficha.textContent='';ficha.hidden=!sel;
   if(sel){const u=sel;cria('h3',ficha,nomeInteiro(u));if(u.x&&!u.de&&u.x.t)cria('p',ficha,u.x.t);
     const j=levaJunto(u).length;if(j)cria('p',ficha,j===1?'O parafuso que ainda está nela sai junto.':`Os ${j} parafusos que ainda estão nela saem juntos.`,'nota');
-    const b=cria('div',ficha,null,'p-botoes');bot(b,'Ocultar','principal',()=>tira([u]));const ig=iguais(u);if(ig.length>1)bot(b,`Ocultar os ${ig.length} parafusos iguais`,'',()=>tira(ig));
+    const b=cria('div',ficha,null,'p-botoes');bot(b,'Tirar','principal',()=>tira([u]));const ig=iguais(u);if(ig.length>1)bot(b,`Tirar os ${ig.length} parafusos iguais`,'',()=>tira(ig));
     if(u.x)bot(b,'Ver a peça','',()=>app.abrePeca(u.x))}
   listaT.textContent=fora.size?`Fora do motor: ${fora.size} de ${U.length}`:'Nenhuma peça fora do motor';lista.textContent='';
   // Uma linha por peça, da última que saiu para a primeira. Parafusos iguais ficam na mesma linha.
