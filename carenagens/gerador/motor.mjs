@@ -19,7 +19,7 @@ export function motor(cx,cy,arquivo='motor-modelo-160.js',mais){
 
 /* ---------- Motor inteiro visto por fora, do modelo da área Motor ----------
    Em vez de uma lista de peças à mão, olha o motor de 60 lados e fica com tudo o que aparece; de cada peça, só os triângulos que se vê (e os vizinhos deles), para o arquivo não pesar.
-   tira: peças que não vão para a moto; so: só estas; injecao: nas Bros, quanto o cabeçote sobe (moto.js), para trocar o corpo do acelerador simples pelo detalhado; mat(id): material da peça, ou nada para o de costume; minimo: quantos pontos a peça precisa ter à vista. */
+   tira: peças que não vão para a moto; so: só estas; injecao: nas Bros, quanto o cabeçote sobe (moto.js), para trocar o corpo do acelerador simples pelo detalhado; mat(id): material da peça, ou nada para o de costume; minimo: quantos pontos a peça precisa ter à vista; versao(peça): diz se a peça entra, nas motos com duas versões no mesmo arquivo (Bros 150: v 'es' e 'ks'). */
 const CARB=/^(carburador|cuba|coletor|corpo_acelerador|tampa_ar|suporte_cabo|braco_embreagem|parafuso_haste)$/,BORR=/^(vela|cachimbo|cabo_vela|isolador|oring|junta|tampao_borracha|medidor_oleo|sensor_tp|injetor|tampa_acelerador|afogador|tampa_carb)/;
 /* corpo do acelerador, bico e sensor de oxigênio das Bros, da tela de injeção do site, no lugar deles no motor (a mesma conta de injecao.js) */
 function pecasDaInjecao(sobe){
@@ -37,9 +37,9 @@ function reparte(pos,nor,idx,max=20){
       while(!(q===3||q===1&&L[0]||q===2&&!L[2])){v=[v[1],v[2],v[0]];L=[L[1],L[2],L[0]]}
       const [a,b,c]=v,x=m(a,b);if(q===1)novo.push(a,x,c,x,b,c);else{const y=m(b,c);if(q===2)novo.push(x,b,y,a,x,y,a,y,c);else{const z=m(c,a);novo.push(a,x,z,x,b,y,z,y,c,x,y,z)}}}
     idx.length=0;for(const i of novo)idx.push(i);if(!mudou)break}}
-export function motorDeFora(cx,cy,arquivo,{tira,so,mat,minimo=900,injecao=null}={}){
+export function motorDeFora(cx,cy,arquivo,{tira,so,mat,minimo=900,injecao=null,versao}={}){
   le(arquivo);
-  const G=pecas.filter(p=>!tira?.test(p.id)&&(!so||so.test(p.id))).map(p=>{const f=formas[p.f],q=abre(f.p,f.v,3,2,Int16Array),n=abre(f.n,f.v,3,1,Int8Array),idx=abre(f.i,f.t,1,f.w,f.w===4?Uint32Array:Uint16Array),m=p.m,pos=new Float32Array(f.v*3),nor=new Float32Array(f.v*3);
+  const G=pecas.filter(p=>(!versao||versao(p))&&!tira?.test(p.id)&&(!so||so.test(p.id))).map(p=>{const f=formas[p.f],q=abre(f.p,f.v,3,2,Int16Array),n=abre(f.n,f.v,3,1,Int8Array),idx=abre(f.i,f.t,1,f.w,f.w===4?Uint32Array:Uint16Array),m=p.m,pos=new Float32Array(f.v*3),nor=new Float32Array(f.v*3);
     for(let k=0;k<f.v;k++){const a=[0,1,2].map(e=>(q[k*3+e]+32767)*f.e+f.m[e]),b=[0,1,2].map(e=>n[k*3+e]/127),A=[0,1,2].map(e=>m[e]*a[0]+m[4+e]*a[1]+m[8+e]*a[2]+m[12+e]),B=[0,1,2].map(e=>m[e]*b[0]+m[4+e]*b[1]+m[8+e]*b[2]);
       pos.set([-A[1],A[2],-A[0]],k*3);nor.set([-B[1],B[2],-B[0]],k*3)}
     return {id:p.id,pos,nor,idx,visto:new Uint8Array(idx.length/3),pontos:0}});
