@@ -1,6 +1,6 @@
 {
  "moto": "Bros 160 ESDD sem freio combinado, de 2015 a 2017",
- "aviso_anos": "De 2018 em diante a ESDD tem CBS, e a pinça e as pastilhas da frente são outras. Para saber, conte as mangueiras que chegam na pinça da frente: uma é sem CBS, duas é com CBS. Confira sempre no balcão.",
+ "aviso_anos": "De 2018 em diante a ESDD tem CBS, e a pinça e as pastilhas da frente são outras. Para saber, conte as mangueiras que chegam na pinça da frente: uma é sem CBS, duas é com CBS. Moto fabricada no fim de 2017 já pode ser linha 2018. Confira sempre no balcão.",
  "partes": [
   {
    "id": "freio_dianteiro",
@@ -1486,7 +1486,7 @@
      "dado": "428, 128 elos",
      "medida": "Passo 428; folga de 20 a 30 mm",
      "limite": "Não rode com folga acima de 60 mm",
-     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 64. Número de elos: Manual de serviços Honda NXR 160 Bros CBS/ABS 2025, página 1-10. Valor do manual de 2025; confira o do ano da moto.",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 64. Número de elos: Manual do proprietário Honda NXR 160 Bros 2018, página 111. Valor do manual de 2018; confira o do ano da moto.",
      "texto": "Leva a força do motor para a roda. Lubrifique a cada 1.000 km.",
      "codigo": "H0640-KRE-G00 (kit)"
     },
@@ -1521,7 +1521,7 @@
      "qtd": 1,
      "dado": "16 dentes",
      "medida": "16 dentes",
-     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-6. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2018, página 111. Valor do manual de 2018; confira o do ano da moto.",
      "limite": "Dente gasto ou quebrado",
      "texto": "Gira no eixo do câmbio e puxa a corrente. A coroa dá uma volta a cada três do pinhão.",
      "codigo": "H0640-KRE-G00 (kit)"
@@ -1573,7 +1573,7 @@
      "qtd": 1,
      "dado": "48 dentes",
      "medida": "48 dentes; relação final 3,000",
-     "fonte": "Suplemento Honda NXR160 Bros ESDD 2018 a 2019, página 22-6. Valor do suplemento de 2018 a 2019; confira o do ano da moto.",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2018, página 111. Valor do manual de 2018; confira o do ano da moto.",
      "limite": "Dente gasto ou quebrado",
      "texto": "Presa no cubo da roda de trás. Troque sempre junto com a corrente e o pinhão.",
      "codigo": "H0640-KRE-G00 (kit)"
@@ -1672,7 +1672,7 @@
      "ordem": 4,
      "qtd": 1,
      "limite": "Ranhura de limite",
-     "fonte": "Manual do proprietário Honda NXR 160 Bros 2020, página 67",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2018, página 70",
      "texto": "A corrente raspa nele, e não na balança. Gastou até a ranhura, troque."
     },
     {

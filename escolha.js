@@ -1,6 +1,6 @@
 /* A escolha de moto em dois passos, em Freios e rodas e na Elétrica: primeiro a linha (CG, Bros, Pop, Biz), depois o modelo, nas abas, e o período. Usada na tela "Qual é a moto?" e na janela Trocar moto.
-   lista = as motos já em ordem; modelo(m) = a aba; versao(m) = o texto do toque quando motos com anos em comum dividem o quadro; detalhe(m) = a linha embaixo dos anos quando o quadro é de uma moto só; endereco(m) e foto(m); titulo = o h2, que muda com o passo; escolha = o endereço do passo 1, ao qual se junta &linha=bros; area = onde fica guardada a última aba usada; atual = a moto aberta, só na janela, que não mexe no histórico. */
-window.escolhaPorModelo=(caixa,{lista,modelo=m=>m.nome,versao=()=>'',detalhe=()=>'',endereco,foto,titulo,escolha,area,atual})=>{
+   lista = as motos já em ordem; modelo(m) = a aba; versao(m) = o texto do toque quando motos com anos em comum dividem o quadro; detalhe(m) = a linha embaixo dos anos quando o quadro é de uma moto só; junto(m) = o mesmo, quando ele é de várias; endereco(m) e foto(m); titulo = o h2, que muda com o passo; escolha = o endereço do passo 1, ao qual se junta &linha=bros; area = onde fica guardada a última aba usada; atual = a moto aberta, só na janela, que não mexe no histórico. */
+window.escolhaPorModelo=(caixa,{lista,modelo=m=>m.nome,versao=()=>'',detalhe=()=>'',junto=()=>'',endereco,foto,titulo,escolha,area,atual})=>{
   const cria=(tag,pai,texto,classe)=>{const e=document.createElement(tag);if(texto)e.textContent=texto;if(classe)e.className=classe;pai.append(e);return e};
   const linhaDe=m=>m.nome.split(' ')[0],faixa=m=>{const a=m.anos.match(/\d{4}/g).map(Number);return [a[0],a[a.length-1]]},anos=(i,f)=>i===f?String(i):i+(f-i===1?' e ':' a ')+f;
   const linhas=new Map();for(const m of lista){const l=linhaDe(m),n=modelo(m);if(!linhas.has(l))linhas.set(l,new Map());const g=linhas.get(l);if(!g.has(n))g.set(n,[]);g.get(n).push(m)}
@@ -26,7 +26,7 @@ window.escolhaPorModelo=(caixa,{lista,modelo=m=>m.nome,versao=()=>'',detalhe=()=
     const mostra=n=>{periodos.replaceChildren();for(const b of abas?.children||[])b.setAttribute('aria-pressed',b.modelo===n);
       for(const c of quadros(abas?g.get(n):todas(l))){const [m]=c.motos,um=c.motos.length===1,e=cria(um?'a':'div',periodos,null,'periodo');retrato(e,m);const d=cria('div',e,null,'dizeres');cria('strong',d,anos(c.i,c.f));
         if(um){e.href=endereco(m);const t=detalhe(m);if(t)cria('small',d,t);if(m===atual){e.setAttribute('aria-current','true');cria('small',d,'Aberta agora','aberta')}}
-        else for(const m of c.motos){const b=cria('a',d,null,'uma-versao'),s=cria('span',b,versao(m)),[i,f]=faixa(m);b.href=endereco(m);if(i!==c.i||f!==c.f)cria('small',s,anos(i,f));if(m===atual){b.setAttribute('aria-current','true');cria('small',s,'Aberta agora','aberta')}}}};
+        else{const t=junto(m);if(t)cria('small',d,t);for(const m of c.motos){const b=cria('a',d,null,'uma-versao'),s=cria('span',b,versao(m)),[i,f]=faixa(m);b.href=endereco(m);if(i!==c.i||f!==c.f)cria('small',s,anos(i,f));if(m===atual){b.setAttribute('aria-current','true');cria('small',s,'Aberta agora','aberta')}}}}};
     if(abas){abas.setAttribute('role','group');abas.setAttribute('aria-label','Modelo');for(const n of nomes){const b=cria('button',abas,n.slice(l.length+1));b.type='button';b.modelo=n;b.onclick=()=>{guarda(l,n);mostra(n)}}}
     mostra(abaDe(l))};
   const desenha=l=>l?passo2(l):passo1(),foca=()=>{titulo.tabIndex=-1;titulo.focus({preventScroll:true});for(let e=caixa;e;e=e.parentElement)e.scrollTop=0};

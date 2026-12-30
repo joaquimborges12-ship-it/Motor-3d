@@ -29,14 +29,15 @@ window.MOTOS_FREIOS=[
   {id:'pop110-2016',nome:'Pop 110i',anos:'2016 a 2025',carenagem:'pop110-2016',v:'f256f4b9',vp:'d7e17693'},
   {id:'pop100-2013',nome:'Pop 100',anos:'2013 a 2015',carenagem:'pop100-2013',v:'285ef0a4',vp:'c12a6143'},
   {id:'pop100-2007',nome:'Pop 100',anos:'2007 a 2012',carenagem:'pop100-2007',v:'cd4d3b8e',vp:'62228012'},
-  {id:'bros150-2003',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2003 a 2008',carenagem:'bros150-2003',v:'2d6c1f52',vp:'2d881afd',vm:'6ed1ac09'},
+  {id:'bros150-2003',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2003 a 2008',carenagem:'bros150-2003',v:'2d6c1f52',vp:'c320e7de',vm:'6ed1ac09'},
   {id:'bros150-2003-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2006 a 2008',carenagem:'bros150-2003',v:'9f8808ff',vp:'18718929'},
   {id:'bros150-2009',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2009 a 2012',carenagem:'bros150-2009',v:'36612886',vp:'c7bf8fba',vm:'aec30351'},
   {id:'bros150-2009-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2009 a 2012',carenagem:'bros150-2009',v:'e9c006ec',vp:'8fcb9e43'},
   {id:'bros150-2013',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2013 e 2014',carenagem:'bros150-2013',v:'cdbdd0c0',vp:'feabf22a',vm:'67116c02'},
   {id:'bros150-2013-es',nome:'Bros 150',versao:'ES',frente:'tambor',anos:'2013 e 2014',carenagem:'bros150-2013',v:'26e7fea7',vp:'cf648df9'},
-  {id:'bros160-2015-semcbs',nome:'Bros 160',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',previa:1,v:'42db58cf',vp:'0dad16a0',vm:'13445d03'},
-  {id:'bros160',nome:'Bros 160',anos:'2015 a 2021',carenagem:'bros160-2015',v:'0f3cffda',vp:'bcccdf95',vm:'f513afc3'}];
+  {id:'bros160-2015-semcbs',nome:'Bros 160',versao:'ESDD',tras:'disco',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',v:'42db58cf',vp:'d8768ed1',vm:'13445d03'},
+  {id:'bros160-2015-esd',nome:'Bros 160',versao:'ESD',tras:'tambor',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',v:'51e4d4e3',vp:'831a0ff6',vm:'fcaa9746'},
+  {id:'bros160',nome:'Bros 160',diz:'Com freio combinado',anos:'2018 a 2024',carenagem:'bros160-2015',mais:'2022 a 2024',v:'0f3cffda',vp:'4ef65fd1',vm:'f513afc3'}];
 /* a que ainda está em conferência só abre no computador de quem programa */
 if(location.hostname!=='localhost')MOTOS_FREIOS=MOTOS_FREIOS.filter(m=>!m.previa);
 /* A mesma ordem das Carenagens: linha (CG, Bros, Pop, Biz), cilindrada, versão e, dentro do modelo, do ano mais antigo ao mais novo. Moto nova entra sozinha no lugar */
@@ -45,8 +46,8 @@ window.freiosEmOrdem=()=>{const LINHAS=['CG','Bros','Pop','Biz'],VERSOES=['Titan
   return MOTOS_FREIOS.map(m=>[chave(m),m]).sort(([a],[b])=>{const i=a.findIndex((v,k)=>v!==b[k]);return i<0?0:a[i]-b[i]}).map(([,m])=>m)};
 /* versao = quando duas motos têm o mesmo nome e os mesmos anos, e muda o freio */
 /* frente = o freio da frente, dito no quadro quando duas motos do mesmo modelo têm anos em comum */
-/* diz = o que distingue a moto das outras do mesmo modelo, embaixo dos anos; mais = anos que a moto da área Carenagens não tem, para o orçamento aceitar */
+/* tras = o freio de trás, quando é ele que muda; diz = o que distingue a moto das outras do mesmo modelo, embaixo dos anos; mais = anos que a moto da área Carenagens não tem, para o orçamento aceitar */
 window.nomeDosFreios=m=>m.nome+(m.versao?' '+m.versao:'');
 /* A escolha em dois passos (../escolha.js), na escolha da área e na janela Trocar moto. A foto sai de ferramentas/foto.mjs. raiz = caminho até a pasta freios; titulo = o h2 que muda com o passo; atual = a moto aberta */
 window.cartoesDosFreios=(caixa,{raiz='',titulo,atual}={})=>escolhaPorModelo(caixa,{lista:freiosEmOrdem(),area:'freios',titulo,atual,escolha:(atual?'../':'')+'index.html?area=freios',
-  versao:m=>(m.versao==='+'?m.nome.split(' ')[0]+' +':m.versao)+(m.frente?', '+m.frente+' na frente':''),detalhe:m=>/^Pop /.test(m.nome)?m.nome:m.diz||'',endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'});
+  versao:m=>(m.versao==='+'?m.nome.split(' ')[0]+' +':m.versao)+(m.frente?', '+m.frente+' na frente':'')+(m.tras?', '+m.tras+' atrás':''),junto:m=>m.diz||'',detalhe:m=>/^Pop /.test(m.nome)?m.nome:m.diz||'',endereco:m=>raiz+'index.html?moto='+m.id,foto:m=>raiz+'fotos/'+m.id+'.webp'});
