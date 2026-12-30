@@ -41,6 +41,9 @@ export function baixo160(){
     cil([128,790,-76],[128,790,76],8,16));
   /* suporte do cilindro mestre de trás e do chicote */
   q.push(placa(contorno([[421,436],[486,446],[508,436],[508,374],[482,365],[421,365]],4),97.8,100,{ch:.6}));
+  /* barra da borracha de trás do tanque, presa na travessa, embaixo da ponta do tanque (lugar do suplemento; suporte estimado) */
+  for(const s of LD)q.push(placa(contorno([[590,726],[578,729],[526,724],[514,723],[513,711],[526,711],[580,718]],4),s>0?22.4:-25,s>0?25:-22.4,{ch:.4}));
+  q.push(cil([520,717,-25],[520,717,25],6.2,20));
   add('chassi','preto_brilho',J(...q),40);
 
   /* Placas e parafusos que seguram o motor. O motor é parte do chassi: sem ele o quadro torce */
@@ -55,7 +58,7 @@ export function baixo160(){
   {const p=g(1043,970,60);add('paraf_motor_baixo','zinco',passa(p[0],p[1],64,6.5))}
   add('paraf_motor_tras','zinco',J(passa(556,494,78,8),passa(526,516,78,8)));
   add('borracha_tanque_frente','borracha',J(...LD.map(s=>placa(contorno([[912,914],[880,898],[884,886],[918,902],[922,912]],3),s>0?18:-30,s>0?30:-18,{ch:3}))));
-  add('borracha_tanque_tras','borracha',J(torno([668,782,0],uni([-.45,.9,0]),[[0,0],[14,0],[16,3],[16,10],[12,13],[0,13]],28)));
+  add('borracha_tanque_tras','borracha',J(torno([520,717,-22],Zd,[[6.4,0],[9.6,0],[10.6,1],[10.6,43],[9.6,44],[6.4,44]],32)));
   add('guia_cabo_embreagem','zinco',J(tubo([[944,700,-19],[948,704,-34],[956,716,-38],[964,712,-34],[962,702,-27]],2.4,{lados:10}),parafuso([944,700,-17],[0,0,-1],5,4)));
   /* Trava de capacete */
   add('porta_capacete','zinco',J(caixa([214,622,-96],[34,20,16],3),torno([208,622,-104],[0,0,-1],[[10,-2],[10,6],[9,7.5],[5,7.5],[4.6,5.5],[0,5.5]],28),tubo([[230,626,-98],[243,622,-98],[246,604,-98],[236,594,-98],[222,597,-98]],3.6,{lados:12}),caixa([208,622,-111],[7,1.4,1],.2)));
