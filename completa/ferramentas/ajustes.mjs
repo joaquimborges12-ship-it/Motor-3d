@@ -113,7 +113,7 @@ eletrica:[
   ['farol',['farol_lente','farol_refletor','farol_lampada'],[380,20,0]],
   ['setas',['r_pisca_haste_f_d','r_pisca_fundo_f_d','r_pisca_lente_f_d','r_pisca_lampada_f_d','r_pisca_haste_f_e','r_pisca_fundo_f_e','r_pisca_lente_f_e','r_pisca_lampada_f_e'],[260,-60,0],{nome:'Setas dianteiras',texto:'Uma de cada lado, com lâmpada de 12 V e 10 W.'}],
   ['setas_tras',['r_pisca_haste_t1','r_pisca_fundo_t1','r_pisca_lente_t1','r_pisca_lampada_t1','r_pisca_haste_t-1','r_pisca_fundo_t-1','r_pisca_lente_t-1','r_pisca_lampada_t-1'],[-260,-60,0],{nome:'Setas traseiras',texto:'Uma de cada lado, com lâmpada de 12 V e 10 W.'}],
-  ['rele_setas',['c_rele_setas'],[-120,320,-200],{onde:'Perto da caixa de fusíveis. Este lugar não está confirmado.'}],
+  ['rele_setas',['c_rele_setas*'],[-120,320,-200],{onde:'Perto da caixa de fusíveis. Este lugar não está confirmado.'}],
   ['lanterna',['lanterna_lente','lanterna_fundo'],[-300,40,0]],
   ['luz_placa',['luz_placa'],[-300,-120,0]],
   ['buzina',['c_buzina*'],[180,-80,-100]],

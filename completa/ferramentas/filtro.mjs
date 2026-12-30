@@ -26,12 +26,12 @@ const orelha=(x,y0,y1,z,r=7)=>cil([x,y0,z],[x,y1,z],r,20);
 /* ---------- caixa de baixo: rasa na frente, por cima do amortecedor, e funda atrás, do lado direito ---------- */
 const C0=planta([[342,-4,10],[494,-4,10],[494,48,16],[468,61,20],[342,61,10]]),C1=planta([[344,-2,10],[490,-2,10],[490,46,16],[464,59,20],[344,59,10]]),C2=planta([[345,-1,10],[424,-1,10],[424,50,12],[414,58,12],[345,58,10]]),C3=planta([[347,2,12],[404,2,12],[404,46,12],[394,56,12],[347,56,12]]);
 /* os cinco parafusos que juntam as duas partes, por fora da parede; e o que prende a caixa no quadro */
-const JUNTA=[[504,-20],[504,34],[448,67.5],[372,67.5],[430,-39.5]],QUADRO=[300,748,-52];
+const JUNTA=[[504,6],[504,38],[448,67.5],[372,67.5],[352,-9.5]],QUADRO=[300,748,-52];
 {const m=cuba([[714,C0],[700,para(C0,.6)],[662,C1],[658,para(C1,3)],[656,C2],[650,para(C2,.5)],[596,C3],[592,para(C3,4)]]);
  m.junta(anel(para(C0,-4),para(C0,1),709,714));
  for(const x of [358,376,394])m.junta(tubo([[x,700,60.2],[x,650,59]],1.6,{lados:8}));for(const x of [424,448])m.junta(tubo([[x,704,60.5],[x,664,59]],1.6,{lados:8}));
  for(const y of [678,694])m.junta(tubo([[347,y,61],[458,y,60.6]],1.4,{lados:8}));
- for(const [x,z] of JUNTA){m.junta(orelha(x,703,714.5,z,4.8));m.junta(caixa([x>500?x-6:x,709,z>60?z-5:z<-30?z+17:z],[x>500?12:9,7,z>60?10:z<-30?36:9],1))}
+ for(const [x,z] of JUNTA){m.junta(orelha(x,703,714.5,z,4.8));m.junta(caixa([x>500?x-6:x,709,z>60?z-5:z<0?z+4:z],[x>500?12:9,7,z>60?10:z<0?9:9],1))}
  m.junta(torno([408,611,52],uni([1,-.04,.0]),[[17,-8],[17,6],[21,6],[21,9],[17,9],[17,16]],36));// bocal da mangueira
  poe('q_caixa','preto_fosco',m)}
 /* mangueirinha do dreno, com o tampão */
@@ -39,12 +39,12 @@ poe('q_dreno','borracha',tubo([[364,594,40],[363,580,42],[360,560,45],[357,540,4
 poe('q_dreno_presilha','zinco',torno([363.6,583,41.4],[0,1,-.1],[[5.2,-3],[6.6,-3],[6.6,3],[5.2,3]],24));
 
 /* ---------- parte de cima: a moldura onde o filtro assenta e, encostada na parede de trás, a bandeja ---------- */
-const S0=planta([[340,-33,10],[400,-35,16],[498,-36,14],[498,50,16],[470,64,20],[340,64,10]]),janela=planta([[376,-20,8],[419,-20,2],[462,-20,8],[462,48,8],[419,48,2],[376,48,8]]);
+const S0=planta([[340,-31,10],[400,-31.5,16],[498,-32,14],[498,50,16],[470,64,20],[340,64,10]]),janela=planta([[376,-17,8],[419,-17,2],[462,-17,8],[462,48,8],[419,48,2],[376,48,8]]);
 /* a janela tem de casar com o contorno de fora: mesmo número de pontos, começando do mesmo canto */
 {const m=anel(S0,janela,715,719);m.junta(anel(S0,para(S0,2.4),719,741)).junta(anel(para(janela,-4),para(janela,-1.5),719,723)).junta(anel(janela,para(janela,2.4),706,715));
- for(const [x,z] of [[347,-27],[490,-29],[488,45],[347,57]])m.junta(orelha(x,719,741,z,5));
- for(const [x,z] of JUNTA)m.junta(orelha(x,715,719.5,z,4.8)).junta(caixa([x>500?x-4:x,717,z>60?z-3:z<-30?z+3:z],[x>500?8:9,4,z>60?6:z<-30?6:9],1));
- const B0=planta([[276,-32,10],[341,-32,8],[341,63,8],[276,63,10]]),B1=planta([[283,-28,10],[340,-28,8],[340,59,8],[283,59,10]]);
+ for(const [x,z] of [[347,-25],[490,-25.5],[488,45],[347,57]])m.junta(orelha(x,719,741,z,5));
+ for(const [x,z] of JUNTA){m.junta(orelha(x,715,719.5,z,4.8));if(z>0)m.junta(caixa([x>500?x-4:x,717,z>60?z-3:z],[x>500?8:9,4,z>60?6:9],1))}
+ const B0=planta([[276,-31,10],[341,-31,8],[341,63,8],[276,63,10]]),B1=planta([[283,-28,10],[340,-28,8],[340,59,8],[283,59,10]]);
  m.junta(cuba([[740,B0],[707,B1],[704,para(B1,4)]])).junta(anel(para(B0,-3),para(B0,1),737.5,740));
  /* nervuras da bandeja e a lingueta que vai ao quadro */
  for(const z of [0,31])m.junta(caixa([310,709,z],[46,3,2],.4));
@@ -58,18 +58,18 @@ const S0=planta([[340,-33,10],[400,-35,16],[498,-36,14],[498,50,16],[470,64,20],
 {const m=new Malha();for(let i=0;i<9;i++)m.junta(cil([379+i*10,709,-19],[379+i*10,709,47],.7,5));for(let i=0;i<7;i++)m.junta(cil([377,709.6,-13+i*9],[461,709.6,-13+i*9],.7,5));poe('q_tela','aco_escuro',m)}
 
 /* ---------- elemento: quase quadrado (1,17 para 1, foto do 17211-KWG-B00), papel sanfonado com a borracha em volta. A moldura de quatro orelhas é outra peça ---------- */
-const E0=planta([[370,-28,8],[419,-28,2],[468,-28,8],[468,56,8],[419,56,2],[370,56,8]]);
-{const n=26;poe('q_papel','papel_filtro',grade((s,t)=>{const k=s*n*2,i=Math.floor(k),f=k-i,y=(i%2?1-f:f);return [mix(376,462,s),mix(728,743,Math.min(1,Math.max(0,y*1.12-.06))),mix(-22,50,t)]},n*4,2).junta(grade((s,t)=>[mix(376,462,s),727,mix(-22,50,t)],1,1)),20)}
+const E0=planta([[371,-25,8],[419,-25,2],[467,-25,8],[467,57,8],[419,57,2],[371,57,8]]);
+{const n=26;poe('q_papel','papel_filtro',grade((s,t)=>{const k=s*n*2,i=Math.floor(k),f=k-i,y=(i%2?1-f:f);return [mix(376,462,s),mix(728,743,Math.min(1,Math.max(0,y*1.12-.06))),mix(-19,51,t)]},n*4,2).junta(grade((s,t)=>[mix(376,462,s),727,mix(-19,51,t)],1,1)),20)}
 {const m=anel(para(E0,-.5),para(E0,7.5),723.4,731).junta(anel(para(E0,4),para(E0,7.5),731,743.5));poe('q_vedacao','vedacao_laranja',m)}
 poe('q_moldura','preto',anel(para(E0,-1.5),para(E0,7),731.4,735).junta(anel(para(E0,1.5),para(E0,4.2),735,745)));
-{const m=new Malha();for(const [x,z] of [[362,-16],[477,-16],[477,40],[362,40]])m.junta(orelha(x,731,735,z,6)).junta(caixa([x+(x<400?5:-5),733,z],[11,4,11],1)).junta(cil([x,719,z],[x,731,z],4,16));poe('q_moldura_orelhas','preto',m)}
-{const m=new Malha();for(const [x,z] of [[362,-16],[477,-16],[477,40],[362,40]])m.junta(phillips([x,735,z],[0,1,0],3.6));poe('q_paraf_elemento','zinco',m)}
+{const m=new Malha();for(const [x,z] of [[363,-12],[475,-12],[475,40],[363,40]])m.junta(orelha(x,731,735,z,6)).junta(caixa([x+(x<400?5:-5),733,z],[11,4,11],1)).junta(cil([x,719,z],[x,731,z],4,16));poe('q_moldura_orelhas','preto',m)}
+{const m=new Malha();for(const [x,z] of [[363,-12],[475,-12],[475,40],[363,40]])m.junta(phillips([x,735,z],[0,1,0],3.6));poe('q_paraf_elemento','zinco',m)}
 
 /* ---------- tampa: a borda acompanha o suporte, com um ombro baixo na frente e à direita e a parte alta atrás ---------- */
 const T0=para(S0,-1.5),T1=para(S0,3),T2=para(S0,7),A0=planta([[350,-24,12],[400,-26,14],[474,-22,20],[482,12,16],[450,44,26],[350,46,12]]),A1=planta([[356,-20,12],[400,-22,14],[462,-18,20],[468,10,16],[442,36,26],[356,40,12]]),A2=planta([[362,-14,12],[400,-17,14],[452,-13,18],[456,8,14],[434,29,22],[362,33,12]]);
 {const fora=[[741.5,T0],[745,T0],[746.5,para(S0,.5)],[755,T1],[759,para(S0,4.5)],[761,T2],[763,para(S0,9.5)],[768,A0],[796,A1],[803,para(A1,2)],[806,A2]],m=pele(fora,{fim:true,vira:true}).junta(pele(fora.map(([y,P])=>[y-2.4,para(P,2.4)]),{fim:true})).junta(pele([[741.5,T0],[739.1,para(T0,2.4)]]));
- for(const [x,z] of [[345,-28],[494,-30],[492,46],[345,59]])m.junta(orelha(x,741.5,747,z,6.5));poe('q_tampa','preto',m)}
-{const m=new Malha();for(const [x,z] of [[345,-28],[494,-30],[492,46],[345,59]])m.junta(phillips([x,747,z],[0,1,0],4));poe('q_paraf_tampa','zinco',m)}
+ for(const [x,z] of [[345,-26],[494,-26.5],[492,46],[345,59]])m.junta(orelha(x,741.5,747,z,6.5));poe('q_tampa','preto',m)}
+{const m=new Malha();for(const [x,z] of [[345,-26],[494,-26.5],[492,46],[345,59]])m.junta(phillips([x,747,z],[0,1,0],4));poe('q_paraf_tampa','zinco',m)}
 
 /* ---------- entrada dupla: dois tubos com nervuras, saindo da parte alta para trás ---------- */
 {const m=new Malha();for(const z of [-7,25]){const l=[[374,783,z],[352,787,z],[328,797,z],[302,806,z],[278,810,z]];m.junta(tubo(l,s=>s>.93?mix(15,18.5,(s-.93)/.07):15,{lados:28,passo:5,fecha:true})).junta(tubo(l,s=>s>.93?mix(12.6,17,(s-.93)/.07):12.6,{lados:28,passo:5,fecha:true}));
