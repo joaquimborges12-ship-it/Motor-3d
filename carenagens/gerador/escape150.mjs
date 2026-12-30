@@ -16,8 +16,12 @@ export function meiaCana(q,folga,abre,esp=1.8){
   const n=q.length-1,P=(s,t,k)=>{const o=q[Math.round(s*n)],[a,b]=abre(s),g=mix(a,b,t);return em(o,g,o.r+folga(s,g)+k)},m=J(grade((s,t)=>P(s,t,esp),n,36),grade((s,t)=>P(s,t,0),n,36));
   for(const t of [0,1])m.junta(grade((s,k)=>P(s,t,k*esp),n,1));for(const s of [0,1])m.junta(grade((t,k)=>P(s,t,k*esp),36,1));return m;
 }
-/* A curva sai da frente do cabeçote, passa ao lado do cilindro, entra por dentro do tubo do quadro e sobe até o silencioso */
-export const CURVA=[[871,581,0,15.5],[886,580,2,15.5],[902,573,18,15.5],[909,560,42,15.5],[906,548,70,15.5],[892,541,94,15.5],[868,541,110,15.5],[843,545,117,15.5],[776,556,119,15.5],[722,568,117,15.5],[675,575,111,15.5],[637,570,101,15.5],[604,553,86,15.5],[575,534,70,16],[545,526,60,17],[486,528,58,17.5],[417,542,62,18]];
+/* Saída do cabeçote, medida no motor: centro da junta, para onde ela olha (15 graus para baixo) e os dois prisioneiros [altura, lado]. S(n,y,z): n para fora do motor */
+const SO=[853,532.7,0],SD=[Math.cos(Math.PI/12),-Math.sin(Math.PI/12),0],PRIS=[[14.55,19.95],[-7.96,-21.05]],S=(n,y=0,z=0)=>[SO[0]+SD[0]*n-SD[1]*y,SO[1]+SD[1]*n+SD[0]*y,z];
+/* meia volta por fora de um prisioneiro, em (z, y) */
+const orelha=([y,z],r=8.6)=>{const g=Math.atan2(y,z);return [-1.45,-.8,0,.8,1.45].map(k=>[z+r*Math.cos(g+k),y+r*Math.sin(g+k)])};
+/* A curva sai do cabeçote, desvia do tubo da frente do quadro, passa ao lado do cilindro, entra por dentro do quadro e sobe até o silencioso */
+export const CURVA=[[...S(1.4),14],[859.5,530.2,3,14],[862,527.7,11,13.6],[867.5,525,21.5,13.7],[876.5,522.5,32.5,14.2],[887,521.5,43,14.6],[896,524,57,15],[899,529,72,15.4],[895,534,88,15.5],[884,538,101,15.5],[868,541,110,15.5],[843,545,117,15.5],[776,556,119,15.5],[722,568,117,15.5],[675,575,111,15.5],[637,570,101,15.5],[604,553,86,15.5],[575,534,70,16],[545,526,60,17],[486,528,58,17.5],[417,542,62,18]];
 /* modelo '2003': silencioso mais baixo e mais fino atrás, protetor curto e a chapinha de dois parafusos na curva */
 export function escape150({protetor='escudo',modelo='2009'}={}){
   const v03=modelo==='2003';
@@ -63,11 +67,14 @@ export function escape150({protetor='escudo',modelo='2009'}={}){
     add('protetor_escape',protetor,painel({borda,furos:[[[171.3,227.6,1],[174.6,230.6],[178.6,238],[183.4,254.6,1],[178.2,246.5],[174.2,237.5]],circulo(213.7,273.7,2.5,20)],P,h:2.1,dobra:.9,mm:2.73,aba:3,linhas:[[quina,2.6],[fio([A[0]-.26-.4,A[1]+.54-.2],[B[0]-.26,B[1]+.54],44),1.7]]}),32);
     const w=P(213.7,273.7);add('paraf_protetor','zinco',J(allen([w[0],w[1],w[2]-2],Zd,6.4),anel([w[0],w[1],w[2]-4],Zd,5,8.6,-1,1.4,.4,30)))}
   /* ---------- Curva, flange e junção com o silencioso ---------- */
-  {const q=trilho(CURVA,6),m=varre(q,36),f=CURVA[0],fl=contorno([[-34,0],[-28,-9],[-16,-17],[0,-21],[16,-17],[28,-9],[34,0],[28,9],[16,17],[0,21],[-16,17],[-28,9]],3);
-    m.junta(chapa(fl,[circulo(0,0,15.5,36),circulo(-26,0,4,14),circulo(26,0,4,14)],-3.5,3.5).move(p=>[f[0]+6+p[2],f[1]+p[1],p[0]]));
+  {const q=trilho(CURVA,6),m=varre(q,36);
+    /* flange: chapa em volta do tubo com uma orelha em cada prisioneiro, e o colarinho que aperta a junta. Desenhada em (z, y) */
+    const fl=contorno([...orelha(PRIS[0]),[0,19.5],[-12,15.5],...orelha(PRIS[1]),[0,-19.5],[12,-15.5]],2.5);
+    m.junta(chapa(fl,[circulo(0,0,14.2,40),...PRIS.map(p=>circulo(p[1],p[0],4.5,18))],3.4,9).move(p=>S(p[2],p[1],p[0]))).junta(anel(SO,SD,13.8,16.6,1.4,4,.5,44));
     add('escape_curva','preto',m,48);
-    add('junta_escape','metal',torno([f[0]-1,f[1],0],[1,0,0],Array.from({length:17},(_,i)=>[18+2.6*Math.cos(i/16*TAU),2.6*Math.sin(i/16*TAU)]),40));
-    add('porcas_escape','zinco',J(...LD.map(s=>J(cil([f[0]-14,f[1],26*s],[f[0]+20,f[1],26*s],3.8,14),torno([f[0]+9.5,f[1],26*s],[1,0,0],[[8,0],[8,1.5],[6.2,2]],20),torno([f[0]+9.5,f[1],26*s],[1,0,0],[[6.4,1],[6.4,8],[5.4,9.4],[0,9.4]],6)))),36);
+    add('junta_escape','metal',anel(SO,SD,13.6,16.5,-1.4,1.4,.5,44));
+    /* arruela e porca em cada prisioneiro do motor, com a ponta da rosca para fora */
+    add('porcas_escape','zinco',J(...PRIS.map(([y,z])=>J(anel(S(0,y,z),SD,4,7.4,10,11.4,.4,24),torno(S(0,y,z),SD,[[3.9,11.4],[6.9,11.4],[6.9,18],[6,19],[3.9,19]],6)))),36);
     /* abraçadeira que aperta a entrada do silencioso na curva */
     const a=[486,528,58],b=[417,542,62],e=uni(sub(b,a)),c=soma(b,e,-22);
     add('vedante_escape','grafite',anel(c,e,17.8,19.6,-15,-9,.4,36));const lado=uni(cruz(e,Zd)),k=lado[1]>0?-1:1;
