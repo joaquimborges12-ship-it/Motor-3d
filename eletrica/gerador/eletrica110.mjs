@@ -61,14 +61,14 @@ export function eletrica110(){
   sem('R3','R4',['e_vd_3']);sem('R5','R6',['e_vd_4']);
 
   /* ================= Bateria, fusíveis, DLC, terra ================= */
-  /* deitada no comprimento da moto, dentro da caixa de plástico (113 x 70 x 85); os polos no lado direito */
-  {const c=nela(557.5,576.5,0);
-    add('c_bateria','preto_fosco',J(caixa([c[0],c[1]-4,0],[113,74,70],2.5),caixa([c[0],c[1]-14,35],[78,40,1.4],.4)),38);
-    add('c_bateria__tampa','bateria',J(caixa([c[0],c[1]+37,-9],[98,10,51],2),...LD.map(s=>caixa([c[0]+52*s,c[1]+36,25],[8,8,19],1)),caixa([c[0],c[1]+36,25],[46,8,19],1.5)),38);
-    add('c_bateria__polos','metal',J(...LD.map(s=>J(caixa([c[0]+36*s,c[1]+36,25],[13,8,13],1),torno([c[0]+36*s,c[1]+40,25],Yc,[[5.4,0],[5.4,2],[3,2.4],[0,1.6]],18)))));
-    add('c_bateria__capa_mais','vermelho',J(caixa([c[0]-36,c[1]+40.5,30],[19,5,22],2),caixa([c[0]-36,c[1]+37,39],[17,12,5],2)),40)}
-  pn('bateria.mais',nela(521,615,38),'N9',[nela(521,619,46),nela(521,612,51.5),nela(521,560,50.5),nela(517,546,62)]);
-  pn('bateria.menos',nela(593,615,30),'N9',[nela(586,617,38),nela(566,617,44),nela(552,612,49),nela(548,600,51),nela(547,560,50.5),nela(540,535,58),nela(515,530,80)]);
+  /* atravessada na moto, com os dois polos na beira de trás: negativo na esquerda, positivo na direita, fusível principal logo à direita dele (manual, p. 1-19) */
+  {const c=[572,551,0];
+    add('c_bateria','preto_fosco',J(caixa([c[0],c[1]-4,0],[70,74,107],2.5),caixa([c[0],c[1]-14,53.8],[56,40,1.4],.4)),38);
+    add('c_bateria__tampa','bateria',J(caixa([c[0]+9,c[1]+37,0],[51,10,98],2),...LD.map(s=>caixa([c[0]-25,c[1]+36,s*52],[19,8,8],1)),caixa([c[0]-25,c[1]+36,0],[19,8,46],1.5)),38);
+    add('c_bateria__polos','metal',J(...LD.map(s=>J(caixa([543,588,36*s],[13,8,13],1),torno([543,592,36*s],Yc,[[5.4,0],[5.4,3.4],[3,3.8],[0,2.8]],18)))));
+    add('c_bateria__capa_mais','vermelho',J(caixa([538,597,37],[22,6,19],2.5),caixa([529,592,37],[7,13,17],2.5)),40)}
+  pn('bateria.mais',[535,594,39],'N9',[[528,593,40],[526,584,42],[526,560,44],[525,528,50],[517,522,74]]);
+  pn('bateria.menos',[535,592,-36],'N9',[[528,593,-30],[526,588,-12],[526,574,8],[526,552,22],[524,526,46],[514,518,76]]);
   const fus=(id,p,cor,[d,u]=[Yc,[1,0,0]])=>{const f=leva(p,eixos(d,u));
     add('c_'+id,'preto_fosco',J(caixa([0,0,0],[26,15,20],1.6),caixa([-15,0,0],[8,11,16],1.4),caixa([2,-9,0],[18,4,10],1)).move(f),36);
     add('c_'+id+'__fusivel',cor,J(caixa([19,0,0],[8,6,17],.8),caixa([24,0,0],[3,7,18],.6)).move(f),36);
