@@ -1,5 +1,6 @@
 // O que não é carenagem na CG 160: rodas de liga, garfo, guidão, motor, quadro, escapamento e banco. Nada daqui se toca na tela.
 // Medidas em mm; o que tem letra (T, M, L...) foi marcado nas fotos oficiais, veja fotocg.mjs. O lado esquerdo atrás do motor é estimado.
+import {PONTA,saida160} from './saida-cg160.mjs';
 import Delaunator from 'delaunator';
 import {tubo,cil,torno,placa,caixa,grade,painel,contorno,chapa,circulo,parafuso,allen,Malha,mix,lim,suave,curva,soma,sub,uni,cruz,dentro} from './geo.mjs';
 import {FOTOS,naFoto} from './fotocg.mjs';
@@ -151,7 +152,8 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={},suporte=null}
 
   /* ---------- Motor da 160 com as tampas escuras ---------- */
   out.push(...motor(659,370,undefined,/^medidor_oleo$/).map(p=>/medidor_oleo/.test(p.id)?{...p,mat:'borracha'}:/tampa_(dir|esq|lateral)$|tampao|tampa_pinhao/.test(p.id)?{...p,mat:'motor_escuro'}:p));
-  add('cachimbo_vela','borracha',J(tubo([...plano('T',[[1762,1500],[1765,1465],[1758,1420]],84).map(p=>[...p,84]),[728,612,74],[745,660,50]],q=>q<.5?10:q<.6?7:3.6,{lados:14,passo:6})),60);
+  /* cachimbo encaixado na vela, com o cabo subindo para dentro do quadro (o mesmo da Fan, em plasticos-fan160.mjs) */
+  add('cachimbo_vela','borracha',J(torno([705.5,543.5,40.5],uni([10.6,39.8,43]),[[8.2,-1],[9.6,0],[9.6,4],[8.4,5.5]],24),tubo([[705.5,543.5,40.5],[709.5,559,57],[713,574,72],[717,594,81],[722,620,83]],q=>q<.75?8.4:mix(8.4,5.4,lim((q-.75)/.2)),{lados:18,passo:4}),tubo([[722,618,83],[727,640,79],[736,664,62],[742,684,40]],3.6,{lados:12,passo:5})),60);
   add('corpo_injecao','preto_fosco',J(torno([590,560,34],Zd,[[30,-34],[30,14],[26,22],[0,22]],36),cil([540,552,10],[640,560,8],25,28),caixa([586,516,24],[50,40,52],6)),36);
   { /* caixa do filtro: chapas planas com quina viva, dois rasgos com degrau e a janelinha do parafuso */
     const n=(u,v,z)=>naFoto('T',u,v,z),P={a:n(1382,1418,140),b:n(1508,1396,152),c:n(1624,1374,146),d:n(1638,1380,136),e:n(1634,1462,138),f:n(1600,1498,144),g:n(1508,1494,153),h:n(1440,1552,146),i:n(1402,1520,140),j:n(1380,1470,138)},B={};for(const k in P)B[k+'0']=[P[k][0],P[k][1],62];
@@ -167,8 +169,8 @@ export function restoCG({poe,roda:corRoda="roda",sem=null,troca={},suporte=null}
     add('escape','preto',J(grade((s,t)=>EE(s,t*TAU),50,56)),46);
     add('ponteira','preto',J(grade((s,t)=>EE(0,t*TAU,-12*s**2,-16*Math.sin(s*Math.PI/2)),8,56),grade((s,t)=>EE(0,t*TAU,mix(-12,-34,s),-16+3*s),4,56),grade((s,t)=>EE(0,t*TAU,-34,-13+40*s),2,56)),40);
     add('boca_escape','furo',grade((s,t)=>EE(0,t*TAU,mix(-34,-53.9,s),14),1,56));
-    add('escape_curva','preto_fosco',tubo([[cx(.95),cy(.95),cz(.95)],ei[5],[420,232,146],[497,230,132],[600,232,124],[700,246,120],[760,270,116],[820,318,110],[868,374,102],[890,432,92],[884,480,78],[860,508,58],[828,520,36],[800,524,20]],s=>mix(24.2,18.5,suave(.03,.11,s)),{lados:24,passo:10}),60);
-    add('flange_escape','fundido',J(torno([806,523,24],uni([-28,3,-16]),[[27,-8],[30,-6],[30,2],[20,4]],32),parafuso([820,556,34],[.7,0,.7],7,8)));
+    add('escape_curva','preto_fosco',tubo([[cx(.95),cy(.95),cz(.95)],ei[5],[420,232,146],[497,230,132],[600,232,124],[700,246,120],[760,270,116],[820,318,110],[868,374,102],[890,432,92],...PONTA],s=>mix(mix(24.2,18.5,suave(.03,.11,s)),14.3,suave(.9,.985,s)),{lados:24,passo:10}),60);
+    saida160(add)
     /* protetor de alumínio: a borda marcada na foto lateral vira posição no tubo (s) e ângulo, e a chapa acompanha o tubo por fora */
     const noTubo=(u,v)=>{const p=naFoto('L',u,v,225);let m=null;for(let i=0;i<=800;i++){const s=i/800,d=Math.hypot(cx(s)-p[0],cy(s)-p[1]);if(!m||d<m[0])m=[d,s]}const s=m[1],d=uni([cx(Math.min(1,s+.02))-cx(Math.max(0,s-.02)),cy(Math.min(1,s+.02))-cy(Math.max(0,s-.02)),0]),n=(p[0]-cx(s))*-d[1]+(p[1]-cy(s))*d[0];return [s,Math.asin(lim(n/(rr(s)+7),-.96,.96))]};
     const cima=curva([[172,363.5],[190,370.5],[220,384],[262,405],[290,417],[306,430],[321,442],[327.5,452]].map(p=>noTubo(...p))),baixo=curva([[168,364],[174,378.5],[186,391],[205,406],[230,423],[256,438.5],[280,449.5],[298,457],[313,460.5],[326,455]].map(p=>noTubo(...p))),vin=curva([[172,372],[200,388],[240,408],[275,427],[300,440],[326,454]].map(p=>noTubo(...p)));
