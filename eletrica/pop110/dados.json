@@ -134,7 +134,7 @@
   {
    "id": "bobina",
    "nome": "Bobina de ignição",
-   "onde": "Na frente do quadro, acima do motor, no lado direito",
+   "onde": "Na frente da moto, embaixo do quadro, acima do cabeçote",
    "texto": "Transforma os 12 V em alta tensão para a vela.",
    "pinos": [
     "mais",
