@@ -14,7 +14,7 @@ const P={
  rabeta:{grupo:'Traseira',nome:'Rabeta',outros:'carenagem traseira',cor:1,malhas:['rabeta'],texto:'Peça única: a parte de cima, atrás do banco, e os dois braços pintados que descem embaixo das alças.'},
  coxim:{grupo:'Traseira',nome:'Borracha da rabeta',outros:'coxim do bagageiro',par:1,malhas:['coxim'],texto:'Apoios de borracha em cima da rabeta, um de cada lado.'},
  alca:{grupo:'Traseira',nome:'Alça traseira',outros:'alça do garupa, pega-mão',par:1,malhas:['alca'],texto:'Alça para o garupa segurar, uma de cada lado, aparafusada no quadro.'},
- tampa_lanterna:{grupo:'Traseira',nome:'Tampa de manutenção da lanterna',outros:'tampa de baixo da rabeta',cor:1,malhas:['tampa_lanterna'],texto:'Fica por baixo da rabeta. Sai para trocar a lâmpada da lanterna.'},
+ tampa_lanterna:{grupo:'Traseira',nome:'Tampa de manutenção da lanterna',outros:'tampa de baixo da rabeta',cor:1,malhas:['tampa_lanterna','r_calco_lanterna'],texto:'Fica por baixo da rabeta. Sai para trocar a lâmpada da lanterna.'},
  lanterna:{grupo:'Traseira',nome:'Lanterna traseira',outros:'luz de freio',malhas:['lanterna_lente','lanterna_fundo'],texto:'Lanterna em forma de V, encaixada entre a rabeta e o para-lama traseiro.'},
  paralama_traseiro:{grupo:'Traseira',nome:'Para-lama traseiro',outros:'suporte da placa',malhas:['paralama_traseiro'],texto:'Contorna a lanterna e segura a placa, a luz da placa e o refletor.'},
  tanque:{grupo:'Tanque e banco',nome:'Tanque de combustível',outros:'',cor:1,malhas:['tanque','tampa_tanque','tampa_tanque_meio','paraf_bocal'],texto:'Tanque de 12 litros. É de aço, fica por baixo das abas.'},
@@ -622,7 +622,7 @@ window.MODELOS=[
   ['rabeta_central',{grupo:'Traseira',nome:'Tampa central da rabeta',outros:'tampa traseira central',malhas:['rabeta_central'],texto:'Tampa preta pequena, entre os dois lados da rabeta, em cima da lanterna.'}],
   ['paralama_traseiro',{texto:'Plástico preto que desce atrás da roda. Segura a placa e o refletor.'}]),
  cores:[
-  {id:'branca',nome:'Branca, 2016 a 2024',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f'},
+  {id:'branca',nome:'Branca, 2016 a 2024',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#d8321c',visor110:'#0d0e0f'},
   {id:'vermelha',nome:'Vermelha, 2016 a 2024',bola:'#dc200f',pintura:'#dd200b',pintura2:'#dd200b',banco:ASSENTO,visor110:'#0d0e0f'},
   {id:'preta',nome:'Preta, 2016 a 2024',bola:'#141416',pintura:PRETO,pintura2:PRETO,banco:ASSENTO,visor110:'#0d0e0f',relevo:1},
   {id:'branca-2025',nome:'Branca, 2025',bola:'#f4f4f2',bola2:'#c21a16',pintura:'#eef0f2',pintura2:'#eef0f2',banco:'#c4201c',visor110:'#0d0e0f',novo:1,nome25:'#55575a',seta25:'#d2160f',risco25:'#121315',es25:'#f3f3f3',visorBorda:'#d2160f',visorMeio:'#f1f1ef'},

@@ -66,3 +66,5 @@
 #pe button{flex:none;min-height:46px;padding:0 24px;border:0;background:var(--destaque);color:#fff;font-weight:600}
 #pe strong{padding:2px 6px;background:#f3f5f6e6;box-shadow:0 0 8px 3px #f3f5f6e6;line-height:1.25;overflow-wrap:anywhere}
 @media (max-width:860px){.escolhida .principal{display:none}/* no celular, o Tirar é o do pé do 3D */#cima{left:6px;top:4px;gap:16px}#pe{left:16px;bottom:12px;max-width:calc(100% - 32px)}}
+/* a janela Trocar moto tem só dois cartões */
+@media (min-width:761px){#troca:has(.passos){width:min(720px,calc(100vw - 48px))}#troca .linhas{grid-template-columns:repeat(2,minmax(0,1fr))}}
