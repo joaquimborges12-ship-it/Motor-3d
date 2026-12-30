@@ -52,6 +52,16 @@ novas:[
   {id:'luz_placa',grupo:'Traseira',nome:'Luz da placa',texto:'Ilumina a placa. Lâmpada de 12 V e 5 W.',malhas:['luz_placa'],sai:[-.44,-.04,0]},
   {id:'refletor',grupo:'Traseira',nome:'Refletor traseiro',outros:'olho de gato',texto:'Devolve a luz do farol de quem vem atrás.',malhas:['refletor'],sai:[-.46,-.16,0]},
   {id:'capa_polia',grupo:'x',nome:'Capa da polia do acelerador',texto:'Capa de plástico que cobre a ponta dos cabos, do lado direito.',malhas:['r_capa_polia','r_paraf_capa_polia'],junto:'tb_corpo',sai:[0,0,.09]}],
+/* Desmontar: o que prende, e a peça (ou as peças) que ele prende. Sai junto com ela */
+prende:{
+  motor:{"paraf_elemento_filtro":"elemento_filtro","paraf_tampa_filtro":"tampa_filtro_ar","abracadeira_filtro":"mangueira_filtro","parafuso_tampa":"tampa_cabecote","parafuso_tampa_lat":"tampa_lateral","trava_eixo_adm":"eixo_bal_adm","porca_reg_adm":"regulagem_adm","porca_cab1":"cabecote","arruela_cab1":"cabecote","parafuso_lat1":"cabecote","trava_pino1":"pino","paraf_tampa_pinhao":"tampa_pinhao","parafusos_carcaca":"carcaca_dir carcaca_esq","parafuso_carcaca_dir":"carcaca_dir carcaca_esq","parafuso_tampa_bomba":"tampa_corpo_bomba","parafusos_montagem_bomba":"bomba_oleo","porca_filtro":"rotor_filtro","porca_embreagem":"cubo_embreagem","paraf_livre":"roda_livre","porca_rotor":"rotor","paraf_estator":"estator"},
+  carenagens:{"paraf_bocal":"tampa_tanque","tampa_tanque":"tanque"},
+  chassi:{"paraf_cavalete":"cavalete","porcas_escape":"tubo_escape","abracadeira_escape":"silencioso","paraf_motor_cabecote":"placa_cabecote_d placa_cabecote_e","paraf_motor_frente":"placa_motor_frente_d placa_motor_frente_e","paraf_motor_tras":"placa_motor_tras_d placa_motor_tras_e"},
+  freios:{"d_paraf_disco":"d_disco","d_paraf_pinca":"d_suporte_pinca","d_paraf_oco":"d_flexivel","d_arruela_oco":"d_flexivel","d_paraf_oco_mestre":"d_flexivel","t_paraf_disco":"t_disco","t_paraf_oco_pinca":"t_flexivel","t_paraf_oco":"t_flexivel","t_paraf_mestre":"t_mestre"},
+  relacao:{"paraf_placa":"placa_pinhao","placa_pinhao":"pinhao","paraf_coroa":"coroa","emenda":"corrente"},
+  direcao:{"porca":"mesa_cima","bujao":"mesa_cima"},
+  suspensao:{"t_paraf_cima":"t_amortecedor","t_paraf_baixo":"t_amortecedor","t_porca_balanca":"t_eixo_balanca"},
+  rodas:{"d_porca":"d_eixo","t_porca":"t_eixo"},},
 partes:{freio_dianteiro:['freios','Freio dianteiro','d_'],freio_traseiro:['freios','Freio traseiro','t_'],relacao:['relacao','Relação'],direcao:['direcao','Mesas e rolamentos'],suspensao_dianteira:['suspensao','Bengalas','d_'],suspensao_traseira:['suspensao','Balança e amortecedor','t_'],roda_dianteira:['rodas','Roda dianteira','d_'],roda_traseira:['rodas','Roda traseira','t_']},
 mangueiras:{'freios/d_flexivel':['freios/d_mestre','freios/d_pinca'],'freios/t_flexivel':['freios/t_mestre','freios/t_pinca'],'freios/t_mangueira_reservatorio':['freios/t_reservatorio','freios/t_mestre']},
 /* no lugar do cachimbo e do pedal do motor solto, os da moto */
@@ -62,9 +72,9 @@ semDono:['r_miolo'],
 /* malhas simples das Carenagens que somem quando chega o 3D detalhado, e a peça a que correspondem */
 casca:{r_rebites_disco:'freios/d_disco',r_pinos_pinca:'freios/d_pinca',r_capa_manete_d:'freios/d_manete',r_rolamento_coluna:'direcao/esferas_cima',r_rolamento_coluna2:'direcao/esferas_baixo',r_motor_tb_tampa1:'motor/tb_tampa',r_motor_tb_paraf_sensores:'motor/tb_sensores',r_motor_tb_paraf_conexao:'motor/tb_conexao'},
 /* A elétrica é a de eletrica/bros160_2015 (lugares do desenho da Honda, fios de verdade). Destas peças fica a das Carenagens, que é a mesma e mais detalhada */
-foraDaEletrica:/^c_(painel|interruptor_ignicao|interruptor_partida|interruptor_motor|interruptor_setas|comutador_farol|interruptor_buzina|farol|seta_|lanterna|luz_placa)/,
+foraDaEletrica:/^c_(painel|interruptor_freio_tras|interruptor_ignicao|interruptor_partida|interruptor_motor|interruptor_setas|comutador_farol|interruptor_buzina|farol|seta_|lanterna|luz_placa)/,
 /* e estas das Carenagens somem quando a elétrica chega, porque o lugar certo é o da elétrica */
-saem:/^r_(duto_ar|miolo_banco|bateria|caixa_bateria|cinta_bateria|paraf_cinta_bateria|rele_|borracha_rele|fusivel|caixa_fusivel|cabo_positivo|capa_terminal|cabo_partida|cabo_terra|cabo_vela|cachimbo_vela|chicote|bobina|paraf_bobina|modulo|regulador|paraf_regulador|buzina|sensor_inclinacao|interruptor_fio_|interruptor_freio|mola_interruptor)/,
+saem:/^r_(duto_ar|miolo_banco|bateria|caixa_bateria|cinta_bateria|paraf_cinta_bateria|rele_|borracha_rele|fusivel|caixa_fusivel|cabo_positivo|capa_terminal|cabo_partida|cabo_terra|cabo_vela|cachimbo_vela|chicote|bobina|paraf_bobina|modulo|regulador|paraf_regulador|buzina|sensor_inclinacao|interruptor_fio_)/,
 /* dentro do motor ou do tanque: na moto inteira quem aparece é a casca do motor */
 soEletrica:/^c_(alternador|sensor_|motor_partida|vela$|interruptor_neutro|interruptor_embreagem|interruptor_freio_diant|injetor|iacv|unidade_sensores|bomba_combustivel|diodo)/,
 /* [componente da Elétrica, malhas (das Carenagens, ou da área Elétrica), para onde sai em mm, trocas] */
@@ -105,7 +115,7 @@ eletrica:[
   ['luz_placa',['luz_placa'],[-300,-120,0]],
   ['buzina',['c_buzina*'],[180,-80,-100]],
   ['interruptor_freio_diant',['c_interruptor_freio_diant'],[140,60,220]],
-  ['interruptor_freio_tras',['c_interruptor_freio_tras*'],[40,-60,180]]]],
+  ['interruptor_freio_tras',['r_interruptor_freio','r_mola_interruptor'],[40,-60,180]]]],
 ['Painel e comandos',[
   ['painel',['r_painel','r_painel_botoes','r_painel_selo','r_visor_painel','r_suporte_painel','r_abas_painel','r_tampas_painel','r_fundo_painel'],[160,230,0]],
   ['punho_direito',['r_interruptor_d','r_interruptor_botao1_d'],[-60,120,160],{nome:'Interruptor do motor',outros:'corta-corrente, punho direito',texto:'Na posição desligada, corta a energia do módulo, do bico e do botão de partida.',onde:'No punho direito'}],

@@ -75,23 +75,23 @@ function encaixa(){for(const {parafusos,placas,furos} of D.encaixe){const de=(n,
 const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* peças que nesta moto têm outra cor que nas Carenagens */for(const {malhas:l,cor,aspero,metal} of D.pintar){const m=veste(new T.MeshPhysicalMaterial({color:cor,roughness:aspero,metalness:metal,side:T.DoubleSide}));for(const n of l)eu.malhas[n].material=m}for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS[D.moto];if(eu.chao)eu.chao.layers.set(0)});
 
 /* ---------- O que aparece ---------- */
-const est={sis:null,peca:null,grupo:null,abre:0},ocultas=new Set();/* a caixa do filtro de ar está no sistema Motor, mas não faz parte dele: fica quando o motor sai */const doMotorMesmo=new Set(D.pecas.filter(p=>p.sis==='motor'&&!p.fora).map(p=>p.id));let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
+const est={sis:null,peca:null,grupo:null,abre:0,modo:false},ocultas=new Set();/* a caixa do filtro de ar está no sistema Motor, mas não faz parte dele: fica quando o motor sai */const doMotorMesmo=new Set(D.pecas.filter(p=>p.sis==='motor'&&!p.fora).map(p=>p.id));let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
 const oculta=n=>donos.get(n)?.some(p=>ocultas.has(p.id)),repetida=new Set(D.repetidas),some=new Set(D.escondeComMotor),soEle=new Set(D.soEletrica);
 /* na moto inteira o motor é a casca, leve; quando se tira uma peça dele, entra o motor de verdade */
 function poe(){const S=est.sis,P=pecaDe.get(est.peca),G=est.grupo&&new Set(est.grupo.flatMap(id=>Object.keys(pecaDe.get(id).malhas)));comMotor=!!tem.motor&&[...ocultas].some(id=>doMotorMesmo.has(id))&&![...doMotorMesmo].every(id=>ocultas.has(id));
   const doSis=S&&new Set(sisDe.get(S).grupos.flatMap(g=>g.pecas).flatMap(id=>Object.keys(pecaDe.get(id).malhas)));
-  for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
-    if(S){const d=doSis.has(n);cor=d&&(P?n in P.malhas:!G||G.has(n));if(!d&&(o==='e'&&soEle.has(n)||o==='m'||casca&&S==='motor'))v=false;if(P&&n in P.malhas)v=true;m.userData.doSis=d}
+  prepara2();for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
+    if(S){const d=doSis.has(n);cor=d&&(P?n in P.malhas:!G||G.has(n));if(!d&&(o==='e'&&soEle.has(n)||o==='m'||casca&&S==='motor'))v=false;if(P&&n in P.malhas)v=true;m.userData.doSis=d;/* desmontando um sistema, só ele fica à vista */if(est.modo){v=d&&!oculta(n);cor=true}}
     else if(o==='e')v=v&&!soEle.has(n)&&!(D.rabichos[n]&&oculta(D.rabichos[n]));else if(o==='m')v=v&&comMotor&&dono.has(n)&&!repetida.has(n);else if(casca&&comMotor)v=false;
     m.visible=v;m.userData.cor=cor;m.layers.set(cor?0:1)}
-  SOLTA.value=S?(P?.9:.75):0;desloca()}
+  SOLTA.value=S?(P?.9:.75):0;desloca();pinta()}
 /* Montado / Aberto: cada peça do sistema sai para o seu lado */
 const suave=k=>k*k*(3-2*k);
 function desloca(){const k=suave(est.abre),S=est.sis;
   for(const [n,m] of malhas){if(!m.visible)continue;const p=S&&donos.get(n)?.find(p=>p.sis===S&&n in p.malhas),s=p&&k?p.malhas[n]:null,x=s?s[0]*k/1000:0,y=s?s[1]*k/1000:0,z=s?s[2]*k/1000:0;
     if(m.userData.lugar){const e=m.userData.lugar.elements,f=m.matrix.elements;f[12]=e[12]+x;f[13]=e[13]+y;f[14]=e[14]+z;m.matrixWorldNeedsUpdate=true}else m.position.set(x,y,z);
     if(p?.pontas||m.userData.reta)estica(m,p,k)}
-  /* transparente, a moto não faz sombra no chão */if(eu.chao)eu.chao.visible=!S;
+  /* transparente, a moto não faz sombra no chão *//* e a mancha no chão é a da moto com as rodas */if(eu.chao)eu.chao.visible=!S&&![...malhas.keys()].some(n=>/^r_pneu_/.test(n)&&oculta(n));
   moto.updateMatrixWorld(true);eu.moto.updateMatrixWorld(true);sombra=pede=true}
 /* mangueira: cada ponta vai com a peça em que prende, e o meio acompanha */
 function estica(m,p,k){const a=m.geometry.attributes.position,u=m.userData;if(!p?.pontas){if(u.reta&&u.torta){a.array.set(u.reta);a.needsUpdate=true;u.torta=false}return}
@@ -124,10 +124,45 @@ function abre(t){const a=suave(est.abre),b=suave(t);est.abre=t;desloca();if(!Q0|
 
 /* ---------- Toque ---------- */
 const raio=new T.Raycaster();raio.layers.enable(1);
+/* ---------- Desmontar: a peça ou o parafuso escolhido fica vermelho e some quando sai ----------
+   Peça que são vários parafusos iguais se divide: cada pedaço solto da malha é um parafuso (unidade). meias: peça -> números dos que já saíram. */
+const PARAFUSO=/^(Paraf|Porcas? |Prision|Buj)/,parafusos=D.pecas.filter(p=>PARAFUSO.test(p.original||p.nome)),meias=new Map(),divide=new Map();
+function pedacos(m){const g=m.userData.inteira||m.geometry,p=g.attributes.position.array,I=g.index.array,no=new Map(),rep=new Int32Array(p.length/3),pai=[],e=m.userData.lugar?.elements,q=e?64:64000;const raiz=x=>{while(pai[x]!==x)x=pai[x]=pai[pai[x]];return x};
+  for(let i=0;i<rep.length;i++){const k=Math.round(p[i*3]*q)+','+Math.round(p[i*3+1]*q)+','+Math.round(p[i*3+2]*q);let n=no.get(k);if(n===undefined){n=pai.length;pai.push(n);no.set(k,n)}rep[i]=n}
+  for(let i=0;i<I.length;i+=3)for(const j of [1,2])pai[raiz(rep[I[i+j]])]=raiz(rep[I[i]]);
+  const c=new Map(),w=new V();for(let i=0;i<I.length;i+=3){const k=raiz(rep[I[i]]);let u=c.get(k);if(!u)c.set(k,u={caixa:new T.Box3(),tri:new Map([[m,[]]])});u.tri.get(m).push(i);for(let j=0;j<3;j++){w.fromArray(p,I[i+j]*3);if(e)w.applyMatrix4(m.userData.lugar);u.caixa.expandByPoint(w)}}return [...c.values()]}
+/* os parafusos de uma peça, ou null se é um só */
+function unidades(id){const P=pecaDe.get(id);if(!PARAFUSO.test(P.original||P.nome))return null;const ms=Object.keys(P.malhas).map(n=>malhas.get(n)).filter(Boolean),d=divide.get(id);if(d&&d.ms.length===ms.length&&d.ms.every((m,i)=>m===ms[i]))return d.l;
+  const l=ms.flatMap(pedacos);/* cabeça, haste e arruela do mesmo parafuso se encostam */for(let mudou=true;mudou;){mudou=false;for(let i=0;i<l.length;i++)for(let j=l.length-1;j>i;j--)if(l[i].caixa.clone().expandByScalar(.0003).intersectsBox(l[j].caixa)){l[i].caixa.union(l[j].caixa);for(const [m,t] of l[j].tri)l[i].tri.set(m,(l[i].tri.get(m)||[]).concat(t));l.splice(j,1);mudou=true}}
+  const r=ms.length&&l.length>1&&l.length<33?l:null;divide.set(id,{ms,l:r});return r}
+const corte=(m,tri)=>{const g=m.userData.inteira||m.geometry,I=g.index.array,n=new T.BufferGeometry();for(const k in g.attributes)n.setAttribute(k,g.attributes[k]);n.setIndex(tri.flatMap(i=>[I[i],I[i+1],I[i+2]]));n.boundingSphere=g.boundingSphere;return n};
+/* tira da malha os parafusos que já saíram */
+function prepara2(){for(const p of parafusos){const M=meias.get(p.id);if(!M&&!Object.keys(p.malhas).some(n=>malhas.get(n)?.userData.inteira))continue;const us=M&&unidades(p.id);
+  for(const n in p.malhas){const m=malhas.get(n);if(!m)continue;const chave=us?[...M].sort().join():'';if((m.userData.tirados||'')===chave)continue;m.userData.inteira||=m.geometry;m.userData.tirados=chave;if(m.geometry!==m.userData.inteira)m.geometry.setIndex(null);
+    m.geometry=us?corte(m,us.flatMap((u,i)=>M.has(i)?[]:u.tri.get(m)||[])):m.userData.inteira}}}
+const VERM=veste(new T.MeshPhysicalMaterial({color:'#e3141c',metalness:.15,roughness:.42,emissive:'#d1191f',emissiveIntensity:.38,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-2})),era=new Map(),capas=[];let escolha=null,saindo=null;
+function despinta(){for(const [m,x] of era)m.material=x;era.clear();for(const c of capas.splice(0))c.parent.remove(c)}
+/* itens: [{id,u}], u = número do parafuso, ou nada para a peça inteira */
+function pinta(itens=escolha?[escolha]:[]){despinta();for(const {id,u} of itens){const us=u!==undefined&&unidades(id);
+    if(us)for(const [m,t] of us[u]?.tri||[]){if(!m.visible)continue;const c=new T.Mesh(corte(m,t),VERM);c.matrixAutoUpdate=false;c.matrix.copy(m.userData.lugar||m.matrix);c.layers.set(0);m.parent.add(c);c.updateMatrixWorld(true);capas.push(c)}
+    else for(const n in pecaDe.get(id).malhas){const m=malhas.get(n);if(m?.visible&&!era.has(m)){era.set(m,m.material);m.material=VERM}}}pede=true}
+function marca(x){escolha=x;pinta()}
+/* o vermelho apaga em 180 ms, e só então a peça sai de vez */
+function some180(itens,fim){if(saindo)saindo.fim();escolha=null;if(calmo.matches)return fim();pinta(itens);VERM.transparent=true;VERM.depthWrite=false;VERM.needsUpdate=true;
+  for(const [m] of era)m.castShadow=false;const l=[...era.keys()];
+  const acaba=()=>{saindo=null;VERM.transparent=false;VERM.depthWrite=true;VERM.opacity=1;VERM.needsUpdate=true;for(const m of l)m.castShadow=true;fim()};saindo={t:0,fim:acaba}}
+/* que peça ou parafuso está debaixo do dedo. No toque, o parafuso à vista mais perto do dedo vale mais que a peça grande atrás dele */
+function acertaUma(px,py,dedo){const r=tela.getBoundingClientRect(),l=[...malhas.values()].filter(m=>m.visible),idDe=n=>est.sis?donos.get(n)?.find(p=>p.sis===est.sis)?.id:dono.get(n);
+  const de=(x,y)=>{raio.setFromCamera(new T.Vector2(x/r.width*2-1,1-y/r.height*2),cam);const h=raio.intersectObjects(l,false).find(h=>idDe(h.object.name));if(!h)return null;const id=idDe(h.object.name),us=unidades(id);if(!us)return {id};
+    const v=h.face.a,I=(h.object.userData.inteira||h.object.geometry).index.array,u=us.findIndex(u=>u.tri.get(h.object)?.some(t=>I[t]===v||I[t+1]===v||I[t+2]===v));return u<0?{id}:{id,u}};
+  const x=px-r.left,y=py-r.top,direto=de(x,y);if(!dedo||direto&&PARAFUSO.test(pecaDe.get(direto.id).original||pecaDe.get(direto.id).nome))return direto;
+  const perto=[],w=new V(),ve=(c,id,u)=>{c.getCenter(w).project(cam);const X=(w.x+1)/2*r.width,Y=(1-w.y)/2*r.height,d=Math.hypot(X-x,Y-y);if(d<14)perto.push({X,Y,d,id,u})},vis=new Set(l.map(m=>m.name));
+  for(const p of parafusos){if(oculta(Object.keys(p.malhas)[0])||!Object.keys(p.malhas).some(n=>vis.has(n)))continue;const us=unidades(p.id);if(us)us.forEach((u,i)=>{if(!meias.get(p.id)?.has(i))ve(u.caixa,p.id,i)});else{const c=new T.Box3();for(const n in p.malhas){const m=malhas.get(n);if(m)c.expandByObject(m)}ve(c,p.id)}}
+  for(const q of perto.sort((a,b)=>a.d-b.d).slice(0,3)){const h=de(q.X,q.Y);if(h&&h.id===q.id&&h.u===q.u)return h}return direto}
 function acerta(px,py){const r=tela.getBoundingClientRect(),S=est.sis,l=[...malhas.values()].filter(m=>m.visible&&(!S||m.userData.doSis)),G=est.grupo&&new Set(est.grupo);
   /* o dedo é grosso: se o ponto exato não pega nada, tenta em volta */
   for(const [dx,dy] of S?[[0,0],[8,0],[-8,0],[0,8],[0,-8],[14,14],[-14,14],[14,-14],[-14,-14]]:[[0,0]]){raio.setFromCamera(new T.Vector2((px-r.left+dx)/r.width*2-1,1-(py-r.top+dy)/r.height*2),cam);const h=raio.intersectObjects(G?l.filter(m=>m.userData.cor):l,false)[0];if(!h)continue;const n=h.object.name;return S?donos.get(n).find(p=>p.sis===S)?.id:dono.get(n)}return null}
-let desce=null;tela.addEventListener('pointerdown',e=>desce=e.isPrimary?[e.clientX,e.clientY]:null);tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e.clientY-desce[1])>6)return;desce=null;aoTocar(acerta(e.clientX,e.clientY))});
+let desce=null;tela.addEventListener('pointerdown',e=>desce=e.isPrimary?[e.clientX,e.clientY]:null);tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e.clientY-desce[1])>6)return;desce=null;if(est.modo)return aoTocar(acertaUma(e.clientX,e.clientY,e.pointerType==='touch'),true);aoTocar(acerta(e.clientX,e.clientY))});
 orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>anda=null);
 /* onde uma peça está na tela: alguns pontos dela */
 const v=new V();
@@ -146,9 +181,10 @@ render.domElement.addEventListener('webglcontextrestored',()=>sombra=pede=true);
 let antes=0;
 function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05,(t-antes)/1000||0);antes=t;let mexe=false;
   if(anda){anda.t=Math.min(1,anda.t+dt/.7);const k=1-(1-anda.t)**3,r=anda.p0.clone().normalize().lerp(anda.p1.clone().normalize(),k);if(r.length()<.05)r.set(.1,.1,1);const a=anda.p0.length(),b=anda.p1.length();orb.target.lerpVectors(anda.c0,anda.c1,k);cam.position.copy(orb.target).add(r.normalize().multiplyScalar(a+(b-a)*k));if(anda.t===1)anda=null;mexe=true}
+  if(saindo){saindo.t+=dt/.18;VERM.opacity=Math.max(0,1-saindo.t);mexe=true;if(saindo.t>=1)saindo.fim()}
   if(orb.update())mexe=true;
   if((mexe||pede)&&palco.clientWidth&&malhas.size){pede=false;quieto=0;const d=cam.position.distanceTo(orb.target);cam.near=Math.max(.01,d*.03);cam.far=d*4+6;cam.updateProjectionMatrix();cam.updateMatrixWorld();desenha();aoMexer(false)}else if(quieto<4&&++quieto===4)aoMexer(true)}
 let larga=0;new ResizeObserver(()=>{const W=palco.clientWidth,H=palco.clientHeight;if(!W||!H)return;render.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();if(Math.abs(W-larga)>2)enquadra({rapido:true});larga=W;pede=true}).observe(palco);
 requestAnimationFrame(quadro);
-return {pronta,precisa,tem,est,ocultas,malhas,render,cam,orb,cena,get parado(){return !anda&&!pede},
-  mostra(sis,peca,grupo){if(est.sis!==sis){est.abre=0}est.sis=sis;est.peca=peca;est.grupo=peca?null:grupo||null;poe()},refaz:poe,abre,enquadra,naTela,acerta,foto(){desenha()}}};
+return {pronta,precisa,tem,est,ocultas,meias,oculta,unidades,marca,some:some180,doMotor:doMotorMesmo,get escolha(){return escolha},malhas,render,cam,orb,cena,get parado(){return !anda&&!pede},
+  mostra(sis,peca,grupo,modo=false){if(est.sis!==sis||modo){est.abre=0}est.modo=modo;if(!modo)escolha=null;est.sis=sis;est.peca=peca;est.grupo=peca?null:grupo||null;poe()},refaz:poe,abre,enquadra,naTela,acerta,foto(){desenha()}}};

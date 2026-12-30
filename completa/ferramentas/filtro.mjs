@@ -70,8 +70,8 @@ const T0=para(S0,-1.5),T1=para(S0,3),T2=para(S0,7),A0=planta([[300,-26,12],[360,
 
 /* ---------- mangueira até o corpo do acelerador, com o ressonador e as abraçadeiras ---------- */
 const H=[[386,610.5,52],[410,607,55],[440,603,56],[472,600,57],[505,599,53],[535,600,38],[562,604,18],[588,610,5],[612,615,-1],[626,616.5,-1]];
-{const n=26;poe('q_mangueira','borracha',tubo(H,s=>s<.05||s>.93?20.5:19+(((s-.05)/.88*n)%1<.42?1.9:0),{lados:32,passo:1.7,fecha:true}).junta(tubo(H,17,{lados:24,passo:8,fecha:true})).junta(cil([432,618,54],[432,630,53],9,20)),50)}
-poe('q_ressonador','preto_fosco',caixa([432,641,51],[42,20,28],5).junta(cil([432,628,53],[432,633,52.5],11,20)));
+{const n=26;poe('q_mangueira','borracha',tubo(H,s=>s<.05||s>.93?20.5:19+(((s-.05)/.88*n)%1<.42?1.9:0),{lados:32,passo:1.7,fecha:true}).junta(tubo(H,17,{lados:24,passo:8,fecha:true})).junta(cil([512,612,51],[513,628,50],9,20)),50)}
+poe('q_ressonador','preto_fosco',caixa([512,655,49],[30,54,32],7).junta(cil([513,622,50],[513,632,50],11,20)));
 {const m=new Malha(),d=i=>uni(sub(H[i+1],H[i])),arco=(o,e)=>torno(o,e,[[20.6,-4],[22.3,-4],[22.3,4],[20.6,4],[20.6,-4]],40);m.junta(arco(soma(H[0],d(0),5),d(0))).junta(arco(soma(H[9],d(8),-6),d(8)));
  for(const [o,s] of [[soma(H[0],d(0),5),1],[soma(H[9],d(8),-6),1]])m.junta(cil([o[0],o[1]-24.5,o[2]-7],[o[0],o[1]-24.5,o[2]+9],2.4,12)).junta(caixa([o[0],o[1]-23.5,o[2]-4],[7,6,1.6],.4)).junta(caixa([o[0],o[1]-23.5,o[2]+3],[7,6,1.6],.4));poe('q_abracadeiras','zinco',m)}
 
