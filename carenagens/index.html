@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Carenagens em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=c6ee39a4"><link rel="stylesheet" href="carenagens.css?v=fafb2e01"><link rel="stylesheet" href="orcamento.css?v=8af62e71"><script>
+<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="carenagens.css?v=fafb2e01"><link rel="stylesheet" href="orcamento.css?v=8af62e71"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 </script>
 </head><body>
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../completa/index.html">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens" aria-current="page">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
   <h1 id="nome-moto"></h1><a class="trocar" href="../index.html?area=carenagens" aria-haspopup="dialog">Trocar moto</a>
 </header>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="familias"></div></dialog>
@@ -25,5 +25,5 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 {const id=(/[?&]moto=([\w-]+)/.exec(location.search)||[,'bros160-2015'])[1];
 if(GRUPOS_BROS.some(g=>g.id===id&&g.pronta)){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=id+'.js';document.head.append(l);const f=document.getElementById('previa');f.src='fotos/'+id+'.webp';f.hidden=false}}
 </script>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=003ae364"></script><script src="adesivos.js?v=e57fe115"></script><script src="juntos.js?v=d6197ae5"></script><script src="orcamento.js?v=40f8fbe5"></script><script src="fluidez.js?v=8848007b"></script><script src="carenagens.js?v=767138b7"></script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="modelos.js?v=003ae364"></script><script src="adesivos.js?v=e57fe115"></script><script src="juntos.js?v=d6197ae5"></script><script src="orcamento.js?v=40f8fbe5"></script><script src="fluidez.js?v=8848007b"></script><script src="carenagens.js?v=98b09496"></script>
 </body></html>

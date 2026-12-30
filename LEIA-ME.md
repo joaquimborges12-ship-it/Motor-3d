@@ -26,6 +26,7 @@ Site educativo que mostra em 3D os motores da Pop 100, da Pop 110i, da Biz 125, 
 | `passos-100.js`, `passos-110.js`, `passos-125.js`, `passos-150.js`, `passos-160.js` | A ordem, os textos e os apertos do passo a passo de cada moto. O formato está explicado em `passos-150.js` |
 | `desmonta.js`, `desmonta.css` | A tela Desmontar: tocar em uma peça ou parafuso, pintar de vermelho e ocultar |
 | `explode.js`, `explode.css` | A tela Vista explodida: o motor aberto, com régua, partes e toque na peça. A ordem das peças fica em FILAS, explicada no começo do arquivo. Peça nova no modelo precisa entrar em uma fila: as que faltam aparecem em `window.__explodeFalta` |
+| `completa/` | A área Moto completa: a Bros 160 de 2015 a 2017 inteira. `completa.js` é a tela, `cena.js` é o 3D, que usa os modelos de `carenagens/` e `freios/` e, em `completa/bros160-2015/`, o motor por dentro (`motor.js`), a elétrica (`extras.js`) e a lista de peças (`pecas.js`). Esses três são gerados: mudou um texto, código ou modelo nas outras áreas, rode `node completa/ferramentas/junta.mjs` (e antes `motor.mjs`, se mudou o motor). O que é só desta tela fica em `completa/ferramentas/ajustes.mjs` |
 | `som.js` | Som do motor, calculado na hora (não é gravação) |
 | `textos-pecas.js` | Nomes e explicações da aba Peças |
 | `locais-pecas.js` | Localização de cada peça no estoque, das quatro motos (copiada do ERP, não se atualiza sozinha) |

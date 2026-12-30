@@ -232,3 +232,7 @@ dialog h2:focus{outline:0}   /* o foco começa no título; a marca do teclado s�
   #troca div.periodo{grid-template-columns:84px minmax(0,1fr)}
   #troca .periodo .foto{height:62px;padding:4px}
 }
+/* No celular, dentro das outras áreas não cabe um quinto nome: a Moto completa fica na entrada, na escolha e nela mesma */
+@media (max-width:860px){body:not([data-tela=escolha],[data-tela=inicio],.completa) .areas .ir-moto{display:none}}
+@media (max-width:389px){.areas:has(.ir-moto){gap:12px}.areas:has(.ir-moto) a{font-size:13px;letter-spacing:-.01em}}
+@media (max-width:360px){.completa .areas:has(.ir-moto){gap:10px!important}}

@@ -472,7 +472,8 @@ function doEndereco(){const e=new URLSearchParams(location.search).get('moto')||
 if(sozinha)addEventListener('popstate',()=>{const id=doEndereco();if(id!==pedida)troca(id)});
 if(sozinha)tamanho();const pronta=troca(op.moto||doEndereco());
 document.fonts?.ready.then(()=>{if(alvo.length)pinta(est.cor)});
-const eu={est,get id(){return fora?.id||mod.id},get itens(){return itens},get malhas(){return malhas},get resto(){return resto},pronta,troca,escolhe,marca,carenagem,foca,pinta,enquadra,distancia,caixa,acerta,destaca,tudo,VISTAS,cam,orb,cena,render,desenha:()=>{orb.update();desenha()},abreTudo(k){est.abre=est.abreAlvo=k;abre();moto.updateMatrixWorld(true)}};
+const eu={est,get id(){return fora?.id||mod.id},get itens(){return itens},get malhas(){return malhas},get resto(){return resto},pronta,troca,escolhe,marca,carenagem,foca,pinta,enquadra,distancia,caixa,acerta,destaca,tudo,VISTAS,cam,orb,cena,render,desenha:()=>{orb.update();desenha()},abreTudo(k){est.abre=est.abreAlvo=k;abre();moto.updateMatrixWorld(true)},
+  /* para a Moto completa, que põe mais peças na mesma moto (completa/cena.js) */moto,SOLTA,M,veste,get alvo(){return alvo},get chao(){return chao},leBloco(d,f){const era=bruto;bruto=abreBloco(d.bin);try{f(le)}finally{bruto=era}},refazSombra(){sombra=true}};
 if(sozinha&&!window.PARADO)requestAnimationFrame(quadro);
 return eu};
 if(!window.COMPARAR)window.carenagens=abreMoto();
