@@ -31,7 +31,7 @@ const modeloDe=id=>MODELOS.find(m=>m.id===id),/* fora = moto que só existe na �
 window.motoFora=id=>{const g=grupoDe(id);return g?.fora?g:null};
 /* As motos e os anos que cabem naquela carenagem: "160|2019" */
 const opcoes=id=>{const g=grupoDe(id);if(g?.fora)return anosDe(g.periodo).map(ano=>({v:'|'+ano,q:'',ano,texto:String(ano)}));const a=modeloDe(id)?.anos||{};return Object.keys(a).flatMap(q=>a[q].map(ano=>({v:q+'|'+ano,q,ano,texto:Object.keys(a).length>1?nomeDe(q)+', '+ano:String(ano)})))};
-const linhas=(codigos,id)=>{const dela=Object.keys(modeloDe(id)?.anos||{})[0];return codigos.map(c=>({q:String(c.moto||dela),anos:anosDe(c.anos),periodo:c.anos,freio:c.freio,cor:c.cor,menos:c.menos,cods:c.codigo.split('<br>')}))};
+const linhas=(codigos,id)=>{const dela=Object.keys(modeloDe(id)?.anos||{})[0];return codigos.map(c=>({q:String(c.moto||dela),anos:anosDe(c.anos),periodo:c.anos,freio:c.freio,cor:c.cor,diz:c.diz,menos:c.menos,cods:c.codigo.split('<br>')}))};
 /* Na Biz a capa do farol muda com o freio da frente. Em modelos.js: freio:{capa_farol:[anos em que muda]}, e o código diz de qual freio ele é.
    O freio é perguntado uma vez por moto, e só com uma peça dessas no orçamento */
 /* Na Pop (deLoja em modelos.js) e em toda a Biz os códigos vieram de lojas, e não do catálogo Honda */
@@ -40,9 +40,9 @@ const FREIO={tambor:'freio a tambor',disco:'freio a disco'},anoDe=id=>+(orc.moto
 const pedeFreio=i=>{const l=!i.avulsa&&modeloDe(i.moto)?.freio?.[i.id],a=anoDe(i.moto);return !!l&&(!a||l.includes(a))};
 /* O que o distribuidor precisa saber da peça daquele ano, em modelos.js: avisos:{protetor:[{anos,texto}]} */
 const avisoDe=i=>i.aviso||modeloDe(i.moto)?.avisos?.[i.id]?.find(x=>anosDe(x.anos).includes(anoDe(i.moto)))?.texto;
-/* Um código pode ser só de uma cor (cor) ou de todas menos uma (menos), pelo nome da cor sem os anos */
+/* Um código pode ser só de algumas cores (cor, com o texto em diz) ou de todas menos uma (menos), pelo nome da cor sem os anos */
 /* {cods} quando se sabe o código; {ano:true} quando falta escolher o ano; {} quando o código ainda não foi conferido */
-function codigo(codigos,id,ano){const freio=orc.motos[id]?.freio,cor=orc.motos[id]?.cor,l=linhas(codigos,id).filter(x=>(!x.freio||!freio||x.freio===freio)&&(!x.cor||!cor||x.cor===cor)&&(!x.menos||x.menos!==cor)),todas=opcoes(id),serve=o=>{const s=l.filter(x=>x.q===o.q&&x.anos.includes(o.ano)),junta=x=>x.cods.join(' ou ');return s[0]?.freio&&!freio?s.map(x=>junta(x)+' ('+FREIO[x.freio]+')').join(' ou '):s.some(x=>x.cor)&&!cor?s.map(x=>junta(x)+(x.cor?' (só na '+x.cor+')':'')).join(' ou '):s[0]&&junta(s[0])};if(!l.length)return {};
+function codigo(codigos,id,ano){const freio=orc.motos[id]?.freio,cor=orc.motos[id]?.cor,l=linhas(codigos,id).filter(x=>(!x.freio||!freio||x.freio===freio)&&(!x.cor||!cor||x.cor.includes(cor))&&(!x.menos||x.menos!==cor)),todas=opcoes(id),serve=o=>{const s=l.filter(x=>x.q===o.q&&x.anos.includes(o.ano)),junta=x=>x.cods.join(' ou ');return s[0]?.freio&&!freio?s.map(x=>junta(x)+' ('+FREIO[x.freio]+')').join(' ou '):s.some(x=>x.cor)&&!cor?s.map(x=>junta(x)+(x.cor?' ('+x.diz+')':'')).join(' ou '):s[0]&&junta(s[0])};if(!l.length)return {};
   const o=todas.find(o=>o.v===ano);if(o){const c=serve(o);return c?{cods:c}:{}}
   const c=new Set(todas.map(serve));return c.size===1&&!c.has(undefined)?{cods:[...c][0]}:{ano:true}}
 /* Vale o código que está no site agora, e não o do dia em que a peça entrou: um código corrigido corrige também os orçamentos guardados */
@@ -55,7 +55,7 @@ function doItem(i){if(!i.moto)return {cods:i.fixo};/* peça da área Freios e ro
   const par=l.map(c=>c.cods?c:{cods:'não conferida'});return l.some(c=>c.cods)?{cods:par[0].cods+' e '+par[1].cods,par}:{}}
 /* ---------- Colocar e tirar ---------- */
 /* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "Vermelha" */
-const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
+const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set([...(modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)),.../* cores que existiram e ainda não têm desenho */modeloDe(id)?.coresSem3D||[]])],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
 const daMoto=id=>orc.motos[id]||={ano:'',cor:''};
 /* A mesma cor pode ter um desenho por ano: vale a do ano escolhido, se houver */
 function pintaMoto(id){const m=orc.motos[id];if(!m?.cor||id!==carenagens.id)return;const l=modeloDe(id).cores.filter(c=>semAnos(c.nome)===m.cor),ano=m.ano.split('|')[1],c=l.find(c=>ano&&/\d{4}/.test(c.nome)&&anosDe(c.nome.replace(/^[^,]*,/,'')).includes(+ano))||l[0];if(c&&c.id!==carenagens.est.cor)carenagens.pinta(c.id)}
@@ -93,7 +93,7 @@ function acao(){const c=$('#ficha .orcar');if(!c||!naFicha)return;const {it,codi
   if(it.lado&&!emPar(it))cria('p',c,'Direita e esquerda são de quem está sentado na moto.','fraco');
   const ano=orc.motos[id]?.ano,r=codigo(codigos,id,ano),l=linhas(codigos,id),motos=new Set(opcoes(id).map(o=>o.q)).size>1;
   if(r.cods||!l.length||ano){const o=opcoes(id).find(o=>o.v===ano),p=cria('p',c,null,'codigo');cria('span',p,'Código Honda'+(o?', '+o.texto:''));cria('b',p,r.cods||'Ainda não conferido')}
-  else{const g=cria('dl',c,null,'codigos');cria('dt',g,'Código Honda');for(const x of l){const d=cria('dd',g);cria('span',d,(motos?nomeDe(x.q)+', ':'')+x.periodo+(x.freio?', '+FREIO[x.freio]:'')+(x.cor?', só na '+x.cor:''));const b=cria('b',d);for(const k of x.cods)cria('i',b,k)}}
+  else{const g=cria('dl',c,null,'codigos');cria('dt',g,'Código Honda');for(const x of l){const d=cria('dd',g);cria('span',d,(motos?nomeDe(x.q)+', ':'')+x.periodo+(x.freio?', '+FREIO[x.freio]:'')+(x.cor?', '+x.diz:''));const b=cria('b',d);for(const k of x.cods)cria('i',b,k)}}
   if((r.cods||l.length&&!ano)&&deLoja(id))cria('p',c,'Código visto em loja. Confirme com o distribuidor.','fraco')}
 document.addEventListener('ficha',({detail:{peca:it,codigos,moto}})=>{
   const a=+new URLSearchParams(location.search).get('ano'),o=a&&!orc.motos[moto.id]?.ano&&opcoes(moto.id).find(o=>o.ano===a);if(o)daMoto(moto.id).ano=o.v;
