@@ -4,9 +4,9 @@ const G=[-200,330,0];
 export default {
 cor:'branca',
 /* malhas das Carenagens que esta moto não tem, ou que novas.js refaz */
-fora:/_v25$|^r_(cabos|cabos_freio|miolo|fiacao|fundo_frente|caixa_bateria|tanque|escape_v16|flange_escape|paraf_flange_escape|pedal_freio_v16|braco_freio|quadro|capa_corrente|corrente|mangueira_ar|bracadeira_ar|banco_apoio|sanfona_freio|paraf_sanfona|chapa_buzina_e|barra_pedaleira|pedaleira_[de]|braco_freio_diant|guia_cabo|protetor_escape_v16|fecha_vao|para_barro|pedal_marcha|pedal_partida_v16|paraf_paralama|paraf_protetor_v16)$/,
+fora:/_v25$|^r_(cabos|cabos_freio|miolo|fiacao|fundo_frente|caixa_bateria|tanque|escape_v16|flange_escape|paraf_flange_escape|pedal_freio_v16|braco_freio|quadro|capa_corrente|corrente|mangueira_ar|bracadeira_ar|banco_apoio|sanfona_freio|paraf_sanfona|chapa_buzina_e|barra_pedaleira|pedaleira_[de]|braco_freio_diant|guia_cabo|protetor_escape_v16|fecha_vao|para_barro|pedal_marcha|pedal_partida_v16|paraf_paralama|paraf_protetor_v16|botoes_d)$/,
 /* do 3D de Freios e rodas: o que novas.js refaz, porque desde 2019 o freio é combinado */
-foraDosFreios:/^r_(terminal_cabo_diant|ponta_cabo_diant|porca_regulagem_diant|pino_conexao_diant|mola_cabo_diant|braco_freio_diant|vareta|cupilha_vareta|pedal_freio|trava_pedal|eixo_pedal|mola_pedal|capa_corrente|corrente|emenda_corrente|para_barro)$/,
+foraDosFreios:/^r_(cabo_diant|terminal_cabo_diant|ponta_cabo_diant|porca_regulagem_diant|pino_conexao_diant|mola_cabo_diant|braco_freio_diant|vareta|cupilha_vareta|pedal_freio|trava_pedal|eixo_pedal|mola_pedal|capa_corrente|corrente|emenda_corrente|para_barro)$/,
 /* o que anda, em mm, para o motor ficar no lugar da foto: virabrequim de (614, 282,6) para (640, 276). A buzina desce para o suporte dela */
 desloca:[['^r_motor_',[26,-6.6,0]],['^r_(pinhao|placa_pinhao|paraf_placa_pinhao)$',[16.8,-7,-5]],['^r_buzina_e$',[0,-20,0]],['^r_gancho_banco$',[0,7,0]],['^r_fenda_trava$',[0,0,-9.6]]],
 /* malha dos freios que novas.js refez, com outro nome */
@@ -58,7 +58,7 @@ pecas:[
 ['direcao','Guidão e comandos','guidao','Guidão',['r_guidao'],G,'Tubo de aço preto. Torto depois de um tombo, se troca: não se desentorta.',{codigos:[['53100-K62-B00']]}],
 ['direcao','Guidão e comandos','fixador_guidao','Suporte do guidão',['r_suporte_guidao','r_paraf_guidao'],[-160,180,0],'Prende o guidão na coluna da direção, com parafusos.'],
 ['direcao','Guidão e comandos','manopla','Manopla',['r_manopla_d','r_manopla_e'],[-200,330,160],'Borracha da mão. A do lado direito gira junto com o acelerador.',{lados:1,outros:'punho'}],
-['direcao','Guidão e comandos','comando','Comandos do punho',['r_comando_d','r_botoes_d','r_comando_e','r_botoes_e'],[-200,430,0],'',{lados:1,textos:{d:'Caixa do acelerador. Não tem botão de partida: esta moto pega no pedal.',e:'Farol alto e baixo, setas e buzina.'},outros:'chave de luz, interruptores'}],
+['direcao','Guidão e comandos','comando','Comandos do punho',['r_comando_d','r_comando_e','r_botoes_e'],[-200,430,0],'',{lados:1,textos:{d:'Caixa do acelerador. Não tem botão de partida: esta moto pega no pedal.',e:'Farol alto e baixo, setas e buzina.'},outros:'chave de luz, interruptores'}],
 ['direcao','Guidão e comandos','retrovisor','Retrovisor',['r_espelho_d_corpo','r_vidro_d','r_espelho_e_corpo','r_vidro_e','n_base_espelho_d','n_base_espelho_e'],[-200,480,40],'Rosqueia no suporte do guidão. Vende por lado.',{lados:1,outros:'espelho'}],
 ['direcao','Guidão e comandos','manete_embreagem','Manete da embreagem',['r_manete_e'],[-200,380,-160],'Fica do lado esquerdo. Apertado, solta a embreagem para trocar de marcha. A folga na ponta se acerta no cabo.',{outros:'manicoto, alavanca da embreagem'}],
 ['direcao','Guidão e comandos','suporte_manete_e','Suporte do manete da embreagem',['r_suporte_manete_e'],[-160,330,-120],'Abraça o guidão. Segura o manete da embreagem e o retrovisor esquerdo.'],
@@ -70,8 +70,8 @@ pecas:[
 ['direcao','Painel e chave','chave_ignicao','Chave de ignição',['r_chave_*','n_chave','n_chave_lamina'],[-240,220,60],'Fica no painel, do lado direito. Liga a moto. Miolo com folga ou travando: troque o conjunto.',{outros:'miolo, contato, cilindro da chave'}],
 ['direcao','Painel e chave','trava_direcao','Trava da direção',['r_trava','r_miolo_trava','r_fenda_trava'],[60,-40,200],'Trava o guidão virado. Fica no tubo da direção, separada da chave de ignição.',{outros:'trava do guidão, antifurto'}],
 ['direcao','Painel e chave','cabo_velocimetro','Cabo do velocímetro',['n_cabo_velocimetro'],[0,0,0],'Vai do espelho do freio da frente até o painel. Partido ou solto, o ponteiro não mexe.',{codigos:[['44830-GFP-C30']]}],
-['chassi','Quadro','quadro','Quadro',['n_quadro'],[0,0,0],'É a peça que leva o número gravado, e a troca precisa ser regularizada no Detran. Em batida de frente, confira o tubo da direção.',{outros:'chassi'}],
-['chassi','Quadro','paraf_motor','Parafusos do motor',['n_paraf_motor*'],[0,0,200],'Prendem o motor no quadro.'],
+['chassi','Chassi','quadro','Quadro',['n_quadro'],[0,0,0],'É a peça que leva o número gravado, e a troca precisa ser regularizada no Detran. Em batida de frente, confira o tubo da direção.',{outros:'chassi'}],
+['chassi','Chassi','paraf_motor','Parafusos do motor',['n_paraf_motor*'],[0,0,200],'Prendem o motor no quadro.'],
 ['chassi','Pedaleiras, pedais e descanso','barra_pedaleira','Suporte das pedaleiras',['r_barra_pedaleira'],[0,-140,0],'Barra presa embaixo do motor. Segura as duas pedaleiras e o descanso lateral. Torta, a moto deita e ela bate no motor.',{outros:'barra do estribo',codigos:[['50610-K62-B00']]}],
 ['chassi','Pedaleiras, pedais e descanso','paraf_barra','Parafusos do suporte das pedaleiras',['n_paraf_barra'],[0,-230,0],'São quatro, por baixo. Prendem a barra na carcaça do motor.'],
 ['chassi','Pedaleiras, pedais e descanso','pedaleira','Borracha da pedaleira',['r_pedaleira_d','r_pedaleira_e'],[0,-140,140],'Encaixa na ponta da barra.',{lados:1,outros:'estribo'}],
@@ -93,7 +93,7 @@ pecas:[
 ['freios','Freio combinado','ligacao_cbs','Ligação do freio combinado',['n_ligacao_cbs'],[-20,30,200],'Chapinhas, bielas e pinos que dividem a força do pedal entre a vareta de trás e o cabo da frente. Forma aproximada.',{outros:'equalizador, CBS'}],
 ['freios','Freio combinado','mola_cbs','Mola do freio combinado',['n_mola_cbs'],[-20,60,260],'Segura a parte da frente até o pedal ser apertado com mais força.'],
 ['freios','Freio combinado','cabo_cbs','Cabo do freio combinado',['n_cabo_cbs','n_ponta_cabo_cbs'],[0,0,0],'Leva a força do pedal até o freio da frente. Na roda chegam dois cabos de freio, este e o do manete. Siga o cabo com a mão para saber qual é qual.',{outros:'cabo do CBS'}],
-['freios','Freio dianteiro','d_cabo','Cabo do freio dianteiro',['r_cabo_diant','r_terminal_cabo_manete','n_ponta_cabo_manete'],[0,0,0],'Vai do manete até o braço do freio da frente, com a porca de regulagem na ponta de baixo. Desfiado, dobrado ou duro para correr, tem de ser trocado.'],
+['freios','Freio dianteiro','d_cabo','Cabo do freio dianteiro',['n_cabo_manete','r_terminal_cabo_manete','n_ponta_cabo_manete'],[0,0,0],'Vai do manete até o braço do freio da frente, com a porca de regulagem na ponta de baixo. Desfiado, dobrado ou duro para correr, tem de ser trocado.'],
 ['freios','Freio traseiro','t_vareta','Vareta do freio',['n_vareta'],[0,-30,300],'Liga o pedal ao braço do freio de trás. Uma ponta tem rosca, para regular.',{outros:'tirante do freio'}],
 ['freios','Freio dianteiro','d_guia_cabos','Guia dos cabos',['n_guia_cabos'],[0,0,-330],'Presa no espelho. Segura a capa dos dois cabos do freio.'],
 ['eletrica','Bateria e fusíveis','caixa_bateria','Suporte da bateria',['n_caixa_bateria','n_cinta_bateria'],[-40,120,0],'Caixa de plástico embaixo do banco, na frente da caixa do filtro de ar. A cinta de borracha segura a bateria.',{outros:'caixa da bateria'}],
@@ -160,6 +160,7 @@ textos:{
 'freios/d_tambor':{texto:'O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver. No manual de 2016 o limite é 111 mm.'},
 'freios/t_tambor':{texto:'O anel de ferro onde a lona encosta. Faz parte do cubo e não sai dele: aqui aparece separado só para você ver. No manual de 2016 o limite é 111 mm.'},
 'freios/d_espelho':{codigos:[['45010-K62-BA0']]},'freios/t_espelho':{codigos:[['43100-KSS-J30']]},
+'suspensao/t_esticador':{texto:'Puxa o eixo para trás e regula a folga da corrente. Deixe os dois lados na mesma marca.'},'rodas/t_bucha':{texto:'Fica no eixo, deste lado, e mantém a roda no meio.'},
 'direcao/porca':{texto:'Prende a coluna, com uma arruela embaixo.'},
 'suspensao/d_mola':{nome:'Mola da bengala',dado:null},'suspensao/d_canela':{dado:null,texto:'A parte de baixo, onde vai o eixo da roda. A da esquerda é diferente: tem o encaixe do espelho do freio.'},
 'suspensao/t_amortecedor':{texto:'São dois, vendidos montados, com a mola. Têm regulagem de pré-carga. Se vazar óleo ou a traseira ficar balançando, troque os dois.'},
@@ -187,5 +188,7 @@ nomes:{'suspensao/d_trava':'Anel trava do retentor','suspensao/d_retentor':'Rete
 repetidas:['m_pinhao_saida','m_placa_pinhao','m_placa_pinhao#0','m_placa_pinhao#1'],
 /* o que esta tela diz diferente da área Motor. O resto vem de textos-pecas-110.js, sem os apertos */
 motor:{
-pinhao_saida:['Pinhão da corrente de transmissão']},
+pinhao_saida:['Pinhão da corrente de transmissão'],
+rolete_adm:[,'Rola sobre o ressalto do comando e diminui o atrito.'],
+pedal:[,'O pé esquerdo move o pedal para trocar de marcha. A ordem é N, 1, 2, 3 e 4, sempre para o mesmo lado.']},
 codigosMotor:{mola_kick:'28281-KWB-600'}};
