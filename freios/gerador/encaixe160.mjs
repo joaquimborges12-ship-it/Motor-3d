@@ -42,6 +42,8 @@ export function encaixa(p){
   /* rolete: a orelha encosta no tubo do berço e o parafuso acaba nela */
   if(id==='rolete')p[2]=p[2].move(([x,y,z])=>[x-6,y-2,z+DZ]);
   if(id==='paraf_rolete')p[2]=J(cil([496,322,-84],[496,322,-46],4,16),torno([496,322,CZ],Zd,[[4,-14],[6.4,-14],[6.4,14],[4,14]],20),placa(contorno([[487,322],[490,315],[497,313],[512,318],[514,330],[497,331],[490,329]],3),-83,-79.5,{ch:.5}),parafuso([496,322,-83],Ze,5.4,5));
+  /* reservatório 5 mm mais baixo, para a tampa não encostar no silencioso */
+  if(/^(tampa_|paraf_)?reservatorio_tras$/.test(id))p[2]=p[2].move(([x,y,z])=>[x,y-5,z]);
   /* a cabeça do eixo de trás encosta na balança */
   if(id==='eixo_tras')p[2]=p[2].move(([x,y,z])=>[x,y,z<-99?z+2.5:z]);
   /* cubo: a flange da coroa e as torres dos parafusos vão junto com a coroa; as porcas assentam mais para fora, longe dos raios */

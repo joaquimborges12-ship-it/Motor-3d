@@ -52,7 +52,7 @@ for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0]
 /* encaixe na moto inteira (a ESD, com a relação da Bros 150, fica como estava) */
 if(!ESD){novas.forEach(encaixa);
 /* chapinha que prende o reservatório no parafuso do suporte do garupa, como na foto de 2016 */
-const [a,b]=[[315.4,517],[359,519.3]];novas.push(['r_suporte_reservatorio_tras','preto',chapa(contorno([[a[0]-8,a[1]-3],[a[0]-4,a[1]-8],[a[0]+4,a[1]-8],[b[0]+3,b[1]-9],[b[0]+9,b[1]],[b[0]+3,b[1]+9],[a[0]+2,a[1]+8],[a[0]-6,a[1]+6]],3),[circulo(...b,4.4,18),circulo(...a,2.6,14)],97.4,100.6),34])}
+const [a,b]=[[315.4,512],[359,519.3]];novas.push(['r_suporte_reservatorio_tras','preto',chapa(contorno([[a[0]-8,a[1]-3],[a[0]-4,a[1]-8],[a[0]+4,a[1]-8],[b[0]+3,b[1]-9],[b[0]+9,b[1]],[b[0]+3,b[1]+9],[a[0]+2,a[1]+8],[a[0]-6,a[1]+6]],3),[circulo(...b,4.4,18),circulo(...a,2.6,14)],97.4,100.6),34])}
 mkdirSync(new URL(`../${ID}/`,import.meta.url),{recursive:true});
 /* 2015 a 2017, pelas fotos de fábrica: balança prata (preta só na 2017), miolo do disco de trás da cor do metal (o da frente é preto) e presilha preta na mangueira de trás */
 if(SEM)for(const p of novas){if(/^r_(balanca|balanca_rasgo)$/.test(p[0]))p[1]=p[0]==='r_balanca'?'prata':p[1];if(/^r_miolo_disco_tras$/.test(p[0]))p[1]='disco';if(p[0]==='r_presilha_tras')p[1]='borracha'}

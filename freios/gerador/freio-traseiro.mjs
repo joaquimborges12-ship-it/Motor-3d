@@ -7,7 +7,7 @@ import {TAU,LD,Zd,Ze,J,anel,CT,olhal,sangrador,tampaSangrador,oring,pistaGasta} 
 export const PINO_HASTE=[0,0,0],ZM=112.5;
 const mix3=(a,b,t)=>a.map((x,i)=>mix(x,b[i],t));
 /* do bico do reservatório ao do cilindro mestre */
-export const CAM_RES=(c=>[[c[0]+13,c[1]-27,104],[301,473,104],[328,463,104],[356,456,104],[379,444,105],[392,425,108.5],[398,406,112],[406,395,ZM]])(G(636,850,104));
+export const CAM_RES=(c=>[[c[0]+13,c[1]-32,104],[302,470,104],[328,463,104],[356,456,104],[379,444,105],[392,425,108.5],[398,406,112],[406,395,ZM]])(G(636,850,104));
 /* Pinça e suporte: contornos tirados de duas fotos retas da peça solta, uma de cada lado, giradas para o lugar dela na moto */
 const gira=(x,y,g,k)=>[(x*Math.cos(g)-y*Math.sin(g))/k,310+(x*Math.sin(g)+y*Math.cos(g))/k];
 export const S2=(px,py)=>gira(px-790,340-py,.693,3.7),S6=(px,py)=>gira(1175-px,1100-py,.222,4.1);
