@@ -6,7 +6,7 @@ window.MOTOS_ELETRICA=[
   {id:'start160',nome:'CG 160 Start',anos:'2018 a 2021',cor:'#4a4f54',pintada:'tanque',preta:'paralama_dianteiro lateral_farol_d lateral_farol_e bolha rabeta_d rabeta_e rabeta_central tampa_lateral_d tampa_lateral_e',v:'8d10d3b5',vd:'d218dca9'},
   {id:'fan2008',nome:'CG 125 Fan',anos:'2006 a 2008',cor:'#6b7175',pintada:'tanque',preta:'paralama_dianteiro rabeta_d rabeta_e tampa_lateral_d tampa_lateral_e tampa_ponta_d tampa_ponta_e tampa_baixo_d tampa_baixo_e',v:'8ebae8c8',vd:'4f539ce3'},
   {id:'fan2009',nome:'CG 125 Fan ES',anos:'2009 a 2011',cor:'#1b2fc4',pintada:'tanque rabeta_d rabeta_e rabeta_central',preta:'paralama_dianteiro tampa_lateral_d tampa_lateral_e tampa_ponta_d tampa_ponta_e tampa_baixo_d tampa_baixo_e',v:'63457bad',vd:'9790d692'},
-  {id:'pop110',nome:'Pop 110i',anos:'2016 a 2024',cor:'#c1121c',pintada:'lateral_d lateral_e paralama_dianteiro',v:'36047afe',vd:'6b6f2ef4'},
+  {id:'pop110',nome:'Pop 110i',anos:'2016 a 2024',cor:'#c1121c',pintada:'lateral_d lateral_e paralama_dianteiro',v:'568bc8e9',vd:'03dab819'},
   {id:'biz125',nome:'Biz 125 ES',anos:'2009 e 2010',cor:'#c1121c',pintada:'escudo tampa_lateral_d tampa_lateral_e rabeta paralama_dianteiro capa_farol_es capa_tras',v:'d7fa58d3',vd:'cc3ad7c6'},
   {id:'bros150carb',nome:'Bros 150 ESD carburador',curto:'Bros 150 ESD',anos:'2003 a 2005',tipo:'Carburador',cor:'#c1121c',pintada:'aba_d aba_e bico paralama_dianteiro rabeta tampa_lateral_d tampa_lateral_e',v:'9dccf5dc',vd:'d574cb88'},
   {id:'bros150',nome:'Bros 150 ESD',anos:'2009 e 2010',tipo:'Injeção eletrônica',cor:'#f0b400',pintada:'aba_d aba_e bico paralama_dianteiro',v:'c1681241',vd:'d2ff2abf'},
