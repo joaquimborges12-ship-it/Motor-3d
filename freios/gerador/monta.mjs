@@ -16,6 +16,7 @@ import {freioDianteiro} from './freio-dianteiro.mjs';
 import {freiosDisco} from './freios-bros150.mjs';
 import {gravaSemCbs,gravaEsd,LISTA_SEM} from './fichas-semcbs160.mjs';
 import {relacao} from './relacao.mjs';
+import {encaixa,estreita} from './encaixe160.mjs';
 import {freioTraseiro,PINO_HASTE} from './freio-traseiro.mjs';
 import {gravaPastilhas,gravaLista} from './pastilhas-soltas.mjs';
 import {suspensao} from './suspensao.mjs';
@@ -41,19 +42,23 @@ const nomes=new Set(novas.map(p=>p[0]));
 for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0])&&!nomes.has(p[0])&&!(ESD&&DISCO_TRAS.test(p[0]))){
   /* ponta de trás do pedal: entra no garfo da haste, com o furo do pino (S18 22-18 e 22-43) */
   if(p[0]==='r_pedal_freio'){const [x,y]=PINO_HASTE,o=[];for(let i=0;i<=12;i++){const g=Math.PI*(.5+i/12);o.push([x+7.2*Math.cos(g),y+7.2*Math.sin(g)])}
-    p[2].junta(chapa(contorno([...o,[x+12,y-7.2],[x+24,y-8.4],[x+27,y-3],[x+27,y+4],[x+24,y+8.4],[x+12,y+7.6]],3),[circulo(x,y,3.7,20)],104.6,111.2))}
+    p[2].junta(chapa(contorno([...o,[x+12,y-7.2],[x+24,y-8.4],[x+27,y-3],[x+27,y+4],[x+24,y+8.4],[x+12,y+7.6]],3),[circulo(x,y,3.7,20)],108.7,115.3))}
   /* orelhas do lado do disco um pouco menores, para não encostar na pastilha; flange da coroa em estrela de seis pontas, como no cubo original */
   if(p[0]==='r_cubo_tras')p[2]=p[2].move(([x,y,z])=>{const r=Math.hypot(x,y-310),k=z>27&&r>70?70/r:1;return [x*k,310+(y-310)*k,z]}).junta(chapa(contorno(Array.from({length:6},(_,i)=>[[-.13,78],[0,81],[.13,78],[.3,62],[TAU/12,57],[TAU/6-.3,62]].map(([a,r])=>{const g=.35+i/6*TAU+a;return [r*Math.cos(g),310+r*Math.sin(g)]})).flat(),2.5),[circulo(0,310,30,48),...Array.from({length:6},(_,i)=>circulo(70*Math.cos(.35+i/6*TAU),310+70*Math.sin(.35+i/6*TAU),4.1,14))],-56.5,-50));
   if(p[0]==='r_mesa_cima')p[2]=mesas160().cima;
   if(p[0]==='r_mesa_baixo')p[2]=J(mesas160().baixo,dir.dentes);
   if(p[0]==='r_paraf_mesa_cima')p[2]=J(LD.map(q=>parafuso(F(-23,24,116*q),[fn[0],fn[1],0],6,7)));
   novas.push(p)}
+/* encaixe na moto inteira (a ESD, com a relação da Bros 150, fica como estava) */
+if(!ESD){novas.forEach(encaixa);
+/* chapinha que prende o reservatório no parafuso do suporte do garupa, como na foto de 2016 */
+const [a,b]=[[315.4,517],[359,519.3]];novas.push(['r_suporte_reservatorio_tras','preto',chapa(contorno([[a[0]-8,a[1]-3],[a[0]-4,a[1]-8],[a[0]+4,a[1]-8],[b[0]+3,b[1]-9],[b[0]+9,b[1]],[b[0]+3,b[1]+9],[a[0]+2,a[1]+8],[a[0]-6,a[1]+6]],3),[circulo(...b,4.4,18),circulo(...a,2.6,14)],97.4,100.6),34])}
 mkdirSync(new URL(`../${ID}/`,import.meta.url),{recursive:true});
 /* 2015 a 2017, pelas fotos de fábrica: balança prata (preta só na 2017), miolo do disco de trás da cor do metal (o da frente é preto) e presilha preta na mangueira de trás */
 if(SEM)for(const p of novas){if(/^r_(balanca|balanca_rasgo)$/.test(p[0]))p[1]=p[0]==='r_balanca'?'prata':p[1];if(/^r_miolo_disco_tras$/.test(p[0]))p[1]='disco';if(p[0]==='r_presilha_tras')p[1]='borracha'}
 if(!process.env.SO_FICHAS&&!process.env.SOLTAS)await (SEM?gravaLista(ID,ESD?LISTA_SEM.slice(0,1):LISTA_SEM,antigo.chao):gravaPastilhas(antigo.chao));
 const FORA_BASE=/^r_motor_(eixo_primario|junta|retentor|bujao|arruela|oring|tb_|bi_|isolador|sensor_tem|pressao|medidor)|^r_(bateria|caixa_bat|cinta|paraf_cinta|rele|borracha_rele|fusivel|cabo_(positivo|partida|terra)|capa_terminal|chicote|regulador|paraf_reg|modulo|bobina|paraf_bob|cachimbo|caixa_fus|sensor_inc|miolo|duto_ar|flexivel|capa_manete_d|faixa_pneu|pneu|pinca|sangrador|pinos_pinca|suporte_pinca|paraf_pinca|pastilha|disco|miolo_disco|rebites_disco|paraf_disco|pinhao|placa_pinhao|coroa|paraf_coroa|corrente|emenda|cilindro_mestre|tampa_mestre|paraf_mestre)|^(placa$|lanterna_fundo|farol_lamp|farol_refl)/;
-const pneus=antigo.pecas.filter(p=>/^r_(faixa_)?pneu/.test(p.id));
+const pneus=antigo.pecas.filter(p=>/^r_(faixa_)?pneu/.test(p.id)).map(estreita);
 /* Pneu bom e gasto em fatia cortada, só para "Quando trocar" */
 for(const s of ['diant','tras'])for(const g of ['','_gasta']){const f=fatia(s,!!g);novas.push(['r_pneu_'+s+'__fatia'+g,'pneu',f.pneu,34],['r_twi_'+s+'__fatia'+g,'borracha',f.barra,34])}
 /* Do chassi sai o tubo da direção, que agora é peça separada */

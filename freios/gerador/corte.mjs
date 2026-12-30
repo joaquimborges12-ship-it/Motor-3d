@@ -3,6 +3,7 @@ import {cruz,sub,Malha,soma,uni} from '../../carenagens/gerador/geo.mjs';
 import Delaunator from '../../carenagens/gerador/node_modules/delaunator/index.js';
 import {dentro} from '../../carenagens/gerador/geo.mjs';
 import {CD,CT,J} from './comum.mjs';
+/* 110 mm no pneu de trás: ver PNEU em encaixe160.mjs */const PN=r=>{const t=Math.max(0,Math.min(1,(r-226)/26));return 1-(1-55/62.4)*t*t*(3-2*t)};
 export const ANG=[Math.PI*.18,Math.PI*.55];
 /* perfil fechado em (raio, z), com furo opcional, posto de pé no ângulo g */
 export function face(c,g,borda,furos=[],n=0){const m=new Malha(),pts=[borda,...furos].flat();for(const [r,z] of pts)m.ponto([c[0]+r*Math.cos(g),c[1]+r*Math.sin(g),z]);
@@ -11,7 +12,7 @@ export const dens=(l,p=2.5)=>l.flatMap((a,i)=>{const b=l[(i+1)%l.length],n=Math.
 const TAU=2*Math.PI;
 export function cortes(){
   const out=[];
-  for(const [s,c,R,w,aro,L] of [['diant',CD,321.5,46,247,27],['tras',CT,315,56,222,33]]){const h=R-aro,add=(id,mat,b,f)=>out.push(['r_'+id+'_'+s+'__corte',mat,J(ANG.map(g=>face(c,g,dens(b),f?.map(x=>dens(x))))),40]);
+  for(const [s,c,R,w,aro,L] of [['diant',CD,321.5,46,247,27],['tras',CT,315,56,222,33]]){const h=R-aro,add=(id,mat,b0,f)=>{const b=s==='tras'&&id==='pneu'?b0.map(([r,z])=>[r,z*PN(r)]):b0;out.push(['r_'+id+'_'+s+'__corte',mat,J(ANG.map(g=>face(c,g,dens(b),f?.map(x=>dens(x))))),40])};
     const fora=[[aro-3,w*.6],[aro+2,w*.66],[aro+h*.12,w*.8],[aro+h*.3,w*.95],[aro+h*.5,w],[R-38,w*.97],[R-25,w*.86],[R-14.5,w*.62],[R-8.5,w*.3],[R-7,0]],esp=l=>[...l,...l.slice(0,l[l.length-1][1]===0?-1:undefined).reverse().map(([r,z])=>[r,-z])];
     const den=[[aro-3,w*.6-7],[aro+5,w*.6-5],[aro+h*.3,w*.95-6],[aro+h*.5,w-6],[R-38,w*.97-6.4],[R-27,w*.82-5],[R-20,w*.5],[R-17,0]];
     /* pneu: os dois lados separados viram um perfil só, fora e dentro */

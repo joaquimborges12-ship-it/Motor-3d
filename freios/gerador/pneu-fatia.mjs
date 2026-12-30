@@ -4,7 +4,7 @@ import {contorno,Malha,mix,uni,dentro} from '../../carenagens/gerador/geo.mjs';
 import Delaunator from '../../carenagens/gerador/node_modules/delaunator/index.js';
 import {CD,CT} from './comum.mjs';
 const COMP=60; // alturas a partir da linha R-7 do pneu inteiro
-const RODAS={diant:{c:CD,R:321.5,w:46,aro:247,passo:34},tras:{c:CT,R:315,w:56,aro:222,passo:38}};
+const RODAS={diant:{c:CD,R:321.5,w:46,aro:247,passo:34},tras:{c:CT,R:315,w:49.4,aro:222,passo:38}};
 /* corta um polígono (a,l) em a>=x (s=1) ou a<=x (s=-1) */
 const corta=(l,x,s)=>{const r=[];l.forEach((p,i)=>{const q=l[(i+1)%l.length],dp=(p[0]-x)*s,dq=(q[0]-x)*s;if(dp>=0)r.push(p);if(dp*dq<0){const t=dp/(dp-dq);r.push([x,mix(p[1],q[1],t)])}});return r};
 const dens=(l,d)=>l.flatMap((a,i)=>{const b=l[(i+1)%l.length],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/d));return Array.from({length:n},(_,k)=>[mix(a[0],b[0],k/n),mix(a[1],b[1],k/n)])});

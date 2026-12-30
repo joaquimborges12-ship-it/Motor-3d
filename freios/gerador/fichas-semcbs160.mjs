@@ -103,6 +103,7 @@ export function gravaEsd(tem,{fd,ft},feitas){
   const L=re=>[...tem].filter(k=>re.test(k)&&!/__/.test(k)),g=mv.grupos,noEsp=L(/^r_((sapata|lona)\d|molas_sapata|came|espelho_freio|feltro|mola_retorno|placa_indicadora|braco_freio|paraf_braco_freio)_tras$/);
   for(const k of Object.keys(g)){g[k]=g[k].filter(x=>tem.has(x));if(!g[k].length)delete g[k]}g.gira_tras.push('r_tambor_tras');g.sobe_tras=[...new Set([...g.sobe_tras,'r_tambor_tras',...noEsp])];
   for(const k of ['pastilha_tras_dentro','pastilha_tras_fora','embolo_tras','corpo_pinca_tras'])delete g[k];
+  /* a corrente da ESD é a do cubo a tambor da Bros 150, em -60,4 */mv.corrente.z=-60.4;for(const t of troca)if(t.parte==='relacao'&&t.nome!=='Corrente')t.aponta=[t.aponta[0],t.aponta[1],-63.4];
   mv.nota=V.movimento.nota;mv.freio.traseiro=ft.mov;mv.freio.pedal=ft.pedal;mv.freio.vidro=R('pinca_diant cilindro_mestre espelho_freio_tras');delete mv.freio.fluido.pedal;
   mv.corte.corta=[...new Set([...mv.corte.corta.filter(x=>tem.has(x)),'r_tambor_tras'])];mv.corte.faces=[...tem].filter(k=>/_(diant|tras)__corte$/.test(k));
   const us=new Set();for(const Q of partes)for(const x of Q.pecas)for(const k of x.malhas){us.add(k);if(!tem.has(k))falta.push(Q.id+': '+k);if(x.sai&&!Array.isArray(x.sai)&&!x.sai[k])falta.push(Q.id+': sai de '+k)}

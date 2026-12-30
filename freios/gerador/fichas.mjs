@@ -7,7 +7,7 @@ import {separaRodas} from './rolamentos.mjs';
 import vm from 'vm';
 import {TAU,linhaDoMeio,CD,CT,PIN,PASSO,ELOS,DC,DP,F,fd,fn,cima,T1,Q,er,es,lm,dg,DZ,CZ} from './comum.mjs';
 import {AM,AMC} from './suspensao.mjs';
-import {PINO_HASTE} from './freio-traseiro.mjs';
+import {PINO_HASTE,CAM_RES} from './freio-traseiro.mjs';
 import {LISTA} from './pastilhas-soltas.mjs';
 import {ANG} from './corte.mjs';
 import {G} from '../../carenagens/gerador/resto.mjs';
@@ -88,7 +88,7 @@ const freioT={id:'freio_traseiro',nome:'Freio traseiro',resumo:'Disco, pastilhas
  p('haste','Haste e anel trava','haste_mestre_tras trava_mestre_tras pino_haste_tras',{haste_mestre_tras:t([Y,-150]),trava_mestre_tras:t([Y,-128]),pino_haste_tras:t([Y,-150],[z(1),45])},27,{qtd:1,texto:'Liga o pedal ao cilindro. A rosca regula a altura do pedal.'}),
  p('fole','Coifa','fole_mestre_tras',t([Y,-140]),26,{qtd:1,texto:'Borracha de baixo. Não deixa entrar barro no cilindro.'}),
  p('paraf_mestre','Parafusos do cilindro mestre','paraf_mestre_tras',t([z(1),45]),24,{qtd:2,texto:'Prendem o cilindro mestre no chassi.'}),
- p('reservatorio','Reservatório','reservatorio_tras tampa_reservatorio_tras paraf_reservatorio_tras',{reservatorio_tras:t([X,60],[Y,30]),tampa_reservatorio_tras:t([X,60],[Y,65]),paraf_reservatorio_tras:t([X,60],[Y,30],[z(1),40])},23,{qtd:1,cod:'reservatorio_traseiro',aperto:'1,5 N.m nos parafusos da tampa',fonte:S18+'22-51',texto:'Guarda o fluido de trás. O nível fica entre as marcas UPPER e LOWER.'}),
+ p('reservatorio','Reservatório','reservatorio_tras tampa_reservatorio_tras paraf_reservatorio_tras suporte_reservatorio_tras',{suporte_reservatorio_tras:t([X,60],[Y,30],[z(-1),30]),reservatorio_tras:t([X,60],[Y,30]),tampa_reservatorio_tras:t([X,60],[Y,65]),paraf_reservatorio_tras:t([X,60],[Y,30],[z(1),40])},23,{qtd:1,cod:'reservatorio_traseiro',aperto:'1,5 N.m nos parafusos da tampa',fonte:S18+'22-51',texto:'Guarda o fluido de trás. O nível fica entre as marcas UPPER e LOWER.'}),
  p('mangueira_reservatorio','Mangueira do reservatório','mangueira_reservatorio abracadeira_mangueira',z(0),8,{qtd:1,mostra:'montado',cod:'mangueira_reservatorio',texto:'Desce o fluido do reservatório para o cilindro mestre.'}),
  p('pedal','Pedal do freio','pedal_freio mola_freio vedador_pedal trava_pedal',{pedal_freio:[-420,-150,330],mola_freio:[-420,-185,330],vedador_pedal:[-420,-150,290],trava_pedal:[-420,-150,375]},25,{qtd:1,cod:'pedal_freio',texto:'Aciona os dois freios ao mesmo tempo, o de trás e, pela PCV, também o da frente.'}),
  p('interruptor','Interruptor da luz do freio','interruptor_freio mola_interruptor',z(0),10,{qtd:1,mostra:'montado',cod:'interruptor_freio',outros:'cebolinha',texto:'Acende a luz do freio quando o pedal desce.'}),
@@ -204,8 +204,8 @@ export function grava(tem,{fd:D,ft:T,dir:Di},feitas){
   for(const k of tem)if(!usadas.has(k)&&!/__/.test(k))falta.push('sem ficha: '+k);
   if(falta.length)console.log('CONFERIR',falta.join(' | '));
   /* mangueiras: a linha do meio, do cilindro mestre até a pinça, e as peças onde as duas pontas ficam presas */
-  const res=G(636,850,104);for(const [q,id,c,raio,liga] of [[freioD,'flexivel',[...D.cam1].reverse(),5.2,['mestre','pinca']],[freioD,'flexivel_cbs',[...D.cam2].reverse(),5.2,[null,'pinca']],[freioT,'flexivel',T.camPC,5,['pcv','pinca']],[freioT,'flexivel_mestre',T.camMP,5,['mestre','pcv']],[freioT,'tubo_cbs',T.camTubo,2.6,['pcv',null]],
-    [freioT,'mangueira_reservatorio',[[res[0]+13,res[1]-27,104],...[[653,884,104],[676,893,103],[704,896,102],[722,903,102],[729,921,103],[731,936,106],[739,942,108]].map(p=>G(...p))],6.6,['reservatorio','mestre']]])Object.assign(q.pecas.find(x=>x.id===id),{caminho:linhaDoMeio(c),raio,liga});
+  for(const [q,id,c,raio,liga] of [[freioD,'flexivel',[...D.cam1].reverse(),5.2,['mestre','pinca']],[freioD,'flexivel_cbs',[...D.cam2].reverse(),5.2,[null,'pinca']],[freioT,'flexivel',T.camPC,5,['pcv','pinca']],[freioT,'flexivel_mestre',T.camMP,5,['mestre','pcv']],[freioT,'tubo_cbs',T.camTubo,2.6,['pcv',null]],
+    [freioT,'mangueira_reservatorio',CAM_RES,6.2,['reservatorio','mestre']]])Object.assign(q.pecas.find(x=>x.id===id),{caminho:linhaDoMeio(c),raio,liga});
   const L2=re=>[...tem].filter(k=>re.test(k)),L=re=>[...tem].filter(k=>re.test(k)&&!/__/.test(k)),r2=l=>l.map(q=>q.map(x=>Math.round(x*10)/10)),pc=/^r_(pinca_diant|sangrador2?$|tampa_sangrador2?$|coifa_pinca|pino_pastilha$|anel_pino|mola_pastilha$|vedador_embolo\d|guarda_po_embolo\d|paraf_oco_diant|arruela_oco_diant)/,pt=/^r_(pinca_tras|sangrador_tras|tampa_sangrador_tras|pinos_pinca_tras|pino_pastilha_tras|tampao_pino|mola_pastilha_tras|vedador_embolo_tras|guarda_po_embolo_tras|paraf_oco_pinca_tras|arruela_oco_pinca_tras)/;
   const girD=L(/^r_((aro|raios|niples|cubo|camara|fita|pneu|faixa_pneu|disco|miolo_disco|paraf_disco|retentor|rolamento|espacador)_(diant|fora|dentro)|rolamento_tampa|valvula_tampa$)/).filter(k=>k!=='r_eixo_diant'),girT=L(/^r_((aro|raios|niples|cubo|camara|fita|pneu|faixa_pneu|disco|miolo_disco|paraf_disco|retentor|rolamento|espacador)_tras|valvula_tampa_tras|(paraf_|porca_)?coroa)/);
   const pinF=/^r_(pinca_diant|sangrador2?$|tampa_sangrador2?$|coifa_pinca|suporte_pinca$|paraf_pinca_diant|embolo_pinca\d|vedador_embolo\d|guarda_po_embolo\d|pastilha_(chapa|massa)|pino_pastilha$|anel_pino|mola_pastilha$|paraf_oco_diant|arruela_oco_diant)/;
