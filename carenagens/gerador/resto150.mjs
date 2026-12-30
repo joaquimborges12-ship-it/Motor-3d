@@ -83,9 +83,11 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,pi
   quadro150(add,corQuadro);tampaMotor150(add);freio150(add);painel.quadrado?painel2003(add,painel):painel2009(add,painel);add('bandeja_painel','preto_fosco',J(bandeja(beira,painel),painel.quadrado?fundoFarol(1046,.7):fundoFarol(),painel.quadrado?[]:chaoFarol()),60);chave150(add,[996,1052,34]);
   const lat=laterais160().filter(([id])=>!/^r_(pedal_freio|vedador_pedal|trava_pedal|mola_freio|mola_interruptor|interruptor_freio)$/.test(id)).map(([id,mat,m,a])=>[id,mat,/cavalete/.test(id)?m.move(p=>[p[0]-28,p[1],p[2]]):m,a]);
   /* os cabos da 150 passam baixo, entre o guidão e o painel */
-  const fr=frente160(529).filter(([id])=>!/^r_(cabo_acelerador_[ab]|flexivel_diant|painel.*|\w+_painel|tampa_mestre|chave.*)$/.test(id));
+  const fr=frente160(529).filter(([id])=>!/^r_(cabo_embreagem|cabo_acelerador_[ab]|flexivel_diant|painel.*|\w+_painel|tampa_mestre|chave.*)$/.test(id));
   for(const f of fr)if(/tubo_bengala/.test(f[0])){f[1]='polido';f[2]=emAneis(f[2],15.5)}
-  fr.push(...cabos150(!!painel.quadrado),CACHIMBO());
+  fr.push(...cabos150(!!painel.quadrado),CACHIMBO(),CABO_EMB());
+  /* o regulador da manete vai 10 mm para a frente: no lugar da 160 ele entrava no guidão */
+  fr.find(([id])=>id==='r_regulagem_cabo_e')[2].move(p=>[p[0]+10,p[1],p[2]]);
   const SAI=/^r_(quadro|suporte_motor|paraf_quadro|tambor_tras|braco_freio|motor_tampa_dir|haste_freio|suporte_freio)$/;
   let comum=rolante({X,Y,p3,poe:solta,serie:'150',centroMotor:CENTRO,bocaDuto:escape==='2003'?[592.3,621.3,-3]:[606.3,633.3,-1],carburador:escape==='2003',lentePisca:'lente_ambar',apoioGarupa:false,eixoBalanca:false,...muda}).filter(p=>![TROCA.test(p.id)||/^r_(painel|visor_painel|chave)$/.test(p.id),TROCA_LAT.test(p.id),TROCA_ESC.test(p.id),SAI.test(p.id)||p.id==='r_cachimbo_vela'].some(Boolean));
   /* da 2013 em diante o pisca é o losango de lente clara, o mesmo da 160 */
@@ -113,3 +115,5 @@ function cabos150(porBaixo=false){
   const ac=k=>tubo([lc(k?[22,26,-4]:[9,34,-4]),soma(lc(k?[22,26,-4]:[9,34,-4]),k?[16,10,-6]:[8,13,-4]),[k?912:902,1150+k*6,200],[950,1126+k*7,160],[996,1080+k*7,122-k*4],[1042,1030,74-k*6],[1046,965,52-k*8],[1000,890,46+k*8],[930,810,48+k*7],[902,738,58+k*7],[840,708,63+k*6],[760,684-k*6,62],[702,666-k*10,50],[668,654-k*12,33]],3.4,{lados:10});
   return [['r_flexivel_diant','borracha',tubo([Q(140,20,-84),Q(145,-12,-86),F(520,-46,-112),F(330,-40,-126),F(150,-34,-130),F(40,-22,-128),...(porBaixo?[[1012,1000,-124],[1034,1004,-92],[1058,1006,-30],[1058,1010,40],[1036,1030,96],[985,1082,128],[925,1120,164]]:[[1008,1008,-128],[1002,1034,-112],[997,1040,-80],[997,1040,-42],[996,1046,-12],[993,1062,12],[991,1070,36],[988,1077,60],[962,1098,112],[920,1122,160]]),[mz[0]+40,mz[1]+20,mz[2]-32],[mz[0]+16,mz[1]+4,mz[2]-32]],5.2,{lados:12}),70],['r_cabo_acelerador_a','borracha',ac(0),70],['r_cabo_acelerador_b','borracha',ac(1),70]];
 }
+/* Cabo da embreagem: sai pela frente do guidão, desce por trás da mesa, dá a volta pela frente da coluna, segue pela esquerda do tubo do quadro e cruza por trás dele, embaixo do escapamento (nas fotos de 2006 a 2014 ele não aparece na frente do tubo). Caminho medido com folga nas três motos */
+const CABO_EMB=()=>['r_cabo_embreagem','borracha',tubo([[911,1118,-181],[919.5,1121,-171],[929,1124,-157],[941,1120,-138],[957,1104,-121],[966,1083,-109],[965,1057,-100],[953,1033,-93],[940,1008,-86],[958,976,-78],[984,955,-64],[1008,937,-51],[1036,920,-47],[1064,901,-46],[1080,875,-39],[1072,846,-31],[1045,815,-20],[1010,781,-15],[972,753,-25],[944,722,-29],[931,680,-30],[929,640,-30],[922,600,-30],[900,570,-28],[876,545,-16],[861,520,8],[855,508,32],[848,507,56],[834,514,68],[814,522,64],[792,529,57.5]],3.8,{lados:12}),70];
