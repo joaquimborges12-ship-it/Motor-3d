@@ -9,7 +9,7 @@ pintar:[{malhas:['r_mesa_cima','r_fixador_guidao'],cor:'#34363a',aspero:.42,meta
 /* os links para Freios e rodas e Elétrica só entram quando esta moto estiver no ar lá (em motos.js, sem previa) */
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
-  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'O caminho das mangueiras de combustível segue o manual de 2018. A caixa do filtro de ar tem a forma do manual de 2025.'},
+  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'Mangueiras de combustível de 2018 e caixa do filtro de ar de 2025. Na sua moto pode mudar um pouco.'},
   {id:'eletrica',nome:'Elétrica',resumo:'Bateria, partida, injeção, luzes e chicote',vista:[.35,.3,-1],precisa:['extras'],area:'Abrir a área Elétrica',url:'../eletrica/index.html?moto=bros160_2015',nota:'O caminho de alguns fios e a altura da bomba são aproximados.'},
   {id:'freios',nome:'Freios',resumo:'Discos, pinças, pastilhas e mangueiras',area:'Abrir a área Freios e rodas',url:'../freios/index.html?moto=bros160-2015-semcbs#freio-dianteiro',vista:[.35,.3,-1],precisa:['freios']},
   {id:'relacao',nome:'Relação',resumo:'Corrente, coroa e pinhão',area:'Abrir a área Freios e rodas',url:'../freios/index.html?moto=bros160-2015-semcbs#relacao',vista:[.1,.2,-1],precisa:['freios']},
