@@ -1,0 +1,154 @@
+'use strict';
+/* O 3D da Moto completa. Não conhece textos nem telas; quem manda é completa.js.
+   A moto por fora é a das Carenagens, montada pelo mesmo abreMoto (carenagens.js). O resto chega quando a pessoa abre o sistema:
+   freios = o 3D detalhado de Freios e rodas, que toma o lugar das mesmas peças; motor = o motor inteiro, no lugar da casca; extras = peças que só a Elétrica tem. */
+window.criaCompleta=({tela,palco,dados:D,caminhos,aoTocar,aoMexer})=>{
+const T=window.THREE,V=T.Vector3,calmo=matchMedia('(prefers-reduced-motion:reduce)');
+const render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});render.setPixelRatio(Math.min(devicePixelRatio||1,2));render.autoClear=false;
+/* As partes que carenagens.js espera encontrar na página. Aqui ninguém as vê */
+const bastidor=()=>{const d=document.createElement('div');d.innerHTML='<canvas id="tela"></canvas><div id="palco"><div id="etiqueta"><svg><line/><circle/></svg><span></span></div><p id="espera"></p></div><div id="cores"></div><div id="cor-anos"></div><div id="vistas"></div><button id="so"></button><button id="abrir"></button><aside><section id="ficha"></section><nav id="lista"></nav></aside>';return d};
+window.VERSAO_MODELO=()=>caminhos.moto;
+const eu=abreMoto({raiz:bastidor(),render,moto:'bros160-2015',soContorno:true}),{cena,M,SOLTA,veste}=eu,cam=new T.PerspectiveCamera(26,1,.05,60);
+const orb=new T.OrbitControls(cam,tela);Object.assign(orb,{enableDamping:true,dampingFactor:.09,enablePan:false,minDistance:.15,maxDistance:9,maxPolarAngle:1.7});
+const moto=new T.Group();cena.add(moto);
+
+/* ---------- As malhas: nome -> malha. origem: c = moto por fora, f = freios, e = extras, m = motor ---------- */
+const malhas=new Map(),pecaDe=new Map(D.pecas.map(p=>[p.id,p])),sisDe=new Map(D.sistemas.map(s=>[s.id,s])),dono=new Map(),donos=new Map(),tem={};
+/* na moto inteira, a peça tocada é a do sistema a que ela pertence; a Elétrica repete várias, por isso fica por último */
+for(const p of [...D.pecas].sort((a,b)=>(a.sis==='eletrica')-(b.sis==='eletrica')))for(const n in p.malhas){if(!dono.has(n))dono.set(n,p.id);donos.has(n)?donos.get(n).push(p):donos.set(n,[p])}
+for(const [n,id] of Object.entries(D.casca))if(!dono.has(n)){dono.set(n,id);donos.set(n,[pecaDe.get(id)])}
+const poeMalha=(m,origem)=>{const era=malhas.get(m.name);if(era){era.parent.remove(era);era.geometry.dispose()}m.userData.origem=origem;m.geometry.computeBoundingSphere();malhas.set(m.name,m);if(!m.parent||era)moto.add(m)};
+const NOVOS={lona:['#5b4a42',.92,0],mola_amarela:['#d8a312',.38,0],zinco_amarelo:['#c9b04a',.45,.5],plastico_claro:['#d9d6c8',.5,0],aco:['#c9ccd0',.25,1],marrom:['#5a4632',.5,0]};
+const material=n=>M[n]||(M[n]=veste(new T.MeshPhysicalMaterial({color:(NOVOS[n]||['#1d1f21'])[0],roughness:(NOVOS[n]||[0,.45])[1],metalness:(NOVOS[n]||[0,0,0])[2],side:T.DoubleSide})));
+/* freios e extras: o mesmo formato das Carenagens */
+function poeBloco(d,origem,quais){eu.leBloco(d,le=>{for(const p of d.pecas){if(!quais(p.id))continue;
+  const g=new T.BufferGeometry(),q=le(p.p,p.n,3,Int16Array),o=new Float32Array(q.length);for(let i=0;i<q.length;i+=3){o[i]=(q[i]/20+660-678)/1000;o[i+1]=(q[i+1]/20+560)/1000;o[i+2]=q[i+2]/20000}
+  g.setAttribute('position',new T.BufferAttribute(o,3));g.setAttribute('normal',new T.BufferAttribute(p.nf?Float32Array.from(le(p.q,p.n,3,Int16Array),x=>x/16000):le(p.q,p.n,3,Int8Array),3,!p.nf));g.setAttribute('luz',new T.BufferAttribute(le(p.a,p.n,1,Uint8Array),1,true));
+  if(p.u!==undefined)g.setAttribute('uv',new T.BufferAttribute(Float32Array.from(le(p.u,p.n,2,Int16Array),x=>x/(p.eu||20)),2));g.setIndex(new T.BufferAttribute(le(p.i,p.t,1,p.w===2?Uint16Array:Uint32Array),1));
+  const m=new T.Mesh(g,material(p.mat));m.name=p.id;m.castShadow=!m.material.transparent;m.receiveShadow=!/faixa/.test(p.mat);poeMalha(m,origem)}})}
+/* ---------- Motor: a cor e o acabamento (metal, aspereza, grão, risco de usinagem) vêm em cada ponto, como na área Motor (realismo.js) ---------- */
+const RUIDO=`varying float vAo;varying vec3 vPm;varying vec3 vNm;varying vec4 vAc;uniform float eixoZ;uniform mat3 normalMatrix;uniform float solta;
+float h31(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
+float rui(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
+`;
+const doMotor=z=>{const m=new T.MeshPhysicalMaterial({color:'#ffffff',vertexColors:true,metalness:1,roughness:1,side:T.DoubleSide});m.customProgramCacheKey=()=>'motor';m.onBeforeCompile=c=>{c.uniforms.eixoZ={value:z};c.uniforms.solta=SOLTA;
+  c.vertexShader=c.vertexShader.replace('#include <common>','#include <common>\nattribute vec4 acab;attribute float luz;varying float vAo;varying vec3 vPm;varying vec3 vNm;varying vec4 vAc;').replace('#include <begin_vertex>','#include <begin_vertex>\nvPm=position;vNm=normal;vAc=acab;vAo=luz;');
+  c.fragmentShader=c.fragmentShader.replace('#include <common>','#include <common>\n'+RUIDO).replace('#include <roughnessmap_fragment>',`
+    float roughnessFactor=vAc.y;vec3 pe=eixoZ>.5?vPm.zxy:vPm,ne=normalize(eixoZ>.5?vNm.zxy:vNm);float px=length(fwidth(vPm));
+    float mancha=rui(vPm*.35)*.6+rui(vPm*1.3)*.4;roughnessFactor*=.86+.3*mancha;diffuseColor.rgb*=.93+.12*mancha;
+    float topo=smoothstep(.6,.95,abs(ne.x)),raio=length(pe.yz),lin=mix(pe.x,raio,topo),risco=0.;
+    if(vAc.w>0.){float a=1.-smoothstep(.05,.22,px),b=1.-smoothstep(.2,.8,px);risco=(rui(vec3(lin*9.,topo*7.,1.))-.5)*a+(rui(vec3(lin*2.3,topo*3.,5.))-.5)*b*.7;risco*=vAc.w;roughnessFactor+=risco*.16;}
+    roughnessFactor=clamp(roughnessFactor,.045,1.);`).replace('#include <metalnessmap_fragment>','float metalnessFactor=vAc.x;')
+  .replace('#include <normal_fragment_maps>',`{float g=vAc.z;vec3 dn=vec3(0.);
+    if(g>0.){float f1=1.-smoothstep(.1,.5,px),f2=1.-smoothstep(.35,1.4,px);const float e=.12;vec3 q=vPm*2.6,k=vPm*.9;float r0=rui(q),r1=rui(k);
+      dn+=(vec3(rui(q+vec3(e,0,0)),rui(q+vec3(0,e,0)),rui(q+vec3(0,0,e)))-r0)/e*.1*f1+(vec3(rui(k+vec3(e,0,0)),rui(k+vec3(0,e,0)),rui(k+vec3(0,0,e)))-r1)/e*.07*f2;dn*=g;}
+    if(vAc.w>0.){vec3 d=topo>.5?vec3(0.,pe.yz/max(raio,.01)):vec3(1.,0.,0.);d*=risco*.1;dn+=eixoZ>.5?d.yzx:d;}
+    vec3 nv=normalize(vNm);dn-=nv*dot(nv,dn);normal=normalize(normal-normalize(normalMatrix*dn+vec3(1e-9))*length(dn)*faceDirection);}`)
+  .replace('#include <aomap_fragment>','float som=mix(1.,vAo,.85);som*=som;reflectedLight.indirectDiffuse*=som;reflectedLight.indirectSpecular*=mix(som,1.,.12);reflectedLight.directSpecular*=mix(som,1.,.4);reflectedLight.directDiffuse*=mix(som,1.,.4);')};return m};
+let feitoMotor=null;
+function poeMotor(D){feitoMotor||=[doMotor(0),doMotor(1)];const P=D.paleta,cor=new Float32Array(P.flatMap(c=>c.slice(0,3))),ac=new Uint8Array(P.flatMap(c=>c.slice(3).map(x=>Math.round(x*255))));
+  eu.leBloco(D,le=>{const G=D.formas.map(f=>{const g=new T.BufferGeometry(),q=le(f.p,f.n,3,Int16Array),o=new Float32Array(q.length),c=le(f.c,f.n,1,Uint8Array),C=new Float32Array(f.n*3),A=new Uint8Array(f.n*4);for(let i=0;i<q.length;i++)o[i]=(q[i]+32767)*f.e+f.m[i%3];
+      for(let i=0;i<f.n;i++){for(let e=0;e<3;e++)C[i*3+e]=cor[c[i]*3+e];for(let e=0;e<4;e++)A[i*4+e]=ac[c[i]*4+e]}
+      for(const [k,a] of [['position',new T.BufferAttribute(o,3)],['normal',new T.BufferAttribute(le(f.q,f.n,3,Int8Array),3,true)],['color',new T.BufferAttribute(C,3)],['acab',new T.BufferAttribute(A,4,true)],['luz',new T.BufferAttribute(le(f.a,f.n,1,Uint8Array),1,true)]])g.setAttribute(k,a);
+      g.setIndex(new T.BufferAttribute(le(f.i,f.t,1,f.w===2?Uint16Array:Uint32Array),1));return g});
+    for(const p of D.pecas){const m=new T.Mesh(G[p.f],feitoMotor[D.formas[p.f].z]),e=p.m;m.name=p.id;m.matrixAutoUpdate=false;/* as peças vêm em mm, com o lugar delas na moto */const k=.001;m.matrix.set(e[0]*k,e[3]*k,e[6]*k,(e[9]-678)*k,e[1]*k,e[4]*k,e[7]*k,e[10]*k,e[2]*k,e[5]*k,e[8]*k,e[11]*k,0,0,0,1);m.userData.lugar=m.matrix.clone();m.castShadow=m.receiveShadow=true;poeMalha(m,'m')}})}
+
+/* ---------- Fios: um tubo por fio, na cor do diagrama, com a listra da segunda cor; os da mesma peça viram uma malha só ---------- */
+const CORES={preto:'#1c1d1f',branco:'#ecece8',vermelho:'#c81d18',verde:'#12803c',azul:'#1c49b8',azul_claro:'#57b4ea',verde_claro:'#7fd13b',amarelo:'#f0c61a',laranja:'#ee7a18',marrom:'#6f4320',rosa:'#ea7aaa',cinza:'#85898e',capa:'#17181a'};
+function poeFios(X){feitoMotor||=[doMotor(0),doMotor(1)];const grupo={},cor=c=>new T.Color(CORES[c]||'#888').toArray();
+  const tubo=(nome,cores,raio,q,L)=>{const g=grupo[nome]||={p:[],n:[],c:[],i:[]},A=[];for(let i=0;i<q.length;i+=3)A.push(new V(q[i]/10,q[i+1]/10,q[i+2]/10));
+    const P=[A[0]];for(let i=0;i<A.length-1;i++){const a=A[i-1]||A[i],b=A[i],c=A[i+1],d=A[i+2]||c,n=Math.max(1,Math.round(b.distanceTo(c)/7));for(let k=1;k<=n;k++){const t=k/n,f=e=>.5*(2*b[e]+(c[e]-a[e])*t+(2*a[e]-5*b[e]+4*c[e]-d[e])*t*t+(3*b[e]-a[e]-3*c[e]+d[e])*t*t*t);P.push(new V(f('x'),f('y'),f('z')))}}
+    const c0=cor(cores[0]),c1=cor(cores[1]||cores[0]),t=new V(),u=new V(0,1,0),w=new V(),base=g.p.length/3;t.subVectors(P[1],P[0]).normalize();if(Math.abs(t.y)>.9)u.set(1,0,0);
+    P.forEach((o,i)=>{t.subVectors(P[Math.min(P.length-1,i+1)],P[Math.max(0,i-1)]).normalize();u.addScaledVector(t,-u.dot(t)).normalize();w.crossVectors(t,u);for(let j=0;j<L;j++){const a=j/L*Math.PI*2,c=Math.cos(a),s=Math.sin(a),n=[u.x*c+w.x*s,u.y*c+w.y*s,u.z*c+w.z*s];g.n.push(...n);g.p.push((o.x+n[0]*raio-678)/1000,(o.y+n[1]*raio)/1000,(o.z+n[2]*raio)/1000);g.c.push(...(j%4===0?c1:c0));if(i<P.length-1){const x=base+i*L+j,y=base+i*L+(j+1)%L;g.i.push(x,y,x+L,x+L,y,y+L)}}})};
+  for(const [n,c,r,q] of X.fios)tubo(n,c,r,q,8);for(const [r,q] of X.capas)tubo('e_fios',['capa'],r,q,12);
+  for(const [n,x] of Object.entries(grupo)){const g=new T.BufferGeometry(),q=x.p.length/3;for(const [k,a] of [['position',new T.BufferAttribute(new Float32Array(x.p),3)],['normal',new T.BufferAttribute(new Float32Array(x.n),3)],['color',new T.BufferAttribute(new Float32Array(x.c),3)],['acab',new T.BufferAttribute(new Uint8Array(q*4).map((_,i)=>[0,125,0,0][i%4]),4,true)],['luz',new T.BufferAttribute(new Uint8Array(q).fill(255),1,true)]])g.setAttribute(k,a);g.setIndex(x.i);const m=new T.Mesh(g,feitoMotor[0]);m.name=n;m.castShadow=m.receiveShadow=true;poeMalha(m,'e')}}
+
+/* ---------- Carga ---------- */
+const pega=src=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();erro(Error(src))};document.head.append(s)}),vindo={};
+const CHEGA={freios(){poeBloco(CARENAGENS[D.freio+'-freios'],'f',n=>!/^base|__/.test(n));delete CARENAGENS[D.freio+'-freios'];for(const n of ['r_rebites_disco','r_pinos_pinca','r_capa_manete_d','r_rolamento_coluna','r_rolamento_coluna2']){const m=malhas.get(n);if(m){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}},
+  motor(){poeMotor(COMPLETA_MOTOR);delete window.COMPLETA_MOTOR},extras(){poeBloco(COMPLETA_EXTRAS,'e',()=>true);poeFios(COMPLETA_EXTRAS);const fora=RegExp(D.saem);for(const [n,m] of malhas)if(fora.test(n)&&m.userData.origem!=='f'){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}delete window.COMPLETA_EXTRAS}};
+const precisa=l=>Promise.all([l||[]].flat().map(umDeles)),umDeles=k=>tem[k]?0:vindo[k]||=pega(caminhos[k]).then(()=>{CHEGA[k]();tem[k]=true}).catch(e=>{delete vindo[k];throw e});
+/* cada parafuso vai inteiro para o furo dele; a placa acompanha, e estica se os furos dela andaram diferente */
+function encaixa(){for(const {parafusos,placas,furos} of D.encaixe){const de=(n,f)=>{const m=malhas.get(n);if(!m)return false;const a=m.geometry.attributes.position;let mexeu=false;for(let i=0;i<a.count;i++){const d=f(a.getX(i),a.getY(i),a.getZ(i)<0?4:5);if(d){a.setXYZ(i,a.getX(i)+d[0],a.getY(i)+d[1],a.getZ(i)+d[2]);mexeu=true}}a.needsUpdate=true;m.geometry.computeBoundingSphere();return mexeu};
+  const foi=de(parafusos,(x,y,l)=>{const f=furos.find(f=>Math.hypot(x-f[0],y-f[1])<.016);return f&&[f[2]-f[0],f[3]-f[1],f[l]||0]});if(!foi)continue;const [A,B=A]=furos,dx=B[0]-A[0],dy=B[1]-A[1],q=dx*dx+dy*dy||1;
+  for(const n of placas)de(n,(x,y,l)=>{const t=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/q));return [...[0,1].map(e=>(A[e+2]-A[e])*(1-t)+(B[e+2]-B[e])*t),(A[l]||0)*(1-suave(t))]})}}
+const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* de 2015 a 2017 o chassi é cinza chumbo */const chumbo=veste(new T.MeshPhysicalMaterial({color:'#4b4e52',roughness:.34,metalness:.35,side:T.DoubleSide}));for(const n of ['r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'])eu.malhas[n].material=chumbo;for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS['bros160-2015'];if(eu.chao)eu.chao.layers.set(0)});
+
+/* ---------- O que aparece ---------- */
+const est={sis:null,peca:null,grupo:null,abre:0},ocultas=new Set();let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
+const oculta=n=>donos.get(n)?.some(p=>ocultas.has(p.id)),repetida=new Set(D.repetidas),some=new Set(D.escondeComMotor),soEle=new Set(D.soEletrica);
+/* na moto inteira o motor é a casca, leve; quando se tira uma peça dele, entra o motor de verdade */
+function poe(){const S=est.sis,P=pecaDe.get(est.peca),G=est.grupo&&new Set(est.grupo.flatMap(id=>Object.keys(pecaDe.get(id).malhas)));comMotor=!!tem.motor&&[...ocultas].some(id=>id.startsWith('motor/'))&&!D.pecas.every(p=>p.sis!=='motor'||ocultas.has(p.id));
+  const doSis=S&&new Set(sisDe.get(S).grupos.flatMap(g=>g.pecas).flatMap(id=>Object.keys(pecaDe.get(id).malhas)));
+  for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
+    if(S){const d=doSis.has(n);cor=d&&(P?n in P.malhas:!G||G.has(n));if(!d&&(o==='e'&&soEle.has(n)||o==='m'||casca&&S==='motor'))v=false;if(P&&n in P.malhas)v=true;m.userData.doSis=d}
+    else if(o==='e')v=v&&!soEle.has(n)&&!(D.rabichos[n]&&oculta(D.rabichos[n]));else if(o==='m')v=v&&comMotor&&dono.has(n)&&!repetida.has(n);else if(casca&&comMotor)v=false;
+    m.visible=v;m.userData.cor=cor;m.layers.set(cor?0:1)}
+  SOLTA.value=S?(P?.9:.75):0;desloca()}
+/* Montado / Aberto: cada peça do sistema sai para o seu lado */
+const suave=k=>k*k*(3-2*k);
+function desloca(){const k=suave(est.abre),S=est.sis;
+  for(const [n,m] of malhas){if(!m.visible)continue;const p=S&&donos.get(n)?.find(p=>p.sis===S&&n in p.malhas),s=p&&k?p.malhas[n]:null,x=s?s[0]*k/1000:0,y=s?s[1]*k/1000:0,z=s?s[2]*k/1000:0;
+    if(m.userData.lugar){const e=m.userData.lugar.elements,f=m.matrix.elements;f[12]=e[12]+x;f[13]=e[13]+y;f[14]=e[14]+z;m.matrixWorldNeedsUpdate=true}else m.position.set(x,y,z);
+    if(p?.pontas||m.userData.reta)estica(m,p,k)}
+  /* transparente, a moto não faz sombra no chão */if(eu.chao)eu.chao.visible=!S;
+  moto.updateMatrixWorld(true);eu.moto.updateMatrixWorld(true);sombra=pede=true}
+/* mangueira: cada ponta vai com a peça em que prende, e o meio acompanha */
+function estica(m,p,k){const a=m.geometry.attributes.position,u=m.userData;if(!p?.pontas){if(u.reta&&u.torta){a.array.set(u.reta);a.needsUpdate=true;u.torta=false}return}
+  prepara(m,p);
+  const [A,B]=p.pontas;for(let i=0;i<a.count;i++){const w=suave(u.peso[i]);for(let e=0;e<3;e++)a.array[i*3+e]=u.reta[i*3+e]+(A[e]*(1-w)+B[e]*w)*k/1000}a.needsUpdate=true;u.torta=k>0;m.geometry.computeBoundingSphere()}
+function prepara(m,p){const a=m.geometry.attributes.position,u=m.userData;if(!u.reta){u.reta=a.array.slice();const C=p.caminho,L=[0];for(let i=1;i<C.length;i++)L.push(L[i-1]+Math.hypot(...C[i].map((v,e)=>v-C[i-1][e])));u.peso=new Float32Array(a.count);
+    for(let i=0;i<a.count;i++){const q=[u.reta[i*3]*1000+678,u.reta[i*3+1]*1000,u.reta[i*3+2]*1000];let d=1e9;for(let j=1;j<C.length;j++){const s=C[j].map((v,e)=>v-C[j-1][e]),t=Math.max(0,Math.min(1,s.reduce((x,v,e)=>x+v*(q[e]-C[j-1][e]),0)/(s.reduce((x,v)=>x+v*v,0)||1))),r=Math.hypot(...s.map((v,e)=>C[j-1][e]+v*t-q[e]));if(r<d){d=r;u.peso[i]=(L[j-1]+(L[j]-L[j-1])*t)/L.at(-1)}}}}}
+
+/* ---------- Enquadramento ---------- */
+const amostra=m=>{const u=m.userData;if(!u.pts){const a=u.reta?new T.BufferAttribute(u.reta,3):m.geometry.attributes.position,q=Math.max(1,Math.floor(a.count/60)),l=[],x=new Array(6).fill(0);for(let i=0;i<a.count;i++)for(let e=0;e<3;e++){const v=a.getComponent(i,e);if(v<a.getComponent(x[e*2],e))x[e*2]=i;if(v>a.getComponent(x[e*2+1],e))x[e*2+1]=i}for(let i=0;i<a.count;i+=q)l.push(i);u.pts=[...new Set([...l,...x])].map(i=>new V().fromBufferAttribute(a,i).applyMatrix4(u.lugar||m.matrixWorld.clone().identity()))}return u.pts};
+const sai=(n,k)=>{const p=k&&donos.get(n)?.find(p=>p.sis===est.sis&&n in p.malhas);if(!p)return null;const s=p.malhas[n];return new V(...s).multiplyScalar(k/1000)};
+const pontos=(l,k)=>l.flatMap(m=>{const p=k&&donos.get(m.name)?.find(p=>p.sis===est.sis&&p.pontas&&m.name in p.malhas);
+  if(p){prepara(m,p);const u=m.userData,o=[],q=Math.max(1,Math.floor(u.peso.length/60));for(let i=0;i<u.peso.length;i+=q){const w=suave(u.peso[i]);o.push(new V(...[0,1,2].map(e=>u.reta[i*3+e]+(p.pontas[0][e]*(1-w)+p.pontas[1][e]*w)*k/1000)))}return o}
+  const s=sai(m.name,k);return s?amostra(m).map(q=>q.clone().add(s)):amostra(m)});
+let margens=[24,24,24,24];
+/* de onde a câmera olha, na direção d, para os pontos P caberem na área livre */
+function quadroDe(P,d){const W=palco.clientWidth,H=palco.clientHeight,[c,r,b,l]=margens,z=d.clone().normalize(),x=new V(0,1,0).cross(z).normalize(),y=z.clone().cross(x),tv=Math.tan(cam.fov*Math.PI/360),th=tv*W/H,L=-1+2*l/W,R=1-2*r/W,B=-1+2*b/H,C=1-2*c/H,alvo=new T.Box3().setFromPoints(P).getCenter(new V());let dist=3;
+  for(let k=0;k<14;k++){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const p of P){const q=p.clone().sub(alvo),w=Math.max(.05,dist-q.dot(z)),u=q.dot(x)/w/th,v=q.dot(y)/w/tv;x0=Math.min(x0,u);x1=Math.max(x1,u);y0=Math.min(y0,v);y1=Math.max(y1,v)}
+    alvo.addScaledVector(x,((x0+x1)/2-(L+R)/2)*dist*th).addScaledVector(y,((y0+y1)/2-(B+C)/2)*dist*tv);dist*=Math.max((x1-x0)/(R-L),(y1-y0)/(C-B))}return {alvo,dist}}
+const emCor=()=>[...malhas.values()].filter(m=>m.visible&&(est.sis&&!est.grupo?m.userData.doSis:m.userData.cor||est.peca&&m.userData.doSis));
+let Q0=null,Q1=null;
+/* op: dir = de onde olha; rapido; margens */
+function enquadra(op={}){margens=op.margens||margens;if(!palco.clientWidth||!malhas.size)return;const d=op.dir?new V(...op.dir):cam.position.clone().sub(orb.target);if(d.length()<1e-6)d.set(.72,.3,.8);d.normalize();let l=emCor();if(!l.length)l=[...malhas.values()].filter(m=>m.userData.origem==='c');
+  Q0=quadroDe(pontos(l,0),d);Q1=est.sis?quadroDe(pontos(l,1),d):Q0;const k=suave(est.abre);let q={alvo:Q0.alvo.clone().lerp(Q1.alvo,k),dist:Q0.dist+(Q1.dist-Q0.dist)*k};orb.maxDistance=Math.max(1.6,Math.max(Q0.dist,Q1.dist)*1.8);
+  const P=pecaDe.get(est.peca);if(P){const ms=Object.keys(P.malhas).map(n=>malhas.get(n)).filter(Boolean);if(ms.length){const p=quadroDe(pontos(ms,k),d);/* de perto, mas com o lugar dela à vista */q={alvo:p.alvo,dist:Math.min(q.dist,Math.max(p.dist*2.6,q.dist*.3,.42))}}}
+  const para=q.alvo.clone().addScaledVector(d,q.dist);if(op.rapido||calmo.matches){cam.position.copy(para);orb.target.copy(q.alvo);anda=null}else anda={t:0,p0:cam.position.clone().sub(orb.target),p1:para.sub(q.alvo),c0:orb.target.clone(),c1:q.alvo};pede=true}
+/* ao abrir, a câmera se afasta junto, sem desfazer o giro da pessoa */
+function abre(t){const a=suave(est.abre),b=suave(t);est.abre=t;desloca();if(!Q0||est.peca)return;if(anda){cam.position.copy(anda.c1).add(anda.p1);orb.target.copy(anda.c1);anda=null}
+  const D=k=>Q0.dist+(Q1.dist-Q0.dist)*k,v=cam.position.clone().sub(orb.target).multiplyScalar(D(b)/D(a));orb.target.addScaledVector(Q1.alvo.clone().sub(Q0.alvo),b-a);cam.position.copy(orb.target).add(v)}
+
+/* ---------- Toque ---------- */
+const raio=new T.Raycaster();raio.layers.enable(1);
+function acerta(px,py){const r=tela.getBoundingClientRect(),S=est.sis,l=[...malhas.values()].filter(m=>m.visible&&(!S||m.userData.doSis)),G=est.grupo&&new Set(est.grupo);
+  /* o dedo é grosso: se o ponto exato não pega nada, tenta em volta */
+  for(const [dx,dy] of S?[[0,0],[8,0],[-8,0],[0,8],[0,-8],[14,14],[-14,14],[14,-14],[-14,-14]]:[[0,0]]){raio.setFromCamera(new T.Vector2((px-r.left+dx)/r.width*2-1,1-(py-r.top+dy)/r.height*2),cam);const h=raio.intersectObjects(G?l.filter(m=>m.userData.cor):l,false)[0];if(!h)continue;const n=h.object.name;return S?donos.get(n).find(p=>p.sis===S)?.id:dono.get(n)}return null}
+let desce=null;tela.addEventListener('pointerdown',e=>desce=e.isPrimary?[e.clientX,e.clientY]:null);tela.addEventListener('pointerup',e=>{if(!desce||Math.hypot(e.clientX-desce[0],e.clientY-desce[1])>6)return;desce=null;aoTocar(acerta(e.clientX,e.clientY))});
+orb.addEventListener('change',()=>pede=true);orb.addEventListener('start',()=>anda=null);
+/* onde uma peça está na tela: alguns pontos dela */
+const v=new V();
+function naTela(id){const W=palco.clientWidth,H=palco.clientHeight,k=suave(est.abre);return pontos(Object.keys(pecaDe.get(id).malhas).map(n=>malhas.get(n)).filter(m=>m?.visible),k).map(p=>{v.copy(p).project(cam);return {x:(v.x+1)/2*W,y:(1-v.y)/2*H}})}
+
+/* ---------- Desenho: primeiro o resto da moto em branco transparente (só a face da frente, sem embolar), e por cima o que está em cor ---------- */
+const FUNDO=new T.MeshBasicMaterial({colorWrite:false,side:T.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:2});
+const VIDRO=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{k:{value:1}},vertexShader:'varying vec3 n;varying vec3 o;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;o=-p.xyz;gl_Position=projectionMatrix*p;}',fragmentShader:'uniform float k;varying vec3 n;varying vec3 o;void main(){float f=1.-abs(dot(normalize(n),normalize(o)));gl_FragColor=vec4(mix(vec3(.93,.94,.95),vec3(.55,.58,.61),f*f),k*(.08+.42*f*f));}'});
+for(const o of cena.children)if(o.isLight||o.target)o.layers.enableAll();
+function desenha(){render.shadowMap.needsUpdate=sombra;sombra=false;render.clear();
+  if(est.sis){/* aberto, some o resto da moto; com uma peça escolhida, ficam as vizinhas apagadas */const forca=Math.max(0,1-est.abre*2.2),guarda=[];for(const m of malhas.values())if(m.visible&&!m.userData.cor&&!m.userData.doSis&&!forca){m.visible=false;guarda.push(m)}
+    if(forca||est.peca||est.grupo){VIDRO.uniforms.k.value=forca||1;cam.layers.set(1);const faz=render.shadowMap.needsUpdate;render.shadowMap.needsUpdate=false;for(const m of [FUNDO,VIDRO]){cena.overrideMaterial=m;render.render(cena,cam)}cena.overrideMaterial=null;render.shadowMap.needsUpdate=faz;render.clearDepth()}
+    for(const m of guarda)m.visible=true}
+  cam.layers.set(0);render.render(cena,cam)}
+render.domElement.addEventListener('webglcontextrestored',()=>sombra=pede=true);
+let antes=0;
+function quadro(t){requestAnimationFrame(quadro);const dt=Math.min(.05,(t-antes)/1000||0);antes=t;let mexe=false;
+  if(anda){anda.t=Math.min(1,anda.t+dt/.7);const k=1-(1-anda.t)**3,r=anda.p0.clone().normalize().lerp(anda.p1.clone().normalize(),k);if(r.length()<.05)r.set(.1,.1,1);const a=anda.p0.length(),b=anda.p1.length();orb.target.lerpVectors(anda.c0,anda.c1,k);cam.position.copy(orb.target).add(r.normalize().multiplyScalar(a+(b-a)*k));if(anda.t===1)anda=null;mexe=true}
+  if(orb.update())mexe=true;
+  if((mexe||pede)&&palco.clientWidth&&malhas.size){pede=false;quieto=0;const d=cam.position.distanceTo(orb.target);cam.near=Math.max(.01,d*.03);cam.far=d*4+6;cam.updateProjectionMatrix();cam.updateMatrixWorld();desenha();aoMexer(false)}else if(quieto<4&&++quieto===4)aoMexer(true)}
+let larga=0;new ResizeObserver(()=>{const W=palco.clientWidth,H=palco.clientHeight;if(!W||!H)return;render.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();if(Math.abs(W-larga)>2)enquadra({rapido:true});larga=W;pede=true}).observe(palco);
+requestAnimationFrame(quadro);
+return {pronta,precisa,tem,est,ocultas,malhas,render,cam,orb,cena,get parado(){return !anda&&!pede},
+  mostra(sis,peca,grupo){if(est.sis!==sis){est.abre=0}est.sis=sis;est.peca=peca;est.grupo=peca?null:grupo||null;poe()},refaz:poe,abre,enquadra,naTela,acerta,foto(){desenha()}}};

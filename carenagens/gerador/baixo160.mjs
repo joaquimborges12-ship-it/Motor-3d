@@ -22,8 +22,8 @@ export function baixo160(){
       placa(em([[806,880],[826,872],[850,880],[856,930],[846,985],[826,1008],[806,990],[798,940]],100).map(p=>[p[0],p[1]]),s>0?99:-106,s>0?106:-99,{ch:2}));
     /* reforço da coluna: chapa entre a viga e o tubo da frente */
     q.push(placa([[985,905,1],[965,860,1],[951,800,1],[938,770,1],[925,800],[900,850],[868,868,1],[930,912,1]],s>0?14:-18,s>0?18:-14,{ch:1}));
-    /* olhais: suporte do cabeçote, banco e bagageiro */
-    q.push(placa(contorno([[790,800],[742,778],[738,752],[752,742],[790,760]],4),s>0?21:-25,s>0?25:-21,{ch:1}));
+    /* olhais: suporte do cabeçote (no furo de cima da placa, ver ENCAIXE), banco e bagageiro */
+    q.push(placa(contorno([[705,789],[657,767],[653,741],[667,731],[705,749]],4),s>0?21:-25,s>0?25:-21,{ch:1}));
     q.push(torno([-20,857,(75+9)*s],[0,0,s],[[0,-2],[9,-2],[9,8],[4,8],[4,2]],20),torno([330,723,84*s],[0,1,0],[[0,-4],[8,-4],[8,6],[4,6],[4,0]],18));
     /* orelhas do amortecedor, na travessa */
     q.push(placa(contorno([[540,652],[500,650],[474,640],[457,621],[466,606],[486,606],[530,622]],4),s>0?24:-29,s>0?29:-24,{ch:1}));
@@ -123,6 +123,18 @@ export function baixo160(){
   {const c=[1026,934,-10];add('sensor_inclinacao','preto_fosco',J(caixa(c,[14,34,30],2),caixa([c[0]+8,c[1]+2,c[2]],[6,20,18],2),...LD.map(s=>torno([c[0]-6,c[1],c[2]+22*s],[1,0,0],[[4,0],[9,0],[9,9],[4,9],[4,0]],22))));add('sensor_inclinacao_paraf','zinco',J(...LD.map(s=>parafuso([c[0]+4,c[1],c[2]+22*s],[1,0,0],4,4))))}
   /* Porta-fusíveis do chicote */
   {const c=[140,776,8];add('caixa_fusivel','preto_fosco',J(caixa(c,[24,22,30],2),caixa([c[0],c[1]+12,c[2]],[26,4,32],1)));add('fusivel','fusivel2',J(...LD.map(s=>caixa([c[0]+0,c[1]+18,c[2]+7*s],[12,9,4.4],.7))));add('fusivel_pes','metal',J(...LD.flatMap(s=>LD.map(k=>caixa([c[0]+3.6*k,c[1]+12,c[2]+7*s],[2.6,7,.8],.2)))))}
+  encaixa(out);
   return out;
 }
+/* As placas e os parafusos que prendem o motor vão até os furos do motor de verdade, medidos no 3D e aprovados pelo mecânico em 29/12/2026.
+   Em mm: [x e y do furo como desenhado acima, x e y do furo do motor, quanto o lado esquerdo e o direito andam para os lados até encostar na orelha].
+   Cada parafuso vai inteiro para o furo dele. A placa acompanha e estica entre os dois primeiros furos. */
+const ENCAIXE=[
+  ['paraf_motor_cabecote',['placa_cabecote_d','placa_cabecote_e'],[[784,694,699.3,683.3,-31,0],[770,772,685.3,761.3]]],
+  ['paraf_motor_frente',['placa_motor_frente_d','placa_motor_frente_e'],[[826.5,452,826.4,441.7,-12.5,12.5],[886.5,458,886.4,447.7],[897,497,896.9,486.7]]],
+  ['paraf_motor_baixo',[],[[798.5,352,567,325.8]]],
+  ['paraf_motor_tras',['placa_motor_tras_d','placa_motor_tras_e'],[[556,494,581,482,47.8,-47.8],[526,516,526,516]]]];
+function encaixa(out){for(const [paraf,placas,furos] of ENCAIXE){const l=p=>p[2]<0?4:5,m=n=>out.find(o=>o[0]==='r_'+n)[2],[A,B=A]=furos,dx=B[0]-A[0],dy=B[1]-A[1],q=dx*dx+dy*dy||1;
+  m(paraf).move(p=>{const f=furos.find(f=>Math.hypot(p[0]-f[0],p[1]-f[1])<16);if(!f)throw Error(paraf+' fora do furo: '+p);return [p[0]+f[2]-f[0],p[1]+f[3]-f[1],p[2]+(f[l(p)]||0)]});
+  for(const n of placas)m(n).move(p=>{const t=Math.max(0,Math.min(1,((p[0]-A[0])*dx+(p[1]-A[1])*dy)/q)),anda=e=>(A[e+2]-A[e])*(1-t)+(B[e+2]-B[e])*t;return [p[0]+anda(0),p[1]+anda(1),p[2]+(A[l(p)]||0)*(1-suave(0,1,t))]})}}
 export const TROCA_BAIXO=/^r_(quadro|suporte_motor|paraf_quadro|suporte_freio|cachimbo_vela)$/;

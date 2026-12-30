@@ -37,13 +37,13 @@ window.DIFERENCAS={
   bico:["mudou","Na 2013 o topo tem um V mais fundo. As lojas vendem separado."],
   paralama_dianteiro:["mudou","Na 2013 os vincos são mais altos e a ponta é mais fina."],
   aba:["mudou","Na 2013 a ponta de baixo desce num bico e os vincos são outros."],
-  tampa_dianteira:["nao-conferido","Cinza na 2009 a 2012, preta na 2013. Falta o código da 2013."],
-  tampa_lateral:["adesivo","Mesma forma nas fotos da peça. O código muda com a cor e o adesivo."],
-  alca:["","A de 2011 tem o código da 2013. As de 2009 e 2012 têm outro."]
+  tampa_dianteira:["nao-conferido","Cinza na 2009 a 2012, preta na 2013. O código da direita é outro. Falta conferir o da esquerda."],
+  tampa_lateral:["adesivo","Mesma forma nas fotos da peça. O código muda com o ano e a versão."],
+  alca:["nao-conferido","Falta confirmar o código."]
  },
  'bros150-2013|bros160-2015':{
   bico:["mudou","Na 150 o para-brisa pintado faz parte da peça. Na 160 é separado."],
-  paralama_dianteiro:["","Mesmo código até a 160 de 2017. De 2018 em diante o código é outro."],
+  paralama_dianteiro:["nao-conferido","Falta confirmar o código da 150."],
   moldura:["so-b","Na 150 não há moldura: a carenagem do farol é uma peça só."],
   aba_inferior:["so-b"],
   tampa_dianteira:["so-a","Na 160 a lateral é uma peça só."],
@@ -100,8 +100,8 @@ window.DIFERENCAS={
   paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."]
  },
  'biz125-2011|biz125-2025':{
-  capa_farol:["mudou","O código é outro nos dois freios. Na 2025 a ES é tambor e a EX é disco."],
-  paralama_dianteiro:["nao-conferido","Formas diferentes nas fotos. Falta confirmar o código da 2025."],
+  capa_farol:["mudou","Os códigos conferidos são outros. Na 2025 a ES é tambor e a EX é disco."],
+  paralama_dianteiro:["mudou","Formas diferentes nas fotos, e o código é outro."],
   escudo:["so-a","Na 2025 a frente tem três peças: o bico e um painel de cada lado."],
   bico:["so-b","Na 2011 a frente é uma peça só, o escudo."],
   painel_frente:["so-b","Na 2011 a frente é uma peça só, o escudo."]
@@ -123,17 +123,17 @@ window.DIFERENCAS={
   bico:["so-b","Na 2011 a frente é uma peça só, o escudo."],
   painel_frente:["so-b","Na 2011 a frente é uma peça só, o escudo."],
   paralama_dianteiro:["mudou","Na 2018 tem um vinco marcado do lado."],
-  paralama_dentro:["nao-conferido","Há loja que vende a mesma de 2011 a 2021. Confirme o código."],
+  paralama_dentro:["","O mesmo código de 2017 a 2022."],
   paralama_traseiro:["nao-conferido","Há loja que vende o mesmo de 2011 a 2018. Confirme o código."],
-  tampa_lateral:["mudou","Os códigos conferidos são outros. Falta o da direita da 2018."],
+  tampa_lateral:["mudou","Os códigos conferidos são outros."],
   capa_quadro:["nao-conferido"],
   tampa_inferior:["nao-conferido"],
   lateral_dentro:["nao-conferido"],
   carcaca_lanterna:["nao-conferido"]
  },
  'biz125-2018|biz125-2025':{
-  tampa_lateral:["mudou","Os códigos conferidos são outros. Falta o da direita da 2018."],
-  painel_frente:["mudou","Os códigos conferidos são outros. Falta o da esquerda da 2018."],
+  tampa_lateral:["mudou","Os códigos conferidos são outros."],
+  painel_frente:["mudou","Os códigos conferidos são outros."],
   lateral_dentro:["nao-conferido","Não aparece separada na 2025."]
  },
  'pop100-2007|pop100-2013':{
@@ -141,9 +141,13 @@ window.DIFERENCAS={
   visor:["","Código visto de 2011 em diante. De 2007 a 2010 falta conferir."]
  },
  'pop100-2013|pop110-2016':{
+  paralama_dianteiro:["","Na moto branca o código é o mesmo. Nas outras cores falta conferir."],
   lateral:["mudou","As lojas vendem cada uma para a sua moto."],
   rabeta:["so-b"],
   rabeta_central:["so-b"]
+ },
+ 'cg125-fan-2008|cg125-fan-2009':{
+  paralama_dianteiro:["","Vale para a azul e a preta de 2009. Na vermelha falta conferir."]
  }
 };
 /* Compara as peças de duas motos. anoA e anoB são opcionais: sem o ano, só diz que serve se o código for o mesmo em todos os anos conferidos.
@@ -151,7 +155,7 @@ window.DIFERENCAS={
 window.comparaPecas=(A,B,anoA,anoB)=>{'use strict';
   const anosDe=t=>{const n=t.match(/\d{4}/g).map(Number);return / a /.test(t)?Array.from({length:n[1]-n[0]+1},(_,i)=>n[0]+i):n};
   /* A Bros 150 divide a carenagem com a 125, e alguns códigos são só de uma delas: vale o da moto que dá nome ao par */
-  const codigos=(m,id,ano)=>(m.codigos[id]||[]).filter(c=>!ano||anosDe(c.anos).includes(ano)).map(c=>({lado:c.lado||'',freio:c.freio||'',moto:c.moto||'',diz:c.diz||'',anos:c.anos,codigos:c.codigo.split(/<br>| ou /)}));
+  const codigos=(m,id,ano)=>(m.codigos[id]||[]).filter(c=>!ano||anosDe(c.anos).includes(ano)).map(c=>({lado:c.lado||'',freio:c.freio||'',moto:c.moto||'',diz:[c.diz,c.versao&&(c.versao.includes(' e ')?'só nas versões ':'só na versão ')+c.versao].filter(Boolean).join(', '),anos:c.anos,codigos:c.codigo.split(/<br>| ou /)}));
   const pelaRegra=(a,b)=>{if(!a.length||!b.length)return 'nao-conferido';
     const chave=c=>c.lado+'|'+c.freio,cada=[...new Set([...a,...b].map(chave))].map(k=>{const x=a.filter(c=>chave(c)===k),y=b.filter(c=>chave(c)===k);if(!x.length||!y.length)return 'falta';
       const igual=new Set([...x,...y].map(c=>[...c.codigos].sort().join())).size===1,algum=x.some(c=>y.some(d=>c.codigos.some(z=>d.codigos.includes(z))));return igual?'serve':algum?'depende':'mudou'});

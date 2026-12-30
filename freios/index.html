@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Freios e rodas em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=c6ee39a4"><link rel="stylesheet" href="freios.css?v=7e8358dc"><script>
+<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="freios.css?v=084bc4f4"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como nas outras áreas.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=freios')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -9,7 +9,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </head><body>
 <header class="topo">
   <a class="logo" href="../index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="../fotos/logo-celular.svg"><img src="../fotos/logo.svg" width="733" height="144" alt=""></picture></a>
-  <nav class="areas" aria-label="Áreas do site"><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios" aria-current="page">Freios<span class="longo"> e rodas</span></a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="../completa/index.html">Moto<span class="longo"> completa</span></a><a href="../index.html?area=motor">Motor</a><a href="../index.html?area=carenagens">Carenagens</a><a href="../index.html?area=eletrica">Elétrica</a><a href="../index.html?area=freios" aria-current="page">Freios<span class="longo"> e rodas</span></a></nav>
   <h1 id="nome-moto"></h1><span class="trocar parado" id="moto-aberta" aria-hidden="true"></span>
 </header>
 <main id="palco">
@@ -23,9 +23,9 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </main>
 <aside id="painel" aria-live="polite"></aside>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="passos"></div></dialog>
-<script src="../escolha.js?v=29477aac"></script><script src="motos.js?v=f032df14"></script><script>
+<script src="../escolha.js?v=cef3e556"></script><script src="motos.js?v=477c9acf"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=25efe44e"></script><script src="cena.js?v=993af88d"></script><script src="freios.js?v=c40a6cf0"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=25efe44e"></script><script src="cena.js?v=993af88d"></script><script src="freios.js?v=5b95629b"></script>
 </body></html>
