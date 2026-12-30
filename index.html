@@ -7,7 +7,7 @@
 <meta name="description" content="Explore em 3D os motores da Pop 100, Pop 110i, Biz 125, Bros 150, Bros 160 e CG 125 Fan: os quatro tempos em corte, o motor funcionando e cada peça com foto, nome e função.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230e0f10'/%3E%3Ccircle cx='16' cy='21' r='6' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Cpath d='M16 21V9M10 7h12' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0e0f10">
-<link rel="stylesheet" href="topo.css?v=4df48931">
+<link rel="stylesheet" href="topo.css?v=fe0c5261">
 <link rel="stylesheet" href="estilo.css?v=a2b34ead">
 <link rel="stylesheet" href="comandos.css?v=1ea009fc">
 <link rel="stylesheet" href="treino.css?v=a09cb3d5">
@@ -28,13 +28,14 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <header class="topo">
   <a class="logo" href="index.html" aria-label="Radical Moto Peças: página inicial"><picture><source media="(max-width:860px)" srcset="fotos/logo-celular.svg"><img src="fotos/logo.svg" width="733" height="144" alt=""></picture></a>
   <!-- As áreas do site -->
-  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" href="completa/index.html">Moto<span class="longo"> completa</span></a><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a><a id="ir-eletrica" href="index.html?area=eletrica">Elétrica</a><a id="ir-freios" href="index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
+  <nav class="areas" aria-label="Áreas do site"><a class="ir-moto" id="ir-completa" href="index.html?area=completa">Moto<span class="longo"> completa</span></a><a id="ir-inicio" href="index.html?area=motor">Motor</a><a id="ir-carenagens" href="index.html?area=carenagens">Carenagens</a><a id="ir-eletrica" href="index.html?area=eletrica">Elétrica</a><a id="ir-freios" href="index.html?area=freios">Freios<span class="longo"> e rodas</span></a></nav>
   <h1 id="nome-motor">Motos em 3D</h1>
   <!-- O nome da moto é o botão de troca; moto.js escreve -->
   <button type="button" class="trocar" id="trocar" aria-haspopup="dialog" hidden></button>
   <!-- Só no celular deitado, no lugar da barra de baixo -->
   <button type="button" id="tudo-topo" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Tudo</button>
 </header>
+<script src="barra.js?v=9eb6150b"></script>
 <!-- No celular, a barra de baixo; "Tudo" abre a janela com as nove funções. No computador, a lista ao lado. app.js copia os cartões da página das funções -->
 <nav class="pe" id="pe" aria-label="Funções mais usadas" hidden>
   <button type="button" data-tela="desmontar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 7a4 4 0 015-4l-2 3 2 2 3-2a4 4 0 01-5 5L8 20a2 2 0 01-3-3z"/></svg>Desmontar</button>
@@ -53,7 +54,7 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <section class="inicio" id="entrada" aria-labelledby="entrada-titulo" hidden>
   <h2 id="entrada-titulo">O que você quer ver?</h2>
   <div class="duas">
-    <a href="completa/index.html"><img src="completa/fotos/entrada.webp" alt=""><span><strong>Moto completa</strong><small>A Bros 160 inteira, peça por peça</small></span></a>
+    <a href="index.html?area=completa"><img src="completa/fotos/entrada.webp" alt=""><span><strong>Moto completa</strong><small>A moto inteira, peça por peça</small></span></a>
     <a href="index.html?area=motor"><img src="fotos160/inicio-func.webp" alt=""><span><strong>Motor</strong><small>Peças, serviços, defeitos e treinamento</small></span></a>
     <a href="index.html?area=carenagens"><img src="carenagens/fotos/entrada.webp" alt=""><span><strong>Carenagens</strong><small id="familias-prontas">Bros e CG por ano, peça por peça, e orçamento</small></span></a>
     <a href="index.html?area=eletrica"><img src="eletrica/fotos/entrada.webp" alt=""><span><strong>Elétrica</strong><small>Circuitos, fios e módulo de cada moto</small></span></a>
@@ -73,6 +74,13 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <!-- ====== Escolha da moto, na área Elétrica (os cartões saem de eletrica/motos.js) ====== -->
 <section class="inicio" id="qual-eletrica" aria-labelledby="eletrica-titulo" hidden>
   <h2 id="eletrica-titulo">Qual é a moto?</h2>
+  <div class="passos"></div>
+  <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
+</section>
+
+<!-- ====== Escolha da moto, na área Moto completa (os cartões saem de completa/motos.js) ====== -->
+<section class="inicio" id="qual-completa" aria-labelledby="completa-titulo" hidden>
+  <h2 id="completa-titulo">Qual é a moto?</h2>
   <div class="passos"></div>
   <p class="nota">Projeto educativo independente, sem ligação com a Honda.</p>
 </section>
@@ -246,7 +254,8 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 <script src="escolha.js?v=cef3e556"></script>
 <script src="eletrica/motos.js?v=cb05d380"></script>
 <script src="freios/motos.js?v=9a36cd8e"></script>
-<script src="moto.js?v=b57e0360"></script>
+<script src="completa/motos.js?v=add41cea"></script>
+<script src="moto.js?v=8356528a"></script>
 <script>
 // Na escolha do motor não baixa nada do 3D. Depois, baixa só as peças e os textos da moto escolhida em moto.js. A aba da injeção das Bros tem um modelo próprio.
 if(MOTO.id)document.write('<script src="biblioteca-3d.js?v=3497f2d1"><\/script>'+{

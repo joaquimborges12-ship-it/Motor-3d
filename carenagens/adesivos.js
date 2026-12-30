@@ -275,7 +275,7 @@ window.ADESIVOS={
   const cx=-19,cy=11,G=Math.PI/180,p=(r,g)=>[cx+r*Math.cos(g*G),cy-r*Math.sin(g*G)],arco=(r,a,b,w)=>{x.lineWidth=w;x.beginPath();x.arc(cx,cy,r,-a*G,-b*G,true===(a>b)?false:true);x.stroke()},ang=v=>184-v*1.76;
   x.fillStyle='#08090a';x.fillRect(-80,-44,160,86);
   const luz=(l,cor)=>{x.fillStyle=cor;x.beginPath();l.forEach(([a,b],i)=>i?x.lineTo(a,-b):x.moveTo(a,-b));x.closePath();x.fill()};
-  luz([[-67,13],[-58,27],[-51,26],[-55,11]],'#0f7a5a');luz([[4,31],[31,32],[29,20],[17,14]],'#0f7a5a');luz([[34,32],[52,33],[49,18],[32,19]],'#6e3526');luz([[56,33],[70,34],[62,22],[52,20]],'#8d9396');luz([[22,12],[44,14],[36,-6],[25,-3]],'#6e3526');
+  luz([[-67,13],[-58,27],[-51,26],[-55,11]],'#1b4d42');luz([[4,31],[31,32],[29,20],[17,14]],'#1b4d42');luz([[34,32],[52,33],[49,18],[32,19]],'#2b2d2f');luz([[56,33],[70,34],[62,22],[52,20]],'#4a4f53');luz([[22,12],[44,14],[36,-6],[25,-3]],'#2b2d2f');
   x.strokeStyle=x.fillStyle='#f1f2f2';x.lineCap='butt';
   for(let i=0;i<5;i++)arco(39,ang(i*20)-1.2,ang(i*20+20)+1.2,1.5);arco(36.6,ang(0),ang(100),.4);
   for(let v=0;v<=100;v+=10){x.lineWidth=v%20?.6:1.3;x.beginPath();x.moveTo(...p(v%20?33:31,ang(v)));x.lineTo(...p(39.6,ang(v)));x.stroke()}
@@ -286,7 +286,7 @@ window.ADESIVOS={
   x.fillStyle='#000';x.fillRect(-35,-6,32,7.4);x.font='600 6.4px "Courier New",monospace';for(let i=0;i<6;i++){x.fillStyle=i===5?'#e9e9e4':'#141516';x.fillRect(-34.6+i*5.25,-5.6,4.9,6.6);x.fillStyle=i===5?'#111':'#eee';x.fillText('0',-32.1+i*5.25,-2.1)}
   x.strokeStyle=x.fillStyle='#eef0f0';x.lineWidth=.6;x.font='italic 700 7px Inter,Arial';x.fillText('N',-58.5,-19);
   for(const s of [1,-1]){x.beginPath();x.moveTo(18.5+s*1.5,-25.4);x.lineTo(18.5+s*4.5,-25.4);x.lineTo(18.5+s*4.5,-27.2);x.lineTo(18.5+s*8,-24);x.lineTo(18.5+s*4.5,-20.8);x.lineTo(18.5+s*4.5,-22.6);x.lineTo(18.5+s*1.5,-22.6);x.closePath();x.stroke()}
-  x.fillRect(38.5,-29.5,5,8);x.fillStyle='#6e3526';x.fillRect(39.4,-28.6,3.2,2.6);x.strokeRect(44.2,-27,1.8,4.5);
+  x.fillRect(38.5,-29.5,5,8);x.fillStyle='#2b2d2f';x.fillRect(39.4,-28.6,3.2,2.6);x.strokeRect(44.2,-27,1.8,4.5);
   x.strokeRect(28,-6.8,7,5);x.strokeRect(29.8,-8.4,3.4,1.6);x.beginPath();x.moveTo(26.2,-4.3);x.lineTo(28,-4.3);x.stroke();
   x.beginPath();x.arc(61.5,-27.6,2.8,-Math.PI/2,Math.PI/2);x.closePath();x.stroke();for(let i=0;i<4;i++){x.beginPath();x.moveTo(55.5,-29.8+i*1.5);x.lineTo(59.8,-29.8+i*1.5);x.stroke()}}},
  /* capa do banco: escamas miúdas, umas mais claras que as outras, como na foto. u ao longo do banco, v em volta dele */

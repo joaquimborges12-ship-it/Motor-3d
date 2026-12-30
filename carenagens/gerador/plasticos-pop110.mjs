@@ -38,16 +38,20 @@ export function tiraVisor(){
   const t=grade((s,q)=>{const f=n(q),A=f(a),B=f(b);return A.map((v,e)=>mix(v,B[e],s))},3,20);return J(t,t.espelhada());
 }
 export function farol(poe){
-  const {c,e}=FAROL,fila=(q,fx,fy)=>c.map((p,i)=>[mix(p[0],e[i][0],fx),mix(p[1],e[i][1],fy),e[i][2]*q]),L={c:c.map(p=>[...p,0]),a:fila(.36,.09,.05),b:fila(.72,.42,.36),e:e.map(p=>[...p])},V=vidro(L,{cantos:{e0:9,e6:0},aba:9}),y=772,x=1138;
+  const {c,e}=FAROL,fila=(q,fx,fy)=>c.map((p,i)=>[mix(p[0],e[i][0],fx),mix(p[1],e[i][1],fy),e[i][2]*q]),L={c:c.map(p=>[...p,0]),a:fila(.36,.09,.05),b:fila(.72,.42,.36),e:e.map(p=>[...p])},V=vidro(L,{cantos:{e0:9,e6:0},aba:9}),y=772,x=1102;
   poe('farol_lente','vidro',V.lente(),60);
-  poe('farol_refletor','visor_farol110',espelho(V.na,{y,raio:[53,82],funda:46,cols:[-1,-.86,-.74,-.63,-.53,-.44,-.35,-.26,-.17,-.06,.06,.17,.26,.35,.44,.53,.63,.74,.86,1],uv:p=>[(p[2]+110)/220,(p[1]-690)/190]}),42);
+/* Bacia funda e lisa, partida em facetas arredondadas por colunas e três fileiras, com a lâmpada no fundo (fotos de 2016 e 2019). Fora do oval ficam os cantos claros e, embaixo, a barra riscada */
+  const PROF=60,COL=[-1,-.8,-.57,-.35,-.12,.12,.35,.57,.8,1],FIL=[0,.2,.4,.7,1],corte=(l,k)=>l.slice(0,-1).flatMap((a,i)=>Array.from({length:k+1},(_,j)=>[mix(a+(j?0:.0005),l[i+1]-(j===k?.0005:0),j/k),i])),cs=corte(COL,12),ss=corte(FIL,24),W=V.na(.5,1)[2],AL=137;
+  const espelho=grade((a,b)=>{const [q,i]=cs[Math.round(b*(cs.length-1))],[s,k]=ss[Math.round(a*(ss.length-1))],p=V.na(s,q),r=Math.hypot((p[1]-y)/53,p[2]/82),t=Math.max(0,1-r*r),beira=lim(Math.min(s,1-s,(1-Math.abs(q))*.7)*24);
+    const lc=COL[i+1]-COL[i],lf=FIL[k+1]-FIL[k],u=(q-COL[i])/lc-.5,v=(s-FIL[k])/lf-.5,bojo=lim((1-r)*4)*.36*((.25-u*u)*lc*W+(.25-v*v)*lf*AL*.7);return [p[0]-1.8-beira*(s>.88?1.5:2+PROF*t*t/(t+.16)*1.14-bojo),p[1],p[2]]},ss.length-1,cs.length-1);
+  espelho.uv=espelho.v.map(p=>[(p[2]+110)/220,(p[1]-690)/190]);poe('farol_refletor','visor_farol110',espelho,16);
   /* contorno oval do refletor e borracha preta em volta da lente */
   const ov=Array.from({length:97},(_,i)=>{const g=i/96*TAU,yy=y+52*Math.sin(g),zz=80*Math.cos(g);let s=0,m=1e9;for(let k=0;k<=60;k++){const p=V.na(k/60,0);if(Math.abs(p[1]-yy)<m){m=Math.abs(p[1]-yy);s=k/60}}const w=V.na(s,1)[2],p=V.na(s,lim(zz/w,-.97,.97));return [p[0]-3.5,yy,p[2]]});
   poe('farol_borda','prata',tubo(ov,.8,{lados:8,passo:6}),60);
   const bd=[...e.map(p=>p),[1157.5,713.5,0]],volta=[...bd,...bd.slice(0,-1).reverse().map(p=>[p[0],p[1],-p[2]])];
   poe('farol_guarnicao','preto',J(tubo(volta.map(p=>[p[0]-2,p[1]-(p[1]<735?2:0),p[2]*1.008]),1.7,{lados:10,passo:5}),tubo([e[0],[1078,849,72],[1098,845,38],[1106,844,0],[1098,845,-38],[1078,849,-72],[e[0][0],e[0][1],-e[0][2]]].map(p=>[p[0]-4,p[1]-4,p[2]]),1.8,{lados:10,passo:6})),36);
   /* lâmpada de vidro com a base de metal */
-  poe('farol_lampada','prata',torno([x-20,y,0],[1,0,0],[[8.6,-4],[9.6,4],[9.8,11],[8.6,16],[5.4,19.4],[0,20.6]],40),40);poe('farol_soquete','inox',torno([x-20,y,0],[1,0,0],[[21,-10],[20.4,0],[18.6,2.2],[16.6,1.2],[15.4,-2],[11,-3],[0,-3]],48),40);
+  poe('farol_lampada','prata',torno([x-20,y,0],[1,0,0],[[9.6,-4],[11,4],[11.4,14],[10.4,21],[7,25],[0,26.6]],40),40);poe('farol_soquete','inox',torno([x-20,y,0],[1,0,0],[[21,-10],[20.4,0],[18.6,2.2],[16.6,1.2],[15.4,-2],[11,-3],[0,-3]],48),40);
 }
 /* ---------- Setas: carcaça preta e lente de dois planos com friso. T, M e B são as linhas de cima, do meio (a quina) e de baixo; b é a altura da quina ---------- */
 const adensa=(l,k)=>l.flatMap((p,i)=>{const q=l[(i+1)%l.length];return Array.from({length:k},(_,j)=>[0,1,2].map(e=>mix(p[e],q[e],j/k)))});

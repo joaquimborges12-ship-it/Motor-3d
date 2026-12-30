@@ -10,7 +10,7 @@ const FORA=[[121,8],[119,30],[93,55],[62,53],[57,47],[-57,47],[-62,53],[-93,55],
 const poli=(b,h,u=()=>[0,0])=>{const m=new Malha(),c=[0,1].map(e=>b.reduce((s,p)=>s+p[e],0)/b.length),k=m.ponto(noPainel(...c,h),u(...c));b.forEach(p=>m.ponto(noPainel(...p,h),u(...p)));b.forEach((_,i)=>m.t.push([k,k+1+i,k+1+(i+1)%b.length]));return m};
 const dentroDe=(b,d)=>{const n=b.length;return b.map((p,i)=>{const a=b[(i-1+n)%n],c=b[(i+1)%n],u=[p[0]-a[0],p[1]-a[1]],v=[c[0]-p[0],c[1]-p[1]],lu=Math.hypot(...u),lv=Math.hypot(...v),n1=[-u[1]/lu,u[0]/lu],n2=[-v[1]/lv,v[0]/lv],k=1+n1[0]*n2[0]+n1[1]*n2[1];return [p[0]+(n1[0]+n2[0])/k*d,p[1]+(n1[1]+n2[1])/k*d]})};
 export function painel110(poe){
-  const L=LENTE.map(([a,b])=>[a+DZ,b]).reverse(),chapa=(b,h0,h1,ch=2)=>placa(contorno(b,6),h0,h1,{passo:7,ch}).move(q=>noPainel(q[0],q[1],q[2]));
+  const L=LENTE.map(([a,b])=>[a+DZ,b]).reverse(),chapa=(b,h0,h1,ch=2)=>placa(contorno(b.map(p=>[p[0],p[1],1]),6),h0,h1,{passo:7,ch}).move(q=>noPainel(q[0],q[1],q[2]));
   /* moldura em dois andares, com a borda descendo em volta para fechar o vão com as laterais */
   const saia=grade((s,t)=>{const n=FORA.length,g=t*n,i=Math.floor(g)%n,f=g-Math.floor(g),p=FORA[i],q=FORA[(i+1)%n],k=1-.05*s;return noPainel(mix(p[0],q[0],f)*k,mix(p[1],q[1],f)*k,-2-26*s)},3,160);
   poe('painel_moldura','textura_cg',J(chapa(FORA,-6,0),chapa(dentroDe(FORA,10),-2,2.4,1.6),saia),32);
@@ -31,14 +31,14 @@ export function painel110(poe){
   poe('ponteiro_cubo','preto',torno(noPainel(...c,2.8),[-R2,R2,0],[[5.5,0],[5.5,3],[4.5,3.8],[0,3.8]],24),34);
   /* chave: copo preto, miolo de metal e o corte */
   const k=[78,3],n=[-R2,R2,0],o=noPainel(...k,2);
-  poe('chave_copo','preto_brilho',torno(o,n,[[20,-2],[20,5],[18.6,6.6],[15.6,6.6],[14.5,4.4],[0,4.4]],48),32);
-  poe('chave_miolo','zinco',torno(o,n,[[14.4,4],[14.4,5.6],[13,6.4],[11,6.4],[10.6,5]],40),32);
-  poe('chave_corte','preto',J(torno(o,n,[[10.6,4],[10.6,6.4],[9.8,7.2],[0,7.2]],36),placa(contorno([[-2.6,-10],[2.6,-10],[3.2,0],[2.6,10],[-2.6,10],[-3.2,0]],2),9,16,{passo:6,ch:1}).move(q=>noPainel(k[0]+q[0],k[1]+q[1],q[2]))),30);
+  poe('chave_copo','preto_brilho',torno(o,n,[[20,-2],[20,5],[18.6,6.6],[12.6,6.6],[11.6,4.4],[0,4.4]],48),32);
+  poe('chave_miolo','zinco',torno(o,n,[[11.2,4],[11.2,5.8],[10.4,6.6],[0,6.6]],40),32);
+  poe('chave_corte','preto',placa(contorno([[-2.4,-9.6],[2.4,-9.6],[3,0],[2.4,9.6],[-2.4,9.6],[-3,0]],2),8,11.4,{passo:6,ch:1}).move(q=>noPainel(k[0]+q[0],k[1]+q[1],q[2])),30);
   /* plaquinha lisa no lugar do emblema e o texto em relevo */
   poe('painel_plaquinha','aco_escuro',placa(contorno([[31,-8.5,1],[52,-8.5,1],[50,8.5,1],[29,8.5,1]],2),2,3.6,{passo:6,ch:.6}).move(q=>noPainel(...q)),32);
   /* PGM-FI em relevo: só as letras, no mesmo preto da moldura */
   const LET={P:[[[0,0],[0,1],[.8,1],[1,.85],[1,.6],[.8,.45],[0,.45]]],G:[[[1,.82],[.8,1],[.2,1],[0,.8],[0,.2],[.2,0],[1,0],[1,.48],[.55,.48]]],M:[[[0,0],[0,1],[.5,.35],[1,1],[1,0]]],'-':[[[.1,.48],[.9,.48]]],F:[[[0,0],[0,1],[1,1]],[[0,.52],[.8,.52]]],I:[[[.4,0],[.4,1]]]};
-  let u=54;const letras=[];for(const ch of 'PGM-FI'){const w=ch==='M'?7:ch==='I'?2:ch==='-'?4:5.6;for(const l of LET[ch])for(let i=0;i+1<l.length;i++)letras.push(cil(...[l[i],l[i+1]].map(([x,y])=>noPainel(u+x*w+y*2,23+y*7.6,2.5)),.75,6));u+=w+2.2}
+  let u=57;const letras=[];for(const ch of 'PGM-FI'){const w=ch==='M'?7:ch==='I'?2:ch==='-'?4:5.6;for(const l of LET[ch])for(let i=0;i+1<l.length;i++)letras.push(cil(...[l[i],l[i+1]].map(([x,y])=>noPainel(57+(u-57+x*w)*.88+y*2,25.5+y*6,2.5)),.75,6));u+=w+2.2}
   poe('painel_texto','preto_brilho',J(...letras),40);
 }
 /* Fundo escuro embaixo do painel e entre as laterais: por cima não se vê o farol nem o chão */
