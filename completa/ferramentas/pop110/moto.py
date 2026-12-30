@@ -10,6 +10,16 @@ def abre(arq):
         n=p['n'];M[p['id']]=dict(v=le(p['p'],n,3,'<i2')/20+CENTRO,q=le(p['q'],n,3,'<i2')/16000 if p.get('nf') else le(p['q'],n,3,'i1')/127,a=le(p['a'],n,1,'u1')[:,0],
             i=le(p['i'],p['t'],1,'<u2' if p['w']==2 else '<u4').reshape(-1,3).astype(np.int64),mat=p['mat'],u=le(p['u'],n,2,'<i2')/p.get('eu',20) if 'u' in p else None,eu=p.get('eu',20))
     return M
+def abre_motor(arq,x):
+    """uma peça de completa/.../motor.js já no lugar da moto: lista de (acabamento, v, i)"""
+    s=open(arq,encoding='utf8').read();d=json.loads(s[s.index('={')+1:].rstrip().rstrip(';'));b=np.frombuffer(zlib.decompress(base64.b64decode(d['bin']),-15),'u1');S=[]
+    def le(de,n,k,t):T=np.dtype(t);L=T.itemsize;r=b[de:de+n*k*L].reshape(L,n*k).T.copy();return np.cumsum(r.reshape(-1).view(T).reshape(k,n).astype(np.int64),1).astype(T).T
+    for p in d['pecas']:
+        if p['x']!=x:continue
+        f=d['formas'][p['f']];v=(le(f['p'],f['n'],3,'<i2').astype(float)+32767)*f['e']+f['m'];m=np.array(p['m'],float).reshape(4,3);v=v@m[:3]+m[3];c=le(f['c'],f['n'],1,'u1')[:,0];i=le(f['i'],f['t'],1,'<u2' if f['w']==2 else '<u4').reshape(-1,3).astype(np.int64)
+        for k in np.unique(c[i[:,0]]):
+            t=i[c[i[:,0]]==k];u,j=np.unique(t,return_inverse=True);S.append((d['paleta'][k],v[u],j.reshape(-1,3)))
+    return S
 def grava(arq,var,M):
     blocos=[];onde=0
     def g(x,t):

@@ -68,8 +68,8 @@ def quadro():
     L.append(tubo([(190,664,-88),(190,648,-66),(190,648,66),(190,664,88)],6,12,raio=10))
     # chapinha do freio combinado e gancho da mola do pedal
     L.append(uniao(cil((468,190,77),(468,190,88),7),cil((430,214,77),(430,214,104),3.5,n=16)))
-    # apoio do banco na frente
-    L.append(uniao(*[tira([(606,556),(606,610)],14,*sorted((s*50,s*54)),[(606,610,4)]) for s in(1,-1)]))
+    # olhais da dobradiça do banco
+    L.append(uniao(*[tira([(606,556),(606,622)],15,*sorted((s*50,s*54)),[(606,622,4.2)]) for s in(1,-1)]))
     poe('n_quadro','preto_brilho',uniao(L))
     # parafusos do motor
     f=[]
@@ -147,33 +147,33 @@ def cabos():
         poe('n_cabo_acel_'+id,'borracha',ext([(824-3*d,960-6*d,222),(848-3*d,946-7*d,180),(868-4*d,929-7*d,150),(883-3*d,907-8*d,120),(895-2*d,882-8*d,90),(904+1*d,858-5*d,68+4*d),(911+6*d,830,63+5*d),(908+6*d,795,63+6*d),(900+3*d,755,58+7*d),(886+3*d,712,50+8*d),(868+4*d,655,45+8*d),(836+4*d,600,45+8*d),(796+2*d,524,36+8*d),(768+4*d,480,20+9*d),(756,462,z),(753,452,z)],3))
     # embreagem: do manete esquerdo ao braço no motor, com regulagem no suporte
     a,b=np.array(R(-32,102,77)),np.array(R(-79,82,118))
-    poe('n_cabo_embreagem','borracha',ext([(831,968,-216),(867,966,-180),(886,952,-150),(899,928,-120),(903,893,-90),(907,863,-66),(912,830,-64),(909,795,-62),(899,764,-52),(886,746,-26),(877,741,6),(868,726,46),(852,686,59),(838,640,63),(818,600,66),(776,535,66),(706,466,63),(652,408,79),(a+(a-b)*.24).tolist()],3.4))
+    poe('n_cabo_embreagem','borracha',ext([(831,968,-216),(867,966,-180),(886,952,-150),(899,928,-120),(903,893,-90),(907,863,-66),(912,830,-64),(909,795,-62),(899,764,-52),(886,746,-26),(877,741,6),(868,726,46),(852,686,59),(838,640,63),(818,600,62),(776,535,60),(706,466,58),(652,408,77),(a+(a-b)*.24).tolist()],3.4))
     u=(b-a)/np.linalg.norm(b-a);poe('n_ponta_embreagem','zinco',uniao(cil(a-u*14,a+u*12,3.4,n=14),cil(a-u*8,a-u*4,7,n=6),cil(a+u*4,a+u*8,7,n=6),cil(a,b,1,n=8),cil(b-(0,5,0),b+np.array((0,5,0)),3.2,n=14)));poe('n_sanfona_embreagem','borracha',uniao(*[cil(a+u*(12+k*4),a+u*(16+k*4),4.6,3.4,n=14) for k in range(5)]))
     # velocímetro
     poe('n_cabo_velocimetro','borracha',ext([(946,853,-36),(957,834,-38),(970,805,-40),(977,768,-39),(974,728,-37),(970,690,-45),(969,643,-52),(972,600,-60),(980,540,-66),(992,470,-70),(1015,390,-73),(1050,320,-77),(1133,287,-74),(1178,284,-62),(1212,281,-46)],3.4))
     # freio combinado: do suporte no lado direito, por baixo da espinha, até o braço do freio da frente
-    poe('n_cabo_cbs','borracha',ext([(478,262,95),(479,300,98),(484,352,99),(498,402,93),(524,436,83),(560,455,76),(600,467,72),(650,478,67),(700,493,54),(738,493,14),(766,498,-30),(806,535,-50),(860,600,-56),(900,680,-58),(934,712,-60),(960,692,-62),(966,645,-63),(968,600,-70),(973,540,-75),(985,470,-80),(1005,400,-87),(1034,334,-89),(1074,268,-88),(1118,220,-78),(1166,193.4,-62.5)],3.2))
+    poe('n_cabo_cbs','borracha',ext([(478,262,95),(479,300,98),(484,352,99),(498,402,93),(524,436,83),(560,455,76),(600,467,72),(650,478,67),(700,493,54),(738,493,14),(766,498,-30),(806,535,-50),(860,600,-56),(900,680,-58),(934,712,-60),(960,692,-62),(966,645,-63),(968,600,-70),(973,540,-75),(985,470,-80),(1005,400,-87),(1034,334,-89),(1074,276,-88),(1118,234,-78),(1166,215.1,-62.5)],3.2))
     # do manete da frente: desce com os cabos do acelerador e passa por trás do tubo da direção
-    poe('n_cabo_manete','borracha',ext([(870,958,186),(872,944,163),(883,917,130),(897,892,101),(909,866,84),(919,832,76),(908,802,80),(886,782,68),(871,770,40),(868,766,10),(874,757,-18),(896,732,-45),(925,716,-64),(948,688,-74),(956,645,-75),(961,600,-80),(966,540,-86),(979,470,-91),(999,400,-98),(1028,334,-98),(1066,284,-99),(1112,240,-74),(1174,205.5,-48.7)],3.2))
+    poe('n_cabo_manete','borracha',ext([(870,958,186),(872,944,163),(883,917,130),(897,892,101),(909,866,84),(919,832,76),(908,802,80),(886,782,68),(871,770,40),(868,766,10),(874,757,-18),(896,732,-45),(925,716,-64),(948,688,-74),(956,645,-75),(961,600,-80),(966,540,-86),(979,470,-91),(999,400,-98),(1028,334,-98),(1066,296,-99),(1112,258,-74),(1174,240.7,-48.7)],3.2))
 # ---------- Freio combinado na roda da frente: braço duplo, com os dois cabos ----------
 def freio_frente():
-    c=(1256.8,320.4);p1,p2=(1295,204),(1308,184);cor=[(c[0]-13,c[1]+4),(c[0]-4,c[1]+13),(c[0]+10,c[1]+8),(1284,268),(1303,222),(1319,186),(1312,175),(1299,176),(1284,200),(1266,254),(c[0]-10,c[1]-10)]
-    z0=-46;L=[chapa(cor,z0-2.4,z0,4,[(*c,6.2),(*p1,4.2),(*p2,4.2)]),chapa(cor[3:10],z0-20,z0-17.6,3,[(*p1,4.2),(*p2,4.2)]),caixa((1270,250,z0-20),(1280,264,z0))-caixa((1200,200,z0-17.6),(1277,300,z0-2.4))]
+    c=(1256.8,320.4);p1,p2=(1284,246),(1290,213);cor=[(c[0]-13,c[1]+4),(c[0]-4,c[1]+13),(c[0]+10,c[1]+8),(1277,287),(1290,263),(1299,237),(1300,209),(1294,201),(1283,202),(1277,212),(1275,240),(1267,264),(c[0]-10,c[1]-10)]
+    z0=-46;L=[chapa(cor,z0-2.4,z0,4,[(*c,6.2),(*p1,4.2),(*p2,4.2)]),chapa(cor[3:12],z0-20,z0-17.6,3,[(*p1,4.2),(*p2,4.2)]),caixa((1270,266,z0-20),(1281,280,z0))-caixa((1200,200,z0-17.6),(1277,300,z0-2.4))]
     L.append(cil((*c,z0-4),(*c,z0-2),9)-cil((*c,z0-9),(*c,z0+9),6.2));poe('r_braco_freio_diant','zinco',uniao(L))
     # um cabo em cada pino
-    for (x,y),n,ini,z in((p1,'manete',(1180,204),-49),(p2,'cbs',(1172,192),-62)):
+    for (x,y),n,ini,z in((p1,'manete',(1180,241),-49),(p2,'cbs',(1172,215),-62)):
         zc=z0-10;q=np.array([*ini,z],float);e=np.array([x,y,zc],float);u=(e-q)/np.linalg.norm(e-q);m=uniao(cil(q-u*4,q+u*22,3.6,n=14),cil(q+u*6,q+u*10,6.5,n=6),cil(q+u*17,q+u*21,6.5,n=6),cil(q+u*20,e+u*20,2,n=10),cil((x,y,zc-11),(x,y,zc+11),4,n=16),cil((x,y,zc-6),(x,y,zc+6),6.4,n=20),cil(e+u*7,e+u*15,6,n=6))
         poe('n_ponta_cabo_'+n,'zinco',m+mola(q+u*(90 if n=='manete' else 98),e-u*7,4.6,.9,6,5,2,10))
     # guia dos dois cabos, no espelho
-    poe('n_guia_cabos','fundido',uniao(caixa((1186,186,-74),(1192,214,-44)),caixa((1188,196,-56),(1206,222,-44)))-cil((1170,204,-48.4),(1210,204,-50.8),3.9)-cil((1160,193,-62.5),(1210,189,-61),3.9))
+    poe('n_guia_cabos','fundido',uniao(caixa((1186,205,-72),(1192,254,-44)),caixa((1188,226,-56),(1206,256,-44)))-cil((1170,240.5,-48.4),(1210,242.4,-50.8),3.9)-cil((1160,215.2,-62.5),(1210,214.4,-61),3.9))
 # ---------- Freio combinado: pedal, eixo, suporte, ligação e vareta ----------
 def freio_pe():
-    c=(505,160);poe('n_eixo_pedal','zinco',uniao(cil((*c,88),(*c,171),7.5,n=24),cil((*c,169),(*c,173),12.5,n=24),cil((*c,84),(*c,86),12,n=24)))
-    cubo=cil((*c,95),(*c,168),12.5,n=28)-cil((*c,90),(*c,175),7.6,n=24);br=tira([c,(486,196),(470,228)],17,95,100,[(470,228,4.2),(480,212,2.2),(*c,7.6)])
-    tb=tubo([(505,150,158),(516,141,168),(545,133,175),(610,133,181),(664,146,185),(690,186,184),(702,238,182)],8,16,raio=[14,30,40,40,34])
+    c=(505,160);poe('n_eixo_pedal','inox',uniao(cil((*c,88),(*c,152),7.5,n=24),cil((*c,150.2),(*c,152.4),10.5,n=24),cil((*c,84),(*c,86),12,n=24)))
+    cubo=cil((*c,95),(*c,150),12.5,n=28)-cil((*c,90),(*c,175),7.6,n=24);br=tira([c,(486,196),(470,228)],17,95,100,[(470,228,4.2),(480,212,2.2),(*c,7.6)])
+    tb=varre(curva([(503,156,144),(530,143,150),(600,130,159),(672,124,167),(704,150,172),(700,200,180),(695,246,186)],[40,60,60,26,60],4),lambda t:ret(np.interp(t,[0,.1,.5,1],[17,19,21,24]),7.6,3.2))
     sola=Manifold.batch_hull([caixa((683,246,164),(706,249,206)),caixa((688,240,168),(712,243,202))]).rotate((0,0,0))
     est=uniao(*[Manifold.cube((3,2.4,3),True).rotate((0,45,0)).translate((x,249.6,z)) for x in np.arange(686,705,5.) for z in np.arange(168,204,5.)])
-    poe('n_pedal_freio','fundido_liso',uniao(cubo,br,tb,sola,est)-cil((*c,80),(*c,180),7.6,n=24))
+    poe('n_pedal_freio','inox',uniao(cubo,br,tb,sola,est)-cil((*c,80),(*c,180),7.6,n=24))
     # chapa em C presa no quadro
     C=[(468,190),(474,202),(474,236),(470,250),(470,262)];poe('n_suporte_cbs','preto_fosco',uniao(tira(C,13,88,91,[(468,190,4.2)]),caixa((470,258,90),(486,262,101))-cil((478,250,95),(478,270,95),3.4),cil((470,228,91),(470,228,93),0.1)))
     poe('n_paraf_suporte_cbs','zinco',paraf((468,190,91),(0,0,1),14,4,6,4))
@@ -188,6 +188,9 @@ def escape():
     sil=[(np.array(c.vertices),np.array(c.faces)) for c in partes(A,'r_escape_v16') if len(c.faces)!=644];o=np.array(R(180,-27.4,0));
     P=[o+(0,-1,0),o+(0,-24,0),(812,201,4),(792,184,22),(752,178,56),(722,177,86),(664,177,99),(600,181,107),(545,187,113),(505,191.5,120.5),(488,193,122)]
     cano=tubo(P,13,24,raio=[30,26,40,60,70,80,120,120,80],passo=5);ab=cil(o+(0,-6,0),o,18.5,n=40)
+    # o abafador começa numa ponta reta, com ombro curto, e o cano entra na luva dele, com um anel saltado na emenda
+    E=np.array([(340,236,143.5),(400,211,135),(440,202.6,129.6),(470,197,125.4),(501,193,121.6)]);k=lambda t:np.interp(t,[0,1],[340,501])
+    P0=[340,400,434,440,446,451,454,480,482,489,491,501];boca=varre([[x,*(np.interp(x,E[:,0],E[:,q]) for q in(1,2))] for x in np.r_[np.arange(340,436,8),np.arange(436,456,2),np.arange(456,502,2.5)]],lambda t:roda(np.interp(k(t),P0,[33.4,31.4,30.4,29.4,25.6,20.2,17,17,19.4,19.4,16.4,15.4]),40,np.interp(k(t),P0,[28.4,28.4,29,28.2,25,20.2,17,17,19.4,19.4,16.4,15.4])))
     sup=uniao(cil((452,196,86),(452,198,112),9,n=20))
     def fora(v,q=None):
         v=v.copy();k=np.clip((488-v[:,0])/488,0,1.3);c=122+(v[:,0]-488)*0+30*np.clip((488-v[:,0])/300,0,1);v[:,2]=c+(v[:,2]-c)*(1-.07*np.minimum(k*3,1))+36*k;return v
@@ -197,7 +200,7 @@ def escape():
     for k in(v[:,0]<40,v[:,0]>=40):
         c=(v[k].min(0)+v[k].max(0))/2;q=T.vertices[np.hypot(*(T.vertices[:,:2]-c[:2]).T)<14];alvo=trimesh.proximity.closest_point(T,[c+(0,0,60)])[0][0];v[k]+=(0,0,alvo[2]-c[2]+1)
     N['n_paraf_protetor']=dict(p,v=v)
-    poe('n_escape','escape_pop',soma(malha(uniao(cano,ab,sup)-cil(o+(0,-30,0),o+(0,2,0),10.6,n=30)-cil((452,196,60),(452,196,104),4.2,n=16)),*sil))
+    poe('n_escape','escape_pop',soma(malha(uniao(cano,ab,sup,boca)-cil(o+(0,-30,0),o+(0,2,0),10.6,n=30)-cil((452,196,60),(452,196,104),4.2,n=16)),*sil))
     est=[(o[0]-1.5,s*27) for s in(1,-1)]
     ch=(CrossSection.batch_hull([CrossSection.circle(10,24).translate((-1.5,s*27)) for s in(1,-1)])+CrossSection.circle(24,40)).extrude(8).transform(np.array([[1,0,0,o[0]],[0,0,1,o[1]-14.2],[0,-1,0,0]],float))
     poe('n_flange_escape','preto',ch-cil(o-(0,20,0),o,13.4,n=30)-cil(o-(0,6.2,0),o,18.8,n=40)-uniao(*[cil((x,200,z),(x,300,z),4.4,n=16) for x,z in est]))
@@ -245,24 +248,25 @@ def chave():
     cab=arred(CrossSection.square((22,24)).translate((-11,12)),5)-CrossSection.circle(3,16).translate((0,29));cab=cab.extrude(5).translate((0,0,-2.5)).transform(np.array([[0,0,1,0],[1,0,0,0],[0,1,0,0]],float))
     poe('n_chave','preto',tr(cab));poe('n_chave_lamina','zinco',tr(Manifold.cube((2,7.5,22),True).translate((0,0,5))))
 def banco():
-    # base de plástico na frente do banco, que segura espuma e capa (a de trás é r_fundo_banco)
-    b=trimesh.Trimesh(A['r_banco']['v'],A['r_banco']['i'],process=True);E=[]
-    for x in range(214,600,14):
-        y=676-18*max(0,(x-470)/130)**2
-        h=b.ray.intersects_location([[x,y,0]],[[0,0,1]])[0];s=np.array(h).reshape(-1,3)
-        if len(s):E.append((x,y,s[:,2].min()-3.5))
-    x0,_,_=E[0];V=[(x,y+k,s*z) for x,y,z in E for k in(0,4) for s in(1,-1)];m=uniao(*[Manifold.hull_points(np.array(V[4*i:4*i+8])) for i in range(len(E)-1)])
-    m=m+uniao(*[Manifold.hull_points(np.array([(x-3,y,w*s_1) for x in(e[0],) for y in(e[1]+1,e[1]-7) for w in(e[2]*.82,) for s_1 in(1,-1)]+[(e[0]+3,y,w*s_1) for y in(e[1]+1,e[1]-7) for w in(e[2]*.82,) for s_1 in(1,-1)])) for e in E[8::7]])
-    poe('n_base_banco','preto_fosco',m)
-# ---------- A capa que fecha embaixo do painel, com a abertura por onde passam a coluna e os cabos ----------
-def fecha_vao():
-    m=A['r_fecha_vao'];t=trimesh.Trimesh(m['v'],m['i'],process=True)
-    for _ in range(5):t=t.subdivide() if t.edges_unique_length.max()>5 and len(t.faces)<60000 else t
-    c=t.triangles_center;dx=np.maximum(abs(c[:,0]-926)-44,0);dz=np.maximum(abs(c[:,2])-50,0);t.update_faces(np.hypot(dx,dz)>22);t.remove_unreferenced_vertices();p,q,i=normais(np.array(t.vertices),np.array(t.faces),35);N['n_fecha_vao']=dict(v=p,q=q,i=i,mat=m['mat'])
+    # a capa do banco encosta na lateral sem entrar nela, igual dos dois lados
+    m=dict(A['r_banco']);v=m['v'].copy();L=[trimesh.Trimesh(A['lateral_'+l]['v'],A['lateral_'+l]['i'],process=False) for l in 'de'];K=np.where((v[:,0]>190)&(v[:,0]<440)&(v[:,1]<700)&(abs(v[:,2])>90))[0]
+    for l,s in zip(L,(1,-1)):
+        o=np.c_[v[K,:2],np.zeros(len(K))];p,r,_=l.ray.intersects_location(o,np.tile((0,0,s*1.),(len(K),1)),multiple_hits=True);lim=np.full(len(K),999.);np.minimum.at(lim,r,abs(p[:,2]));lim[lim<100]=999
+        v[K,2]=np.clip(v[K,2],-lim+1.2,lim-1.2)
+    N['r_banco']=dict(m,v=v)
+    c=trimesh.Trimesh(v,m['i'],process=False)
+    def dentro(w,i):                                                                 # a base fica por dentro da capa
+        w=w.copy();K=np.where(abs(w[:,2])>50)[0];g=np.sign(w[K,2]);lim=np.zeros(len(K))
+        p,r,_=c.ray.intersects_location(np.c_[w[K,:2],np.zeros(len(K))],np.c_[np.zeros((len(K),2)),g],multiple_hits=True);np.maximum.at(lim,r,abs(p[:,2]));lim[lim<70]=999;w[K,2]=g*np.minimum(abs(w[K,2]),lim-2.5);return w,i
+    fotos.base_banco(poe,dentro);fotos.trava_banco(poe);fotos.cobertura_tanque(poe);fotos.ferramentas(poe);fotos.paraf_alca(poe)
 # ---------- Peças das Carenagens com um acerto só para esta tela ----------
+def casca():
+    # por fora, as peças que mudaram no motor: saem do motor inteiro (motor.js)
+    for x,mat in(('tampa_cabecote','fundido'),('tampa_esq','fundido_liso'),('abracadeira_eot','fundido'),('sensor_temperatura','preto')):
+        for k,(c,v,i) in enumerate(sorted(moto.abre_motor('completa/pop110-2024/motor.js',x),key=lambda q:-len(q[2]))):p,q,t=normais(v,i,35);N['r_motor_'+x+('' if not k else '__%d'%k)]=dict(v=p,q=q,i=t,mat=mat if not k else 'zinco')
 def pelas_fotos():
     # a volta da tampa do motor, com 1,6 mm de folga: o contorno dela em várias alturas
-    t=A['r_motor_tampa_esq'];t=trimesh.Trimesh(t['v']+(26,-6.6,0),t['i'],process=False);L=[]
+    t=N['r_motor_tampa_esq'];t=trimesh.Trimesh(t['v'],t['i'],process=False);L=[]
     for z in(-76,-84,-92,-100,-108):
         p=trimesh.intersections.mesh_plane(t,(0,0,1),(0,0,z)).reshape(-1,3)[:,:2];L.append(CrossSection.hull_points(p.tolist()).offset(1.6,m3.JoinType.Round,2,24).extrude(8.1).translate((0,0,z-(4 if z>-108 else 8))))
     folga=uniao(L)
@@ -281,7 +285,7 @@ def acertos():
     v,i=A['r_pedal_partida_v16']['v'].copy(),A['r_pedal_partida_v16']['i'];k=w(245,385,v[:,1]);v+=np.stack([0*k-17,0*k+1,26-20*k],1);u=(506.,227.9)
     hub=uniao(cil((*u,131.8),(*u,152),13.5,n=36),caixa((506,216,133.5),(524,240,150.5)))-cil((*u,120),(*u,160),9.6,n=30)-caixa((506,226.7,120),(530,229.1,160));hub=hub+cil((518.5,213,142),(518.5,218,142),6.5,n=6)+cil((518.5,215,142),(518.5,243,142),3.2,n=14)
     poe('n_pedal_partida',A['r_pedal_partida_v16']['mat'],soma((v,i),malha(hub)))
-FAZ=[acertos,fecha_vao,quadro,pedaleiras,pelas_fotos,tanque,filtro,mangueira,cabos,freio_frente,freio_pe,escape,corrente,cobertura,chave,banco]
+FAZ=[casca,acertos,quadro,pedaleiras,pelas_fotos,tanque,filtro,mangueira,cabos,freio_frente,freio_pe,escape,corrente,cobertura,chave,banco]
 if __name__=='__main__':
     for f in FAZ:f()
     moto.grava('completa/pop110-2024/novas.js','COMPLETA_NOVAS',N)

@@ -4,13 +4,13 @@ const G=[-200,330,0];
 export default {
 cor:'branca',
 /* malhas das Carenagens que esta moto não tem, ou que novas.js refaz */
-fora:/_v25$|^r_(cabos|cabos_freio|miolo|fiacao|fundo_frente|caixa_bateria|tanque|escape_v16|flange_escape|paraf_flange_escape|pedal_freio_v16|braco_freio|quadro|capa_corrente|corrente|mangueira_ar|bracadeira_ar|banco_apoio|sanfona_freio|paraf_sanfona|chapa_buzina_e|barra_pedaleira|pedaleira_[de]|braco_freio_diant|guia_cabo|protetor_escape_v16|fecha_vao|para_barro|pedal_marcha|pedal_partida_v16|paraf_paralama|paraf_protetor_v16|botoes_d|gancho_banco|motor_tampa_pinhao)$/,
+fora:/_v25$|^r_(cabos|cabos_freio|miolo|fiacao|fundo_frente|caixa_bateria|tanque|escape_v16|flange_escape|paraf_flange_escape|pedal_freio_v16|braco_freio|quadro|capa_corrente|corrente|mangueira_ar|bracadeira_ar|banco_apoio|sanfona_freio|paraf_sanfona|chapa_buzina_e|barra_pedaleira|pedaleira_[de]|braco_freio_diant|guia_cabo|protetor_escape_v16|fecha_vao|para_barro|pedal_marcha|pedal_partida_v16|paraf_paralama|paraf_protetor_v16|botoes_d|gancho_banco|motor_tampa_pinhao|banco|fundo_banco|motor_(tampa_cabecote|tampa_esq|abracadeira_eot|sensor_temperatura)(_v16)?(__.*)?)$/,
 /* do 3D de Freios e rodas: o que novas.js refaz, porque desde 2019 o freio é combinado */
 foraDosFreios:/^r_(cabo_diant|terminal_cabo_diant|ponta_cabo_diant|porca_regulagem_diant|pino_conexao_diant|mola_cabo_diant|braco_freio_diant|vareta|cupilha_vareta|pedal_freio|trava_pedal|eixo_pedal|mola_pedal|capa_corrente|corrente|emenda_corrente|para_barro)$/,
 /* cor de peça que nas outras telas é diferente. Amortecedor: na foto só o tubo de baixo e o olhal são prateados */
 pintar:[{malhas:['r_haste_amortecedor_d','r_haste_amortecedor_e','r_topo_amort_d','r_topo_amort_e','r_amortecedor_d','r_amortecedor_e','n_capa_amort_d','n_capa_amort_e'],cor:'#121314',aspero:.42,metal:.2}],
 /* o que anda, em mm, para o motor ficar no lugar da foto: virabrequim de (614, 282,6) para (640, 276). A buzina desce para o suporte dela */
-desloca:[['^r_motor_',[26,-6.6,0]],['^r_(pinhao|placa_pinhao|paraf_placa_pinhao)$',[16.8,-7,-5]],['^r_buzina_e$',[0,-20,0]],['^r_fenda_trava$',[0,0,-9.6]]],
+desloca:[['^r_motor_(?!(tampa_cabecote|tampa_esq|abracadeira_eot|sensor_temperatura)(__|$))',[26,-6.6,0]],['^e_x_con_eot',[-126,134,27]],['^e_x_con_farol',[-34,0,0]],['^r_(pinhao|placa_pinhao|paraf_placa_pinhao)$',[16.8,-7,-5]],['^r_buzina_e$',[0,-20,0]],['^r_fenda_trava$',[0,0,-9.6]]],
 /* malha dos freios que novas.js refez, com outro nome */
 troca:{r_corrente:'n_corrente',r_emenda_corrente:'n_emenda',r_braco_freio_diant:'r_braco_freio_diant'},
 sistemas:[
@@ -42,12 +42,19 @@ pecas:[
 ['carenagens','Traseira','paralama_traseiro','Para-lama traseiro',['paralama_traseiro'],[-300,-100,0],'Plástico preto que desce atrás da roda. Segura a placa e o refletor.',{outros:'suporte da placa'}],
 ['carenagens','Traseira','placa','Placa',['r_placa','r_placa_faixa','r_placa_parafusos','n_apoio_placa'],[-420,-100,0],'Presa no para-lama traseiro com dois parafusos.'],
 ['carenagens','Traseira','refletor','Refletor traseiro',['r_refletor_base','r_refletor'],[-430,-160,0],'Devolve a luz do farol de quem vem atrás.',{outros:'olho de gato'}],
-['carenagens','Tanque e banco','banco','Banco completo',['r_banco','r_fundo_banco','n_base_banco'],[-40,330,0],'Vem inteiro, com a base, a espuma e a capa. Levanta com a frente presa no quadro. Embaixo dele ficam o tanque e a bateria.',{outros:'assento, selim',codigos:[['77200-K62-BA0ZB','banco preto, motos vermelha e preta']]}],
+['carenagens','Tanque e banco','banco','Banco completo',['r_banco','n_base_banco','n_batente_banco','n_dobradica_banco','n_trava_gancho'],[-40,330,0],'Vem inteiro, com a base, a espuma e a capa. A frente é presa numa dobradiça e a traseira trava com chave. Embaixo dele ficam o tanque, a bateria e as ferramentas. A forma da base e dos batentes de borracha é aproximada.',{outros:'assento, selim',codigos:[['77200-K62-BA0ZB','banco preto, motos vermelha e preta']]}],
 ['carenagens','Tanque e banco','capa_banco','Capa do banco',['r_banco'],[-40,460,0],'Só o revestimento, sem espuma e sem base. É esticada por cima da espuma e grampeada por baixo.',{outros:'forro, revestimento'}],
 ['carenagens','Tanque e banco','tanque','Tanque de combustível',['n_tanque'],[-40,170,0],'Fica embaixo do banco. Leva 4,2 litros. Para abastecer, levanta o banco.'],
 ['carenagens','Tanque e banco','tampa_tanque','Tampa do tanque',['n_tampa_tanque'],[-40,270,0],'Fecha a boca do tanque, embaixo do banco. É de girar e não tem chave.',{outros:'tampa de combustível, bocal'}],
+['carenagens','Tanque e banco','paraf_dobradica','Parafuso da dobradiça do banco',['n_paraf_dobradica'],[0,60,240],'Comprido, atravessa a dobradiça na frente do banco e a prende no quadro. O banco gira nele quando levanta.'],
+['carenagens','Tanque e banco','trava_banco','Trava do banco',['n_trava_miolo','n_trava_cabo','n_trava_corpo'],[-60,60,-160],'O miolo fica do lado esquerdo, embaixo do banco. A chave gira e puxa o cabo, que solta a trava. O lugar da trava é aproximado.',{outros:'fechadura do banco, miolo do banco'}],
+['carenagens','Tanque e banco','cobertura_tanque','Cobertura do tanque',['n_cobertura_tanque'],[0,240,0],'Capa de plástico preto, embaixo do banco. Protege a bomba e a mangueira de combustível. A tampa do tanque fica de fora.',{outros:'capa da bomba'}],
+['carenagens','Tanque e banco','paraf_cobertura_tanque','Parafusos da cobertura do tanque',['n_paraf_cobertura_tanque'],[0,300,0],'Prendem a cobertura, com arruela.'],
+['carenagens','Tanque e banco','ferramentas','Compartimento de ferramentas',['n_ferramentas','n_tampa_ferramentas'],[-40,210,0],'Caixinha com tampa, embaixo do banco, atrás do tanque.',{outros:'porta-ferramentas'}],
+['carenagens','Tanque e banco','paraf_ferramentas','Parafusos do compartimento de ferramentas',['n_paraf_ferramentas'],[-40,280,0],'São dois.'],
 ['carenagens','Tanque e banco','mangueira_comb','Mangueira de combustível',['n_mangueira_comb'],[0,60,-200],'Leva a gasolina com pressão da bomba até o bico injetor. Só se solta com a pressão aliviada.',{outros:'mangueira da injeção'}],
-['carenagens','Tanque e banco','alca','Alça do garupa',['r_alca'],[-120,120,0],'Ferro preto em volta do banco, preso no quadro. É uma peça só para os dois lados.',{outros:'alça traseira, apoio do garupa'}],
+['carenagens','Tanque e banco','alca','Alça do garupa',['r_alca'],[-120,120,120],'Ferro preto ao lado do banco. São duas, uma de cada lado, e cada uma vai presa com dois parafusos. O de baixo é o mesmo do amortecedor.',{lados:1,parte:1,outros:'alça traseira, apoio do garupa'}],
+['carenagens','Tanque e banco','paraf_alca','Parafuso de cima da alça',['n_paraf_alca_d','n_paraf_alca_e'],[-60,60,260],'Prende a ponta de cima da alça no quadro, por baixo do banco.',{lados:1}],
 ['motor','Filtro de ar','condutor_ar','Condutor de ar',['n_condutor_ar'],[-40,300,0],'Bocal de borracha sanfonado, em cima da tampa. É por ele que o ar entra.',{fora:1,outros:'entrada de ar, snorkel',codigos:[['17240-K62-B00']]}],
 ['motor','Filtro de ar','tampa_filtro_ar','Tampa da caixa do filtro de ar',['n_tampa_filtro'],[-40,230,0],'Fecha a caixa por cima, com seis parafusos Phillips. Tirando ela, sai o elemento.',{fora:1,codigos:[['17230-K62-B00']]}],
 ['motor','Filtro de ar','paraf_tampa_filtro','Parafusos da tampa do filtro',['n_paraf_tampa_filtro'],[-40,340,0],'São seis, de fenda em cruz. Prendem a tampa na caixa do filtro.',{fora:1}],
@@ -68,7 +75,7 @@ pecas:[
 ['direcao','Guidão e comandos','cabo_acelerador_a','Cabo do acelerador A',['n_cabo_acel_a'],[0,0,0],'Puxa a borboleta para abrir quando você gira a manopla.',{codigos:[['17910-K62-B01']]}],
 ['direcao','Guidão e comandos','cabo_acelerador_b','Cabo do acelerador B',['n_cabo_acel_b'],[0,0,0],'Puxa a borboleta de volta para fechar.',{codigos:[['17920-K62-B01']]}],
 ['direcao','Painel e chave','painel_instrumentos','Painel de instrumentos',['r_mostrador*','r_ponteiro*'],[-160,220,0],'Velocímetro de ponteiro, marcador de quilômetros e luzes: ponto morto, setas, farol alto, reserva e injeção.',{outros:'velocímetro'}],
-['direcao','Painel e chave','capa_painel','Capa do painel',['r_painel_*','n_fecha_vao'],[-60,130,0],'Plástico preto em volta do painel e da chave.',{outros:'moldura do painel'}],
+['direcao','Painel e chave','capa_painel','Capa do painel',['r_painel_*'],[-60,130,0],'Plástico preto em volta do painel e da chave.',{outros:'moldura do painel'}],
 ['direcao','Painel e chave','chave_ignicao','Chave de ignição',['r_chave_*','n_chave','n_chave_lamina'],[-240,220,60],'Fica no painel, do lado direito. Liga a moto. Miolo com folga ou travando: troque o conjunto.',{outros:'miolo, contato, cilindro da chave'}],
 ['direcao','Painel e chave','trava_direcao','Trava da direção',['r_trava','r_miolo_trava','r_fenda_trava'],[60,-40,200],'Trava o guidão virado. Fica no tubo da direção, separada da chave de ignição.',{outros:'trava do guidão, antifurto'}],
 ['direcao','Painel e chave','cabo_velocimetro','Cabo do velocímetro',['n_cabo_velocimetro'],[0,0,0],'Vai do espelho do freio da frente até o painel. Partido ou solto, o ponteiro não mexe.',{codigos:[['44830-GFP-C30']]}],
@@ -155,9 +162,9 @@ rabichos:[
   ['punho_e',/^(comutador_farol|interruptor_(setas|buzina))/,'guidao','punho_esquerdo','r_comando_e'],['painel',/^luz_|^e_painel_|^e_az_1$/,'painel','painel','r_mostrador'],
   ['alternador',/^alternador/,'alternador','alternador','MOTOR:estator'],['ckp',/^sensor_ckp/,'ckp','sensor_ckp','MOTOR:sensor_pulso'],['neutro',/^interruptor_neutro/,'neutro','interruptor_neutro','MOTOR:interruptor_marcha'],
   ['o2',/^sensor_oxigenio/,'o2','sensor_oxigenio','MOTOR:sensor_oxigenio'],['freio_diant',/^interruptor_freio_diant/,'freio_diant','interruptor_freio_diant','r_manete_d'],['freio_tras',/^interruptor_freio_tras/,'freio_tras','interruptor_freio_tras','e_c_interruptor_freio_tras']],
-/* fios desta tela: os caminhos da foto de 2016. O do sensor de temperatura segue a borda da tampa do motor; o do alternador sai em cima da carcaça, atrás dela */
+/* fios desta tela: os caminhos da foto de 2016. O do sensor de temperatura já vem do motor pela borda da tampa e emenda em cima da carcaça; o do alternador sai em cima da carcaça, atrás dela */
 rotas:{capas:[[44,[634,523,-74],6.6,[[634,523,-74],[600,512,-85],[570,500,-88],[562,484,-87],[565,458,-85],[571,430,-80],[577,405,-69],[580,388,-61],[581,374,-57]]],[45,[525,451,-83],8.8,[[580.4,386,-60.5],[581,378,-58],[581,371,-56]]]],
-  luvas:[[11,[720,307,-89],3.5,[[720,307,-90],[717,322,-92],[708,346,-93],[696,366,-93],[682,386,-92],[668,404,-88],[656,424,-87],[652,450,-87],[655,480,-86],[668,512,-76],[684,533,-62]]],[54,[633,321,-111]],[62,[639,322,-113]],[121,[559,384,-83]],[127,[556,384,-85]],
+  luvas:[[11,[720,307,-89],3.5,[[594,425,-64],[597,436,-79],[602,455,-86],[618,482,-87],[645,508,-82],[668,522,-72],[684,533,-62]]],[157,[720,290,-87]],[164,[720,286,-90]],[54,[633,321,-111]],[62,[639,322,-113]],[121,[559,384,-83]],[127,[556,384,-85]],
     [250,[527,417,-85],2.6,[[563,470,-87],[553,440,-87],[548,412,-85],[546,388,-78],[545,366,-70],[544,345,-69],[544,330,-69]]]]},
 /* o que muda no texto das peças de Freios e rodas. null = não entra (outra no lugar) */
 textos:{
@@ -180,7 +187,7 @@ porLado:{'suspensao/t_esticador':'Esticador da corrente','suspensao/t_bucha_bala
 /* o que cada parafuso segura, para o Desmontar: { sistema: { parafuso: 'peças presas' } } */
 prende:{
   motor:{paraf_tampa_filtro:'tampa_filtro_ar',condutor_ar:'tampa_filtro_ar',bracadeira_ar:'mangueira_ar',parafuso_tampa1:'tampa_cabecote',borracha_tampa1:'tampa_cabecote',trava_eixo_adm:'eixo_bal_adm',porca_reg_adm:'regulagem_adm',parafuso_coroa:'coroa',porca_cab1:'cabecote',arruela_cab1:'cabecote',parafuso_lat1:'cabecote cilindro',trava_pino1:'pino',paraf_protetor_eot:'protetor_eot',paraf_protetor_o2:'protetor_o2',parafusos_carcaca:'carcaca_dir carcaca_esq',parafusos_tampa_dir:'tampa_dir',parafusos_tampa_esq:'tampa_esq',parafusos_pinhao:'tampa_pinhao',paraf_batente:'batente_oleo',parafuso_tensor:'braco_tensor',parafuso_haste:'arruela_haste',parafusos_tampa_bomba:'tampa_bomba',parafusos_bomba:'bomba_oleo',porca_filtro:'rotor_filtro',tampa_filtro:'rotor_filtro',porca_embreagem:'cubo_embreagem',arruela_embreagem:'cubo_embreagem',porca_rotor:'rotor',arruela_rotor:'rotor',paraf_estator:'estator',parafuso_estrela:'estrela',paraf_neutro:'interruptor_neutro',parafusos_suporte_cabo:'suporte_cabo',parafuso_sup_cabo:'suporte_cabo_acel',parafusos_corpo:'corpo_acelerador',parafusos_coletor:'coletor',parafusos_injetor:'injetor',paraf_separador:'separador_oleo',bujao_dreno:'arruela_dreno'},
-  carenagens:{paraf_paralama:'paralama_dianteiro',banco:'tanque tampa_tanque',tampa_tanque:'tanque'},
+  carenagens:{paraf_paralama:'paralama_dianteiro',paraf_dobradica:'banco',paraf_cobertura_tanque:'cobertura_tanque',paraf_ferramentas:'ferramentas',paraf_alca_d:'alca_d',paraf_alca_e:'alca_e',banco:'tanque tampa_tanque',tampa_tanque:'tanque'},
   chassi:{paraf_barra:'barra_pedaleira',porcas_escape:'flange_escape escape',flange_escape:'escape',paraf_escape:'escape',paraf_protetor:'protetor_escape',mola_descanso:'descanso',paraf_motor:'motor/carcaca_dir motor/carcaca_esq'},
   freios:{d_paraf_braco:'d_braco',t_paraf_braco:'t_braco',t_porca_regulagem:'t_vareta',t_paraf_limitador:'t_braco_limitador',mola_pedal:'pedal',eixo_pedal:'pedal'},
   relacao:{paraf_placa:'placa_pinhao',placa_pinhao:'pinhao',porca_coroa:'coroa',coroa:'rodas/t_cubo',emenda:'corrente'},

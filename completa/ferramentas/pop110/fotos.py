@@ -110,3 +110,46 @@ def admissao(poe):
     for a_,b_ in((L[1],L[3]),(L[-4],L[-2])):
         d=(b_-a_)/np.linalg.norm(b_-a_);k=(a_+b_)/2;u_,v,w=base(d);br+=[cil(k-d*4,k+d*4,26.6,n=40)-cil(k-d*5,k+d*5,24.8,n=40),cil(k+u_*30-v*9,k+u_*30+v*9,3,n=10)+cil(k+u_*30+v*9,k+u_*30+v*12,5,n=6)+uniao(*[Manifold.cube((9,3,8),True).transform(np.hstack([np.stack([u_,v,w],1),(k+u_*29+v*q_).reshape(3,1)])) for q_ in(-6,6)])]
     poe('n_bracadeira_ar','zinco',uniao(br))
+# ---------- Embaixo do banco (manual p. 1-20 e 3-5 a 3-8) ----------
+YL=lambda x:np.interp(x,[-200,-150,-50,50,150,220,300,400,480,550,600],[778,770,738,703,666,645,623,618,629,636,642])
+def loft(xs,larg,y0,y1):
+    """caixa comprida de largura e alturas que mudam com x"""
+    c=lambda x:[(x,y,s*larg(x)) for y in(y0(x),y1(x)) for s in(1,-1)];return uniao(*[casco(c(a),c(b)) for a,b in zip(xs[:-1],xs[1:])])
+def base_banco(poe,dentro):
+    xs=np.r_[np.arange(-203,-140,9),np.arange(-140,560,20),np.arange(560,583,7)].astype(float)
+    W=lambda x:np.interp(x,[-205,-150,-50,50,150,220,300,400,480,550,582],[66,99,121,127,129,130,132,130,111,90,72]);B=lambda x:YL(x)+np.interp(x,[150,200,250],[-21,-12,1.5]);F=lambda x:np.interp(x,[-203,-150,-50,50,150,205,560,582],[789,786,764,736,708,704,704,686])
+    fora=loft(xs,W,B,lambda x:F(x)+3);xd=xs.copy();xd[0]+=3.5;xd[-1]-=3.5
+    m=fora-loft(xd,lambda x:W(x)-3.5,lambda x:B(x)-9,F)
+    grade=uniao(*[caixa((-210,600,z-1.2),(590,800,z+1.2)) for z in(-96,-64,-32,0,32,64,96)],*[caixa((x-1.2,600,-140),(x+1.2,800,140)) for x in range(-170,580,38)])
+    m=m+(grade^loft(xd,lambda x:W(x)-2,lambda x:F(x)-8,lambda x:F(x)+1))
+    bat=[];cor=[]
+    for x,z,yt in((212,97,676),(0,81,731)):
+        for s in(1,-1):y=float(F(x));cor.append(cil((x,yt+9,s*z),(x,y+1,s*z),11,14,n=24));bat.append(cil((x,yt+.6,s*z),(x,yt+9.5,s*z),9.5,11,n=24)+cil((x,yt+9,s*z),(x,yt+16,s*z),5,n=16))
+    m=uniao(m,*cor)-uniao(*[cil((x,yt+8,s*z),(x,yt+17,s*z),5.05,n=16) for x,z,yt in((212,97,676),(0,81,731)) for s in(1,-1)])
+    poe('n_base_banco','preto',dentro(*malha(m)));poe('n_batente_banco','borracha',uniao(*bat))
+    # dobradiça no meio da frente: duas porcas nos prisioneiros da base e o parafuso comprido na travessa do quadro
+    yb=float(F(560))-8;eixo=(606,622);ab=[(556,yb),(556,yb-3.5),(578,yb-3.5),(594,640),(597,622),(606,612),(615,622),(606,632),(600,644),(584,yb-1),(580,yb)]
+    d=uniao(caixa((540,yb-3.5,-34),(580,yb,34)),chapa(ab,-34,-30.5,1.2),chapa(ab,30.5,34,1.2),cil((*eixo,-34),(*eixo,34),7.5,n=24))-cil((*eixo,-60),(*eixo,60),4.2,n=20)
+    poe('n_dobradica_banco','zinco',d+uniao(*[cil((552,yb-9,z),(552,yb+4,z),3,n=12)+porca((552,yb-3.5,z),(0,-1,0),3,4.6) for z in(-20,20)]))
+    poe('n_paraf_dobradica','zinco',uniao(cil((*eixo,-58),(*eixo,56),4,n=16),cil((*eixo,56),(*eixo,61),7.6,n=6),porca((*eixo,-54.5),(0,0,-1),4)))
+def trava_banco(poe):
+    x,y=25.,627.;c=uniao(cil((x,y,-122.5),(x,y,-119),12.6,n=36),cil((x,y,-120),(x,y,-103),10.4,n=36));poe('n_trava_miolo','zinco',c-caixa((x-1.1,y-5.5,-130),(x+1.1,y+5.5,-118)))
+    u=uniao(tubo([(-20,760,16),(-20,726,16),(-20,726,38),(-20,760,38)],3,12,raio=6),caixa((-30,752,10),(-10,757.5,44)));poe('n_trava_gancho','zinco',u)
+    corpo=uniao(caixa((-37,708,9),(-8,735,13)),caixa((-37,708,41),(-8,735,45)),caixa((-37,708,9),(-34,735,45)),caixa((-37,708,9),(-8,711,45)),caixa((-30,719,14),(-12,722.4,40)),cil((-28,720.5,10),(-28,720.5,44),3,n=12),caixa((-44,712,12),(-36,734,42)))
+    poe('n_trava_corpo','preto_fosco',corpo-caixa((-24,724,12.9),(-16,740,41.1)))
+    poe('n_trava_cabo','borracha',tubo([(25,634,-105),(22,650,-105),(14,672,-102),(6,690,-92),(-2,694,-70),(-12,695,-40),(-20,698,-6),(-22,704,16),(-22,710,26)],2.6,10,suav=True,passo=6))
+def cobertura_tanque(poe):
+    e=lambda d,yb:casco([(x,yb,s*z) for x,z in((291+d,62-d),(398-d,62-d)) for s in(1,-1)],[(x,672-d,s*z) for x,z in((293+d,60-d),(397-d,60-d)) for s in(1,-1)],[(x,692-d,s*z) for x,z in((304+d,46-d),(388-d,46-d)) for s in(1,-1)])
+    m=e(0,643)-e(2.4,630);m=m+uniao(caixa((290,642.8,-66),(322,645,-59)),caixa((290,642.8,59),(322,645,66)))
+    m=m-caixa((372,630,-70),(400,672,-34))-caixa((380,630,-24),(402,673,2))        # a mangueira e o fio da bomba
+    m=m+uniao(casco([(312,691,z) for z in(-30,-22)]+[(380,691,z) for z in(-30,-22)]+[(312,693,-26),(380,693,-26)]),casco([(312,691,z) for z in(22,30)]+[(380,691,z) for z in(22,30)]+[(312,693,26),(380,693,26)]))
+    m=m+uniao(*[cil((300,642.8,s*66),(300,645,s*66),7,n=20) for s in(1,-1)])-uniao(*[cil((300,640,s*66),(300,648,s*66),2.8,n=12) for s in(1,-1)])
+    poe('n_cobertura_tanque','preto_fosco',m);poe('n_paraf_cobertura_tanque','zinco',uniao(*[paraf((300,645,s*66),(0,1,0),12,2.6,4.6,3.6) for s in(1,-1)]))
+def ferramentas(poe):
+    z0,z1=-58,40;c=arred(CrossSection.square((64,z1-z0)).translate((112,-z1)),6);g=lambda q,a,b:q.extrude(b-a).transform(np.array([[1,0,0,0],[0,0,1,a],[0,-1,0,0]],float))
+    m=g(c,652,687)-g(c.offset(-2.4),654.4,690)+uniao(*[caixa((170,657.4,z),(199,660,z+14)) for z in(-52,25)])-uniao(*[cil((191,650,z+7),(191,665,z+7),2.8,n=12) for z in(-52,25)])
+    poe('n_ferramentas','preto_fosco',m);t=g(c.offset(2.4),687.3,690)+g(c.offset(-3),684,688)-g(c.offset(-5),680,687.4)
+    t=t+uniao(caixa((176,682,-24),(180.5,690,6)),*[cil((112,688,z),(112,688,z+12),2.6,n=12) for z in(-46,16)]);poe('n_tampa_ferramentas','preto_fosco',t)
+    poe('n_paraf_ferramentas','zinco',uniao(*[paraf((191,660,z+7),(0,1,0),12,2.6,4.6,3.6) for z in(-52,25)]))
+def paraf_alca(poe):
+    for s,n in((1,'d'),(-1,'e')):poe('n_paraf_alca_'+n,'zinco',paraf((-28,709,s*86),(0,0,s),16,4,6.6,4.6))

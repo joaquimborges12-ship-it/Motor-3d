@@ -3,8 +3,8 @@
 import {Malha,grade,mix,lim} from './geo.mjs';
 const J=(...l)=>l.reduce((m,x)=>m.junta(x),new Malha());
 /* meio contorno, do alto para baixo: a face de trás e a beira que encosta na rabeta */
-const FACE=[[-287,762,0],[-284,762,50],[-273,743,74],[-247,694,67],[-243,687,60],[-245,686,0]],
-  BEIRA=[[-274,765,0],[-267,764,54],[-181,714,86],[-157,674,85],[-157,668,77],[-164,667,0]];
+const FACE=[[-287,762,0],[-284,762,66],[-273,745,80],[-247,694,74],[-243,687,67],[-245,686,0]],
+  BEIRA=[[-274,765,0],[-271,765,69],[-181,714,87],[-157,674,86],[-157,668,77],[-164,667,0]];
 const T=[0,.24,.42,.68,.74,1],anda=(L,t)=>{let i=0;while(i<T.length-2&&t>T[i+1])i++;const k=(t-T[i])/(T[i+1]-T[i]);return L[i].map((v,e)=>mix(v,L[i+1][e],k))};
 const dois=m=>J(m,m.espelhada());
 /* t repete os cantos para a quina sair viva */
@@ -19,6 +19,6 @@ export function lanterna110(poe){
   const lado=dois(faixa((s,t)=>{const a=centro(1,t),b=anda(BEIRA,t),k=s,q=Math.min(1,k/.08);return a.map((v,e)=>mix(v,b[e],k)+(e===2?Math.sign(v||0)*q*1.6*(1-k):0))},12));
   lado.uv=lado.v.map(([x,y,z])=>[-145-x,770-y]);poe('r_lanterna_lado','lanterna_110',lado,24);
   /* a lanterna fica embutida: parede preta entre ela e a beira da rabeta, e o plástico liso embaixo, até o para-lama da placa */
-  const R=[[-282,765,56],[-232,743,85],[-203,724,88],[-185,700,91],[-169,663,95]],parede=t=>{const i=Math.min(3,Math.floor(t*4)),k=t*4-i;return R[i].map((v,e)=>mix(v,R[i+1][e],k))};
-  poe('r_lanterna_nicho','preto',J(dois(grade((s,k)=>{const p=parede(s);return [p[0]+3+k*14,p[1]+2*(s<.75),p[2]-1.5-k*46]},16,3)),dois(grade((s,t)=>[mix(-277,-188,t),mix(777.5,779,t),mix(50,65,s)],2,4)),dois(grade((s,t)=>[-276,mix(766,777,s),mix(54,60,t)],2,2)),dois(grade((s,t)=>[mix(-168,-162,s)+t*3,mix(671,612,s),t*105],6,12))),34);
+  const R=[[-284,766,71],[-240,747,86],[-203,724,89],[-185,700,91],[-169,663,95]],parede=t=>{const i=Math.min(3,Math.floor(t*4)),k=t*4-i;return R[i].map((v,e)=>mix(v,R[i+1][e],k))};
+  poe('r_lanterna_nicho','preto',J(dois(grade((s,k)=>{const p=parede(s);return [p[0]+3+k*14,p[1]+2*(s<.75),p[2]-1.5-k*46]},16,3)),dois(grade((s,t)=>[mix(-277,-188,t),mix(765.5,767,t),mix(55,70,s)],2,4)),dois(grade((s,t)=>[-276,mix(766,777,s),mix(58,72,t)],2,2)),dois(grade((s,t)=>[mix(-168,-162,s)+t*3,mix(671,612,s),t*105],6,12))),34);
 }
