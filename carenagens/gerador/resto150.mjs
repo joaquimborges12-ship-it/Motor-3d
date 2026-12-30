@@ -11,24 +11,31 @@ const TAU=2*Math.PI,LD=[1,-1],Zd=[0,0,1],J=(...l)=>{const m=new Malha();l.flat()
 const anel=(o,d,ri,re,a,b,ch=.6,n=40)=>torno(o,d,[[ri,a+ch],[ri+ch,a],[re-ch,a],[re,a+ch],[re,b-ch],[re-ch,b],[ri+ch,b],[ri,b-ch],[ri,a+ch]],n);
 const em=(l,z)=>l.map(p=>G09(p[0],p[1],p[2]??z)),xy=(l,z)=>l.map(p=>{const q=G09(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
+/* Centro do virabrequim, achado pelo mecânico pela tampa direita e pela emenda do cabeçote na foto (as Bros 160 ficam em 735,408) */
+const CENTRO=[718,430],PARAF_MOTOR=[[871.6,486.6],[857.6,450.2],[809,463]];
 /* ================= Quadro ================= */
 export function quadro150(add,mat='preto_brilho'){
   const cb=[1013.4,873,0],ct=[952.6,998,0],dc=uni(sub(ct,cb)),cab=h=>soma(cb,dc,h),T=(l,r,lados=20)=>tubo(l,r,{lados}),lp=(s,l)=>l.map(([u,v,z])=>{const p=G09(u,v,z);return [p[0],p[1],p[2]*s]});
-  const q=[torno(cab(-2),dc,[[21,0],[28,0],[28.5,3],[28.5,12],[26,15],[26,124],[28.5,127],[28.5,137],[28,140],[21,140]],40),T([[978,945,0],[930,905,0],[860,858,0],[760,806,0],[690,768,0],[640,744,0],[596,716,0]],22,24),T([[972,888,0],...em([[489,255],[484.6,282],[481.6,297],[477.7,309],[471.5,323]],0)],17.5,24)];
+  const q=[torno(cab(-2),dc,[[21,0],[28,0],[28.5,3],[28.5,12],[26,15],[26,124],[28.5,127],[28.5,137],[28,140],[21,140]],40),T([[978,945,0],[930,905,0],[860,858,0],[760,806,0],[690,768,0],[640,744,0],[596,716,0]],22,24),T([[972,888,0],...em([[489,255],[484.6,282],[481.6,297],[477.7,309],[472,323],[468.6,336],[466.4,344]],0)],17.5,24)];
+  /* a ponta do tubo da frente fecha redonda sobre a bifurcação, com um cordão de solda em cada tubo que sai dela */
+  {const a=G09(468.6,336,0),b=G09(466.4,344,0);q.push(torno(b,uni(sub(b,a)),[[17,-3],[17.5,-1],[17.3,2],[15.8,6.5],[12.4,10.6],[7,13.2],[0,14]],32))}
   for(const s of LD){
-    q.push(T(lp(s,[[470.5,321,4],[466,332,18],[461.5,346,43],[454,361,64],[444,374.5,79],[430,387.5,88],[409,396.5,92],[385,400.5,94],[362,399.5,95],[345,393,96],[335,380,96],[331,364,96],[331,349,96],[335,332,95.5],[341,315,94],[348,298,91],[356,281,85],[366,263,72],[374,250,52]]),13.5),
+    q.push(T(lp(s,[[466.5,343,5],[463,352,20],[457,362,40],[449,372,60],[439,382,77],[427,390,87],[409,396.5,92],[385,400.5,94],[362,399.5,95],[345,393,96],[335,380,96],[331,364,96],[331,349,96],[335,332,95.5],[341,315,94],[348,298,91],[356,281,85],[366,263,72],[374,250,52]]),13.5),
       T(lp(s,[[332.5,336,94],[318,328.5,93],[299,309.5,92],[280,291,90],[262,276,88],[238,258,84]]),10),
       T([[655,748,44*s],[600,724,52*s],[530,706,58*s],[430,697,66*s],[330,712,78*s],[200,758,82*s],[80,810,78*s],[-34,862,74*s],[-74,880,68*s]],11.5));
+    {const [a,b]=lp(s,[[463,352,20],[457,362,40]]);q.push(torno(soma(a,uni(sub(b,a)),3),uni(sub(b,a)),[[12.5,-4],[14.8,-2.6],[15.6,0],[14.8,2.6],[12.5,4]],28))}
     /* chapa dos estribos, com a janela no meio, e o mancal do eixo da balança */
     const w=(a,b)=>s>0?[a,b]:[-b,-a];
     q.push(chapa(contorno(xy([[277,310],[284.5,307.5],[296,316],[310,325],[326,330],[333,338],[327,346.5],[313,340],[299,336.5],[289,330],[277,319.5]],92),4),[contorno(xy([[292,320],[301,322.5],[316,331.5],[317,335.5],[303,331],[293,325]],92),4)],...w(90,95)),
       placa(contorno(xy([[330,346],[340,347.5],[350,353],[352.5,361],[346,370],[332,372]],98),4),...w(92,100),{ch:1.5}),
-      placa(contorno(xy([[441,336],[449,333],[466,325.5],[474,325],[475,331.5],[466,346],[459,346.5],[452,341.5]],36),4),...w(24,29),{ch:1}));
+      /* chapa que prende a frente do motor: dois parafusos nas orelhas do tubo e um na orelha da carcaça */
+      placa(contorno([[796,472],[801,449],[814,446],[838,440],[852,437],[864,440],[874,462],[882,482],[882,494],[872,498],[856,494],[828,482],[806,478]],5),...w(49,54),{ch:1}),
+      ...PARAF_MOTOR.slice(0,2).map(p=>cil([...p,8*s],[...p,49*s],9,20)));
     q.push(cil([531,398,86*s],[531,398,103*s],17,30));
   }
   q.push(cil(G09(337,392,-92),G09(337,392,92),13,22),cil(G09(333,341,-92),G09(333,341,92),11,20),cil([128,790,-76],[128,790,76],8,16));
   add('quadro',mat,J(...q),40);
-  add('paraf_quadro','zinco',J(...LD.flatMap(s=>[[443.5,337.5],[468,329],[463,342]].map(([u,v])=>{const p=G09(u,v,36);return parafuso([p[0],p[1],29*s],[0,0,s],6.5,6)})),...LD.map(s=>J(torno([531,398,103*s],[0,0,s],[[15.5,-1],[15.5,1.6],[12,2.6]],28),torno([531,398,103*s],[0,0,s],[[12,1],[12,10],[10.6,11.6],[7,11.6],[7,14],[0,14]],6)))));
+  add('paraf_quadro','zinco',J(...LD.flatMap(s=>PARAF_MOTOR.map(p=>parafuso([...p,54*s],[0,0,s],6.5,6))),...LD.map(s=>J(torno([531,398,103*s],[0,0,s],[[15.5,-1],[15.5,1.6],[12,2.6]],28),torno([531,398,103*s],[0,0,s],[[12,1],[12,10],[10.6,11.6],[7,11.6],[7,14],[0,14]],6)))));
 }
 
 /* ================= Tampa direita do motor: oval lisa, com o círculo grande no meio e o pequeno na frente ================= */
@@ -78,15 +85,15 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,pi
   /* os cabos da 150 passam baixo, entre o guidão e o painel */
   const fr=frente160(529).filter(([id])=>!/^r_(cabo_acelerador_[ab]|flexivel_diant|painel.*|\w+_painel|tampa_mestre|chave.*)$/.test(id));
   for(const f of fr)if(/tubo_bengala/.test(f[0])){f[1]='polido';f[2]=emAneis(f[2],15.5)}
-  fr.push(...cabos150(!!painel.quadrado));
+  fr.push(...cabos150(!!painel.quadrado),CACHIMBO());
   const SAI=/^r_(quadro|suporte_motor|paraf_quadro|tambor_tras|braco_freio|motor_tampa_dir|haste_freio|suporte_freio)$/;
-  let comum=rolante({X,Y,p3,poe:solta,serie:'150',carburador:escape==='2003',lentePisca:'lente_ambar',apoioGarupa:false,eixoBalanca:false,...muda}).filter(p=>![TROCA.test(p.id)||/^r_(painel|visor_painel|chave)$/.test(p.id),TROCA_LAT.test(p.id),TROCA_ESC.test(p.id),SAI.test(p.id)].some(Boolean));
+  let comum=rolante({X,Y,p3,poe:solta,serie:'150',centroMotor:CENTRO,bocaDuto:escape==='2003'?[592.3,621.3,-3]:[606.3,633.3,-1],carburador:escape==='2003',lentePisca:'lente_ambar',apoioGarupa:false,eixoBalanca:false,...muda}).filter(p=>![TROCA.test(p.id)||/^r_(painel|visor_painel|chave)$/.test(p.id),TROCA_LAT.test(p.id),TROCA_ESC.test(p.id),SAI.test(p.id)||p.id==='r_cachimbo_vela'].some(Boolean));
   /* da 2013 em diante o pisca é o losango de lente clara, o mesmo da 160 */
   if(piscaLosango)comum=[...comum.filter(p=>!/^r_pisca/.test(p.id)),...rolante({X,Y,p3,poe:solta,serie:'160',piscas:muda.piscas}).filter(p=>/^r_pisca/.test(p.id))];
   for(const p of comum){if(p.id==='r_motor_tampa_pinhao')p.mat='fundido_liso';
     /* o braço da embreagem e o suporte do cabo ficam em cima da oval */
-    if(/^r_motor_(suporte_cabo|braco_embreagem)$/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]+=24;
-    if(/^r_motor_(medidor_oleo|oring_medidor)$/.test(p.id))for(let i=2;i<p.pos.length;i+=3)p.pos[i]+=14; /* a tampa da moto é mais alta ali */
+    if(/^r_motor_(suporte_cabo|braco_embreagem)$/.test(p.id))for(let i=1;i<p.pos.length;i+=3){p.pos[i]+=2;p.pos[i-1]+=17}
+    if(/^r_motor_(medidor_oleo|oring_medidor)$/.test(p.id))for(let i=2;i<p.pos.length;i+=3){p.pos[i]+=14;p.pos[i-1]-=22;p.pos[i-2]+=17} /* a tampa da moto é mais alta ali */
     /* o eixo do braço entra no ressalto da tampa: dali para baixo ele não aparece */
     if(p.id==='r_motor_braco_embreagem'){const fora=k=>p.pos[k*3+1]<509&&p.pos[k*3]<676,l=[];for(let t=0;t<p.idx.length;t+=3)if(![0,1,2].every(j=>fora(p.idx[t+j])))l.push(p.idx[t],p.idx[t+1],p.idx[t+2]);
       for(const k of l)if(fora(k)){const c=(p.pos[k*3+1]-505)/-.96;if(c>0){p.pos[k*3+1]=505;p.pos[k*3]-=c*.27}}p.idx=l}}
@@ -96,11 +103,13 @@ export function resto150({X,Y,p3,solta,corQuadro,protetor,escape,painel,beira,pi
 function emAneis(m,r){const l=acabamento(m).pos,c=[[0,0,0,0],[0,0,0,0]];let y0=1e9,y1=-1e9;for(let i=1;i<l.length;i+=3){y0=Math.min(y0,l[i]);y1=Math.max(y1,l[i])}
   for(let i=0;i<l.length;i+=3){const k=c[l[i+1]>(y0+y1)/2?0:1];for(let e=0;e<3;e++)k[e]+=l[i+e];k[3]++}const [a,b]=c.map(k=>[0,1,2].map(e=>k[e]/k[3]));
   return tubo([a,a.map((v,e)=>(v+b[e])/2),b],r,{lados:36,passo:10})}
+/* Cachimbo encaixado na ponta da vela, e o cabo que sobe para a bobina por fora da tampa do cabeçote */
+const CACHIMBO=()=>['r_cachimbo_vela','borracha',J(tubo([[763.2,598.4,42.8],[767.1,612.8,63.3],[770,628,77],[773,648,82],[775,668,81]],q=>q<.3?10:9.6-q*1.4,{lados:20}),tubo([[775,664,81],[777,690,76],[776,722,60],[768,752,34],[760,772,10]],3.6,{lados:10})),60];
 /* Freio e acelerador: saem do guidão, passam entre o painel e a carenagem e descem rente à bengala e à coluna */
 /* porBaixo: em 2003 o painel encosta no guidão e a mangueira cruza por baixo dele, por dentro da carenagem */
 function cabos150(porBaixo=false){
   const bt=[842,1120,268],pn=[804,1112,388],d=uni(sub(pn,bt)),b=k=>soma(bt,d,k),mz=b(-58),lc=p=>soma(soma(soma(b(-22),d,p[2]),[1,0,0],p[0]),[0,1,0],p[1]);
   const ap=2.98,er=[Math.cos(ap),Math.sin(ap)],es=[-er[1],er[0]],C=[1356,321],Q=(r,q,z)=>[C[0]+er[0]*r+es[0]*q,C[1]+er[1]*r+es[1]*q,z],fa=[995,988],fb=[1200,574],fd=uni([fb[0]-fa[0],fb[1]-fa[1],0]),fn=[-fd[1],fd[0]],F=(t,o,z)=>[fa[0]+fd[0]*t+fn[0]*o,fa[1]+fd[1]*t+fn[1]*o,z];
-  const ac=k=>tubo([lc(k?[22,26,-4]:[9,34,-4]),soma(lc(k?[22,26,-4]:[9,34,-4]),k?[16,10,-6]:[8,13,-4]),[k?912:902,1150+k*6,200],[950,1126+k*7,160],[996,1080+k*7,122-k*4],[1042,1030,74-k*6],[1046,965,52-k*8],[1000,890,46+k*8],[930,810,48+k*7],[905,715,46+k*6],G(968,742-k*12,50)],3.4,{lados:10});
+  const ac=k=>tubo([lc(k?[22,26,-4]:[9,34,-4]),soma(lc(k?[22,26,-4]:[9,34,-4]),k?[16,10,-6]:[8,13,-4]),[k?912:902,1150+k*6,200],[950,1126+k*7,160],[996,1080+k*7,122-k*4],[1042,1030,74-k*6],[1046,965,52-k*8],[1000,890,46+k*8],[930,810,48+k*7],[902,738,58+k*7],[840,708,63+k*6],[760,684-k*6,62],[702,666-k*10,50],[668,654-k*12,33]],3.4,{lados:10});
   return [['r_flexivel_diant','borracha',tubo([Q(140,20,-84),Q(145,-12,-86),F(520,-46,-112),F(330,-40,-126),F(150,-34,-130),F(40,-22,-128),...(porBaixo?[[1012,1000,-124],[1034,1004,-92],[1058,1006,-30],[1058,1010,40],[1036,1030,96],[985,1082,128],[925,1120,164]]:[[1008,1008,-128],[1002,1034,-112],[997,1040,-80],[997,1040,-42],[996,1046,-12],[993,1062,12],[991,1070,36],[988,1077,60],[962,1098,112],[920,1122,160]]),[mz[0]+40,mz[1]+20,mz[2]-32],[mz[0]+16,mz[1]+4,mz[2]-32]],5.2,{lados:12}),70],['r_cabo_acelerador_a','borracha',ac(0),70],['r_cabo_acelerador_b','borracha',ac(1),70]];
 }
