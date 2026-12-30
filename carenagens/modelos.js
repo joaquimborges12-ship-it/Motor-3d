@@ -23,6 +23,7 @@ const P={
  cobertura_tanque:{grupo:'Meio',nome:'Cobertura do tanque',outros:'capa do tanque, tanque falso',cor:1,par:1,malhas:['cobertura_tanque'],texto:'Plástico pintado por cima do tanque. Uma de cada lado, vai do banco até a asa em cima da aba.'},
  cobertura_central:{grupo:'Meio',nome:'Cobertura central do tanque',outros:'capa do bocal',malhas:['cobertura_central'],texto:'Plástico preto do meio, em volta da tampa do tanque. Une as duas coberturas pintadas.'},
  tampa_dianteira:{grupo:'Meio',nome:'Tampa lateral dianteira',outros:'acabamento embaixo do tanque',par:1,malhas:['tampa_dianteira'],texto:'Faixa preta sem pintura, entre o tanque e o motor.'},
+ cobertura_conectores:{grupo:'Meio',nome:'Cobertura dos conectores',outros:'capa dos conectores, tampa preta da esquerda',malhas:['cobertura_conectores'],olha:[.25,.12,-1],texto:'Plástico preto que existe só do lado esquerdo, entre a tampa lateral e o motor. Esconde os conectores do chicote e fica preso por uma presilha.'},
  tampa_meio:{grupo:'Meio',nome:'Tampa lateral do meio',outros:'lateral preta',par:1,malhas:['tampa_meio'],texto:'Plástico preto embaixo da frente do banco, preso com um parafuso.'},
  banco:{grupo:'Tanque e banco',nome:'Banco',outros:'assento',malhas:['banco'],texto:'Banco de uma peça só, em dois níveis.'}};
 /* lista: 'id' como está acima, ou ['id',{o que muda}] */
@@ -196,7 +197,7 @@ Object.assign(P,{
  sensor_inclinacao:{...ELETRICA,nome:'Sensor de inclinação',outros:'sensor de queda',dentro:1,masc:1,perto:2.4,malhas:r('sensor_inclinacao','sensor_inclinacao_paraf'),sai:[.1,.06,.04],texto:'Desliga o motor se a moto cair. Se a moto não pega depois de um tombo, desligue e ligue a chave de novo.'},
 });
 /* Tanque e banco das Bros 160 até 2024: a tampa do tanque e a capa do banco também se trocam sozinhas. A capa vem antes do banco: quem clica nela no 3D escolhe o banco completo */
-const TANQUE_BANCO=t=>[['tanque',{malhas:['tanque','bocal_tanque','bocal_fundo'],...(t?{texto:t}:{})}],'tampa_tanque','capa_banco',['banco',{nome:'Banco completo',malhas:['banco','r_espuma_banco','r_base_banco','r_borrachas_banco'],texto:'Banco de uma peça só, em dois níveis: a capa, a espuma e a base de plástico. Se só a capa rasgou, dá para trocar só ela.'}]];
+const TANQUE_BANCO=t=>[['tanque',{malhas:['tanque','fundo_tanque','bocal_tanque','bocal_fundo','r_bomba_base','r_bomba_aro','r_tanque_bicos'],...(t?{texto:t}:{})}],'tampa_tanque','capa_banco',['banco',{nome:'Banco completo',malhas:['banco','r_espuma_banco','r_base_banco','r_borrachas_banco','r_grampos_banco','r_paraf_banco'],texto:'Banco de uma peça só, em dois níveis: a capa, a espuma e a base de plástico. Se só a capa rasgou, dá para trocar só ela.'}]];
 const lista=(...l)=>l.map(x=>typeof x==='string'?{id:x,...P[x]}:{id:x[0],...P[x[0]],...x[1]});
 /* Um código por lado: lados({anos:'83500-..'}) */
 const lados=(d,e,l)=>[['d',d],['e',e]].flatMap(([lado,c])=>l.map(([anos,...fim])=>({lado,anos,codigo:fim.map(f=>c+'-'+f).join('<br>')})));
@@ -207,7 +208,7 @@ const PRETO='#0c0c0e',GRAFITE='#2a2b2c',ALCA='#333435',ASSENTO='#151617';
 window.MODELOS=[
 {id:'bros160-2015',dentroPintado:1,titulo:'Bros 160, 2015 a 2021',anos:{160:faixa(2015,2021)},
  muda:['Carenagem do farol inteira, em volta da lente.','Aba do tanque estreita, com um braço preto que vai até a tampa lateral.','Tampa lateral com uma janela atrás e o nome 160 BROS.','2018 em diante: o freio passa a ser combinado, e a pinça, as pastilhas e o cilindro mestre da frente têm outros códigos.','2020 e 2021: a tampa lateral e a aba têm código e adesivo novos.'],
- pecas:lista('bico','moldura','farol','tras_farol',['paralama_dianteiro',{malhas:['paralama_dianteiro','furos_paralama']}],'aba','aba_inferior','tampa_lateral','rabeta','coxim','alca','tampa_lanterna','lanterna','paralama_traseiro',...TANQUE_BANCO(),
+ pecas:lista('bico','moldura','farol','tras_farol',['paralama_dianteiro',{malhas:['paralama_dianteiro','furos_paralama','r_paraf_paralama_dianteiro']}],'aba','aba_inferior','tampa_lateral','cobertura_conectores','rabeta','coxim','alca','tampa_lanterna','lanterna','paralama_traseiro',...TANQUE_BANCO(),
   'guidao','fixador_guidao','manopla','manete_freio','manete_embreagem','cilindro_mestre','suporte_manete','interruptor_d','interruptor_e','cabo_acelerador_a','cabo_acelerador_b','cabo_embreagem','retrovisor','painel_instrumentos','chave_ignicao','pisca_dianteiro',
   'mesa_superior','mesa_inferior','rolamento_coluna','tubo_bengala','mola_bengala','guarda_po','retentor_bengala','canela',
   'pneu_dianteiro','camara_dianteira','fita_dianteira','aro_dianteiro','raios_fora','raios_dentro','cubo_dianteiro','rolamento_roda','retentor_roda','bucha_roda','espacador_roda','eixo_dianteiro','porca_eixo',

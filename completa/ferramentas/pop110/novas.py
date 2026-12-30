@@ -147,6 +147,7 @@ def filtro():
     b0,b1,w=496,575,57.5;f=arred(CrossSection.square((b1-b0,2*w)).translate((b0,-w)),6)
     cb=g(f,524,606)-g(f.offset(-2.2),526,640)
     cb=cb+uniao(caixa((484,601,-14),(498,604,14)),*[caixa((x,528,s*(w-1)),(x+3,602,s*(w+1.6))) for x in(515,550) for s in(1,-1)])
+    cb=cb-caixa((490,599,27),(500.5,612,48))        # rebaixo na borda, por onde passa o cabo do positivo
     poe('n_caixa_bateria','preto_fosco',cb);poe('n_cinta_bateria','borracha',tubo([(545,534,60),(545,609,60),(545,613,48),(545,613,-48),(545,609,-60),(545,534,-60)],2.2,10,raio=6))
 # ---------- Mangueira do filtro ao corpo do acelerador ----------
 def mangueira():

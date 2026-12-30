@@ -1,7 +1,7 @@
 // Carenagem do farol da Bros 160 de 2015 a 2021, moldura preta e farol. Medidas: foto lateral oficial (u,v em px) e fotos das peças soltas vistas de frente (z em mm).
 import {casco} from './casco.mjs';
 import {vidro,espelho,capa,aro} from './farol.mjs';
-import {Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
+import {allen,Malha,torno,tubo,cil,mix,curva,grade} from './geo.mjs';
 /* As larguras saem da foto de frente do farol completo (câmera achada pelos pontos do meio): na frente a peça é larga em cima, faz cintura e abre de novo na aba de trás (H, H2) */
 export function bico160(p3){
   const v={U0:[718,160,0],U1:[715,158.2,45],U2:[704,152,84],U3:[695.5,147,96],U4:[684.5,141,105],U5:[675,136,111],T:[671.5,139,138],
@@ -102,12 +102,13 @@ export function gaiolaInteira(F,T,{fundo=15}={}){
 export function paralamaInteiro(F,T,o){
   const m=casco({...gaiolaInteira(F,T,o),espelha:true,nivel:3,aba:5,fio:.7,fora:()=>[.35,1,0]});
   /* assentos dos quatro parafusos: arruela em relevo com o furo no meio, encostada na sela */
-  const furos=new Malha(),perto=(x,z)=>m.base.reduce((a,p)=>Math.hypot(p[0]-x,p[2]-z)<Math.hypot(a[0]-x,a[2]-z)&&p[1]>T[2][0][1]-30?p:a,[1e6,0,0]);
+  const furos=new Malha(),parafs=new Malha(),perto=(x,z)=>m.base.reduce((a,p)=>Math.hypot(p[0]-x,p[2]-z)<Math.hypot(a[0]-x,a[2]-z)&&p[1]>T[2][0][1]-30?p:a,[1e6,0,0]);
   for(const x of [mix(T[0][0][0],T[1][0][0],.35),mix(T[1][0][0],T[2][0][0],.6)])for(const s of [1,-1]){
     const c=perto(x,s*27),a=perto(x+14,s*27),b=perto(x-14,s*27),l=Math.hypot(a[0]-b[0],a[1]-b[1]),n=[(b[1]-a[1])/l,(a[0]-b[0])/l];
     m.junta(torno([(a[0]+b[0])/2,Math.max(c[1],(a[1]+b[1])/2),c[2]],[n[0],n[1],0],[[14,-6],[13.4,2],[12.4,3],[6,3],[5.4,2.4],[5.2,-7]],32));
     furos.junta(torno([(a[0]+b[0])/2,Math.max(c[1],(a[1]+b[1])/2),c[2]],[n[0],n[1],0],[[5.3,1],[0,1]],24));
+    parafs.junta(allen([(a[0]+b[0])/2+n[0]*3,Math.max(c[1],(a[1]+b[1])/2)+n[1]*3,c[2]],[n[0],n[1],0],7.4));
   }
-  m.furos=furos;
+  m.furos=furos;m.parafusos=parafs;
   return m;
 }
