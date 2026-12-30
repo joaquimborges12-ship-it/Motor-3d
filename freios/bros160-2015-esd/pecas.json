@@ -703,7 +703,10 @@
      "ordem": 23,
      "grupo": "No pedal",
      "qtd": 1,
-     "texto": "Aciona só o freio de trás. Esta moto não tem freio combinado."
+     "texto": "Aciona só o freio de trás. Esta moto não tem freio combinado.",
+     "dado": "15 a 25 mm",
+     "medida": "Folga: de 15 a 25 mm na ponta do pedal",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, página 60"
     },
     {
      "id": "trava_pedal",
@@ -818,7 +821,8 @@
      "ordem": 3,
      "grupo": "Na roda",
      "qtd": 1,
-     "texto": "Regula a folga do pedal. Apertar diminui a folga. O recorte dela tem de ficar bem assentado no pino do braço. Depois, confira a luz do freio."
+     "texto": "Regula a folga do pedal. Apertar diminui a folga. O recorte dela tem de ficar bem assentado no pino do braço. Depois, confira a luz do freio.",
+     "fonte": "Manual do proprietário Honda NXR 160 Bros 2015, páginas 60 e 61"
     },
     {
      "id": "pino_conexao",
@@ -2413,7 +2417,7 @@
      "qtd": 1,
      "dado": "6203",
      "limite": "Qualquer folga",
-     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "fonte": "Medida: catálogo Riffel, Bros 160 ESD",
      "texto": "No lado direito do cubo, perto do tambor de freio. Confira a medida gravada no rolamento velho antes de comprar. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
      "medida": "6203, 17 x 40 x 12 mm (furo, fora, largura)"
     },
@@ -2433,7 +2437,7 @@
      "qtd": 1,
      "dado": "6303",
      "limite": "Qualquer folga",
-     "fonte": "Manual de serviços Honda, parte Básico, páginas 2-30 e 2-31",
+     "fonte": "Medida: catálogo Riffel, Bros 160 ESD",
      "texto": "No lado esquerdo do cubo. Com a roda no ar, force para os lados. Se tiver folga, troque o par, nunca um só.",
      "medida": "6303, 17 x 47 x 14 mm (furo, fora, largura)"
     },

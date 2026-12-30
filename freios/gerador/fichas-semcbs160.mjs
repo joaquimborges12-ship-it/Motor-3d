@@ -86,12 +86,13 @@ export function gravaEsd(tem,{fd,ft},feitas){
   const T=P(V,'freio_traseiro'),W=P(V,'roda_traseira'),R0=P(S,'roda_traseira');for(const x of T.pecas)for(const k of ['dado','medida','limite','aperto','fonte','codigo'])delete x[k];
   T.pecas.push(q(P(S,'freio_traseiro'),'interruptor'));
   T.aviso=P(S,'freio_dianteiro').aviso=MISTO;
+  põe(T,'pedal',{dado:'15 a 25 mm',medida:'Folga: de 15 a 25 mm na ponta do pedal',fonte:P15+'60'});põe(T,'porca_regulagem',{fonte:P15.replace('página ','páginas ')+'60 e 61'});
   põe(T,'sapatas',{limite:'Seta do braço na marca do espelho, com o freio apertado',fonte:P15+'62',codigo:'H0643-GCE-900'});
   põe(T,'tambor',{dado:'110 mm',medida:'De 110,0 a 110,2 mm por dentro',limite:'111,0 mm por dentro',fonte:MSV+'14-3'+N150});
   /* roda de trás: cubo com tambor, um retentor só e os espaçadores do cubo a tambor */
   for(const i of ['bucha','retentor','rolamento_d','rolamento_e','cubo','eixo'])Object.assign(q(R0,i),{malhas:q(W,i).malhas,sai:q(W,i).sai,texto:q(W,i).texto,nome:q(W,i).nome,qtd:q(W,i).qtd});
   for(const i of ['bucha','aro','eixo'])delete q(R0,i).codigo;q(R0,'cubo').codigo='H4260-KPS-900';
-  for(const i of ['rolamento_d','rolamento_e'])Object.assign(q(R0,i),{dado:q(W,i).dado,medida:q(W,i).medida});
+  for(const i of ['rolamento_d','rolamento_e'])Object.assign(q(R0,i),{dado:q(W,i).dado,medida:q(W,i).medida,fonte:'Medida: catálogo Riffel, Bros 160 ESD'});
   const bl=P(S,'suspensao_traseira');põe(bl,'balanca',{codigo:undefined,texto:q(bl,'balanca').texto.replace(/ Em 2015 e 2016.*$/,' Nas fotos de 2015 desta versão ela é prata, como aqui.')});
   T.pecas.splice(T.pecas.findIndex(x=>x.id==='interruptor'),1,{...q(T,'interruptor'),grupo:'No pedal'});
   põe(P(S,'relacao'),'coroa',{texto:q(P(V,'relacao'),'coroa').texto});
