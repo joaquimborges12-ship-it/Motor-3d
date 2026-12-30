@@ -35,9 +35,9 @@ window.MOTOS_FREIOS=[
   {id:'bros150-2009-ks',nome:'Bros 150',versao:'KS e ES',frente:'tambor',anos:'2009 a 2012',carenagem:'bros150-2009',v:'e9c006ec',vp:'8fcb9e43'},
   {id:'bros150-2013',nome:'Bros 150',versao:'ESD',frente:'disco',anos:'2013 e 2014',carenagem:'bros150-2013',v:'cdbdd0c0',vp:'feabf22a',vm:'67116c02'},
   {id:'bros150-2013-es',nome:'Bros 150',versao:'ES',frente:'tambor',anos:'2013 e 2014',carenagem:'bros150-2013',v:'26e7fea7',vp:'cf648df9'},
-  {id:'bros160-2015-semcbs',nome:'Bros 160',versao:'ESDD',tras:'disco',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',v:'1e668e77',vp:'0755e92e',vm:'13445d03'},
+  {id:'bros160-2015-semcbs',nome:'Bros 160',versao:'ESDD',tras:'disco',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',v:'dbed971f',vp:'445c64c7',vm:'13445d03'},
   {id:'bros160-2015-esd',nome:'Bros 160',versao:'ESD',tras:'tambor',diz:'Sem freio combinado',anos:'2015 a 2017',carenagem:'bros160-2015',v:'83cc0dd3',vp:'f8eb5f64',vm:'fcaa9746'},
-  {id:'bros160',nome:'Bros 160',diz:'Com freio combinado',anos:'2018 a 2024',carenagem:'bros160-2015',mais:'2022 a 2024',v:'48f42230',vp:'46df6415',vm:'f513afc3'}];
+  {id:'bros160',nome:'Bros 160',diz:'Com freio combinado',anos:'2018 a 2024',carenagem:'bros160-2015',mais:'2022 a 2024',v:'260239f4',vp:'781c7bfc',vm:'f513afc3'}];
 /* a que ainda está em conferência só abre no computador de quem programa */
 if(location.hostname!=='localhost')MOTOS_FREIOS=MOTOS_FREIOS.filter(m=>!m.previa);
 /* A mesma ordem das Carenagens: linha (CG, Bros, Pop, Biz), cilindrada, versão e, dentro do modelo, do ano mais antigo ao mais novo. Moto nova entra sozinha no lugar */
