@@ -68,8 +68,8 @@ export function escape150({protetor='escudo',modelo='2009'}={}){
     const w=P(213.7,273.7);add('paraf_protetor','zinco',J(allen([w[0],w[1],w[2]-2],Zd,6.4),anel([w[0],w[1],w[2]-4],Zd,5,8.6,-1,1.4,.4,30)))}
   /* ---------- Curva, flange e junção com o silencioso ---------- */
   {const q=trilho(CURVA,6),m=varre(q,36);
-    /* flange: chapa em volta do tubo com uma orelha em cada prisioneiro, e o colarinho que aperta a junta. Desenhada em (z, y) */
-    const fl=contorno([...orelha(PRIS[0]),[0,19.5],[-12,15.5],...orelha(PRIS[1]),[0,-19.5],[12,-15.5]],2.5);
+    /* flange: chapa em volta do tubo com uma orelha em cada prisioneiro (a de baixo mais fina, para dar folga ao sensor de oxigênio), e o colarinho que aperta a junta. Desenhada em (z, y) */
+    const fl=contorno([...orelha(PRIS[0]),[0,19.5],[-12,15.5],...orelha(PRIS[1],7.7),[0,-19.5],[12,-15.5]],2.5);
     m.junta(chapa(fl,[circulo(0,0,14.2,40),...PRIS.map(p=>circulo(p[1],p[0],4.5,18))],3.4,9).move(p=>S(p[2],p[1],p[0]))).junta(anel(SO,SD,13.8,16.6,1.4,4,.5,44));
     add('escape_curva','preto',m,48);
     add('junta_escape','metal',anel(SO,SD,13.6,16.5,-1.4,1.4,.5,44));
@@ -80,11 +80,13 @@ export function escape150({protetor='escudo',modelo='2009'}={}){
     add('vedante_escape','grafite',anel(c,e,17.8,19.6,-15,-9,.4,36));const lado=uni(cruz(e,Zd)),k=lado[1]>0?-1:1;
     add('abracadeira','preto',J(anel(c,e,19,21.6,-9,9,.6,44),...LD.map(s=>placa([[19,-8,1],[34,-8,1],[34,8,1],[19,8,1]],s*5-1.3,s*5+1.3,{ch:.4}).move(p=>soma(soma(soma(c,lado,k*p[0]),e,p[1]),Zd,p[2])))),36);
     add('paraf_abracadeira','zinco',J(parafuso(soma(soma(c,lado,k*27),Zd,6.5),Zd,5,5),cil(soma(soma(c,lado,k*27),Zd,-13),soma(soma(c,lado,k*27),Zd,8),3,12)),36);
+    /* os protetores ficam sempre para fora da moto, seja qual for a volta que a curva deu antes */
+    const fora=l=>l.map(o=>{const x=uni(soma(Zd,o.d,-o.d[2]));return {...o,x,y:cruz(o.d,x)}});
     /* 2003: chapinha curta, presa por dois parafusos */
-    if(v03){const i0=q.findIndex(o=>o.p[0]<800&&o.p[2]>100),i1=q.findIndex(o=>o.p[0]<640),k=q.slice(i0,i1+1),n=k.length-1,ab=x=>{const w=.95*Math.sqrt(Math.max(.02,1-Math.abs(2*x-1)**5));return [-w,w]};
-      add('protetor_curva','preto',meiaCana(k,()=>5,ab,2),34);add('paraf_curva','zinco',J(...[.13,.87].map(x=>{const o=k[Math.round(x*n)];return parafuso(em(o,0,o.r+6.6),o.x,5.4,4.6)})));return out}
+    if(v03){const i0=q.findIndex(o=>o.p[0]<800&&o.p[2]>100),i1=q.findIndex(o=>o.p[0]<640),k=fora(q.slice(i0,i1+1)),n=k.length-1,ab=x=>{const w=.95*Math.sqrt(Math.max(.02,1-Math.abs(2*x-1)**5));return [-w,w]};
+      add('protetor_curva','preto',meiaCana(k,()=>1.6,ab,2),34);add('paraf_curva','zinco',J(...[.13,.87].map(x=>{const o=k[Math.round(x*n)];return parafuso(em(o,0,o.r+3.3),o.x,5.4,4.6)})));return out}
     /* protetor da curva: meia-cana larga com um parafuso em cada ponta, mais estreita na frente */
-    const i0=q.findIndex(o=>o.p[0]<846&&o.p[2]>100),i1=q.findIndex(o=>o.p[0]<598&&o.p[2]<95),s=q.slice(i0,i1+1),n=s.length-1,ab=x=>{const w=curva([[0,.9],[.05,1.35],[.16,1.75],[.9,1.8],[1,1.5]])(x);return [-w*.92,w]};
+    const i0=q.findIndex(o=>o.p[0]<846&&o.p[2]>100),i1=q.findIndex(o=>o.p[0]<598&&o.p[2]<95),s=fora(q.slice(i0,i1+1)),n=s.length-1,ab=x=>{const w=curva([[0,.9],[.05,1.35],[.16,1.75],[.9,1.8],[1,1.5]])(x);return [-w*.92,w]};
     const quina=g=>5.6*Math.exp(-(((g-.95)/.3)**2))+4.2*Math.exp(-(((g+.95)/.32)**2));
     const furo=[.2,.88].map(x=>Math.round(x*n)/n),fundo=(x,g)=>furo.reduce((a,f)=>a+Math.exp(-((((x-f)*n*6/9)**2+(g*22/9)**2)**2)),0);
     add('protetor_curva','plastico_preto',meiaCana(s,(x,g)=>curva([[0,2],[.08,5],[.3,6.4],[.9,7],[1,6]])(x)+quina(g)*Math.min(1,x*8)-3.6*fundo(x,g),ab),34);
