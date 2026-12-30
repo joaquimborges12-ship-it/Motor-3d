@@ -34,6 +34,8 @@ def quadro():
         if n==312 and b[0][1]<240 and b[0][2]<0:continue   # o tubo de descida do lado esquerdo é refeito: a corrente passa por fora dele
         if b[0][0]<200:                              # estreita o quadro onde a rabeta e a lateral se encontram: o tubo passa por dentro da dobra delas
             w=lambda a,z,x:np.clip((x-a)/(z-a),0,1)**2*(3-2*np.clip((x-a)/(z-a),0,1));v=c.vertices.copy();x=v[:,0];v[:,2]-=np.sign(v[:,2])*(abs(v[:,2])>40)*17*w(145,195,x)*(1-w(222,300,x));c=trimesh.Trimesh(v,c.faces,process=False)
+        if b[1][0]>470 and b[0][0]<600:                # abre os dois tubos de cima para a bateria, que vai atravessada
+            w=lambda a,z,x:np.clip((x-a)/(z-a),0,1)**2*(3-2*np.clip((x-a)/(z-a),0,1));v=c.vertices.copy();x=v[:,0];v[:,2]+=np.sign(v[:,2])*(abs(v[:,2])>42)*(v[:,1]>505)*7.5*w(455,495,x)*(1-w(585,625,x));c=trimesh.Trimesh(v,c.faces,process=False)
         m=s_(c)
         if n==836:m=m-cil((1034,540,0),(854,900,0),30)   # a espinha para na caixa de direção
         if n==312 and b[0][1]<240:                   # tubos que descem até a balança: param na chapa
@@ -142,10 +144,10 @@ def filtro():
     co=[(16.6,598)]+[p for k in range(4) for p in((21,604+k*5),(17.5,606.5+k*5))]+[(22,625),(22,629),(17,629),(14.5,620),(14,598)]
     poe('n_condutor_ar','borracha',Manifold.revolve(poli(co),36).transform(np.array([[1,0,0,462],[0,0,1,0],[0,-1,0,20]],float)))
     # compartimento da bateria
-    b0,b1,w=498,617,44;f=arred(CrossSection.square((b1-b0,2*w)).translate((b0,-w)),6)
-    cb=g(f,532,611)-g(f.offset(-2.6),534.5,640)
-    cb=cb+uniao(caixa((484,606,-14),(502,609,14)),*[caixa((x,536,s*(w-1)),(x+3,606,s*(w+2.4))) for x in(520,545) for s in(1,-1)])
-    poe('n_caixa_bateria','preto_fosco',cb);poe('n_cinta_bateria','borracha',tubo([(538,540,47.5),(538,619,47.5),(538,622,30),(538,622,-30),(538,619,-47.5),(538,540,-47.5)],2.5,10,raio=6))
+    b0,b1,w=496,575,57.5;f=arred(CrossSection.square((b1-b0,2*w)).translate((b0,-w)),6)
+    cb=g(f,524,606)-g(f.offset(-2.2),526,640)
+    cb=cb+uniao(caixa((484,601,-14),(498,604,14)),*[caixa((x,528,s*(w-1)),(x+3,602,s*(w+1.6))) for x in(515,550) for s in(1,-1)])
+    poe('n_caixa_bateria','preto_fosco',cb);poe('n_cinta_bateria','borracha',tubo([(545,534,60),(545,609,60),(545,613,48),(545,613,-48),(545,609,-60),(545,534,-60)],2.2,10,raio=6))
 # ---------- Mangueira do filtro ao corpo do acelerador ----------
 def mangueira():
     P=[R(76,138,0),R(58,138,0),R(44,140,-4),(660,424,-34),(638,436,-55),(606,447,-62),(560,455,-63),(520,460,-62),(490,464,-54),(474,470,-46),(469.5,474,-38.2),(467,488,-34.5)];L=suave(P,5)
@@ -167,7 +169,7 @@ def mangueira():
     poe('n_ressonador','preto_fosco',uniao(h,cil((664,480,-56),(656,452,-52),8.5,n=20)));poe('n_bracadeira_ressonador','zinco',cil((661.2,470.3,-54.6),(659.4,464,-53.7),10.5,n=24)-cil((662,473,-55),(658.6,461,-53.3),8.6,n=24))
 def cabos():
     # mangueira de combustível: da bomba, por fora da caixa de ar, até o bico injetor
-    poe('n_mangueira_comb','borracha',tubo([(352,664,-12),(368,668,-22),(381,652,-44),(383,610,-61),(385,560,-64),(392,515,-66),(420,492,-67),(470,489,-74),(540,488,-72),(600,484,-59),(630,473,-55),(646,467,-48),(662,461,-34),(690,460,-17),(735,455,2),(758,453.2,7.6),(782,453,8.3)],5.6,12,suav=True,passo=9))
+    poe('n_mangueira_comb','borracha',tubo([(349.2,657.3,42),(350.5,658.5,50),(357,664,58),(367,670,55),(376,674.5,38),(379,675,12),(379,674.5,-20),(382,655,-48),(384,610,-61),(385,560,-64),(392,515,-66),(420,492,-67),(470,489,-74),(540,488,-72),(600,484,-59),(630,473,-55),(646,467,-48),(662,461,-34),(690,460,-17),(735,455,2),(758,453.2,7.6),(782,453,8.3)],5.6,12,suav=True,passo=9))
     ext=lambda c,p:(tubo(c,p,10,suav=True,passo=11))
     # acelerador: da manopla direita ao suporte no corpo do acelerador
     y0,y1=R(112,172,0)[1],R(112,166,0)[1];x=R(112.5,0)[0]
