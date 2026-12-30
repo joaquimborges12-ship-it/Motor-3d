@@ -1,5 +1,5 @@
 'use strict';
-/* Moto completa: a moto inteira, um sistema e uma peça. O 3D fica em cena.js, e a lista de peças em bros160-2015/pecas.js.
+/* Moto completa: a moto inteira, um sistema e uma peça. O 3D fica em cena.js, e a lista de peças em <moto>/pecas.js. A moto vem do endereço (?moto=), e sem isso é a Bros 160.
    Endereços: #sistema e #sistema/peca. */
 (()=>{
 const $=s=>document.querySelector(s),D=COMPLETA,painel=$('#painel'),palco=$('#palco'),regua=$('#regua'),puxa=regua.querySelector('input'),numeros=$('#numeros'),riscos=numeros.querySelector('svg'),etiqueta=$('#nome-peca'),pequena=matchMedia('(max-width:860px) and (min-height:481px),(max-width:559px)');
@@ -7,7 +7,7 @@ const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&g
 const pecaDe=new Map(D.pecas.map(p=>[p.id,p])),sisDe=new Map(D.sistemas.map(s=>[s.id,s])),dele=s=>s.grupos.flatMap(g=>g.pecas);
 const SETA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',LUPA='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></svg>';
 const cena=criaCompleta({tela:$('#tela'),palco,dados:D,caminhos:ARQUIVOS,aoTocar:id=>{const [s,p]=alvo();if(!pronta)return;if(id&&id!==(p&&s+'/'+p))vai(id);else if(!p&&grupo[s])abreGrupo(s,null);else sobe()},aoMexer:parou=>{poeNome();parou?poeNumeros():numeros.classList.add('some')}});
-window.completa=cena;
+window.completa=cena;document.title='Moto completa em 3D: '+D.nome+', '+D.anos;$('.topo h1').textContent='Moto completa: '+D.nome+', '+D.anos;$('#tela').setAttribute('aria-label',D.nome+' inteira em 3D. Arraste para girar. Toque em uma peça para ver o nome.');
 let pronta=false,busca='';
 const alvo=()=>{const [s,...p]=decodeURIComponent(location.hash.slice(1)).split('/'),q=p.join('/');return sisDe.has(s)?[s,pecaDe.has(s+'/'+q)?q:null]:[null,null]},nivel=()=>{const [s,p]=alvo();return s?p?2:1:0};
 /* O voltar do navegador anda pelos três níveis: descer empilha um endereço por nível, trocar de peça no mesmo nível não */

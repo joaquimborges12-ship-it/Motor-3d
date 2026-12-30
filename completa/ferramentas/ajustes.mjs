@@ -2,6 +2,10 @@
 const GUIDAO=[-180,370,0];
 export default {
 cor:'vermelha',
+/* malhas simples das Carenagens que saem quando chega o 3D detalhado dos freios */
+simples:['r_rebites_disco','r_pinos_pinca','r_capa_manete_d','r_rolamento_coluna','r_rolamento_coluna2'],
+/* de 2015 a 2017 o chassi é cinza chumbo */
+pintar:[{malhas:['r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
 /* os links para Freios e rodas e Elétrica só entram quando esta moto estiver no ar lá (em motos.js, sem previa) */
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
@@ -21,7 +25,17 @@ grupos:{
   pisca_dianteiro:['carenagens','Frente'],capa_polia:['motor','Alimentação'],duto_ar:['motor','Alimentação']},
 /* malhas soltas das Carenagens que vão com uma peça */
 junto:{painel_instrumentos:['r_abas_painel','r_tampas_painel','r_fundo_painel'],chassi:['r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],pedal_cambio:['r_eixo_cambio'],banco:['r_miolo_banco'],paralama_traseiro:['placa']},
+/* peças de dois lados que se vendem por unidade: viram duas, com _d e _e no fim do id. O valor é o nome no singular, ou 1 para manter */
+porLado:{'carenagens/aba':1,'carenagens/aba_inferior':1,'carenagens/tampa_lateral':1,'carenagens/alca':1,'carenagens/pisca_dianteiro':1,'carenagens/pisca_traseiro':'Pisca traseiro',
+  'direcao/manopla':1,'direcao/retrovisor':1,
+  'chassi/pedaleira':1,'chassi/placa_pedaleira':1,'chassi/mola_pedaleira':1,'chassi/pino_pedaleira':1,'chassi/suporte_garupa':1,'chassi/barra_garupa':1,'chassi/pino_garupa':1,'chassi/placa_cabecote':1,'chassi/placa_motor_frente':1,'chassi/placa_motor_tras':1,
+  'suspensao/d_bujao':1,'suspensao/d_mola':1,'suspensao/d_tubo':1,'suspensao/d_pistao':1,'suspensao/d_mola_retorno':1,'suspensao/d_trava_oleo':1,'suspensao/d_canela':1,'suspensao/d_paraf_fundo':1,'suspensao/t_esticador':'Esticador da corrente','suspensao/t_tampa_balanca':'Tampa da ponta da balança',
+  'rodas/d_bucha':'Bucha lateral do eixo','rodas/t_bucha':'Espaçador lateral do eixo','eletrica/setas':'Seta dianteira','eletrica/setas_tras':'Seta traseira'},
+/* malhas que nas Carenagens vão junto e aqui são peça à parte (tampa do tanque) */
+separadas:{tanque:['tampa_tanque','tampa_tanque_meio','paraf_bocal']},
 novas:[
+  {id:'tampa_tanque',grupo:'Tanque e banco',nome:'Tampa do tanque',outros:'tampa de combustível, bocal',texto:'Fecha a boca do tanque e abre com a chave da moto. É uma peça separada do tanque.',malhas:['tampa_tanque','tampa_tanque_meio'],sai:[0,.34,0]},
+  {id:'paraf_bocal',grupo:'Tanque e banco',nome:'Parafusos da tampa do tanque',texto:'Prendem o aro da tampa no tanque.',malhas:['paraf_bocal'],sai:[0,.44,0]},
   {id:'pisca_traseiro',grupo:'Traseira',nome:'Piscas traseiros',outros:'setas',texto:'Lente clara com lâmpada âmbar de 12 V e 10 W, um de cada lado.',malhas:['r_pisca_haste_t1','r_pisca_fundo_t1','r_pisca_lente_t1','r_pisca_lampada_t1','r_pisca_haste_t-1','r_pisca_fundo_t-1','r_pisca_lente_t-1','r_pisca_lampada_t-1'],sai:[-.42,-.08,0]},
   {id:'luz_placa',grupo:'Traseira',nome:'Luz da placa',texto:'Ilumina a placa. Lâmpada de 12 V e 5 W.',malhas:['luz_placa'],sai:[-.44,-.04,0]},
   {id:'refletor',grupo:'Traseira',nome:'Refletor traseiro',outros:'olho de gato',texto:'Devolve a luz do farol de quem vem atrás.',malhas:['refletor'],sai:[-.46,-.16,0]},
@@ -87,7 +101,7 @@ eletrica:[
   ['punho_esquerdo',['r_interruptor_e','r_interruptor_botao0_e','r_interruptor_botao1_e','r_interruptor_botao2_e'],[-60,120,-160],{nome:'Comandos do punho esquerdo',outros:'chave de luz',texto:'Farol alto e baixo, setas e buzina.',onde:'No guidão, no punho esquerdo'}],
   ['interruptor_embreagem',['c_interruptor_embreagem'],[140,60,-220]]]],
 ['Chicote',[
-  ['chicote',['fios','rabo0','rabo1','rabo2','rabo3','rabo4','rabo5','rabo6','rabo7'],[0,0,0],{nome:'Chicote',outros:'chicote principal, fiação',texto:'Leva a energia e os sinais para a moto inteira. Cada fio tem a cor do diagrama da Honda.'}],
+  ['chicote',['fios','x_con_*','c_buzina__terminais','c_bobina__terminais','c_terra_motor__terminais','c_terra_chassi__terminais','c_motor_partida__terminal','c_bateria__capa_mais'],[0,0,0],{nome:'Chicote',outros:'chicote principal, fiação',texto:'Leva a energia e os sinais para a moto inteira. Cada fio tem a cor do diagrama da Honda.'}],
   ['conectores',['x_con_*'],[0,0,0],{nome:'Conectores',outros:'plugues',texto:'Ligam o chicote a cada peça. Mau contato aqui parece defeito da peça.'}],
   ['terra_motor',['c_terra_motor*'],[-20,-60,-120],{nome:'Terra do motor',texto:'Ponto onde o negativo da bateria prende no motor.'}],
   ['terra_chassi',['c_terra_chassi*'],[100,200,-160]]]]],
@@ -136,8 +150,15 @@ nomes:{
 "chassi/junta_escape":"Junta do escapamento",
 "motor/guia":"Guia da corrente de comando"
 },
-/* rabicho das peças que saem com as carenagens: [ponta do fio, conector, malha que manda nele] */
-rabichos:[[/^lanterna\./,'x_con_lanterna','lanterna_lente'],[/^luz_placa\./,'x_con_placa','luz_placa'],[/^seta_tras_dir/,'x_con_setas_tras','r_pisca_lente_t1'],[/^seta_tras_esq/,'x_con_setas_tras','r_pisca_lente_t-1'],[/^farol\./,'x_con_farol','farol_lente'],[/^seta_diant_dir/,'x_con_seta_diant_dir','r_pisca_lente_f_d'],[/^seta_diant_esq/,'x_con_seta_diant_esq','r_pisca_lente_f_e'],[/^(bomba_combustivel|sensor_nivel)/,'x_con_bomba','tanque']],
+/* rabicho: o pedaço de fio que vem preso na peça e termina no conector do chicote. [nome, ponta do fio, conector, peça da Elétrica que é dona, malha que o leva junto quando é tirada] */
+rabichos:[
+  ['lanterna',/^lanterna\./,'lanterna','lanterna','lanterna_lente'],['placa',/^luz_placa\./,'placa','luz_placa','luz_placa'],
+  ['seta_td',/^seta_tras_dir/,'setas_tras','setas_tras','r_pisca_lente_t1'],['seta_te',/^seta_tras_esq/,'setas_tras','setas_tras','r_pisca_lente_t-1'],
+  ['farol',/^farol\./,'farol','farol','farol_lente'],['seta_dd',/^seta_diant_dir/,'seta_diant_dir','setas','r_pisca_lente_f_d'],['seta_de',/^seta_diant_esq/,'seta_diant_esq','setas','r_pisca_lente_f_e'],
+  ['bomba',/^(bomba_combustivel|sensor_nivel)/,'bomba','bomba_combustivel','tanque'],['ignicao',/^interruptor_ignicao/,'ignicao','interruptor_ignicao','r_chave_corpo'],
+  ['punho_d',/^(interruptor_(partida|motor|freio_diant)|e_ptaz_p$)/,'guidao_dir','punho_direito','r_interruptor_d'],['punho_e',/^(comutador_farol|interruptor_(setas|buzina|embreagem))/,'guidao_esq','punho_esquerdo','r_interruptor_e'],
+  ['alternador',/^alternador/,'alternador','alternador','MOTOR:estator'],['ckp',/^sensor_ckp/,'ckp','sensor_ckp','MOTOR:sensor_pulso'],['neutro',/^interruptor_neutro/,'neutro','interruptor_neutro','MOTOR:interruptor_marcha'],
+  ['o2',/^sensor_oxigenio/,'o2','sensor_oxigenio','MOTOR:sensor_oxigenio'],['freio_tras',/^interruptor_freio_tras/,'freio_tras','interruptor_freio_tras','r_interruptor_freio']],
 /* id: o que muda. null = não mostra */
 textos:{
 'motor/prisioneiro1':{texto:'Haste comprida presa na carcaça. As quatro atravessam o cilindro e o cabeçote. As duas da direita são mais longas.'},

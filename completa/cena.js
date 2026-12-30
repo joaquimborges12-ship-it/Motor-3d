@@ -8,7 +8,7 @@ const render=new T.WebGLRenderer({canvas:tela,antialias:true,alpha:true});render
 /* As partes que carenagens.js espera encontrar na página. Aqui ninguém as vê */
 const bastidor=()=>{const d=document.createElement('div');d.innerHTML='<canvas id="tela"></canvas><div id="palco"><div id="etiqueta"><svg><line/><circle/></svg><span></span></div><p id="espera"></p></div><div id="cores"></div><div id="cor-anos"></div><div id="vistas"></div><button id="so"></button><button id="abrir"></button><aside><section id="ficha"></section><nav id="lista"></nav></aside>';return d};
 window.VERSAO_MODELO=()=>caminhos.moto;
-const eu=abreMoto({raiz:bastidor(),render,moto:'bros160-2015',soContorno:true}),{cena,M,SOLTA,veste}=eu,cam=new T.PerspectiveCamera(26,1,.05,60);
+const eu=abreMoto({raiz:bastidor(),render,moto:D.moto,soContorno:true}),{cena,M,SOLTA,veste}=eu,cam=new T.PerspectiveCamera(26,1,.05,60);
 const orb=new T.OrbitControls(cam,tela);Object.assign(orb,{enableDamping:true,dampingFactor:.09,enablePan:false,minDistance:.15,maxDistance:9,maxPolarAngle:1.7});
 const moto=new T.Group();cena.add(moto);
 
@@ -60,19 +60,19 @@ function poeFios(X){feitoMotor||=[doMotor(0),doMotor(1)];const grupo={},cor=c=>n
     const P=[A[0]];for(let i=0;i<A.length-1;i++){const a=A[i-1]||A[i],b=A[i],c=A[i+1],d=A[i+2]||c,n=Math.max(1,Math.round(b.distanceTo(c)/7));for(let k=1;k<=n;k++){const t=k/n,f=e=>.5*(2*b[e]+(c[e]-a[e])*t+(2*a[e]-5*b[e]+4*c[e]-d[e])*t*t+(3*b[e]-a[e]-3*c[e]+d[e])*t*t*t);P.push(new V(f('x'),f('y'),f('z')))}}
     const c0=cor(cores[0]),c1=cor(cores[1]||cores[0]),t=new V(),u=new V(0,1,0),w=new V(),base=g.p.length/3;t.subVectors(P[1],P[0]).normalize();if(Math.abs(t.y)>.9)u.set(1,0,0);
     P.forEach((o,i)=>{t.subVectors(P[Math.min(P.length-1,i+1)],P[Math.max(0,i-1)]).normalize();u.addScaledVector(t,-u.dot(t)).normalize();w.crossVectors(t,u);for(let j=0;j<L;j++){const a=j/L*Math.PI*2,c=Math.cos(a),s=Math.sin(a),n=[u.x*c+w.x*s,u.y*c+w.y*s,u.z*c+w.z*s];g.n.push(...n);g.p.push((o.x+n[0]*raio-678)/1000,(o.y+n[1]*raio)/1000,(o.z+n[2]*raio)/1000);g.c.push(...(j%4===0?c1:c0));if(i<P.length-1){const x=base+i*L+j,y=base+i*L+(j+1)%L;g.i.push(x,y,x+L,x+L,y,y+L)}}})};
-  for(const [n,c,r,q] of X.fios)tubo(n,c,r,q,8);for(const [r,q] of X.capas)tubo('e_fios',['capa'],r,q,12);
+  for(const [n,c,r,q] of X.fios)tubo(n,c,r,q,8);for(const [r,q,n] of X.capas)tubo(n||'e_fios',['capa'],r,q,12);
   for(const [n,x] of Object.entries(grupo)){const g=new T.BufferGeometry(),q=x.p.length/3;for(const [k,a] of [['position',new T.BufferAttribute(new Float32Array(x.p),3)],['normal',new T.BufferAttribute(new Float32Array(x.n),3)],['color',new T.BufferAttribute(new Float32Array(x.c),3)],['acab',new T.BufferAttribute(new Uint8Array(q*4).map((_,i)=>[0,125,0,0][i%4]),4,true)],['luz',new T.BufferAttribute(new Uint8Array(q).fill(255),1,true)]])g.setAttribute(k,a);g.setIndex(x.i);const m=new T.Mesh(g,feitoMotor[0]);m.name=n;m.castShadow=m.receiveShadow=true;poeMalha(m,'e')}}
 
 /* ---------- Carga ---------- */
 const pega=src=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();erro(Error(src))};document.head.append(s)}),vindo={};
-const CHEGA={freios(){poeBloco(CARENAGENS[D.freio+'-freios'],'f',n=>!/^base|__/.test(n));delete CARENAGENS[D.freio+'-freios'];for(const n of ['r_rebites_disco','r_pinos_pinca','r_capa_manete_d','r_rolamento_coluna','r_rolamento_coluna2']){const m=malhas.get(n);if(m){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}},
+const CHEGA={freios(){poeBloco(CARENAGENS[D.freio+'-freios'],'f',n=>!/^base|__/.test(n));delete CARENAGENS[D.freio+'-freios'];for(const n of D.simples){const m=malhas.get(n);if(m){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}},
   motor(){poeMotor(COMPLETA_MOTOR);delete window.COMPLETA_MOTOR},extras(){poeBloco(COMPLETA_EXTRAS,'e',()=>true);poeFios(COMPLETA_EXTRAS);const fora=RegExp(D.saem);for(const [n,m] of malhas)if(fora.test(n)&&m.userData.origem!=='f'){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}delete window.COMPLETA_EXTRAS}};
 const precisa=l=>Promise.all([l||[]].flat().map(umDeles)),umDeles=k=>tem[k]?0:vindo[k]||=pega(caminhos[k]).then(()=>{CHEGA[k]();tem[k]=true}).catch(e=>{delete vindo[k];throw e});
 /* cada parafuso vai inteiro para o furo dele; a placa acompanha, e estica se os furos dela andaram diferente */
 function encaixa(){for(const {parafusos,placas,furos} of D.encaixe){const de=(n,f)=>{const m=malhas.get(n);if(!m)return false;const a=m.geometry.attributes.position;let mexeu=false;for(let i=0;i<a.count;i++){const d=f(a.getX(i),a.getY(i),a.getZ(i)<0?4:5);if(d){a.setXYZ(i,a.getX(i)+d[0],a.getY(i)+d[1],a.getZ(i)+d[2]);mexeu=true}}a.needsUpdate=true;m.geometry.computeBoundingSphere();return mexeu};
   const foi=de(parafusos,(x,y,l)=>{const f=furos.find(f=>Math.hypot(x-f[0],y-f[1])<.016);return f&&[f[2]-f[0],f[3]-f[1],f[l]||0]});if(!foi)continue;const [A,B=A]=furos,dx=B[0]-A[0],dy=B[1]-A[1],q=dx*dx+dy*dy||1;
   for(const n of placas)de(n,(x,y,l)=>{const t=Math.max(0,Math.min(1,((x-A[0])*dx+(y-A[1])*dy)/q));return [...[0,1].map(e=>(A[e+2]-A[e])*(1-t)+(B[e+2]-B[e])*t),(A[l]||0)*(1-suave(t))]})}}
-const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* de 2015 a 2017 o chassi é cinza chumbo */const chumbo=veste(new T.MeshPhysicalMaterial({color:'#4b4e52',roughness:.34,metalness:.35,side:T.DoubleSide}));for(const n of ['r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'])eu.malhas[n].material=chumbo;for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS['bros160-2015'];if(eu.chao)eu.chao.layers.set(0)});
+const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* peças que nesta moto têm outra cor que nas Carenagens */for(const {malhas:l,cor,aspero,metal} of D.pintar){const m=veste(new T.MeshPhysicalMaterial({color:cor,roughness:aspero,metalness:metal,side:T.DoubleSide}));for(const n of l)eu.malhas[n].material=m}for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS[D.moto];if(eu.chao)eu.chao.layers.set(0)});
 
 /* ---------- O que aparece ---------- */
 const est={sis:null,peca:null,grupo:null,abre:0},ocultas=new Set();let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
