@@ -92,7 +92,7 @@ window.PECAS=[
  {n:'Parafusos da tampa do pinhão',ids:'parafusos_pinhao',q:2,t:'Prendem a capa de plástico no motor.'},
  {n:'Placa batente do óleo',ids:'batente_oleo',t:'Chapa dentro do lado esquerdo que segura o óleo perto do alternador.'},
  {n:'Parafuso da placa batente',ids:'paraf_batente',t:'Prende a placa batente na carcaça.'},
- {n:'Abraçadeira do fio do sensor',ids:'abracadeira_eot',t:'Segura o fio do sensor de temperatura do óleo na tampa esquerda.'},
+ {n:'Abraçadeiras do fio do sensor',ids:'abracadeira_eot',q:2,t:'Seguram o fio do sensor de temperatura do óleo na borda da frente da tampa esquerda. Vão presas em dois parafusos da tampa.'},
  {n:'Tampa do furo da árvore de manivelas',ids:'tampao_30',t:'Tampa redonda do centro. Tirando ela, dá para girar o motor com a mão na hora de regular as válvulas. Rosca de 30 mm, aperto de 8 N.m.'},
  {n:'Anel de vedação da tampa de 30 mm',ids:'oring_30',t:'Não deixa o óleo sair pela tampa redonda.'},
  {n:'Tampa do furo de sincronização',ids:'tampao_14',t:'Tampa pequena. Pelo furo dá para ver as marcas no rotor. Rosca de 14 mm, aperto de 10 N.m.'},
