@@ -20,7 +20,7 @@ export function resto09({poe}){
   for(const p of out){let x=1e9;for(let i=0;i<p.pos.length;i+=3)x=Math.min(x,p.pos[i]);if(x>780||FRENTE.test(p.id))for(let i=0;i<p.pos.length;i+=3){p.pos[i]+=10;p.pos[i+1]+=6}
     const mao=/^r_(guidao|manopla|punho|botoes|suporte_manete|manete|cabos)/;if(mao.test(p.id))for(let i=1;i<p.pos.length;i+=3){const z=p.pos[i+1];p.pos[i]+=20*suave(100,190,Math.abs(z));p.pos[i+1]=Math.sign(z)*PUNHO(Math.abs(z))}
     /* a chapa do quadro passa mais à frente do cabeçote que na 2008: deixa o cano do escape sair (medido na foto oficial) */
-    if(p.id==='r_quadro')for(let i=0;i<p.pos.length;i+=3){const y=p.pos[i+1],x=p.pos[i];if(y>410&&y<700&&x>780){const at=curva([[410,804],[455,817],[500,832],[549,839],[600,838],[650,822],[700,812]])(y),fr=curva([[410,855],[455,878],[500,900],[549,926],[600,950],[650,976],[700,995]])(y);p.pos[i]+=18*suave(410,455,y)*(1-suave(640,700,y))*lim((fr-x)/(fr-at),0,1.1);if(p.pos[i+2]>0)p.pos[i+2]*=1-.55*suave(425,465,y)*(1-suave(500,535,y))}}
+    if(p.id==='r_quadro')for(let i=0;i<p.pos.length;i+=3){const y=p.pos[i+1],x=p.pos[i];if(y>410&&y<700&&x>780){const at=curva([[410,804],[455,817],[500,832],[549,839],[600,838],[650,822],[700,812]])(y),fr=curva([[410,855],[455,878],[500,900],[549,926],[600,950],[650,976],[700,995]])(y);p.pos[i]+=18*suave(410,455,y)*(1-suave(640,700,y))*lim((fr-x)/(fr-at),0,1.1);if(p.pos[i+2]>0)p.pos[i+2]*=1-.8*suave(425,465,y)*(1-suave(500,540,y))}}
     /* a chapa da coluna acaba dentro da boca do tanque, sem furar a borda dele */
     if(p.id==='r_quadro')for(let i=0;i<p.pos.length;i+=3)if(p.pos[i]>860&&p.pos[i+1]>742&&Math.abs(p.pos[i+2])>20)p.pos[i+1]=742+(p.pos[i+1]-742)*.12;
     if(PAINEL.test(p.id))for(let i=0;i<p.pos.length;i+=3){p.pos[i]=1053+(p.pos[i]-1053)*.82;p.pos[i+1]=1000+(p.pos[i+1]-1017)*.82;p.pos[i+2]*=.82}if(/^r_farol_/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]-=9;if(/^r_pedaleira_[de]$/.test(p.id))for(let i=0;i<p.pos.length;i+=3)p.pos[i]+=16}
@@ -84,6 +84,8 @@ function escape(add){
   const dT=uni(sub(em(T),em(T-6)));
   add('escape','preto_fosco',J(grade((s,t)=>E(mix(i0-4,T,s),t*TAU),60,56),grade((s,t)=>{const k=[[0,0],[3,-.6],[5,-3],[5,-6],[2,-8],[-2,-9]][Math.round(s*5)];return soma(E(T,t*TAU,k[1]),uni(sub(em(T),em(T-6))),k[0])},5,56),torno(em(T),dT,[[46,-2],[42,-3],[38,0],[35,2],[31,2],[28,-1],[24,-5],[17,-6],[13,-4],[11.5,0],[11,7],[9,8],[7.6,7],[7.6,-10]],56)),50);
   add('boca_escape','furo',torno(soma(em(T),dT,-9),dT,[[7.8,0],[0,.01]],24),60);
+  /* capa preta do cabo da embreagem: sai do ajustador no motor, passa na frente do cilindro e some atrás da chapa do quadro */
+  add('cabo_embreagem','borracha',tubo([[699,438.5,57.6],[724,440,57.6],[749,442,57.6],[772,445,57],[794,448,49],[814,450,31],[834,453,12],[858,458,0]],4.6,{lados:14,passo:5}),50);
   /* flange na saída do cabeçote, com as porcas nos dois prisioneiros: w ao longo da saída, u para cima, z para o lado */
   {const S=(z,u,w)=>[812.5+.966*w+.259*u,488.5-.259*w+.966*u,z],PR=[[20.5,14.7],[-21.5,-7.4]];
     const gira=(m)=>m.move(([z,u,w])=>S(z,u,w));
