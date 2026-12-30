@@ -110,7 +110,7 @@ eletrica:[
   ['injetor',['c_injetor'],[-80,120,-200]],
   ['iacv',['c_iacv*'],[-120,200,-140]],
   ['unidade_sensores',['c_unidade_sensores*'],[-150,100,-260]],
-  ['bomba_combustivel',['c_bomba_combustivel*','c_sensor_nivel'],[0,300,0],{nome:'Bomba de combustível e boia',texto:'A bomba manda o combustível com pressão para o bico. A boia presa nela mostra o nível no painel.'}],
+  ['bomba_combustivel',['c_bomba_combustivel*','c_sensor_nivel*'],[0,300,0],{nome:'Bomba de combustível e boia',texto:'A bomba manda o combustível com pressão para o bico. A boia presa nela mostra o nível no painel.'}],
   ['sensor_ckp',['c_sensor_ckp'],[140,20,-280]],
   ['sensor_eot',['c_sensor_eot'],[60,60,-220]],
   ['sensor_oxigenio',['c_sensor_oxigenio'],[180,0,-80]],
