@@ -94,7 +94,6 @@ eletrica:[
 codigoEletrica:{bateria:'bateria',rele_partida:'rele_partida',ecm:'modulo',bobina:'bobina',regulador_retificador:'regulador',rele_setas:'rele_pisca',sensor_inclinacao:'sensor_inclinacao',interruptor_ignicao:'chave_ignicao',vela:'cachimbo_vela'},
 /* as placas e os parafusos que prendem o motor já saem no lugar certo das Carenagens (gerador/baixo160.mjs, ENCAIXE). Se um dia outra moto precisar, cada linha é {parafusos,placas,furos}: ver encaixa() em cena.js */
 encaixe:[],
-dobraEstimada:['chassi/placa_cabecote','chassi/placa_motor_tras'],
 /* nomes que sozinhos, na busca, não diriam de onde é a peça */
 nomes:{
 "suspensao/d_mola":"Mola da bengala",
