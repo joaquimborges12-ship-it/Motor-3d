@@ -30,4 +30,4 @@ return {...troca(t,
   poe({...parte(t,'freio-traseiro'),resumo:'Tambor, sapatas, vareta e cabo do freio combinado'},'vareta',pedal({id:'cabo-cbs',de:['cabo_cbs'],pontas:[null,null],comeco:{s:230,y:590},fim:{s:-260,y:640},puxa:[[-60,60,0],[60,60,0]]}))),
  funciona:{...t.funciona,
   'freio-dianteiro':{...D,comandos:['manete','leve','forte'],nada:['leve'],fluido:{manete:'mangueira',forte:'mangueira'},moto:1,puxa:{forte:['r_cabo_cbs']},mais:['r_cabo_cbs','r_pedal_freio','r_eixo_pedal'],fantasma:[]},
-  'freio-traseiro':{...t.funciona['freio-traseiro'],...leveForte,puxa:{leve:['r_vareta'],forte:['r_vareta','cabo-cbs']},pertoDe:{forte:['r_pedal_freio']}}}}};
+  'freio-traseiro':{...t.funciona['freio-traseiro'],...leveForte,puxa:{leve:['r_vareta'],forte:['r_vareta','cabo-cbs']},pertoDe:{forte:['r_pedal_freio']},/* no celular, a ponta do cabo não fica debaixo do botão de tela cheia */direita:66}}}};
