@@ -167,7 +167,7 @@ def mangueira():
     poe('n_ressonador','preto_fosco',uniao(h,cil((664,480,-56),(656,452,-52),8.5,n=20)));poe('n_bracadeira_ressonador','zinco',cil((661.2,470.3,-54.6),(659.4,464,-53.7),10.5,n=24)-cil((662,473,-55),(658.6,461,-53.3),8.6,n=24))
 def cabos():
     # mangueira de combustível: da bomba, por fora da caixa de ar, até o bico injetor
-    poe('n_mangueira_comb','borracha',tubo([(352,664,-12),(368,668,-22),(381,652,-44),(383,610,-61),(385,560,-64),(392,515,-66),(420,492,-67),(470,489,-74),(540,488,-72),(600,484,-59),(630,473,-55),(646,467,-48),(662,461,-34),(690,460,-20),(740,452,-8),R(134,170.5,-1.5)],5,12,suav=True,passo=9))
+    poe('n_mangueira_comb','borracha',tubo([(352,664,-12),(368,668,-22),(381,652,-44),(383,610,-61),(385,560,-64),(392,515,-66),(420,492,-67),(470,489,-74),(540,488,-72),(600,484,-59),(630,473,-55),(646,467,-48),(662,461,-34),(690,460,-17),(735,455,2),(758,453.2,7.6),(782,453,8.3)],5.6,12,suav=True,passo=9))
     ext=lambda c,p:(tubo(c,p,10,suav=True,passo=11))
     # acelerador: da manopla direita ao suporte no corpo do acelerador
     y0,y1=R(112,172,0)[1],R(112,166,0)[1];x=R(112.5,0)[0]
@@ -218,6 +218,11 @@ def escape():
     def fora(v,q=None):
         v=v.copy();k=np.clip((488-v[:,0])/488,0,1.3);c=122+(v[:,0]-488)*0+30*np.clip((488-v[:,0])/300,0,1);v[:,2]=c+(v[:,2]-c)*(1-.07*np.minimum(k*3,1))+36*k;return v
     sil=[(fora(v),i) for v,i in sil];p=A['r_protetor_escape_v16'];N['n_protetor_escape']=dict(p,v=fora(p['v']))
+    # cada parafuso do protetor anda inteiro, até a cabeça encostar na chapa
+    p=A['r_paraf_protetor_v16'];v=p['v'].copy();T=trimesh.Trimesh(N['n_protetor_escape']['v'],N['n_protetor_escape']['i'],process=False)
+    for k in(v[:,0]<40,v[:,0]>=40):
+        c=(v[k].min(0)+v[k].max(0))/2;q=T.vertices[np.hypot(*(T.vertices[:,:2]-c[:2]).T)<14];alvo=trimesh.proximity.closest_point(T,[c+(0,0,60)])[0][0];v[k]+=(0,0,alvo[2]-c[2]+1)
+    N['n_paraf_protetor']=dict(p,v=v)
     poe('n_escape','escape_pop',soma(malha(uniao(cano,ab,sup)-cil(o+(0,-30,0),o+(0,2,0),10.6,n=30)-cil((452,196,60),(452,196,104),4.2,n=16)),*sil))
     est=[(o[0]-1.5,s*27) for s in(1,-1)]
     ch=(CrossSection.batch_hull([CrossSection.circle(10,24).translate((-1.5,s*27)) for s in(1,-1)])+CrossSection.circle(24,40)).extrude(8).transform(np.array([[1,0,0,o[0]],[0,0,1,o[1]-14.2],[0,-1,0,0]],float))
@@ -292,6 +297,13 @@ def acertos():
     w=lambda a,z,x:np.clip((x-a)/(z-a),0,1)**2*(3-2*np.clip((x-a)/(z-a),0,1))
     m=dict(A['r_para_barro']);v=m['v'].copy();k=v[:,2]<0;v[k,2]*=1-.33*w(405,345,v[k,1]);N['n_para_barro']=dict(m,v=v)      # o lado da corrente entra: ela passa por fora
     m=dict(A['r_pedal_marcha']);v=m['v'].copy()+(20,-6.6,0);v[:,1]-=10*w(610,636,v[:,0]);N['n_pedal_marcha']=dict(m,v=v)     # o pedal passa por baixo da tampa do motor
+    # os dois parafusos da frente do para-lama descem até ele
+    m=A['r_paraf_paralama'];v=m['v'].copy();v[v[:,0]>1075]+=(3.5,-15,0);N['n_paraf_paralama']=dict(m,v=v)
+    # retrovisor: a base rosqueada no suporte do manete. Placa: os calços até o para-lama. Para-barro: as abas presas no quadro
+    for l,s in(('d',1),('e',-1)):poe('n_base_espelho_'+l,'preto_fosco',uniao(cil((815,978,s*206),(813.6,997,s*203.8),8.2,n=6),cil((813.6,997,s*203.8),(812,1014,s*203.9),5.6,n=20)))
+    poe('n_apoio_placa','preto_fosco',uniao(*[cil((-219,612.5,z),(-203,606,z),6,n=20) for z in(-66,66)]))
+    aba=lambda z:(lambda a,b:Manifold.batch_hull([caixa((a[0]-1.5,a[1]-1.5,z-9),(a[0]+1.5,a[1]+1.5,z+9)),caixa((b[0]-1.5,b[1]-1.5,z-9),(b[0]+1.5,b[1]+1.5,z+9))]))((401,322),(431,303))
+    poe('n_aba_para_barro','preto_fosco',uniao(aba(-62),aba(62)))
     # pedal de partida: a ponta de baixo entra no eixo, com o cubo, o corte e o parafuso que apertam
     v,i=A['r_pedal_partida_v16']['v'].copy(),A['r_pedal_partida_v16']['i'];k=w(245,385,v[:,1]);v+=np.stack([0*k-17,0*k+1,26-20*k],1);u=(506.,227.9)
     hub=uniao(cil((*u,131.8),(*u,152),13.5,n=36),caixa((506,216,133.5),(524,240,150.5)))-cil((*u,120),(*u,160),9.6,n=30)-caixa((506,226.7,120),(530,229.1,160));hub=hub+cil((518.5,213,142),(518.5,218,142),6.5,n=6)+cil((518.5,215,142),(518.5,243,142),3.2,n=14)
