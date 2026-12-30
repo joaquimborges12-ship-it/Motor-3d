@@ -7,7 +7,7 @@ import {resto125} from './resto-cg125.mjs';
 import {RB09,vira} from './plasticos-fan125-2009.mjs';
 import {motor} from './motor.mjs';
 const TAU=2*Math.PI,LD=[1,-1],J=(...l)=>{const m=new Malha();l.flat().forEach(x=>m.junta(x));return m},nome=s=>s>0?'_d':'_e';
-const SAI=/^r_(motor_|escape|boca_escape|flange_escape|protetor_escape|fresta_escape|rasgo_protetor|paraf_protetor|suporte_escape|paraf_escape|banco|alca|lanterna|refletor_|para_barro|pisca_|fundo_|pedal_partida|chapa_eixo_e|paraf_chapa_eixo|suporte_garupa|pedaleira_garupa|haste_espelho|espelho|cabos)/;
+const SAI=/^r_(motor_|escape|boca_escape|flange_escape|protetor_escape|fresta_escape|rasgo_protetor|paraf_protetor|suporte_escape|paraf_escape|banco|alca|lanterna|refletor_|para_barro|pisca_|fundo_|pedal_partida|suporte_motor|chapa_eixo_e|paraf_chapa_eixo|suporte_garupa|pedaleira_garupa|haste_espelho|espelho|cabos)/;
 const FRENTE=/^r_(cabos|guidao|manopla|punho|botoes|suporte_manete|manete|haste_espelho|espelho)/;
 const PAINEL=/^r_(painel_|mostrador|ponteiro|chave_|suporte_painel)/;
 /* o guidão de 2009 dobra mais perto do painel e tem o punho mais comprido: leva a largura da peça da 2008 para a dela */
@@ -19,10 +19,15 @@ export function resto09({poe}){
   espelhos(add);cabos(add);
   for(const p of out){let x=1e9;for(let i=0;i<p.pos.length;i+=3)x=Math.min(x,p.pos[i]);if(x>780||FRENTE.test(p.id))for(let i=0;i<p.pos.length;i+=3){p.pos[i]+=10;p.pos[i+1]+=6}
     const mao=/^r_(guidao|manopla|punho|botoes|suporte_manete|manete|cabos)/;if(mao.test(p.id))for(let i=1;i<p.pos.length;i+=3){const z=p.pos[i+1];p.pos[i]+=20*suave(100,190,Math.abs(z));p.pos[i+1]=Math.sign(z)*PUNHO(Math.abs(z))}
+    /* a chapa do quadro passa mais à frente do cabeçote que na 2008: deixa o cano do escape sair (medido na foto oficial) */
+    if(p.id==='r_quadro')for(let i=0;i<p.pos.length;i+=3){const y=p.pos[i+1],x=p.pos[i];if(y>410&&y<700&&x>780){const at=curva([[410,804],[455,817],[500,832],[549,839],[600,838],[650,822],[700,812]])(y),fr=curva([[410,855],[455,878],[500,900],[549,926],[600,950],[650,976],[700,995]])(y);p.pos[i]+=18*suave(410,455,y)*(1-suave(640,700,y))*lim((fr-x)/(fr-at),0,1.1);if(p.pos[i+2]>0)p.pos[i+2]*=1-.8*suave(425,465,y)*(1-suave(500,540,y))}}
     /* a chapa da coluna acaba dentro da boca do tanque, sem furar a borda dele */
     if(p.id==='r_quadro')for(let i=0;i<p.pos.length;i+=3)if(p.pos[i]>860&&p.pos[i+1]>742&&Math.abs(p.pos[i+2])>20)p.pos[i+1]=742+(p.pos[i+1]-742)*.12;
     if(PAINEL.test(p.id))for(let i=0;i<p.pos.length;i+=3){p.pos[i]=1053+(p.pos[i]-1053)*.82;p.pos[i+1]=1000+(p.pos[i+1]-1017)*.82;p.pos[i+2]*=.82}if(/^r_farol_/.test(p.id))for(let i=1;i<p.pos.length;i+=3)p.pos[i]-=9;if(/^r_pedaleira_[de]$/.test(p.id))for(let i=0;i<p.pos.length;i+=3)p.pos[i]+=16}
   out.push(...motor(690,345,'motor-modelo-2009.js',/^(carburador|tampa_carb|cuba|parafusos_cuba|parafuso_dreno_cuba|afogador|alavanca_afogador|placa_afogador|bracadeira|parafuso_lenta|tubo_ar|parafusos_tubo_ar|medidor_oleo|cachimbo|cabo_vela)$/).filter(p=>!/pedal/.test(p.id)).map(p=>/cachimbo|cabo_vela/.test(p.id)?{...p,mat:'borracha'}:/tampa_pinhao$/.test(p.id)?{...p,mat:'fundido'}:p));
+  /* chapa que prende a frente do motor ao quadro: desce rente à carcaça e pega as duas orelhas dela, a de cima em (782,401) e a de baixo em (751,260), com um parafuso comprido em cada uma */
+  for(const s of LD)add('suporte_motor'+nome(s),'preto',J(placa(contorno([[857,440],[834,444],[812,430],[792,417],[775,414],[767,402],[775,389],[796,387],[809,372],[813,345],[808,312],[795,289],[772,276],[747,274],[737,261],[745,247],[772,249],[802,264],[819,290],[826,325],[833,366],[846,396],[857,425]],5),s>0?34:-40,s>0?40:-34,{passo:12,ch:1.5}),...[[836,421],[818,380]].map(([x,y])=>parafuso([x,y,40*s],[0,0,s],8,6))),34);
+  add('paraf_motor_quadro','zinco',J(...[[782,401,20],[751,260,26]].flatMap(([x,y,z])=>[cil([x,y,-40],[x,y,40],5,16),...LD.flatMap(s=>[cil([x,y,z*s],[x,y,34*s],9,20),parafuso([x,y,40*s],[0,0,s],9,7)])])),34);
   /* buzina redonda no meio do garfo, com o suporte */
   for(const p of out)if(p.id==='r_coroa')p.mat='zinco';
   add('buzina','preto',J(torno([1112,730,0],[1,0,0],[[0,-22],[30,-22],[40,-14],[41,2],[38,6],[34,6],[32,1],[20,-1],[18,4],[0,5]],48),placa([[-14,0,2],[14,0,2],[14,60,2],[-14,60,2]],0,3,{ch:.6}).move(([z,y,x])=>[1090-x,735+y,z])),36);
@@ -72,22 +77,27 @@ function pisca(add,id,c0,s,frente){
 
 /* ---------- Escapamento: curva preta com protetor na frente, silencioso preto e chapa cromada comprida com dois rasgos ---------- */
 function escape(add){
-  const L=[[800,508,6],[826,501,18],[862,487,28],[888,456,34],[889,415,36],[876,365,34],[850,302,30],[823,246,34],[777,216,60],[707,212,94],[616,216,112],[524,230,118],[440,248,124],[330,268,131],[200,292,140],[60,322,150],[-70,347,157],[-190,371,163]],n=L.length-1,ac=[0];for(let i=1;i<=n;i++)ac.push(ac[i-1]+Math.hypot(...sub(L[i],L[i-1])));
-  const C=[0,1,2].map(c=>curva(L.map((p,i)=>[ac[i],p[c]]))),em=t=>C.map(f=>f(t)),T=ac[n],i0=ac[12],rr=curva([[0,14.5],[i0-60,15],[i0,17],[ac[13],26],[ac[14],35],[ac[15],45],[ac[16],51],[T,54]]);
+  const L=[[814,488,0],[826,485,5],[838,482,24],[850,480,40],[866,476,48],[882,464,48],[894,442,43],[892,414,39],[876,365,34],[850,302,30],[823,246,34],[777,216,60],[707,212,94],[616,216,112],[524,230,118],[440,248,124],[330,268,131],[200,292,140],[60,322,150],[-70,347,157],[-190,371,163]],n=L.length-1,ac=[0];for(let i=1;i<=n;i++)ac.push(ac[i-1]+Math.hypot(...sub(L[i],L[i-1])));
+  const C=[0,1,2].map(c=>curva(L.map((p,i)=>[ac[i],p[c]]))),em=t=>C.map(f=>f(t)),T=ac[n],i0=ac[15],rr=curva([[0,14.5],[i0-60,15],[i0,17],[ac[16],26],[ac[17],35],[ac[18],45],[ac[19],51],[T,54]]);
   const E=(t,g,f=0,r=rr(t))=>{const p=em(t),d=uni(sub(em(Math.min(T,t+4)),em(Math.max(0,t-4)))),l=uni(cruz(d,[0,1,0])),u=cruz(l,d),s=l[2]>0?1:-1;return soma(soma(p,l,s*(r+f)*Math.cos(g)),u,(r+f)*Math.sin(g))};
   add('escape_curva','preto_fosco',tubo(Array.from({length:120},(_,i)=>em(i/119*(i0+6))),q=>rr(q*(i0+6)),{lados:32,passo:99}),60);
   const dT=uni(sub(em(T),em(T-6)));
   add('escape','preto_fosco',J(grade((s,t)=>E(mix(i0-4,T,s),t*TAU),60,56),grade((s,t)=>{const k=[[0,0],[3,-.6],[5,-3],[5,-6],[2,-8],[-2,-9]][Math.round(s*5)];return soma(E(T,t*TAU,k[1]),uni(sub(em(T),em(T-6))),k[0])},5,56),torno(em(T),dT,[[46,-2],[42,-3],[38,0],[35,2],[31,2],[28,-1],[24,-5],[17,-6],[13,-4],[11.5,0],[11,7],[9,8],[7.6,7],[7.6,-10]],56)),50);
   add('boca_escape','furo',torno(soma(em(T),dT,-9),dT,[[7.8,0],[0,.01]],24),60);
-  add('flange_escape','fundido',J(torno([804,507,8],uni([-27,10,-12]),[[25,-7],[28,-5],[28,2],[19,4]],32),parafuso([810,507,34],[.9,-.3,.3],6,8),parafuso([800,502,-18],[.9,-.3,.3],6,8)),34);
+  /* capa preta do cabo da embreagem: sai do ajustador no motor, passa na frente do cilindro e some atrás da chapa do quadro */
+  add('cabo_embreagem','borracha',tubo([[699,438.5,57.6],[724,440,57.6],[749,442,57.6],[772,445,57],[794,448,49],[814,450,31],[834,453,12],[858,458,0]],4.6,{lados:14,passo:5}),50);
+  /* flange na saída do cabeçote, com as porcas nos dois prisioneiros: w ao longo da saída, u para cima, z para o lado */
+  {const S=(z,u,w)=>[812.5+.966*w+.259*u,488.5-.259*w+.966*u,z],PR=[[20.5,14.7],[-21.5,-7.4]];
+    const gira=(m)=>m.move(([z,u,w])=>S(z,u,w));
+    add('flange_escape','fundido',J(gira(placa(contorno([[31,17],[27,25],[17,25],[4,22],[-14,18],[-23,9],[-32,-3],[-32,-13],[-25,-18],[-15,-18],[-4,-21],[13,-18],[22,-8]],5),7,13,{ch:1.2})),torno(S(0,0,13),[.966,-.259,0],[[21,0],[20,4],[15,6]],32),...PR.map(([z,u])=>parafuso(S(z,u,13),[.966,-.259,0],6.5,6))),34)}
   /* protetor preto de calor na descida da curva, com a chapa cinza parafusada */
-  const a0=ac[3]+6,a1=ac[8]-30,ar=s=>Math.sqrt(Math.max(0,1-(2*s-1)**14));
+  const a0=ac[7]-6,a1=ac[11]-30,ar=s=>Math.sqrt(Math.max(0,1-(2*s-1)**14));
   add('guarda_curva','preto',J(grade((s,t)=>E(mix(a0,a1,s),mix(-1.9,2.5,t),mix(5,17,suave(0,.12,s)*(1-suave(.88,1,s)))),40,40),...[0,1].map(e=>grade((s,t)=>E(mix(a0,a1,e),mix(-1.9,2.5,t),mix(0,6,s)),2,40))),40);
-  const chapa=(s,w,f)=>E(mix(ac[5]-4,ac[7]-6,s),.25+w*.62*ar(s),f);
+  const chapa=(s,w,f)=>E(mix(ac[8]-4,ac[10]-6,s),.25+w*.62*ar(s),f);
   add('chapa_curva','grafite',J(grade((s,t)=>chapa(s,mix(-1,1,t),22.5),30,18),...[-1,1].map(e=>grade((s,t)=>chapa(s,e,mix(18,22.5,t)),30,2))),40);
   add('paraf_guarda','zinco',J(...[.22,.78].map(s=>{const o=chapa(s,0,22),d=uni(sub(chapa(s,0,30),o));return J(torno(o,d,[[8,0],[8,2],[6,3]],20),allen(soma(o,d,2),d,4))})),34);
   /* chapa cromada por fora do silencioso, do começo do corpo até quase a ponta, cortada em diagonal atrás */
-  const s0=ac[11]+10,s1=T-12,cima=s=>mix(1.25,1.62,suave(0,.8,s)),baixo=s=>mix(-1.05,-.35,suave(.1,.9,s)),ponta=s=>Math.min(1,Math.sqrt(Math.max(0,s/.05)));
+  const s0=ac[14]+10,s1=T-12,cima=s=>mix(1.25,1.62,suave(0,.8,s)),baixo=s=>mix(-1.05,-.35,suave(.1,.9,s)),ponta=s=>Math.min(1,Math.sqrt(Math.max(0,s/.05)));
   const X=(s,q,f)=>{const m=(cima(s)+baixo(s))/2,h=(cima(s)-baixo(s))/2*ponta(s),t=mix(s0,s1-44*lim((q+1)/2,0,1)*0-70*lim((1-q)/2,0,1)**1.4,s);return E(t,m+h*q,f+3*Math.exp(-(((q-.3)/.13)**2)),Math.max(rr(t),18))};
   add('protetor_escape','cromado',J(grade((s,t)=>X(s,mix(-1,1,t),9),110,36),...[-1,1].map(e=>grade((s,t)=>X(s,e,mix(1,9,t)),110,2)),...[0,1].map(e=>grade((s,t)=>X(e,mix(-1,1,s),mix(1,9,t)),24,2))),40);
   const rasgo=(a,b)=>grade((s,t)=>{const k=mix(a,b,s),w=.115*Math.sqrt(Math.max(0,1-(2*s-1)**10));return X(k,-.14+mix(-w,w,t),9.8)},40,2);

@@ -12,7 +12,7 @@ const p25=([u,v,q])=>[950+(u-701.5)*2.07/1.319,400+(443-(480-v)*2.1)/1.319,q];
 const p09=([u,v,q])=>[950+(u-399)*2.837/1.319,400+(522-(300-v)*2.837)/1.319,q];
 /* E para a foto da 125 de 2003 */
 const p03=([u,v,q])=>[950+(u-502)*2.4/1.319,400+(522-(382-v)*2.4)/1.319,q];
-export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',carburador=false,polia25=false,colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',mangueiras='baixo',guidaoMat='preto_brilho',mesaMat='mesa',tamPisca=1,chaveFrente=0,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
+export function rolante({centroMotor=[735,408],bocaDuto=null,X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho='redondo',escape='2015',serie='160',carburador=false,polia25=false,colo=38,apoioGarupa=true,eixoBalanca=true,escora=true,recuoPainel=[0,0],cabos=1,lentePisca='cristal',mangueiras='baixo',guidaoMat='preto_brilho',mesaMat='mesa',tamPisca=1,chaveFrente=0,piscas=[['f',[X(683),Y(683,161)],150,1],['t',[X(137),Y(137,219)],104,-1]]}){
   const out=[],J=(...l)=>{const m=new Malha();l.forEach(x=>m.junta(x));return m},add=(id,mat,m,a)=>out.push(poe('r_'+id,mat,m,a));
   const LD=[1,-1],em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),plano=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
 
@@ -133,7 +133,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
     /* espelho do fundo, com nervuras em pé na serie 160, e lente: na 160 em losango facetado, com a face da frente chata */
     add('pisca_fundo_'+n+s,'cromo',novo?grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.94*(1-a),x=q[0]*k,y=q[1]*k;return em1([x,y],-1-15*Math.sin(a*Math.PI/2)+1.5*Math.min(1,a*4)*Math.abs(((x+60)/4.4)%1*2-1))},34,N):grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=.92*(1-a*.96);return em1([q[0]*k,q[1]*k],-1-17*Math.sin(a*Math.PI/2))},8,N),novo?12:50);
     add('pisca_lente_'+n+s,lentePisca,novo?grade((a,b)=>{const q=gt[Math.round(b*N)%N],[k,x]=[[.965,-1],[.95,2],[.9,4.5],[.7,8],[.62,8.8],[.3,9.4],[0,9.6]][Math.round(a*6)];return em1([q[0]*k,q[1]*k],x)},6,N):grade((a,b)=>{const q=gt[Math.round(b*N)%N],k=Math.cos(a*Math.PI/2)**.75;return em1([q[0]*k*.99,q[1]*k*.99],26*Math.sin(a*Math.PI/2)**1.1)},14,N),novo?24:50);
-    add('pisca_lampada_'+n+s,'ambar',novo?torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[4,3.4],[6.4,4.4],[6.6,8],[4.4,12],[0,13.4]].map(l=>l.map(x=>x*kp)),20):torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[6,-6],[6,0],[9.5,6],[9.5,13],[6,19],[0,21]],20))}
+    add('pisca_lampada_'+n+s,'ambar',novo?torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[3.2,-9],[3.2,2.4],[4,3.4],[6.4,4.4],[6.6,8],[4.4,12],[0,13.4]].map(l=>l.map(x=>x*kp)),20):torno([c[0]-d*8,c[1],c[2]],[d,0,0],[[6,-6],[6,0],[9.5,6],[9.5,13],[6,19],[0,21]],20))}
 
   /* ---------- Quadro ---------- */
   const T=(l,r,o)=>tubo(l,r,o),q=[T(em([[1196,490,0],[1165,640,0],[1130,790,0],[1106,880,0],[1098,905,0]]),19,{lados:20}),T([p3(652,205,0),p3(600,245,0),p3(530,285,0),p3(470,310,0)],22,{lados:20})];
@@ -160,7 +160,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
 
   /* ---------- Corrente, coroa e guarda, lado esquerdo ---------- */
   const cz=-60,cc=[ct[0],ct[1]];
-  const pn=G(836,924),pin2=[613,408];
+  const pn=G(836,924),pin2=[centroMotor[0]-122,centroMotor[1]];
   { const dn=39,rc=dn*12.7/TAU,rp=17*12.7/TAU,cor=[];for(let i=0;i<dn*2;i++){const g=(i+.5)/(dn*2)*TAU;cor.push([cc[0]+(rc+(i%2?4.5:-4))*Math.cos(g),cc[1]+(rc+(i%2?4.5:-4))*Math.sin(g)])}
     add('coroa','aco_escuro',J(chapa(cor,[circulo(cc[0],cc[1],34,36),...Array.from({length:5},(_,i)=>circulo(cc[0]+54*Math.cos(i/5*TAU),cc[1]+54*Math.sin(i/5*TAU),9,18))],cz-3,cz+3)));
     const pc2=new Malha();for(let i=0;i<4;i++)pc2.junta(parafuso([cc[0]+44*Math.cos(i/4*TAU+.4),cc[1]+44*Math.sin(i/4*TAU+.4),cz-3],[0,0,-1],7,6));add('paraf_coroa','zinco',pc2);
@@ -175,7 +175,9 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
   /* ---------- Motor: carcaças de verdade, mais o corpo de injeção e o duto ---------- */
   /* a 150 de 2003 é de carburador; as outras Bros são de injeção. O cachimbo e o cabo da vela são os da moto, medidos nas fotos */
   const carb=carburador,DEMAIS=carb?'sensor_temperatura|sensor_oxigenio|corpo_acelerador':'carburador|\\w+_mistura|\\w+_agulha|\\w+_ar|oring_lenta|tampa_carb|cuba|parafusos_cuba|parafuso_dreno_cuba|parafuso_lenta|afogador|alavanca_afogador|tampa_ar|placa_afogador|parafuso_afogador|anel_tampa|pistonete|junta_cuba|oring_dreno_cuba|boia|valvula_boia|agulha_carb|mola_carb|gicleur\\w*|pulverizador|corpo_acelerador|sensor_oxigenio';
-  const doMotor=motorDeFora(735,408,serie==='150'?'motor-modelo.js':'motor-modelo-160.js',{injecao:carb?null:serie==='150'?0:17.128,tira:new RegExp('^(cachimbo|cabo_vela|estator|'+(serie==='150'?'retentor_braco|':'')+'rol_.*|pino_.*|guia_pinhao|\\w+_pedal_partida|pedal_partida|eixo_kick|retentor_kick|'+DEMAIS+')$'),
+  /* no arquivo da 150 há peças da injetada de partida elétrica (es) e da carburada de pedal (ks). A de 2003 é carburada de partida elétrica: cabeçote (sem o furo do sensor) e alimentação da ks, o resto da es */
+  const daVersao=p=>!p.v||(!carb?p.v==='es':/^(cabecote|isolador|bracadeira)$/.test(p.id)?p.v==='ks':p.v==='es'||!/kick|partida|catraca|^(carcaca|tampa_dir|campana|eixo_secundario|placa_rol|junta_dir)/.test(p.id));
+  const doMotor=motorDeFora(...centroMotor,serie==='150'?'motor-modelo.js':'motor-modelo-160.js',{versao:serie==='150'?daVersao:null,injecao:carb?null:serie==='150'?0:17.128,tira:new RegExp('^(cachimbo|cabo_vela|estator|'+(serie==='150'?'retentor_braco|':'')+'rol_.*|pino_.*|guia_pinhao|\\w+_pedal_partida|pedal_partida|eixo_kick|retentor_kick|'+DEMAIS+')$'),
     mat:id=>/^(motor_partida|tampa_pinhao|sensor_pulso|sensor_vel|borracha)/.test(id)?'preto_fosco':id==='pedal'?'preto':/^(carburador|tampa_carb|cuba)$/.test(id)?'fundido_liso':null});
   out.push(...doMotor.filter((p,i)=>doMotor.findIndex(q=>q.id===p.id)===i));
   add('cachimbo_vela','borracha',J(tubo([[783,590,44],[789,607,72],[795,628,84],[800,655,86]],q=>q<.25?10:9-q,{lados:16}),tubo([[800,655,86],[802,690,78],[790,730,40],[760,770,10]],3.6,{lados:8})),60);
@@ -183,7 +185,7 @@ export function rolante({X,Y,p3,poe,sanfona=false,canela='fundido_liso',espelho=
     const nova25=polia25,[cx,cy]=nova25?[665,634]:[668,621],em=l=>l.map(([x,y,q])=>[cx+x,cy+y,q]),paraf=(x,y,z)=>torno([cx+x,cy+y,z],Zd,[[5.4,0],[5.4,2.6],[4.6,3.6],[2.6,3.6],[2.6,1.6],[0,1.6]],20);
     if(nova25){add('capa_polia','preto',J(placa(em([[-62,-24],[-62,26],[-40,40],[30,44],[34,-26],[-20,-32]]),24,44,{ch:3}),placa(em([[-42,-10,1],[-10,42,1],[22,46,1],[38,28,1],[37,8,1],[19,-33,1],[-27,-33,1]]),44,60,{ch:7}),placa(em([[4,26,1],[15,14,1],[29,27,1],[18,38,1]]),59,61.6,{ch:1.2})),30);add('paraf_capa_polia','zinco',J(paraf(-54,-15,44)))}
     else{add('capa_polia','preto_fosco',J(placa(em([[-60,-14],[-60,8],[-40,18],[-38,52],[-12,62],[2,60],[16,34],[17,-22],[8,-34],[-22,-36]]),50,54,{ch:1.4}),torno([cx,cy,50],Zd,[[34.5,-2],[34.5,9],[33.4,12.6],[30.6,14.2],[27,14.2],[25,13.4],[21,9.6],[18,8.8],[0,8.8]],64)),34);add('paraf_capa_polia','zinco',J(paraf(-5,45,54),paraf(-51,-3,54)))}}
-  { const a=G(812,755,34),b=carburador?[606,587,-3]:serie==='150'?[620,599,-1]:[624,616,-1],n=11;const co=new Malha();co.junta(tubo([a,b],27,{lados:28}));for(let i=0;i<n;i++){const p=[0,1,2].map(e=>mix(a[e],b[e],(i+.6)/n));co.junta(torno(p,uni(sub(b,a)),[[27,-3.2],[30.5,-2.4],[30.5,2.4],[27,3.2]],28))}for(let i=0;i<8;i++){const g=i/8*TAU;co.junta(cil([a[0],a[1]+28.6*Math.sin(g),a[2]+28.6*Math.cos(g)],[b[0],b[1]+28.6*Math.sin(g),b[2]+28.6*Math.cos(g)],1.8,6))}add('duto_ar','borracha',co,40)}
+  { const a=G(812,755,34),b=bocaDuto||(carburador?[606,587,-3]:serie==='150'?[620,599,-1]:[624,616,-1]),n=11;const co=new Malha();co.junta(tubo([a,b],27,{lados:28}));for(let i=0;i<n;i++){const p=[0,1,2].map(e=>mix(a[e],b[e],(i+.6)/n));co.junta(torno(p,uni(sub(b,a)),[[27,-3.2],[30.5,-2.4],[30.5,2.4],[27,3.2]],28))}for(let i=0;i<8;i++){const g=i/8*TAU;co.junta(cil([a[0],a[1]+28.6*Math.sin(g),a[2]+28.6*Math.cos(g)],[b[0],b[1]+28.6*Math.sin(g),b[2]+28.6*Math.cos(g)],1.8,6))}add('duto_ar','borracha',co,40)}
   add('miolo','preto_fosco',J(placa([[X(330),Y(330,300)],[X(400),Y(400,306)],[X(478),Y(478,298)],[X(462),Y(462,318)],[X(440),Y(440,345)],[X(420),Y(420,385)],[X(370),Y(370,392)],[X(322),Y(322,350)]],-84,84,{ch:12})));
 
   /* ---------- Escapamento, lado direito ---------- */
