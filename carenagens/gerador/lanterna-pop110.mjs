@@ -20,5 +20,5 @@ export function lanterna110(poe){
   lado.uv=lado.v.map(([x,y,z])=>[-145-x,770-y]);poe('r_lanterna_lado','lanterna_110',lado,24);
   /* a lanterna fica embutida: parede preta entre ela e a beira da rabeta, e o plástico liso embaixo, até o para-lama da placa */
   const R=[[-284,766,71],[-240,747,86],[-203,724,89],[-185,700,91],[-169,663,95]],parede=t=>{const i=Math.min(3,Math.floor(t*4)),k=t*4-i;return R[i].map((v,e)=>mix(v,R[i+1][e],k))};
-  poe('r_lanterna_nicho','preto',J(dois(grade((s,k)=>{const p=parede(s);return [p[0]+3+k*14,p[1]+2*(s<.75),p[2]-1.5-k*46]},16,3)),dois(grade((s,t)=>[mix(-277,-188,t),mix(765.5,767,t),mix(55,70,s)],2,4)),dois(grade((s,t)=>[-276,mix(766,777,s),mix(58,72,t)],2,2)),dois(grade((s,t)=>[mix(-168,-162,s)+t*3,mix(671,612,s),t*105],6,12))),34);
+  poe('r_lanterna_nicho','preto',J(dois(grade((s,k)=>{const p=parede(s);return [p[0]+3+k*14,p[1]+2*(s<.75),p[2]-1.5-k*46]},16,3)),dois(grade((s,t)=>[mix(-277,-188,t),mix(765.5,767,t),mix(55,70,s)],2,4)),dois(grade((s,t)=>[-276,mix(755,766,s),mix(58,70,t)],2,2)),dois(grade((s,t)=>[mix(-168,-162,s)+t*3,mix(671,612,s),t*105],6,12))),34);
 }

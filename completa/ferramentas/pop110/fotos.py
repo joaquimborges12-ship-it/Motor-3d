@@ -122,16 +122,20 @@ def base_banco(poe,dentro):
     m=fora-loft(xd,lambda x:W(x)-3.5,lambda x:B(x)-9,F)
     grade=uniao(*[caixa((-210,600,z-1.2),(590,800,z+1.2)) for z in(-96,-64,-32,0,32,64,96)],*[caixa((x-1.2,600,-140),(x+1.2,800,140)) for x in range(-170,580,38)])
     m=m+(grade^loft(xd,lambda x:W(x)-2,lambda x:F(x)-8,lambda x:F(x)+1))
+    # frente preta com nervuras, embaixo da ponta do banco: esconde a dobradiça (foto de 2019)
+    ext=lambda d:casco([(x-d*(x>590),y,s*(z-d)) for x,y,z in((604,652,45),(556,662,49),(556,692,49),(584,692,49)) for s in(1,-1)],[(x-d*(x>590),y,s*(z-d)) for x,y,z in((602.5,622,40),(586,622,43),(577,646,46),(556,652,48)) for s in(1,-1)])
+    fr=ext(0)-ext(3).translate((-1.5,-.01,0))-caixa((540,600,-41),(588,660,41));fr=fr+uniao(*[casco([(604.4,651,z+q) for q in(-1.3,1.3)],[(603,622.6,z*.93+q) for q in(-1.3,1.3)],[(599,651,z),(599,622.6,z*.93)]) for z in(-38,-23,-8,8,23,38)],*[casco([(x,651,s*47.6),(x+3,651,s*47.2),(x-1,625,s*43.4),(x+2,625,s*43),(x,651,s*43),(x,625,s*40)]) for x in(588,595) for s in(1,-1)])
+    m=m+fr
     bat=[];cor=[]
     for x,z,yt in((212,97,676),(0,81,731)):
         for s in(1,-1):y=float(F(x));cor.append(cil((x,yt+9,s*z),(x,y+1,s*z),11,14,n=24));bat.append(cil((x,yt+.6,s*z),(x,yt+9.5,s*z),9.5,11,n=24)+cil((x,yt+9,s*z),(x,yt+16,s*z),5,n=16))
     m=uniao(m,*cor)-uniao(*[cil((x,yt+8,s*z),(x,yt+17,s*z),5.05,n=16) for x,z,yt in((212,97,676),(0,81,731)) for s in(1,-1)])
     poe('n_base_banco','preto',dentro(*malha(m)));poe('n_batente_banco','borracha',uniao(*bat))
     # dobradiça no meio da frente: duas porcas nos prisioneiros da base e o parafuso comprido na travessa do quadro
-    yb=float(F(560))-8;eixo=(606,622);ab=[(556,yb),(556,yb-3.5),(578,yb-3.5),(594,640),(597,622),(606,612),(615,622),(606,632),(600,644),(584,yb-1),(580,yb)]
-    d=uniao(caixa((540,yb-3.5,-34),(580,yb,34)),chapa(ab,-34,-30.5,1.2),chapa(ab,30.5,34,1.2),cil((*eixo,-34),(*eixo,34),7.5,n=24))-cil((*eixo,-60),(*eixo,60),4.2,n=20)
+    yb=float(F(560))-8;eixo=(590,628);ab=[(556,yb),(556,yb-3.5),(574,yb-3.5),(582,645),(581,628),(590,619),(599,628),(594,638),(589,650),(582,yb-1),(580,yb)]
+    d=uniao(caixa((540,yb-3.5,-30),(580,yb,30)),chapa(ab,-30,-26.5,1.2),chapa(ab,26.5,30,1.2),cil((*eixo,-31.8),(*eixo,31.8),7.5,n=24))-cil((*eixo,-60),(*eixo,60),4.2,n=20)
     poe('n_dobradica_banco','zinco',d+uniao(*[cil((552,yb-9,z),(552,yb+4,z),3,n=12)+porca((552,yb-3.5,z),(0,-1,0),3,4.6) for z in(-20,20)]))
-    poe('n_paraf_dobradica','zinco',uniao(cil((*eixo,-58),(*eixo,56),4,n=16),cil((*eixo,56),(*eixo,61),7.6,n=6),porca((*eixo,-54.5),(0,0,-1),4)))
+    poe('n_paraf_dobradica','zinco',uniao(cil((*eixo,-42),(*eixo,37),4,n=16),cil((*eixo,36.8),(*eixo,41),7,n=6),porca((*eixo,-36.8),(0,0,-1),4,4)))
 def trava_banco(poe):
     x,y=25.,627.;c=uniao(cil((x,y,-122.5),(x,y,-119),12.6,n=36),cil((x,y,-120),(x,y,-103),10.4,n=36));poe('n_trava_miolo','zinco',c-caixa((x-1.1,y-5.5,-130),(x+1.1,y+5.5,-118)))
     u=uniao(tubo([(-20,760,16),(-20,726,16),(-20,726,38),(-20,760,38)],3,12,raio=6),caixa((-30,752,10),(-10,757.5,44)));poe('n_trava_gancho','zinco',u)

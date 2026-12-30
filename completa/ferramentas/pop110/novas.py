@@ -69,8 +69,15 @@ def quadro():
     # chapinha do freio combinado e gancho da mola do pedal
     L.append(uniao(cil((468,190,77),(468,190,88),7),cil((430,214,77),(430,214,104),3.5,n=16)))
     # olhais da dobradiça do banco
-    L.append(uniao(*[tira([(606,556),(606,622)],15,*sorted((s*50,s*54)),[(606,622,4.2)]) for s in(1,-1)]))
+    L.append(uniao(*[tira([(601,556),(590,628)],15,*sorted((s*32.6,s*36.6)),[(590,628,4.2)]) for s in(1,-1)]))
+    # chapinhas soldadas que seguram o relé das setas, o conector da lanterna e o fusível secundário
+    liga=lambda a,b:Manifold.batch_hull([caixa(*a),caixa(*b)])
+    L+=[liga(((399,590,70),(413,597,75)),((399,577,81),(413,585,84.2))),liga(((350,542,77),(362,548,81)),((360,562,95),(376,574,98.2))),liga(((714,556,-12),(732,563,-6)),((711,574,-20),(727,580,-16.9)))]
     poe('n_quadro','preto_brilho',uniao(L))
+    # talão do pneu de trás, encostado na aba do aro; arruela do eixo da balança; garfo e pino do manete da embreagem
+    ta=Manifold.revolve(poli([(176,25.3),(185,25.3),(184.6,28.4),(178.5,30)]),96).translate((0,259,0));poe('n_talao_tras','borracha',uniao(ta,ta.mirror((0,0,1))))
+    poe('n_arruela_balanca','zinco',cil((448,285,-123.6),(448,285,-116.8),13,n=36)-cil((448,285,-130),(448,285,-110),7.2,n=24))
+    poe('n_garfo_manete_e','preto_fosco',uniao(*[Manifold.batch_hull([cil((860.3,y,-216),(860.3,y+3,-216),8.6,n=24),cil((840,y0,-214),(840,y0+4,-214),7,n=20)]) for y,y0 in((985.2,984),(956.6,966))],cil((860.3,956.6,-216),(860.3,988,-216),3.6,n=16)))
     # parafusos do motor
     f=[]
     f.append(uniao(paraf((SUP[0],SUP[1],-42),(0,0,-1),102,5,8.5,6),porca((SUP[0],SUP[1],49),(0,0,1),5)))
@@ -168,7 +175,7 @@ def freio_frente():
     poe('n_guia_cabos','fundido',uniao(caixa((1186,205,-72),(1192,254,-44)),caixa((1188,226,-56),(1206,256,-44)))-cil((1170,240.5,-48.4),(1210,242.4,-50.8),3.9)-cil((1160,215.2,-62.5),(1210,214.4,-61),3.9))
 # ---------- Freio combinado: pedal, eixo, suporte, ligação e vareta ----------
 def freio_pe():
-    c=(505,160);poe('n_eixo_pedal','inox',uniao(cil((*c,88),(*c,152),7.5,n=24),cil((*c,150.2),(*c,152.4),10.5,n=24),cil((*c,84),(*c,86),12,n=24)))
+    c=(505,160);poe('n_eixo_pedal','inox',uniao(cil((*c,88),(*c,152),7.5,n=24),cil((*c,150.2),(*c,152.4),10.5,n=24),cil((*c,84),(*c,88.2),12,n=24)))
     cubo=cil((*c,95),(*c,150),12.5,n=28)-cil((*c,90),(*c,175),7.6,n=24);br=tira([c,(486,196),(470,228)],17,95,100,[(470,228,4.2),(480,212,2.2),(*c,7.6)])
     tb=varre(curva([(503,156,144),(530,143,150),(600,130,159),(672,124,167),(704,150,172),(700,200,180),(695,246,186)],[40,60,60,26,60],4),lambda t:ret(np.interp(t,[0,.1,.5,1],[17,19,21,24]),7.6,3.2))
     sola=Manifold.batch_hull([caixa((683,246,164),(706,249,206)),caixa((688,240,168),(712,243,202))]).rotate((0,0,0))
@@ -247,17 +254,33 @@ def chave():
     o=np.array((949.5,892.5,78.));d=np.array((-.7,.71,0));d/=np.linalg.norm(d);u=np.array((0,0,1.));w=np.cross(d,u);tr=lambda m:leva(m,w,u,d,o)
     cab=arred(CrossSection.square((22,24)).translate((-11,12)),5)-CrossSection.circle(3,16).translate((0,29));cab=cab.extrude(5).translate((0,0,-2.5)).transform(np.array([[0,0,1,0],[1,0,0,0],[0,1,0,0]],float))
     poe('n_chave','preto',tr(cab));poe('n_chave_lamina','zinco',tr(Manifold.cube((2,7.5,22),True).translate((0,0,5))))
+def tampo():
+    # as laterais seguem por baixo da ponta do banco, até a peça preta da frente dele (foto de 2019)
+    xs=[601.5,608,620,630,640,648,655,660,664,667];yc=[617.4,617.5,617.8,618.3,619.6,621.8,625.2,628.6,631.6,634.6];yr=[620.2,619.8,618.6,619.2,620.6,623.2,626.6,629,632,634.6];zr=[45.8,46,47.6,49,50.4,51.4,52,51.2,38,20]
+    qs=np.r_[np.linspace(0,.8,9),.86,.9,.94,.97,1]
+    for l,s in(('d',1),('e',-1)):
+        cel=[];P=[[(x,(1-q**8)*a+q**8*b-.5,s*(.3+(z-.3)*q)) for q in qs] for x,a,b,z in zip(xs,yc,yr,zr)]
+        for A_,B_ in zip(P[:-1],P[1:]):
+            for j in range(len(qs)-1):c=[A_[j],A_[j+1],B_[j],B_[j+1]];cel.append(fotos.casco(c+[(x,y-2.4,z) for x,y,z in c]))
+        poe('n_tampo_'+l,'pintura',uniao(cel))
 def banco():
     # a capa do banco encosta na lateral sem entrar nela, igual dos dois lados
-    m=dict(A['r_banco']);v=m['v'].copy();L=[trimesh.Trimesh(A['lateral_'+l]['v'],A['lateral_'+l]['i'],process=False) for l in 'de'];K=np.where((v[:,0]>190)&(v[:,0]<440)&(v[:,1]<700)&(abs(v[:,2])>90))[0]
-    for l,s in zip(L,(1,-1)):
-        o=np.c_[v[K,:2],np.zeros(len(K))];p,r,_=l.ray.intersects_location(o,np.tile((0,0,s*1.),(len(K),1)),multiple_hits=True);lim=np.full(len(K),999.);np.minimum.at(lim,r,abs(p[:,2]));lim[lim<100]=999
-        v[K,2]=np.clip(v[K,2],-lim+1.2,lim-1.2)
-    N['r_banco']=dict(m,v=v)
+    m=dict(A['r_banco']);v=m['v'].copy();l=trimesh.Trimesh(A['lateral_d']['v'],A['lateral_d']['i'],process=False)
+    xs=np.arange(196,606,5.);E=[]                                                    # beira de cima da lateral: altura e z de dentro
+    for x in xs:q=trimesh.intersections.mesh_plane(l,(1,0,0),(x,0,0)).reshape(-1,3);q=q[(q[:,2]>25)&(q[:,1]>560)];k=q[:,1]>q[:,1].max()-2;E.append((q[:,1].max(),q[k,2].min()))
+    E=np.array(E);beira=lambda x:[np.interp(x,xs,E[:,k]) for k in(0,1)]
+    # a saia do banco assenta por cima da lateral, sem entrar nela
+    K=np.where((v[:,0]>196)&(v[:,0]<601)&(v[:,1]<725))[0];ye,ze=beira(v[K,0]);z=abs(v[K,2]);h=np.where(z<ze+1.5,ye,-1e9)
+    p,r,_=l.ray.intersects_location(np.c_[v[K,0],np.full(len(K),760.),z],np.tile((0,-1.,0),(len(K),1)),multiple_hits=False);np.maximum.at(h,r,p[:,1]);h[(z<ze-14)|(z<30)]=-1e9
+    v[K,1]=np.maximum(v[K,1],h+.9);N['r_banco']=dict(m,v=v)
     c=trimesh.Trimesh(v,m['i'],process=False)
-    def dentro(w,i):                                                                 # a base fica por dentro da capa
+    rab=trimesh.util.concatenate([trimesh.Trimesh(A[n]['v'],A[n]['i'],process=False) for n in('rabeta_d','rabeta_central')])
+    def dentro(w,i):                                                                # a base fica por dentro da capa e da lateral
         w=w.copy();K=np.where(abs(w[:,2])>50)[0];g=np.sign(w[K,2]);lim=np.zeros(len(K))
-        p,r,_=c.ray.intersects_location(np.c_[w[K,:2],np.zeros(len(K))],np.c_[np.zeros((len(K),2)),g],multiple_hits=True);np.maximum.at(lim,r,abs(p[:,2]));lim[lim<70]=999;w[K,2]=g*np.minimum(abs(w[K,2]),lim-2.5);return w,i
+        p,r,_=c.ray.intersects_location(np.c_[w[K,:2],np.zeros(len(K))],np.c_[np.zeros((len(K),2)),g],multiple_hits=True);np.maximum.at(lim,r,abs(p[:,2]));lim[lim<70]=999;lim-=2.5
+        ye,ze=beira(w[K,0]);b=(w[K,0]>196)&(w[K,0]<550)&(w[K,1]<ye+3);lim[b]=np.minimum(lim[b],ze[b]-3)
+        p,r,_=l.ray.intersects_location(np.c_[w[K,:2],np.zeros(len(K))],np.tile((0,0,1.),(len(K),1)),multiple_hits=True);d=np.full(len(K),999.);np.minimum.at(d,r,p[:,2]);k=(w[K,0]<480)&(d>80);lim[k]=np.minimum(lim[k],d[k]-2.5);w[K,2]=g*np.minimum(abs(w[K,2]),lim)
+        K=np.where(w[:,0]<215)[0];h=np.full(len(K),-1e9);p,r,_=rab.ray.intersects_location(np.c_[w[K,0],np.full(len(K),830.),abs(w[K,2])],np.tile((0,-1.,0),(len(K),1)),multiple_hits=False);np.maximum.at(h,r,p[:,1]);w[K,1]=np.maximum(w[K,1],h+2);return w,i
     fotos.base_banco(poe,dentro);fotos.trava_banco(poe);fotos.cobertura_tanque(poe);fotos.ferramentas(poe);fotos.paraf_alca(poe)
 # ---------- Peças das Carenagens com um acerto só para esta tela ----------
 def casca():
@@ -285,7 +308,7 @@ def acertos():
     v,i=A['r_pedal_partida_v16']['v'].copy(),A['r_pedal_partida_v16']['i'];k=w(245,385,v[:,1]);v+=np.stack([0*k-17,0*k+1,26-20*k],1);u=(506.,227.9)
     hub=uniao(cil((*u,131.8),(*u,152),13.5,n=36),caixa((506,216,133.5),(524,240,150.5)))-cil((*u,120),(*u,160),9.6,n=30)-caixa((506,226.7,120),(530,229.1,160));hub=hub+cil((518.5,213,142),(518.5,218,142),6.5,n=6)+cil((518.5,215,142),(518.5,243,142),3.2,n=14)
     poe('n_pedal_partida',A['r_pedal_partida_v16']['mat'],soma((v,i),malha(hub)))
-FAZ=[casca,acertos,quadro,pedaleiras,pelas_fotos,tanque,filtro,mangueira,cabos,freio_frente,freio_pe,escape,corrente,cobertura,chave,banco]
+FAZ=[casca,acertos,quadro,pedaleiras,pelas_fotos,tanque,filtro,mangueira,cabos,freio_frente,freio_pe,escape,corrente,cobertura,chave,banco,tampo]
 if __name__=='__main__':
     for f in FAZ:f()
     moto.grava('completa/pop110-2024/novas.js','COMPLETA_NOVAS',N)

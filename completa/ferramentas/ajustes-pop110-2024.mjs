@@ -8,9 +8,11 @@ fora:/_v25$|^r_(cabos|cabos_freio|miolo|fiacao|fundo_frente|caixa_bateria|tanque
 /* do 3D de Freios e rodas: o que novas.js refaz, porque desde 2019 o freio é combinado */
 foraDosFreios:/^r_(cabo_diant|terminal_cabo_diant|ponta_cabo_diant|porca_regulagem_diant|pino_conexao_diant|mola_cabo_diant|braco_freio_diant|vareta|cupilha_vareta|pedal_freio|trava_pedal|eixo_pedal|mola_pedal|capa_corrente|corrente|emenda_corrente|para_barro)$/,
 /* cor de peça que nas outras telas é diferente. Amortecedor: na foto só o tubo de baixo e o olhal são prateados */
+/* sombra gravada na malha das Carenagens que nesta tela aparece como risco: [malhas, [x, y, |z|, raio], luz mínima] */
+estreita:{r_mesa_baixo:97},clareia:[['^lateral_',[570,632,46,45],.94]],
 pintar:[{malhas:['r_haste_amortecedor_d','r_haste_amortecedor_e','r_topo_amort_d','r_topo_amort_e','r_amortecedor_d','r_amortecedor_e','n_capa_amort_d','n_capa_amort_e'],cor:'#121314',aspero:.42,metal:.2}],
 /* o que anda, em mm, para o motor ficar no lugar da foto: virabrequim de (614, 282,6) para (640, 276). A buzina desce para o suporte dela */
-desloca:[['^r_motor_(?!(tampa_cabecote|tampa_esq|abracadeira_eot|sensor_temperatura)(__|$))',[26,-6.6,0]],['^e_x_con_eot',[-126,134,27]],['^e_x_con_farol',[-34,0,0]],['^r_(pinhao|placa_pinhao|paraf_placa_pinhao)$',[16.8,-7,-5]],['^r_buzina_e$',[0,-20,0]],['^r_fenda_trava$',[0,0,-9.6]]],
+desloca:[['^r_motor_(?!(tampa_cabecote|tampa_esq|abracadeira_eot|sensor_temperatura)(__|$))',[26,-6.6,0]],['^e_x_con_eot',[-126,134,27]],['^e_x_con_farol',[-31.8,0,0]],['^e_c_fusivel_(principal|secundario)__fusivel',[0,-2.1,0]],['^r_(pinhao|placa_pinhao|paraf_placa_pinhao)$',[16.8,-7,-5]],['^r_buzina_e$',[0,-20,0]],['^r_fenda_trava$',[0,0,-9.6]]],
 /* malha dos freios que novas.js refez, com outro nome */
 troca:{r_corrente:'n_corrente',r_emenda_corrente:'n_emenda',r_braco_freio_diant:'r_braco_freio_diant'},
 sistemas:[
@@ -25,7 +27,7 @@ sistemas:[
   {id:'chassi',nome:'Chassi e escape',resumo:'Quadro, pedaleiras, descanso e escapamento',vista:[.4,.3,1]}],
 /* peças que não estão no 3D de Freios e rodas nem no motor: [sistema, grupo, id, nome, malhas, quanto sai, texto, mais]. lados:1 = vende por unidade: vira duas, direita e esquerda */
 pecas:[
-['carenagens','Laterais','lateral','Lateral',['lateral_d','lateral_e'],[0,0,360],'Peça pintada comprida, do farol até embaixo do banco. Cada lado e cada cor têm o seu código.',{lados:1,outros:'carenagem, tampa lateral',codigos:{d:[['61405-K62-B00','moto branca'],['61405-K62-BA0ZB','moto vermelha'],['61405-K62-BA0ZC','moto preta']],e:[['61406-K62-B00','moto branca'],['61406-K62-BA0ZB','moto vermelha'],['61406-K62-BA0ZC','moto preta']]}}],
+['carenagens','Laterais','lateral','Lateral',['lateral_d','lateral_e','n_tampo_d','n_tampo_e'],[0,0,360],'Peça pintada comprida, do farol até embaixo do banco. Cada lado e cada cor têm o seu código.',{lados:1,outros:'carenagem, tampa lateral',codigos:{d:[['61405-K62-B00','moto branca'],['61405-K62-BA0ZB','moto vermelha'],['61405-K62-BA0ZC','moto preta']],e:[['61406-K62-B00','moto branca'],['61406-K62-BA0ZB','moto vermelha'],['61406-K62-BA0ZC','moto preta']]}}],
 ['carenagens','Laterais','capa_interna','Capa interna',['r_capa_interna_d','r_borracha_capa'],[60,-120,0],'Peça da cor da moto, atrás da roda da frente. Fecha o vão entre as duas laterais.'],
 ['carenagens','Laterais','cobertura','Cobertura do corpo central',['n_cobertura_d','n_cobertura_e'],[0,-60,240],'Plástico preto que aparece embaixo da lateral. Esconde o quadro, a mangueira de ar e os fios.',{lados:1,outros:'tampa interna'}],
 ['carenagens','Traseira','para_barro','Para-barro',['n_para_barro','n_aba_para_barro'],[40,60,0],'Plástico preto na frente da roda de trás. Não deixa a lama subir para o motor e para a caixa do filtro.',{outros:'guarda-lama interno'}],
@@ -70,7 +72,7 @@ pecas:[
 ['direcao','Guidão e comandos','comando','Comandos do punho',['r_comando_d','r_comando_e','r_botoes_e'],[-200,430,0],'',{lados:1,textos:{d:'Caixa do acelerador. Não tem botão de partida: esta moto pega no pedal.',e:'Farol alto e baixo, setas e buzina.'},outros:'chave de luz, interruptores'}],
 ['direcao','Guidão e comandos','retrovisor','Retrovisor',['r_espelho_d_corpo','r_vidro_d','r_espelho_e_corpo','r_vidro_e','n_base_espelho_d','n_base_espelho_e'],[-200,480,40],'Rosqueia no suporte do guidão. Vende por lado.',{lados:1,outros:'espelho'}],
 ['direcao','Guidão e comandos','manete_embreagem','Manete da embreagem',['r_manete_e'],[-200,380,-160],'Fica do lado esquerdo. Apertado, solta a embreagem para trocar de marcha. A folga na ponta se acerta no cabo.',{outros:'manicoto, alavanca da embreagem'}],
-['direcao','Guidão e comandos','suporte_manete_e','Suporte do manete da embreagem',['r_suporte_manete_e'],[-160,330,-120],'Abraça o guidão. Segura o manete da embreagem e o retrovisor esquerdo.'],
+['direcao','Guidão e comandos','suporte_manete_e','Suporte do manete da embreagem',['r_suporte_manete_e','n_garfo_manete_e'],[-160,330,-120],'Abraça o guidão. Segura o manete da embreagem e o retrovisor esquerdo.'],
 ['direcao','Guidão e comandos','cabo_embreagem','Cabo da embreagem',['n_cabo_embreagem','n_ponta_embreagem','n_sanfona_embreagem'],[0,0,0],'Vai do manete até o braço em cima do motor. A regulagem fica no suporte, perto do motor. Desfiado, troque antes que parta.',{codigos:[['22870-GFP-C31']]}],
 ['direcao','Guidão e comandos','cabo_acelerador_a','Cabo do acelerador A',['n_cabo_acel_a'],[0,0,0],'Puxa a borboleta para abrir quando você gira a manopla.',{codigos:[['17910-K62-B01']]}],
 ['direcao','Guidão e comandos','cabo_acelerador_b','Cabo do acelerador B',['n_cabo_acel_b'],[0,0,0],'Puxa a borboleta de volta para fechar.',{codigos:[['17920-K62-B01']]}],
@@ -163,6 +165,13 @@ rabichos:[
   ['alternador',/^alternador/,'alternador','alternador','MOTOR:estator'],['ckp',/^sensor_ckp/,'ckp','sensor_ckp','MOTOR:sensor_pulso'],['neutro',/^interruptor_neutro/,'neutro','interruptor_neutro','MOTOR:interruptor_marcha'],
   ['o2',/^sensor_oxigenio/,'o2','sensor_oxigenio','MOTOR:sensor_oxigenio'],['freio_diant',/^interruptor_freio_diant/,'freio_diant','interruptor_freio_diant','r_manete_d'],['freio_tras',/^interruptor_freio_tras/,'freio_tras','interruptor_freio_tras','e_c_interruptor_freio_tras']],
 /* fios desta tela: os caminhos da foto de 2016. O do sensor de temperatura já vem do motor pela borda da tampa e emenda em cima da carcaça; o do alternador sai em cima da carcaça, atrás dela */
+/* a beira de baixo das laterais e o tampo delas, na frente do banco */
+folga([x,y,z],r){const s=Math.sign(z),fora=(a,b,v)=>Math.max(0,a-v,v-b);
+  if(x>535&&x<610&&y>400&&y<480&&z<0)z=s*Math.min(-z,(x<560?82:x>572?78:82-(x-560)/3)-1.6-r+fora(440,458,y));
+  if(x>480&&x<520&&y>415&&y<480&&z>0)z=Math.min(z,89-r+fora(440,456,y));
+  if(x>598&&x<656&&y>505&&y<552&&z>0)z=Math.min(z,86.5-r+.6*fora(516,540,y)+.6*fora(612,642,x));
+  if(x>638&&x<692&&Math.abs(z)<52&&y>600){const T=[[638,617],[650,620.5],[660,627],[668,632],[675,638],[692,652]];let i=0;while(i<T.length-2&&x>T[i+1][0])i++;const [a,b]=[T[i],T[i+1]];y=Math.min(y,a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])-3.4-r)}
+  return [x,y,z]},
 rotas:{capas:[[44,[634,523,-74],6.6,[[634,523,-74],[600,512,-85],[570,500,-88],[562,484,-87],[565,458,-85],[571,430,-80],[577,405,-69],[580,388,-61],[581,374,-57]]],[45,[525,451,-83],8.8,[[580.4,386,-60.5],[581,378,-58],[581,371,-56]]]],
   luvas:[[11,[720,307,-89],3.5,[[594,425,-64],[597,436,-79],[602,455,-86],[618,482,-87],[645,508,-82],[668,522,-72],[684,533,-62]]],[157,[720,290,-87]],[164,[720,286,-90]],[54,[633,321,-111]],[62,[639,322,-113]],[121,[559,384,-83]],[127,[556,384,-85]],
     [250,[527,417,-85],2.6,[[563,470,-87],[553,440,-87],[548,412,-85],[546,388,-78],[545,366,-70],[544,345,-69],[544,330,-69]]]]},
@@ -202,7 +211,7 @@ casca:{r_furos_cubo_diant:'rodas/d_cubo',r_espelho_diant:'freios/d_espelho',r_fu
 nomes:{'suspensao/d_trava':'Anel trava do retentor','suspensao/d_retentor':'Retentor de óleo da bengala','suspensao/d_arruela':'Anel de apoio do retentor','rodas/d_bucha':'Espaçador lateral da roda dianteira','rodas/d_retentor':'Retentor do cubo','rodas/t_retentor':'Retentor do cubo','rodas/d_espacador':'Espaçador interno do cubo','rodas/t_espacador':'Espaçador interno do cubo','relacao/paraf_placa':'Parafusos da trava do pinhão','suspensao/t_paraf_limitador':'Parafuso da frente do braço limitador','motor/tampa_filtro':'Tampa do filtro de óleo'},
 repetidas:['m_pinhao_saida','m_placa_pinhao','m_placa_pinhao#0','m_placa_pinhao#1'],
 /* malhas desta tela que vão junto com uma peça de Freios e rodas */
-mais:{'suspensao/t_amortecedor':['n_capa_amort_d','n_capa_amort_e']},
+mais:{'rodas/t_pneu':['n_talao_tras'],'suspensao/t_eixo_balanca':['n_arruela_balanca'],'suspensao/t_amortecedor':['n_capa_amort_d','n_capa_amort_e']},
 /* malhas que esta tela refez, no lugar das do motor */
 motorTroca:{tampa_pinhao:['n_tampa_pinhao'],parafusos_pinhao:['n_paraf_tampa_pinhao'],pedal:['n_pedal_marcha','n_paraf_pedal']},
 /* o que esta tela diz diferente da área Motor. O resto vem de textos-pecas-110.js, sem os apertos */
