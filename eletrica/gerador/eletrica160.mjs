@@ -4,6 +4,7 @@ import {readFileSync} from 'fs';
 import {tubo,cil,torno,placa,caixa,soma,uni,Malha} from '../../carenagens/gerador/geo.mjs';
 import {J,LD} from './comum.mjs';
 import {motor} from './fundo160.mjs';
+import {corpoInjecao} from './corpoinj.mjs';
 import {abreMoto,leve} from './pronta.mjs';
 import {abreKit,eixos,leva,Yc,Zc} from './kit.mjs';
 const dados=JSON.parse(readFileSync(new URL('../bros160/dados.json',import.meta.url),'utf8')),Xc=[1,0,0];
@@ -62,15 +63,14 @@ export function eletrica160(){
   pn('alternador.carga',[703,442,-96],'AL',[[686,460,-103],[664,488,-107]]);pn('alternador.terra',[700,439,-93],'AL',[[683,456,-100],[661,484,-104]]);pn('sensor_ckp.sinal_a',[716,466,-98],'AL',[[694,484,-101],[668,499,-103]]);pn('sensor_ckp.sinal_b',[716,463,-95],'AL',[[694,481,-98],[668,496,-100]]);
   ch.no('NE',[673,376,-71]);ch.liga('con_marcha.c','NE',[[610,560,-80],[632,545,-92],[656,512,-93],[673,482,-82],[673,420,-72]]);['m1','m2','m3','m4','m5','neutro'].forEach((n,i)=>{const g=i/6*2*Math.PI;pn('interruptor_marcha.'+n,[656+8*Math.cos(g),346+8*Math.sin(g),-62],'NE',[[665+3*Math.cos(g),357+4*Math.sin(g),-68]])});
   con('con_eot',[678,590,-68],[1,0,.1],{cima:Yc,L:20,h:[654,592,-84]});ch.liga('con_eot.h','CB',[[640,612,-92],[642,650,-92]]);
-  con('con_vs',[592,506,38],[0,-1,0],{cima:Xc,L:18,h:[600,530,24]});ch.liga('con_vs.h','CB',[[622,562,-10],[634,600,-30],[640,640,-26],[640,680,-34],[646,692,-60]]);
+  con('con_vs',[592,506,38],[0,-1,0],{cima:Xc,L:18,h:[600,530,24]});ch.liga('con_vs.h','CB',[[604,544,-20],[606,556,-62],[610,600,-82],[624,650,-86],[638,676,-82]]);
   /* ---------- Corpo do acelerador ---------- */
   ch.no('CR',[634,694,2]);ch.liga('F6','CR',[[646,694,-62],[640,692,-30]]);ch.liga('con_bomba.h','CR',[[540,692,24],[580,684,10]]);
-  add('f_corpo_acelerador_duto','fundido',torno([612,632,18],Xc,[[24,0],[27,0],[27,8],[25,12],[25,30],[22,34]],30),36);
-  add('c_unidade_sensores','preto_fosco',J(caixa([670,620,46],[36,40,14],2.5),cil([670,622,52],[670,622,58],11,20)),36);con('con_sensores',[668,586,48],Yc,{cima:Zc,L:20,h:[656,560,58]});ch.liga('con_sensores.h','CR',[[636,572,74],[626,620,76],[624,668,58],[628,690,28]]);
-  {const b=[692,624,8],d=uni([-10,36,2]);add('c_injetor','preto_fosco',torno(b,d,[[0,-8],[5,-8],[5,2],[10,4],[10,24],[8,26],[8,40],[0,40]],20),36);con('con_injetor',soma(b,d,52),[10,-36,-2],{cima:Zc,L:18,h:[662,702,14]});tronco('con_injetor.h','CR')}
-  add('c_iacv','preto_fosco',J(torno([654,648,22],Yc,[[0,0],[13,0],[13,14],[9,16],[9,22],[0,22]],24),caixa([654,650,22],[38,5,18],1.5)),36);con('con_iacv',[650,682,26],[.1,-1,0],{cima:Zc,L:16,h:[640,702,24]});tronco('con_iacv.h','CR');
+  /* unidade de sensores na esquerda, com o conector embaixo; válvula da marcha lenta na direita (p. 2-10 e 2-11) */
+  corpoInjecao({moto:motos['bros160-2025']??=abreMoto('carenagens/bros160-2025.js'),add,con,m:p=>p});ch.liga('con_sensores.h','F7',[[620,536,-78],[604,566,-96],[594,630,-104]]);
+  tronco('con_injetor.h','CR');tronco('con_iacv.h','CR');
   /* freio de trás */
-  ch.no('FT',[562,488,112]);ch.liga('con_freio_tras.c','FT',[[620,588,-24],[592,575,10],[572,545,34],[562,505,52],[560,488,84]]);freioTras([556,476,116],[551,378,112]);pn('interruptor_freio_tras.entrada',[554.6,476,116],'FT');pn('interruptor_freio_tras.saida',[557.6,476,116],'FT');
+  ch.no('FT',[562,488,112]);ch.liga('con_freio_tras.c','FT',[[614,606,-52],[606,562,-46],[594,542,-14],[576,528,30],[562,505,56],[560,488,84]]);freioTras([556,476,116],[551,378,112]);pn('interruptor_freio_tras.entrada',[554.6,476,116],'FT');pn('interruptor_freio_tras.saida',[557.6,476,116],'FT');
   /* ================= Atrás do painel e do farol ================= */
   nos({S1:[1098,956,26],S2:[1098,956,-40]});tronco('F0','S1');tronco('F0','S2');
   con('con_ignicao',[1100,994,20],Yc,{cima:Xc,h:[1100,970,20],c:[1090,1020,18]});tronco('con_ignicao.h','S1');
