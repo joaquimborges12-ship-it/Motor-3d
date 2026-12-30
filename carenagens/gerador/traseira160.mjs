@@ -1,17 +1,17 @@
 // Banco, rabeta, alças, lanterna e para-lama traseiro da Bros 160. São os mesmos códigos Honda de 2015 a 2024.
-import {curva,campo,painel,grade,tubo,caixa,placa,chapa,circulo,contorno,torno,allen,Malha,mix} from './geo.mjs';
+import {soma,curva,campo,painel,grade,tubo,caixa,placa,chapa,circulo,contorno,torno,allen,Malha,mix} from './geo.mjs';
 import {casco} from './casco.mjs';
 import {calha,tronco} from './base.mjs';
 import {rabeta160,coxim160,mRabeta160} from './lados-plastico160.mjs';
 export function traseira160({X,Y,E,p3,poe,par,braco,lentePlana}){ // lentePlana: lanterna quase chata, fechada dentro da moldura preta (2022)
 /* ---------- Banco ---------- */
-const bt=curva([[153,207.4],[158,205.8],[164,204.6],[172,204.4],[200,207.5],[250,213.5],[285,219.3],[296,221.8],[303,224.8],[318,232.8],[332,240],[360,250.6],[390,255.6],[420,257],[442,254],[462,245],[480,231.5],[490,223],[497,221]]);
+const bt=curva([[153,207.4],[158,205.8],[164,204.6],[172,204.4],[200,207.5],[250,213.5],[285,219.2],[295,221.1],[300,223],[306,226.4],[318,233.2],[332,240],[360,250.6],[390,255.6],[420,257],[442,254],[462,245],[480,231.5],[490,223],[497,221]]);
 const bb=curva([[153,220.6],[158,222],[172,226],[200,232],[235,245],[262,259],[300,276],[340,293],[370,307],[390,311],[412,309.5],[440,303.4],[443.5,300],[458,279],[474,254],[487,234],[497,222]]);
 /* Largura de cada lado: embaixo ela encosta na borda da tampa lateral, na frente fecha até a largura do tanque */
 const bw=curva([[153,50],[156,65],[161,80],[168,90],[182,96],[210,103],[240,112],[290,114.5],[330,115],[365,112],[395,109],[420,103],[445,96],[470,86],[485,77],[497,66]]);
 /* Corte do banco, medido nas fotos da peça solta e de cima: tampo quase chato, quina e flanco. Atrás a quina é viva; do degrau para a frente ela se arredonda e desce. `e` = quanto entra em toda a volta (para a espuma) */
 const U=x=>x/E+215;
-const quina=curva([[153,13],[240,13],[290,14],[312,17],[335,28],[360,46],[380,54],[430,50],[470,38],[497,24]]),ombro=curva([[153,.86],[240,.86],[290,.85],[315,.88],[340,.87],[370,.8],[420,.74],[470,.76],[497,.8]]),cai=curva([[153,3],[240,4],[285,5],[300,9],[318,20],[338,31],[360,31],[390,22],[430,13],[480,5],[497,3]]);
+const quina=curva([[153,13],[240,13],[290,13.4],[306,14.5],[320,20],[336,29],[360,46],[380,54],[430,50],[470,38],[497,24]]),ombro=curva([[153,.86],[240,.86],[290,.85],[315,.88],[340,.87],[370,.8],[420,.74],[470,.76],[497,.8]]),cai=curva([[153,3],[240,4],[285,5],[300,9],[318,20],[338,31],[360,31],[390,22],[430,13],[480,5],[497,3]]);
 /* embaixo da ponta da frente fica o rabicho do tanque: a base assenta por cima dele */
 const rabo=curva([[440,296],[455,283],[466,269],[480,243],[493,221]]),yb=u=>p3(u,Math.max(bb(u),bt(u)+2),0)[1],yt=u=>p3(u,bt(u),0)[1];
 /* A base por dentro, em mm: `alto` = altura do meio, por cima da caixa do filtro; `trilho` = altura dos lados, por cima dos tubos do quadro e do chicote */
@@ -73,7 +73,7 @@ for(let i=0;i<8;i++){const v=222+i*3.45,w=la(v)-3;lf.junta(tubo(Array.from({leng
 poe('lanterna_fundo','lanterna_acesa',lf,60);
 /* para-lama traseiro: moldura da lanterna, laterais pretas, calha e suporte da placa */
 const ptr=new Malha();
-ptr.junta(casco({nivel:4,aba:5,espelha:true,fora:()=>[-1,-.3,0],pontos:Object.fromEntries(Object.entries({i0:[90.5,218.8,0],i1:[93,219,36],i2:[125,232.5,57.5],i3:[126,246.5,43.5],i4:[126.5,251.7,0],o0:[69.5,197.8,0],o1:[79,199.6,60],o2:[98,206,83],o3:[126,211,89],g2:[104.5,215.5,78],g3:[125.5,229.5,84],g4:[128,250,75],g5:[130,257,0],p1:[152,218,93],p2:[153,233,92],p3:[150,255,82],p4:[190,254,92],p5:[215,270,92],p6:[196,268,85],p7:[168,258,84],...(lentePlana?{i1:[91.5,219,36],i2:[110.3,232.5,57.5],i3:[125.6,246.5,43.5],g3:[106.5,229.5,84],g4:[124,250.5,75]}:{})}).map(([k,q])=>[k,p3(...q)])),
+ptr.junta(casco({nivel:4,aba:5,espelha:true,fora:()=>[-1,-.3,0],pontos:Object.fromEntries(Object.entries({i0:[90.5,218.8,0],i1:[93,219,36],i2:[125,232.5,57.5],i3:[126,246.5,43.5],i4:[126.5,251.7,0],o0:[69.5,197.8,0],o1:[79,199.6,56],o2:[99,210.6,78],o3:[126,211,89],g2:[104.5,215.5,78],g3:[125.5,229.5,84],g4:[128,250,75],g5:[130,257,0],p1:[152,218,93],p2:[153,233,92],p3:[150,255,82],p4:[190,254,92],p5:[215,270,92],p6:[196,268,85],p7:[168,258,84],...(lentePlana?{i1:[91.5,219,36],i2:[110.3,232.5,57.5],i3:[125.6,246.5,43.5],g3:[106.5,229.5,84],g4:[124,250.5,75]}:{})}).map(([k,q])=>[k,p3(...q)])),
   faces:'o0 o1 i1 i0,o1 o2 g2 i1,i1 g2 g3 i2,i2 g3 g4 i3,i3 g4 g5 i4,o2 o3 g3 g2,o3 p1 p2 g3,g3 p2 p3 g4,p2 p4 p7 p3,p4 p5 p6 p7'.split(',').map(f=>f.split(' ')),vincos:[[['g2','g3','g4'],2],[['o1','i1'],1]],cantos:{i1:3,i2:3,i3:3,i4:3,o1:1.5,p1:1.5,p5:2,p3:1}}));
 ptr.junta(calha(p3,[126,330],curva([[126,252],[165,248],[215,262],[270,295],[330,345]]),curva([[126,46],[165,78],[215,84],[270,72],[330,60]]),curva([[126,5],[165,12],[215,16],[330,14]])));
 const chapaZ=(l,w,ch=4)=>placa(l.map(([u,v])=>{const q=p3(u,v,0);return [q[0],q[1],1]}),-w,w,{ch});
@@ -84,4 +84,6 @@ poe('refletor','lente_vermelha',new Malha().junta(caixa(p3(99.5,290,0),[5,30,66]
 poe('placa','placa_moto',new Malha().junta(tronco(p3(86,307.5,0),p3(50.5,374,0),92,92,1.2,1.2)));
 /* Tampa de manutenção da lanterna, pintada, por baixo da rabeta: a foto de trás de 2018 mostra a pintura, que só se vê de baixo. Acompanha a calha do para-lama 6 mm mais baixa e fica escondida de lado, por dentro das laterais pretas */
 poe('tampa_lanterna','rabeta',new Malha().junta(calha(p3,[170,213],curva([[170,251.8],[190,257],[213,264.2]]),curva([[170,72],[200,75],[213,72]]),curva([[170,3],[213,4.5]]),4)));
+/* dois calços pretos encostam a tampa no para-lama */
+poe('r_calco_lanterna','preto_fosco',new Malha().junta(...[[179,254],[205,261.7]].map(([u,v])=>caixa(soma(p3(u,v,0),[0,4,0]),[16,10,12],1.5))));
 }

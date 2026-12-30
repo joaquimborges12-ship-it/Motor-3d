@@ -121,9 +121,9 @@ export function baixo160(){
   /* Módulo da injeção, dentro da capa de borracha */
   {const c=[506,684,-40],g0=.12;add('modulo','preto_fosco',giro(J(caixa([c[0]+6,c[1]+4,c[2]],[88,54,18],2),...Array.from({length:6},(_,i)=>caixa([c[0]-26+i*12,c[1]+4,c[2]-9],[3,46,3],.8)),caixa([c[0]+52,c[1]+6,c[2]],[16,40,15],2)),c,g0),34);
     add('modulo_capa','borracha',giro(J(caixa([c[0]-34,c[1]+4,c[2]],[10,64,28],3),caixa([c[0]-4,c[1]-25,c[2]],[66,6,28],2),caixa([c[0]-4,c[1]+33,c[2]],[66,6,28],2),caixa([c[0]-4,c[1]+4,c[2]+12.5],[66,56,3.5],1)),c,g0),34)}
-  /* Buzina: disco de aço na frente do quadro */
-  {const c=[996,790,-46],d=uni([.94,-.22,-.25]);add('buzina','preto',J(torno(c,d,[[0,-22],[12,-22],[13,-14],[30,-10],[36,-6],[38,-2],[38,2],[36,4],[33,4],[31,2],[0,2]],48)),36);add('buzina_tampa','zinco',J(torno(c,d,[[31,2],[31,4.4],[22,6],[16,4],[8,4.6],[0,5]],44)));
-    add('buzina_suporte','zinco',J(tubo([soma(c,d,-22),[968,800,-38],[960,806,-24]],s=>5,{lados:4}),parafuso([960,806,-22],[0,0,-1],5,4)))}
+  /* Buzina: disco de aço à esquerda do tubo da frente. Lugar medido na foto oficial 3/4 da esquerda: aparece no vão entre o tubo e a aba */
+  {const c=[925,672,-82],d=uni([.8,-.1,-.6]);add('buzina','preto',J(torno(c,d,[[0,-20],[11,-20],[12,-13],[27,-9],[32,-6],[35,-2],[35,2],[33,4],[30,4],[28,2],[0,2]],48)),36);add('buzina_tampa','preto_brilho',J(torno(c,d,[[28,2],[28,4],[22,5.4],[19.5,3],[17,3],[15,6.4],[8,7],[0,7]],44)));
+    add('buzina_suporte','zinco',J(tubo([soma(c,d,-18),[912,698,-64],[926,736,-40],[940,756,-22]],s=>5,{lados:4}),parafuso([944,756,-19],[0,0,-1],5,4)))}
   /* Relé dos piscas, na borracha (até 2017) */
   {const c=[918,884,34];add('rele_pisca','preto_fosco',giro(J(caixa(c,[26,30,24],2),caixa([c[0],c[1]-17,c[2]],[14,6,14],1)),c,.45));add('rele_pisca_borracha','borracha',giro(J(caixa([c[0],c[1]+4,c[2]],[31,12,29],3),caixa([c[0]-2,c[1]+4,c[2]-17],[12,16,8],2)),c,.45))}
   /* Sensor de inclinação: desliga o motor se a moto cai */
