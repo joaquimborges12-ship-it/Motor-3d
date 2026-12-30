@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Freios e rodas em 3D</title>
-<link rel="stylesheet" href="../topo.css?v=c6ee39a4"><link rel="stylesheet" href="freios.css?v=74876fea"><script>
+<link rel="stylesheet" href="../topo.css?v=c6ee39a4"><link rel="stylesheet" href="freios.css?v=084bc4f4"><script>
 // Sem moto no endereço, a pessoa escolhe uma, como nas outras áreas.
 if(!/[?&]moto=/.test(location.search)){document.documentElement.hidden=true;location.replace('../index.html?area=freios')}
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
@@ -23,9 +23,9 @@ for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTr
 </main>
 <aside id="painel" aria-live="polite"></aside>
 <dialog id="troca" aria-labelledby="troca-titulo"><div class="troca-topo"><h2 id="troca-titulo" tabindex="-1" autofocus>Trocar moto</h2><button type="button" class="fechar" id="troca-fecha">Fechar</button></div><div class="passos"></div></dialog>
-<script src="../escolha.js?v=cef3e556"></script><script src="motos.js?v=de68380a"></script><script>
+<script src="../escolha.js?v=cef3e556"></script><script src="motos.js?v=477c9acf"></script><script>
 // O arquivo da moto é o mais pesado: começa a baixar já, junto com o resto
 {const m=MOTOS_FREIOS.find(m=>m.id===new URLSearchParams(location.search).get('moto'));if(m)for(const [f,v] of [['modelo',m.v],['pecas',m.vp]]){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=m.id+'/'+f+'.js?v='+v;document.head.append(l)}}
 </script>
-<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=25efe44e"></script><script src="cena.js?v=993af88d"></script><script src="freios.js?v=c05b921b"></script>
+<script src="../carenagens/biblioteca.js?v=5c8ddec6"></script><script src="movimento.js?v=25efe44e"></script><script src="cena.js?v=993af88d"></script><script src="freios.js?v=5b95629b"></script>
 </body></html>
