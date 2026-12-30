@@ -12,10 +12,11 @@ export function eletrica160_2015(){
   const {add,ch,con,pn,sem,emenda,tronco,bateria,terra,rele,regulador,modulo,bobina,inclinacao,buzina,freioTras,fecha,cons}=abreKit(dados,dados.fios.filter(f=>[[f.de,f.para],[f.para,f.de]].some(([a,b])=>meio(a.split('.')[0])&&DA_PECA.test(b))).map(f=>f.id));
   /* Peças que a moto das Carenagens já tem */
   const moto=abreMoto('carenagens/bros160-2015.js'),pega=(de,id,mat,erro=.3)=>{const p=moto.find(p=>p.id===de);if(!p)throw new Error('sem peça '+de);add(/^f_/.test(id)?id:'c_'+id,mat,leve(p.m,erro),36)};
+  const mix2=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
   const nos=N=>{for(const k in N)ch.no(k,N[k])};
   /* ================= Tronco: de trás do farol, pelo lado esquerdo da viga, por dentro do trilho do banco, até a rabeta (p. 22-9, 22-12 e 22-15) ================= */
   nos({F0:[1066,936,-16],F1:[1012,916,-56],F2:[966,811,-47],F3:[900,832,-38],F4:[850,824,-36],F5:[800,798,-36],F6:[750,772,-36],F7:[700,775,-42],F8:[650,776,-52],F9:[592,763,-64],A0:[528,717,-49],A1:[450,713,-50],A2:[350,733,-50],A3:[250,775,-52],A4:[150,804,-54],A5:[80,840,-50],A6:[0,884,-44],T1:[-55,908,-28],T2:[-98,904,-6]});
-  /* desce entre a mesa do garfo e o tanque e passa por baixo da beira da frente dele */ch.liga('F0','F1',[[1040,930,-36]]);ch.liga('F1','F2',[[1003,880,-63],[1001,846,-64],[991,820,-58]]);tronco('F2','F3','F4','F5','F6','F7','F8','F9');ch.liga('F9','A0',[[562,745,-58]]);tronco('A0','A1','A2','A3','A4','A5','A6','T1','T2');
+  /* desce entre a mesa do garfo e o tanque e passa por baixo da beira da frente dele */ch.liga('F0','F1',[[1040,930,-36]]);ch.liga('F1','F2',[[1003,880,-63],[1001,846,-64],[991,820,-58]]);tronco('F2','F3','F4','F5','F6','F7','F8','F9');ch.liga('F9','A0',[[562,745,-58]]);tronco('A0','A1','A2');/* passa por cima da lingueta que prende a caixa do filtro no quadro (x 283 a 317, y até 745) */ch.liga('A2','A3',[[328,752,-51],[300,761,-52],[277,768,-52]]);tronco('A3','A4','A5','A6','T1','T2');
   sem('F0','F1',['e_ac','e_lr']);sem('F1','F2',['e_vd_frente','e_vdam']);sem('F2','F3',['e_ptlr_4','e_ptlr_3']);sem('F4','F5',['e_vd_carga','e_am']);sem('F5','F6',['e_vdbr_2','e_amvm']);sem('F6','F7',['e_ptaz_1']);sem('F7','F8',['e_vdbr_1']);
   sem('A0','A1',['e_vd_ecm','e_ptaz_2']);sem('A1','A2',['e_vdvm_1','e_pt','e_vdvm_2']);sem('A6','T1',['e_am_tras','e_vd_tras']);sem('T1','T2',['e_vd_setas']);
   /* ================= Atrás da tampa lateral esquerda (p. 22-15): bateria à esquerda do amortecedor, tudo por fora de z -35, que é o lugar da caixa do filtro de ar ================= */
@@ -30,7 +31,14 @@ export function eletrica160_2015(){
   pn('fusivel_principal.entrada',rp([4,-4,-17]),'con_rele_partida.c');pn('fusivel_principal.saida_painel',rp([12,4,-17]),'con_rele_partida.c');pn('fusivel_principal.saida',rp([12,-4,-17]),'con_rele_partida.c');
   pn('rele_partida.bobina_mais',rp([14,-4,4]),'con_rele_partida.c');pn('rele_partida.bobina_comando',rp([14,4,4]),'con_rele_partida.c');
   /* chapa plástica que segura módulo, fusíveis, tomada e relés, presa nos dois trilhos (forma aproximada, p. 22-15) */
-  add('c_ecm__suporte','preto_fosco',J(caixa([403,684,-32],[170,56,2],.6),caixa([334,651,-32],[32,24,2],.6),caixa([489,691,-54],[7,13,44],.8),caixa([385,687,-54],[6,9,44],.8),caixa([376,704,-39],[12,12,13],.6),caixa([326,702,-35.5],[10,8,7],.6)),36);
+  add('c_ecm__suporte','preto_fosco',J(caixa([489,691,-54],[7,13,44],.8),caixa([385,687,-54],[6,9,44],.8),caixa([376,704,-39],[12,12,13],.6),caixa([326,702,-35.5],[10,8,7],.6)),36);
+  /* compartimento da bateria: uma peça de plástico só, que leva a bateria numa prateleira e o módulo, os fusíveis e os relés na parede de trás (forma do manual de 2025, p. 3-11, sem a caixinha do EVAP, que esta moto não tem; medidas tiradas das peças que ela segura) */
+  {const l=[[495,707],[490,600],[478,585],[470,580],[438,580],[432,564],[374,564],[352,581],[318,604],[288,625],[268,642],[268,664],[272,683],[282,690],[288,711],[320,712.5],[410,712.5],[440,707]],b=[[352,581],[318,604],[288,625],[268,642],[268,664],[272,683]];
+    add('f_compartimento_bateria','preto_fosco',J(placa(l,-31.8,-30.5,{ch:.3}),
+      /* aba da borda */...b.slice(1).map((q,i)=>{const a=b[i],c=mix2(a,q),L=Math.hypot(q[0]-a[0],q[1]-a[1]);return caixa([0,0,0],[L+2,2.2,7],.5).move(leva([...c,-34.5],eixos([q[0]-a[0],q[1]-a[1],0],Yc)))}),
+      /* prateleira, com a beirada da frente do lado de fora */caixa([424.5,565.3,-76.8],[106,2.4,81.6],.6),caixa([403,565.3,-33.5],[56,2.4,7],.4),caixa([424.5,571,-116.5],[106,14,2.2],.6),caixa([476.8,584,-75],[2,40,84],.6),
+      /* nervuras */...[384,418,456].map(x=>caixa([x,562.5,-77],[2,4,78],.4)),caixa([400,634,-32.6],[3,110,2.6],.4),caixa([440,634,-32.6],[3,110,2.6],.4)),36);
+    add('f_compartimento_bateria__parafusos','zinco',J(...[[487,640],[276,670],[470,704]].map(([x,y])=>torno([x,y,-31.8],[0,0,-1],[[0,-1],[3,-1],[3,0],[7,0],[7,1.4],[5,1.8],[5,5.4],[0,5.4]],18))),36)}
   add('c_rele_partida__suporte','preto_fosco',caixa([334,650,-37.5],[24,14,10],.8),36);add('c_rele_setas__suporte','preto_fosco',J(caixa([305,676,-34],[34,12,3],.6),caixa([294,676,-37],[12,10,4],.6)),36);
   /* caixa com os dois fusíveis de 10 A, atrás do módulo; a tomada de diagnóstico logo atrás dela */
   add('c_fusivel_secundario__caixa','preto_fosco',J(caixa([366,704,-54],[40,22,18],2),caixa([366,704,-64],[34,18,4],1.2),caixa([341,695,-46],[14,3,14],.6)),36);
@@ -39,11 +47,11 @@ export function eletrica160_2015(){
   add('c_dlc','vermelho',J(caixa([326,706,-48],[20,18,20],2.5),caixa([314,706,-48],[8,14,15],2)),36);con('con_dlc',[342,706,-46],[-1,0,0],{L:8,h:[350,722,-46]});ch.liga('con_dlc.h','A2');
   rele('rele_setas',[294,674,-52],Yc,Xc,[28,22,28]);con('con_rele_setas',[294,650,-52],Yc,{cima:Xc,L:14,h:[294,630,-52]});
   {const R=regulador('regulador_retificador',[232,706,-52],[0,0,-1],Yc);add('c_regulador_retificador__suporte','preto',J(caixa([232,722,-34],[92,62,2.4],.6),...LD.map(s=>cil([232+38*s,706,-34],[232+38*s,706,-49],6,14))),36);con('con_regulador',R([-4,-38,16]),Yc,{cima:Zc,h:[250,642,-53]})}
-  ch.no('KR',[270,650,-60]);ch.liga('con_regulador.h','KR',[[256,634,-55],[264,638,-57]]);ch.liga('con_rele_setas.h','KR',[[282,628,-56]]);ch.liga('KR','A3',[[262,684,-62],[276,708,-62],[298,730,-60],[298,750,-57],[278,768,-54]]);
+  ch.no('KR',[270,650,-60]);ch.liga('con_regulador.h','KR',[[256,634,-55],[264,638,-57]]);ch.liga('con_rele_setas.h','KR',[[282,628,-56]]);ch.liga('KR','A3',[[262,684,-62],[274,708,-66],[292,722,-73],[298,738,-75],[296,754,-72],[284,768,-62]]);
   /* cabos grossos: o do motor de partida sobe e segue junto do tronco; o negativo desce na frente da bateria */
   const grosso=(a,b,via)=>{ch.no(a,via[0]).no(b,via[via.length-1]).liga(a,b,via.slice(1,-1))},bm=B(1),bn=B(-1);
   grosso('G1','G2',[soma(bm,[-8,-1,-1]),[356,644,-98],[349,616,-76],[340,596,-70],rp([-42,4,10])]);pn('bateria.mais',bm,'G1');pn('rele_partida.bateria',rp([-31,4,10]),'G2');
-  grosso('G3','G4',[rp([-42,4,-10]),[326,592,-58],[312,602,-72],[308,650,-76],[308,700,-67],[318,742,-56],[350,750,-50],[400,732,-52],[480,724,-54],[520,723,-58],[545,738,-60],[560,756,-62],[590,777,-66],[612,768,-70],[622,740,-84],[624,690,-86],[620,620,-78],[626,580,-56],[642,545,-24]]);pn('rele_partida.motor',rp([-31,4,-10]),'G3');pn('motor_partida.mais',[663.5,523,-10],'G4');add('c_motor_partida__terminal','metal',J(torno([669,508,-10],uni([-.35,1,0]),[[7,0],[7,5],[3,5],[3,16],[0,16]],18)));
+  grosso('G3','G4',[rp([-42,4,-10]),[326,592,-58],[312,602,-72],[308,650,-76],[306,700,-75],[311,734,-76],[322,752,-66],[350,752,-51],[400,732,-52],[480,724,-54],[520,723,-58],[545,738,-60],[560,756,-62],[590,777,-66],[612,768,-70],[622,740,-84],[624,690,-86],[620,620,-78],[626,580,-56],[642,545,-24]]);pn('rele_partida.motor',rp([-31,4,-10]),'G3');pn('motor_partida.mais',[663.5,523,-10],'G4');add('c_motor_partida__terminal','metal',J(torno([669,508,-10],uni([-.35,1,0]),[[7,0],[7,5],[3,5],[3,16],[0,16]],18)));
   grosso('G5','G6',[soma(bn,[8,-1,-1]),[476,652,-110],[482,606,-104],[488,562,-84],[530,546,-36],[600,556,-14],[650,552,20],[686,540,44]]);pn('bateria.menos',bn,'G5');
   {const f=terra('terra_motor',[700,500,52],Zc,Yc,1,[.5],placa([[688,488],[712,488],[712,512],[688,512]],46,51,{ch:2}));pn('terra_motor.cabo',f(0),'G6',[f(0,10)])}
   /* ================= Debaixo do tanque (p. 22-9, 22-10 e 22-24) ================= */
@@ -88,10 +96,10 @@ export function eletrica160_2015(){
   nos({P0:[1062,916,-50],P1:[1062,912,48]});tronco('P0','P1');for(const k of ['con_guidao_dir','con_seta_diant_dir'])tronco(k+'.c','P0');
   /* painel digital, com o conector de 16 vias nas costas, no lado direito */
   pega('r_painel','painel','preto_fosco');pega('r_visor_painel','painel__visor','visor');pega('r_painel_botoes','painel__botoes','borracha');
-  {const f=leva([1023,1094,0],eixos(uni([-.66,.75,0]),[.75,.66,0]));con('con_painel',f([-46,0,34]),[-.66,.75,0],{cima:[.75,.66,0],filas:[8,8],passo:3.6,L:22,mat:'cinza',h:f([-74,-6,28])});ch.liga('con_painel.h','S1',[[1082,1022,8]])}
-  /* chave, no centro */
-  {const d=uni([.4,-.92,0]),f=leva([1006,1036,0],eixos(d,Zc));add('c_interruptor_ignicao','preto_fosco',torno(f([0,0,0]),d,[[0,0],[16,0],[16,24],[13,26],[13,38],[0,38]],28),36);pega('r_chave_corpo','interruptor_ignicao__capa','preto_fosco');pega('r_chave_miolo','interruptor_ignicao__miolo','zinco');pega('r_chave','interruptor_ignicao__chave','zinco');
-    ch.no('CH',[1040,1010,24]);ch.liga('CH','con_ignicao.c');[['bat1',4,4],['vo1',4,-4],['bat2',-4,4],['vo2',-4,-4]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,f([26+u,14,s]),'CH',[f([26+u,22,s+2])]))}
+  {const f=leva([1065,1066,0],eixos(uni([-.622,.783,0]),[.783,.622,0]));con('con_painel',f([-46,0,34]),[-.622,.783,0],{cima:[.783,.622,0],filas:[8,8],passo:3.6,L:22,mat:'cinza',h:f([-74,-6,28])});ch.liga('con_painel.h','S1',[[1082,1022,8]])}
+  /* chave, 24 mm à direita do meio, no recorte de baixo do painel */
+  {const d=uni([.4,-.92,0]),f=leva([1003.3,1042.4,24],eixos(d,Zc));add('c_interruptor_ignicao','preto_fosco',torno(f([0,0,0]),d,[[0,0],[13.8,0],[13.8,24],[11.2,26],[11.2,38],[0,38]],28),36);pega('r_chave_corpo','interruptor_ignicao__capa','preto_fosco');pega('r_chave_miolo','interruptor_ignicao__miolo','zinco');pega('r_chave','interruptor_ignicao__chave','zinco');
+    ch.no('CH',[1050,998,26]);ch.liga('CH','con_ignicao.c');[['bat1',4,4],['vo1',4,-4],['bat2',-4,4],['vo2',-4,-4]].forEach(([n,u,s])=>pn('interruptor_ignicao.'+n,f([26+u,14,s]),'CH',[f([26+u,22,s+2])]))}
   /* sobe de cada lado e vai por baixo do guidão até os punhos */
   for(const s of LD){const l=s>0?'D':'E',z=p=>[p[0],p[1],p[2]*s];nos({['H1'+l]:z([1064,976,102]),['H2'+l]:z([1040,1010,126]),['H3'+l]:z([885,1094,186]),['H4'+l]:z([846,1086,226])});
     ch.liga('H2'+l,'H3'+l,[[1006,1028,136],[976,1048,140],[946,1064,146],[920,1077,156],[902,1086,168]].map(z));tronco('H1'+l,'H2'+l);tronco('H3'+l,'H4'+l)}
