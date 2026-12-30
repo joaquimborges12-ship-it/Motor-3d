@@ -60,7 +60,7 @@ const casca={...A.casca};for(const n of nC)if(/^r_motor_/.test(n)&&!casca[n]){co
 const donos=new Set(pecas.flatMap(p=>Object.keys(p.malhas)));for(const n of [...nC,...nF])if(!donos.has(n)&&!casca[n]&&!A.semDono.includes(n)&&!A.saem.test(n))falta.push('ninguém é dono de '+n);
 for(const p of pecas){for(const k of ['texto','nome','outros'])if(/CBS|combinad|2018|2019|202\d|LED|N\.m/.test(p[k]||''))falta.push('conferir '+p.id+': '+p[k]);delete p.caminho0}
 /* quem prende o quê, para o Desmontar */
-for(const [s,l] of Object.entries(A.prende))for(const [a,b] of Object.entries(l)){const p=pecas.find(p=>p.id===s+'/'+a),q=b.split(' ').map(x=>s+'/'+x);for(const id of [s+'/'+a,...q])if(!pecas.some(p=>p.id===id))falta.push('prende: não há '+id);if(p)p.prende=q}
+for(const [s,l] of Object.entries(A.prende))for(const [a,b] of Object.entries(l)){const p=pecas.find(p=>p.id===s+'/'+a),q=b.split(' ').map(x=>x.includes('/')?x:s+'/'+x);for(const id of [s+'/'+a,...q])if(!pecas.some(p=>p.id===id))falta.push('prende: não há '+id);if(p)p.prende=q}
 const ordem=A.sistemas.map(s=>sis[s.id]);
 writeFileSync('completa/bros160-2015/pecas.js','window.COMPLETA='+JSON.stringify({moto:'bros160-2015',nome:'Bros 160',anos:'2015 a 2017',versao:'ESDD',cor:A.cor,freio:FREIO,simples:A.simples,pintar:A.pintar,escondeComMotor:A.escondeComMotor,repetidas:A.repetidas,encaixe:A.encaixe,saem:A.saem.source,rabichos:Object.fromEntries(A.rabichos.map(r=>['e_rabo_'+r[0],r[4].replace('MOTOR:','m_')])),soEletrica:[...nE].filter(n=>A.soEletrica.test(n)).map(n=>'e_'+n),casca,sistemas:ordem,pecas})+';\n');
 console.log(ordem.map(s=>s.nome+' '+s.grupos.reduce((a,g)=>a+g.pecas.length,0)).join(', '));console.log(falta.join('\n'));

@@ -5,7 +5,7 @@ cor:'vermelha',
 /* malhas simples das Carenagens que saem quando chega o 3D detalhado dos freios */
 simples:['r_rebites_disco','r_pinos_pinca','r_capa_manete_d','r_rolamento_coluna','r_rolamento_coluna2'],
 /* de 2015 a 2017 o chassi é cinza chumbo */
-pintar:[{malhas:['r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
+pintar:[{malhas:['q_orelha_quadro','r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
 /* os links para Freios e rodas e Elétrica só entram quando esta moto estiver no ar lá (em motos.js, sem previa) */
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
@@ -23,9 +23,9 @@ grupos:{
   'Pedaleiras, pedais e cavalete':['chassi'],'Escapamento':['chassi'],'Chassi':['chassi'],
   ...Object.fromEntries(['guidao','fixador_guidao','manopla','manete_embreagem','suporte_manete','interruptor_d','interruptor_e','cabo_acelerador_a','cabo_acelerador_b','cabo_embreagem','retrovisor','painel_instrumentos','chave_ignicao'].map(k=>[k,['direcao','Guidão e comandos',GUIDAO]])),
   pisca_dianteiro:['carenagens','Frente'],capa_polia:['motor','Alimentação'],
-  ...Object.fromEntries(['caixa_filtro','suporte_filtro','elemento_filtro','paraf_elemento_filtro','tampa_filtro_ar','paraf_tampa_filtro','entrada_filtro','mangueira_filtro','abracadeira_filtro','dreno_filtro'].map(k=>[k,['motor','Filtro de ar']]))},
+  ...Object.fromEntries(['caixa_filtro','suporte_filtro','paraf_caixa_filtro','paraf_quadro_filtro','elemento_filtro','moldura_filtro','paraf_elemento_filtro','tampa_filtro_ar','paraf_tampa_filtro','entrada_filtro','mangueira_filtro','abracadeira_filtro','dreno_filtro'].map(k=>[k,['motor','Filtro de ar']]))},
 /* malhas soltas das Carenagens que vão com uma peça */
-junto:{painel_instrumentos:['r_abas_painel','r_tampas_painel','r_fundo_painel'],chassi:['r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],pedal_cambio:['r_eixo_cambio'],paralama_traseiro:['placa']},
+junto:{painel_instrumentos:['r_abas_painel','r_tampas_painel','r_fundo_painel'],chassi:['q_orelha_quadro','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],pedal_cambio:['r_eixo_cambio'],paralama_traseiro:['placa']},
 /* peças de dois lados que se vendem por unidade: viram duas, com _d e _e no fim do id. O valor é o nome no singular, ou 1 para manter */
 porLado:{'carenagens/aba':1,'carenagens/aba_inferior':1,'carenagens/tampa_lateral':1,'carenagens/alca':1,'carenagens/pisca_dianteiro':1,'carenagens/pisca_traseiro':'Pisca traseiro',
   'direcao/manopla':1,'direcao/retrovisor':1,
@@ -36,15 +36,18 @@ porLado:{'carenagens/aba':1,'carenagens/aba_inferior':1,'carenagens/tampa_latera
 separadas:{tanque:['tampa_tanque','tampa_tanque_meio','paraf_bocal']},
 novas:[
   /* caixa do filtro de ar: filtro.mjs. fora: não sai junto com o motor */
-  {id:'elemento_filtro',nome:'Filtro de ar',outros:'elemento do filtro, refil',texto:'Papel sanfonado que segura a poeira antes de o ar entrar no motor. Filtro sujo prende o ar, e a moto gasta mais e perde força. Fica embaixo do banco e da tampa da caixa.',malhas:['q_papel','q_moldura','q_moldura_orelhas','q_vedacao'],sai:[0,.17,0],codigo:'17211-KWG-B00',fora:1},
-  {id:'paraf_elemento_filtro',nome:'Parafusos do filtro de ar',texto:'São quatro. Prendem a moldura do filtro no suporte.',malhas:['q_paraf_elemento'],sai:[0,.21,0],fora:1},
-  {id:'tampa_filtro_ar',nome:'Tampa da caixa do filtro',outros:'tampa do filtro de ar',texto:'Fecha a caixa por cima. Para trocar o filtro, tire o banco e solte os quatro parafusos dela.',malhas:['q_tampa'],sai:[0,.3,0],codigo:'17225-KRE-900',fora:1},
-  {id:'paraf_tampa_filtro',nome:'Parafusos da tampa do filtro',texto:'São quatro. Prendem a tampa na caixa.',malhas:['q_paraf_tampa'],sai:[0,.38,0],fora:1},
-  {id:'entrada_filtro',nome:'Entrada de ar da caixa',outros:'duto de entrada, bocal duplo',texto:'Dois tubos lado a lado, virados para trás. É por eles que o ar entra na caixa.',malhas:['q_entrada'],sai:[-.16,.32,0],codigo:'17240-KRE-B00',fora:1},
-  {id:'suporte_filtro',nome:'Parte de cima da caixa',outros:'suporte do filtro de ar, bandeja',texto:'O filtro assenta nela. Atrás, tem uma bandeja embaixo do banco.',malhas:['q_suporte','q_tela'],sai:[0,.08,0],fora:1},
+  {id:'elemento_filtro',nome:'Filtro de ar',outros:'elemento do filtro, refil',texto:'Papel sanfonado que segura a poeira antes de o ar entrar no motor. Filtro sujo prende o ar, e a moto gasta mais e perde força. Fica embaixo do banco e da tampa da caixa.',malhas:['q_papel','q_vedacao'],sai:[0,.13,0],codigo:'17211-KWG-B00',fora:1},
+  {id:'moldura_filtro',nome:'Moldura do filtro',outros:'quadro do filtro de ar',texto:'Segura o filtro no lugar. Não vem junto com o filtro novo: guarde a sua.',malhas:['q_moldura','q_moldura_orelhas'],sai:[0,.18,0],fora:1},
+  {id:'paraf_elemento_filtro',nome:'Parafusos do filtro de ar',texto:'São quatro. Prendem a moldura do filtro na parte de cima da caixa.',malhas:['q_paraf_elemento'],sai:[0,.23,0],fora:1},
+  {id:'tampa_filtro_ar',nome:'Tampa da caixa do filtro',outros:'tampa do filtro de ar',texto:'Fecha a caixa por cima. Para trocar o filtro, tire as tampas laterais e o banco, e solte os quatro parafusos dela.',malhas:['q_tampa'],sai:[0,.33,0],codigo:'17225-KRE-900',fora:1},
+  {id:'paraf_tampa_filtro',nome:'Parafusos da tampa do filtro',texto:'São quatro. Prendem a tampa na caixa.',malhas:['q_paraf_tampa'],sai:[0,.41,0],fora:1},
+  {id:'entrada_filtro',nome:'Entrada de ar da caixa',outros:'duto de entrada, bocal duplo',texto:'Dois tubos lado a lado, virados para trás. É por eles que o ar entra na caixa. Fica presa na tampa.',malhas:['q_entrada'],sai:[-.14,.36,0],codigo:'17240-KRE-B00',fora:1},
+  {id:'suporte_filtro',nome:'Parte de cima da caixa',outros:'suporte do filtro de ar, bandeja',texto:'O filtro assenta nela. Atrás, tem uma bandeja embaixo do banco.',malhas:['q_suporte','q_tela'],sai:[0,.05,0],fora:1},
+  {id:'paraf_caixa_filtro',nome:'Parafusos da caixa do filtro',texto:'São cinco. Juntam a parte de cima da caixa com a de baixo.',malhas:['q_paraf_caixa'],sai:[0,.09,0],fora:1},
+  {id:'paraf_quadro_filtro',nome:'Parafuso da caixa no quadro',texto:'Prende a caixa do filtro no quadro, do lado esquerdo.',malhas:['q_paraf_quadro'],sai:[0,.12,-.05],fora:1},
   {id:'caixa_filtro',nome:'Caixa do filtro de ar',outros:'caixa de ar, parte de baixo',texto:'Guarda o ar já limpo, que vai para o motor pela mangueira. Trinca ou encaixe solto deixa entrar poeira.',malhas:['q_caixa'],sai:[0,-.04,0],fora:1},
   {id:'mangueira_filtro',nome:'Mangueira do filtro de ar',outros:'mangote, duto de ar',texto:'Leva o ar limpo da caixa até o corpo do acelerador. Rasgada ou solta, deixa entrar poeira no motor.',malhas:['q_mangueira','q_ressonador'],sai:[.02,-.14,.08],fora:1},
-  {id:'abracadeira_filtro',nome:'Abraçadeiras da mangueira do filtro',texto:'Uma aperta a mangueira na caixa e a outra no corpo do acelerador.',malhas:['q_abracadeiras'],sai:[.02,-.2,.12],fora:1},
+  {id:'abracadeira_filtro',nome:'Abraçadeira da mangueira do filtro',texto:'Aperta a mangueira no corpo do acelerador.',malhas:['q_abracadeiras'],sai:[.02,-.2,.12],fora:1},
   {id:'dreno_filtro',nome:'Dreno da caixa do filtro',outros:'mangueirinha da caixa',texto:'Junta a água e o óleo que entram na caixa. Tire o tampão para esvaziar.',malhas:['q_dreno','q_dreno_presilha'],sai:[-.03,-.14,0],fora:1},
   {id:'tampa_tanque',grupo:'Tanque e banco',nome:'Tampa do tanque',outros:'tampa de combustível, bocal',texto:'Fecha a boca do tanque e abre com a chave da moto. É uma peça separada do tanque.',malhas:['tampa_tanque','tampa_tanque_meio'],sai:[0,.34,0]},
   {id:'paraf_bocal',grupo:'Tanque e banco',nome:'Parafusos da tampa do tanque',texto:'Prendem o aro da tampa no tanque.',malhas:['paraf_bocal'],sai:[0,.44,0]},
@@ -54,13 +57,13 @@ novas:[
   {id:'capa_polia',grupo:'x',nome:'Capa da polia do acelerador',texto:'Capa de plástico que cobre a ponta dos cabos, do lado direito.',malhas:['r_capa_polia','r_paraf_capa_polia'],junto:'tb_corpo',sai:[0,0,.09]}],
 /* Desmontar: o que prende, e a peça (ou as peças) que ele prende. Sai junto com ela */
 prende:{
-  motor:{"paraf_elemento_filtro":"elemento_filtro","paraf_tampa_filtro":"tampa_filtro_ar","abracadeira_filtro":"mangueira_filtro","parafuso_tampa":"tampa_cabecote","parafuso_tampa_lat":"tampa_lateral","trava_eixo_adm":"eixo_bal_adm","porca_reg_adm":"regulagem_adm","porca_cab1":"cabecote","arruela_cab1":"cabecote","parafuso_lat1":"cabecote","trava_pino1":"pino","paraf_tampa_pinhao":"tampa_pinhao","parafusos_carcaca":"carcaca_dir carcaca_esq","parafuso_carcaca_dir":"carcaca_dir carcaca_esq","parafuso_tampa_bomba":"tampa_corpo_bomba","parafusos_montagem_bomba":"bomba_oleo","porca_filtro":"rotor_filtro","porca_embreagem":"cubo_embreagem","paraf_livre":"roda_livre","porca_rotor":"rotor","paraf_estator":"estator"},
+  motor:{"paraf_elemento_filtro":"moldura_filtro","moldura_filtro":"elemento_filtro","paraf_tampa_filtro":"tampa_filtro_ar","entrada_filtro":"tampa_filtro_ar","paraf_caixa_filtro":"suporte_filtro caixa_filtro","paraf_quadro_filtro":"suporte_filtro","abracadeira_filtro":"mangueira_filtro","parafuso_tampa":"tampa_cabecote","parafuso_tampa_lat":"tampa_lateral","trava_eixo_adm":"eixo_bal_adm","porca_reg_adm":"regulagem_adm","porca_cab1":"cabecote","arruela_cab1":"cabecote","parafuso_lat1":"cabecote","trava_pino1":"pino","paraf_tampa_pinhao":"tampa_pinhao","parafusos_carcaca":"carcaca_dir carcaca_esq","parafuso_carcaca_dir":"carcaca_dir carcaca_esq","parafuso_tampa_bomba":"tampa_corpo_bomba","parafusos_montagem_bomba":"bomba_oleo","porca_filtro":"rotor_filtro","porca_embreagem":"cubo_embreagem","paraf_livre":"roda_livre","porca_rotor":"rotor","paraf_estator":"estator","porca_balanceiro":"eng_movida","porca_bal_esq":"contrapeso_b","parafuso_limitador":"rol_cam1","trava_varao_a":"varao_a"},
   carenagens:{"paraf_bocal":"tampa_tanque","tampa_tanque":"tanque"},
   chassi:{"paraf_cavalete":"cavalete","porcas_escape":"tubo_escape","abracadeira_escape":"silencioso","paraf_motor_cabecote":"placa_cabecote_d placa_cabecote_e","paraf_motor_frente":"placa_motor_frente_d placa_motor_frente_e","paraf_motor_tras":"placa_motor_tras_d placa_motor_tras_e"},
-  freios:{"d_paraf_disco":"d_disco","d_paraf_pinca":"d_suporte_pinca","d_paraf_oco":"d_flexivel","d_arruela_oco":"d_flexivel","d_paraf_oco_mestre":"d_flexivel","t_paraf_disco":"t_disco","t_paraf_oco_pinca":"t_flexivel","t_paraf_oco":"t_flexivel","t_paraf_mestre":"t_mestre"},
-  relacao:{"paraf_placa":"placa_pinhao","placa_pinhao":"pinhao","paraf_coroa":"coroa","emenda":"corrente"},
+  freios:{"d_paraf_disco":"d_disco","d_paraf_pinca":"d_suporte_pinca d_pinca","d_trava_mestre":"d_embolo_mestre","d_disco":"rodas/d_cubo","t_disco":"rodas/t_cubo","d_paraf_oco":"d_flexivel","d_arruela_oco":"d_flexivel","d_paraf_oco_mestre":"d_flexivel","t_paraf_disco":"t_disco","t_paraf_oco_pinca":"t_flexivel","t_paraf_oco":"t_flexivel","t_paraf_mestre":"t_mestre"},
+  relacao:{"paraf_placa":"placa_pinhao","placa_pinhao":"pinhao","paraf_coroa":"coroa","coroa":"rodas/t_cubo","emenda":"corrente"},
   direcao:{"porca":"mesa_cima","bujao":"mesa_cima"},
-  suspensao:{"t_paraf_cima":"t_amortecedor","t_paraf_baixo":"t_amortecedor","t_porca_balanca":"t_eixo_balanca"},
+  suspensao:{"t_paraf_cima":"t_amortecedor","t_paraf_baixo":"t_amortecedor","t_porca_balanca":"t_eixo_balanca","d_paraf_fundo_d":"d_tubo_d","d_paraf_fundo_e":"d_tubo_e"},
   rodas:{"d_porca":"d_eixo","t_porca":"t_eixo"},},
 partes:{freio_dianteiro:['freios','Freio dianteiro','d_'],freio_traseiro:['freios','Freio traseiro','t_'],relacao:['relacao','Relação'],direcao:['direcao','Mesas e rolamentos'],suspensao_dianteira:['suspensao','Bengalas','d_'],suspensao_traseira:['suspensao','Balança e amortecedor','t_'],roda_dianteira:['rodas','Roda dianteira','d_'],roda_traseira:['rodas','Roda traseira','t_']},
 mangueiras:{'freios/d_flexivel':['freios/d_mestre','freios/d_pinca'],'freios/t_flexivel':['freios/t_mestre','freios/t_pinca'],'freios/t_mangueira_reservatorio':['freios/t_reservatorio','freios/t_mestre']},
