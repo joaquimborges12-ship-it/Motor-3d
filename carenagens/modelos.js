@@ -14,7 +14,7 @@ const P={
  rabeta:{grupo:'Traseira',nome:'Rabeta',outros:'carenagem traseira',cor:1,malhas:['rabeta'],texto:'Peça única: a parte de cima, atrás do banco, e os dois braços pintados que descem embaixo das alças.'},
  coxim:{grupo:'Traseira',nome:'Borracha da rabeta',outros:'coxim do bagageiro',par:1,malhas:['coxim'],texto:'Apoios de borracha em cima da rabeta, um de cada lado.'},
  alca:{grupo:'Traseira',nome:'Alça traseira',outros:'alça do garupa, pega-mão',par:1,malhas:['alca'],texto:'Alça para o garupa segurar, uma de cada lado, aparafusada no quadro.'},
- tampa_lanterna:{grupo:'Traseira',nome:'Tampa de manutenção da lanterna',outros:'tampa de baixo da rabeta',cor:1,malhas:['tampa_lanterna'],texto:'Fica por baixo da rabeta. Sai para trocar a lâmpada da lanterna.'},
+ tampa_lanterna:{grupo:'Traseira',nome:'Tampa de manutenção da lanterna',outros:'tampa de baixo da rabeta',cor:1,malhas:['tampa_lanterna','r_calco_lanterna'],texto:'Fica por baixo da rabeta. Sai para trocar a lâmpada da lanterna.'},
  lanterna:{grupo:'Traseira',nome:'Lanterna traseira',outros:'luz de freio',malhas:['lanterna_lente','lanterna_fundo'],texto:'Lanterna em forma de V, encaixada entre a rabeta e o para-lama traseiro.'},
  paralama_traseiro:{grupo:'Traseira',nome:'Para-lama traseiro',outros:'suporte da placa',malhas:['paralama_traseiro'],texto:'Contorna a lanterna e segura a placa, a luz da placa e o refletor.'},
  tanque:{grupo:'Tanque e banco',nome:'Tanque de combustível',outros:'',cor:1,malhas:['tanque','tampa_tanque','tampa_tanque_meio','paraf_bocal'],texto:'Tanque de 12 litros. É de aço, fica por baixo das abas.'},

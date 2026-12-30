@@ -83,5 +83,7 @@ poe('luz_placa','cristal',new Malha().junta(caixa(p3(88.5,275.4,0),[17,4,38],1.5
 poe('refletor','lente_vermelha',new Malha().junta(caixa(p3(99.5,290,0),[5,30,66],2)));
 poe('placa','placa_moto',new Malha().junta(tronco(p3(86,307.5,0),p3(50.5,374,0),92,92,1.2,1.2)));
 /* Tampa de manutenção da lanterna, pintada, por baixo da rabeta: a foto de trás de 2018 mostra a pintura, que só se vê de baixo. Acompanha a calha do para-lama 6 mm mais baixa e fica escondida de lado, por dentro das laterais pretas */
-poe('tampa_lanterna','rabeta',new Malha().junta(calha(p3,[170,213],curva([[170,251.8],[190,257],[213,264.2]]),curva([[170,72],[200,75],[213,72]]),curva([[170,3],[213,4.5]]),4)).junta(...[[179,254],[205,261.7]].map(([u,v])=>caixa(soma(p3(u,v,0),[0,4,0]),[16,10,12],1.5))));/* os dois calços encostam no para-lama */
+poe('tampa_lanterna','rabeta',new Malha().junta(calha(p3,[170,213],curva([[170,251.8],[190,257],[213,264.2]]),curva([[170,72],[200,75],[213,72]]),curva([[170,3],[213,4.5]]),4)));
+/* dois calços pretos encostam a tampa no para-lama */
+poe('r_calco_lanterna','preto_fosco',new Malha().junta(...[[179,254],[205,261.7]].map(([u,v])=>caixa(soma(p3(u,v,0),[0,4,0]),[16,10,12],1.5))));
 }
