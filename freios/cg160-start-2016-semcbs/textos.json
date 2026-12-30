@@ -1,0 +1,330 @@
+{
+ "versao": "Se tiver disco na frente, é kit adaptado",
+ "versao_em": [],
+ "seguranca": "Depois de mexer no freio, regule a folga, gire a roda para ver se ela roda livre e teste antes de sair.",
+ "nota": "Valor do manual de 2018. Confira o do ano da moto.",
+ "nota_se": "Valor do manual de 201[89]",
+ "confirmar": "confirmar o freio da frente: a original tem tambor",
+ "anos_codigos": "2016 e 2017",
+ "dos_codigos": "Código Honda visto em lojas de peças em dezembro de 2026, para motos de 2016 e 2017. Confira no balcão pelo chassi.",
+ "pecas": {
+  "relacao": {
+   "corrente": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "dado": "428",
+    "texto": "Leva a força do motor para a roda. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
+   },
+   "coroa": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Presa no suporte da coroa, e não direto na roda. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
+   },
+   "pinhao": {
+    "jogo": "kit-relacao",
+    "venda": "Kit de relação (corrente, coroa e pinhão)",
+    "texto": "Gira no eixo do câmbio e puxa a corrente. No balcão vai o kit: corrente, coroa e pinhão, sempre os três juntos."
+   },
+   "trava-pinhao": {
+    "texto": "Encaixa no eixo estriado e não deixa o pinhão sair. Dois parafusos prendem a trava no pinhão."
+   }
+  },
+  "direcao": {
+   "porca": {
+    "texto": "Prende a mesa superior na coluna, com uma arruela embaixo."
+   },
+   "pista-coluna-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Gira junto com a coluna, apoiada nas esferas. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "esferas-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "São soltas, sem gaiola: cuidado para não perder nenhuma. Levam graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "pista-quadro-cima": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "pista-quadro-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Fica presa na boca de baixo do tubo do quadro e não gira. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "esferas-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "São soltas e aguentam o peso da frente e as pancadas da roda. Levam graxa. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   },
+   "pista-coluna-baixo": {
+    "jogo": "caixa-de-direcao",
+    "venda": "Caixa de direção (jogo de pistas e esferas)",
+    "texto": "Entra prensada na coluna e gira com ela. No balcão vai o jogo, a caixa de direção: pistas e esferas de cima e de baixo."
+   }
+  },
+  "suspensao-traseira": {
+   "amortecedor": {
+    "dado": "",
+    "texto": "É vendido montado, com a mola. Aqui um está aberto só para você ver por dentro, e o outro aparece em transparente. Se vazar óleo ou a traseira ficar balançando, troque os dois."
+   },
+   "parafusos-amortecedor": {
+    "nome": "Parafusos do amortecedor",
+    "texto": "O de cima prende o amortecedor no quadro. A porca de baixo prende na balança.",
+    "aperto": "34 N·m em cima e embaixo"
+   }
+  },
+  "suspensao-dianteira": {
+   "haste": {
+    "texto": "Fica presa no fundo da canela. O óleo passa pelos furos dela e freia o sobe e desce da mola. A mola pequena amortece quando a bengala abre toda."
+   },
+   "retentor": {
+    "jogo": "retentores",
+    "venda": "Jogo de retentores das bengalas",
+    "texto": "Segura o óleo dentro da bengala. Óleo escorrendo no tubo é sinal de retentor vazando. Um anel trava segura ele no lugar. No balcão vai o jogo, com o guarda-pó."
+   },
+   "guarda-po": {
+    "jogo": "retentores",
+    "venda": "Jogo de retentores das bengalas",
+    "texto": "Não deixa a poeira chegar no retentor da bengala. No balcão vai o jogo, com o retentor."
+   }
+  },
+  "freio-traseiro": {
+   "tambor": {
+    "dado": "130 mm por dentro"
+   },
+   "pedal": {
+    "dado": "folga 20 a 30 mm"
+   }
+  },
+  "roda-dianteira": {
+   "porca": {
+    "dado": ""
+   }
+  },
+  "roda-traseira": {
+   "porca": {
+    "dado": ""
+   }
+  },
+  "freio-dianteiro": {
+   "manete": {
+    "dado": "folga 10 a 20 mm"
+   },
+   "tambor": {
+    "dado": "130 mm por dentro"
+   },
+   "placa-indicadora": {
+    "nome": "Placa indicadora de desgaste"
+   }
+  }
+ },
+ "funcionando": {
+  "relacao": {
+   "passos": [
+    "O motor gira o pinhão, de 15 dentes.",
+    "A corrente leva a força até a coroa, de 44 dentes.",
+    "O suporte da coroa empurra os coxins de borracha, e eles giram a roda sem tranco."
+   ]
+  },
+  "direcao": {
+   "passos": [
+    "O guidão vira a coluna, que gira dentro do tubo do quadro.",
+    "As esferas rolam entre a pista da coluna e a pista do quadro.",
+    "O guarda-pó segura a graxa dentro e a sujeira fora."
+   ]
+  },
+  "suspensao-traseira": {
+   "passos": [
+    "A roda sobe, e a balança gira no eixo dela.",
+    "A balança empurra os dois amortecedores, e as molas fecham.",
+    "O óleo dentro dos amortecedores freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "suspensao-dianteira": {
+   "passos": [
+    "A roda sobe, e as canelas correm por fora dos tubos.",
+    "As molas fecham e seguram a batida.",
+    "O óleo passa por furos pequenos e freia a volta, para a moto não ficar pulando."
+   ]
+  },
+  "freio-traseiro": {
+   "passos": [
+    "O pedal desce e puxa a vareta.",
+    "A vareta puxa o braço do freio, e o came gira.",
+    "O came abre as duas sapatas.",
+    "A lona encosta no tambor, e a roda para."
+   ],
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  },
+  "roda-dianteira": {
+   "passos": [
+    "O eixo fica parado, preso nas bengalas.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "Os raios seguram o aro no cubo.",
+    "A câmara, dentro do pneu, segura o ar."
+   ]
+  },
+  "roda-traseira": {
+   "passos": [
+    "O eixo fica parado, preso na balança.",
+    "Os rolamentos deixam a roda girar em volta dele.",
+    "A coroa empurra a roda pelos coxins de borracha.",
+    "Os raios seguram o aro no cubo.",
+    "A câmara, dentro do pneu, segura o ar."
+   ]
+  },
+  "freio-dianteiro": {
+   "passos": [
+    "O manete puxa o cabo.",
+    "O cabo puxa o braço do freio, e o came gira.",
+    "O came abre as duas sapatas, que giram no pino do outro lado.",
+    "A lona encosta no tambor, e a roda para."
+   ],
+   "aviso": "A distância entre a lona e o tambor está aumentada, para dar para ver."
+  }
+ },
+ "sinais": {
+  "freio-traseiro/Sapatas de freio": {
+   "sinal": "Lona fina"
+  },
+  "freio-traseiro/Seta do desgaste": {
+   "sinal": "Seta na marca"
+  },
+  "freio-traseiro/Tambor de freio": {
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 65,
+    "mostra": 5.5
+   }
+  },
+  "suspensao-dianteira/Bengala": {
+   "boa": [
+    "r_bujao_bengala_d",
+    "r_tubo_bengala_d",
+    "r_canela_d",
+    "r_guarda_po_d",
+    "r_trava_retentor_d",
+    "r_retentor_d",
+    "r_arruela_retentor_d",
+    "r_bucha_guia_d",
+    "r_paraf_fundo_bengala_d"
+   ],
+   "vidro": [
+    "r_canela_d",
+    "r_guarda_po_d"
+   ],
+   "olha": [
+    0.9,
+    0.16,
+    1
+   ]
+  },
+  "relacao/Coroa": {
+   "sinal": "Dente fino e torto",
+   "perto": 60
+  },
+  "relacao/Pinhão": {
+   "sinal": "Dente fino e torto"
+  },
+  "relacao/Corrente": {
+   "sinal": "Corrente frouxa",
+   "perto": 85,
+   "olha": [
+    0,
+    0,
+    -1
+   ],
+   "aponta": [
+    280,
+    254.2,
+    -62
+   ],
+   "mede": [
+    [
+     280,
+     281,
+     -62
+    ],
+    [
+     280,
+     254.2,
+     -62
+    ]
+   ],
+   "sombra": [
+    "r_corrente",
+    "r_emenda_corrente"
+   ],
+   "abaixo": 345
+  },
+  "direcao/Caixa de direção": {
+   "sinal": "Marcas das esferas",
+   "aponta": [
+    1028.2,
+    752.1,
+    21.1
+   ]
+  },
+  "direcao/Guarda-pó da direção": {
+   "sinal": "Rachado",
+   "aponta": [
+    1032.9,
+    754.1,
+    26.6
+   ]
+  },
+  "roda-dianteira/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "roda-traseira/Pneu": {
+   "sinal": "Barrinha na altura da borracha",
+   "nota": "Desenho simplificado, com a diferença aumentada para dar para ver. O vermelho é só do desenho: na moto, a barrinha é da cor da borracha.",
+   "luz": 1.9,
+   "olha": [
+    1,
+    0.3,
+    0.12
+   ]
+  },
+  "freio-dianteiro/Sapatas de freio": {
+   "sinal": "Lona fina"
+  },
+  "freio-dianteiro/Seta do desgaste": {
+   "sinal": "Seta na marca"
+  },
+  "freio-dianteiro/Tambor de freio": {
+   "sinal": "Degrau onde a lona encosta",
+   "nota": "Desenho simplificado, cortado ao meio, com a diferença aumentada para dar para ver.",
+   "degrau": {
+    "raio": 65,
+    "mostra": 5.5
+   }
+  }
+ },
+ "codigos": {
+  "relacao/corrente": "H0640-KVS-P00",
+  "relacao/coroa": "H0640-KVS-P00",
+  "relacao/pinhao": "H0640-KVS-P00",
+  "direcao/pista-coluna-cima": "H5321-KRM-900",
+  "direcao/esferas-cima": "H5321-KRM-900",
+  "direcao/pista-quadro-cima": "H5321-KRM-900",
+  "direcao/pista-quadro-baixo": "H5321-KRM-900",
+  "direcao/esferas-baixo": "H5321-KRM-900",
+  "direcao/pista-coluna-baixo": "H5321-KRM-900",
+  "freio-traseiro/sapatas": "H0643-KGA-900",
+  "freio-dianteiro/sapatas": "H0643-GBJ-K20",
+  "roda-dianteira/aro": "H4470-KRM-850",
+  "roda-traseira/aro": "H4270-KRM-860",
+  "roda-traseira/cubo": "H4260-KRM-860"
+ }
+}

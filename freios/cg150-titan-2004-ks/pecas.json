@@ -1488,7 +1488,7 @@
      "medida": "De 2004 a 2008, óleo de 141,5 ± 2,5 cm³ em cada lado, nível de 171,5 mm; curso da roda de 130 mm",
      "fonte": "Manual de serviços Honda CG 150 Titan carburada, página 1-4 e 1-9",
      "outros": "cilindro externo, copo",
-     "texto": "A parte de baixo, onde vai o eixo da roda. A pinça do freio prende na da direita, então os dois lados são diferentes."
+     "texto": "A parte de baixo, onde vai o eixo da roda. O espelho do freio encaixa num ressalto da esquerda, então os dois lados são diferentes."
     },
     {
      "id": "paraf_fundo",
@@ -3360,7 +3360,7 @@
     0.22
    ],
    "limite": "1,5 mm de sulco, no meio da banda.",
-   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "medir": "Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com 1,5 mm ou menos, troque.",
    "cliente": "A moto escorrega mais no molhado e na areia.",
    "junto": [
     "Câmara de ar"
@@ -3389,7 +3389,7 @@
     0.22
    ],
    "limite": "2,0 mm de sulco, no meio da banda.",
-   "medir": "Olhe no meio da banda, no fundo dos sulcos. Se a barrinha do indicador apareceu na altura da borracha, troque.",
+   "medir": "Meça a fundura do sulco no meio da banda, com paquímetro ou medidor de sulco. Com 2,0 mm ou menos, troque.",
    "cliente": "A moto escorrega mais no molhado e na areia.",
    "junto": [
     "Câmara de ar"
