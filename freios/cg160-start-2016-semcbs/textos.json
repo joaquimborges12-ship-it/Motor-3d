@@ -326,5 +326,6 @@
   "roda-dianteira/aro": "H4470-KRM-850",
   "roda-traseira/aro": "H4270-KRM-860",
   "roda-traseira/cubo": "H4260-KRM-860"
- }
+ },
+ "confirmar_so": "freio-dianteiro"
 }

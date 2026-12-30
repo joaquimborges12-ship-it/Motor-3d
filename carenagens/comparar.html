@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparar duas motos</title>
-<link rel="stylesheet" href="../topo.css?v=c6ee39a4"><link rel="stylesheet" href="comparar.css?v=e0258b34"><script>
+<link rel="stylesheet" href="../topo.css?v=4df48931"><link rel="stylesheet" href="comparar.css?v=e0258b34"><script>
 // Se a pessoa toca de novo no meio da passagem de uma página para outra, o navegador desiste do efeito: não é erro.
 for(const n of ['pageswap','pagereveal'])addEventListener(n,e=>{const v=e.viewTransition;if(v)for(const p of [v.ready,v.finished,v.updateCallbackDone])p.catch(()=>{})});
 window.COMPARAR=1; // carenagens.js não abre a moto sozinho nesta página
@@ -23,5 +23,5 @@ window.COMPARAR=1; // carenagens.js não abre a moto sozinho nesta página
 // Os arquivos das duas motos são os mais pesados: começam a baixar já, junto com o resto
 for(const k of ['a','b']){const id=new URLSearchParams(location.search).get(k);if(GRUPOS_BROS.some(g=>g.id===id&&g.pronta)){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=id+'.js';document.head.append(l)}}
 </script>
-<script src="biblioteca.js?v=5c8ddec6"></script><script src="adesivos.js?v=e57fe115"></script><script src="carenagens.js?v=767138b7"></script><script src="comparar3d.js?v=9d246e7d"></script>
+<script src="biblioteca.js?v=5c8ddec6"></script><script src="adesivos.js?v=e57fe115"></script><script src="carenagens.js?v=98b09496"></script><script src="comparar3d.js?v=9d246e7d"></script>
 </body></html>

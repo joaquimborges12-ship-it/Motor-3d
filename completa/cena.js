@@ -78,7 +78,7 @@ function poe(){const S=est.sis,P=pecaDe.get(est.peca);comMotor=!!tem.motor&&[...
   const doSis=S&&new Set(sisDe.get(S).grupos.flatMap(g=>g.pecas).flatMap(id=>Object.keys(pecaDe.get(id).malhas)));
   for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
     if(S){const d=doSis.has(n);cor=d&&(!P||n in P.malhas);if(!d&&(o==='e'&&soEle.has(n)||o==='m'||casca&&S==='motor'))v=false;if(P&&n in P.malhas)v=true;m.userData.doSis=d}
-    else if(o==='e')v=v&&!soEle.has(n);else if(o==='m')v=v&&comMotor&&!repetida.has(n);else if(casca&&comMotor)v=false;
+    else if(o==='e')v=v&&!soEle.has(n);else if(o==='m')v=v&&comMotor&&dono.has(n)&&!repetida.has(n);else if(casca&&comMotor)v=false;
     m.visible=v;m.userData.cor=cor;m.layers.set(cor?0:1)}
   SOLTA.value=S?(P?.9:.75):0;desloca()}
 /* Montado / Aberto: cada peça do sistema sai para o seu lado */

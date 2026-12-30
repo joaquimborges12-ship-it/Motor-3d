@@ -93,10 +93,11 @@ eletrica:[
 codigoEletrica:{bateria:'bateria',rele_partida:'rele_partida',ecm:'modulo',bobina:'bobina',regulador_retificador:'regulador',rele_setas:'rele_pisca',sensor_inclinacao:'sensor_inclinacao',interruptor_ignicao:'chave_ignicao',vela:'cachimbo_vela'},
 /* id: o que muda. null = não mostra */
 textos:{
+/* o pedal do freio e o interruptor ficam em Freios; o pedal de câmbio, em Chassi e escape */
+'chassi/pedal_freio':null,'chassi/vedador_pedal':null,'chassi/mola_freio':null,'chassi/interruptor_freio':null,'chassi/mola_interruptor':null,'motor/pedal':null,
 'chassi/chassi':{texto:'É a peça que leva o número gravado, e a troca precisa ser regularizada no Detran. Nesta moto é cinza chumbo. Em batida de frente, confira o tubo da coluna de direção.'},
 'motor/interruptor_marcha':{nome:'Interruptor de ponto morto',texto:'Avisa que a moto está em ponto morto: acende a luz do painel e libera a partida.'},
 'motor/contato_marcha':{nome:'Contato do interruptor de ponto morto'},
-'motor/pedal':{texto:'O pé esquerdo move o pedal para trocar de marcha.'},
 'motor/tb_corpo':{texto:'Controla quanto ar entra no motor quando você gira o acelerador.'},
 'motor/cachimbo':{texto:'Encaixa na vela e leva a faísca do cabo até ela. Rachado ou com água dentro, a faísca escapa e o motor falha.'},
 'motor/cabo_vela':{texto:'Leva a alta tensão da bobina de ignição até o cachimbo.'},
