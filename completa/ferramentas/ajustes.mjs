@@ -98,6 +98,7 @@ encaixe:[
 {parafusos:'r_paraf_motor_frente',placas:['r_placa_motor_frente_d','r_placa_motor_frente_e'],furos:[[.1485,.452,.1484,.4417,-.0125,.0125],[.2085,.458,.2084,.4477],[.219,.497,.2189,.4867]]},
 {parafusos:'r_paraf_motor_baixo',placas:[],furos:[[.1205,.352,-.111,.3258]]},
 {parafusos:'r_paraf_motor_tras',placas:['r_placa_motor_tras_d','r_placa_motor_tras_e'],furos:[[-.122,.494,-.097,.482,.0478,-.0478],[-.152,.516,-.152,.516]]}],
+dobraEstimada:['chassi/placa_cabecote','chassi/placa_motor_tras'],
 /* nomes que sozinhos, na busca, não diriam de onde é a peça */
 nomes:{
 "suspensao/d_mola":"Mola da bengala",
