@@ -62,7 +62,7 @@ export function abreKit(dados,ladoPeca=[]){
   const inclinacao=(c,d,u)=>{const e=eixos(d,u),f=leva(c,e);/* d: para onde ele olha; u: cima */
     add('c_sensor_inclinacao','preto_fosco',J(caixa([0,0,0],[18,30,26],2).move(f),caixa([0,18,0],[13,12,17],1.4).move(f),...LD.map(s=>torno(f([-7,2,22*s]),e[0],[[4.5,0],[10,0],[10.6,2],[10.6,12],[10,14],[4.5,14],[4.5,0]],24))),36);
     add('c_sensor_inclinacao__parafusos','zinco',J(LD.map(s=>parafuso(f([8,2,22*s]),e[0],5,5))),36);return f};
-  const buzina=(c,d)=>{const e=eixos(d),D=e[0],f=leva(c,e);add('c_buzina','preto_fosco',J(torno(c,D,[[0,-20],[14,-20],[15,-10],[34,-6],[40,-2],[40,2],[36,5],[0,5]],40)),36);add('c_buzina__tampa','aco',torno(c,D,[[30,5],[30,7],[20,10],[10,8],[0,10]],36),36);
+  const buzina=(c,d,k=1,face='aco')=>{const e=eixos(d),D=e[0],f=leva(c,e),g=l=>l.map(([r,h])=>[r*k,h]);add('c_buzina','preto_fosco',J(torno(c,D,g([[0,-20],[14,-20],[15,-10],[34,-6],[40,-2],[40,2],[36,5],[0,5]]),40)),36);add('c_buzina__tampa',face,torno(c,D,g([[30,5],[30,7],[20,10],[10,8],[0,10]]),36),36);
     add('c_buzina__terminais','metal',J(LD.map(s=>caixa([-14,24,9*s],[.9,14,6],.2).move(f))));return f};
   /* Interruptor do freio de trás, puxado por mola: a é o topo, por onde entram os fios */
   const freioTras=(a,fim)=>{const d=[0,-1,0];add('c_interruptor_freio_tras','borracha',torno(a,d,[[0,0],[7,0],[9,6],[9.5,20],[8,24]],20),40);add('c_interruptor_freio_tras__corpo','preto_fosco',torno(a,d,[[8,22],[12.5,23],[12.5,29],[9,30],[9,46],[12.5,47],[12.5,52],[8,53],[8,64],[0,64]],24),36);
