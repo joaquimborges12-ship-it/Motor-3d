@@ -118,5 +118,5 @@ $('#recentrar').onclick=()=>{const [s]=alvo();cena.enquadra({margens:margens(s),
 addEventListener('popstate',tela);addEventListener('hashchange',tela);addEventListener('scroll',()=>document.body.classList.toggle('rolou',scrollY>56),{passive:true});
 NOMES.liga(painel,()=>{painelDe();poeNome()});
 painelDe();
-cena.pronta.then(()=>{pronta=true;$('#espera').hidden=true;cena.mostra(null,null);cena.enquadra({margens:margens(),dir:[.72,.3,.8],rapido:true});if(alvo()[0])tela();/* a elétrica no lugar certo chega logo depois da moto */return cena.precisa(['filtro','extras']).then(()=>{cena.refaz()},()=>{})}).catch(e=>{console.error(e);$('#espera').textContent='Não carregou. Confira a internet e abra a página outra vez.'});
+cena.pronta.then(()=>{pronta=true;$('#espera').hidden=true;cena.mostra(null,null);cena.enquadra({margens:margens(),dir:[.72,.3,.8],rapido:true});if(alvo()[0]||modo())tela();/* a elétrica no lugar certo chega logo depois da moto */return cena.precisa(['filtro','extras']).then(()=>{cena.refaz()},()=>{})}).catch(e=>{console.error(e);$('#espera').textContent='Não carregou. Confira a internet e abra a página outra vez.'});
 })();
