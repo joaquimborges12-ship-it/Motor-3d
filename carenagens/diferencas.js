@@ -51,7 +51,7 @@ window.DIFERENCAS={
   tampa_lanterna:["nao-conferido","Não aparece separada na 150."]
  },
  'cg160-titan-2016|cg160-titan-2022':{
-  paralama_dianteiro:["","Mesma forma nas fotos da peça. O final do código muda com a cor."]
+  paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."]
  },
  'cg160-titan-2022|cg160-titan-2025':{
   tanque:["mudou","Na 2025 ele fica escondido embaixo das capas de plástico."],
@@ -81,11 +81,11 @@ window.DIFERENCAS={
   paralama_extensao:["nao-conferido"]
  },
  'cg160-titan-2016|cg160-fan-2016':{
-  paralama_dianteiro:["","Mesma forma nas fotos da peça. O final do código muda com a cor."],
+  paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."],
   tampa_lateral_b:["so-a","Na Fan a tampa lateral é uma peça só."]
  },
  'cg160-titan-2022|cg160-fan-2022':{
-  paralama_dianteiro:["","Mesma forma nas fotos da peça. O final do código muda com a cor."],
+  paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."],
   tampa_lateral_b:["so-a","Na Fan a tampa lateral é uma peça só."]
  },
  'cg160-titan-2025|cg160-fan-2025':{
@@ -94,10 +94,10 @@ window.DIFERENCAS={
   paralama_dianteiro:["adesivo","Vem com a cor e o adesivo de cada moto."]
  },
  'cg160-titan-2016|cg160-fan-2022':{
-  paralama_dianteiro:["","Mesma forma nas fotos da peça. O final do código muda com a cor."]
+  paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."]
  },
  'cg160-fan-2016|cg160-titan-2022':{
-  paralama_dianteiro:["","Mesma forma nas fotos da peça. O final do código muda com a cor."]
+  paralama_dianteiro:["","Mesma forma nas fotos da peça. O código muda com o ano, e o final dele com a cor."]
  },
  'biz125-2011|biz125-2025':{
   capa_farol:["mudou","O código é outro nos dois freios. Na 2025 a ES é tambor e a EX é disco."],

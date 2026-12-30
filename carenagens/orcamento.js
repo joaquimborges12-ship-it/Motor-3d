@@ -55,7 +55,7 @@ function doItem(i){if(!i.moto)return {cods:i.fixo};/* peça da área Freios e ro
   const par=l.map(c=>c.cods?c:{cods:'não conferida'});return l.some(c=>c.cods)?{cods:par[0].cods+' e '+par[1].cods,par}:{}}
 /* ---------- Colocar e tirar ---------- */
 /* O nome da cor, sem os anos: "Vermelha, 2015 a 2019" vira "Vermelha" */
-const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set((modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)))],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
+const semAnos=n=>n.replace(/, \d{4}.*/,''),cores=id=>[...new Set([...(modeloDe(id)?.cores||[]).map(c=>semAnos(c.nome)),.../* cores que existiram e ainda não têm desenho */modeloDe(id)?.coresSem3D||[]])],corDe=(o,id)=>(o.motos[id]?.cor||'').toLowerCase();
 const daMoto=id=>orc.motos[id]||={ano:'',cor:''};
 /* A mesma cor pode ter um desenho por ano: vale a do ano escolhido, se houver */
 function pintaMoto(id){const m=orc.motos[id];if(!m?.cor||id!==carenagens.id)return;const l=modeloDe(id).cores.filter(c=>semAnos(c.nome)===m.cor),ano=m.ano.split('|')[1],c=l.find(c=>ano&&/\d{4}/.test(c.nome)&&anosDe(c.nome.replace(/^[^,]*,/,'')).includes(+ano))||l[0];if(c&&c.id!==carenagens.est.cor)carenagens.pinta(c.id)}
