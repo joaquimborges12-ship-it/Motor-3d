@@ -92,12 +92,8 @@ eletrica:[
   ['terra_motor',['c_terra_motor*'],[-20,-60,-120],{nome:'Terra do motor',texto:'Ponto onde o negativo da bateria prende no motor.'}],
   ['terra_chassi',['c_terra_chassi*'],[100,200,-160]]]]],
 codigoEletrica:{bateria:'bateria',rele_partida:'rele_partida',ecm:'modulo',bobina:'bobina',regulador_retificador:'regulador',rele_setas:'rele_pisca',sensor_inclinacao:'sensor_inclinacao',interruptor_ignicao:'chave_ignicao',vela:'cachimbo_vela'},
-/* as placas e os parafusos que prendem o motor, levados aos furos do motor (metros na cena, medidos no 3D: furo de antes, furo certo e quanto o lado esquerdo e o direito andam para os lados, até encostar na orelha do motor). Cada grupo só anda se os parafusos ainda estiverem no lugar de antes: corrigido nas Carenagens, isto não faz mais nada */
-encaixe:[
-{parafusos:'r_paraf_motor_cabecote',placas:['r_placa_cabecote_d','r_placa_cabecote_e'],furos:[[.106,.694,.0213,.6833,-.031,0],[.092,.772,.0073,.7613]]},
-{parafusos:'r_paraf_motor_frente',placas:['r_placa_motor_frente_d','r_placa_motor_frente_e'],furos:[[.1485,.452,.1484,.4417,-.0125,.0125],[.2085,.458,.2084,.4477],[.219,.497,.2189,.4867]]},
-{parafusos:'r_paraf_motor_baixo',placas:[],furos:[[.1205,.352,-.111,.3258]]},
-{parafusos:'r_paraf_motor_tras',placas:['r_placa_motor_tras_d','r_placa_motor_tras_e'],furos:[[-.122,.494,-.097,.482,.0478,-.0478],[-.152,.516,-.152,.516]]}],
+/* as placas e os parafusos que prendem o motor já saem no lugar certo das Carenagens (gerador/baixo160.mjs, ENCAIXE). Se um dia outra moto precisar, cada linha é {parafusos,placas,furos}: ver encaixa() em cena.js */
+encaixe:[],
 dobraEstimada:['chassi/placa_cabecote','chassi/placa_motor_tras'],
 /* nomes que sozinhos, na busca, não diriam de onde é a peça */
 nomes:{
