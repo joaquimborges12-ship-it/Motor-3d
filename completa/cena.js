@@ -18,7 +18,7 @@ const malhas=new Map(),pecaDe=new Map(D.pecas.map(p=>[p.id,p])),sisDe=new Map(D.
 for(const p of [...D.pecas].sort((a,b)=>(a.sis==='eletrica')-(b.sis==='eletrica')))for(const n in p.malhas){if(!dono.has(n))dono.set(n,p.id);donos.has(n)?donos.get(n).push(p):donos.set(n,[p])}
 for(const [n,id] of Object.entries(D.casca))if(!dono.has(n)){dono.set(n,id);donos.set(n,[pecaDe.get(id)])}
 const poeMalha=(m,origem)=>{const era=malhas.get(m.name);if(era){era.parent.remove(era);era.geometry.dispose()}m.userData.origem=origem;m.geometry.computeBoundingSphere();malhas.set(m.name,m);if(!m.parent||era)moto.add(m)};
-const NOVOS={lona:['#5b4a42',.92,0],mola_amarela:['#d8a312',.38,0],zinco_amarelo:['#c9b04a',.45,.5],plastico_claro:['#d9d6c8',.5,0],aco:['#c9ccd0',.25,1],marrom:['#5a4632',.5,0]};
+const NOVOS={lona:['#5b4a42',.92,0],mola_amarela:['#d8a312',.38,0],zinco_amarelo:['#c9b04a',.45,.5],plastico_claro:['#d9d6c8',.5,0],aco:['#c9ccd0',.25,1],papel_filtro:['#e3c867',.85,0],vedacao_laranja:['#d9531e',.6,0],marrom:['#5a4632',.5,0]};
 const material=n=>M[n]||(M[n]=veste(new T.MeshPhysicalMaterial({color:(NOVOS[n]||['#1d1f21'])[0],roughness:(NOVOS[n]||[0,.45])[1],metalness:(NOVOS[n]||[0,0,0])[2],side:T.DoubleSide})));
 /* freios e extras: o mesmo formato das Carenagens */
 function poeBloco(d,origem,quais){eu.leBloco(d,le=>{for(const p of d.pecas){if(!quais(p.id))continue;
@@ -66,8 +66,8 @@ function poeFios(X){feitoMotor||=[doMotor(0),doMotor(1)];const grupo={},cor=c=>n
 /* ---------- Carga ---------- */
 const pega=src=>new Promise((ok,erro)=>{const s=document.createElement('script');s.src=src;s.onload=()=>{s.remove();ok()};s.onerror=()=>{s.remove();erro(Error(src))};document.head.append(s)}),vindo={};
 const CHEGA={freios(){poeBloco(CARENAGENS[D.freio+'-freios'],'f',n=>!/^base|__/.test(n));delete CARENAGENS[D.freio+'-freios'];for(const n of D.simples){const m=malhas.get(n);if(m){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}}},
-  motor(){poeMotor(COMPLETA_MOTOR);delete window.COMPLETA_MOTOR},extras(){poeBloco(COMPLETA_EXTRAS,'e',()=>true);poeFios(COMPLETA_EXTRAS);const fora=RegExp(D.saem);for(const [n,m] of malhas)if(fora.test(n)&&m.userData.origem!=='f'){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}delete window.COMPLETA_EXTRAS}};
-const precisa=l=>Promise.all([l||[]].flat().map(umDeles)),umDeles=k=>tem[k]?0:vindo[k]||=pega(caminhos[k]).then(()=>{CHEGA[k]();tem[k]=true}).catch(e=>{delete vindo[k];throw e});
+  motor(){poeMotor(COMPLETA_MOTOR);delete window.COMPLETA_MOTOR},filtro(){poeBloco(COMPLETA_FILTRO,'c',()=>true);delete window.COMPLETA_FILTRO},extras(){poeBloco(COMPLETA_EXTRAS,'e',()=>true);poeFios(COMPLETA_EXTRAS);const fora=RegExp(D.saem);for(const [n,m] of malhas)if(fora.test(n)&&m.userData.origem!=='f'){m.parent.remove(m);m.geometry.dispose();malhas.delete(n)}delete window.COMPLETA_EXTRAS}};
+const precisa=l=>Promise.all([l||[]].flat().map(umDeles)),umDeles=k=>tem[k]||!caminhos[k]?0:vindo[k]||=pega(caminhos[k]).then(()=>{CHEGA[k]();tem[k]=true}).catch(e=>{delete vindo[k];throw e});
 /* cada parafuso vai inteiro para o furo dele; a placa acompanha, e estica se os furos dela andaram diferente */
 function encaixa(){for(const {parafusos,placas,furos} of D.encaixe){const de=(n,f)=>{const m=malhas.get(n);if(!m)return false;const a=m.geometry.attributes.position;let mexeu=false;for(let i=0;i<a.count;i++){const d=f(a.getX(i),a.getY(i),a.getZ(i)<0?4:5);if(d){a.setXYZ(i,a.getX(i)+d[0],a.getY(i)+d[1],a.getZ(i)+d[2]);mexeu=true}}a.needsUpdate=true;m.geometry.computeBoundingSphere();return mexeu};
   const foi=de(parafusos,(x,y,l)=>{const f=furos.find(f=>Math.hypot(x-f[0],y-f[1])<.016);return f&&[f[2]-f[0],f[3]-f[1],f[l]||0]});if(!foi)continue;const [A,B=A]=furos,dx=B[0]-A[0],dy=B[1]-A[1],q=dx*dx+dy*dy||1;
@@ -75,10 +75,10 @@ function encaixa(){for(const {parafusos,placas,furos} of D.encaixe){const de=(n,
 const pronta=eu.pronta.then(()=>{if(!Object.keys(eu.malhas).length)throw Error('moto');eu.pinta(D.cor);/* peças que nesta moto têm outra cor que nas Carenagens */for(const {malhas:l,cor,aspero,metal} of D.pintar){const m=veste(new T.MeshPhysicalMaterial({color:cor,roughness:aspero,metalness:metal,side:T.DoubleSide}));for(const n of l)eu.malhas[n].material=m}for(const m of Object.values(eu.malhas)){poeMalha(m,'c')}encaixa();delete CARENAGENS[D.moto];if(eu.chao)eu.chao.layers.set(0)});
 
 /* ---------- O que aparece ---------- */
-const est={sis:null,peca:null,grupo:null,abre:0},ocultas=new Set();let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
+const est={sis:null,peca:null,grupo:null,abre:0},ocultas=new Set();/* a caixa do filtro de ar está no sistema Motor, mas não faz parte dele: fica quando o motor sai */const doMotorMesmo=new Set(D.pecas.filter(p=>p.sis==='motor'&&!p.fora).map(p=>p.id));let pede=true,sombra=true,anda=null,quieto=0,comMotor=false;
 const oculta=n=>donos.get(n)?.some(p=>ocultas.has(p.id)),repetida=new Set(D.repetidas),some=new Set(D.escondeComMotor),soEle=new Set(D.soEletrica);
 /* na moto inteira o motor é a casca, leve; quando se tira uma peça dele, entra o motor de verdade */
-function poe(){const S=est.sis,P=pecaDe.get(est.peca),G=est.grupo&&new Set(est.grupo.flatMap(id=>Object.keys(pecaDe.get(id).malhas)));comMotor=!!tem.motor&&[...ocultas].some(id=>id.startsWith('motor/'))&&!D.pecas.every(p=>p.sis!=='motor'||ocultas.has(p.id));
+function poe(){const S=est.sis,P=pecaDe.get(est.peca),G=est.grupo&&new Set(est.grupo.flatMap(id=>Object.keys(pecaDe.get(id).malhas)));comMotor=!!tem.motor&&[...ocultas].some(id=>doMotorMesmo.has(id))&&![...doMotorMesmo].every(id=>ocultas.has(id));
   const doSis=S&&new Set(sisDe.get(S).grupos.flatMap(g=>g.pecas).flatMap(id=>Object.keys(pecaDe.get(id).malhas)));
   for(const [n,m] of malhas){const o=m.userData.origem,casca=/^r_motor_/.test(n)||some.has(n);let v=!oculta(n),cor=true;
     if(S){const d=doSis.has(n);cor=d&&(P?n in P.malhas:!G||G.has(n));if(!d&&(o==='e'&&soEle.has(n)||o==='m'||casca&&S==='motor'))v=false;if(P&&n in P.malhas)v=true;m.userData.doSis=d}

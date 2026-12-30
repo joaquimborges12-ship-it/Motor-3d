@@ -6,7 +6,7 @@ import {readFileSync,writeFileSync,existsSync} from 'node:fs';import {inflateRaw
 import A from './ajustes.mjs';
 const FREIO='bros160-2015-semcbs',le=f=>readFileSync(f,'utf8'),janela=f=>{const w={};new Function('window',le(f))(w);return w};
 const bloco=f=>Object.values(janela(f).CARENAGENS)[0],CAR=janela('carenagens/modelos.js').MODELOS.find(m=>m.id==='bros160-2015'),MOTOR=janela('completa/bros160-2015/motor.js').COMPLETA_MOTOR,PF=JSON.parse(le(`freios/${FREIO}/pecas.json`)),EL=JSON.parse(le('completa/ferramentas/eletrica.json'));
-const nC=new Set(bloco('carenagens/bros160-2015.js').pecas.map(p=>p.id)),nF=new Set(bloco(`freios/${FREIO}/modelo.js`).pecas.map(p=>p.id).filter(n=>!/^base|__/.test(n))),nM=new Map(MOTOR.pecas.map(p=>[p.id,p]));
+const nC=new Set([...bloco('carenagens/bros160-2015.js').pecas,.../* a caixa do filtro de ar, de filtro.mjs */janela('completa/bros160-2015/filtro.js').COMPLETA_FILTRO.pecas].map(p=>p.id)),nF=new Set(bloco(`freios/${FREIO}/modelo.js`).pecas.map(p=>p.id).filter(n=>!/^base|__/.test(n))),nM=new Map(MOTOR.pecas.map(p=>[p.id,p]));
 /* para onde cada carenagem sai: a mesma lista de carenagens.js */
 const SAI=new Function('return '+le('carenagens/carenagens.js').match(/const SAI=(\{.*?\});/s)[1])();
 const mm=s=>s.map(v=>Math.round(v*1000)),soma=(a,b)=>a.map((v,i)=>v+b[i]),lado=(s,l)=>l==='e'?[s[0],s[1],-s[2]]:s,falta=[];
@@ -23,7 +23,7 @@ const codigosDe=(l,lados)=>{l=(l||[]).filter(c=>anosDe(c.anos).length);if(!l.len
 const nomesDe=p=>p.malhas.flatMap(n=>p.par?[n+'_d',n+'_e']:[n]).filter(n=>nC.has(n));
 for(const p of [...CAR.pecas,...A.novas]){const onde=A.grupos[p.id]||A.grupos[p.grupo];if(!onde)continue;const [s,g,mais]=onde,base=mm((CAR.sai||{})[p.id]||p.sai||SAI[p.id]||[0,0,0]),malhas={};if(p.junto){const j=MOTOR.pecas.find(q=>q.x===p.junto).sai;base.forEach((v,i)=>base[i]=v+j[i])}
   for(const n of [...nomesDe(p),...(A.junto[p.id]||[])]){if(A.separadas[p.id]?.includes(n))continue;if(!nC.has(n)){falta.push('não há '+n);continue}malhas[n]=soma(lado(base,p.par&&n.endsWith('_e')?'e':''),mais||[0,0,0])}
-  poe(s,g||p.grupo,{id:p.id,nome:p.nome,outros:p.outros,texto:p.texto,codigos:codigosDe(CAR.codigos[p.id],p.par),malhas,olha:p.dentro?1:undefined})}
+  poe(s,g||p.grupo,{id:p.id,nome:p.nome,outros:p.outros,texto:p.texto,codigos:p.codigo?[[p.codigo]]:codigosDe(CAR.codigos[p.id],p.par),malhas,olha:p.dentro?1:undefined,fora:p.fora})}
 /* ---------- Freios, relação, rodas, suspensão e direção: o 3D detalhado, sem freio combinado ---------- */
 for(const q of PF.partes)for(const p of q.pecas){const [s,g]=A.partes[q.id],malhas={};for(const n of p.malhas)malhas[n]=(Array.isArray(p.sai)?p.sai:p.sai?.[n]||[0,0,0]).map(Math.round);
   /* a bengala esquerda é igual à direita: a mesma peça */if(q.id==='suspensao_dianteira')for(const n of p.malhas){const e=n.replace(/_d$/,'_e');if(nF.has(e))malhas[e]=malhas[n]}

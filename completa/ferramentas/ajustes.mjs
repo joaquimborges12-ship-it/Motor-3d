@@ -9,7 +9,7 @@ pintar:[{malhas:['r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal
 /* os links para Freios e rodas e Elétrica só entram quando esta moto estiver no ar lá (em motos.js, sem previa) */
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
-  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'O filtro e as mangueiras de combustível não aparecem no desenho.'},
+  {id:'motor',nome:'Motor',resumo:'Do cabeçote ao câmbio, peça por peça',area:'Abrir a área Motor',url:'../index.html?moto=160',vista:[.45,.28,-1],precisa:['motor','extras'],nota:'As mangueiras de combustível não aparecem no desenho. A caixa do filtro de ar tem a forma do manual de 2025.'},
   {id:'eletrica',nome:'Elétrica',resumo:'Bateria, partida, injeção, luzes e chicote',vista:[.35,.3,-1],precisa:['extras'],area:'Abrir a área Elétrica',url:'../eletrica/index.html?moto=bros160_2015',nota:'O caminho de alguns fios e a altura da bomba são aproximados.'},
   {id:'freios',nome:'Freios',resumo:'Discos, pinças, pastilhas e mangueiras',area:'Abrir a área Freios e rodas',url:'../freios/index.html?moto=bros160-2015-semcbs#freio-dianteiro',vista:[.35,.3,-1],precisa:['freios']},
   {id:'relacao',nome:'Relação',resumo:'Corrente, coroa e pinhão',area:'Abrir a área Freios e rodas',url:'../freios/index.html?moto=bros160-2015-semcbs#relacao',vista:[.1,.2,-1],precisa:['freios']},
@@ -22,9 +22,10 @@ grupos:{
   'Frente':['carenagens'],'Meio':['carenagens'],'Traseira':['carenagens'],'Tanque e banco':['carenagens'],
   'Pedaleiras, pedais e cavalete':['chassi'],'Escapamento':['chassi'],'Chassi':['chassi'],
   ...Object.fromEntries(['guidao','fixador_guidao','manopla','manete_embreagem','suporte_manete','interruptor_d','interruptor_e','cabo_acelerador_a','cabo_acelerador_b','cabo_embreagem','retrovisor','painel_instrumentos','chave_ignicao'].map(k=>[k,['direcao','Guidão e comandos',GUIDAO]])),
-  pisca_dianteiro:['carenagens','Frente'],capa_polia:['motor','Alimentação'],duto_ar:['motor','Alimentação']},
+  pisca_dianteiro:['carenagens','Frente'],capa_polia:['motor','Alimentação'],
+  ...Object.fromEntries(['caixa_filtro','suporte_filtro','elemento_filtro','paraf_elemento_filtro','tampa_filtro_ar','paraf_tampa_filtro','entrada_filtro','mangueira_filtro','abracadeira_filtro','dreno_filtro'].map(k=>[k,['motor','Filtro de ar']]))},
 /* malhas soltas das Carenagens que vão com uma peça */
-junto:{painel_instrumentos:['r_abas_painel','r_tampas_painel','r_fundo_painel'],chassi:['r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],pedal_cambio:['r_eixo_cambio'],banco:['r_miolo_banco'],paralama_traseiro:['placa']},
+junto:{painel_instrumentos:['r_abas_painel','r_tampas_painel','r_fundo_painel'],chassi:['r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],pedal_cambio:['r_eixo_cambio'],paralama_traseiro:['placa']},
 /* peças de dois lados que se vendem por unidade: viram duas, com _d e _e no fim do id. O valor é o nome no singular, ou 1 para manter */
 porLado:{'carenagens/aba':1,'carenagens/aba_inferior':1,'carenagens/tampa_lateral':1,'carenagens/alca':1,'carenagens/pisca_dianteiro':1,'carenagens/pisca_traseiro':'Pisca traseiro',
   'direcao/manopla':1,'direcao/retrovisor':1,
@@ -34,13 +35,23 @@ porLado:{'carenagens/aba':1,'carenagens/aba_inferior':1,'carenagens/tampa_latera
 /* malhas que nas Carenagens vão junto e aqui são peça à parte (tampa do tanque) */
 separadas:{tanque:['tampa_tanque','tampa_tanque_meio','paraf_bocal']},
 novas:[
+  /* caixa do filtro de ar: filtro.mjs. fora: não sai junto com o motor */
+  {id:'elemento_filtro',nome:'Filtro de ar',outros:'elemento do filtro, refil',texto:'Papel sanfonado que segura a poeira antes de o ar entrar no motor. Filtro sujo prende o ar, e a moto gasta mais e perde força. Fica embaixo do banco e da tampa da caixa.',malhas:['q_papel','q_moldura','q_moldura_orelhas','q_vedacao'],sai:[0,.17,0],codigo:'17211-KWG-B00',fora:1},
+  {id:'paraf_elemento_filtro',nome:'Parafusos do filtro de ar',texto:'São quatro. Prendem a moldura do filtro no suporte.',malhas:['q_paraf_elemento'],sai:[0,.21,0],fora:1},
+  {id:'tampa_filtro_ar',nome:'Tampa da caixa do filtro',outros:'tampa do filtro de ar',texto:'Fecha a caixa por cima. Para trocar o filtro, tire o banco e solte os quatro parafusos dela.',malhas:['q_tampa'],sai:[0,.3,0],codigo:'17225-KRE-900',fora:1},
+  {id:'paraf_tampa_filtro',nome:'Parafusos da tampa do filtro',texto:'São quatro. Prendem a tampa na caixa.',malhas:['q_paraf_tampa'],sai:[0,.38,0],fora:1},
+  {id:'entrada_filtro',nome:'Entrada de ar da caixa',outros:'duto de entrada, bocal duplo',texto:'Dois tubos lado a lado, virados para trás. É por eles que o ar entra na caixa.',malhas:['q_entrada'],sai:[-.16,.32,0],codigo:'17240-KRE-B00',fora:1},
+  {id:'suporte_filtro',nome:'Parte de cima da caixa',outros:'suporte do filtro de ar, bandeja',texto:'O filtro assenta nela. Atrás, tem uma bandeja embaixo do banco.',malhas:['q_suporte','q_tela'],sai:[0,.08,0],fora:1},
+  {id:'caixa_filtro',nome:'Caixa do filtro de ar',outros:'caixa de ar, parte de baixo',texto:'Guarda o ar já limpo, que vai para o motor pela mangueira. Trinca ou encaixe solto deixa entrar poeira.',malhas:['q_caixa'],sai:[0,-.04,0],fora:1},
+  {id:'mangueira_filtro',nome:'Mangueira do filtro de ar',outros:'mangote, duto de ar',texto:'Leva o ar limpo da caixa até o corpo do acelerador. Rasgada ou solta, deixa entrar poeira no motor.',malhas:['q_mangueira','q_ressonador'],sai:[.02,-.14,.08],fora:1},
+  {id:'abracadeira_filtro',nome:'Abraçadeiras da mangueira do filtro',texto:'Uma aperta a mangueira na caixa e a outra no corpo do acelerador.',malhas:['q_abracadeiras'],sai:[.02,-.2,.12],fora:1},
+  {id:'dreno_filtro',nome:'Dreno da caixa do filtro',outros:'mangueirinha da caixa',texto:'Junta a água e o óleo que entram na caixa. Tire o tampão para esvaziar.',malhas:['q_dreno','q_dreno_presilha'],sai:[-.03,-.14,0],fora:1},
   {id:'tampa_tanque',grupo:'Tanque e banco',nome:'Tampa do tanque',outros:'tampa de combustível, bocal',texto:'Fecha a boca do tanque e abre com a chave da moto. É uma peça separada do tanque.',malhas:['tampa_tanque','tampa_tanque_meio'],sai:[0,.34,0]},
   {id:'paraf_bocal',grupo:'Tanque e banco',nome:'Parafusos da tampa do tanque',texto:'Prendem o aro da tampa no tanque.',malhas:['paraf_bocal'],sai:[0,.44,0]},
   {id:'pisca_traseiro',grupo:'Traseira',nome:'Piscas traseiros',outros:'setas',texto:'Lente clara com lâmpada âmbar de 12 V e 10 W, um de cada lado.',malhas:['r_pisca_haste_t1','r_pisca_fundo_t1','r_pisca_lente_t1','r_pisca_lampada_t1','r_pisca_haste_t-1','r_pisca_fundo_t-1','r_pisca_lente_t-1','r_pisca_lampada_t-1'],sai:[-.42,-.08,0]},
   {id:'luz_placa',grupo:'Traseira',nome:'Luz da placa',texto:'Ilumina a placa. Lâmpada de 12 V e 5 W.',malhas:['luz_placa'],sai:[-.44,-.04,0]},
   {id:'refletor',grupo:'Traseira',nome:'Refletor traseiro',outros:'olho de gato',texto:'Devolve a luz do farol de quem vem atrás.',malhas:['refletor'],sai:[-.46,-.16,0]},
-  {id:'capa_polia',grupo:'x',nome:'Capa da polia do acelerador',texto:'Capa de plástico que cobre a ponta dos cabos, do lado direito.',malhas:['r_capa_polia','r_paraf_capa_polia'],junto:'tb_corpo',sai:[0,0,.09]},
-  {id:'duto_ar',grupo:'x',nome:'Duto de ar',outros:'mangote do filtro',texto:'Leva o ar do filtro até o corpo do acelerador.',malhas:['r_duto_ar'],junto:'tb_corpo',sai:[-.12,0,0]}],
+  {id:'capa_polia',grupo:'x',nome:'Capa da polia do acelerador',texto:'Capa de plástico que cobre a ponta dos cabos, do lado direito.',malhas:['r_capa_polia','r_paraf_capa_polia'],junto:'tb_corpo',sai:[0,0,.09]}],
 partes:{freio_dianteiro:['freios','Freio dianteiro','d_'],freio_traseiro:['freios','Freio traseiro','t_'],relacao:['relacao','Relação'],direcao:['direcao','Mesas e rolamentos'],suspensao_dianteira:['suspensao','Bengalas','d_'],suspensao_traseira:['suspensao','Balança e amortecedor','t_'],roda_dianteira:['rodas','Roda dianteira','d_'],roda_traseira:['rodas','Roda traseira','t_']},
 mangueiras:{'freios/d_flexivel':['freios/d_mestre','freios/d_pinca'],'freios/t_flexivel':['freios/t_mestre','freios/t_pinca'],'freios/t_mangueira_reservatorio':['freios/t_reservatorio','freios/t_mestre']},
 /* no lugar do cachimbo e do pedal do motor solto, os da moto */
@@ -53,7 +64,7 @@ casca:{r_rebites_disco:'freios/d_disco',r_pinos_pinca:'freios/d_pinca',r_capa_ma
 /* A elétrica é a de eletrica/bros160_2015 (lugares do desenho da Honda, fios de verdade). Destas peças fica a das Carenagens, que é a mesma e mais detalhada */
 foraDaEletrica:/^c_(painel|interruptor_ignicao|interruptor_partida|interruptor_motor|interruptor_setas|comutador_farol|interruptor_buzina|farol|seta_|lanterna|luz_placa)/,
 /* e estas das Carenagens somem quando a elétrica chega, porque o lugar certo é o da elétrica */
-saem:/^r_(bateria|caixa_bateria|cinta_bateria|paraf_cinta_bateria|rele_|borracha_rele|fusivel|caixa_fusivel|cabo_positivo|capa_terminal|cabo_partida|cabo_terra|cabo_vela|cachimbo_vela|chicote|bobina|paraf_bobina|modulo|regulador|paraf_regulador|buzina|sensor_inclinacao|interruptor_fio_|interruptor_freio|mola_interruptor)/,
+saem:/^r_(duto_ar|miolo_banco|bateria|caixa_bateria|cinta_bateria|paraf_cinta_bateria|rele_|borracha_rele|fusivel|caixa_fusivel|cabo_positivo|capa_terminal|cabo_partida|cabo_terra|cabo_vela|cachimbo_vela|chicote|bobina|paraf_bobina|modulo|regulador|paraf_regulador|buzina|sensor_inclinacao|interruptor_fio_|interruptor_freio|mola_interruptor)/,
 /* dentro do motor ou do tanque: na moto inteira quem aparece é a casca do motor */
 soEletrica:/^c_(alternador|sensor_|motor_partida|vela$|interruptor_neutro|interruptor_embreagem|interruptor_freio_diant|injetor|iacv|unidade_sensores|bomba_combustivel|diodo)/,
 /* [componente da Elétrica, malhas (das Carenagens, ou da área Elétrica), para onde sai em mm, trocas] */
