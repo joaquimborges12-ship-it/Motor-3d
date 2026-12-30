@@ -74,7 +74,9 @@ function caminho(c){if(c.lista)return c.lista;const l=[],usados=new Set(),numero
   const nome=t=>{const a=dono(t);return emenda.has(t)?'':semParenteses((peca.get(a)||con.get(a)).nome).replace(/, \d+ vias?$/,'')};
   l.forEach((x,i)=>{if(!x.fio)return;const a=nome(x.sai),b=nome(x.ate),antes=l.slice(0,i).findLast(q=>q.peca)?.peca,depois=l[i+1]?.peca;if(!x.nota&&b&&depois!==dono(x.ate))x.nota=antes===dono(x.sai)||!a?'Até '+comArtigo(b):'D'+comArtigo(a)+' até '+comArtigo(b)});
   return c.lista=l}
-const aceso=c=>({pecas:new Set(caminho(c).filter(x=>x.peca).map(x=>x.peca)),fios:new Map(c.passos.flatMap(p=>p.fios||[]).map(x=>[x.id,x]))});
+/* Os conectores por onde um fio passa e o da peça em cada ponta: acesos junto com ele, para o fio não parecer solto */
+const conectoresDe=f=>f?[...(f.passa||[]),...D.conectores.filter(k=>[f.de,f.para].some(t=>[k.id,k.componente].includes(dono(t)))&&(dono(f.de)===k.id||dono(f.para)===k.id||(k.pinos||[]).some(p=>p.fio===f.id))).map(k=>k.id)]:[];
+const aceso=c=>{const fios=new Map(c.passos.flatMap(p=>p.fios||[]).map(x=>[x.id,x]));return {pecas:new Set([...caminho(c).filter(x=>x.peca).map(x=>x.peca),...[...fios.keys()].flatMap(id=>conectoresDe(fio.get(id)))]),fios}};
 /* O item da lista que tem esta peça ou este fio */
 const itemDe=(c,id)=>caminho(c).find(x=>x.peca===id||x.ids?.includes(id));
 /* A letra grande é para número com unidade; frase fica menor */
@@ -110,7 +112,7 @@ function telaConector(id,n){const mod=id==='modulo',k=mod?{...con.get(D.modulo.c
 function telaVer(ids){const l=ids.map(i=>fio.get(i)||peca.get(i)).filter(Boolean),o=l[0],um=l.length===1;if(!o)return telaLista();const usa=circuitos.filter(c=>itemDe(c,o.id));
   painel.innerHTML=volta('Voltar')+aviso()+(um?`<h2>${esc(o.cores?maiuscula(fioCom(o)):o.nome)}</h2>${o.cores&&!o.cor_estimada?`<p class="cor">${amostra(o)}${o.sigla?`<span class="fraco">No manual: ${esc(o.sigla)}</span>`:''}</p>`:''}${o.cores?detalheFio(o):detalhePeca(o)}${usa.length?`<h3>${usa.length>1?'Circuitos':'Circuito'}</h3><ul class="lista">${usa.map(c=>linhaDe(c.id+'/'+o.id,desenho(c.id),c.nome,'')).join('')}</ul>`:''}`
     :`<h2>Fios neste ponto</h2><p>Escolha pela cor.</p><ul class="lista">${l.map(f=>linhaDe('ver/'+f.id,amostra(f),corDoFio(f),ponta(f.de)+' até '+ponta(f.para))).join('')}</ul>`);
-  cena.pinta(um?{pecas:new Set(o.cores?[o.de.split('.')[0],o.para.split('.')[0]]:[o.id]),fios:new Map(o.cores?[]:D.fios.filter(f=>[f.de,f.para].some(t=>t.split('.')[0]===o.id)).map(f=>[f.id,{parado:true}]))}:{pecas:new Set(),fios:new Map(l.map(f=>[f.id,{parado:true}]))},um?o.id:null);nomes.poe([])}
+  cena.pinta(um?{pecas:new Set(o.cores?[o.de.split('.')[0],o.para.split('.')[0],...conectoresDe(o)]:[o.id,...D.fios.filter(f=>[f.de,f.para].some(t=>dono(t)===o.id)).flatMap(conectoresDe)]),fios:new Map(o.cores?[]:D.fios.filter(f=>[f.de,f.para].some(t=>t.split('.')[0]===o.id)).map(f=>[f.id,{parado:true}]))}:{pecas:new Set(),fios:new Map(l.map(f=>[f.id,{parado:true}]))},um?o.id:null);nomes.poe([])}
 
 /* ---------- Pontas do multímetro em cima do 3D ---------- */
 let teste=null;const mostraPontas=t=>{teste=t;posicionaPontas()};
