@@ -80,7 +80,7 @@ const T0=para(S0,-1.5),T1=para(S0,3),T2=para(S0,7),A0=planta([[350,-24,12],[400,
 /* ---------- mangueira até o corpo do acelerador, com o ressonador e as abraçadeiras ---------- */
 const H=[[501,687,36],[516,687,36.5],[534,686,36],[556,680,31],[578,663,20],[597,640,8],[612,619,0],[626,616.5,-1]];
 {const n=17;poe('q_mangueira','borracha',tubo(H,s=>s<.05||s>.93?20.5:19+(((s-.05)/.88*n)%1<.42?1.9:0),{lados:32,passo:1.7,fecha:true}).junta(tubo(H,17,{lados:24,passo:8,fecha:true})).junta(cil([529,692,36],[529,712,36],8,20)),50)}
-poe('q_ressonador','preto_fosco',caixa([531,723,37],[30,25,36],6).junta(cil([529,705,36],[529,713,36],10.5,20)));
+poe('q_ressonador','preto_fosco',caixa([532,723,41],[28,25,28],6).junta(cil([530,705,39],[530,713,39],10.5,20)));
 {const m=new Malha(),d=i=>uni(sub(H[i+1],H[i])),arco=(o,e)=>torno(o,e,[[20.6,-4],[22.3,-4],[22.3,4],[20.6,4],[20.6,-4]],40);m.junta(arco(soma(H.at(-1),d(6),-6),d(6)));/* só esta: na caixa, a mangueira entra no bocal e não leva abraçadeira (p. 2-9) */
  for(const [o] of [[soma(H.at(-1),d(6),-6)]])m.junta(cil([o[0],o[1]-24.5,o[2]-7],[o[0],o[1]-24.5,o[2]+9],2.4,12)).junta(caixa([o[0],o[1]-23.5,o[2]-4],[7,6,1.6],.4)).junta(caixa([o[0],o[1]-23.5,o[2]+3],[7,6,1.6],.4));poe('q_abracadeiras','zinco',m)}
 

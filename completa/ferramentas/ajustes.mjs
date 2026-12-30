@@ -5,7 +5,7 @@ cor:'vermelha',
 /* malhas simples das Carenagens que saem quando chega o 3D detalhado dos freios */
 simples:['r_rebites_disco','r_pinos_pinca','r_capa_manete_d','r_rolamento_coluna','r_rolamento_coluna2'],
 /* de 2015 a 2017 o chassi é cinza chumbo */
-pintar:[{malhas:['q_orelha_quadro','r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
+pintar:[{malhas:['r_mesa_cima','r_fixador_guidao'],cor:'#34363a',aspero:.42,metal:.55},{malhas:['q_orelha_quadro','r_chassi','r_olhal_pedaleira_d','r_olhal_pedaleira_e','r_olhal_cavalete'],cor:'#4b4e52',aspero:.34,metal:.35}],
 /* os links para Freios e rodas e Elétrica só entram quando esta moto estiver no ar lá (em motos.js, sem previa) */
 sistemas:[
   {id:'carenagens',nome:'Carenagens',resumo:'Frente, abas, laterais, tanque e banco',area:'Abrir a área Carenagens',url:'../carenagens/index.html?moto=bros160-2015',vista:[.72,.3,.8]},
