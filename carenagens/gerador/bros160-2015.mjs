@@ -68,13 +68,13 @@ poe('tanque','tanque',mt,50);
   poe('fundo_tanque','tanque',f,45);
   /* Bomba de combustível por baixo, no meio, logo atrás do túnel: prato de 115 mm com quatro porcas, a chapa de cima, o conector, a saída para o filtro e o retorno. Dreno na ponta do lóbulo esquerdo e respiro na do direito, em L para trás. Lugares do suplemento, medidos na proporção do tanque */
   const c=[636,tetoBomba(636)-1,0],no=uni([.16,-1,0]),nx=[-no[1],no[0],0],B=(x,h,z)=>soma(soma(soma(c,nx,x),no,h),[0,0,1],z),na=m=>m.move(p=>B(...p)),pn=(x,z)=>B(x,2,z);
-  poe('r_bomba_base','preto_fosco',new Malha().junta(torno(B(0,0,0),no,[[0,2.4],[20,2.4],[22,4],[30,4],[32,2],[48,2],[48,0]],64)).junta(na(caixa([17,9,-34],[24,13,17],2)))
-    .junta(tubo([B(-20,2,33),B(-20,12,33),B(-25,15,34),B(-48,15,37)],4,{lados:14})).junta(tubo([B(8,2,30),B(8,12,30),B(13,15,32),B(36,15,40)],4,{lados:14})),34);
+  poe('r_bomba_base','preto_fosco',new Malha().junta(torno(B(0,0,0),no,[[0,2.4],[20,2.4],[22,4],[30,4],[32,2],[48,2],[48,0]],64)).junta(na(caixa([17,9,24],[24,13,17],2)))
+    .junta(tubo([B(-20,2,33),B(-20,12,33),B(-25,15,34),B(-48,15,37)],4,{lados:14})).junta(tubo([B(4,2,-5),B(4,7,-5.5),B(1.5,9,-12),B(-6,11,-38)],4,{lados:14})),34);
   poe('r_bomba_aro','zinco',new Malha().junta(torno(B(0,0,0),no,[[47,.4],[47,2.6],[57.5,2.6],[57.5,.2]],72)).junta(na(placa([[-9,-50,1],[9,-50,1],[9,50,1],[-9,50,1]],2.6,4.2,{ch:.5}).move(p=>[p[0]-34,p[2],p[1]])))
     .junta([[51,0],[-51,0],[0,51],[0,-51]].map(([x,z])=>parafuso(pn(x,z),no,5,5)).reduce((m,x)=>m.junta(x),new Malha())),34);
   const bico=z=>{const y=tanque((866/E+215-440)/212,z>0?1:0)[1];return tubo([[866,y+3,z],[866,y-10,z],[862,y-15,z],[855,y-17,z],[832,y-17,z]],4,{lados:14}).junta(torno([866,y+1,z],[0,-1,0],[[4,0],[15,0],[15,1.6],[4,1.6]],28))};
   poe('r_tanque_bicos','zinco',bico(-88).junta(bico(88)),40);
-  console.log('bomba',c.map(Math.round),'filtro',B(-48,15,37).map(Math.round),'retorno',B(36,15,40).map(Math.round),'conector',B(17,16,-34).map(Math.round),'bicos',[832,tanque((866/E+215-440)/212,1)[1]-17])}
+  console.log('bomba',c.map(Math.round),'filtro',B(-48,15,37).map(Math.round),'retorno',B(-6,11,-38).map(Math.round),'conector',B(17,15.5,24).map(Math.round),'bicos',[832,tanque((866/E+215-440)/212,1)[1]-17])}
 bocal160(poe,[X(566),Y(566,191.2),0],uni([-.05,1,0]));
 
 traseira160({X,Y,E,p3,poe,par});
