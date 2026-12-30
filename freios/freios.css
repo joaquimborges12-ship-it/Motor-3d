@@ -108,7 +108,7 @@ dl.conta{display:block}
 .ficha:empty{display:none}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}
 dt{color:var(--tinta2)}
-dd{font-weight:600;text-align:right}
+dd{font-weight:600;text-align:right;white-space:pre-line}
 dd small{text-wrap:balance;display:block;margin-top:2px;font-size:13.5px;font-weight:400;line-height:1.4;color:var(--tinta2)}
 /* Liga leve ou raios, embaixo do nome da roda */
 .rodas{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:-8px}

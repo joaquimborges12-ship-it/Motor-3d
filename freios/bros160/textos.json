@@ -1,7 +1,7 @@
 {
- "versao": "Versão ESDD com CBS, de 2018 em diante",
+ "versao": "ESDD, com freio combinado (CBS)",
  "outras": [
-  "ESDD de 2015 a 2017: disco nas duas rodas, sem CBS. A pinça e a pastilha da frente podem ser outras. Confira antes de vender.",
+  "Conte as mangueiras que chegam na pinça da frente: duas é com freio combinado, uma é sem. A sem freio combinado é de 2015 a 2017 e está em Trocar moto.",
   "ESD: disco na frente e tambor atrás."
  ],
  "seguranca": "Depois de mexer no freio, aperte o manete e o pedal até ficarem firmes e teste antes de sair.",
@@ -131,7 +131,7 @@
    }
   }
  },
- "confirmar": "confirmar a versão do freio (com CBS, sem CBS ou tambor atrás)",
+ "confirmar": "confirmar a versão do freio (com freio combinado, sem ele ou tambor atrás)",
  "funcionando": {
   "freio-dianteiro": {
    "passos": [
