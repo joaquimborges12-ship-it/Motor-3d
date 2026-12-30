@@ -6,7 +6,11 @@
 const D=window.COMPLETA,E=window.EDICOES,mesmas=D.mesmas||{},$=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const x=p=>({id:mesmas[p.id]||p.id,original:p.original}),aplica=()=>{for(const p of D.pecas)p.nome=E.nome(x(p))};
-for(const p of D.pecas)p.original=p.nome;aplica();
+for(const p of D.pecas)p.original=p.nome;
+/* o que foi mudado antes de uma peça ser separada em dois lados passa para os dois */
+{const ids=new Set(D.pecas.map(p=>p.id)),antigas=new Set();for(const p of D.pecas){const v={id:p.id.replace(/_[de]$/,''),original:''};if(ids.has(v.id)||!E.mudou(v))continue;const n=E.nome(v);
+  if(!E.mudou(x(p)))E.salva(x(p),n?n+(p.original.match(/, lado (direito|esquerdo)$/)||[''])[0]:p.original,E.local(v));antigas.add(v.id)}for(const id of antigas)E.volta({id})}
+aplica();
 const NOTA='Os nomes e as localizações que você mudar ficam guardados só neste aparelho. Salve uma cópia para não perder ou para levar para outro aparelho.';
 let aberta=null,nota='';
 window.NOMES={

@@ -144,3 +144,5 @@ COMPLETA.mesmas={
  'eletrica/vela':'DEPB188 ou DEPB187',
  'eletrica/ecm':'DEPC43',
  'eletrica/bomba_combustivel':'DEPJ29'};
+/* peça separada em dois lados (_d e _e) usa a linha da peça sem lado */
+for(const p of COMPLETA.pecas){const l=LOCAIS[COMPLETA.id],b=p.id.replace(/_[de]$/,'');if(!(p.id in l)&&b in l)l[p.id]=l[b]}
