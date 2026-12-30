@@ -16,7 +16,7 @@ export const zE=m=>{m.move(([x,y,z])=>[x,y,-z]);m.t=m.t.map(([a,b,c])=>[a,c,b]);
 const E=p=>[p[0],p[1],-p[2]];
 const TROCA=/^r_(pinca_diant|sangrador2?|tampa_sangrador2?|embolo_pinca\d|vedador_embolo\d|guarda_po_embolo\d|mola_pastilha|pino_pastilha|anel_pino_pastilha|coifa_pinca|pastilha_(chapa|massa)\d(__gasta)?|paraf_oco_diant|arruela_oco_diant|suporte_pinca|paraf_pinca_diant|flexivel_.*)$/;
 /* ---------- ESD: disco e pinça ---------- */
-export function freiosDisco(){
+export function freiosDisco({cabo=true}={}){
   const base=freioDianteiro({forma:'sem'}),out=base.pecas.filter(p=>!TROCA.test(p[0])),add=(id,mat,m,a=34)=>out.push(['r_'+id,mat,m,a]);
   const A=quadro(CD,3.32,54),{K,na}=A,emb=[[104,-15.5,13.5],[104,14.5,13.5]],pin=[122,41],g2=[118,-54],g1=[74,-1];
   const c=pinca(A,{cor:'fundido',emb,pin,g1,g2,rd:120,lona:3.7,chapa:3.8,fundo:36,forma:'sem',saida:[.8,0,.6],banjo:[127,-3,25],dSang:[.7,-.62,.2],sang:[130,-33,25],coifa:[[g1,19,42],[g2,18.6,21]],barril:[g2,21,58]});
@@ -34,10 +34,12 @@ export function freiosDisco(){
   add('flexivel_diant','borracha',tubo(c1,5.2,{lados:12}),70);add('flexivel_ponta','zinco',J(olhal(ob,ex,s1,24),olhal(mz,dg.map(x=>-x),[1,.85,0],20)));
   /* braçadeira da mangueira na bengala esquerda */
   {/* cinta preta em volta da canela, com o olhal da mangueira */const o=F(505,-46,-116);add('presilha_mangueira','borracha',J(torno(F(505,0,-95),cima,[[22.9,-8],[25.6,-8],[25.6,8],[22.9,8],[22.9,-8]],48),torno(o,uni(sub(c1[5],c1[3])),[[5.1,-8],[8,-8],[8,8],[5.1,8],[5.1,-8]],24),placa([[-7,-44,1],[7,-44,1],[7,-20,1],[-7,-20,1]],-113,-101,{ch:.6}).move(([a,b,w])=>{const p=F(505+a,b);return [p[0],p[1],w]})),36)}
+  if(cabo){
   /* velocímetro com cabo: é o da Titan, espelhado para o lado direito */
   velocimetro((id,mat,m,a)=>add(id,mat,zE(m),a),-78.6,{D:CD,cima,fn,cam:[F(610,-62,-68),F(560,-48,-66),F(530,-35,-66),F(470,-38,-68),F(360,-46,-74),F(240,-46,-72),F(130,-44,-62),F(60,-30,-40),[1000,1010,-20],[1002,1050,10]]});
   /* cinta preta que segura o cabo na bengala direita */
   add('presilha_veloc','borracha',J(torno(F(530,0,95),cima,[[22.9,-8],[25.6,-8],[25.6,8],[22.9,8],[22.9,-8]],48),torno(F(530,-35,66),uni([-.5,1,0]),[[3.3,-8],[6.2,-8],[6.2,8],[3.3,8],[3.3,-8]],24),placa([[-7,-34,1],[7,-34,1],[7,-22,1],[-7,-22,1]],64,86,{ch:.6}).move(([a,b,w])=>{const p=F(530+a,b);return [p[0],p[1],w]})),36);
+  }
   const dentro=emb.map(([r,k,e])=>({so:'manete',raio:e-.6,pontos:[30,25,20,14].map(w=>r1(E(K(r,k,w))))}));
   return {...base,pecas:out,A,c,ex,linhas:{c1:[mz,...[...c1].reverse(),ob]},
     dentroPinca:[...dentro,{so:'manete',raio:3.2,pontos:[K(127,-3,25),K(118,-6,28),K(110,-12,29),K(104,-15.5,27)].map(E).map(r1)},{so:'manete',raio:3.2,pontos:[K(104,-15.5,29),K(104,-5,29),K(104,5,29),K(104,14.5,29)].map(E).map(r1)}]};

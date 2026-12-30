@@ -1,5 +1,5 @@
 // Monta o arquivo da área "Freios e rodas" da Bros 160: as peças em detalhe e o resto da moto numa malha só (base).
-// Uso: node monta.mjs            RAIOS=0 pula a luz (rápido); RAIOS=48 é o final.
+// Uso: node monta.mjs bros160 (com CBS, 2018 em diante) ou bros160-2015-semcbs (disco nas duas rodas, sem CBS).   RAIOS=0 pula a luz (rápido); RAIOS=48 é o final.
 // Precisa de `npm install` nesta pasta e em ../../carenagens/gerador.
 import {fatia} from './pneu-fatia.mjs';
 import {parafuso,acabamento,caixa,chapa,contorno,circulo,soma} from '../../carenagens/gerador/geo.mjs';
@@ -8,13 +8,16 @@ import {empacota} from '../../carenagens/gerador/base.mjs';
 import {frente160} from '../../carenagens/gerador/frente160.mjs';
 import {tras160} from '../../carenagens/gerador/tras160.mjs';
 import {laterais160} from '../../carenagens/gerador/laterais160.mjs';
+import {mkdirSync,writeFileSync} from 'fs';
 import {MeshoptSimplifier} from 'meshoptimizer';
 import {J,TAU,roda,CD,CT,alisaPista} from './comum.mjs';
 import {le} from './le.mjs';
 import {freioDianteiro} from './freio-dianteiro.mjs';
+import {freiosDisco} from './freios-bros150.mjs';
+import {gravaSemCbs,LISTA_SEM} from './fichas-semcbs160.mjs';
 import {relacao} from './relacao.mjs';
 import {freioTraseiro,PINO_HASTE} from './freio-traseiro.mjs';
-import {gravaPastilhas} from './pastilhas-soltas.mjs';
+import {gravaPastilhas,gravaLista} from './pastilhas-soltas.mjs';
 import {suspensao} from './suspensao.mjs';
 import {cortes} from './corte.mjs';
 import {direcao} from './direcao.mjs';
@@ -22,10 +25,12 @@ import {mesas160} from './mesas.mjs';
 import {F,cima,fn,LD} from './comum.mjs';
 import {rolamento} from './rolamentos.mjs';
 import {grava as gravaFichas} from './fichas.mjs';
+const ID=process.argv[2],SEM=ID==='bros160-2015-semcbs';if(!SEM&&ID!=='bros160')throw new Error('moto? '+ID);
 const antigo=le(new URL('../../carenagens/bros160-2015.js',import.meta.url));
 /* Direção: o eixo é o da coluna das Carenagens (34 mm atrás das bengalas); o tubo do quadro vai de uma mesa até perto da outra */
 const TUBO=5,dir=direcao({o:F(TUBO,-34),cima,frente:fn,L:97.6,esferas:[15,15],gaiola:true,chapaPo:true,rp:[18.6,18.6],mesaCima:[18,38],mesaBaixo:-107,fim:-137.8,topo:51.5,bujao:true,po:[1,1],batente:40});
-const fd=freioDianteiro(),ft=freioTraseiro(),novas=[...fd.pecas,...relacao(),...ft.pecas,...suspensao(),...cortes(),...dir.pecas];
+/* sem CBS: a pinça da frente é a de dois êmbolos da Bros 150 (mesma pastilha KHA-942), sem o cabo do velocímetro, que na 160 é eletrônico */
+const fd=SEM?freiosDisco({cabo:false}):freioDianteiro(),ft=freioTraseiro({cbs:!SEM}),novas=[...fd.pecas,...relacao(),...ft.pecas,...suspensao(),...cortes(),...dir.pecas];
 /* Do desenho das Carenagens ficam as peças que não foram refeitas aqui */
 const DAQUI=/^r_(aro_|raios|niples|cubo|rolamento_diant|rolamento_tras|rolamento_tampa|retentor|bucha_diant|espacador|eixo_diant|eixo_tras|porca_eixo|arruela_eixo|camara|valvula|fita|colar|tubo_bengala|bujao_bengala|mola_bengala|canela|guarda_po|mesa|paraf_mesa|manete_freio|pedal_freio|mola_freio|vedador_pedal|trava_pedal|interruptor_freio|mola_interruptor|pivo_manete_d|disco_tras|miolo_disco_tras|paraf_disco_tras|suporte_pinca_tras|pinca_tras|pinos_pinca_tras|sangrador_tras|pastilha_tras|flexivel_tras|mestre_tras|fole|paraf_mestre_tras|haste_mestre|reservatorio|tampa_reservatorio|paraf_reservatorio|mangueira|abracadeira_mang|capa_corrente|paraf_capa_corrente|guia_corrente|paraf_guia|deslizador|paraf_deslizador|rolete|paraf_rolete|balanca|eixo_balanca|porca_balanca|bucha_balanca|rolamento_balanca|vedador_balanca|esticador|tampa_balanca|porca_esticador|amortecedor|mola$|coxim_amort|rolamento_amort|vedador_amort|paraf_amort)/;
 {const ad=(id,mat,m,a)=>novas.push(['r_'+id,mat,m,a]),D=[1356,321,0],T=[0,310,0];rolamento(ad,'diant_d',D,6301,34.5,1,'rolamento_tampa_d');rolamento(ad,'diant_e',D,6301,-40.5,-1,'rolamento_tampa_e');rolamento(ad,'tras_d',T,6303,41,1,'rolamento_tras_tampa_d');rolamento(ad,'tras_e',T,6303,-41,-1,'rolamento_tras_tampa_e')}
@@ -40,7 +45,10 @@ for(const p of [...frente160(),...laterais160(),...tras160()])if(DAQUI.test(p[0]
   if(p[0]==='r_mesa_baixo')p[2]=J(mesas160().baixo,dir.dentes);
   if(p[0]==='r_paraf_mesa_cima')p[2]=J(LD.map(q=>parafuso(F(-23,24,116*q),[fn[0],fn[1],0],6,7)));
   novas.push(p)}
-if(!process.env.SO_FICHAS)await gravaPastilhas(antigo.chao);
+mkdirSync(new URL(`../${ID}/`,import.meta.url),{recursive:true});
+/* 2015 a 2017, pelas fotos de fábrica: balança prata (preta só na 2017), miolo do disco de trás da cor do metal (o da frente é preto) e presilha preta na mangueira de trás */
+if(SEM)for(const p of novas){if(/^r_(balanca|balanca_rasgo)$/.test(p[0]))p[1]=p[0]==='r_balanca'?'prata':p[1];if(/^r_miolo_disco_tras$/.test(p[0]))p[1]='disco';if(p[0]==='r_presilha_tras')p[1]='borracha'}
+if(!process.env.SO_FICHAS&&!process.env.SOLTAS)await (SEM?gravaLista(ID,LISTA_SEM,antigo.chao):gravaPastilhas(antigo.chao));
 const FORA_BASE=/^r_motor_(eixo_primario|junta|retentor|bujao|arruela|oring|tb_|bi_|isolador|sensor_tem|pressao|medidor)|^r_(bateria|caixa_bat|cinta|paraf_cinta|rele|borracha_rele|fusivel|cabo_(positivo|partida|terra)|capa_terminal|chicote|regulador|paraf_reg|modulo|bobina|paraf_bob|cachimbo|caixa_fus|sensor_inc|miolo|duto_ar|flexivel|capa_manete_d|faixa_pneu|pneu|pinca|sangrador|pinos_pinca|suporte_pinca|paraf_pinca|pastilha|disco|miolo_disco|rebites_disco|paraf_disco|pinhao|placa_pinhao|coroa|paraf_coroa|corrente|emenda|cilindro_mestre|tampa_mestre|paraf_mestre)|^(placa$|lanterna_fundo|farol_lamp|farol_refl)/;
 const pneus=antigo.pecas.filter(p=>/^r_(faixa_)?pneu/.test(p.id));
 /* Pneu bom e gasto em fatia cortada, só para "Quando trocar" */
@@ -68,7 +76,9 @@ const gasta=/__(gasta|fatia|fatia_gasta)$|(direcao|quadro).*__corte$/,semLuz=/^n
   const so=await ocluir(feitas.map((p,i)=>({...p,pos:p.pos.map((x,k)=>k%3===0?x+(i%16)*2500:k%3===1?x+20000:x+Math.floor(i/16)*2500)})),semLuz);
   let k=0;return [feitas.map((p,i)=>{const s=so.ao[i],j=gasta.test(p.id)?null:q.ao[k++];return Array.from(s,(x,v)=>Math.round(j?x*.62+Math.max(j[v],x*.45)*.38:x))}),antigo.chao]};
 /* SO_FICHAS=1: muda só textos e movimento, sem refazer o modelo */
-if(process.env.SO_FICHAS){gravaFichas(new Set(feitas.map(p=>p.id)),{fd,ft,dir},feitas);process.exit()}
+const fichas=()=>(SEM?gravaSemCbs:gravaFichas)(new Set(feitas.map(p=>p.id)),{fd,ft,dir},feitas);
+if(process.env.SO_FICHAS){fichas();process.exit()}
+if(process.env.SOLTAS){writeFileSync(process.env.SOLTAS,JSON.stringify([...feitas,...bases].filter(p=>process.env.TUDO||!/__/.test(p.id)).map(p=>({id:p.id,mat:p.mat,pos:[...p.pos],nor:[...p.nor],idx:[...p.idx]}))));process.exit()}
 const [ao]=await luz(),aoB=bases.map(B=>{const a=B.ao;delete B.ao;return a});
-empacota('bros160-freios',[...feitas,...bases],[...ao,...aoB],antigo.chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL('../bros160/modelo.js',import.meta.url));
-gravaFichas(new Set([...feitas.map(p=>p.id)]),{fd,ft,dir},feitas);
+empacota(ID+'-freios',[...feitas,...bases],[...ao,...aoB],antigo.chao,/^nunca$/,/^r_disco_.*__gasta$/,new URL(`../${ID}/modelo.js`,import.meta.url));
+fichas();

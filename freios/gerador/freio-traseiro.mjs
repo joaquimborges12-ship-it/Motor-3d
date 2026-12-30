@@ -10,7 +10,7 @@ const gira=(x,y,g,k)=>[(x*Math.cos(g)-y*Math.sin(g))/k,310+(x*Math.sin(g)+y*Math
 export const S2=(px,py)=>gira(px-790,340-py,.693,3.7),S6=(px,py)=>gira(1175-px,1100-py,.222,4.1);
 const s2=l=>l.map(p=>[...S2(p[0],p[1]),...(p[2]?[1]:[])]),s6=l=>l.map(p=>[...S6(p[0],p[1]),...(p[2]?[1]:[])]);
 export const CYT=[...S2(1097,228),86],PINOT=S2(1087,60),L1=S2(975,178),L2=S2(1180,372),EB=[Math.cos(.693),Math.sin(.693),0];
-export function freioTraseiro(){
+export function freioTraseiro({cbs=true}={}){
   const out=[],add=(id,mat,m,a)=>out.push(['r_'+id,mat,m,a]),em=(l,z)=>l.map(p=>G(p[0],p[1],p[2]??z)),pl=(l,z)=>l.map(p=>{const q=G(p[0],p[1],z);return p[2]?[q[0],q[1],1]:[q[0],q[1]]});
   const cy=CYT,pin=PINOT,P=(r,g)=>[r*Math.cos(g),310+r*Math.sin(g)];
   const oB=soma([...S2(1212,264),81],EB,6.4),og=[...S2(1155,92),82],dg=uni([...S2(1160,42),0].map((x,i)=>x-[...S2(1155,92),0][i]));
@@ -66,6 +66,14 @@ export function freioTraseiro(){
   add('haste_mestre_tras','zinco',J(cil(Y(H-24),Y(H+30),3.9,16),torno(Y(H-24),dn,[[0,-3],[2.6,-2],[3.9,0]],16),torno(Y(H+17),dn,[[7,0],[7,5],[4,5.5]],6),caixa(Y(H+27),[15,8,15],1.5),...LD.map(s=>caixa([top[0],top[1]-H-36,108+6*s],[14,18,3],1))),34);
   PINO_HASTE.splice(0,3,top[0],top[1]-H-39,108);
   add('pino_haste_tras','zinco',cil([top[0],top[1]-H-39,97],[top[0],top[1]-H-39,119],3.4,14));
+  const oco=(o,d)=>J(torno(soma(o,d,-12),d,[[0,0],[4.4,0],[4.8,1],[4.8,18]],20),parafuso(soma(o,d,7),d,6,7)),arr=(o,d)=>J([-6,6].map(k=>anel(soma(o,d,k),d,5.2,8,-.8,.8,.2,28)));
+  const presilha=(p,q)=>add('presilha_tras','zinco',J(torno(p,uni([1,.25,0]),[[5.2,-6],[7,-6],[7,6],[5.2,6]],20),placa(contorno([[q[0]-6.5,q[1]-7],[q[0]+6.5,q[1]-7],[p[0]+6,p[1]-3],[p[0]-6,p[1]-3]],3),97.4,99.6,{ch:.5}),parafuso([q[0],q[1],99],Zd,4.6,5)));
+  if(!cbs){
+    /* sem CBS (2015 a 2017): uma mangueira só, do cilindro mestre direto para a pinça, por cima da balança. Caminho aproximado */
+    const pM=soma(top,[0,1,0],14),dM=uni([-.85,.5,.02]),dB=uni([.6,-.72,.34]),c=[soma(pM,dM,34),...em([[704,858,113],[680,894,115],[646,936,107],[596,952,103],[560,957,99]]),soma(oB,dB,36)];
+    add('flexivel_tras','borracha',tubo(c,5,{lados:12}),70);add('flexivel_tras_ponta','zinco',J(olhal(pM,[0,1,0],dM,22),olhal(oB,EB,dB,24)),34);presilha(G(611,949,103),G(611,967,103));
+    for(const [n,o,d] of [['tras',pM,[0,1,0]],['pinca_tras',oB,EB]]){add('paraf_oco_'+n,'zinco',oco(o,d),34);add('arruela_oco_'+n,'polido',arr(o,d))}
+    return {pecas:out,camMP:[pM,...c,oB]}}
   /* ---------- PCV e o caminho do fluido ---------- */
   const a=[338,514,90],b=[418,496,90],dv=uni(sub(b,a)),V=(k,z=0)=>soma([a[0],a[1],90+z],dv,k),sobe=uni([-dv[1],dv[0],0]);
   add('pcv','fundido_liso',J(torno(a,dv,[[0,-4],[8,-4],[10.6,-1],[10.6,30],[12,32],[12,62],[10.6,64],[10.6,80],[8,83],[0,83]],32),cil(V(14),soma(V(14),sobe,19),6.6,20),cil(V(66),soma(V(66),sobe,17),6.6,20),cil(V(40),soma(V(40),sobe,-17),6.6,20),...[24,56].map(k=>torno(soma(V(k),sobe,-11),Zd,[[3.2,-9],[6.4,-9],[6.4,9],[3.2,9]],20))),34);
@@ -75,8 +83,8 @@ export function freioTraseiro(){
   const tT=[soma(pT,cT,34),[486,532,104],[494,500,110],[476,486,113],soma(pM,dM,34)],tC=[soma(pC,dC,34),[326,434,99],...em([[640,941,103],[596,952,103],[560,957,99]]),soma(pB,dB,36)];
   add('flexivel_mestre_pcv','borracha',tubo(tT,5,{lados:12}),70);add('flexivel_mestre_pcv_ponta','zinco',J(olhal(pT,sobe,cT,22),olhal(pM,[0,1,0],dM,22)),34);
   add('flexivel_tras','borracha',tubo(tC,5,{lados:12}),70);add('flexivel_tras_ponta','zinco',J(olhal(pC,sobe,dC,22),olhal(pB,EB,dB,24)),34);
-  {const p=G(611,949,103),q=G(611,967,103);add('presilha_tras','zinco',J(torno(p,uni([1,.25,0]),[[5.2,-6],[7,-6],[7,6],[5.2,6]],20),placa(contorno([[q[0]-6.5,q[1]-7],[q[0]+6.5,q[1]-7],[p[0]+6,p[1]-3],[p[0]-6,p[1]-3]],3),97.4,99.6,{ch:.5}),parafuso([q[0],q[1],99],Zd,4.6,5)))}
-  const oco=(o,d)=>J(torno(soma(o,d,-12),d,[[0,0],[4.4,0],[4.8,1],[4.8,18]],20),parafuso(soma(o,d,7),d,6,7)),arr=(o,d)=>J([-6,6].map(k=>anel(soma(o,d,k),d,5.2,8,-.8,.8,.2,28))),men=sobe.map(x=>-x),oc=[[pT,sobe],[pM,[0,1,0]],[pC,men],[pB,EB]];
+  presilha(G(611,949,103),G(611,967,103));
+  const men=sobe.map(x=>-x),oc=[[pT,sobe],[pM,[0,1,0]],[pC,men],[pB,EB]];
   for(const [n,l] of [['tras',oc.slice(0,3)],['pinca_tras',oc.slice(3)]]){add('paraf_oco_'+n,'zinco',J(l.map(p=>oco(...p))),34);add('arruela_oco_'+n,'polido',J(l.map(p=>arr(...p))))}
   const tb=[soma(V(14),sobe,18),soma(V(14),sobe,30),[372,585,80],[430,650,66],[520,712,56],[640,762,50],[770,800,46],[850,828,44],[904,850,44]];
   add('tubo_cbs','aco_escuro',J(tubo(tb,2.6,{lados:10}),torno(soma(V(14),sobe,17),sobe,[[5.6,0],[5.6,9],[3,10]],6),torno([897,848,44],uni([.9,.34,0]),[[6,-8],[6,6],[4,8]],6)),60);
